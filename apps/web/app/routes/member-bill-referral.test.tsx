@@ -56,6 +56,18 @@ describe("MemberPage 提出法案の付託委員会（#1377）", () => {
     expect(chips).toEqual(["環境", "審査省略", "経済産業"]);
   });
 
+  it("件数の多い委員会が後から出てきても、チップは件数順にならず初出順のまま", async () => {
+    await openBillTab(
+      withBills([
+        bill("221-衆法-13", "2026-06-03", { shugiin: { committee: "経済産業", date: "2026-06-04" } }),
+        bill("221-衆法-12", "2026-06-02", { shugiin: { committee: "経済産業", date: "2026-06-03" } }),
+        bill("221-衆法-11", "2026-06-01", { shugiin: { committee: "経済産業", date: "2026-06-02" } }),
+        bill("221-衆法-10", "2026-01-01", { shugiin: { committee: "法務", date: "2026-01-02" } }),
+      ]),
+    );
+    expect(within(chipGroup()).getAllByRole("button").map((b) => b.textContent)).toEqual(["法務", "経済産業"]);
+  });
+
   it("チップで絞り込める。並びは時系列のまま、もう一度押すと解除", async () => {
     await openBillTab(withBills(bills));
     expect(titles()).toEqual(["議案 221-衆法-4", "議案 221-衆法-3", "議案 221-衆法-2", "議案 221-衆法-1", "議案 221-衆法-0"]);
