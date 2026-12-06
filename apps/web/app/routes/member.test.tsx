@@ -288,11 +288,11 @@ describe("MemberPage 提出法案の行", () => {
 });
 
 describe("MemberPage 提出法案タブ", () => {
-  it("日付／件名／立場／審議状況／出典の表になる", async () => {
+  it("日付／件名／付託委員会／立場／審議状況／出典の表になる", async () => {
     renderPage();
     await userEvent.click(screen.getByRole("tab", { name: /^提出法案/ }));
     const table = screen.getByRole("table");
-    expect(within(table).getAllByRole("columnheader").map((th) => th.textContent)).toEqual(["日付", "件名", "立場", "審議状況", "出典"]);
+    expect(within(table).getAllByRole("columnheader").map((th) => th.textContent)).toEqual(["日付", "件名", "付託委員会", "立場", "審議状況", "出典"]);
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(3);
     expect(within(rows[1]).getByLabelText("提出")).toBeInTheDocument();

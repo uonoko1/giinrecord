@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type LoaderFunctionArgs, type MetaArgs, useLoaderData } from "react-router";
 import { CompareAdd } from "../components/CompareAdd";
 import { SiteFooter } from "../components/SiteFooter";
@@ -12,6 +12,7 @@ import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
 import { seoMeta } from "../lib/seo";
 import "./member.css";
 import { memberSources, type PlainSource } from "../lib/member-sources";
+import { type BillReferralView, billReferralView, type ReferralLine, referralMatches } from "../lib/bill-referral";
 
 /* ---------- data (runs at build time only; ssr:false + prerender) ----------
  * routes.ts registers this route only when data/ exists, because under ssr:false a
@@ -289,10 +290,14 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
   const local = isLocalMember(detail);
   const [tab, setTabState] = useState<Tab>("all");
   const [foldExpanded, setFoldExpanded] = useState(false);
+  // 提出法案タブの付託委員会のチップ（#1377）。選んでいるチップの表示名。null は絞り込みなし
+  const [referralChip, setReferralChip] = useState<string | null>(null);
+  const billView = useMemo(() => billReferralView(detail.timeline.filter((e): e is BillEntry => e.kind === "bill")), [detail.timeline]);
   const [speechState, setSpeechState] = useState<SpeechState>({ status: "idle" });
   const setTab = (t: Tab) => {
     setTabState(t);
     setFoldExpanded(false);
+    setReferralChip(null);
   };
   // 発言タブを最初に開いたときだけ取りに行く（開かなければ 1 バイトも取らない。他のタブへ移って戻っても取り直さない）。
   // 「取りに行ったか」は ref で持つ: state に持つと effect の依存が状態遷移で変わり、
@@ -310,7 +315,11 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
     return () => { cancelled = true; };
   }, [tab, loadSpeeches, speechCount, detail.id]);
   const speeches = speechState.status === "ready" ? speechState.speeches : [];
-  const all = tab === "speech" ? speeches : tab === "all" ? detail.timeline : detail.timeline.filter((e) => e.kind === tab);
+  const all =
+    tab === "speech" ? speeches
+    : tab === "all" ? detail.timeline
+    : tab === "bill" && referralChip !== null ? detail.timeline.filter((e) => e.kind === "bill" && referralMatches(billView, e, referralChip))
+    : detail.timeline.filter((e) => e.kind === tab);
   // 折りたたむ件数はタブごとに違う（stance: #88 / speech: #326 / localVote と すべて: #361）。
   // stance だけ 20 なのは推定であって本人の記録ではないから。事実のタブは 200 でそろえる。
   const foldAt =
@@ -334,6 +343,16 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
           {tab === "stance" && <p className="member-tab-note">所属会派が議案情報の賛成会派・反対会派に載っていた記録です。会派の態度であり、本人の投票ではありません。</p>}
           {/* 発言は本会議だけでなく委員会も収録している（#242）。どこで発言したかは会議名を原文で各行に出す */}
           {tab === "speech" && speechCount > 0 && <p className="member-tab-note">本会議と委員会の発言です。会議名は会議録の原文をそのまま出します。</p>}
+          {tab === "bill" && billView.chips.length > 0 && (
+            <ReferralChips
+              chips={billView.chips}
+              selected={referralChip}
+              onSelect={(chip) => {
+                setReferralChip(chip);
+                setFoldExpanded(false);
+              }}
+            />
+          )}
           {/* 大臣等の役職（#1152）。**名簿は「いまの内閣」しか公開していない**ので、
               **退任は一次資料に出てこない**（#1141）。それを 1 文で書く（評価語は入れない）。 */}
           {tab === "cabinetRole" && (
@@ -365,7 +384,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
           ) : tab === "localVote" ? (
             <LocalVoteTable votes={entries.filter((e): e is LocalVoteEntry => e.kind === "localVote")} />
           ) : local ? (
-            <Timeline entries={entries} />
+            <Timeline entries={entries} billView={billView} />
           ) : (
             /* 国会議員: 回次ごとに折りたたむ（#103）。直近 EXPANDED_SESSIONS 回次は開き、それ以前は見出しだけ */
             groupBySession(entries).map((g) => (
@@ -377,11 +396,11 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
                 {tab === "vote" ? (
                   <VoteTable votes={g.entries.filter((e): e is VoteEntry => e.kind === "vote")} />
                 ) : tab === "bill" ? (
-                  <BillTable bills={g.entries.filter((e): e is BillEntry => e.kind === "bill")} />
+                  <BillTable bills={g.entries.filter((e): e is BillEntry => e.kind === "bill")} view={billView} />
                 ) : tab === "question" ? (
                   <QuestionTable questions={g.entries.filter((e): e is QuestionEntry => e.kind === "question")} />
                 ) : (
-                  <Timeline entries={g.entries} />
+                  <Timeline entries={g.entries} billView={billView} />
                 )}
               </details>
             ))
@@ -632,7 +651,7 @@ function countKinds(timeline: TimelineEntry[]): Counts {
 
 /* ---------- timeline ---------- */
 
-function Timeline({ entries }: { entries: TimelineEntry[] }) {
+function Timeline({ entries, billView }: { entries: TimelineEntry[]; billView: BillReferralView }) {
   const groups = groupByDate(entries);
   return (
     <div className="member-timeline">
@@ -641,7 +660,7 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
           <DateHeading date={date} />
           <ul className="member-rows">
             {rows.map((e) => (
-              <Row key={entryKey(e)} entry={e} />
+              <Row key={entryKey(e)} entry={e} billView={billView} />
             ))}
           </ul>
         </section>
@@ -695,7 +714,7 @@ function DateHeading({ date }: { date: string }) {
   );
 }
 
-function Row({ entry }: { entry: TimelineEntry }) {
+function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferralView }) {
   switch (entry.kind) {
     case "vote":
       return (
@@ -724,7 +743,7 @@ function Row({ entry }: { entry: TimelineEntry }) {
           <div className="member-row-body">
             <p className="member-row-title">{entry.title}</p>
             <p className="member-row-meta">
-              <MetaLine parts={[entry.role, entry.submitterText, entry.status]} />
+              <MetaLine parts={[entry.role, entry.submitterText, entry.status, referralText(billView.linesOf(entry))]} />
               <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
             </p>
           </div>
@@ -980,7 +999,31 @@ function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
 /** 役割ごとの判の文言。色はどちらも act（行為の記録）。賛成者を提出者より軽く見せる色分けはしない。 */
 const BILL_STAMP: Record<BillRole, "提出" | "賛同"> = { 提出者: "提出", 賛成者: "賛同" };
 
-function BillTable({ bills }: { bills: BillEntry[] }) {
+/** 「すべて」タブの行に添える付託の 1 文。記録が無ければ無いと書く（推定で埋めない。#1181） */
+function referralText(lines: ReferralLine[]): string {
+  return lines.length ? `付託委員会 ${lines.map((l) => l.label).join("・")}` : NO_REFERRAL;
+}
+
+const NO_REFERRAL = "付託の記録なし";
+
+/**
+ * 付託委員会のチップ（#1377）。押すとその委員会の議案だけに絞る（並びは時系列のまま）。もう一度押すと解除。
+ * 並びは時系列の初出順で、件数は出さない（件数順・件数の大小は評価に読まれる）。
+ */
+function ReferralChips({ chips, selected, onSelect }: { chips: string[]; selected: string | null; onSelect: (chip: string | null) => void }) {
+  return (
+    <div className="member-chips" role="group" aria-label="付託委員会で絞り込む">
+      <span className="member-chips__label">付託委員会</span>
+      {chips.map((chip) => (
+        <button key={chip} type="button" className="member-chip" aria-pressed={chip === selected} onClick={() => onSelect(chip === selected ? null : chip)}>
+          {chip}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function BillTable({ bills, view }: { bills: BillEntry[]; view: BillReferralView }) {
   return (
     <div className="member-table-wrap">
       <table className="member-table">
@@ -988,6 +1031,7 @@ function BillTable({ bills }: { bills: BillEntry[] }) {
           <tr>
             <th scope="col">日付</th>
             <th scope="col">件名</th>
+            <th scope="col">付託委員会</th>
             <th scope="col">立場</th>
             <th scope="col">審議状況</th>
             <th scope="col">出典</th>
@@ -1000,6 +1044,9 @@ function BillTable({ bills }: { bills: BillEntry[] }) {
                 <time dateTime={b.date}>{formatDate(b.date)}</time>
               </td>
               <td>{b.title}</td>
+              <td>
+                <ReferralCell lines={view.linesOf(b)} />
+              </td>
               <td>
                 <Stamp value={BILL_STAMP[b.role]} />
                 {b.submitterText && <span className="member-note">{b.submitterText}</span>}
@@ -1014,6 +1061,15 @@ function BillTable({ bills }: { bills: BillEntry[] }) {
       </table>
     </div>
   );
+}
+
+function ReferralCell({ lines }: { lines: ReferralLine[] }) {
+  if (lines.length === 0) return <span className="member-note">{NO_REFERRAL}</span>;
+  return lines.map((l) => (
+    <span key={l.label} className="member-referral">
+      {l.label}
+    </span>
+  ));
 }
 
 /* ---------- 質問主意書 table ---------- */

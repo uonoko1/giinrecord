@@ -3,7 +3,7 @@
  * These mirror the types the contract says will be added to `packages/shared`;
  * once they land there (ETL PBI), replace this file with re-exports.
  */
-import type { Assembly, AssemblyId, AssemblyKind, DatasetMeta, DatasetSource, DietAssemblyId, LocalAssemblyMeta, House, LocalVote, LocalRollCall, LocalRollCallSummary, Member, MemberId, RollCall, RollCallSummary, SourceHouse, SourceKind, VoteValue } from "@seiji-kiroku/shared";
+import type { Assembly, AssemblyId, AssemblyKind, BillReferral, DatasetMeta, DatasetSource, DietAssemblyId, LocalAssemblyMeta, House, LocalVote, LocalRollCall, LocalRollCallSummary, Member, MemberId, RollCall, RollCallSummary, SourceHouse, SourceKind, VoteValue } from "@seiji-kiroku/shared";
 
 export type { Assembly, AssemblyId, AssemblyKind, DatasetMeta, DatasetSource, DietAssemblyId, LocalAssemblyMeta, LocalVote, LocalRollCall, LocalRollCallSummary, RollCall, RollCallSummary, SourceHouse, SourceKind, VoteValue };
 
@@ -76,6 +76,8 @@ export type BillEntry = {
   submitterText?: string;
   /** 審議状況（議案ページの経過のうち最新のものを「段階名 議決の原文」で）。 */
   status?: string;
+  /** 付託の記録（#1377）。`Bill.referral` の写し。欄が 1 つも無い議案と古いデータには無い */
+  referral?: BillReferral;
   sourceUrl: string;
 };
 export type SpeechEntry = {
