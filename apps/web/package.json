@@ -16,15 +16,15 @@
     "font-subset": "tsx scripts/font-subset.ts"
   },
   "dependencies": {
-    "@react-router/node": "^7.18.0",
+    "@react-router/node": "^7.18.7",
     "@seiji-kiroku/shared": "workspace:*",
     "isbot": "^5",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router": "^7.18.0"
+    "react-router": "^7.18.7"
   },
   "devDependencies": {
-    "@react-router/dev": "^7.18.0",
+    "@react-router/dev": "^7.18.7",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.5",
