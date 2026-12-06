@@ -41,6 +41,49 @@
 | S-11 | 歴代内閣の大臣・副大臣・政務官が議員ページの「役職」に出る（#1141） | 確認手段なし。どの議員に出るべきかを本番から引けない | 未 |
 | S-12 | 一般選挙より前に在職していた議員の記録が、その時点の名簿で見られる（#997） | 確認手段なし | 未 |
 
+### factory が実行する確認コマンド（software-factory 決定 0008・0009）
+
+上の表の「確認コマンド」列は人が読む。software-factory の runner が実行するのは、この節のブロックだけで、Issue 本文に書かれたコマンドは実行しない（決定 0008）。
+各ブロックの `acceptance` は **merge 前に worktree で緑になるべきコマンド**（runner が repo のルートで 1 行ずつ `timeout 120 bash -c` で流す。赤なら merge しない）、
+`acceptance_after_release` は **本番にしか効かないコマンド**（deliver-check が数える）、`allowed_paths` は worker が触ってよい範囲（決定 0009）。このファイル自体は worker が触れない。
+
+**S-01** の merge 前項目は 2 つのテストファイルの存在と合格。`packages/etl/test/member-bill-referral.test.ts` は、議員 JSON の timeline の `bill` 行に data/bills の `referral`（付託委員会の原文、`審査省略`、不明の区別）が載ることを、
+`apps/web/app/routes/member-bill-referral.test.tsx` は、議員ページの提出法案が付託委員会のチップで絞り込め（時系列は保つ）、各行に委員会名が出て、委員会名の無い議案が「審査省略」とそれ以外で区別されて落ちないことを確かめる。
+どちらも 2026-12-07 時点では無いので赤。本番項目は表の S-01 の列と同じ 2 つ。
+
+```factory S-01
+acceptance:
+  - cd packages/etl && node --test --import tsx test/member-bill-referral.test.ts
+  - cd apps/web && pnpm exec vitest run app/routes/member-bill-referral.test.tsx
+acceptance_after_release:
+  - test "$(curl -s https://giinrecord.jp/members/h_957e477872/ | grep -c 付託委員会)" -ge 1
+  - test "$(curl -s https://giinrecord.jp/data/members/h_957e477872.json | grep -c '"referral"')" -ge 1
+allowed_paths:
+  - apps/web/app/
+  - packages/etl/src/
+  - packages/etl/test/
+  - docs/DATA_CONTRACT.md
+```
+
+**S-04** の merge 前項目は機構の確認。2026-12-02〜06 の停止は、依存の advisory で security.yml の audit が赤になり data/refresh PR の auto-merge が止まり、deploy-data.yml が起動しなかったことが原因だった（#1374）。
+`scripts/ci/audit.sh` は CI の audit と同じ判定、`etl.yml` の grep は merge 後に deploy-data.yml を明示的に起こす配管が残っていることを見る。本番項目は鮮度（表の S-04 の列）に加えて、直近の schedule run の成否。
+
+```factory S-04
+acceptance:
+  - bash scripts/ci/audit.sh
+  - grep -q 'gh workflow run deploy-data.yml' .github/workflows/etl.yml
+acceptance_after_release:
+  - test $(( $(date +%s) - $(date -d "$(curl -s https://giinrecord.jp/data/meta.json | grep -m1 -o '[0-9]\{4\}-[0-9T:.-]*Z')" +%s) )) -lt 172800
+  - test "$(gh run list --repo uonoko1/giinrecord --workflow etl.yml --event schedule --limit 1 --json conclusion --jq '.[0].conclusion')" = success
+allowed_paths:
+  - .github/workflows/
+  - packages/etl/
+  - scripts/ci/
+  - package.json
+  - pnpm-lock.yaml
+  - apps/web/package.json
+```
+
 ## KPI と、見る場所
 
 - 月間 PV。VPS の `~/analytics/YYYY-MM-DD.tsv`。コマンドは docs/ops/analytics.md の「月間 PV」。IP も UA も取っていないので人とクローラの区別は `per-page` で読む
