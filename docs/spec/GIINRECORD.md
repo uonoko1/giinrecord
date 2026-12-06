@@ -62,6 +62,7 @@ allowed_paths:
   - apps/web/app/
   - packages/etl/src/
   - packages/etl/test/
+  - packages/shared/src/
   - docs/DATA_CONTRACT.md
 ```
 
