@@ -1,0 +1,72 @@
+# 議員レコード 仕様
+
+利用者に見える達成状態と、それを本番 https://giinrecord.jp で確かめるコマンドを置く。
+技術の正は README.md と docs/DATA_CONTRACT.md にあり、ここには書かない。
+
+## 目的と、守らないと存在意義が消えるもの
+
+国会議員と地方議員が公式記録の上で何をしたか（採決の賛否、提出法案、発言、役職、地方議会の表決）を、一次資料リンク付きでそのまま並べる。情報の非対称性を減らすことだけが目的。
+
+次の 3 つを 1 つでも破ると、このサイトは存在する理由を失う。
+
+- 評価しない。スコア、ランク、一致率、色による善悪を作らない。並べるだけ
+- 全行に一次資料へのリンクと取得日時がある。一次資料の無い行は出さない。出さなかった件数は書く
+- 事実と推定を分ける。参院の個人別投票と提出者・発言は事実、衆院の会派態度や在職確認の無い名寄せは推定として別の見た目で出す
+
+推定で埋めない、架空の例を作らない、原文を言い換えない（委員会名を「分野」にしない）も同じ線上にある。
+
+## 利用者と、利用者が達成したいこと
+
+選挙の前後に、候補者を発言ではなく記録で見たい人。氏名、ふりがな、選挙区（郵便番号）から議員ページに着き、その人の採決・法案・発言・役職を一次資料で確かめて帰る。
+
+二次的に、報道や研究のために data/ を CC BY 4.0 で持ち帰る人。
+
+## 達成状態（これが仕様の本体）
+
+各行は利用者に見えるもので書く。確認コマンドは本番に対して通ること。
+「状態」の日付は最後に確かめた日。確認コマンドが書けない行は「確認手段なし」と明記して残す。
+
+| id | 利用者に見える達成状態 | 確認コマンド（本番に対して通ること） | 状態 |
+|---|---|---|---|
+| S-01 | 議員ページで、議案の付託委員会が一次資料の原文のまま見える。委員会名の無い議案は「無い」と分かる形で出る（#1134。データは data/bills に 399 件入っている） | `curl -s https://giinrecord.jp/members/m_014002/ \| grep -c 付託委員会` が 1 以上。あわせて `curl -s https://giinrecord.jp/data/members/m_014002.json \| grep -c '"referral"'` が 1 以上 | 未（2026-12-06 実測、どちらも 0） |
+| S-02 | 現職の大臣・副大臣・政務官が議員ページの「役職」タブに、内閣の発足日と首相官邸名簿へのリンク付きで出る（#1152） | `curl -s https://giinrecord.jp/data/members/h_003da65041.json \| grep -c '"kind": "cabinetRole"'` が 1 以上。`curl -s https://giinrecord.jp/members/h_003da65041/ \| grep -c kantei.go.jp` が 1 以上 | 済（2026-11-08 に #1152 を閉じた。2026-12-06 再確認） |
+| S-03 | 役職は 76 人 134 行の全員分が出ている（#1152 の受け入れ条件。1 人の確認ではなく母数） | 確認手段なし。`/data/members/index.json` は配信されておらず、/coverage に役職の人数・行数も無い | 未確認 |
+| S-04 | データが毎日更新され、/coverage の「取得」日時が 48 時間以内 | `test $(( $(date +%s) - $(date -d "$(curl -s https://giinrecord.jp/data/meta.json \| grep -m1 -o '[0-9]\{4\}-[0-9T:.-]*Z')" +%s) )) -lt 172800` | 未（2026-12-06 実測、取得は 2026-11-30 02:18Z。[monitor] #1364 / #1368 が open） |
+| S-05 | 主要ページが開く。`/` `/members/` `/rollcalls/` `/assemblies/` `/coverage/` `/about/` `/data/meta.json` | `for p in / /members/ /rollcalls/ /assemblies/ /coverage/ /about/ /data/meta.json; do curl -s -o /dev/null -w "%{http_code} $p\n" https://giinrecord.jp$p; done` がすべて 200 | 済（2026-12-06） |
+| S-06 | 存在しない URL は 404 で、定型文「ページが見つかりません」が本文に出る。`/__not-found/index.html` を直接開けない | `curl -s -o /dev/null -w '%{http_code}\n' https://giinrecord.jp/no-such-page-xyz` が 404、`curl -s https://giinrecord.jp/no-such-page-xyz \| grep -c ページが見つかりません` が 1 以上、`curl -s -o /dev/null -w '%{http_code}\n' https://giinrecord.jp/__not-found/index.html` が 404 | 済（2026-12-06。`/__not-found` 単体は 200 を返すが #654 の受け入れ条件の外） |
+| S-07 | 議員ページの記録行すべてに一次資料リンクがある | 1 人ぶん: `curl -s https://giinrecord.jp/data/members/m_014002.json \| jq '[.timeline[] \| select(.sourceUrl \| not)] \| length'` が 0。全議員ぶんは確認手段なし（一覧 JSON が配信されていない） | 済（1 人ぶん。2026-12-06） |
+| S-08 | 衆院議員のページで、会派の態度が「推定」として本人の記録と分けて出る | `curl -s https://giinrecord.jp/members/h_003da65041/ \| grep -c 会派の態度` が 1 以上 | 済（2026-12-06） |
+| S-09 | 地方議会 11 県の表決が、議会ページと議員ページから見られる | `curl -s https://giinrecord.jp/assemblies/ \| grep -o 'href="/assemblies/pref-[0-9]*' \| sort -u \| wc -l` が 11 | 済（2026-12-06） |
+| S-10 | 三重県議会の表決 PDF 151 本がすべて収録されている（#867。2026-12-06 時点で 40 本が読めず、/coverage は 4 会期 733 件） | `curl -s https://giinrecord.jp/coverage/ \| sed -e 's/<[^>]*>/\n/g' \| grep -v '^\s*$' \| grep -A6 '^三重県議会$'` の件数が増えること。読めなかった本数そのものは確認手段なし（/coverage に出ていない） | 未 |
+| S-11 | 歴代内閣の大臣・副大臣・政務官が議員ページの「役職」に出る（#1141） | 確認手段なし。どの議員に出るべきかを本番から引けない | 未 |
+| S-12 | 一般選挙より前に在職していた議員の記録が、その時点の名簿で見られる（#997） | 確認手段なし | 未 |
+
+## KPI と、見る場所
+
+- 月間 PV。VPS の `~/analytics/YYYY-MM-DD.tsv`。コマンドは docs/ops/analytics.md の「月間 PV」。IP も UA も取っていないので人とクローラの区別は `per-page` で読む
+- 本番 release の回数。`gh run list --repo uonoko1/giinrecord --workflow release.yml --limit 20`
+- 上の表で「済」になった行の数。この表自体が置き場
+
+利用者数や滞在時間は測っていないので書かない。
+
+## 予算と安全の上限（破ったら止まるもの）
+
+- 費用: さくら VPS の月額のみ。取得元（参院・衆院・国会図書館・首相官邸・各県議会）はすべて無料公開で、課金 API は使わない。factory が使う token の上限は software-factory の registry/products.yaml
+- 個人情報: アクセスログに IP を書かない（nginx `noip`）、Cookie なし、第三者送信ゼロ（フォント自サイト配信）。守りは packages/etl/test/analytics-*.test.ts
+- 鍵と住所: 秘密鍵、トークン、公開 IPv4、個人メールアドレスがリポジトリと Issue 本文に入ると CI（security.yml → scripts/ci/forbidden-patterns.sh, issue-secrets.sh）が落ちてマージできない。deploy 鍵は rrsync で配信先ディレクトリに限定
+- 本番の健全性: `/data/meta.json` の取得日時 48 時間超、主要ページ非 200、TLS 残 14 日未満、ETL の連続失敗で `[monitor]` Issue が立つ（docs/ops/monitoring.md）。鳴ったら拾う主体を factory 側で持つ
+
+## やらないこと
+
+- 評価、採点、ランク、一致率、おすすめ。賛否の集計率も出さない
+- 政党色（赤・青・緑・橙・黄）を UI に使う
+- 一次資料に無い値を推定で埋める。委員会名を分野に言い換える。架空の議員・議案で画面を作る
+- 政党・候補者・業界団体からの収入。候補者向け有料サービス。政治広告の表示
+- 利用者のトラッキング。IP、UA、Cookie
+- 本番データを眺めて課題を起票する仕事。やることはこの表の「未」から取る
+
+## 技術の正はどこか
+
+- データの形: docs/DATA_CONTRACT.md
+- 構成・デプロイ・開発コマンド: README.md、deploy/README.md、docs/ops/
+- 画面の色と字体: apps/web の CSS 変数（`--act-*` が記録、`--est-*` が推定）
