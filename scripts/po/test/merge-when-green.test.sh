@@ -4907,12 +4907,17 @@ test_case "1180: PR では走らないはずの検査が本当に赤いなら、
 # **#1180 のやること 3（PO のコメントで新しく分かったこと）**:
 # **paths 限定の guard も、その paths を触る PR では check-run として現れる。**
 #
-# **実測（2026-10-04、PR #1150 の HEAD c0506cbe）**: `.github/workflows/scrum-monitor.yml` と
-# `scripts/po/scrum-monitor.sh` を触った PR で、**`monitor` という check-run が success で出た。**
+# **実測（2026-10-04、PR #1150 の HEAD c0506cbe）**: paths 限定の監視 workflow を触った PR で、
+# **その check-run が success で出た。**
 # 直近 60 件のマージ済み PR のうち、guard の paths を触ったのは**この 1 件だけ**なので、
 # **`issue-secrets` のように毎回は鳴らないが、鳴るときは確実に鳴る。**
 #
-# **しかも害は警告だけではない**: `monitor` はどちらの配列にも無いので
+# **2026-12-08**: 実測当時の名前は `monitor`（`scrum-monitor.yml`）だったが、
+# **運営者の決定でその workflow を止めた**ので、この検査は**いま実在する paths 限定の名前**
+# `guard`（`branch-protection.yml` / `environment-protection.yml` / `security-alerts.yml`）で測る。
+# **測っている形は変わっていない**——「paths 限定の guard が現れる PR で黙るか」である。
+#
+# **しかも害は警告だけではない**: その名前はどちらの配列にも無いので
 # **fail-closed で「必須」に数えられる**——**paths 限定の guard が赤いと、
 # `--allow-nonrequired-red` でも通せなくなる。** これらの guard は
 # `packages/etl/test/branch-protection-jobs.test.ts` の `EXEMPT_FROM_REQUIRED` が
@@ -4930,7 +4935,7 @@ handle() {
       {"name":"forbidden-patterns","status":"completed","conclusion":"success","started_at":"t1"},
       {"name":"gitleaks","status":"completed","conclusion":"success","started_at":"t1"},
       {"name":"issue-secrets","status":"completed","conclusion":"skipped","started_at":"t1"},
-      {"name":"monitor","status":"completed","conclusion":"success","started_at":"t1"},
+      {"name":"guard","status":"completed","conclusion":"success","started_at":"t1"},
       {"name":"pr-closes","status":"completed","conclusion":"success","started_at":"t1"},
       {"name":"stale-base","status":"completed","conclusion":"success","started_at":"t1"}]}' ;;
     "pr merge 12 --squash --delete-branch") echo merged ;;

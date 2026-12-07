@@ -152,17 +152,21 @@ NONREQUIRED_CHECKS=(stale-base-net-deletions docker-web)
 # ── 実測（2026-10-04）────────────────────────────────────────────────
 # **(a) の実測**: 直近 5 PR（#1187 #1161 #1188 #1163 #1179）の check-runs に
 #   `issue-secrets skipped` が **5/5 で出た**。**毎回鳴っていたのはこれである。**
-# **(b) の実測**: **`monitor`（`scrum-monitor.yml`）が PR #1150 の HEAD（c0506cbe）に
-#   `success` で出ていた**——`.github/workflows/scrum-monitor.yml` と
-#   `scripts/po/scrum-monitor.sh` を触った PR だからである。
+# **(b) の実測**: **`monitor`（当時の `scrum-monitor.yml`）が PR #1150 の HEAD（c0506cbe）に
+#   `success` で出ていた**——その workflow の paths を触った PR だからである。
 #   **直近 60 件のマージ済み PR のうち guard の paths を触ったのはこの 1 件だけ**なので
 #   **毎回は鳴らないが、鳴るときは確実に鳴る**——**しかも fail-closed で必須に数えられるので、
 #   赤いと `--allow-nonrequired-red` でも通せなくなっていた。**
+#   **`monitor` は 2026-12-08 にこの配列から外した**（運営者の決定で Scrum monitor を止めた。
+#   **`monitor.yml` には `on: pull_request:` が無く、job 名も `production` / `staging` なので、
+#   `monitor` という check-run は PR に出ようがない**）。**(b) は `guard` が引き継いでいる**
+#   （`branch-protection.yml` / `environment-protection.yml` / `security-alerts.yml` の 3 本とも
+#   paths 限定）。
 #
 # **`guard` が 3 つの workflow に在るが、check-run 名は job 名なので 1 つ**
 # （`branch-protection.yml` / `environment-protection.yml` / `security-alerts.yml` の
 # job 名はどれも `guard`）。**名前で区別できないので、3 つまとめてこの 1 語が覆う。**
-PR_GATED_CHECKS=(issue-secrets monitor guard)
+PR_GATED_CHECKS=(issue-secrets guard)
 
 # SKIPPABLE_CHECKS — **`conclusion: skipped` を緑として数えてよい検査の名前**（#1069）。
 #

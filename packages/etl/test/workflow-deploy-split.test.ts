@@ -72,12 +72,14 @@ import { dirname, resolve } from "node:path";
  * 語が出る形を一切許さない」**。綴りを列挙しないので、`toJSON(secrets)` でも
  * `secrets['X']` でも `secrets.ANY` でも、**まだ思いついていない形でも**落ちる。
  *
- * ── 母数（2026-10-04 実測、基点 5fb62347 + この枝）──────────────────
- * 走査: `.github/workflows/` の 17 ファイル / 27 job。
- * **ビルドを含む workflow ファイルは 2 件**（`build-site.yml` / `ci.yml`）。
- * **`secrets` という語（コメント外）を持つ job は 17 件**（#1110 の `scrum-monitor.yml` を
- * 取り込んで 11 → 17。**その job は `secrets.GITHUB_TOKEN` を使うがビルドしない**ので
+ * ── 母数（2026-12-08 実測。前回は 2026-10-04、基点 5fb62347）──────────
+ * 走査: `.github/workflows/` の 16 ファイル / 26 job
+ * （**運営者の決定で Scrum monitor を止めて 17 / 27 から 1 つずつ減った**。
+ * その job は `secrets.GITHUB_TOKEN` を使うがビルドしなかったので
  * (A) の対象は 2 件から変わらない）。
+ * **ビルドを含む workflow ファイルは 2 件**（`build-site.yml` / `ci.yml`）。
+ * **`secrets` という語（コメント外）を持つ job は 16 件**（止めた job も
+ * `secrets.GITHUB_TOKEN` を持っていたので 17 → 16）。
  * **`ci.yml` は 0 件**（コメント外。`FORBIDDEN_PATTERNS` を使うのは `security.yml` 側で、
  * ビルドする job とはファイルが別である。これは実測して確かめた——最初は
  * 「ci.yml も secrets を使う」と書いたが、コメントを落として数えたら 0 件だった）。
@@ -323,8 +325,8 @@ const buildingFiles = [...new Set(jobs.filter((j) => buildsCode(j.body)).map((j)
 // ─────────────────────────────────────────────────────────────────────────────
 
 test("#1137 母数: 走査が空回りしていない（ファイル数 / job 数 / 各性質の件数）", () => {
-  assert.ok(workflowFiles().length >= 17, `ワークフローが ${workflowFiles().length} 本しか見えていない（実測 2026-10-04: 17 本）`);
-  assert.ok(jobs.length >= 27, `job が ${jobs.length} 件しか読めていない（実測 2026-10-04: 27 件。#1110 の scrum-monitor.yml を取り込んで 26 → 27）`);
+  assert.ok(workflowFiles().length >= 16, `ワークフローが ${workflowFiles().length} 本しか見えていない（実測 2026-12-08: 16 本。Scrum monitor を止めて 17 → 16）`);
+  assert.ok(jobs.length >= 26, `job が ${jobs.length} 件しか読めていない（実測 2026-12-08: 26 件。Scrum monitor を止めて 27 → 26）`);
 
   const builders = jobs.filter((j) => buildsCode(j.body)).map(id);
   const withSecrets = jobs.filter((j) => secretLines(j.body).length > 0).map(id);
@@ -332,7 +334,7 @@ test("#1137 母数: 走査が空回りしていない（ファイル数 / job �
 
   // どれかが 0 件なら、下の検査は全部空回りする。
   assert.ok(builders.length >= 3, `ビルドする job が ${builders.length} 件（実測 3 件: ${builders.join(", ")}）`);
-  assert.ok(withSecrets.length >= 5, `\`secrets\` を使う job が ${withSecrets.length} 件（実測 2026-10-04: 17 件）: ${withSecrets.join(", ")}`);
+  assert.ok(withSecrets.length >= 5, `\`secrets\` を使う job が ${withSecrets.length} 件（実測 2026-12-08: 16 件）: ${withSecrets.join(", ")}`);
   assert.deepEqual(senders, ["deploy-site.yml:deploy"], "rsync する job が実測（1 件）から変わった");
   // **ビルドを含むファイルは 2 つだけである。** `build-site.yml`（#1137 で切り出した先）と
   // `ci.yml`（VPS に触らない。`secrets` を 1 語も持たないことは下で別に固定する）。
@@ -791,11 +793,12 @@ test("#1137 検査の検査: uses: の値を読めている（別 workflow へ�
 
 /**
  * ── 同型の `#` 落としは他にも在るが、今回は触らない（**数えてから言う**。#757）──
- * `indexOf("#")` という同じ形は `packages/etl/test/` に **10 本**在る
- * （`branch-protection-jobs` / `workflow-{scrum-monitor,data-pr-push,released-chain,
+ * `indexOf("#")` という同じ形は `packages/etl/test/` に **9 本**在る（実測 2026-12-08。
+ * Scrum monitor を止めて `workflow-scrum-monitor` が消え 10 → 9）
+ * （`branch-protection-jobs` / `workflow-{data-pr-push,released-chain,
  * pr-body-edited,needs-resolve,deploy-data-push,timeout,deploy-split,deploy-concurrency}`）。
  * **そのうち鍵の漏洩を見ているのはこの 1 本だけである。**
- * 残り 9 本で `secrets` という語が出るのは 4 本・合計 20 行で、**内訳は
+ * 残り 8 本で `secrets` という語が出るのは 4 本・合計 20 行で、**内訳は
  * 逐語の job 名 `issue-secrets` が 17 行、コメントの地の文が 3 行**
  * （`workflow-timeout.test.ts:21` の「許されるキー」の引用に含まれる `"secrets"` を含む）。
  * **どれも「どの job が鍵を読めるか」を判定していない**ので、`#` の取り違えが
