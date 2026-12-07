@@ -2872,6 +2872,12 @@
    "billId": "217-参法-7",
    "date": "2025-04-25",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "厚生労働",
+     "date": "2025-05-21"
+    }
+   },
    "role": "提出者",
    "session": 217,
    "sourceUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/217/meisai/m217100217007.htm",

@@ -150,6 +150,15 @@
    "billId": "221-衆法-13",
    "date": "2026-06-11",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "総務",
+     "date": "2026-06-17"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE28F6.htm",

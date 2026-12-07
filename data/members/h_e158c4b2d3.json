@@ -137,6 +137,12 @@
    "billId": "221-衆法-14",
    "date": "2026-06-12",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-06-15"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE293A.htm",
@@ -980,6 +986,11 @@
    "billId": "221-決議-1",
    "date": "2026-03-12",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1FF6.htm",

@@ -33,6 +33,12 @@
    "billId": "221-衆法-37",
    "date": "2026-07-16",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "経済産業",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C92.htm",
@@ -44,6 +50,12 @@
    "billId": "221-衆法-36",
    "date": "2026-07-16",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "国土交通",
+     "date": "2026-07-23"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C82.htm",
@@ -55,6 +67,12 @@
    "billId": "221-衆法-35",
    "date": "2026-07-16",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-07-23"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C6E.htm",
@@ -66,6 +84,12 @@
    "billId": "221-衆法-34",
    "date": "2026-07-16",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "議院運営",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C4A.htm",
@@ -77,6 +101,12 @@
    "billId": "221-衆法-33",
    "date": "2026-07-15",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "経済産業",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BF6.htm",
@@ -88,6 +118,12 @@
    "billId": "221-衆法-32",
    "date": "2026-07-15",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "経済産業",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BF2.htm",
@@ -99,6 +135,12 @@
    "billId": "221-衆法-31",
    "date": "2026-07-15",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "総務",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BEE.htm",
@@ -110,6 +152,12 @@
    "billId": "221-衆法-30",
    "date": "2026-07-15",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "財務金融",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BEA.htm",
@@ -147,6 +195,12 @@
    "billId": "221-衆法-25",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "地域活性化・こども政策・デジタル社会形成に関する特別",
+     "date": "2026-07-09"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2AA6.htm",
@@ -158,6 +212,12 @@
    "billId": "221-衆法-24",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "地域活性化・こども政策・デジタル社会形成に関する特別",
+     "date": "2026-07-09"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2A92.htm",
@@ -234,6 +294,12 @@
    "billId": "221-衆法-21",
    "date": "2026-06-23",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "法務",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29E2.htm",
@@ -245,6 +311,12 @@
    "billId": "221-衆法-20",
    "date": "2026-06-23",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "内閣",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29CE.htm",
@@ -256,6 +328,12 @@
    "billId": "221-衆法-19",
    "date": "2026-06-23",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "内閣",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29BA.htm",
@@ -267,6 +345,16 @@
    "billId": "221-衆法-18",
    "date": "2026-06-16",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "内閣",
+     "date": "2026-07-07"
+    },
+    "shugiin": {
+     "committee": "内閣",
+     "date": "2026-06-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29A2.htm",
@@ -278,6 +366,12 @@
    "billId": "221-衆法-17",
    "date": "2026-06-16",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "財務金融",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE296E.htm",
@@ -289,6 +383,12 @@
    "billId": "221-衆法-16",
    "date": "2026-06-16",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "総務",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE295A.htm",
@@ -781,6 +881,12 @@
    "billId": "221-衆法-6",
    "date": "2026-03-27",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "文部科学",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE233A.htm",
@@ -1182,6 +1288,12 @@
    "billId": "221-衆法-3",
    "date": "2026-03-10",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "内閣",
+     "date": "2026-04-21"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1E7E.htm",
@@ -1193,6 +1305,12 @@
    "billId": "221-衆法-2",
    "date": "2026-03-10",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "財務金融",
+     "date": "2026-07-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1F62.htm",
@@ -1438,6 +1556,12 @@
    "billId": "221-衆法-1",
    "date": "2026-03-02",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-06-12"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE153E.htm",
