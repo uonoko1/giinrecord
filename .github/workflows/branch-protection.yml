@@ -32,6 +32,13 @@ on:
 # 一切動かなくなる**（#540）。読み取りには fine-grained PAT が要る——**人間の作業**で、
 # 手順は docs/ops/deploy.md「main の保護設定」。PAT が置かれるまでは exit 2（読めない）として
 # 報告し続ける。**何も見ていない状態にはしない。**
+#
+# **PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
+# 使う token は **App → PAT → `GITHUB_TOKEN` の順**で、**前のものが無ければ次に落ちる**。
+# App の側は variable `FACTORY_APP_ID` と secret `FACTORY_APP_PRIVATE_KEY` を置くだけで、
+# **ブラウザで PAT を作る作業が消える**（置き方は software-factory の `provision/README.md`）。
+# **この順を変えないこと**——PAT を置いてある運営はそのまま動き続ける必要がある。
+# **どれであっても `GITHUB_TOKEN` に落ちた時点で exit 2（読めない）**で、嘘の緑にはならない。
 permissions:
   contents: read
   issues: write
@@ -48,6 +55,20 @@ jobs:
         run: |
           bash deploy/test/branch-protection.test.sh
           bash deploy/test/branch-protection-report.test.sh
+      # App が置かれていなければ**この step ごと飛ぶ**（`steps.app.outputs.token` は空になり、下は PAT に落ちる）。
+      # `permission-*` は**この検査に要るものだけ**に絞る: 保護設定を読む `administration: read` と、
+      # Issue を開閉する `issues: write`（報告は deploy/monitor/report.sh が gh で行う）。
+      # **`issues` を落とすと検査は読めても報告ができず step が赤くなる**——PAT 側が
+      # `Administration: Read-only` と `Issues: Read and write` の 2 つを要るのと同じ理由（docs/ops/deploy.md）。
+      - name: GitHub App の token（software-factory 決定 0013。無ければ飛んで PAT に落ちる）
+        id: app
+        if: github.event_name != 'pull_request' && vars.FACTORY_APP_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+          permission-administration: read
+          permission-issues: write
       # PR では実際の設定を読まない: fork からの PR に issues:write は渡らず、Issue の開閉もしたくない。
       # 設定そのものの確認は schedule と workflow_dispatch でやる。
       # 判定と報告の対応（どの終了コードでどの Issue を開閉するか）は
@@ -60,8 +81,9 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           # branch protection の読み取りには管理権限が要る。**`GITHUB_TOKEN` では読めない**
-          # （上の permissions の注記を参照）。人間が fine-grained PAT を置けば自動的にそちらを使う。
-          GH_TOKEN: ${{ secrets.BRANCH_PROTECTION_TOKEN || secrets.GITHUB_TOKEN }}
+          # （上の permissions の注記を参照）。**App → PAT → `GITHUB_TOKEN` の順**に落ちる:
+          # App（上の step）か fine-grained PAT が置かれていれば自動的にそちらを使う。
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.BRANCH_PROTECTION_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           bash deploy/monitor/branch-protection-report.sh \
             "$GITHUB_REPOSITORY" main \

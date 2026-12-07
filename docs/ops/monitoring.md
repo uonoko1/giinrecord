@@ -294,6 +294,31 @@ bash scripts/human-tasks.sh --yes --set-security-alerts-token
 | `[monitor] repo: security アラートを読めない`（#821） | secret scanning / Dependabot | `SECURITY_ALERTS_TOKEN` | **Repository** permissions: `Secret scanning alerts` / `Dependabot alerts` を `Read-only` |
 | `[monitor] scrum: 監視が測れていない`（#1203） | **Projects v2（ボード）** | **`SCRUM_BOARD_TOKEN`** | **Account** permissions: `Projects: Read-only` |
 
+**このうち上の 2 件は、PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
+`Administration` / `Secret scanning alerts` / `Dependabot alerts` は**どれも repository permission** なので、
+App の installation token の権限に在る。**置くのは 2 つだけ**で、**ブラウザで PAT を作る作業が 2 本消える**:
+
+| 置くもの | 名前 | 中身 |
+|---|---|---|
+| Actions **variable** | `FACTORY_APP_ID` | App の ID（秘密ではない） |
+| Actions **secret** | `FACTORY_APP_PRIVATE_KEY` | App の秘密鍵（pem） |
+
+App の登録と、この 2 つの置き方は **software-factory の `provision/README.md`**（決定 0013）にある。
+
+**置く順は「App を置いたら PAT は要らない」。** `branch-protection.yml` と `security-alerts.yml` は
+`${{ steps.app.outputs.token || secrets.<PAT> || secrets.GITHUB_TOKEN }}` の形で、
+**App → PAT → `GITHUB_TOKEN` の順に落ちる**。だから:
+
+- **App だけ置く**（これからの既定）: PAT は作らなくてよい。上の表の PAT の手順は**読まなくてよい**
+- **PAT だけ置いてある**（いまの状態）: **何も変わらず動き続ける**。App を置くまで PAT が使われる
+- **両方置いてある**: **App が勝つ**。PAT は後から消してよい（消しても落ちない）
+- **どちらも無い**: `GITHUB_TOKEN` に落ち、**今までどおり「読めない」Issue が開き続ける**。
+  **「0 件」とは言わない**（#757 / #1056 の母数）
+
+**3 件目（ボード）は App でも読めないので、`SCRUM_BOARD_TOKEN` の PAT 1 本はそのまま残る**（理由は次の段落と同じで、
+**GitHub App の permission にも user の Projects は無い**。REST にも `/users/{u}/projectsV2` の endpoint が無く、
+org 所有の `/orgs/{org}/projectsV2` だけ。uonoko1 のボードはユーザー所有）。
+
 **3 件目だけ `Account permissions` である。** Projects v2 は**リポジトリの資源ではなく user/org の資源**なので、`Repository permissions` をいくら付けても読めない。
 
 **`permissions:` に `projects:` と書くのは誤り。** そんなキーは存在せず、書くと **#540 と同じく workflow が構文として拒否されて検査ごと動かなくなる**（受け付けるスコープの全部は上の security アラートの節に列挙してある。`repository-projects` は**クラシックの Projects** 用で、Projects v2 には効かない）。**PAT しか手が無い。**
