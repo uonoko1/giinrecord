@@ -40,6 +40,7 @@
 | S-10 | 三重県議会の表決 PDF 151 本がすべて収録されている（#867。2026-12-06 時点で 40 本が読めず、/coverage は 4 会期 733 件） | `curl -s https://giinrecord.jp/coverage/ \| sed -e 's/<[^>]*>/\n/g' \| grep -v '^\s*$' \| grep -A6 '^三重県議会$'` の件数が増えること。読めなかった本数そのものは確認手段なし（/coverage に出ていない） | 未 |
 | S-11 | 歴代内閣の大臣・副大臣・政務官が議員ページの「役職」に出る（#1141） | 確認手段なし。どの議員に出るべきかを本番から引けない | 未 |
 | S-12 | 一般選挙より前に在職していた議員の記録が、その時点の名簿で見られる（#997） | 確認手段なし | 未 |
+| S-13 | スマホ幅（375px）でも議員ページの提出法案と賛否の表が読める。件名が折り返しても 1 行に意味の分かる長さ（10 字以上）で出る（#1378 のスクリーンショットで、変更前から 375px では「件名」列が 1 行 3〜5 字に折り返していると分かった。運営者の判断 2026-12-07: 案 B「列を 2 つに絞る」。スマホ幅では提出法案の表を「件名」「付託委員会」の 2 列にし、日付・立場・審議状況・出典は件名セルの下に小さく 1 行で畳む。採決の表は主役が立場なので「案件」「本人」を残す。DOM は PC 幅と同じで CSS で切り替える。ワークオーダーは #1381） | 表そのものはプリレンダーの HTML に無い（既定のタブは「すべて」で、表はタブを押してから描く）ので、議員ページが読み込む CSS に 2 列モードの属性セレクタがあることを見る: `curl -s "https://giinrecord.jp$(curl -s https://giinrecord.jp/members/h_957e477872/ \| grep -o '/assets/member-[^"]*\.css' \| head -1)" \| grep -c 'data-sp-keep'` が 1 以上 | 未（2026-12-07。#1378 の 375px の画像で 件名が 1 行 3〜5 字） |
 
 ### factory が実行する確認コマンド（software-factory 決定 0008・0009）
 
@@ -83,6 +84,22 @@ allowed_paths:
   - package.json
   - pnpm-lock.yaml
   - apps/web/package.json
+```
+
+**S-13** の merge 前項目は browser test 1 本の存在と合格。`apps/web/app/routes/member-table-mobile.browser.test.tsx`（**ファイル名は固定**）は、
+`target-size.browser.test.tsx` と同じく実ブラウザ（Playwright の Chromium）で `member.css` を当てた表を描き、幅 375px で (1) 提出法案の表に見える列見出しが「件名」「付託委員会」の 2 つ、
+採決の表では「案件」「本人」の 2 つ、(2) 件名セルの幅が表の文字 10 字ぶん以上（`font-size` × 10）、(3) 幅 1280px では 6 列すべて見えることを確かめる。jsdom は @media も幅も解かないので使えない。
+2026-12-07 時点では無いので赤。本番項目は表の S-13 の列と同じで、議員ページが読み込む `member-*.css` に 2 列モードの属性 `data-sp-keep` のセレクタがあること
+（2 列モードの印は `<table>` の `data-sp-keep="<残す列>"` 属性。表はプリレンダーの HTML に無いので HTML ではなく CSS を見る）。
+browser test は Chromium が要る（`pnpm --filter web exec playwright install chromium-headless-shell`。system deps は `scripts/ci/playwright-deps.sh` と同じもの）。
+
+```factory S-13
+acceptance:
+  - cd apps/web && pnpm exec vitest run app/routes/member-table-mobile.browser.test.tsx
+acceptance_after_release:
+  - test "$(curl -s "https://giinrecord.jp$(curl -s https://giinrecord.jp/members/h_957e477872/ | grep -o '/assets/member-[^"]*\.css' | head -1)" | grep -c 'data-sp-keep')" -ge 1
+allowed_paths:
+  - apps/web/app/
 ```
 
 ## KPI と、見る場所
