@@ -97,6 +97,9 @@ grep してから起票してください（**今日の 5 件はそこにあり�
 | テスト間でグローバルが漏れて隣のテストを壊す | `apps/web/app/test-tools/global-leak-guard.ts` の `installGlobalLeakGuard`。配線されているかは `apps/web/app/test-tools/global-leak-guard.e2e.test.ts` が別プロセスから見る（#512） |
 | **「残りを列挙する」検査が、残りが 0 になった日に黙る**（空配列は何を filter しても空。#901 は 11 県を広げ終えた瞬間にこうなった） | `packages/etl/test/local-sessions-default.test.ts` の `measured と LOCAL_SOURCES の数`（残りではなく母数を見る。一覧の過不足・重複・綴り間違いも見る）と `packages/etl/test/local-cli-sessions.test.ts` の `見ていない議会がある`（11 議会すべてを CLI 経由で通す。**それまで 7 議会しか通っておらず、奈良・高知・佐賀・秋田は一度も通っていなかった**）。**母数の主張を外すと、検査を恒真にしても 2060 pass / 0 fail で緑になる**（#985 で実測） |
 | `set -o pipefail` + 早期終了する読み手で検査が確率的に偽になる | `deploy/test/pipefail-sigpipe.test.sh`（`set -o pipefail` と早期終了する読み手の組。#527） |
+| 掃除（`trap … EXIT` の `rm`）の終了コードがテスト結果を上書きし、全件緑が赤に・赤が緑に見える | `scripts/ci/test/trap-cleanup.test.sh`（`mkscript` で掃除の行を差し替えて両側を測る。#1244。CI の 33/37 が同じ形だった） |
+| 同じ制約を分担する 2 つの数が別の行・別のファイルに在り、片方だけ動いて矛盾する（timeout と `seq` の上限 #1179、job 数の裸の数値 #1189、PV の日数が 5 か所 #1192。**同じファイル対で 2 度**） | 関係式を導出して assert する。`packages/etl/test/workflow-timeout.test.ts` の `ループ上限 × sleep 秒 ＋ 固定費 ≤ timeout-minutes × 60`、`deploy/test/monitor-health.test.sh` の `t_analytics_widening_the_window_hides_the_39_day_outage`（N を広げる変異 3 → 30 は旧テスト 22 件が全部緑だった）と `t_analytics_days_default_matches_the_docs`（health.sh の既定を docs 2 か所と突き合わせる） |
+| 確認手段の無い仕様の行や、コマンドの無いブロックを「緑」に数える | `.claude/skills/verify/spec-check.sh` の `none`（ブロックに行が無い）は `fail` と同じく exit 1（`[ $fail = 0 ] && [ $none = 0 ]`）。表の散文ではなく ```factory ブロックだけを流す |
 
 ## CI とリポジトリの運用
 
@@ -120,6 +123,8 @@ grep してから起票してください（**今日の 5 件はそこにあり�
 | 測定の作業ゴミが git status に残り、マージ済み worktree が消えず、守りが毎回鳴って本物の取りこぼしと見分けられなくなる | 置き場所は 1 つに決めてある。`apps/web/app/lib/repo-hygiene.test.ts` が check-ignore で両側を測る——`.measure/` が無視されること、および `成果物を黙って捨てない`（名前が似ているだけのものと data/ 配下）が無視されないこと。`scripts/po/worktree-sweep.sh` は `未追跡（?? ）の作業ディレクトリ` だけを守り 1 から外す（#787/#769/#726） |
 | 相手のサーバーから取得したキャッシュを worktree ごと黙って捨て、次に再取得をかける | `scripts/po/worktree-sweep.sh` が消す直前に `取得したものが入っていれば、次に再取得が要ります` と捨てる本数を出す（`.measure/` が無いツリーでは黙る——毎回鳴ると見なくなる）。`scripts/po/test/worktree-sweep.test.sh` が両側を測る（#787。PO が #769 の 32MB を確かめて分かった: 群馬から取得した賛否 PDF 110 本のキャッシュだった） |
 | 本番のコードが「最後のリリース」から外れる | `scripts/ci/released-ref.sh`（`resolve` / `overlay`。#134） |
+| `GITHUB_TOKEN` で読めない監視の受け皿が揃っていない（3 件のうちボードだけ secret を渡す配線が無く、運営者が PAT を置いても何も変わらない。#1212） | `.github/workflows/scrum-monitor.yml` の `SCRUM_BOARD_TOKEN: ${{ secrets.SCRUM_BOARD_TOKEN }}` を `packages/etl/test/workflow-scrum-monitor.test.ts` が固定し、`scripts/po/scrum-monitor.sh` の `board_gh` がボードの GraphQL だけをそのトークンで叩くことを `scripts/po/test/scrum-monitor.test.sh` の `t_mon_board_token_only_for_graphql` が見る |
+| 検証や待ち合わせでプロセスを**名前**で待つ・殺す（`pgrep -f X` が自分の待機ループに当たる——2 回踏んだ。別の worktree の dev server を巻き込む） | `.claude/skills/verify/launch.sh` は応答（`until ready`）で待ち、自分が起こしたプロセスグループだけに `kill -TERM -- "-$pid"` を送る。`.claude/skills/verify/doctor.sh` は port の持ち主を自分のグループと突き合わせる（`の持ち主は自分のグループ`） |
 | スプリント文書が「次に持ち越すもの」を落とし、次の計画がゼロから始まる | `packages/etl/test/sprint-doc-shape.test.ts` の `REQUIRED_SECTIONS` と `FIRST_ENFORCED_SPRINT`。雛形は `docs/sprints/TEMPLATE.md` の `次に持ち越すもの`（#682。3 回中 2 回落とした） |
 
 ### 破壊的な git を見る 2 枚（#1123）
