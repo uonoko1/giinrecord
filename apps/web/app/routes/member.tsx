@@ -911,34 +911,39 @@ function MetaLine({ parts }: { parts: (string | null | undefined)[] }) {
 
 /* ---------- 採決 table ---------- */
 
-function VoteTable({ votes }: { votes: VoteEntry[] }) {
+export function VoteTable({ votes }: { votes: VoteEntry[] }) {
   return (
     <div className="member-table-wrap">
-      <table className="member-table">
+      <table className="member-table" data-sp-keep="title stance">
         <thead>
           <tr>
-            <th scope="col">日付</th>
-            <th scope="col">案件</th>
-            <th scope="col">本人</th>
-            <th scope="col">会派</th>
-            <th scope="col">結果</th>
-            <th scope="col">出典</th>
+            <th scope="col" data-col="date">日付</th>
+            <th scope="col" data-col="title">案件</th>
+            <th scope="col" data-col="stance">本人</th>
+            <th scope="col" data-col="group">会派</th>
+            <th scope="col" data-col="result">結果</th>
+            <th scope="col" data-col="source">出典</th>
           </tr>
         </thead>
         <tbody>
           {votes.map((v) => (
             <tr key={v.rollCallId}>
-              <td className="num">
+              <td className="num" data-col="date">
                 <time dateTime={v.date}>{formatDate(v.date)}</time>
               </td>
-              <td>{v.title}</td>
-              <td>
+              <td data-col="title">
+                {v.title}
+                <FoldLine parts={[formatDate(v.date), v.groupValue ? `会派は${v.groupValue}` : null, v.result]}>
+                  <ExternalLink href={v.sourceUrl}>参院投票結果</ExternalLink>
+                </FoldLine>
+              </td>
+              <td data-col="stance">
                 <Stamp value={v.value} />
                 {v.value === "投票なし" && <span className="member-note">理由は記録されない</span>}
               </td>
-              <td>{v.groupValue ?? "—"}</td>
-              <td>{v.result}</td>
-              <td>
+              <td data-col="group">{v.groupValue ?? "—"}</td>
+              <td data-col="result">{v.result}</td>
+              <td data-col="source">
                 <ExternalLink href={v.sourceUrl}>参院投票結果</ExternalLink>
               </td>
             </tr>
@@ -946,6 +951,19 @@ function VoteTable({ votes }: { votes: VoteEntry[] }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * スマホ幅（2 列モード、#1381 / S-13）で隠した列の中身を、件名の下に 1 行で畳んだもの。
+ * DOM は PC 幅と同じで、PC 幅では CSS で隠す（member.css の `data-sp-keep`）。
+ */
+function FoldLine({ parts, children }: { parts: (string | null | undefined)[]; children: React.ReactNode }) {
+  return (
+    <span className="member-note member-fold">
+      <MetaLine parts={parts} />
+      {children}
+    </span>
   );
 }
 
@@ -1023,36 +1041,41 @@ function ReferralChips({ chips, selected, onSelect }: { chips: string[]; selecte
   );
 }
 
-function BillTable({ bills, view }: { bills: BillEntry[]; view: BillReferralView }) {
+export function BillTable({ bills, view }: { bills: BillEntry[]; view: BillReferralView }) {
   return (
     <div className="member-table-wrap">
-      <table className="member-table">
+      <table className="member-table" data-sp-keep="title referral">
         <thead>
           <tr>
-            <th scope="col">日付</th>
-            <th scope="col">件名</th>
-            <th scope="col">付託委員会</th>
-            <th scope="col">立場</th>
-            <th scope="col">審議状況</th>
-            <th scope="col">出典</th>
+            <th scope="col" data-col="date">日付</th>
+            <th scope="col" data-col="title">件名</th>
+            <th scope="col" data-col="referral">付託委員会</th>
+            <th scope="col" data-col="role">立場</th>
+            <th scope="col" data-col="status">審議状況</th>
+            <th scope="col" data-col="source">出典</th>
           </tr>
         </thead>
         <tbody>
           {bills.map((b) => (
             <tr key={`${b.billId}:${b.role}`}>
-              <td className="num">
+              <td className="num" data-col="date">
                 <time dateTime={b.date}>{formatDate(b.date)}</time>
               </td>
-              <td>{b.title}</td>
-              <td>
+              <td data-col="title">
+                {b.title}
+                <FoldLine parts={[formatDate(b.date), b.role, b.submitterText, b.status]}>
+                  <ExternalLink href={b.sourceUrl}>議案情報</ExternalLink>
+                </FoldLine>
+              </td>
+              <td data-col="referral">
                 <ReferralCell lines={view.linesOf(b)} />
               </td>
-              <td>
+              <td data-col="role">
                 <Stamp value={BILL_STAMP[b.role]} />
                 {b.submitterText && <span className="member-note">{b.submitterText}</span>}
               </td>
-              <td>{b.status ?? "—"}</td>
-              <td>
+              <td data-col="status">{b.status ?? "—"}</td>
+              <td data-col="source">
                 <ExternalLink href={b.sourceUrl}>議案情報</ExternalLink>
               </td>
             </tr>
