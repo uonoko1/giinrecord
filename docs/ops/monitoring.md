@@ -319,6 +319,8 @@ bash scripts/human-tasks.sh --yes --set-board-token
 
   これは secret `SCRUM_BOARD_TOKEN` を置いたうえで、**そのトークンで実際にボードを読めるか**まで確かめる（**置けただけでは成功と言わない**。権限の足りない PAT も secret としては置けてしまう）。確認は**ボードそのものを GraphQL で叩く**——Projects v2 は REST では読めないので、別の API で代用すると「読めるつもりで読めていない」になる。トークンは**出力にもログにも出さない**（長さだけ出す）。
 
+`scrum-monitor.yml` は secret を環境変数 `SCRUM_BOARD_TOKEN` として `scrum-monitor.sh` に渡し、スクリプトは**ボードの GraphQL だけ**をそのトークンで叩く（`board_gh`）。PR の節と Issue への報告は `GITHUB_TOKEN` のまま（`issues: write` が要る）。secret が無い間は空文字で、挙動は今までと同じ。
+
 **PAT を置くまでの間も、監視は動き続ける。** いまはボードの節を「**測れなかった**」と正しく報告しており（`MONITOR-BROKEN board:` / 節 N/M の母数）、**「異常なし」とは言っていない**。**この振る舞いを壊さないこと**——「0 件」と「測れなかった」は別である（#1056 / #757）。**置くと節の母数が増え、ボードの節が測れるようになる。**
 
 ## 初回セットアップ
