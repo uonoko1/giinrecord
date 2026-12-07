@@ -294,6 +294,18 @@ export function buildDataset(
     if (c.entry.kind === "speech") speechesOf.set(c.memberId, [...(speechesOf.get(c.memberId) ?? []), c.entry]);
     else timeline.push(c.entry);
   }
+  // 付託の記録（#1377 / S-01）。bill 行は 参法（参院 meisai）・衆院 経過ページ・引き継ぎ行の 3 つから来るが、
+  // **付託は議案の事実なので、どれも billId で Bill（data/bills）を引いて写す。** 引き継ぎ行に前回の referral が
+  // 残っていても、今の Bill の値で置き換える（無ければ外す）。欄が 1 つも無い議案には付けない（無い記録を在るように見せない）。
+  const referralOf = new Map(shugiinBills.flatMap((b) => (b.referral ? [[b.id, b.referral] as const] : [])));
+  for (const timeline of timelines.values()) {
+    timeline.forEach((e, i) => {
+      if (e.kind !== "bill") return;
+      const { referral: _previous, ...rest } = e;
+      const referral = referralOf.get(e.billId);
+      timeline[i] = referral ? { ...rest, referral } : rest;
+    });
+  }
   // assemblyId（#156）は国会の名簿パーサが付けないので集約で補う（toSummary も同じ assemblyIdOf）。index と detail で同じ値（validateDataset が一致を検査する）。
   const details = members.map((m): MemberDetail => ({ ...m, assemblyId: assemblyIdOf(m), timeline: [...timelines.get(m.id)!].sort(byDateDesc) }));
   // 発言のある議員だけ（#242）。並びは timeline と同じ（日付降順 → speechId の降順）。members の順で決定的にする。
