@@ -19,9 +19,11 @@ packages/etl/.cache/
 # Tests: apps/web/app/lib/repo-hygiene.test.ts
 .measure/
 # .claude/settings.local.json には共用 VPS の同居サイト名（deny ルール）が入るので追跡しない。
-# agents/（スクラムの役割定義）は共有する。README を除く .claude/ 直下と worktrees/ は無視。
+# agents/（スクラムの役割定義）と skills/（verify。software-factory の runner と人が同じ手順で確かめる）は共有する。
+# README を除く .claude/ 直下と worktrees/ は無視。
 .claude/*
 !.claude/agents/
+!.claude/skills/
 # React Router の生成型（ビルドのたびに書き換わる）
 apps/web/.react-router/
 .playwright-mcp/
