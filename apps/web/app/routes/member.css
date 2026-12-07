@@ -110,6 +110,20 @@
 .member-table th, .member-table td { padding: 10px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .member-table th { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); font-weight: 400; }
 .member-note { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+/* スマホ幅の 2 列モード（#1381 / S-13）。6 列のままだと 375px で件名が 1 行 3〜5 字に折り返す。
+   `data-sp-keep` に書いた列だけを残し、残りの列の中身は件名の下の .member-fold に 1 行で畳む。
+   DOM は PC 幅と同じで、PC 幅では畳んだ行を隠す。列を残す名前を増やすときは下の keep の並びにも足す */
+.member-table .member-fold { display: none; }
+@media (max-width: 479px) {
+  .member-table[data-sp-keep] :is(th, td) { display: none; }
+  .member-table[data-sp-keep~="title"] [data-col="title"],
+  .member-table[data-sp-keep~="referral"] [data-col="referral"],
+  .member-table[data-sp-keep~="stance"] [data-col="stance"] { display: table-cell; }
+  .member-table[data-sp-keep] .member-fold { display: block; }
+  /* 付託委員会の列は幅を決める。決めないと件名の長さに押されて 3 字幅になり「国土交/通」と割れる。
+     6em は院の前置きを含む「衆・経済産業」が 1 行に入る幅 */
+  .member-table[data-sp-keep] [data-col="referral"] { width: 6em; }
+}
 
 /* 出典 */
 .member-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }

@@ -39,7 +39,8 @@ async function openBillTab(detail: MemberDetail) {
 }
 
 const rowOf = (title: string) => screen.getByText(title).closest("tr")!;
-const titles = () => screen.queryAllByText(/^議案 /).map((e) => e.textContent);
+// 件名セルには畳んだ 1 行（スマホ幅用、#1381）も入るので、セル自身の文字（件名）だけを読む
+const titles = () => screen.queryAllByText(/^議案 /).map((e) => e.firstChild?.textContent);
 const chipGroup = () => screen.getByRole("group", { name: "付託委員会で絞り込む" });
 
 describe("MemberPage 提出法案の付託委員会（#1377）", () => {
