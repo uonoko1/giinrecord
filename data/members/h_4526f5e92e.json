@@ -1005,6 +1005,15 @@
    "billId": "221-衆法-5",
    "date": "2026-03-12",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "災害対策及び東日本大震災復興特別",
+     "date": "2026-03-30"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1F66.htm",

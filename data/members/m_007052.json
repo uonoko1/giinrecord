@@ -416,6 +416,12 @@
    "billId": "221-参法-11",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "農林水産",
+     "date": "2026-07-07"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/meisai/m221100221011.htm",

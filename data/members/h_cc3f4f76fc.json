@@ -176,6 +176,16 @@
    "billId": "221-衆法-11",
    "date": "2026-06-05",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "憲法審査会",
+     "date": "2026-06-23"
+    },
+    "shugiin": {
+     "committee": "憲法審査会",
+     "date": "2026-06-10"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE28DE.htm",

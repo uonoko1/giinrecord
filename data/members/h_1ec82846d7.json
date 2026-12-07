@@ -79,6 +79,16 @@
    "billId": "221-衆法-26",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-07-09"
+    },
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-06-25"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2AAA.htm",

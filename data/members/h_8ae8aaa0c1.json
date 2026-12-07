@@ -59,6 +59,12 @@
    "billId": "221-衆法-28",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-06-26"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2AE2.htm",
@@ -70,6 +76,16 @@
    "billId": "221-衆法-27",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "沖縄・北方問題及び地方に関する特別",
+     "date": "2026-07-21"
+    },
+    "shugiin": {
+     "committee": "地域活性化・こども政策・デジタル社会形成に関する特別",
+     "date": "2026-06-26"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2ACE.htm",
@@ -81,6 +97,16 @@
    "billId": "221-衆法-26",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-07-09"
+    },
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-06-25"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2AAA.htm",
@@ -157,6 +183,16 @@
    "billId": "221-衆法-18",
    "date": "2026-06-16",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "内閣",
+     "date": "2026-07-07"
+    },
+    "shugiin": {
+     "committee": "内閣",
+     "date": "2026-06-23"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29A2.htm",
@@ -207,6 +243,12 @@
    "billId": "221-衆法-12",
    "date": "2026-06-10",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2026-06-12"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE290A.htm",
