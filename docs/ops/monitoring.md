@@ -277,28 +277,9 @@ bash scripts/human-tasks.sh --yes --set-security-alerts-token
 
 **PAT を置くまでの間も、ワークフローを消さないこと。** 「読めない」ことを検出して別の Issue で報告する状態のほうが、**何も見ていない状態より良い**。
 
-#### アラートの Issue が開いたときにやること
+#### GitHub App でも読める（2 件とも。PAT の代わり）
 
-1. Issue 本文の `https://github.com/<owner>/<repo>/security` を開く（**push 権限が要る**）。**中身は Issue には書かれていない。**
-2. secret scanning なら: **まず鍵を失効させる**（リポジトリから消すだけでは、履歴に残るし既に漏れている）。そのうえでリポジトリ側の発生源を消す（#785 の徳島のフィクスチャがこの形）。
-3. Dependabot なら: Dependabot が出している PR を取り込む。取り込めない事情があるなら `scripts/ci/audit-ignore.txt` に**期限と理由を付けて**書く（`scripts/ci/audit.sh`）。
-4. アラートが 0 件になれば、**次の実行で Issue は自動で閉じる**。手で閉じなくてよい。
-
-### スクラムボード（Projects v2）（`.github/workflows/scrum-monitor.yml`）
-
-**スクラムの監視のうち、ボードの節が `GITHUB_TOKEN` では測れない**（#1212 / #1203）。
-
-**`GITHUB_TOKEN` で読めない監視は 3 件あり、原因はすべて同じである。** **手順も同じ形にしてある**——違う形にすると取り違える:
-
-| 鳴る Issue | 読めないもの | secret | 要る権限 |
-|---|---|---|---|
-| `[monitor] repo: main の保護設定を読めない`（#547） | `main` の保護設定 | `BRANCH_PROTECTION_TOKEN` | **Repository** permissions: `Administration: Read-only` |
-| `[monitor] repo: security アラートを読めない`（#821） | secret scanning / Dependabot | `SECURITY_ALERTS_TOKEN` | **Repository** permissions: `Secret scanning alerts` / `Dependabot alerts` を `Read-only` |
-| `[monitor] scrum: 監視が測れていない`（#1203） | **Projects v2（ボード）** | **`SCRUM_BOARD_TOKEN`** | **Account** permissions: `Projects: Read-only` |
-
-#### GitHub App でも読める（上の 2 件。PAT の代わり）
-
-**上の 2 件は、PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
+**この 2 件（`main` の保護設定と security アラート）は、PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
 `Administration` / `Secret scanning alerts` / `Dependabot alerts` は**どれも repository permission** なので、
 App の installation token の権限に在る。**置くのは 2 つだけ**で、**ブラウザで PAT を作る作業が 2 本消える**:
 
@@ -319,38 +300,20 @@ App の登録と、この 2 つの置き方は **software-factory の `provision
 - **どちらも無い**: `GITHUB_TOKEN` に落ち、**今までどおり「読めない」Issue が開き続ける**。
   **「0 件」とは言わない**（#757 / #1056 の母数）
 
-**3 件目（ボード）は App でも読めないので、`SCRUM_BOARD_TOKEN` の PAT 1 本はそのまま残る**（理由は次の段落と同じで、
-**GitHub App の permission にも user の Projects は無い**。REST にも `/users/{u}/projectsV2` の endpoint が無く、
-org 所有の `/orgs/{org}/projectsV2` だけ。uonoko1 のボードはユーザー所有）。
+#### アラートの Issue が開いたときにやること
 
-**3 件目だけ `Account permissions` である。** Projects v2 は**リポジトリの資源ではなく user/org の資源**なので、`Repository permissions` をいくら付けても読めない。
+1. Issue 本文の `https://github.com/<owner>/<repo>/security` を開く（**push 権限が要る**）。**中身は Issue には書かれていない。**
+2. secret scanning なら: **まず鍵を失効させる**（リポジトリから消すだけでは、履歴に残るし既に漏れている）。そのうえでリポジトリ側の発生源を消す（#785 の徳島のフィクスチャがこの形）。
+3. Dependabot なら: Dependabot が出している PR を取り込む。取り込めない事情があるなら `scripts/ci/audit-ignore.txt` に**期限と理由を付けて**書く（`scripts/ci/audit.sh`）。
+4. アラートが 0 件になれば、**次の実行で Issue は自動で閉じる**。手で閉じなくてよい。
 
-**`permissions:` に `projects:` と書くのは誤り。** そんなキーは存在せず、書くと **#540 と同じく workflow が構文として拒否されて検査ごと動かなくなる**（受け付けるスコープの全部は上の security アラートの節に列挙してある。`repository-projects` は**クラシックの Projects** 用で、Projects v2 には効かない）。**PAT しか手が無い。**
+### スクラムボード（Projects v2）
 
-#### **PAT が要る（人間の作業）**
-
-作り方（**上の 2 件とまったく同じ流儀**）:
-
-1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
-2. **Resource owner**: ボードを持っているアカウント
-3. **Account permissions**（**Repository permissions ではない**）: `Projects: Read-only` **だけ**（それ以外は No access。**書き込みを与えない**——監視は読むだけである）
-4. 有効期限を設定し、期限を `docs/ops/board.md` に控える
-5. **置くのはスクリプトでできる**（ブラウザが要るのは上の 1〜4 だけ）:
-
-```
-bash scripts/human-tasks.sh --yes --set-board-token
-# ↑ を打ってから、**トークンを貼って Enter**
-```
-
-  **トークンは引数では渡せない**（`--board-token <PAT>` は usage で弾かれる）。シェルの履歴と `ps` に残るため。受け取り口は**標準入力か環境変数 `SCRUM_BOARD_TOKEN` の 2 つだけ**（`BRANCH_PROTECTION_TOKEN` / `SECURITY_ALERTS_TOKEN` と同じ流儀。#790 / #786 / #1212）。
-
-  **3 つの PAT は別物なので、同時には指定できない**（`--set-token` / `--set-security-alerts-token` / `--set-board-token` を 2 つ以上並べると usage で弾かれる）。**1 回の実行で読める標準入力は 1 本**なので、どの secret に入るかが決められないためである。**複数置くなら回を分けて打つ。**
-
-  これは secret `SCRUM_BOARD_TOKEN` を置いたうえで、**そのトークンで実際にボードを読めるか**まで確かめる（**置けただけでは成功と言わない**。権限の足りない PAT も secret としては置けてしまう）。確認は**ボードそのものを GraphQL で叩く**——Projects v2 は REST では読めないので、別の API で代用すると「読めるつもりで読めていない」になる。トークンは**出力にもログにも出さない**（長さだけ出す）。
-
-`scrum-monitor.yml` は secret を環境変数 `SCRUM_BOARD_TOKEN` として `scrum-monitor.sh` に渡し、スクリプトは**ボードの GraphQL だけ**をそのトークンで叩く（`board_gh`）。PR の節と Issue への報告は `GITHUB_TOKEN` のまま（`issues: write` が要る）。secret が無い間は空文字で、挙動は今までと同じ。
-
-**PAT を置くまでの間も、監視は動き続ける。** いまはボードの節を「**測れなかった**」と正しく報告しており（`MONITOR-BROKEN board:` / 節 N/M の母数）、**「異常なし」とは言っていない**。**この振る舞いを壊さないこと**——「0 件」と「測れなかった」は別である（#1056 / #757）。**置くと節の母数が増え、ボードの節が測れるようになる。**
+**2026-12-08 に監視そのものを止めた**（運営者の決定）。`scrum-monitor.yml` と
+`scripts/po/scrum-monitor.sh` 一式、および `SCRUM_BOARD_TOKEN` の配線を外した。
+**factory はボードを使わない**ので、ボードが止まっているかを測る意味が無い。
+**`SCRUM_BOARD_TOKEN` の PAT は作らない**（software-factory の決定 0013 と handoff 手順 9）。
+ボードを書く道具（`scripts/po/board-set.sh` / `board-audit.sh`）は残してある。
 
 ## 初回セットアップ
 

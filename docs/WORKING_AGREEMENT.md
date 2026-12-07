@@ -2774,7 +2774,8 @@ RESULT dependabot/alerts:      NOT READABLE  HTTP 403 Resource not accessible
 **3 件とも「`GITHUB_TOKEN` では読めず、`permissions:` では直せず、PAT しか手が無い」である。**
 **PO は 3 件目を新しい判断として扱い、別の方針（母数から外す）を推した。揃っていなかった。**
 
-**なぜ気づけなかったか**: `scrum-monitor.sh:407` が **`2>/dev/null` で `gh` のエラー文を捨てていた**。
+**なぜ気づけなかったか**: 当時の `scrum-monitor.sh:407` が **`2>/dev/null` で `gh` のエラー文を捨てていた**
+（**その監視は 2026-12-08 に運営者の決定で止めた**。教訓は残る）。
 残る文は「GraphQL が返りませんでした」**だけで、原因を含まない**。
 **読んだ人は推測するしかなく、推測を外した**（#1210 で塞ぐ）。
 
