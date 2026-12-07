@@ -296,11 +296,22 @@ describe("MemberPage 提出法案タブ", () => {
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(3);
     expect(within(rows[1]).getByLabelText("提出")).toBeInTheDocument();
-    expect(within(rows[1]).getByText(/藤川政人君 外3名/)).toBeInTheDocument();
+    // 件名セルには畳んだ 1 行（下の it）にも同じ原文が入るので、立場の列（4 列目）で見る
+    expect(within(within(rows[1]).getAllByRole("cell")[3]).getByText(/藤川政人君 外3名/)).toBeInTheDocument();
     expect(within(rows[1]).getByText("審査未了")).toBeInTheDocument();
     expect(within(rows[2]).getByLabelText("賛同")).toBeInTheDocument();
     expect(within(rows[2]).getByText("—")).toBeInTheDocument();
     expect(screen.queryByLabelText("発言")).not.toBeInTheDocument();
+  });
+  it("件名セルに、スマホ幅で隠す列（日付・立場・審議状況・出典）を 1 行に畳んだものがある（#1381。見せ分けは CSS）", async () => {
+    renderPage();
+    await userEvent.click(screen.getByRole("tab", { name: /^提出法案/ }));
+    const [, first, second] = within(screen.getByRole("table")).getAllByRole("row");
+    const fold = (row: HTMLElement) => within(row).getAllByRole("cell")[1]!.querySelector(".member-fold")!;
+    expect(fold(first!)).toHaveTextContent("2025.03.14 ・ 提出者 ・ 藤川政人君 外3名 ・ 審査未了 ・ 議案情報");
+    expect(within(fold(first!) as HTMLElement).getByRole("link", { name: "議案情報" })).toHaveAttribute("href", expect.stringMatching(/kousei\/gian\/217\/meisai\//));
+    // 審議状況の無い行は「—」を畳まない（「すべて」タブの行と同じく、無い事実は並べない）
+    expect(fold(second!)).toHaveTextContent("2025.02.20 ・ 賛成者 ・ 議案情報");
   });
 });
 
@@ -349,6 +360,14 @@ describe("MemberPage 採決タブ", () => {
     ]);
     expect(within(table).getAllByRole("row")).toHaveLength(3);
     expect(screen.queryByLabelText("発言")).not.toBeInTheDocument();
+  });
+  it("案件セルに、スマホ幅で隠す列（日付・会派・結果・出典）を 1 行に畳んだものがある（#1381。見せ分けは CSS）", async () => {
+    renderPage();
+    await userEvent.click(screen.getByRole("tab", { name: /^採決/ }));
+    const [, first] = within(screen.getByRole("table")).getAllByRole("row");
+    const fold = within(first!).getAllByRole("cell")[1]!.querySelector(".member-fold")!;
+    expect(fold).toHaveTextContent("2025.03.28 ・ 会派は賛成 ・ 可決 ・ 参院投票結果");
+    expect(within(fold as HTMLElement).getByRole("link", { name: "参院投票結果" })).toHaveAttribute("href", "https://www.sangiin.go.jp/japanese/joho1/kousei/vote/217/217-0328-v001.htm");
   });
 });
 
