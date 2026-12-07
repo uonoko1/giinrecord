@@ -238,8 +238,14 @@ fi
 # 見えなくなる。同じ形で secret scanning の検出を 21 日見落とした——#785 / #786）。
 #
 # **ワークフロー側の変更は要らない。** `.github/workflows/branch-protection.yml` は既に
-# `${{ secrets.BRANCH_PROTECTION_TOKEN || secrets.GITHUB_TOKEN }}` を使っており、
+# `${{ steps.app.outputs.token || secrets.BRANCH_PROTECTION_TOKEN || secrets.GITHUB_TOKEN }}` を使っており、
 # **secret を置いた次の実行から自動でそちらを使う。**
+#
+# **この PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
+# 式の先頭の `steps.app.outputs.token` がその経路。**App を置くならこのスクリプトの PAT の作業は要らない**
+# （置くのは variable `FACTORY_APP_ID` と secret `FACTORY_APP_PRIVATE_KEY` の 2 つだけ。
+# 手順は docs/ops/monitoring.md「GitHub App でも読める」）。**このスクリプトは PAT の経路のまま変えない**
+# ——App を置かない運営でも動く必要があるため。
 BP_SECRET=BRANCH_PROTECTION_TOKEN
 BP_WORKFLOW=branch-protection.yml
 BP_REPO=uonoko1/giinrecord
