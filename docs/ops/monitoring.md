@@ -271,7 +271,9 @@ bash scripts/human-tasks.sh --yes --set-security-alerts-token
 
   これは secret `SECURITY_ALERTS_TOKEN` を置いたうえで、**そのトークンで実際に 2 つのフィードを読めるか**まで確かめる（**置けただけでは成功と言わない**。権限の足りない PAT も secret としては置けてしまうため）。トークンは**出力にもログにも出さない**（長さだけ出す）。
 
-**ワークフロー側の変更は要らない。** `security-alerts.yml` は `${{ secrets.SECURITY_ALERTS_TOKEN || secrets.GITHUB_TOKEN }}` を使っており、secret を置いた次の実行から自動的にそちらを使う。**置くまでは `GITHUB_TOKEN` に落ちて exit 2（読めない）を報告し続ける。**
+**ワークフロー側の変更は要らない。** `security-alerts.yml` は `${{ steps.app.outputs.token || secrets.SECURITY_ALERTS_TOKEN || secrets.GITHUB_TOKEN }}` を使っており、secret を置いた次の実行から自動的にそちらを使う。**置くまでは `GITHUB_TOKEN` に落ちて exit 2（読めない）を報告し続ける。**
+
+**`steps.app.outputs.token` が先頭に在るのは GitHub App の経路**（下の「GitHub App でも読める」）。**PAT だけを置く運営はこれまでと同じ**で、App を置いていなければ step ごと飛んで空になり、`SECURITY_ALERTS_TOKEN` に落ちる。**App を置くなら PAT は作らなくてよい。**
 
 **PAT を置くまでの間も、ワークフローを消さないこと。** 「読めない」ことを検出して別の Issue で報告する状態のほうが、**何も見ていない状態より良い**。
 
@@ -294,7 +296,9 @@ bash scripts/human-tasks.sh --yes --set-security-alerts-token
 | `[monitor] repo: security アラートを読めない`（#821） | secret scanning / Dependabot | `SECURITY_ALERTS_TOKEN` | **Repository** permissions: `Secret scanning alerts` / `Dependabot alerts` を `Read-only` |
 | `[monitor] scrum: 監視が測れていない`（#1203） | **Projects v2（ボード）** | **`SCRUM_BOARD_TOKEN`** | **Account** permissions: `Projects: Read-only` |
 
-**このうち上の 2 件は、PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
+#### GitHub App でも読める（上の 2 件。PAT の代わり）
+
+**上の 2 件は、PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
 `Administration` / `Secret scanning alerts` / `Dependabot alerts` は**どれも repository permission** なので、
 App の installation token の権限に在る。**置くのは 2 つだけ**で、**ブラウザで PAT を作る作業が 2 本消える**:
 
