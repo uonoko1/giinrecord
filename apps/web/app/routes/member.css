@@ -113,3 +113,12 @@
 
 /* 出典 */
 .member-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+
+/* 付託委員会のチップ（#1377 / S-01）。絞り込みの切り替え。地は敷かず（紙のまま）、押している間は brass の枠と文字。
+   文字 13px に上下 6px で 25px（Issue 413、WCAG 2.5.8 の 24px）。件数は出さない（評価に読まれる） */
+.member-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px 20px 0; }
+.member-chips__label { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+.member-chip { font: inherit; font-size: 13px; line-height: 1; padding: 6px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+.member-chip[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); font-weight: 700; }
+.member-chip:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.member-referral { display: block; }
