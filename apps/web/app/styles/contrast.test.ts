@@ -206,6 +206,23 @@ function onlyRedefinesRootTokens(rule: CSSStyleRule): boolean {
 }
 
 /**
+ * `@media` の中で**通す宣言の名前**（#1381 / S-13: 議員ページの表のスマホ幅の 2 列モード）。
+ *
+ * `display` は箱を出す／隠すだけ、`width` は箱の幅を決めるだけで、**どの箱が地を敷くかを変えない**——
+ * `backgroundTokenOf` は DOM の祖先を遡って地を解くので、この 2 つの値に関わらず同じ答えになる。
+ * だから「`@media` の中の規則が**全部この 2 つだけ**」なら、この検査が見ていない領域に地は入らない。
+ * 宣言は名前で列挙して見るので、`background` などが 1 つでも混ざれば通さない（中身が入れ替わったら落とす。#499）。
+ * どのファイルでも同じに扱う（`tokens.css` 向けの緩めとは別）。
+ */
+const LAYOUT_ONLY_PROPERTIES: ReadonlySet<string> = new Set(["display", "width"]);
+function onlyLayout(rule: CSSStyleRule): boolean {
+  const names = Array.from(rule.style as Iterable<string>);
+  if (names.length === 0) return false; // 空の規則を「無害」と数えない
+  // `display: contents` は箱ごと消して地を敷かなくなる（`backgroundTokenOf` の答えが実 UI とずれる）ので通さない
+  return names.every((name) => LAYOUT_ONLY_PROPERTIES.has(name)) && rule.style.display !== "contents";
+}
+
+/**
  * その CSS の中で、**この検査が読めない規則**を全部集めて名前で返す（空なら全部読めた）。
  *
  * `cssText` を繋いで正規表現で見ない（#465 → #470 の罠）。**CSSOM のオブジェクトを歩く**。
@@ -230,10 +247,13 @@ function unreadableRules(css: string, allowRootTokenAtRules: boolean): string[] 
       for (const rule of Array.from(rules)) {
         const kind = rule.constructor.name;
         if (UNDERSTOOD_RULE_TYPES.has(kind)) continue;
-        if (allowRootTokenAtRules && kind === "CSSMediaRule") {
-          const inner = (rule as CSSMediaRule).cssRules;
-          // 中身が「:root にカスタムプロパティだけ」なら、地の話に影響しないので通す
-          if (inner.length > 0 && Array.from(inner).every((r) => r.constructor.name === "CSSStyleRule" && onlyRedefinesRootTokens(r as CSSStyleRule))) continue;
+        if (kind === "CSSMediaRule") {
+          const inner = Array.from((rule as CSSMediaRule).cssRules);
+          // 中身が「:root にカスタムプロパティだけ」（tokens.css のみ）か「display と width だけ」なら、地の話に影響しないので通す
+          const harmless = (r: CSSRule) =>
+            r.constructor.name === "CSSStyleRule" &&
+            ((allowRootTokenAtRules && onlyRedefinesRootTokens(r as CSSStyleRule)) || onlyLayout(r as CSSStyleRule));
+          if (inner.length > 0 && inner.every(harmless)) continue;
         }
         unreadable.push(`${kind}: ${firstLine(rule)}`);
         if ("cssRules" in rule) walk((rule as CSSGroupingRule).cssRules);
@@ -824,6 +844,21 @@ describe("文字色として使うトークンは全部 AA（4.5:1）を満た�
     }
     // 逆に、カスタムプロパティだけなら通る（通すこともテストする。#484）
     expect(unreadableRules(`@media (prefers-color-scheme: dark) { ${selector} { --paper: #111; } }`, true)).toEqual([]);
+  });
+
+  it("KILL C: display と width だけの @media は通し、地を敷く宣言が 1 つでも混ざれば通さない（#1381）", () => {
+    // 議員ページの表の 2 列モード（member.css）と同じ形。通すこともテストする（#484）
+    const displayOnly = '@media (max-width: 479px) { .member-table[data-sp-keep] td { display: none; } .member-table .member-fold { display: block; } .member-table [data-col="referral"] { width: 6em; } }';
+    expect(unreadableRules(displayOnly, false)).toEqual([]);
+    for (const decl of ["display: none; background: var(--paper);", "background: var(--paper);", "color: red;", "display: block; box-shadow: 0 0 0 4px red;", "display: contents;"]) {
+      const css = `@media (max-width: 479px) { .member-tab { ${decl} } }`;
+      expect(unreadableRules(css, false).join(" "), decl).toContain("CSSMediaRule");
+    }
+    // 1 つの規則は display だけでも、隣の規則が地を敷けば通さない
+    expect(unreadableRules("@media (max-width: 479px) { .a { display: none; } .member-tab { background: var(--paper); } }", false).join(" ")).toContain("CSSMediaRule");
+    // 空の規則を「無害」と数えない
+    expect(unreadableRules("@media (max-width: 479px) { .a { } }", false).join(" ")).toContain("CSSMediaRule");
+    expect([...LAYOUT_ONLY_PROPERTIES].sort()).toEqual(["display", "width"]);
   });
 
   /**
