@@ -159,3 +159,21 @@ test("#1110 schedule が在り、monitor.yml の 10 分刻みとぶつけてい�
   // 10 分ごとであること（#1099 の実測の間隔）は保ちたい
   assert.match(cron[1], /^3,13,23,33,43,53\b/, `10 分ごとの刻みが変わった: ${cron[1]}`);
 });
+
+/**
+ * #1212: ボード（Projects v2）は GITHUB_TOKEN で読めず、`permissions:` に書けるキーも無い（#540 の型）。
+ * 受け皿（human-tasks.sh --set-board-token、docs の手順）は #1239 で入ったが、**ワークフローが secret を渡していなかった**。
+ * 運営者が secret を置いても何も変わらない形だったので、ここで固定する:
+ * - 監視の step が `SCRUM_BOARD_TOKEN: ${{ secrets.SCRUM_BOARD_TOKEN }}` を環境に渡す
+ * - `GH_TOKEN` は `secrets.GITHUB_TOKEN` のまま（Issue への報告に issues: write が要る。ボードの PAT には無い）
+ * - 後段（入口が死んだら Issue）はボードの PAT を使わない
+ */
+test("#1212 監視の step はボード用の secret を SCRUM_BOARD_TOKEN として渡し、GH_TOKEN は差し替えない", () => {
+  const watch = ALL.find((s) => /bash scripts\/po\/scrum-monitor-report\.sh/.test(s));
+  assert.ok(watch, "監視を走らせる step が無い");
+  assert.match(watch, /^\s*SCRUM_BOARD_TOKEN:\s*\$\{\{\s*secrets\.SCRUM_BOARD_TOKEN\s*\}\}\s*$/m, `SCRUM_BOARD_TOKEN が環境に無い。運営者が secret を置いても読めない:\n${watch}`);
+  assert.match(watch, /^\s*GH_TOKEN:\s*\$\{\{\s*secrets\.GITHUB_TOKEN\s*\}\}\s*$/m, `GH_TOKEN が GITHUB_TOKEN でない。Issue への報告が書けなくなる:\n${watch}`);
+  const guard = ALL.find((s) => /always\(\)/.test(s));
+  assert.ok(guard, "後段の step が無い");
+  assert.ok(!/SCRUM_BOARD_TOKEN/.test(guard), `後段がボードの PAT を参照している（Issue を書くのは GITHUB_TOKEN）:\n${guard}`);
+});

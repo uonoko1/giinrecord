@@ -1620,3 +1620,49 @@ EOF
   assert_contains "$ERR" "STALE_MINUTES" "何が悪いかを言う"
 }
 test_case "monitor: STALE_MINUTES が数でなければ落ちる（全件鳴らさない）" t_mon_rejects_bad_threshold
+
+# ---- #1212 ボードのトークン --------------------------------------------------------------------
+# ボードの GraphQL だけ SCRUM_BOARD_TOKEN で叩き、PR の節（と Issue への報告）は元の GH_TOKEN のまま。
+# ハンドラは呼ばれたときの GH_TOKEN を記録する（fake gh は環境をそのまま継ぐ）。
+t_mon_board_token_only_for_graphql() {
+  local h; h=$(handler <<EOF
+handle() {
+  case "\$*" in
+    "pr list --repo "*) echo "\${GH_TOKEN:-unset}" > "\$FAKE_GH_LOG.pr-token"; echo '[{"number":11,"headRefOid":"sha11","isDraft":false}]' ;;
+    "api repos/"*"/commits/sha11/check-runs --paginate")
+      echo '$(cr_page 3 check:success gitleaks:success audit:success)' ;;
+    "api graphql"*) echo "\${GH_TOKEN:-unset}" > "\$FAKE_GH_LOG.board-token"; echo '$(board_page 20:OPEN:Ready:2026-09-29T20:00:00Z)' ;;
+    *) echo "unexpected: \$*" >&2; exit 99 ;;
+  esac
+}
+git_handle() { :; }
+EOF
+)
+  GH_TOKEN=ambient-token SCRUM_BOARD_TOKEN=board-only-token MONITOR_SKIP_LOCAL=1 MONITOR_NOW=1790712000 run_script "$h" scrum-monitor.sh
+  assert_eq 0 "$STATUS" "全部緑なら exit 0: $ERR"
+  assert_eq "board-only-token" "$(cat "$TMP/gh.log.board-token")" "ボードの GraphQL は SCRUM_BOARD_TOKEN で叩く"
+  assert_eq "ambient-token" "$(cat "$TMP/gh.log.pr-token")" "PR の節は元の GH_TOKEN のまま（差し替えると Issue への報告が書けなくなる）"
+  assert_not_contains "$ERR$OUT" "board-only-token" "トークンの値を出力に出さない"
+}
+test_case "monitor: SCRUM_BOARD_TOKEN が在ればボードの GraphQL だけそれで叩く（#1212）" t_mon_board_token_only_for_graphql
+
+t_mon_board_token_absent_uses_gh_token() {
+  local h; h=$(handler <<EOF
+handle() {
+  case "\$*" in
+    "pr list --repo "*) echo '[{"number":11,"headRefOid":"sha11","isDraft":false}]' ;;
+    "api repos/"*"/commits/sha11/check-runs --paginate")
+      echo '$(cr_page 3 check:success gitleaks:success audit:success)' ;;
+    "api graphql"*) echo "\${GH_TOKEN:-unset}" > "\$FAKE_GH_LOG.board-token"; echo '$(board_page 20:OPEN:Ready:2026-09-29T20:00:00Z)' ;;
+    *) echo "unexpected: \$*" >&2; exit 99 ;;
+  esac
+}
+git_handle() { :; }
+EOF
+)
+  # secret が無い CI では空文字で渡ってくる（${{ secrets.X }} の未設定は空）。空は「無い」として扱う
+  GH_TOKEN=ambient-token SCRUM_BOARD_TOKEN="" MONITOR_SKIP_LOCAL=1 MONITOR_NOW=1790712000 run_script "$h" scrum-monitor.sh
+  assert_eq 0 "$STATUS" "exit 0: $ERR"
+  assert_eq "ambient-token" "$(cat "$TMP/gh.log.board-token")" "SCRUM_BOARD_TOKEN が空なら今までどおり GH_TOKEN で叩く"
+}
+test_case "monitor: SCRUM_BOARD_TOKEN が無い（空）なら今までどおり GH_TOKEN でボードを叩く（#1212）" t_mon_board_token_absent_uses_gh_token

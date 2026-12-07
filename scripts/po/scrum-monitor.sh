@@ -623,6 +623,14 @@ issue_number_from_branch() {
   printf '%s\n' "$1" | sed -nE 's|^([a-z]+/)?([0-9]+)-.*$|\2|p'
 }
 
+# #1212: ボード（Projects v2）だけは GITHUB_TOKEN では読めない（権限のキーが存在しない。docs/ops/monitoring.md「スクラムボード」）。
+# SCRUM_BOARD_TOKEN（Account permissions: Projects Read-only の fine-grained PAT）が環境に在れば、**ボードの問い合わせだけ**その
+# トークンで叩く。PR の節と Issue への報告は今までどおりの GH_TOKEN（issues: write が要る。ボードの PAT には無い）。
+# 無ければ今までどおり GH_TOKEN で叩き、読めなければ「測れなかった」と報告する（在る前提にして落ちない）。
+board_gh() {
+  if [ -n "${SCRUM_BOARD_TOKEN:-}" ]; then GH_TOKEN="$SCRUM_BOARD_TOKEN" gh "$@"; else gh "$@"; fi
+}
+
 board_section() {
   local page cursor="" has_next next_cursor first_line
   # **`gh` の stderr を捨てずに受ける器**（#1210）。`mktemp` は失敗しうるので `||` で落とす。
@@ -665,7 +673,7 @@ board_section() {
   local num state updated status want_total=""
   while :; do
     # **ページングを打ち切らない**（打ち切ると「載っていない」の誤検出になる。board-audit.sh と同じ）
-    if ! page=$(gh api graphql -f query="$Q" -F project="$PROJECT_ID" -F cursor="$cursor" \
+    if ! page=$(board_gh api graphql -f query="$Q" -F project="$PROJECT_ID" -F cursor="$cursor" \
         --jq '[(.data.node.items.pageInfo.hasNextPage|tostring), (.data.node.items.pageInfo.endCursor // "-"),
                ((.data.node.items.totalCount // "-")|tostring)],
               (.data.node.items.nodes[] | select(.content.number != null)

@@ -75,6 +75,10 @@ jobs:
         id: watch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # #1212: ボードの節だけ fine-grained PAT で読む（Projects v2 は GITHUB_TOKEN の射程外。`permissions:` に書けるキーが無い）。
+          # secret が無ければ空文字 → scrum-monitor.sh は GH_TOKEN で叩いて「測れなかった」と報告する（今までどおり）。
+          # GH_TOKEN は差し替えない: Issue への報告に issues: write が要り、ボードの PAT には無い。
+          SCRUM_BOARD_TOKEN: ${{ secrets.SCRUM_BOARD_TOKEN }}
           # **`MONITOR_SKIP_LOCAL=1`**: worktree は PO の手元にしか無い。
           # **ここには 1 本しか無いので、測れないものを測ったふりにしない**
           # （`scrum-monitor.sh` は飛ばしたことを出力に書き、母数からも外す）。
