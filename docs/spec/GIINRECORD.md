@@ -41,6 +41,8 @@
 | S-11 | 歴代内閣の大臣・副大臣・政務官が議員ページの「役職」に出る（#1141） | 確認手段なし。どの議員に出るべきかを本番から引けない | 未 |
 | S-12 | 一般選挙より前に在職していた議員の記録が、その時点の名簿で見られる（#997） | 確認手段なし | 未 |
 | S-13 | スマホ幅（375px）でも議員ページの提出法案と賛否の表が読める。件名が折り返しても 1 行に意味の分かる長さ（10 字以上）で出る（#1378 のスクリーンショットで、変更前から 375px では「件名」列が 1 行 3〜5 字に折り返していると分かった。運営者の判断 2026-12-07: 案 B「列を 2 つに絞る」。スマホ幅では提出法案の表を「件名」「付託委員会」の 2 列にし、日付・立場・審議状況・出典は件名セルの下に小さく 1 行で畳む。採決の表は主役が立場なので「案件」「本人」を残す。DOM は PC 幅と同じで CSS で切り替える。ワークオーダーは #1381） | 表そのものはプリレンダーの HTML に無い（既定のタブは「すべて」で、表はタブを押してから描く）ので、議員ページが読み込む CSS に 2 列モードの属性セレクタがあることを見る: `curl -s "https://giinrecord.jp$(curl -s https://giinrecord.jp/members/h_957e477872/ \| grep -o '/assets/member-[^"]*\.css' \| head -1)" \| grep -c 'data-sp-keep'` が 1 以上 | 未（2026-12-07。#1378 の 375px の画像で 件名が 1 行 3〜5 字） |
+| S-14 | factory が merge した変更が、人が release を押さずに本番に届く。`Deploy (staging)` の成功のあと software-factory の tick が `release.yml` を `workflow_dispatch` で起こす（software-factory 決定 0014。人が押す手順は docs/ops/deploy.md のまま残る） | `gh run list --repo uonoko1/giinrecord --workflow release.yml --limit 1 --json conclusion,event --jq '.[0]'` が `success` かつ `workflow_dispatch`。押した主体は `gh api 'repos/uonoko1/giinrecord/actions/runs?event=workflow_dispatch&per_page=1' --jq '.workflow_runs[0].triggering_actor.login'` が `uonoko-factory[bot]` | 未（2026-12-08。#1378・#1384 の release は運営者が 10:22Z に手で押した。run 48039055517） |
+| S-15 | 依存に既知の脆弱性が無く、秘密が漏れていない。GitHub の security アラート（Dependabot、secret scanning）が open 0 件で、`[monitor] repo: security アラート` が立たない | `gh api 'repos/uonoko1/giinrecord/dependabot/alerts?state=open&per_page=100' --jq length` と `gh api 'repos/uonoko1/giinrecord/secret-scanning/alerts?state=open' --jq length` がどちらも 0（読むには App か push 権限の token が要る。`GITHUB_TOKEN` では読めない） | 未（2026-12-08。Dependabot medium 2 件。#1388） |
 
 ### factory が実行する確認コマンド（software-factory 決定 0008・0009）
 
@@ -100,6 +102,39 @@ acceptance_after_release:
   - test "$(curl -s "https://giinrecord.jp$(curl -s https://giinrecord.jp/members/h_957e477872/ | grep -o '/assets/member-[^"]*\.css' | head -1)" | grep -c 'data-sp-keep')" -ge 1
 allowed_paths:
   - apps/web/app/
+```
+
+**S-14** の merge 前項目は workflow の形を縛る etl の test 3 本（`released` タグの鎖、deploy の分割、timeout の表）。release の失敗を直す PR が release.yml / deploy-site.yml / build-site.yml の契約を壊していないことを見る。
+本番項目は「直近の `release.yml` の run が success」。tick は merge のたびに main の先頭 sha の `Deploy (staging)` が success なら `release.yml` を `-f ref=<sha>` で起こし、
+失敗なら `[monitor] production: release` を立てる（software-factory 決定 0014）。その Issue のワークオーダーはこのブロックの範囲で合成される。
+
+```factory S-14
+acceptance:
+  - cd packages/etl && node --test --import tsx test/workflow-released-chain.test.ts test/workflow-deploy-split.test.ts test/workflow-timeout.test.ts
+acceptance_after_release:
+  - test "$(gh run list --repo uonoko1/giinrecord --workflow release.yml --limit 1 --json conclusion --jq '.[0].conclusion')" = success
+allowed_paths:
+  - .github/workflows/
+  - deploy/
+  - scripts/ci/
+```
+
+**S-15** の merge 前項目は CI と同じ `scripts/ci/audit.sh`（high 以上の advisory が無いこと。`audit-ignore.txt` は worker の範囲の外なので黙らせられない）。
+本番項目は Dependabot と secret scanning の open アラートが 0 件（`security-alerts.yml` が 10 分ごとに見ているものと同じ 2 つのフィード）。
+Dependabot のアラートは依存を上げれば閉じる。secret scanning のアラートは鍵の無効化と差し替えで人の仕事なので、worker は open なら触らず needs-operator で止める（docs/ops/monitoring.md「GitHub の security アラート」）。
+
+```factory S-15
+acceptance:
+  - bash scripts/ci/audit.sh
+acceptance_after_release:
+  - test "$(gh api 'repos/uonoko1/giinrecord/dependabot/alerts?state=open&per_page=100' --jq length)" = 0
+  - test "$(gh api 'repos/uonoko1/giinrecord/secret-scanning/alerts?state=open' --jq length)" = 0
+allowed_paths:
+  - package.json
+  - pnpm-lock.yaml
+  - apps/web/package.json
+  - packages/etl/package.json
+  - packages/shared/package.json
 ```
 
 ## KPI と、見る場所
