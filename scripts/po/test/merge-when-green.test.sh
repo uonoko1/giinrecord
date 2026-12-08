@@ -3924,8 +3924,8 @@ t_merge_allowlist_matches_typescript() {
   local sh_n ts_n
   sh_n=$(grep -c . <<<"$sh_list" || true)
   ts_n=$(grep -c . <<<"$ts_list" || true)
-  assert_eq 2 "$sh_n" "bash 側から取れた件数（0 なら抽出が壊れている）"
-  assert_eq 2 "$ts_n" "TypeScript 側から取れた件数（0 なら抽出が壊れている）"
+  assert_eq 3 "$sh_n" "bash 側から取れた件数（0 なら抽出が壊れている）"
+  assert_eq 3 "$ts_n" "TypeScript 側から取れた件数（0 なら抽出が壊れている）"
   assert_eq "$sh_list" "$ts_list" "2 か所の allowlist がずれている（片方にだけ身元が足された）"
 }
 test_case "merge: identity の allowlist が 2 か所で完全に一致する (#1101)" t_merge_allowlist_matches_typescript

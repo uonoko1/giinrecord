@@ -752,6 +752,7 @@ fi
 ALLOWED_IDENTITIES=(
   "120390190+uonoko1@users.noreply.github.com"
   "41898282+github-actions[bot]@users.noreply.github.com"
+  "366123946+uonoko-factory[bot]@users.noreply.github.com"
 )
 
 assert_branch_identity() {
