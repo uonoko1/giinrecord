@@ -7,8 +7,18 @@
 #   scripts/ci/shellcheck.sh --pinned-version   → print the pinned version (x.y.z), nothing else
 #   scripts/ci/shellcheck.sh --pinned-sha256    → print the pinned sha256 of the linux.x86_64 tarball, nothing else
 #   scripts/ci/shellcheck.sh --download-url     → print the URL ci.yml downloads the tarball from, nothing else
-# Targets = under scripts/ and deploy/ (node_modules skipped): every *.sh, plus every extensionless file whose
-# first line is a bash/sh shebang (e.g. scripts/po/test/fake-bin/gh). Run from the repo root.
+# Targets = under scripts/, deploy/ and .claude/skills/ (node_modules skipped): every *.sh, plus every
+# extensionless file whose first line is a bash/sh shebang (e.g. scripts/po/test/fake-bin/gh). Run from the
+# repo root. A root that does not exist in this checkout is skipped (see ROOTS below), so the list is the
+# same whether or not .claude/ was checked out.
+#
+# Why .claude/skills/ and not all of .claude/ (added 2026-12-09): .claude/skills/verify/spec-check.sh is
+# read by an *external* automation -- the software-factory runner parses its stdout line by line
+# (`pass|fail|none <S-id>`, exit 0 only when every line is pass and none is 0) to decide whether to merge a
+# PR and whether a delivery is done. It was in no CI check at all, so breaking it would silently derange
+# something outside this repo rather than turning anything red here. .claude/agents/ and anything else
+# under .claude/ carry no such outside contract, so they stay out until one of them does -- adding a root
+# later is one entry in ROOTS below.
 #
 # Why the version is pinned (#552, from #542): `ubuntu-latest` ships whatever shellcheck it ships, so the same
 # tree gets different answers over time and between machines. Measured on this repo's own probes:
@@ -33,9 +43,23 @@ SHELLCHECK_PINNED_VERSION=0.11.0
 # from a third party.
 SHELLCHECK_PINNED_SHA256=8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
 
+# **根を足したら `--list` を読む検査を全部流す。「shellcheck が通るか」だけでは測れない。**
+# 2026-12-09 に実測で踏んだ: .claude/skills を足して `shellcheck.sh` は rc 0 だったのに、
+# `check` job は赤くなった。`deploy/test/pipefail-sigpipe.test.sh`（#527）が対象を
+# **この `--list` から引いている**ので、根を足した瞬間に .claude/skills/ の中身も見るようになり、
+# doctor.sh と launch.sh に前から在った欠陥 2 件を新しく見つけた（偽の赤ではなく、本物だった）。
+# **いま `--list` を入力にしている検査は pipefail-sigpipe.test.sh の 1 本だけ**（2026-12-09 に
+# `grep -rn 'shellcheck.sh --list'` で数えた。他の一致は docs とこのファイル自身）。増えうるので、
+# 根を足す PR は **grep で数え直してから**全部流すこと。
+ROOTS=(scripts deploy .claude/skills)
+
 list_targets() {
-  local f
-  find scripts deploy -type d -name node_modules -prune -o -type f -print | while IFS= read -r f; do
+  local f r roots=()
+  # `find` exits 1 and writes to stderr for a root that is not there, which would make the whole list fail
+  # in a checkout without .claude/. Pass only the roots that exist; `set -e` then still catches a real error.
+  for r in "${ROOTS[@]}"; do if [[ -d $r ]]; then roots+=("$r"); fi; done
+  [[ ${#roots[@]} -gt 0 ]] || return 0
+  find "${roots[@]}" -type d -name node_modules -prune -o -type f -print | while IFS= read -r f; do
     if [[ $f == *.sh ]]; then echo "$f"
     elif [[ $f != */*.* ]] && grep -qE '^#!.*(/| )(ba)?sh( |$)' < <(head -n1 < <(head -c 64 "$f" 2>/dev/null)); then echo "$f"
     fi

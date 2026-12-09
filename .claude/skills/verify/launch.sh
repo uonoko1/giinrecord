@@ -29,7 +29,11 @@ ready() {
   html=$(curl -s --max-time 5 "$origin/" || true)
   grep -q '<title>議員レコード' <<<"$html" || return 1
   if [ "$mode" = preview ]; then
-    curl -s --max-time 5 "$origin/data/meta.json" | grep -q '"fetchedAt"' || return 1
+    # `grep -q` をパイプの末尾に置かない（#527）。pipefail のもとでは一致が先頭寄りだと
+    # curl が SIGPIPE で死に、grep が 0 を返してもパイプライン全体が 141 = 偽になる。
+    # 直し方は 2 行上の `<<<"$html"` と同じ形に揃える（一度変数に取ってから渡す）。
+    local meta; meta=$(curl -s --max-time 5 "$origin/data/meta.json" || true)
+    grep -q '"fetchedAt"' <<<"$meta" || return 1
   fi
 }
 
