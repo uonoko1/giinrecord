@@ -16,7 +16,11 @@ origin="http://127.0.0.1:$port"
 if kill -0 "$pid" 2>/dev/null; then say ok "pid $pid が生きている"; else say fail "pid $pid が死んでいる（$STATE/log を読む）"; fi
 # port の持ち主が自分のプロセスグループか（別の何かが同じ port を取っていると偽の緑になる）
 if command -v ss >/dev/null 2>&1; then
-  owner=$(ss -ltnpH "sport = :$port" 2>/dev/null | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
+  # ここも #527 と同じ型である。`head -1` はパイプの**末尾ではない**ので上の lint は拾わないが、
+  # pipefail のもとで上流の grep を SIGPIPE で殺すのは同じ（実測: 200k 行を流すと rc 141 が 3/3）。
+  # いまは rc を使っていないので無害だが、同じ綴りを残さない。`-m1` なら読み手が末尾に来ない。
+  owner=$(ss -ltnpH "sport = :$port" 2>/dev/null || true)
+  owner=$(grep -o -m1 'pid=[0-9]*' <<<"$owner" | cut -d= -f2)
   if [ -n "$owner" ] && [ "$(ps -o pgid= -p "$owner" 2>/dev/null | tr -d ' ')" = "$pid" ]; then
     say ok "port $port の持ち主は自分のグループ（pid $owner）"
   else
@@ -28,7 +32,11 @@ fi
 code=$(curl -s -o "$STATE/doctor.html" -w '%{http_code}' --max-time 5 "$origin/" || echo 000)
 if [ "$code" = 200 ] && grep -q '<title>議員レコード' "$STATE/doctor.html"; then say ok "/ は 200 で題が 議員レコード"; else say fail "/ が $code（題の確認を含む）"; fi
 if [ "$mode" = preview ]; then
-  fetched=$(curl -s --max-time 5 "$origin/data/meta.json" | grep -o '"fetchedAt": *"[^"]*"' | head -1)
+  # パイプの末尾に `head -1` を置かない（#527）。pipefail のもとでは、一致が入力の先頭寄りだと
+  # head が先に終わって curl が SIGPIPE で死に、確率的に偽になる。一度変数に取ってから渡し、
+  # 「最初の一致だけ」は `head -1` ではなく `grep -m1` で言う（同義で、読み手が末尾に来ない）。
+  meta=$(curl -s --max-time 5 "$origin/data/meta.json" || true)
+  fetched=$(grep -o -m1 '"fetchedAt": *"[^"]*"' <<<"$meta" || true)
   if [ -n "$fetched" ]; then say ok "/data/meta.json $fetched"; else say fail "/data/meta.json に fetchedAt が無い（dev mode なら配られないのが正常）"; fi
 else
   say ok "dev mode: /data/*.json は見ない"

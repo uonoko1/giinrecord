@@ -43,6 +43,14 @@ SHELLCHECK_PINNED_VERSION=0.11.0
 # from a third party.
 SHELLCHECK_PINNED_SHA256=8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
 
+# **根を足したら `--list` を読む検査を全部流す。「shellcheck が通るか」だけでは測れない。**
+# 2026-12-09 に実測で踏んだ: .claude/skills を足して `shellcheck.sh` は rc 0 だったのに、
+# `check` job は赤くなった。`deploy/test/pipefail-sigpipe.test.sh`（#527）が対象を
+# **この `--list` から引いている**ので、根を足した瞬間に .claude/skills/ の中身も見るようになり、
+# doctor.sh と launch.sh に前から在った欠陥 2 件を新しく見つけた（偽の赤ではなく、本物だった）。
+# **いま `--list` を入力にしている検査は pipefail-sigpipe.test.sh の 1 本だけ**（2026-12-09 に
+# `grep -rn 'shellcheck.sh --list'` で数えた。他の一致は docs とこのファイル自身）。増えうるので、
+# 根を足す PR は **grep で数え直してから**全部流すこと。
 ROOTS=(scripts deploy .claude/skills)
 
 list_targets() {
