@@ -34,6 +34,16 @@ run() {
   set -e
 }
 
+# run_as <author> <本文行>...   作者つきで流す（#1406: 本文を書けない作者）
+run_as() {
+  local author=$1; shift
+  printf '%s\n' "$@" > "$TMP/body.md"
+  set +e
+  OUT=$(bash "$SCRIPT" --author "$author" "$TMP/body.md" 2>&1)
+  STATUS=$?
+  set -e
+}
+
 # ── 1. 本丸: Closes も「Issue 無し」の宣言も無い PR は落ちる ─────────────────────────────
 # **実測でここが 44%**（2026-09-13、直近 50 件で 22/50）。この 1 件がこの PBI の存在理由。
 t_missing_fails() {
@@ -538,6 +548,39 @@ case_unclosed_backtick_run_is_not_quadratic() {
   assert_not_contains "$OUT" "#111" "スパンの中の番号は拾わない（閉じの長さが同じでなければ閉じない）"
 }
 test_case "閉じの無いバッククォートの連続が O(N^2) にならない" case_unclosed_backtick_run_is_not_quadratic
+
+# ── 本文を書けない作者（#1406）────────────────────────────────────────────────────────
+# **Dependabot は PR の本文を自分で書けない。** 依存更新に対応する Issue は無いので
+# 逃げ道 `Closes なし（理由）` に当たるケースそのものだが、その 1 行を書く主体が居ない。
+# 2026-12-17 に **#1406（vite の critical な dev server RCE）がこの検査だけで止まっていた**。
+# **緩めたのは「誰が立てたか」1 点**で、本文の規則は 1 文字も変えていない。
+t_body_writerless_author_passes() {
+  run_as 'dependabot[bot]' "Bumps vite from 7.3.7 to 7.3.8."
+  assert_eq 0 "$STATUS" "Dependabot は閉じる語が無くても通る"
+  assert_contains "$OUT" "本文を書けないので対象外" "通った理由が分かる"
+}
+
+t_human_author_still_fails() {
+  run_as 'uonoko1' "vite を上げた。"
+  assert_eq 1 "$STATUS" "人の PR には今までどおり効く（作者で緩めても本文の規則は残る）"
+}
+
+t_author_absent_behaves_as_before() {
+  run "vite を上げた。"
+  assert_eq 1 "$STATUS" "--author を渡さなければ今までどおり"
+}
+
+t_writerless_author_does_not_match_lookalike() {
+  run_as 'dependabot' "vite を上げた。"
+  assert_eq 1 "$STATUS" "[bot] の無い綴りは別人（前方一致や部分一致で通さない）"
+  run_as 'evil-dependabot[bot]' "vite を上げた。"
+  assert_eq 1 "$STATUS" "前に文字が付く綴りも通さない"
+}
+
+test_case "本文を書けない作者（dependabot[bot]）は閉じる語が無くても通る（#1406）" t_body_writerless_author_passes
+test_case "人の PR は作者を渡しても今までどおり落ちる（緩めたのは作者 1 点だけ）" t_human_author_still_fails
+test_case "--author を渡さなければ今までどおり落ちる" t_author_absent_behaves_as_before
+test_case "似た綴りの作者は通さない（完全一致で見る）" t_writerless_author_does_not_match_lookalike
 
 test_case "wiring: ワークフローがこの検査を呼び、スクリプトの存在を要求している（#504 / #1039）" t_wired_into_ci
 
