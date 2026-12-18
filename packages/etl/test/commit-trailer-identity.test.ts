@@ -261,6 +261,27 @@ export const misattributesViaGithubNoreply = (email: string): boolean =>
 const AUTHOR_OK = /^\d+\+[^@]+@users\.noreply\.github\.com$/;
 
 /**
+ * **committer にだけ許す GitHub 自身の署名。**
+ *
+ * **GitHub がサーバ側で作ったコミットの committer はこれになる**（web-flow 署名）。
+ * **実測（2026-12-17、`origin` の全枝）: `AUTHOR_OK` を外れるのは Dependabot の 2 件だけで、
+ * どちらも author は数字 ID 付きの正しい形、落ちるのは committer のこのアドレスだけだった**
+ * （`d6cf491c` / `f1aed5e1`、ともに `author=49699333+dependabot[bot]@users.noreply.github.com`）。
+ * この 2 件のせいで **Dependabot の PR はこの repo の門を構造的に通れず**、
+ * #1406（vite の critical な dev server RCE、patched >=7.3.8）が止まっていた。
+ *
+ * **誤帰属の害が無いので対象外にする。** この検査が防いでいるのは
+ * 「**無関係な GitHub ユーザーへの誤帰属**」（#1074 の (B)、`etl@users.noreply.github.com`）で、
+ * squash merge がそれを Co-authored-by に合成する経路が実害だった。
+ * `noreply@github.com` は**特定の人を指さない GitHub 自身のアドレス**なので、
+ * 合成されても誰にも帰属しない。
+ *
+ * **author には許さない。** author は「誰が書いたか」で、ここを緩めると
+ * 人の書いたコミットを GitHub の署名で隠せてしまう。
+ */
+const GITHUB_WEB_FLOW_COMMITTER = "noreply@github.com";
+
+/**
  * **trailer の形をした行のうち、コミットの帰属を決めるもの。**
  *
  * **GitHub が Contributors に数えるのは `Co-authored-by:` だけ**だが、
@@ -1284,7 +1305,9 @@ const misattributingCommitIdentity = (
       `${sha.slice(0, 8)}: ${kind} のアドレスが生オブジェクトのヘッダと一致しない（読み方が壊れている）: ${email}`,
     );
     checked += 1;
-    if (!AUTHOR_OK.test(email)) bad.push(`${sha.slice(0, 8)}: ${kind}=${email}`);
+    const allowed = AUTHOR_OK.test(email)
+      || (kind === "committer" && email === GITHUB_WEB_FLOW_COMMITTER);
+    if (!allowed) bad.push(`${sha.slice(0, 8)}: ${kind}=${email}`);
   }
   return { bad, checked, merge: false, readSha: sha };
 };
@@ -1891,6 +1914,36 @@ test("数字 ID 付きの noreply だけを通す正規表現そのものを検�
   assert.equal(bad.length, 13, "通してはいけない綴りの列挙が縮んでいる（アンカーを外す変異が素通りする）");
   for (const e of good) assert.ok(AUTHOR_OK.test(e), `通すべき綴りが落ちた: ${e}`);
   for (const e of bad) assert.ok(!AUTHOR_OK.test(e), `通してはいけない綴りが通った: ${e}`);
+});
+
+/**
+ * **GitHub の web-flow 署名は committer にだけ許す**（2026-12-17）。
+ *
+ * **Dependabot の PR がこの repo の門を構造的に通れなかった**——実測で
+ * `author=49699333+dependabot[bot]@users.noreply.github.com`（正しい形）/
+ * `committer=noreply@github.com`（落ちる）で、#1406（vite の critical な RCE）が止まっていた。
+ *
+ * **author に広げないことがこの検査の主眼である。** author を緩めると、
+ * 人の書いたコミットを GitHub の署名で隠せる。
+ */
+test("noreply@github.com は committer なら通り、author なら通らない（穴を committer 1 つに閉じる）", () => {
+  const cases = [
+    { kind: "committer" as const, email: GITHUB_WEB_FLOW_COMMITTER, want: true },
+    { kind: "author" as const, email: GITHUB_WEB_FLOW_COMMITTER, want: false },
+    // 数字 ID 付きは今までどおり両方で通る（実測した Dependabot の author）
+    { kind: "author" as const, email: "49699333+dependabot[bot]@users.noreply.github.com", want: true },
+    { kind: "committer" as const, email: "49699333+dependabot[bot]@users.noreply.github.com", want: true },
+    // #1074 の (B) の実害は committer でも通してはいけない（web-flow と混ぜない）
+    { kind: "committer" as const, email: "etl@users.noreply.github.com", want: false },
+    { kind: "author" as const, email: "etl@users.noreply.github.com", want: false },
+  ];
+  // **母数**（#757）: 列挙が縮んだら穴が開く
+  assert.equal(cases.length, 6, "列挙が縮んでいる");
+  for (const c of cases) {
+    const allowed = AUTHOR_OK.test(c.email)
+      || (c.kind === "committer" && c.email === GITHUB_WEB_FLOW_COMMITTER);
+    assert.equal(allowed, c.want, `${c.kind}=${c.email} の判定が違う`);
+  }
 });
 
 /**
