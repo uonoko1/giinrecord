@@ -53,6 +53,7 @@
 **S-01** の merge 前項目は 2 つのテストファイルの存在と合格。`packages/etl/test/member-bill-referral.test.ts` は、議員 JSON の timeline の `bill` 行に data/bills の `referral`（付託委員会の原文、`審査省略`、不明の区別）が載ることを、
 `apps/web/app/routes/member-bill-referral.test.tsx` は、議員ページの提出法案が付託委員会のチップで絞り込め（時系列は保つ）、各行に委員会名が出て、委員会名の無い議案が「審査省略」とそれ以外で区別されて落ちないことを確かめる。
 どちらも 2026-12-07 時点では無いので赤。本番項目は表の S-01 の列と同じ 2 つ。
+| S-16 | 利用者に見える振る舞いは**何も変わらない**。pstack 以前に書かれたコードが、振る舞いを変えずに pstack の原則で書き直されている（読めないコードが次の欠陥を見えなくするのを止める） | `pnpm -r typecheck` と `pnpm -r test` が緑、かつ対象ファイルの diff が**テストを 1 行も含まない** | 進行中（2026-12-17 時点で apps/web と packages の非テスト TS/TSX 183 ファイルがコメント比率 33% / 300 行超 22 ファイル。台帳の対象は 217 件） |
 
 ```factory S-01
 acceptance:
@@ -135,6 +136,29 @@ allowed_paths:
   - apps/web/package.json
   - packages/etl/package.json
   - packages/shared/package.json
+```
+
+**S-16** は他の達成状態と性質が違う。**利用者から見た振る舞いは何も変わらない。**
+それでも仕様に書くのは、読めないコードが**次の欠陥を見えなくする**ため。
+2026-12-17 時点で apps/web と packages の非テスト TS/TSX 183 ファイルのうちコメント比率が 33%、
+300 行超が 22 ファイル。1 ファイルの責務が追えないので、人のレビューが機能しない。
+
+**1 Issue = 1 ファイル。** 台帳（software-factory `registry/rewrite-ledger.tsv`）が対象を持つ。
+成立条件は「テストを 1 行も変えずに緑」で、`basis: rewrite_in_place` の述語が機械で測る
+（software-factory 決定 0026）: acceptance が着手前も後も緑 / diff にテストファイルが 1 行も現れない /
+export された名前の集合が変わっていない。
+
+`allowed_paths` に**テストディレクトリを含めない**。2 つ目の述語と正面から矛盾するため、
+S-01 の `packages/etl/test/` を含む範囲はこの項目には流用できない。
+
+```factory S-16
+acceptance:
+  - pnpm -r typecheck
+  - pnpm -r test
+allowed_paths:
+  - apps/web/app/
+  - packages/etl/src/
+  - packages/shared/src/
 ```
 
 ## KPI と、見る場所
