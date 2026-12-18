@@ -90,9 +90,15 @@ jobs:
           # 押す前に手元で確かめる手順は docs/WORKING_AGREEMENT.md に書いた
           # （**ここに書くと「CI は API を叩かない」の検査に当たる** ── pr-closes.test.sh の wiring）。
           PR_BODY: ${{ github.event.pull_request.body }}
+          # **作者も env で渡す**（本文と同じ理由で run: に展開しない）。
+          # Dependabot は本文を書けないので、スクリプトがこの login を見て通す（#1406 で実測）。
+          # **job を `if:` で止めない**のは、`skipped` が merge-when-green.sh で赤として
+          # 数えられるため（#1069。`SKIPPABLE_CHECKS` に載せる条件は `github.event_name` で
+          # 閉じる `if:` 1 つだけで、作者で閉じる `if:` は満たさない）
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           set -euo pipefail
           # #504: 1 つのファイルの中の検査は、そのファイル自身を守れない。スクリプトを消した PR で
           # この step が no-op になるのを防ぐため、存在の要求はスクリプトの外（ここ）に置く。
           test -f scripts/ci/pr-closes.sh || { echo "scripts/ci/pr-closes.sh がありません（#793 の検査）"; exit 1; }
-          printf '%s' "$PR_BODY" | bash scripts/ci/pr-closes.sh -
+          printf '%s' "$PR_BODY" | bash scripts/ci/pr-closes.sh --author "$PR_AUTHOR" -
