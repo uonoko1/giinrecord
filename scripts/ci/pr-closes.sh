@@ -83,12 +83,43 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 <body-file>   (use - for stdin)" >&2
+  echo "usage: $0 [--author <login>] <body-file>   (use - for stdin)" >&2
   exit 2
 }
 
-[[ $# -eq 1 ]] || usage
-BODY_FILE=$1
+# ── 本文を書けない作者（#1406 で実測）──────────────────────────────────────────────────
+# **Dependabot は PR の本文を自分で書けない。** 依存更新には対応する Issue がそもそも無いので
+# 逃げ道の `Closes なし（理由）` に当たるケースそのものだが、**その 1 行を書く主体が居ない**。
+# 結果、依存更新の PR は毎回この検査だけで赤くなり、2026-12-17 には
+# **#1406（vite の critical な dev server RCE、patched >=7.3.8）が止まっていた**。
+#
+# **job を `if:` で止めるのではなく、ここで通す。** `if:` で止めると check run は
+# `conclusion: skipped` になり、`scripts/po/merge-when-green.sh` の `SKIPPABLE_CHECKS` に
+# 載っていない名前の `skipped` は**赤として数えられる**（#1069。「数えていないものを緑と呼ばない」）。
+# その列挙に載せてよい条件は「job 直下の `if:` が `github.event_name` で閉じていること」1 つだけで、
+# **作者で閉じる `if:` はその条件を満たさない**。だから job は走らせ、スクリプトが 0 を返す。
+#
+# **人の PR には 1 文字も影響しない。** 緩めたのは「誰が立てたか」1 点で、本文の規則は変えていない。
+BODY_FILE=""
+AUTHOR=""
+while (( $# > 0 )); do
+  case $1 in
+    --author) [[ $# -ge 2 ]] || usage; AUTHOR=$2; shift 2 ;;
+    -h|--help) usage ;;
+    -) BODY_FILE=$1; shift ;;
+    -*) usage ;;
+    *) [[ -z $BODY_FILE ]] || usage; BODY_FILE=$1; shift ;;
+  esac
+done
+[[ -n $BODY_FILE ]] || usage
+
+BODY_WRITERLESS_AUTHORS=(dependabot[bot])
+for a in "${BODY_WRITERLESS_AUTHORS[@]}"; do
+  if [[ -n $AUTHOR && $AUTHOR == "$a" ]]; then
+    echo "pr-closes: ok — $AUTHOR は PR の本文を書けないので対象外（依存更新に対応する Issue は無い）"
+    exit 0
+  fi
+done
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 BOARD_AUDIT="$HERE/../po/board-audit.sh"
