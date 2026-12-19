@@ -376,6 +376,43 @@ test_case "日本語のファイル名を data/ の外と数えない（core.quo
 
 test_case "土台を解決できないときに「差分 0 件」で通さない（#757）" case_unresolvable_base_is_not_green
 
+# --- #1414: push が一時的に落ちても、その夜のデータ更新を捨てない ---
+# run 50387452257（2026-12-18）は fetch の 1 秒後の push が
+# `Connection timed out after 300028 milliseconds` で落ち、データ PR も deploy も出なかった。
+# リモートの pre-receive フックで「最初の N 回だけ拒否する」を作り、その形を再現する。
+remote_rejects_first() { # remote_rejects_first <回数>
+  printf '%s\n' '#!/usr/bin/env bash' \
+    "n=\$(cat \"$TMP/push-count\" 2>/dev/null || echo 0); n=\$((n + 1)); echo \$n > \"$TMP/push-count\"" \
+    "[ \$n -gt $1 ] || { echo 'simulated: connection timed out' >&2; exit 1; }" \
+    > "$TMP/remote/hooks/pre-receive"
+  chmod +x "$TMP/remote/hooks/pre-receive"
+  rm -f "$TMP/push-count"
+}
+
+case_transient_push_failure_is_retried() {
+  setup; etl_writes_data
+  remote_rejects_first 1
+  PUSH_RETRY_DELAY=0 run data/refresh
+  assert_eq 0 "$STATUS" "1 回目の push が落ちても、再試行で通る"
+  local data_on_branch
+  data_on_branch=$(git -C "$TMP/remote" show data/refresh:data/meta.json 2>&1 || true)
+  assert_contains "$data_on_branch" '"v":2' "リモートの枝に data/ の更新が載っている"
+  assert_eq 2 "$(cat "$TMP/push-count")" "push は 2 回（1 回落ちて 1 回通った）"
+}
+
+case_persistent_push_failure_fails() {
+  setup; etl_writes_data
+  remote_rejects_first 99
+  PUSH_RETRY_DELAY=0 run data/refresh
+  assert_eq 1 "$STATUS" "push が通らないままなら失敗させる（緑にしない）"
+  assert_eq 3 "$(cat "$TMP/push-count")" "再試行は 3 回で打ち切る"
+  local refs
+  refs=$(git -C "$TMP/remote" branch --list data/refresh)
+  assert_eq "" "$refs" "リモートに枝は無い"
+}
+test_case "#1414 push が一時的に落ちても再試行で通る" case_transient_push_failure_is_retried
+test_case "#1414 push が落ち続けたら 3 回で失敗させる" case_persistent_push_failure_fails
+
 echo
 echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL == 0 ]]
