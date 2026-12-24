@@ -2,3 +2,4 @@
 #   GHSA-xxxx-xxxx-xxxx  YYYY-MM-DD  why it is acceptable here (link the Issue)
 # The entry expires on the date; an expired entry fails CI again. Add one only when the advisory cannot be
 # fixed by upgrading (Dependabot opens the upgrade PRs) and the vulnerable path is not reachable with our inputs.
+GHSA-wp8c-jm64-5g84  2027-01-23  parse5 <8.1.1 は apps/web の devDependency jsdom@26 経由だけ（テストと scripts/font-subset.ts が自前のビルド出力を読む。外部の HTML は入らない）。jsdom@27 で直るが、jsdom@27 は CSS の @scope と入れ子を解析するようになり app/styles/contrast.test.ts の前提が崩れるので、その作り直しと一緒に上げる。data PR の audit が赤で日次 ETL が 3 晩止まった #1423
