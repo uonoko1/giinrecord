@@ -349,3 +349,53 @@ test("#1132: 検査の側に穴を開けていない（pr-closes.sh / pr-body.ym
       `#1132 は本文の側で直す PBI であって、検査に穴を開ける PBI ではない:\n${offenders.join("\n")}`,
   );
 });
+
+test("#1132: 逃げ道の綴りは locale に関係なく通る（生成されていない locale でバイト単位に落ちない）", () => {
+  // **実測 2026-12-26（igor）**: `pr-closes.sh` は `LC_ALL` を立てていなかったため、
+  // 逃げ道の正規表現 `Closes[[:space:]]*なし[[:space:]]*[（(]...` が**何にも当たらなくなっていた**。
+  //
+  //   LC_ALL=C → NO_MATCH / C.UTF-8 → MATCH / en_US.UTF-8 → MATCH / ja_JP.UTF-8 → NO_MATCH
+  //
+  // igor は `LC_CTYPE=ja_JP.UTF-8` を export しているが、`locale -a` にあるのは
+  // `C.utf8` と `en_US.utf8` だけ。**生成されていない locale は黙ってバイト単位の扱いに落ち**、
+  // `[（(]` や `[^）)]` のような**多バイト文字を入れた括弧式が機能しなくなる**。
+  //
+  // **手元（WSL）と GitHub Actions は UTF-8 なので緑、igor だけ赤**という形になり、
+  // 「本番だけ落ちる」ので気づきにくい。実際 giinrecord の run は 2602 件中この 1 件だけが赤で、
+  // **書き換えの波が 26 件すべて needs-operator で止まっていた**。
+  //
+  // このテストは **locale を明示的に壊して**流す。`pr-closes.sh` が自分で `LC_ALL` を
+  // 固定していなければ赤くなる（固定を外した日に気づける）。
+  const checker = resolve(repoRoot, PR_CLOSES);
+  const bodies = [
+    "Closes なし（データの自動更新。対応する Issue は無い）",
+    "Closes なし（作業合意の更新）",
+  ];
+  for (const locale of ["ja_JP.UTF-8", "C", "en_US.UTF-8"]) {
+    for (const body of bodies) {
+      const r = spawnSync("bash", [checker, "-"], {
+        input: body,
+        encoding: "utf8",
+        env: { ...process.env, LC_ALL: locale, LC_CTYPE: locale, LANG: locale },
+      });
+      assert.equal(
+        r.status,
+        0,
+        `LC_ALL=${locale} でこの本文が落ちた（exit ${r.status}）。` +
+          `pr-closes.sh が locale を自分で固定しているか確かめること: ${JSON.stringify(body)}\n` +
+          `${r.stderr}${r.stdout}`,
+      );
+    }
+  }
+
+  // **理由の無い `Closes なし` は locale を変えても通ってはいけない。**
+  // locale を固定した結果、逃げ道が広がっていないことまで見る（#793「何も書かずに通せるなら今と同じ」）。
+  for (const locale of ["ja_JP.UTF-8", "C", "en_US.UTF-8"]) {
+    const r = spawnSync("bash", [checker, "-"], {
+      input: "Closes なし",
+      encoding: "utf8",
+      env: { ...process.env, LC_ALL: locale, LC_CTYPE: locale, LANG: locale },
+    });
+    assert.notEqual(r.status, 0, `LC_ALL=${locale} で理由の無い "Closes なし" が通った（逃げ道が広がっている）`);
+  }
+});
