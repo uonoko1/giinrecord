@@ -241,6 +241,173 @@ t_conflicted_paths_are_matched_whole_line() {
   assert_contains "$OUT" "[DIFF-DELETES] docs/WORKING_AGREEMENT.md.bak:" "the cleanly merging one is not"
 }
 
+# --- 2c. #1049: 深刻度がファイル名の文字集合で変わってはいけない -------------------------------
+# `git merge-tree --name-only` は `core.quotePath`（既定 true）のもとで非 ASCII を
+# `"docs/\346\227\245…"` とクォートして出す。`git diff -z` の側は生のパスを出す。
+# この 2 つを突き合わせていたので、**非 ASCII のパスだけ衝突一覧に当たらず、
+# WOULD-LOSE が DIFF-DELETES に落ちていた**（深刻度が 1 段弱い方へ）。
+#
+# この repo では射程が広い: 追跡 8,907 本のうち 6,540 本（73.4%）が `data/` の非 ASCII な議案名。
+#
+# **ASCII と非 ASCII を同じ形で 2 つ置く。** 片方だけでは足りない:
+#   · 非 ASCII だけ置くと、「どちらも WOULD-LOSE にならない」退行（`is_conflicted` が常に偽）を通す
+#   · ASCII だけ置くと、今日のバグそのものを通す
+# **同じ深刻度になること**を測るのが、このバグの形そのものである。
+#
+# **「環境依存だから」と skip にしない。** `data/` の 73.4% がこの形なので、
+# ここを測らないことは、この検査の射程の大半を捨てることになる。
+nonascii_repo() {
+  rm -rf "$W"; git init -q -b main "$W"
+  mkdir -p "$W/docs"
+  # 本物の `data/` と同じ形: 同じ内容・同じ長さで、名前だけが ASCII / 非 ASCII。
+  # 長いのは new_repo と同じ理由（短いファイルは何を編集しても衝突する／パイプバッファより小さい）。
+  local f
+  for f in "$W/docs/ascii.md" "$W/docs/日本語.md"; do
+    { echo "# 作業合意"; for i in $(seq 1 40); do echo "- **教訓 $i** 本文本文本文"; done
+      for i in $(seq 1 3000); do echo "  埋め草 $i 本文本文本文本文本文本文本文本文本文本文本文本文本文"; done
+    } > "$f"
+  done
+  commit base
+  g update-ref refs/remotes/origin/main main
+}
+
+# 両方が衝突する形 → 両方とも WOULD-LOSE。**名前の文字集合で深刻度が割れないこと。**
+t_nonascii_path_gets_the_same_severity_as_ascii() {
+  nonascii_repo; BASE_SHA=$(g rev-parse HEAD)
+  g checkout -q main
+  printf -- '- **教訓 X**\n' >> "$W/docs/ascii.md"
+  printf -- '- **教訓 X**\n' >> "$W/docs/日本語.md"
+  commit "main appends to both"
+  g update-ref refs/remotes/origin/main main
+  branch_from "$BASE_SHA" topic
+  g checkout -q "$BASE_SHA" -- docs/ascii.md docs/日本語.md
+  printf -- '- **教訓 私**\n' >> "$W/docs/ascii.md"        # 末尾に追記 → 衝突
+  printf -- '- **教訓 私**\n' >> "$W/docs/日本語.md"        # 同じ形 → 同じく衝突
+  commit "both conflict at the end"
+  run
+  assert_eq 1 "$STATUS" "exit 1"
+  assert_contains "$OUT" "[WOULD-LOSE] docs/ascii.md:"   "ASCII の名前は WOULD-LOSE（基点。ここが赤ならテスト自体が壊れている）"
+  assert_contains "$OUT" "[WOULD-LOSE] docs/日本語.md:"   "非 ASCII の名前も同じ WOULD-LOSE（#1049 はここが DIFF-DELETES に落ちていた）"
+  assert_not_contains "$OUT" "DIFF-DELETES" "どちらも DIFF-DELETES には落ちない"
+  assert_contains "$OUT" "三方マージが落とす: 2 行" "2 件とも重い側に数える（片方だけ数えていない）"
+}
+
+# **対**: きれいにマージできる側も、名前の文字集合で割れないこと。
+# 上の検査だけだと、`is_conflicted` を**常に真**にする退行（全部 WOULD-LOSE）が素通りする。
+t_nonascii_path_is_diff_deletes_when_it_merges_clean() {
+  nonascii_repo; BASE_SHA=$(g rev-parse HEAD)
+  g checkout -q main
+  printf -- '- **教訓 X**\n' >> "$W/docs/ascii.md"
+  printf -- '- **教訓 X**\n' >> "$W/docs/日本語.md"
+  commit "main appends to both"
+  g update-ref refs/remotes/origin/main main
+  branch_from "$BASE_SHA" topic
+  g checkout -q "$BASE_SHA" -- docs/ascii.md docs/日本語.md
+  sed -i '1a - **教訓 私**' "$W/docs/ascii.md"              # 先頭を編集 → きれいにマージできる
+  sed -i '1a - **教訓 私**' "$W/docs/日本語.md"              # 同じ形
+  commit "both merge clean"
+  run
+  assert_eq 1 "$STATUS" "exit 1"
+  assert_contains "$OUT" "[DIFF-DELETES] docs/ascii.md:"  "ASCII の名前は DIFF-DELETES"
+  assert_contains "$OUT" "[DIFF-DELETES] docs/日本語.md:"  "非 ASCII の名前も同じ DIFF-DELETES（常に WOULD-LOSE にしていない）"
+  assert_not_contains "$OUT" "WOULD-LOSE" "どちらも WOULD-LOSE には上がらない"
+}
+
+# 非 ASCII のパスでも、衝突する側と**しない側が同時に在る**ときに取り違えないこと。
+# 上の 2 件は「2 つとも同じ深刻度」なので、**一覧をまるごと真/偽にする退行**は落とせるが、
+# **非 ASCII のパスどうしで照合がずれる**形は落とせない。1 回の実行で両方の深刻度を出させる。
+t_nonascii_paths_keep_their_own_severity_in_one_run() {
+  nonascii_repo; BASE_SHA=$(g rev-parse HEAD)
+  g checkout -q main
+  cp "$W/docs/日本語.md" "$W/docs/議案.md"
+  commit "a second non-ASCII name"
+  g update-ref refs/remotes/origin/main main
+  BASE_SHA=$(g rev-parse HEAD)
+  g checkout -q main
+  printf -- '- **教訓 X**\n' >> "$W/docs/日本語.md"
+  printf -- '- **教訓 X**\n' >> "$W/docs/議案.md"
+  commit "main appends to both non-ASCII names"
+  g update-ref refs/remotes/origin/main main
+  branch_from "$BASE_SHA" topic
+  g checkout -q "$BASE_SHA" -- docs/日本語.md docs/議案.md
+  printf -- '- **教訓 私**\n' >> "$W/docs/日本語.md"         # 末尾 → 衝突
+  sed -i '1a - **教訓 私**' "$W/docs/議案.md"                # 先頭 → きれいにマージできる
+  commit "one non-ASCII conflicts, the other merges clean"
+  run
+  assert_eq 1 "$STATUS" "exit 1"
+  assert_contains "$OUT" "[WOULD-LOSE] docs/日本語.md:"    "衝突する非 ASCII は WOULD-LOSE"
+  assert_contains "$OUT" "[DIFF-DELETES] docs/議案.md:"    "衝突しない非 ASCII は DIFF-DELETES（一覧をまるごと真にしていない）"
+}
+
+# 関係式: **`merge-tree` の出すパスと、`git diff` の出すパスが、同じ綴りであること。**
+# 上の 3 件は「深刻度」という観測量ごしに見ている。ここは**その下にある前提**を測る。
+#
+# **綴りは stale-base.sh 自身から取る。** ここで `-z` を**テストに書き写す**と、
+# 測るのは「git が約束どおり動くか」だけになり、**script から `-z` が外れても緑のまま**になる
+# （実測: 書き写した版は、壊れた script に対して ok のまま通った）。
+# script の起動行を読んで、**その綴りで**実行する。`-z` が外れればここが落ちる。
+#
+# **両側から判断する**: 揃っていることだけでなく、**既定の綴りでは実際に別物になる**ことも測る
+# （git が quote をやめたら、一致は何も証明していない）。
+t_merge_tree_and_diff_agree_on_path_spelling() {
+  nonascii_repo; BASE_SHA=$(g rev-parse HEAD)
+  g checkout -q main
+  printf -- '- **教訓 X**\n' >> "$W/docs/ascii.md"
+  printf -- '- **教訓 X**\n' >> "$W/docs/日本語.md"
+  commit "main appends to both"
+  g update-ref refs/remotes/origin/main main
+  branch_from "$BASE_SHA" topic
+  g checkout -q "$BASE_SHA" -- docs/ascii.md docs/日本語.md
+  printf -- '- **教訓 私**\n' >> "$W/docs/ascii.md"
+  printf -- '- **教訓 私**\n' >> "$W/docs/日本語.md"
+  commit "both conflict"
+
+  # script が実際に書いている merge-tree の起動を取り出す（引数はテストの側で与える）。
+  # **`| head -1` にしない。** pipefail のもとで早期終了する読み手をパイプの末尾に置くと、
+  # 書き手が SIGPIPE(141) で死んで確率的に偽になる（#527、trap-cleanup.test.sh が注記している型）。
+  # この起動は script に 1 件だけなので、そもそも絞る必要が無い（実測: 1 件）。
+  # 2 件になったら下の行数の検査が落ちて、ここを読み直すことになる。
+  local invocation
+  # shellcheck disable=SC2016  # script の中の**文字どおりの** "$BASE_SHA" を探している（展開させない）
+  invocation=$(grep -o 'git merge-tree [^>]*"\$BASE_SHA" "\$HEAD_SHA"' "$SCRIPT" || true)
+  [[ -n $invocation ]] || { fail "stale-base.sh の merge-tree 起動行を読めない（綴りを照合できない）"; return 0; }
+  [[ $(printf '%s\n' "$invocation" | wc -l) -eq 1 ]] || { fail "merge-tree の起動が 1 件でない。どれを測るか決められない:
+$invocation"; return 0; }
+  echo "    stale-base.sh invokes: $invocation"
+  local flags=${invocation#git merge-tree }
+  flags=${flags%\"\$BASE_SHA\" \"\$HEAD_SHA\"}
+
+  # NUL 区切りで読む。script が `-z` を落としていれば、ここは改行区切りの 1 フィールドになり、
+  # 非 ASCII はクォートされたまま入るので、下の照合が落ちる。
+  local -a mt_fields=() mt=() df=()
+  # shellcheck disable=SC2086  # $flags は script から読んだ起動フラグ。語分割させるのが目的
+  mapfile -d '' -t mt_fields < <(g merge-tree $flags origin/main topic || true)
+  local i
+  for ((i = 1; i < ${#mt_fields[@]}; i++)); do
+    [[ -n ${mt_fields[i]} ]] && mt+=("${mt_fields[i]}")
+  done
+  mapfile -d '' -t df < <(g diff -z --name-only origin/main topic)
+
+  # 母数（#757）: **「0 件ずれている」と「1 本も取れていない」を同じ緑にしない。**
+  echo "    merge-tree listed ${#mt[@]} path(s), diff listed ${#df[@]} path(s)"
+  [[ ${#df[@]} -eq 2 ]] || fail "diff が 2 本のパスを出していない（${#df[@]} 本）。母数が崩れている"
+  [[ ${#mt[@]} -eq 2 ]] || fail "script の綴りで merge-tree を回すと 2 本にならない（${#mt[@]} 本）。\
+-z が外れて改行区切りになっているか、情報行が混ざっている"
+
+  local p found
+  for p in "${df[@]}"; do
+    found=0
+    for i in "${mt[@]}"; do [[ $i == "$p" ]] && found=1; done
+    [[ $found == 1 ]] || fail "merge-tree の一覧に [$p] が無い（diff の綴りと揃っていない。#1049 の形）"
+  done
+
+  # 対: 既定（quotePath=true、newline 区切り）では**実際に別の綴りになる**こと。
+  # これが赤なら、上の一致は「git がもう quote しない」から来ており、この検査は空振りしている。
+  local quoted
+  quoted=$(g merge-tree --write-tree --name-only origin/main topic | tail -n +2 | grep -c '^"' || true)
+  [[ $quoted -ge 1 ]] || fail "既定の merge-tree が 1 本もクォートしていない。この検査は空振りしている（git の挙動が変わった）"
+}
+
 # --- 3. the fix has to work ---------------------------------------------------------------------
 t_rebase_makes_it_pass() {
   new_repo; BASE_SHA=$(g rev-parse HEAD)
@@ -1207,6 +1374,10 @@ test_case "衝突する側は WOULD-LOSE として出る" t_conflicting_file_is_
 test_case "きれいにマージできる側は DIFF-DELETES として出る" t_cleanly_merging_file_is_reported_as_diff_deletes
 test_case "同じ行の2本目のコピーも数える（多重集合）" t_a_second_copy_of_an_existing_line_counts
 test_case "衝突ファイルの一覧は行全体で照合する（部分一致にしない）" t_conflicted_paths_are_matched_whole_line
+test_case "非 ASCII のパスも ASCII と同じ WOULD-LOSE になる（#1049）" t_nonascii_path_gets_the_same_severity_as_ascii
+test_case "非 ASCII のパスも、きれいにマージできるなら DIFF-DELETES（常に WOULD-LOSE にしていない。#1049）" t_nonascii_path_is_diff_deletes_when_it_merges_clean
+test_case "非 ASCII どうしでも深刻度を取り違えない（1 回の実行で両方出す。#1049）" t_nonascii_paths_keep_their_own_severity_in_one_run
+test_case "merge-tree と diff のパスの綴りが揃っている（前提を直接測る。#1049）" t_merge_tree_and_diff_agree_on_path_spelling
 test_case "rebase すれば通る" t_rebase_makes_it_pass
 test_case "悪い rebase のあと、引数なしは黙るが --verify は黙らない" t_default_mode_goes_quiet_after_a_bad_rebase_but_verify_does_not
 test_case "両方残す rebase なら --verify は通る" t_verify_passes_when_the_rebase_kept_both_sides
