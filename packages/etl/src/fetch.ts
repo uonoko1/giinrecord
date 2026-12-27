@@ -220,7 +220,7 @@ export async function fetchTextOr404(url: string, encoding: "utf-8" | "shift_jis
  * 返すのは最後に得た Response（502/503/504 を含む。ステータスの判定は呼び出し側が従来どおり行う）。
  * TypeError 以外の例外・再試行し尽くした TypeError は、URL と試行回数を付けた Error にして投げる。
  */
-async function fetchWithRetry(url: string): Promise<Response> {
+export async function fetchWithRetry(url: string): Promise<Response> {
   const retries = FETCH_MAX_ATTEMPTS - 1;
   const note = (attempt: number, reason: string): void => {
     process.stderr.write(`fetch: retry ${attempt}/${retries} ${url} (${reason})\n`);
