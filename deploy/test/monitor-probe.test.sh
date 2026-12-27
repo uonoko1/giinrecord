@@ -2035,7 +2035,7 @@ t_datapr_branches_match_the_workflows() {
   for w in districts local-assemblies; do
     b=$(sed -n 's/^  DATA_BRANCH: //p' "$ROOT_WF/$w.yml")
     [ -n "$b" ] || fail "$w.yml の DATA_BRANCH を読めない"
-    grep -qE "^BRANCHES=\(.*$b[ )]" "$MON/stuck-data-pr.sh" || fail "$b を見ていない"
+    grep -qE "^BRANCHES=\(.*${b}[ )]" "$MON/stuck-data-pr.sh" || fail "$b を見ていない"
   done
 }
 t_datapr_is_wired() {
