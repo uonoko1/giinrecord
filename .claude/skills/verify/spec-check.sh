@@ -3,12 +3,17 @@
 #   bash .claude/skills/verify/spec-check.sh [--origin URL] [--spec PATH] [S-01 ...]   → acceptance_after_release（本番項目）
 #   bash .claude/skills/verify/spec-check.sh --pre [S-01 ...]                            → acceptance（merge 前。repo のルートで流す）
 # --origin を渡すと https://giinrecord.jp をその URL に置き換えて流す（launch.sh の preview に向けられる）。
-# 1 行ずつ `timeout 120 bash -c` で流し、S-id ごとに pass / fail / none（ブロックに行が無い）を出す。
+# 1 行ずつ `timeout $SPEC_CHECK_TIMEOUT_S bash -c` で流し、S-id ごとに pass / fail / none（ブロックに行が無い）を出す。
+# 上限の既定は 120 秒。**書き換えの S-16 は `pnpm -r test` を流すので実測 357 秒**
+#（2026-12-27、igor で本番の unit と同じ制約 CPUQuota=400% MemoryMax=6G）。
+# 既定のままだと**1 行も完走しない**ので、runner（software-factory）はこれを環境変数で上げて呼ぶ。
+# 既定を上げないのは、短いはずの S-* の項目が黙って長く詰まるのを避けるため。
 # 終了コード: 全部 pass で 0。fail か none が 1 つでもあれば 1（測れていないものを緑にしない）。
 set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(git -C "$HERE" rev-parse --show-toplevel)
 SPEC="$ROOT/docs/spec/GIINRECORD.md"
+TIMEOUT_S=${SPEC_CHECK_TIMEOUT_S:-120}
 ORIGIN=""; SECTION=acceptance_after_release; IDS=()
 while [ $# -gt 0 ]; do
   case $1 in
@@ -38,7 +43,7 @@ while IFS=$'\t' read -r id sec cmd; do
   if [ -z "$cmd" ]; then echo "none $id ($sec にコマンドが無い)"; none=$((none + 1)); continue; fi
   run=$cmd
   [ -n "$ORIGIN" ] && run=${cmd//https:\/\/giinrecord.jp/$ORIGIN}
-  if (cd "$ROOT" && timeout 120 bash -c "$run") >/dev/null 2>&1; then
+  if (cd "$ROOT" && timeout "$TIMEOUT_S" bash -c "$run") >/dev/null 2>&1; then
     echo "pass $id: $run"; pass=$((pass + 1))
   else
     echo "fail $id: $run"; fail=$((fail + 1))
