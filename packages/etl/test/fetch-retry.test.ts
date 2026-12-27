@@ -1,5 +1,6 @@
 import { test, describe, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,6 +13,7 @@ import {
   GATEWAY_RETRY_INTERVAL_MS,
   HTML_INTERVAL_MS,
 } from "../src/fetch.ts";
+import { fetchBytes } from "../src/sources/districts/fetch.ts";
 
 /**
  * Issue #1340: 日次 ETL が衆院の質問主意書の取得で 3 晩落ちた。
@@ -228,5 +230,19 @@ describe("差し替え口", () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+});
+
+describe("選挙区の取得（districts/fetch.ts）も同じ再試行を通る（#1343）", () => {
+  const ZIP = "https://districts-retry.test.invalid/ken_all.zip";
+  // fetchBytes の置き場は setCacheDirForTest の外（packages/etl/.cache）なので、書いた 1 件を自分で消す
+  const cached = new URL(`../.cache/${createHash("sha1").update(ZIP).digest("hex")}.bin`, import.meta.url);
+  afterEach(() => rm(cached, { force: true }));
+
+  test("接続が 1 回切れても、2 回目の中身が返る", async () => {
+    script = [socketClosed(), ok("zip")];
+    assert.equal((await fetchBytes(ZIP, { noCache: true })).toString(), "zip");
+    assert.deepEqual(calls, [ZIP, ZIP]);
+    assert.equal(retryLines().length, 1);
   });
 });

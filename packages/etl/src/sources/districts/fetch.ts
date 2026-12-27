@@ -1,8 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { HTML_INTERVAL_MS, sleep } from "../../fetch.ts";
+import { fetchWithRetry, HTML_INTERVAL_MS, sleep } from "../../fetch.ts";
 
-const UA = "giinrecord-etl/0.1 (+https://github.com/uonoko1/giinrecord)";
 const CACHE_DIR = new URL("../../../.cache/", import.meta.url);
 
 /**
@@ -15,7 +14,7 @@ export async function fetchBytes(url: string, opts: { noCache?: boolean } = {}):
   if (!opts.noCache) {
     try { return await readFile(file); } catch { /* miss */ }
   }
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  const res = await fetchWithRetry(url);
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
   const buf = Buffer.from(await res.arrayBuffer());
   await writeFile(file, buf);

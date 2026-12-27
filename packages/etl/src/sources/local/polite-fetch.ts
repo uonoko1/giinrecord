@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import iconv from "iconv-lite";
 import { createHash } from "node:crypto";
-import { POLITENESS_FLOOR_MS, sleep } from "../../fetch.ts";
+import { fetchWithRetry, POLITENESS_FLOOR_MS, sleep } from "../../fetch.ts";
 
 /**
  * 地方議会サイト向けの丁寧な取得（Issue #157）。
@@ -10,7 +10,6 @@ import { POLITENESS_FLOOR_MS, sleep } from "../../fetch.ts";
  * - robots.txt を読み、このパスが User-agent: * か giinrecord-etl に対して Disallow なら取得しない（404 なら制限なし）。
  * - PDF（URL 固定）だけ .cache/ にキャッシュする。HTML は毎回取得。
  */
-const UA = "giinrecord-etl/0.1 (+https://github.com/uonoko1/giinrecord)";
 /** 値と根拠は `fetch.ts`。#231 で国会側も同じ下限に揃えた。 */
 const MIN_INTERVAL_MS = POLITENESS_FLOOR_MS;
 const CACHE_DIR = new URL("../../../.cache/", import.meta.url);
@@ -112,12 +111,20 @@ export class PoliteFetcher {
   private async wait(): Promise<void> {
     const gap = Date.now() - this.lastFetch;
     if (gap < MIN_INTERVAL_MS) await sleep(MIN_INTERVAL_MS - gap);
-    this.lastFetch = Date.now();
+  }
+
+  /** 間隔は**最後の試行が終わった時刻**から数える。最初の試行から数えると、再試行の直後に次の URL へ飛んでしまう（#1343）。 */
+  private async request(url: string): Promise<Response> {
+    await this.wait();
+    try {
+      return await fetchWithRetry(url);
+    } finally {
+      this.lastFetch = Date.now();
+    }
   }
 
   private async loadRobots(): Promise<RobotsRules> {
-    await this.wait();
-    const res = await fetch(`https://${this.host}/robots.txt`, { headers: { "User-Agent": UA } });
+    const res = await this.request(`https://${this.host}/robots.txt`);
     if (res.status === 404) return { disallow: [] };
     if (!res.ok) throw new Error(`robots.txt: HTTP ${res.status}`);
     const text = await res.text();
@@ -134,8 +141,7 @@ export class PoliteFetcher {
 
   private async get(url: string): Promise<Buffer> {
     await this.guard(url);
-    await this.wait();
-    const res = await fetch(url, { headers: { "User-Agent": UA } });
+    const res = await this.request(url);
     if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
     this.fetched.push({ url, fetchedAt: new Date().toISOString() });
     return Buffer.from(await res.arrayBuffer());
