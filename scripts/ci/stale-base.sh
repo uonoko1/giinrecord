@@ -672,10 +672,22 @@ MERGE_BASE=$(git merge-base "$BASE_SHA" "$HEAD_SHA") || {
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
-# The three-way merge of the two commits, the one GitHub would run. Line 1 is the resulting tree; on
-# conflict (exit 1) the remaining lines are the conflicted paths. Any other exit is a real failure.
+# The three-way merge of the two commits, the one GitHub would run. Field 1 is the resulting tree; on
+# conflict (exit 1) the remaining fields are the conflicted paths. Any other exit is a real failure.
+#
+# `-z` と `--no-messages` の両方が要る（#1049）。`git diff -z` の側は生のパスを出すので、
+# ここも生のパスで揃えないと、**非 ASCII のパスだけ照合に落ちて深刻度が 1 段弱く出る**
+# （この repo の `data/` は追跡 8,907 本のうち 6,540 本（73.4%）が非 ASCII。実測）。
+#
+# **`-c core.quotePath=false` では足りない。** 変な名前 8 種で実測した結果:
+#   `-z` 8/8  ／  `core.quotePath=false` 5/8（バックスラッシュ・`"`・タブが残る）
+# 今日の追跡パスにこの 3 文字は 0 件だが、これは**同じ形のバグの 2 件目**なので
+# （1 件目は #1046 の `etl-data-only-push.sh`）、今日の木に合わせた部分的な手は取らない。
+#
+# `--no-messages` は「Auto-merging …」「CONFLICT (content): …」をパスの一覧から外す。
+# 付けないと、`Auto-merging docs/x.md` という名前のファイルが衝突扱いになりうる（今日は該当 0 件）。
 set +e
-git merge-tree --write-tree --name-only "$BASE_SHA" "$HEAD_SHA" > "$TMP/merge" 2> "$TMP/merge.err"
+git merge-tree -z --write-tree --name-only --no-messages "$BASE_SHA" "$HEAD_SHA" > "$TMP/merge" 2> "$TMP/merge.err"
 MERGE_STATUS=$?
 set -e
 if [[ $MERGE_STATUS -gt 1 ]]; then
@@ -683,10 +695,18 @@ if [[ $MERGE_STATUS -gt 1 ]]; then
   cat "$TMP/merge.err" >&2
   exit 2
 fi
-# Line 1 is the resulting tree oid, which is not needed; lines 2.. are the conflicted paths.
+# Field 1 is the resulting tree oid, which is not needed; fields 2.. are the conflicted paths.
 # Kept as an exact-match set — a substring test would let `docs/a.md` cover `docs/a.md.bak`.
-tail -n +2 "$TMP/merge" > "$TMP/conflicted"
-is_conflicted() { LC_ALL=C grep -qxF -- "$1" "$TMP/conflicted"; }
+# **`grep -qxF` には戻せない。** `grep` は行で区切るので、NUL 区切りの一覧を食わせると
+# 全体が 1 行になり、どのパスも「完全一致」しなくなる。連想配列のキーなら、
+# 行区切りに頼らずに完全一致のままでいられる（パスに改行が入っても壊れない）。
+declare -A CONFLICTED=()
+mapfile -d '' -t MERGE_FIELDS < "$TMP/merge"
+for ((i = 1; i < ${#MERGE_FIELDS[@]}; i++)); do
+  [[ -n ${MERGE_FIELDS[i]} ]] || continue
+  CONFLICTED["${MERGE_FIELDS[i]}"]=1
+done
+is_conflicted() { [[ -v CONFLICTED["$1"] ]]; }
 
 # multiset <tree-ish> <path> → the file's lines, sorted, each prefixed with its occurrence number, so
 # that `comm` on two of these subtracts multisets.
