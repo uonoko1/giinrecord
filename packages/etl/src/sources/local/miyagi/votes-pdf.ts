@@ -63,6 +63,13 @@ export interface VotePdf {
 
 const LEFT_HEADERS = [/議案等番/, /号/, /件名/, /議決月日/, /出席者数/, /表決者数/, /賛成者数/, /反対者数/, /表決方法/, /議決結果/];
 const SESSION_LABEL = /^第(\d+)回宮城県議会（(令和|平成)(\d+)年(\d+)月(定例会|臨時会)）$/;
+const LEGEND_HEADING = /^＜.+＞$/;
+
+/** 空白（全角を含む）を除く */
+const squash = (s: string): string => s.replace(/\s+/g, "");
+
+/** 上の行から、同じ行の中は左から読む */
+const readingOrder = (items: Item[]): string => items.sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("");
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
   const pages = await readPages(bytes);
@@ -71,45 +78,33 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
   const legend = parseLegend(pages[0].items, head.tableTop);
   let members: VotePdfMember[] | undefined;
   const rows: VotePdfRow[] = [];
-  let unknownCells = 0;
-  for (let p = 0; p < pages.length; p++) {
-    const page = pages[p];
+  for (const [p, page] of pages.entries()) {
+    const pageNo = p + 1;
     const pageHead = parseHeader(page.items);
-    if (pageHead.sessionLabel !== head.sessionLabel) throw new Error(`page ${p + 1}: session label ${pageHead.sessionLabel} !== ${head.sessionLabel}`);
-    const grid = buildGrid(page, pageHead.tableTop, p + 1);
-    const pageMembers = readMembers(page, grid, legend, p + 1);
-    if (!members) members = pageMembers;
-    else if (JSON.stringify(members) !== JSON.stringify(pageMembers)) throw new Error(`page ${p + 1}: member columns differ from page 1`);
-    const pageRows = readRows(page, grid, p + 1, members.length);
-    for (const row of pageRows) {
-      checkCellsAgainstLegend(row.cells, legend.votes, `page ${row.page} ${row.kind} ${row.number}`);
-      unknownCells += row.cells.filter((c) => c === UNKNOWN_CELL).length;
-    }
+    if (pageHead.sessionLabel !== head.sessionLabel) throw new Error(`page ${pageNo}: session label ${pageHead.sessionLabel} !== ${head.sessionLabel}`);
+    const grid = buildGrid(page, pageHead.tableTop, pageNo);
+    const pageMembers = readMembers(page, grid, legend, pageNo);
+    checkLeftHeaders(page, grid, pageNo);
+    members ??= pageMembers;
+    if (JSON.stringify(members) !== JSON.stringify(pageMembers)) throw new Error(`page ${pageNo}: member columns differ from page 1`);
+    const pageRows = readRows(page, grid, pageNo, members.length);
+    for (const row of pageRows) checkCellsAgainstLegend(row.cells, legend.votes, `page ${row.page} ${row.kind} ${row.number}`);
     rows.push(...pageRows);
   }
   if (!members || members.length === 0) throw new Error("no member columns found");
   if (rows.length === 0) throw new Error("no rows found");
+  const unknownCells = rows.flatMap((r) => r.cells).filter((c) => c === UNKNOWN_CELL).length;
   return { ...head, legend, members, rows, unknownCells };
 }
 
 /**
- * **宮城だけの字形の揺れ: `-` U+002D → `－` U+FF0D**（#901。第391回 `hyouketsu060313.pdf` の 1 セル）。
+ * 宮城だけの字形の揺れ: `-` U+002D → `－` U+FF0D（#901。第391回 `hyouketsu060313.pdf` の 1 セル）。
  *
- * **共有の `glyph-variants.ts` に足してはいけない**——
- * **滋賀の凡例は `-` U+002D そのものを「欠席」の鍵として使っている**
- * （`Kg220_240424-sanpi.pdf` の凡例は `{"-":"欠席","議":"議長（表決権なし）","退":"退席"}`。実測）。
- * **共有の表で `-` → `－` に寄せると、その本の凡例から `-` が引けなくなる**（#950 の奈良が同じ判断をした）。
- * **同じ符号位置が議会ごとに違う意味を持つので、「見た目が同じ別コードポイント」ではなく意味の衝突である。**
- *
- * **宮城でこの向きに寄せてよい根拠**（実測。**議会の中で閉じている**）:
- * **宮城の 13 本の凡例に `-` U+002D は 1 度も出てこない**（**`－` U+FF0D が「議場に不在」の鍵**）。
- * **つまり宮城では `-` が別の意味を持つことが無いので、寄せても意味が衝突しない。**
- * **第391回のダッシュ様の字を全部数えた**: **`－` U+FF0D が 5 個（5 ページに繰り返される凡例の行だけ。
- * 本文のセルには 1 つも無い）・`ー` U+30FC が 11 個（件名の長音）・`-` U+002D が 1 個。**
- * **その 1 個は 知事提出議案1 の最後の議員のセルで、公表数と矛盾しない**
- * （**出席59 / 表決57 / 賛成41 / 反対16。`議` 1 と `-` 1 の 2 人が表決に加わらない**）。
- *
- * **寄せた先が凡例に無ければ、これまでどおり例外になる**（#674 / #569 の原則は緩めていない）。
+ * 共有の `glyph-variants.ts` には足さない。滋賀の凡例は `-` U+002D そのものを「欠席」の鍵にしている
+ * （`Kg220_240424-sanpi.pdf`）ので、共有の表で寄せると滋賀の凡例から `-` が引けなくなる（#950 の奈良と同じ判断）。
+ * 宮城の 13 本の凡例に `-` U+002D は出てこない（`－` U+FF0D が「議場に不在」の鍵）ので、宮城の中では意味が衝突しない。
+ * 第391回の 1 個は知事提出議案1 の最後の議員のセルで、公表数（出席59 / 表決57）と矛盾しない。
+ * 寄せた先が凡例に無ければ、これまでどおり例外になる（#674 / #569）。
  */
 const MIYAGI_GLYPH_VARIANTS: Readonly<Record<string, string>> = { "-": "－" };
 
@@ -130,37 +125,31 @@ export function checkCellsAgainstLegend(cells: readonly string[], votes: Record<
 function parseHeader(items: Item[]): { sessionLabel: string; sessionId: string; sessionYear: number; sessionMonth: number; tableTop: number } {
   const label = items.find((i) => SESSION_LABEL.test(i.str));
   if (!label) throw new Error("session label (第N回宮城県議会（…）) not found in page header");
-  const m = label.str.match(SESSION_LABEL)!;
-  const year = m[2] === "令和" ? 2018 + Number(m[3]) : 1988 + Number(m[3]);
-  // 表の上端 = 凡例の下（最初の凡例行より下で最も高い位置にある行見出し）。会派見出し・氏名・列見出しはこの下。
-  const legendBottom = Math.min(...items.filter((i) => /^＜.+＞$/.test(i.str)).map((i) => i.y));
-  if (!Number.isFinite(legendBottom)) throw new Error("legend headings (＜会派名＞ …) not found");
-  return { sessionLabel: label.str, sessionId: m[1], sessionYear: year, sessionMonth: Number(m[4]), tableTop: legendBottom };
+  const [, sessionId, era, eraYear, month] = label.str.match(SESSION_LABEL)!;
+  // 表の上端 = 凡例の見出し（＜…＞）のうち最も低いもの。会派見出し・氏名・列見出しはこの下。
+  const tableTop = Math.min(...items.filter((i) => LEGEND_HEADING.test(i.str)).map((i) => i.y));
+  if (!Number.isFinite(tableTop)) throw new Error("legend headings (＜会派名＞ …) not found");
+  const sessionYear = (era === "令和" ? 2018 : 1988) + Number(eraYear);
+  return { sessionLabel: label.str, sessionId, sessionYear, sessionMonth: Number(month), tableTop };
 }
 
 function parseLegend(items: Item[], tableTop: number): VotePdfLegend {
-  const heads = items.filter((i) => /^＜.+＞$/.test(i.str)).sort((a, b) => a.x - b.x);
-  const col = (name: string) => heads.find((h) => h.str === name);
-  const groupsHead = col("＜会派名＞");
-  const methodsHead = col("＜表決方法＞");
-  const votesHead = col("＜賛否欄＞");
-  if (!groupsHead || !methodsHead || !votesHead) throw new Error(`legend headings missing: ${heads.map((h) => h.str).join(" ")}`);
+  const heads = items.filter((i) => LEGEND_HEADING.test(i.str)).sort((a, b) => a.x - b.x);
+  const methodsHead = heads.find((h) => h.str === "＜表決方法＞");
+  const votesHead = heads.find((h) => h.str === "＜賛否欄＞");
+  if (!heads.some((h) => h.str === "＜会派名＞") || !methodsHead || !votesHead) throw new Error(`legend headings missing: ${heads.map((h) => h.str).join(" ")}`);
   const legend: VotePdfLegend = { votes: {}, methods: {}, groups: {} };
-  // 凡例は見出し行より下、表（会派見出し）より上。表の上端は凡例の最下行の下にある最初の罫線より上なので、
-  // ここでは「＜…＞ の y より下で、表の会派見出し（y が小さい）より上」を、凡例アイテムの形（「X：Y」）で拾う。
+  // 凡例の行は表の上端のすぐ上（60pt 以内）にある「X：Y」の形のアイテム。どの見出しの下かは x で決める。
   const legendRows = items.filter((i) => i.y < tableTop && /^[^：]+：.+$/.test(i.str) && i.y > tableTop - 60);
   for (const it of legendRows) {
     const [key, ...rest] = it.str.split("：");
-    const value = rest.join("：").replace(/[\s　]+/g, "");
     const target = it.x >= votesHead.x - 20 ? legend.votes : it.x >= methodsHead.x - 20 ? legend.methods : legend.groups;
     // 賛否の記号（－ など）は原文のまま。会派略称だけ NFKC（見出しの「21世紀ｸ」と合わせる）
-    const k = (target === legend.groups ? key.normalize("NFKC") : key).replace(/[\s　]+/g, "");
+    const k = squash(target === legend.groups ? key.normalize("NFKC") : key);
     if (k in target) throw new Error(`legend key ${k} appears twice`);
-    target[k] = value;
+    target[k] = squash(rest.join("："));
   }
-  if (Object.keys(legend.votes).length === 0 || Object.keys(legend.methods).length === 0 || Object.keys(legend.groups).length === 0) {
-    throw new Error(`legend incomplete: ${JSON.stringify(legend)}`);
-  }
+  if (Object.values(legend).some((t) => Object.keys(t).length === 0)) throw new Error(`legend incomplete: ${JSON.stringify(legend)}`);
   return legend;
 }
 
@@ -194,53 +183,53 @@ function buildGrid(page: PageGeometry, tableTop: number, pageNo: number): Grid {
   const bottom = Math.min(...hl.map((l) => l.y));
   const left = Math.min(...vl.map((l) => l.x));
   const right = Math.max(...vl.map((l) => l.x));
-  // 会派見出しの下の罫線: 表の右側だけに引かれている（左 10 列の見出しは 1 段）。表の上端の次に高い、右端まで届く線。
+  // 会派見出しの下の罫線は表の右側だけに引かれている（左 10 列の見出しは 1 段）。表の上端の次に高い、右端まで届く線。
   const wide = hl.filter((l) => l.x1 >= right - 2).map((l) => l.y);
   const groupBottom = cluster(wide).filter((y) => y < top - 2).sort((a, b) => b - a)[0];
-  // 本文の上端: 表の全幅（左端から）に引かれた線のうち、表の上端の次に高いもの。
+  // 本文の上端: 表の全幅に引かれた線のうち、表の上端の次に高いもの。
   const full = cluster(hl.filter((l) => l.x0 <= left + 2 && l.x1 >= right - 2).map((l) => l.y)).sort((a, b) => b - a);
   const bodyTop = full.find((y) => y < top - 2);
   if (groupBottom === undefined || bodyTop === undefined || groupBottom <= bodyTop) throw new Error(`${label}: header rules not found (top ${top}, groupBottom ${groupBottom}, bodyTop ${bodyTop})`);
-  // 列境界: 本文まで届く縦線（氏名欄の下まで）。会派見出しまで届く縦線が会派の境界。
+  // 列境界は本文まで届く縦線。そのうち会派見出しの上端まで届く線が会派の境界。
   const colXs = cluster(vl.filter((l) => l.y0 <= bodyTop + 2).map((l) => l.x));
   const groupXs = cluster(vl.filter((l) => l.y1 >= top - 2 && l.y0 <= bodyTop + 2).map((l) => l.x));
-  // 左 10 列は「会派見出しの結合セルが始まる線」より左。会派の境界のうち、左から数えて 10 本目の列境界以降に最初に現れる線。
   if (colXs.length < 12) throw new Error(`${label}: too few column rules (${colXs.length})`);
+  // 議員の列は左 10 列の右端から始まり、そこは会派の境界でもあるはず。
   const voteStart = colXs[10];
   if (!groupXs.some((x) => Math.abs(x - voteStart) <= EPS)) throw new Error(`${label}: vote area does not start at a group boundary (col 10 at ${voteStart.toFixed(1)}, group rules ${groupXs.map((x) => x.toFixed(1)).join(" ")})`);
   const leftCols = colXs.slice(0, 11);
-  const voteCols = colXs.slice(10);
-  const groupCols = groupXs.filter((x) => x >= voteStart - EPS);
-  // 行境界: 件名列（leftCols[2]..[3]）を横切る線。本文の上端と下端を含む。
-  const titleX = (leftCols[2] + leftCols[3]) / 2;
-  const rowLines = cluster(hl.filter((l) => l.x0 <= titleX && l.x1 >= titleX && l.y <= bodyTop + 2).map((l) => l.y)).sort((a, b) => b - a);
-  const kindX = (leftCols[0] + leftCols[1]) / 2;
-  const kindLines = cluster(hl.filter((l) => l.x0 <= kindX && l.x1 >= kindX && l.y <= bodyTop + 2).map((l) => l.y)).sort((a, b) => b - a);
+  // x を横切る本文の横罫線（上から下へ）。行は件名列、種別の結合セルは種別列で取る。
+  const linesCrossing = (x: number) => cluster(hl.filter((l) => l.x0 <= x && l.x1 >= x && l.y <= bodyTop + 2).map((l) => l.y)).sort((a, b) => b - a);
+  const rowLines = linesCrossing((leftCols[2] + leftCols[3]) / 2);
+  const kindLines = linesCrossing((leftCols[0] + leftCols[1]) / 2);
   if (rowLines.length < 2 || kindLines.length < 2) throw new Error(`${label}: row rules not found`);
   if (Math.abs(rowLines[0] - bodyTop) > EPS || Math.abs(rowLines[rowLines.length - 1] - bottom) > EPS) throw new Error(`${label}: body rows do not span the table`);
-  return { top, bodyTop, bottom, leftCols, voteCols, groupCols, groupBottom, rowLines, kindLines };
+  return {
+    top,
+    bodyTop,
+    bottom,
+    leftCols,
+    voteCols: colXs.slice(10),
+    groupCols: groupXs.filter((x) => x >= voteStart - EPS),
+    groupBottom,
+    rowLines,
+    kindLines,
+  };
 }
 
 /* ---------- members ---------- */
 
 function readMembers(page: PageGeometry, grid: Grid, legend: VotePdfLegend, pageNo: number): VotePdfMember[] {
   const label = `page ${pageNo}`;
-  // 会派見出し（結合セル）: 会派境界ごとに、会派行（groupBottom〜top）の文字を集める。
   const groups: { x0: number; x1: number; text: string; name: string }[] = [];
   for (let g = 0; g + 1 < grid.groupCols.length; g++) {
     const x0 = grid.groupCols[g];
     const x1 = grid.groupCols[g + 1];
     const chars = page.items.filter((i) => within(i.cx, x0, x1) && within(i.cy, grid.groupBottom, grid.top));
-    const text = chars.sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "").normalize("NFKC");
-    // **見出しが空の帯は「読めていない」ということ**——**これは今までどおり例外**（レイアウト変化の検出）。
+    const text = squash(readingOrder(chars)).normalize("NFKC");
     if (text === "") throw new Error(`${label}: group heading at [${x0.toFixed(1)},${x1.toFixed(1)}] has no text`);
-    // **凡例の `＜会派名＞` は「略称：正式名称」の辞書で、略称と正式名称が同じ会派の行を書かない本がある**（#901）。
-    // **実測（index の 77 本すべての 1 ページ目を開いた）**: **辞書に無い見出しは第394〜397回の `無所属` 4 本だけ**で、
-    // **どれも議員 1 人ぶんの帯**。**同じ県の第388・389回では、同じ凡例に `無所属：無所属` と
-    // `無所属の会：無所属の会` という恒真な行が実際に書いてある**——
-    // **県は「略称＝正式名称」の会派を、書く本と書かない本の両方を出している。**
-    // **だから辞書に無ければ見出しの原文をそのまま会派名にする**（**原文に無い文字を足さない**。#569）。
-    // **推定ではない**: 対応づけるべき正式名称を当てているのではなく、**県が書くときに書く文字**を置いている。
+    // 凡例の＜会派名＞は略称と正式名称が同じ会派を書かない本がある（第394〜397回の `無所属`。第388・389回は
+    // `無所属：無所属` と書いている）。凡例に無ければ見出しの原文をそのまま会派名にする（文字を足さない。#901 / #569）。
     const name = legend.groups[text] ?? text;
     groups.push({ x0, x1, text, name });
   }
@@ -251,57 +240,53 @@ function readMembers(page: PageGeometry, grid: Grid, legend: VotePdfLegend, page
     const chars = page.items.filter((i) => within(i.cx, x0, x1) && within(i.cy, grid.bodyTop, grid.groupBottom));
     if (chars.length === 0) throw new Error(`${label}: member column ${c} has no name`);
     const nameText = joinVertical(chars);
-    const mid = (x0 + x1) / 2;
-    const group = groups.find((g) => within(mid, g.x0, g.x1));
+    const group = groups.find((g) => within((x0 + x1) / 2, g.x0, g.x1));
     if (!group) throw new Error(`${label}: member column "${nameText}" is not under any group heading`);
     members.push({ nameText, groupText: group.text, group: group.name });
-  }
-  // 左 10 列の見出しが期待どおりか（レイアウト変化の検出）
-  for (let c = 0; c < 10; c++) {
-    const chars = page.items.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]) && within(i.cy, grid.bodyTop, grid.top));
-    const text = chars.sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("");
-    if (!LEFT_HEADERS[c].test(text)) throw new Error(`${label}: column ${c} header "${text}" does not match ${LEFT_HEADERS[c]}`);
   }
   return members;
 }
 
+/** 左 10 列の見出しが期待どおりか（レイアウト変化の検出） */
+function checkLeftHeaders(page: PageGeometry, grid: Grid, pageNo: number): void {
+  for (const [c, expected] of LEFT_HEADERS.entries()) {
+    const text = readingOrder(page.items.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]) && within(i.cy, grid.bodyTop, grid.top)));
+    if (!expected.test(text)) throw new Error(`page ${pageNo}: column ${c} header "${text}" does not match ${expected}`);
+  }
+}
+
 /* ---------- rows ---------- */
 
-function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number): VotePdfRow[] {
-  const label = `page ${pageNo}`;
-  const body = page.items.filter((i) => within(i.cy, grid.bottom, grid.bodyTop));
-  // 種別（結合セル）の文字列をセルごとに
+/** 種別の結合セル。縦書き 1 文字ずつのことも、横書き 1 アイテム（「決議案」。番号列にはみ出す）のこともあるので、左端の x で列を決める */
+function readKinds(body: Item[], grid: Grid): { y0: number; y1: number; text: string }[] {
   const kinds: { y0: number; y1: number; text: string }[] = [];
   for (let k = 0; k + 1 < grid.kindLines.length; k++) {
     const y1 = grid.kindLines[k];
     const y0 = grid.kindLines[k + 1];
-    // 種別は縦書き 1 文字ずつのことも、横書き 1 アイテム（「決議案」。番号列にはみ出す）のこともあるので、左端の x で列を決める
     const chars = body.filter((i) => within(i.x + 1, grid.leftCols[0], grid.leftCols[1]) && within(i.cy, y0, y1));
-    kinds.push({ y0, y1, text: joinVertical(chars).replace(/\s+/g, "") });
+    kinds.push({ y0, y1, text: squash(joinVertical(chars)) });
   }
+  return kinds;
+}
+
+function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number): VotePdfRow[] {
+  const body = page.items.filter((i) => within(i.cy, grid.bottom, grid.bodyTop));
+  const kinds = readKinds(body, grid);
   const rows: VotePdfRow[] = [];
   for (let r = 0; r + 1 < grid.rowLines.length; r++) {
     const y1 = grid.rowLines[r];
     const y0 = grid.rowLines[r + 1];
     const inRow = body.filter((i) => within(i.cy, y0, y1));
     if (inRow.length === 0) continue; // 空の行（余白）
-    const cellText = (c: number) => {
-      const chars = inRow.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]));
-      return chars.sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("").replace(/[\s　]+/g, "");
-    };
-    const number = cellText(1);
-    const title = cellText(2);
-    const dateText = cellText(3);
-    const nums = [4, 5, 6, 7].map(cellText);
-    const methodText = cellText(8);
-    const result = cellText(9);
-    const rowLabel = `${label} row ${r + 1} (${number} ${title})`;
+    const cellText = (c: number) => squash(readingOrder(inRow.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]))));
+    const [number, title, dateText, present, voting, yes, no, methodText, result] = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(cellText);
+    const nums = [present, voting, yes, no];
+    const rowLabel = `page ${pageNo} row ${r + 1} (${number} ${title})`;
     // 番号は空のことがある（決議案）。他は必須
     if (title === "" || dateText === "" || methodText === "" || result === "") throw new Error(`${rowLabel}: incomplete row (title/date/method/result)`);
     if (!/^\d{1,2}\/\d{1,2}$/.test(dateText)) throw new Error(`${rowLabel}: date "${dateText}" is not M/D`);
     if (nums.some((n) => !/^\d+$/.test(n))) throw new Error(`${rowLabel}: counts "${nums.join(",")}" are not numbers`);
-    const mid = (y0 + y1) / 2;
-    const kind = kinds.find((k) => within(mid, k.y0, k.y1));
+    const kind = kinds.find((k) => within((y0 + y1) / 2, k.y0, k.y1));
     if (!kind || kind.text === "") throw new Error(`${rowLabel}: 議案種別 not found`);
     // 表決のセル: 各議員の列に、この行の文字がちょうど 1 つ入るときだけ採用
     const cells: string[] = new Array(memberCount).fill(UNKNOWN_CELL);
@@ -315,8 +300,8 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
       if (c === undefined) unplaced.push(it);
       else hits[c].push(it);
     }
-    for (let c = 0; c < memberCount; c++) {
-      if (hits[c].length === 1 && hits[c][0].str.length === 1) cells[c] = hits[c][0].str;
+    for (const [c, hit] of hits.entries()) {
+      if (hit.length === 1 && hit[0].str.length === 1) cells[c] = hit[0].str;
     }
     // 境界上の文字: 隣り合う列のどちらか分からないので両方を不明にする
     for (const it of unplaced) {
@@ -330,7 +315,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
       number,
       title,
       dateText,
-      counts: { present: Number(nums[0]), voting: Number(nums[1]), yes: Number(nums[2]), no: Number(nums[3]) },
+      counts: { present: Number(present), voting: Number(voting), yes: Number(yes), no: Number(no) },
       methodText,
       result,
       cells,
