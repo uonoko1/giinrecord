@@ -135,11 +135,16 @@ const PRESENCE: Record<string, number> = {
   sourceUrl: 1941,
   status: 1941,
   title: 1941,
-  submitterText: 1939,
-  referral: 1702,
+  // 2026-12-27 に測り直した（**4 項目とも増えた。減った項目は 1 つも無い**）。
+  // 2026-11-08 の値 → 今日の値: result 1299→1362 / received 1266→1329 / referral 1702→1713 /
+  // submitterText 1939→1940。母数は 1,941 件で不動、項目の集合も同じ。
+  // 増えたのは継続審議の議案が次の回次で結果・受理日・付託を得たため（#1218 / #1232 が直した後勝ちの逆向き）。
+  // **このファイルの作法どおり「増えたので表を書き換えて内訳を残す」**。減った方向には合わせていない
+  submitterText: 1940,
+  referral: 1713,
   number: 1435,
-  result: 1299,
-  received: 1266,
+  result: 1362,
+  received: 1329,
   shugiinGroupStance: 928,
   submitterNames: 540,
   kindText: 521,
