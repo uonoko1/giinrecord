@@ -47,6 +47,27 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
  * （衆院議員 465 名中 195 名は個人の行為が 1 行も無かった。#237）。
  */
 const SPEECH_SCOPE: SpeechScope = "all";
+
+/** 壊れた出力を data/ に書かずに止める（前回出力からの後退・契約違反）。 */
+function refuseToPublish(header: string, lines: string[], footer?: string): never {
+  console.error(header);
+  for (const line of lines) console.error(`  ${line}`);
+  if (footer) console.error(`  ${footer}`);
+  process.exit(1);
+}
+
+/** 名簿の会派略称のうち対応表に無いもの。ETL は止めず原文のまま出し、運用者が対応表に追記する（Issue #36）。 */
+function warnUnknownGroups(label: string, table: string, groups: { group: string; memberIds: string[] }[]): void {
+  if (!groups.length) return;
+  console.warn(`unknown ${label}group abbreviations: ${groups.length} (see data/unmatched-groups.json; add to ${table})`);
+  for (const g of groups) console.warn(`  ${g.group}: ${g.memberIds.join(", ")}`);
+}
+
+/** 発言のうち名簿に紐づいた数と、そのうち役職付きの数。 */
+function speechTally(speeches: Speech[]): string {
+  const matched = speeches.filter((s) => s.memberId);
+  return `${matched.length} matched, ${matched.filter((s) => s.position).length} with position`;
+}
 const requested = process.argv.slice(2).map(Number).filter(Boolean);
 const plan = planSessions(requested, await readSessionsOnDisk(DATA));
 const targets = plan.targets;
@@ -66,54 +87,30 @@ setLatestSession(memberSession);
 if (cacheClosedSessionsEnabled()) {
   console.log(`cache: ETL_CACHE_CLOSED_SESSIONS=1 (sessions < ${memberSession} are read from .cache when present; session ${memberSession} is always re-fetched)`);
 }
-const rosterSessions: number[] = [];
 const rosters: Roster[] = [];
 for (const session of rosterSessionsFor(plan.all)) {
   const roster = await fetchMembers(session);
   if (!roster) { console.log(`session ${session}: no roster published (404)`); continue; }
   console.log(`session ${session}: ${roster.length} members in roster`);
-  rosterSessions.push(session);
   rosters.push({ session, members: roster });
 }
 const members = mergeRosters(rosters);
 console.log(`members: ${members.length} (${members.filter((m) => m.current).length} current)`);
-// 名簿の会派略称は正式名称に解決して公開する。未知の略称は ETL を止めず原文のまま出し、運用者が対応表に追記する（Issue #36）。
+// 名簿の会派略称は正式名称に解決して公開する。
 const groupsUnknown = unmatchedGroups(members);
-if (groupsUnknown.length) {
-  console.warn(`unknown group abbreviations: ${groupsUnknown.length} (see data/unmatched-groups.json; add to sangiin-groups.ts)`);
-  for (const g of groupsUnknown) console.warn(`  ${g.group}: ${g.memberIds.join(", ")}`);
-}
+warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
 // 衆院: 回次ごとの名簿は無く「現在」の名簿だけ（Issue #71）。個人別投票が公開されていないので採決の突合は参院名簿（members）だけで行い、
 // 衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せに使う。公開する index には両院を並べる（house で区別）。
 const shugiin = await fetchShugiinMembers(memberSession);
 console.log(`shugiin: ${shugiin.members.length} members in roster (as of ${shugiin.asOf ?? "unknown"})`);
 const shugiinGroupsUnknown = unmatchedShugiinGroups(shugiin.members);
-if (shugiinGroupsUnknown.length) {
-  console.warn(`unknown shugiin group abbreviations: ${shugiinGroupsUnknown.length} (see data/unmatched-groups.json; add to shugiin-groups.ts)`);
-  for (const g of shugiinGroupsUnknown) console.warn(`  ${g.group}: ${g.memberIds.join(", ")}`);
-}
+warnUnknownGroups("shugiin ", "shugiin-groups.ts", shugiinGroupsUnknown);
 
-// **名簿がその回次の在職を確認できない targets の回次（#1247）。**
-//
-// 参院名簿 `giin/{N}/giin.htm` は**第216回以降しか公開されていない**（上のループで 404 を飛ばしている）。
-// 遡り（`pnpm etl 200 … 216`）はその回次を targets に入れるので、下の発言・委員会名簿のループが
-// 会議録 API から氏名を取りに行くが、`tenureVerified` はその回次の在職を名簿から確認できず
-// **候補を 1 人も残さない**（#230。正しい振る舞い）。取った氏名は**全件** unmatched に落ちる。
-//
-// **実測 2026-10-08**（実物の fixture。`packages/etl/test/roster-covered-sessions.test.ts`）:
-// 同じ名簿・同じコードで**第204回は出席者 117 名が 0 件突合・117 件 unmatched**、
-// **第217回は 93 名が 93 件突合・0 件 unmatched**。回次が名簿の範囲に在るかどうかだけが違う。
-//
-// 発言（`speechId`）と委員会出席（`meetingId`）は回次を id から引けないので
-// `sessionOfUnmatched` が回次別ファイルに分けられず、**まるごと `unmatched.json` に入る**（#219 の設計）。
-// `/coverage` が読む唯一のファイルがそれなので、**6 週間 335 行 ⟷ 222,578 行で振動していた**。
-//
-// **衆院側には同じ規則が既に在る**（下の「過去回次を取っても tenureVerified が候補を落として
-// 全件 unmatched になるだけ。取りに行かない」）。**参院側に回次ごとの判定が無かった**だけである。
-//
-// **採決には効かせない**。票の未突合は `rollCallId` から回次を引けるので回次別ファイルに分かれ、
-// `unmatched.json` には入らない。第142〜199回の全票が未突合になるのは #217 から承知の設計で、
-// **遡りの価値はそこに在る**ので、名簿の無い回次の採決は今までどおり取る。
+// 名簿がその回次の在職を確認できない targets の回次（#1247）。参院名簿は第216回以降しか公開されていない。
+// そこで会議録 API から氏名を取ると tenureVerified が候補を 1 人も残さず（#230）、全件が unmatched に落ちる。
+// 発言（speechId）と委員会出席（meetingId）は回次を id から引けないので、その行は /coverage が読む unmatched.json に入る
+// （実測 2026-10-08: 第204回は 117 名が 0 件突合、第217回は 93 名が 93 件突合）。だから発言・委員会の取得だけを絞る。
+// 採決は絞らない。票の未突合は rollCallId で回次別ファイルに分かれ、名簿の無い回次の採決を取ることが遡りの価値である（#217）。
 const coveredSessions = rosterCoveredSessions(members);
 const uncoveredTargets = sessionsWithoutRoster(targets, members);
 const nameMatchableTargets = targets.filter((s) => !uncoveredTargets.includes(s));
@@ -183,14 +180,11 @@ for (const rc of carried.rollCalls) addRollCall(rc);
 if (carried.rollCalls.length) console.log(`carried: ${carried.rollCalls.length} roll calls from sessions ${plan.carried.join(" ")} re-matched against current rosters`);
 // 引き継いだ採決の再突合で memberId の付いた票が前回出力より減ったら、名簿の取り漏れ（回次の飛びで必要な名簿を
 // 取得していない等）の兆候。壊れた出力（票が unmatched に落ちた members/・rollcalls/）を書かずにここで止める（#103 レビュー）。
-{
-  const lost = lostVoteMatches(carried.matchedVotes, rollCalls);
-  if (lost.length) {
-    const votes = lost.reduce((n, l) => n + l.before - l.after, 0);
-    console.error(`carried roll calls lost matched votes after re-matching (missing roster session?): ${lost.length} roll calls, ${votes} votes`);
-    for (const l of lost) console.error(`  ${l.id}: ${l.before} -> ${l.after} votes with memberId`);
-    process.exit(1);
-  }
+const lostMatches = lostVoteMatches(carried.matchedVotes, rollCalls);
+if (lostMatches.length) {
+  const votes = lostMatches.reduce((n, l) => n + l.before - l.after, 0);
+  refuseToPublish(`carried roll calls lost matched votes after re-matching (missing roster session?): ${lostMatches.length} roll calls, ${votes} votes`,
+    lostMatches.map((l) => `${l.id}: ${l.before} -> ${l.after} votes with memberId`));
 }
 // 可決/否決は投票結果ページに無いので、参院 議案情報（事実）から取り、採決に紐づける（Issue #26）。引き継ぐ回次の分は前回出力の result から戻す。
 const allBills: Bill[] = [];
@@ -228,17 +222,9 @@ unmatched.push(...proposed.unmatched);
 
 // 衆院 議案情報（Issue #72）: 一覧（審議回次）→経過ページ。提出者一覧・賛成者は個人名（事実）、会派態度は会派単位（推定）で Bill.shugiinGroupStance にだけ入る。
 //
-// **継続審議の議案は、審議回次ごとに「別 URL」の経過ページを持つ**（#1218。実測で確かめた）。
-// 以前ここには「複数回次の一覧に**同じ経過ページで**載る」と書いてあったが**それは誤りで**、
-// `id`（`{提出回次}-{種類}-{番号}`）が同じまま中身の違うページが複数できる。
-// **後勝ちの `set` で潰すと、審議の途中で欄がまだ空の最新回次のページが勝ち、
-// 前の回次が記録していた付託・審議結果・受理日が消える**（実測 18 件 / 1,941。うち付託 4 件）。
-// **各ページは「その回次に起きたこと」の部分的な記録**なので、`addShugiinBillPage` で重ねる
-// （書いている欄は後のページを採り、**書いていない欄は前の値を消さない**）。
-//
-// **重ねる順序は `addShugiinBillPage` の中に閉じてある。** ここで `previous` を取り出して
-// 自分で `merge` を呼ぶと、**引数を取り違えたときに「古いページが勝つ」形に戻るのに
-// 検査が鳴らない**（#1218 のレビュー指摘 1。実測で 21/79 件の付託日が古い値に化けた）。
+// 継続審議の議案は審議回次ごとに別 URL の経過ページを持ち、id は同じで中身が違う（#1218）。各ページは「その回次に
+// 起きたこと」の部分的な記録なので、後勝ちで潰さず addShugiinBillPage で重ねる（書いていない欄は前の値を消さない）。
+// 重ねる順序は addShugiinBillPage の中に閉じてある。ここで merge を自分で呼ぶと、引数の取り違えで古いページが勝つ。
 //
 // 前回出力の議案（data/bills/）を先に入れ、今回取得した分を重ねる（引き継ぐ回次の議案を消さない。#103）。
 const shugiinBills = new Map<string, SharedBill>(carried.bills.map((b) => [b.id, b]));
@@ -299,9 +285,7 @@ const speeches: Speech[] = [];
 // 名簿が覆う回次だけ（#1247。nameMatchableTargets）。覆わない回次は取っても全件 unmatched になる。
 for (const session of nameMatchableTargets) {
   const matched = matchSpeeches(await fetchSpeeches(session, "sangiin", SPEECH_SCOPE), speechMembers);
-  const matchedCount = matched.speeches.filter((s) => s.memberId).length;
-  const positioned = matched.speeches.filter((s) => s.memberId && s.position).length;
-  console.log(`session ${session}: ${matched.speeches.length} sangiin speeches (${matchedCount} matched, ${positioned} with position)`);
+  console.log(`session ${session}: ${matched.speeches.length} sangiin speeches (${speechTally(matched.speeches)})`);
   speeches.push(...matched.speeches);
   unmatched.push(...matched.unmatched);
 }
@@ -311,13 +295,9 @@ for (const session of nameMatchableTargets) {
 // 止める理由だった引き継ぎとの二重行（同じ speechId が2行。validateDataset の duplicate speechId 違反。#103 レビュー）は、
 // 取得をやめる代わりに dropCarriedSpeeches が「取得した speechId の引き継ぎ行を落とす」ことで防ぐ。
 const shugiinSpeeches = matchSpeeches(await fetchSpeeches(memberSession, "shugiin", SPEECH_SCOPE), speechMembers);
-{
-  const matchedCount = shugiinSpeeches.speeches.filter((s) => s.memberId).length;
-  const positioned = shugiinSpeeches.speeches.filter((s) => s.memberId && s.position).length;
-  console.log(`session ${memberSession}: ${shugiinSpeeches.speeches.length} shugiin speeches (${matchedCount} matched, ${positioned} with position; roster covers session ${memberSession} only)`);
-  speeches.push(...shugiinSpeeches.speeches);
-  unmatched.push(...shugiinSpeeches.unmatched);
-}
+console.log(`session ${memberSession}: ${shugiinSpeeches.speeches.length} shugiin speeches (${speechTally(shugiinSpeeches.speeches)}; roster covers session ${memberSession} only)`);
+speeches.push(...shugiinSpeeches.speeches);
+unmatched.push(...shugiinSpeeches.unmatched);
 // 委員会出席（Issue #109）: 委員会会議録の冒頭「出席者」欄の「発議者」（参議院側だけ。案件に参法がある会議録だけ）を参院名簿に名寄せし、
 // timeline の attendance 行（「委員会に発議者として出席」）にする。出席した発議者は発議者全員ではないので Bill.submitters / bill 行には決して入れない。
 const attendance: MatchedAttendance[] = [];
@@ -347,10 +327,10 @@ const rosterTargets: [number, House, Member[]][] = [
   [memberSession, "shugiin", shugiin.members],
 ];
 for (const [session, house, roster] of rosterTargets) {
-  const rosters = await fetchCommitteeRosters(session, house);
-  const matched = matchCommitteeRoles(rosters, roster);
-  const attendees = rosters.reduce((n, r) => n + r.members.length, 0);
-  console.log(`session ${session}: ${rosters.length} ${house} committee rosters, ${attendees} attendee names (${matched.entries.length} committeeRole entries matched, ${matched.unmatched.length} unmatched${house === "shugiin" ? `; roster covers session ${memberSession} only` : ""})`);
+  const committeeRosters = await fetchCommitteeRosters(session, house);
+  const matched = matchCommitteeRoles(committeeRosters, roster);
+  const attendees = committeeRosters.reduce((n, r) => n + r.members.length, 0);
+  console.log(`session ${session}: ${committeeRosters.length} ${house} committee rosters, ${attendees} attendee names (${matched.entries.length} committeeRole entries matched, ${matched.unmatched.length} unmatched${house === "shugiin" ? `; roster covers session ${memberSession} only` : ""})`);
   committeeRoles.push(...matched.entries);
   unmatched.push(...matched.unmatched);
 }
@@ -394,13 +374,8 @@ const cabinetRoles: MatchedCabinetRole[] = [];
 // 落ちた行はその回次を取り直せば現行の名寄せで作り直される（紐づかなければ unmatched に載る）。
 const carriedOnRoster = carriedTenureVerified(carried.entries, [...members, ...shugiin.members]);
 // 取得し直した衆院発言と同じ speechId の引き継ぎ行は落とす（#236）。memberSession が carried の実行でこれが効く。
-// 取得し直した委員会の役職と同じ行の引き継ぎも落とす（#1190）。発言（#236）と同じ構造で、
-// **衆院の委員会名簿は memberSession について毎回取得する**ので、memberSession が carried になる
-// 実行（過去回次だけの手動実行＝遡り）では取得分と引き継ぎ分が二重になる。
-// **実測 2026-10-04**（`pnpm etl 200 … 216` の直後）: committeeRole 9,417 行のうち **2,047 行が重複**
-// （異なりは 7,370 で日次実行の出力と同じ）。**2,047 はログの `(2047 committeeRole entries matched)` と逐語で一致**
-// ＝取得した行がまるごと二重だった。**日次実行では発火しない**（memberSession は常に target）。
-// 検出していたのは packages/etl/test/published-timeline-count.test.ts（#1175）の行の同一性の検査だけ。
+// 取得し直した委員会の役職と同じ行の引き継ぎも落とす（#1190）。衆院の委員会名簿も memberSession について毎回取得するので、
+// memberSession が carried になる遡りでは取得分と引き継ぎ分が二重になる（実測 2026-10-04: committeeRole 9,417 行のうち 2,047 行）。
 const carriedEntries = dropCarriedCommitteeRoles(dropCarriedSpeeches(carriedOnRoster, shugiinSpeeches.speeches), committeeRoles);
 if (carried.entries.length) {
   const offRoster = carried.entries.length - carriedOnRoster.length;
@@ -453,7 +428,7 @@ const dataset = {
     // house / kind は議員ページが出典を絞るために使う（#339）。
     // 「その議員の院」かつ「その議員が実際に持つ記録の種別」の出典だけを出す。
     sources: [
-      ...rosterSessions.map((s) => ({ name: `参議院 議員一覧（第${s}回）`, url: memberListUrl(s), fetchedAt, house: "sangiin" as const, kind: "roster" as const })),
+      ...rosters.map(({ session: s }) => ({ name: `参議院 議員一覧（第${s}回）`, url: memberListUrl(s), fetchedAt, house: "sangiin" as const, kind: "roster" as const })),
       { name: `衆議院 議員一覧（${shugiin.asOf ?? "取得日"}現在）`, url: shugiinMemberListUrl(1), fetchedAt, house: "shugiin" as const, kind: "roster" as const },
       { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/japanese/touhyoulist/", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
       { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
@@ -474,30 +449,23 @@ const dataset = {
 // 前回出力にあった timeline 行が減っていたら、引き継ぎの取りこぼし（#235: #103 以前の出力の question 行 524 件が
 // carried で落ち、writeDataset の members/ 全消しで黙って消えた）。壊れた出力を書かずにここで止める。
 // 回次を減らす意図的な実行（data/ を消してからの再構築）は前回出力が無いので引っかからない。
-{
-  const lost = lostTimelineEntries(previousIndex, dataset.index);
-  if (lost.length) {
-    console.error(`timeline entries lost since the previous output (carried entries dropped?): ${lost.length}`);
-    for (const l of lost) console.error(`  ${l.assemblyId} ${l.kind}: ${l.before} -> ${l.after}`);
-    console.error("  data/ is unchanged. Re-run with the affected sessions (`pnpm etl <session>...`) to regenerate them.");
-    process.exit(1);
-  }
+const RERUN_HINT = "data/ is unchanged. Re-run with the affected sessions (`pnpm etl <session>...`) to regenerate them.";
+const lostTimeline = lostTimelineEntries(previousIndex, dataset.index);
+if (lostTimeline.length) {
+  refuseToPublish(`timeline entries lost since the previous output (carried entries dropped?): ${lostTimeline.length}`,
+    lostTimeline.map((l) => `${l.assemblyId} ${l.kind}: ${l.before} -> ${l.after}`), RERUN_HINT);
 }
 
 // 上の合計（議会 × 種別）は、同じ院・同じ種別の中の入れ替わり —「第221回が消え、第200回のバックフィルが
 // 同数入った」— を素通りさせる（#256）。回次まで鍵にして、その粒度の後退で止める。
 // 保証するのは「議会 × 回次 × 種別の行数が減らないこと」だけで、同じ回次の中で行がすり替わる場合や
 // 行の中身の劣化は見ていない（sessions.ts の lostSessionEntries のコメント）。
-{
-  // 発言は timeline ではなく speeches（#242）。両方を渡さないと「発言が全部消えた」という偽陽性で毎回止まる。
-  const speechesById = new Map(dataset.speeches.map((sp) => [sp.id, sp.speeches]));
-  const lost = lostSessionEntries(previousSessionCounts, dataset.details.map((d) => ({ ...d, speeches: speechesById.get(d.id) ?? [] })));
-  if (lost.length) {
-    console.error(`timeline entries lost for a specific session since the previous output (carried entries dropped?): ${lost.length}`);
-    for (const l of lost) console.error(`  ${l.assemblyId} session ${l.session} ${l.kind}: ${l.before} -> ${l.after}`);
-    console.error("  data/ is unchanged. Re-run with the affected sessions (`pnpm etl <session>...`) to regenerate them.");
-    process.exit(1);
-  }
+// 発言は timeline ではなく speeches（#242）。両方を渡さないと「発言が全部消えた」という偽陽性で毎回止まる。
+const speechesById = new Map(dataset.speeches.map((sp) => [sp.id, sp.speeches]));
+const lostSessions = lostSessionEntries(previousSessionCounts, dataset.details.map((d) => ({ ...d, speeches: speechesById.get(d.id) ?? [] })));
+if (lostSessions.length) {
+  refuseToPublish(`timeline entries lost for a specific session since the previous output (carried entries dropped?): ${lostSessions.length}`,
+    lostSessions.map((l) => `${l.assemblyId} session ${l.session} ${l.kind}: ${l.before} -> ${l.after}`), RERUN_HINT);
 }
 
 // 前回出力で判定の語（可決・否決・同意…）が出ていた採決から、語が消えていないか（#1206）。
@@ -505,14 +473,11 @@ const dataset = {
 // 「この採決がどうなったか」が読めなくなる。**遡りは CI で流せない**（冷えたキャッシュで 5 時間超。#1209）ので、
 // 壊れ方そのものを日次の経路に置く。既定 5 回次のどれかで語が落ちた日に、その日の実行が止まる。
 // 語が別の語に変わった（議案情報の訂正）・語が増えた・採決ごと消えた分は対象外（lostDecisions のコメント）。
-{
-  const lost = lostDecisions(previousRollCallIndex, dataset.rollCalls);
-  if (lost.length) {
-    console.error(`roll call decisions lost since the previous output (bill title match broke, and the previous word could not be restored?): ${lost.length}`);
-    for (const l of lost) console.error(`  ${l.id} (session ${l.session}): ${l.before} -> (no decision)`);
-    console.error("  data/ is unchanged. The decision word only exists in data/rollcalls/index.json; losing it loses the fact (#26).");
-    process.exit(1);
-  }
+const lostWords = lostDecisions(previousRollCallIndex, dataset.rollCalls);
+if (lostWords.length) {
+  refuseToPublish(`roll call decisions lost since the previous output (bill title match broke, and the previous word could not be restored?): ${lostWords.length}`,
+    lostWords.map((l) => `${l.id} (session ${l.session}): ${l.before} -> (no decision)`),
+    "data/ is unchanged. The decision word only exists in data/rollcalls/index.json; losing it loses the fact (#26).");
 }
 
 // 前回出力の議案が持っていた項目が、今回の出力で消えていないか（#1266）。
@@ -540,9 +505,5 @@ await writeDataset(DATA, dataset);
 
 // 契約違反のデータは公開しない: 違反があれば全部列挙して非0終了（CI が止まる）。
 const violations = await validateDataset(DATA);
-if (violations.length) {
-  console.error(`data contract violations: ${violations.length}`);
-  for (const line of violations) console.error(`  ${line}`);
-  process.exit(1);
-}
+if (violations.length) refuseToPublish(`data contract violations: ${violations.length}`, violations);
 console.log("done");
