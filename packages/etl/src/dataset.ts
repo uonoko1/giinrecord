@@ -131,7 +131,10 @@ async function readLocalAssemblyRows(dir: string): Promise<Assembly[]> {
   }
 }
 
-/** 一次資料として出してよいホスト。`kantei.go.jp` は閣僚等名簿（#1152。大臣の任免は国会のサイトに無い）。 */
+/**
+ * 一次資料として出してよいホスト。`kantei.go.jp` は閣僚等名簿（#1152）。大臣の任免は内閣が行うので国会のサイトに無く、
+ * 官報は `robots.txt` が機械的取得を拒んでいるので使えない（#1135）。
+ */
 const SOURCE_HOST = /(^|\.)(sangiin\.go\.jp|shugiin\.go\.jp|ndl\.go\.jp|kantei\.go\.jp)$/;
 const VOTE_VALUES = new Set(["賛成", "反対", "投票なし"]);
 const ASSEMBLY_KINDS = new Set(["national", "prefectural", "municipal"]);
@@ -166,6 +169,7 @@ const BILL_ID = /^(\d+)-[^-]+-[^-]+$/;
 
 /**
  * 議案の付託（#1133）に推測が混ざっていないかの検査。付託先は「分野」ではなく一次資料が書いた付託先なので、
+ * 付託先でない文言（「審査省略」など）を出してはいけない。利用者には見分けのつかない虚偽になる。
  * 1. `committee` はその付託日・その院で数えた名前でなければ違反（`isKnownReferralCommittee`。日付の無い値も止める）
  * 2. 1 つの欄は committee / noteText / unknownText のどれか 1 つだけ
  * 3. `bills/index.json` の付託先は原本の本付託（衆 → 参）から導き直して一致しなければ違反
@@ -473,8 +477,8 @@ function timelineRowViolations(at: string, e: MemberDetail["timeline"][number], 
     if ("session" in e) v.push(`${at}: cabinetRole row must not have a session (大臣の任免は国会の回次と結びつかない。#1152)`);
   } else if (!Number.isInteger(e.session)) v.push(`${at}: session must be an integer, got ${String(e.session)}`);
   else if (e.kind === "vote" && String(e.session) !== e.rollCallId.split("-")[0]) v.push(`${at}: vote session ${e.session} !== rollCallId ${e.rollCallId}`);
-  if (e.kind === "bill") {
-    if (!BILL_SOURCE.test(e.sourceUrl) && !KEIKA_SOURCE.test(e.sourceUrl)) v.push(`${at}: bill sourceUrl must be the 議案ページ (kousei/gian/{session}/meisai/ or gian/keika/), got ${e.sourceUrl}`);
+  if (e.kind === "bill" && !BILL_SOURCE.test(e.sourceUrl) && !KEIKA_SOURCE.test(e.sourceUrl)) {
+    v.push(`${at}: bill sourceUrl must be the 議案ページ (kousei/gian/{session}/meisai/ or gian/keika/), got ${e.sourceUrl}`);
   }
   if (e.kind === "stance") {
     // 推定の行: 型で事実と分ける不変条件（estimated は常に true、出典は衆院の経過ページ）
@@ -519,12 +523,12 @@ function timelineRowViolations(at: string, e: MemberDetail["timeline"][number], 
     // **代は URL にも値にも在る。食い違ったら、どちらかが別の内閣のものである。**
     else if (Number(cab[1]) !== e.cabinet) v.push(`${at}: cabinetRole cabinet ${String(e.cabinet)} !== sourceUrl ${cab[1]} (${e.sourceUrl})`);
     // **終了日を持たせない**（推定値を事実の行に混ぜない。#1141）
-    for (const key of CABINET_FORBIDDEN_KEYS) {
-      if (key in e) v.push(`${at}: cabinetRole row must not have ${key} (「いつまで」は名簿に書かれていない。#1141 / #1152)`);
+    for (const key of CABINET_FORBIDDEN_KEYS.filter((k) => k in e)) {
+      v.push(`${at}: cabinetRole row must not have ${key} (「いつまで」は名簿に書かれていない。#1141 / #1152)`);
     }
   }
-  if (e.kind === "vote") {
-    if (!VOTE_VALUES.has(e.value)) v.push(`${at}: vote value must be 賛成/反対/投票なし, got ${e.value}`);
+  if (e.kind === "vote" && !VOTE_VALUES.has(e.value)) {
+    v.push(`${at}: vote value must be 賛成/反対/投票なし, got ${e.value}`);
   }
   return v;
 }
