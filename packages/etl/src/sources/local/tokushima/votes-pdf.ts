@@ -18,7 +18,6 @@ import { legendKey } from "../glyph-variants.ts";
 export const UNKNOWN_CELL = "不明";
 export const UNKNOWN_LEGEND = "抽出不能";
 
-// 字形の揺れを寄せる表は 7 県で共通（#674）。徳島にだけあった GLYPH_VARIANTS を glyph-variants.ts に移した。
 export { legendKey } from "../glyph-variants.ts";
 
 export interface VotePdfMember {
@@ -38,13 +37,8 @@ export interface VotePdfRow {
   /** 議決結果の原文（「可決」「同意」「採択」「否決」…） */
   result: string;
   /**
-   * **この行が属する表の議員の並び**（`cells` と同じ順・同じ長さ）。
-   *
-   * **`VotePdf.members`（1 枚目の並び）とは違うことがある**——**`1028727.pdf`
-   * （令和7年11月定例会 12月19日採決）の 4 枚目は 11 列目と 12 列目が入れ替わっている**
-   * （`沢本 勝彦` と `川真田琢巳`。**グリフの x 座標そのものが違う**。#901 で実測）。
-   * **だから票を議員に結ぶときは、必ずこの `members` を使う**——
-   * **`VotePdf.members` を使い回すと、その 7 行で 2 人の票が入れ替わる**（#569 の重いほう）。
+   * この行が属する表の議員の並び（`cells` と同じ順・同じ長さ）。票を議員に結ぶときはこれを使う。
+   * `VotePdf.members` とは違うことがある: `1028727.pdf` の 4 枚目は 11 列目と 12 列目が入れ替わっている（#901）。
    */
   members: VotePdfMember[];
   /** この行の members と同じ順。置けなかったセルは UNKNOWN_CELL */
@@ -64,10 +58,7 @@ export interface VotePdf {
   title: string;
   /** 採決日（ISO） */
   date: string;
-  /**
-   * **1 枚目の表の議員の並び**（会期を通した「誰が居たか」に使う）。
-   * **票を議員に結ぶのには使わない**——**表ごとに並びが違う PDF があるので `VotePdfRow.members` を使う**（#901）。
-   */
+  /** 1 枚目の表の議員の並び（誰が居たか）。表ごとに並びが違う PDF があるので、票には `VotePdfRow.members` を使う（#901） */
   members: VotePdfMember[];
   sections: VotePdfSection[];
   unknownCells: number;
@@ -76,14 +67,12 @@ export interface VotePdf {
 /** NFKC 後に引く（全角括弧・全角数字は半角になる） */
 const TITLE = /^議案審査結果\((令和|平成)(\d+|元)年(\d+)月(\d+)日\)$/;
 const KIND_HEADING = /^○\s*(\S.*)$/;
-const HEADERS = { number: /議案番号/, title: /案名/, committee: /委員会/, result: /議決結果/ };
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
   const pages = await readPages(bytes);
   if (pages.length === 0) throw new Error("PDF has no pages");
   const head = parseTitle(pages[0].items);
-  const sections: VotePdfSection[] = [];
-  const legends: (string[] | undefined)[] = [];
+  const pending: { section: VotePdfSection; legendLines?: string[] }[] = [];
   let members: VotePdfMember[] | undefined;
   for (let p = 0; p < pages.length; p++) {
     const page = pages[p];
@@ -97,50 +86,41 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
       const below = t + 1 < tables.length ? tables[t + 1].top : Number.NEGATIVE_INFINITY;
       const heading = headings.filter((h) => h.y > tb.top && h.y < above);
       if (heading.length > 1) throw new Error(`page ${pageNo} table ${t + 1}: ${heading.length} section headings above the table`);
-      if (heading.length === 1) {
-        sections.push({ kind: heading[0].str.match(KIND_HEADING)![1].trim(), legend: {}, rows: [] });
-        legends.push(undefined);
-      } else if (sections.length === 0) throw new Error(`page ${pageNo} table ${t + 1}: no section heading (○ …) above the first table`);
-      const section = sections[sections.length - 1];
-      if (legends[legends.length - 1]) throw new Error(`page ${pageNo} table ${t + 1}: table after the legend of section ${section.kind}`);
+      if (heading.length === 1) pending.push({ section: { kind: heading[0].str.match(KIND_HEADING)![1].trim(), legend: {}, rows: [] } });
+      else if (pending.length === 0) throw new Error(`page ${pageNo} table ${t + 1}: no section heading (○ …) above the first table`);
+      const current = pending[pending.length - 1];
+      if (current.legendLines) throw new Error(`page ${pageNo} table ${t + 1}: table after the legend of section ${current.section.kind}`);
       const grid = buildGrid(tb, `page ${pageNo} table ${t + 1}`);
       const tableMembers = readMembers(page, grid, `page ${pageNo} table ${t + 1}`);
       if (!members) members = tableMembers;
       else checkSameMemberSet(members, tableMembers, `page ${pageNo} table ${t + 1}`);
-      section.rows.push(...readRows(page, grid, pageNo, tableMembers));
+      current.section.rows.push(...readRows(page, grid, pageNo, tableMembers));
       const lines = legendLines.filter((l) => l.y < tb.bottom && l.y > below).map((l) => l.text);
-      if (lines.length) legends[legends.length - 1] = lines;
+      if (lines.length) current.legendLines = lines;
     }
   }
   if (!members || members.length === 0) throw new Error("no member columns found");
   let unknownCells = 0;
-  sections.forEach((s, i) => {
-    const lines = legends[i];
-    if (!lines) throw new Error(`section ${s.kind}: legend (※ 「○」…) not found below its table`);
-    s.legend = parseLegendLines(lines);
+  for (const { section: s, legendLines } of pending) {
+    if (!legendLines) throw new Error(`section ${s.kind}: legend (※ 「○」…) not found below its table`);
+    s.legend = parseLegendLines(legendLines);
     if (s.rows.length === 0) throw new Error(`section ${s.kind}: no rows`);
     for (const row of s.rows) {
       checkCellsAgainstLegend(row.cells, s.legend, `${s.kind} ${row.number || row.title}`);
       unknownCells += row.cells.filter((c) => c === UNKNOWN_CELL).length;
     }
-  });
-  return { ...head, members, sections, unknownCells };
+  }
+  return { ...head, members, sections: pending.map((p) => p.section), unknownCells };
 }
 
 /**
- * **2 枚目以降の表の議員が、1 枚目と「同じ顔ぶれ・同じ会派」であることを確かめる**（#901）。
- *
- * **並びが違うのは許す**——**実在するからである**（`1028727.pdf` の 4 枚目で
- * `沢本 勝彦` と `川真田琢巳` が入れ替わっている。**PDF のグリフの x 座標そのものが違う**）。
- * **並びは行ごとに `VotePdfRow.members` が持つので、入れ替わっても票は正しい議員に付く。**
- *
- * **顔ぶれが違えば例外**——**1 人でも増減したら、それは「同じ会期の同じ議員の表」ではない。**
- * **そのときは黙って読まずに止める**（推定しない。#569）。
+ * 2 枚目以降の表の議員が、1 枚目と同じ顔ぶれ・同じ会派であることを確かめる（#901）。
+ * 並びの違いは許す（実在し、行ごとの `members` が持つ）。1 人でも増減したら同じ表ではないので止める（#569）。
  */
 export function checkSameMemberSet(first: readonly VotePdfMember[], other: readonly VotePdfMember[], label: string): void {
   const key = (m: VotePdfMember) => `${m.nameText}\t${m.group}`;
-  const a = [...first].map(key).sort();
-  const b = [...other].map(key).sort();
+  const a = first.map(key).sort();
+  const b = other.map(key).sort();
   if (a.length !== b.length || a.some((x, i) => x !== b[i])) {
     const onlyFirst = a.filter((x) => !b.includes(x));
     const onlyOther = b.filter((x) => !a.includes(x));
@@ -156,13 +136,12 @@ export function checkCellsAgainstLegend(cells: readonly string[], legend: Record
   }
 }
 
-/* ---------- title & legend ---------- */
-
 function parseTitle(items: Item[]): { title: string; date: string } {
-  const hit = items.find((i) => i.h > 11 && TITLE.test(i.str.normalize("NFKC").replace(/\s+/g, "")));
-  if (!hit) throw new Error("title (議案審査結果（令和N年M月D日）) not found on page 1");
-  const m = hit.str.normalize("NFKC").replace(/\s+/g, "").match(TITLE)!;
-  return { title: hit.str, date: isoDate(warekiYear(m[1], m[2]), Number(m[3]), Number(m[4])) };
+  for (const i of items) {
+    const m = i.h > 11 ? i.str.normalize("NFKC").replace(/\s+/g, "").match(TITLE) : null;
+    if (m) return { title: i.str, date: isoDate(warekiYear(m[1], m[2]), Number(m[3]), Number(m[4])) };
+  }
+  throw new Error("title (議案審査結果（令和N年M月D日）) not found on page 1");
 }
 
 /** 凡例の行（※ で始まる行と、その続きの「●」行）。同じ y の大きめの字（h ≈ 9.7）を x 順に結合する。 */
@@ -215,9 +194,7 @@ export function parseLegendLines(lines: readonly string[]): Record<string, strin
   return legend;
 }
 
-/* ---------- tables & grid ---------- */
-
-interface Table { top: number; bottom: number; left: number; right: number; vlines: PageGeometry["vlines"]; hlines: HLine[] }
+interface Table { top: number; bottom: number; left: number; right: number; vlines: VLine[]; hlines: HLine[] }
 
 /** 同じ x で上下に接する縦線を 1 本にする（続きのページでは見出し部と本文部が別々に描かれている）。 */
 function mergeVLines(vlines: readonly VLine[]): VLine[] {
@@ -291,10 +268,9 @@ function buildGrid(tb: Table, label: string): Grid {
   return { top, bodyTop, bottom, groupBottom, leftCols, voteCols, resultCol, groupCols: groupXs, rowLines, numberLines };
 }
 
-const cellText = (items: Item[], x0: number, x1: number, y0: number, y1: number): string =>
-  items.filter((i) => within(i.cx, x0, x1) && within(i.cy, y0, y1)).sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("").replace(/[\s　]+/g, "");
-
-/* ---------- members ---------- */
+function cellText(items: Item[], x0: number, x1: number, y0: number, y1: number): string {
+  return items.filter((i) => within(i.cx, x0, x1) && within(i.cy, y0, y1)).sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("").replace(/[\s　]+/g, "");
+}
 
 function readMembers(page: PageGeometry, grid: Grid, label: string): VotePdfMember[] {
   const groups: { x0: number; x1: number; name: string }[] = [];
@@ -317,17 +293,19 @@ function readMembers(page: PageGeometry, grid: Grid, label: string): VotePdfMemb
     if (!group) throw new Error(`${label}: member column "${nameText}" is not under any group heading`);
     members.push({ nameText, group: group.name });
   }
-  // 左 3 列と右 1 列の見出しが期待どおりか（レイアウト変化の検出）
-  const header = (x0: number, x1: number) => cellText(page.items, x0, x1, grid.bodyTop, grid.top);
-  const check = (re: RegExp, text: string, name: string) => { if (!re.test(text)) throw new Error(`${label}: ${name} header "${text}" does not match ${re}`); };
-  check(HEADERS.number, header(grid.leftCols[0], grid.leftCols[1]), "議案番号");
-  check(HEADERS.title, header(grid.leftCols[1], grid.leftCols[2]), "案名");
-  check(HEADERS.committee, header(grid.leftCols[2], grid.leftCols[3]), "委員会審査結果");
-  check(HEADERS.result, header(grid.resultCol[0], grid.resultCol[1]), "議決結果");
+  // 左 3 列と右 1 列の見出しでレイアウトの変化を検出する
+  const headers: [RegExp, number, number, string][] = [
+    [/議案番号/, grid.leftCols[0], grid.leftCols[1], "議案番号"],
+    [/案名/, grid.leftCols[1], grid.leftCols[2], "案名"],
+    [/委員会/, grid.leftCols[2], grid.leftCols[3], "委員会審査結果"],
+    [/議決結果/, grid.resultCol[0], grid.resultCol[1], "議決結果"],
+  ];
+  for (const [re, x0, x1, name] of headers) {
+    const text = cellText(page.items, x0, x1, grid.bodyTop, grid.top);
+    if (!re.test(text)) throw new Error(`${label}: ${name} header "${text}" does not match ${re}`);
+  }
   return members;
 }
-
-/* ---------- rows ---------- */
 
 function readRows(page: PageGeometry, grid: Grid, pageNo: number, members: readonly VotePdfMember[]): VotePdfRow[] {
   const memberCount = members.length;
@@ -355,8 +333,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, members: reado
     const rowLabel = `${label} row ${r + 1} (${number?.text ?? ""} ${title})`;
     if (!number) throw new Error(`${rowLabel}: 議案番号 cell not found`);
     if (title === "" || result === "") throw new Error(`${rowLabel}: incomplete row (title/result)`);
-    // 表決のセル: 各議員の列に、この行の文字がちょうど 1 つ入るときだけ採用
-    const cells: string[] = new Array(memberCount).fill(UNKNOWN_CELL);
+    // 各議員の列に、この行の文字がちょうど 1 つ入るときだけ採用する
     const hits: Item[][] = Array.from({ length: memberCount }, () => []);
     const unplaced: Item[] = [];
     for (const it of inRow) {
@@ -366,10 +343,8 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, members: reado
       if (c === undefined) unplaced.push(it);
       else hits[c].push(it);
     }
-    for (let c = 0; c < memberCount; c++) {
-      if (hits[c].length === 1 && hits[c][0].str.length === 1) cells[c] = hits[c][0].str;
-    }
-    // 境界上の文字: 隣り合う列のどちらか分からないので両方を不明にする
+    const cells = hits.map((h) => (h.length === 1 && h[0].str.length === 1 ? h[0].str : UNKNOWN_CELL));
+    // 境界上の文字は隣り合う列のどちらか分からないので、両方を不明にする
     for (const it of unplaced) {
       for (let c = 0; c < memberCount; c++) {
         if (it.cx >= grid.voteCols[c] - EDGE && it.cx <= grid.voteCols[c + 1] + EDGE) cells[c] = UNKNOWN_CELL;
