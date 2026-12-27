@@ -16,6 +16,10 @@ const ASOF = /（(令和|平成)([０-９0-9]+|元)年([０-９0-9]+)月([０-�
 
 /** 空白（全角・半角）を除く（選挙区名「いなべ市・ 員弁郡」、氏名「東　　 豊」の揺れを寄せる）。 */
 const stripSpaces = (s: string) => s.replace(/[\s　]/g, "");
+const toNumber = (digits: string) => Number(digits.normalize("NFKC"));
+
+const tableWithHeader = (root: HTMLElement, header: string) =>
+  root.querySelectorAll("table").find((t) => t.querySelectorAll("th").some((th) => cleanText(th.text) === header));
 
 export interface GojuonRow {
   district: string;
@@ -32,24 +36,22 @@ export interface Gojuon {
 /** 選挙区別５０音順 → 掲載日・定数・全議員の行。欠員の空行（td の無い tr）は数えない。 */
 export function parseGojuon(html: string): Gojuon {
   const root = parse(html);
-  const h2 = root.querySelectorAll("h2").map((h) => cleanText(h.text)).find((t) => ASOF.test(t));
-  if (!h2) throw new Error("５０音順: h2 with 掲載日（…現在） not found");
-  const am = h2.match(ASOF)!;
+  const am = root.querySelectorAll("h2").map((h) => cleanText(h.text).match(ASOF)).find((m) => m !== null);
+  if (!am) throw new Error("５０音順: h2 with 掲載日（…現在） not found");
   const asOf = warekiDate(am[1], am[2], am[3], am[4]);
   const seatsMatch = cleanText(root.text).match(/定数）は、条例で([０-９0-9]+)人/);
   if (!seatsMatch) throw new Error("５０音順: 定数 not found");
-  const seats = Number(seatsMatch[1].normalize("NFKC"));
-  const table = root.querySelectorAll("table").find((t) => t.querySelectorAll("th").some((th) => cleanText(th.text) === "選挙区"));
+  const seats = toNumber(seatsMatch[1]);
+  const table = tableWithHeader(root, "選挙区");
   if (!table) throw new Error("５０音順: table with 選挙区 header not found");
   const rows: GojuonRow[] = [];
   let district = "";
   for (const tr of table.querySelectorAll("tr")) {
-    const th = tr.querySelector("th");
     const ths = tr.querySelectorAll("th").map((c) => cleanText(c.text));
-    if (ths.includes("氏名")) continue; // 見出し行
-    if (th) district = stripSpaces(cleanText(th.text));
+    if (ths.includes("氏名")) continue;
+    if (ths.length > 0) district = stripSpaces(ths[0]);
     const tds = tr.querySelectorAll("td").map((c) => cleanText(c.text));
-    if (tds.length === 0) continue; // 欠員の空行
+    if (tds.length === 0) continue;
     if (tds.length !== 4) throw new Error(`５０音順: expected 4 cells (氏名・ふりがな・会派・期数), got ${tds.length}: ${tds.join(" | ")}`);
     if (district === "") throw new Error(`５０音順: row "${tds[0]}" has no 選挙区 heading`);
     rows.push({ district, name: tds[0], kana: tds[1], group: tds[2] });
@@ -66,8 +68,7 @@ export interface DistrictLink {
 
 /** 選挙区別名簿 → 選挙区ページへのリンク（「津市選挙区」→ 津市）。 */
 export function parseDistrictIndex(html: string, baseUrl: string): DistrictLink[] {
-  const root = parse(html);
-  const table = root.querySelectorAll("table").find((t) => t.querySelectorAll("th").some((th) => cleanText(th.text) === "選挙区名"));
+  const table = tableWithHeader(parse(html), "選挙区名");
   if (!table) throw new Error("選挙区別名簿: table with 選挙区名 header not found");
   const out: DistrictLink[] = [];
   for (const a of table.querySelectorAll("a")) {
@@ -132,11 +133,10 @@ export function parseDistrictPage(html: string, baseUrl: string): DistrictPage {
   if (!m || !am) throw new Error(`選挙区ページ ${baseUrl}: h1 "${h1}" is not {選挙区}（定数 N）…（…現在）`);
   const members = root.querySelectorAll("table.table-c").map((t) => memberTable(t, baseUrl));
   if (members.length === 0) throw new Error(`選挙区ページ ${baseUrl}: no member tables found`);
-  const seats = Number(m[2].normalize("NFKC"));
-  const vacancies = am[5] ? Number(am[5].normalize("NFKC")) : 0;
+  const seats = toNumber(m[2]);
+  const vacancies = am[5] ? toNumber(am[5]) : 0;
   if (members.length !== seats - vacancies) throw new Error(`選挙区ページ ${baseUrl}: ${members.length} members but 定数 ${seats} − 欠員 ${vacancies}`);
-  const slugs = new Set(members.map((mm) => mm.slug));
-  if (slugs.size !== members.length) throw new Error(`選挙区ページ ${baseUrl}: duplicate slug`);
+  if (new Set(members.map((member) => member.slug)).size !== members.length) throw new Error(`選挙区ページ ${baseUrl}: duplicate slug`);
   return { district: stripSpaces(m[1]), seats, vacancies, asOf: warekiDate(am[1], am[2], am[3], am[4]), members };
 }
 
@@ -168,9 +168,10 @@ export function buildRoster(gojuon: Gojuon, links: readonly DistrictLink[], page
   const members: LocalMember[] = gojuon.rows.map((row) => {
     const page = byDistrict.get(row.district);
     if (!page) throw new Error(`${row.name}: 選挙区 ${row.district} の選挙区ページが無い`);
-    const hits = page.members.filter((m) => nameMatchKey(m.name) === nameMatchKey(row.name));
+    const key = nameMatchKey(row.name);
+    const hits = page.members.filter((m) => nameMatchKey(m.name) === key);
     if (hits.length !== 1) throw new Error(`${row.name}（${row.district}）: 選挙区ページで ${hits.length} 人`);
-    const hit = hits[0];
+    const [hit] = hits;
     if (stripSpaces(hit.kana) !== stripSpaces(row.kana)) throw new Error(`${row.name}: ふりがな "${hit.kana}" (選挙区ページ) !== "${row.kana}" (５０音順)`);
     if (hit.group !== row.group) throw new Error(`${row.name}: 所属会派 "${hit.group}" (選挙区ページ) !== "${row.group}" (５０音順)`);
     if (used.has(hit.slug)) throw new Error(`${row.name}: slug ${hit.slug} used twice`);
