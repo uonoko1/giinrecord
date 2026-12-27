@@ -104,7 +104,10 @@ export function checkCellsAgainstLegend(cells: readonly string[], votes: Record<
   }
 }
 
-/* ---------- header & legend ---------- */
+/** 文字を上の行から順に、行の中は左から結合（空白は除く）。 */
+function joinText(chars: Item[]): string {
+  return [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/\s+/g, "");
+}
 
 function parseHeader(page: PageGeometry, pageNo: number): { sessionLabel: string; date: string } {
   for (const it of page.items) {
@@ -142,10 +145,7 @@ function parseLegend(page: PageGeometry, bottom: number): VotePdfLegend | undefi
   return { votes };
 }
 
-/* ---------- grid ---------- */
-
 interface Grid {
-  top: number;
   groupBottom: number;
   bodyTop: number;
   bottom: number;
@@ -193,13 +193,7 @@ function buildGrid(page: PageGeometry, pageNo: number): Grid {
   // 見出しの段（bodyTop〜top）を貫く縦線: [表の左端 (| 議案等番号/件名の境) | 議決結果の左 | 賛否欄の左端 | 会派の境界 … | 右端]。
   // 議案等番号/件名の境の縦線が見出しの段まで届く PDF（2月定例会分）と届かない PDF（6月定例会分）があるので、
   // 「議決結果」の見出しセルを探して賛否欄の左端を決める
-  const headerText = (x0: number, x1: number) =>
-    page.items
-      .filter((it) => within(it.cx, x0, x1) && within(it.cy, bodyTop, top))
-      .sort((a, b) => b.y - a.y || a.x - b.x)
-      .map((it) => it.str)
-      .join("")
-      .replace(/[\s　]+/g, "");
+  const headerText = (x0: number, x1: number) => joinText(page.items.filter((it) => within(it.cx, x0, x1) && within(it.cy, bodyTop, top)));
   const headerXs = cluster(page.vlines.filter((l) => l.y1 >= top - 2 && l.y0 <= bodyTop + 2).map((l) => l.x));
   if (headerXs.length < 4) throw new Error(`${label}: too few column rules over the header (${headerXs.length})`);
   const resultIdx = headerXs.slice(0, -1).flatMap((x0, i) => (headerText(x0, headerXs[i + 1]) === "議決結果" ? [i] : []));
@@ -213,8 +207,7 @@ function buildGrid(page: PageGeometry, pageNo: number): Grid {
   for (let g = 0; g + 1 < groupXs.length; g++) {
     const chars = page.items.filter((i) => within(i.cx, groupXs[g], groupXs[g + 1]) && within(i.cy, groupBottom, top));
     if (chars.length === 0) throw new Error(`${label}: group heading between ${groupXs[g].toFixed(1)} and ${groupXs[g + 1].toFixed(1)} is empty`);
-    const name = chars.sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "");
-    groups.push({ x0: groupXs[g], x1: groupXs[g + 1], name });
+    groups.push({ x0: groupXs[g], x1: groupXs[g + 1], name: joinText(chars) });
   }
   if (groups.length === 0) throw new Error(`${label}: no group headings found`);
   if (Math.abs(groups[groups.length - 1].x1 - right) > EPS) throw new Error(`${label}: group headings do not span the vote area`);
@@ -232,10 +225,8 @@ function buildGrid(page: PageGeometry, pageNo: number): Grid {
   const rowLines = wide.filter((y) => y <= bodyTop + EPS);
   if (rowLines.length < 2) throw new Error(`${label}: row rules not found`);
   const bodyVlines = page.vlines.filter((l) => l.y0 <= bodyTop - 2);
-  return { top, groupBottom, bodyTop, bottom, kindLeft: left, kindRight, resultLeft, voteCols, groups, rowLines, kindLines, bodyVlines };
+  return { groupBottom, bodyTop, bottom, kindLeft: left, kindRight, resultLeft, voteCols, groups, rowLines, kindLines, bodyVlines };
 }
-
-/* ---------- members ---------- */
 
 function readMembers(page: PageGeometry, grid: Grid, pageNo: number): VotePdfMember[] {
   const label = `page ${pageNo}`;
@@ -252,13 +243,6 @@ function readMembers(page: PageGeometry, grid: Grid, pageNo: number): VotePdfMem
     members.push({ nameText, group: group.name });
   }
   return members;
-}
-
-/* ---------- rows ---------- */
-
-/** 文字を上の行から順に、行の中は左から結合（空白は除く）。 */
-function joinText(chars: Item[]): string {
-  return [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "");
 }
 
 function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number): VotePdfRow[] {
@@ -301,7 +285,6 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const kind = kinds.find((k) => within(mid, k.y0, k.y1));
     if (!kind || kind.text === "") throw new Error(`${rowLabel}: 種別（結合セル） not found`);
     // 表決のセル: 各議員の列に、この行の文字がちょうど 1 つ入るときだけ採用
-    const cells: string[] = new Array(memberCount).fill(UNKNOWN_CELL);
     const hits: Item[][] = Array.from({ length: memberCount }, () => []);
     const unplaced: Item[] = [];
     for (const it of inRow) {
@@ -311,9 +294,10 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
       if (c === undefined) unplaced.push(it);
       else hits[c].push(it);
     }
-    for (let c = 0; c < memberCount; c++) {
-      if (hits[c].length === 1 && hits[c][0].str.trim().length === 1) cells[c] = hits[c][0].str.trim();
-    }
+    const cells = hits.map((h) => {
+      const glyph = h.length === 1 ? h[0].str.trim() : "";
+      return glyph.length === 1 ? glyph : UNKNOWN_CELL;
+    });
     // 境界上の文字: 隣り合う列のどちらか分からないので両方を不明にする
     for (const it of unplaced) {
       for (let c = 0; c < memberCount; c++) {
