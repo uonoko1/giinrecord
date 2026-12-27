@@ -400,6 +400,9 @@ ssh "$VPS_SSH_HOST" 'sudo mv /etc/cron.d/giinrecord-monitor /root/giinrecord-mon
 - セットアップは `deploy/monitor/setup.sh` と `deploy/test/monitor-setup.test.sh`（`MONITOR_SETUP_PREFIX`）。
 - `deploy` check は `deploy/monitor/deploy-started.sh`（同じ `monitor-probe.test.sh` が守る）。**N = 30 分の根拠は
   そのファイルの冒頭に実測（母数つき）で在る。** 変えるなら測り直してそこを書き換える。
+- `datapr` check は `deploy/monitor/stuck-data-pr.sh`（同じ `monitor-probe.test.sh` が守る）。選挙区・地方議会のデータ PR が
+  merge されないまま残ると鳴る。**PR の `check` が赤なら、データの欠落かテストの期待値の古さかを先に見分ける。** 緑なのに
+  残っているなら base の遅れなので `gh pr update-branch` する。しきい値と根拠はファイルの冒頭に在る（#1457）。
 - `etl` check は `deploy/monitor/etl-streak.sh`（同じ `monitor-probe.test.sh` が守る）。**N の根拠も
   そのファイルの冒頭に実測（母数つき）で在る。** **しきい値はそこの 1 行だけが持つ**ので、
   docs や workflow に値を書き写さないこと（#1264。`monitor-recovery-close.test.ts` が複製を検出する）。

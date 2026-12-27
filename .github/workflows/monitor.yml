@@ -140,6 +140,8 @@ jobs:
           # **人が手で PR を運ぶほど `fetchedAt` は若返り、48h の窓はリセットされる。**
           # **N のしきい値は `deploy/monitor/etl-streak.sh` の 1 行だけが持つ**（ここに書き写さない。#1264）。
           MONITOR_ETL_STREAK: "1"
+          # #1457: 選挙区・地方議会のデータ PR が merge の手前で詰まっていないか（stuck-data-pr.sh）
+          MONITOR_DATA_PRS: "1"
         run: bash deploy/monitor/run.sh production https://giinrecord.jp
   staging:
     # #1286: **`workflow_run` では staging を見ない。** `deploy-data.yml` の完了で 1 周するのは
