@@ -53,12 +53,27 @@
 **S-01** の merge 前項目は 2 つのテストファイルの存在と合格。`packages/etl/test/member-bill-referral.test.ts` は、議員 JSON の timeline の `bill` 行に data/bills の `referral`（付託委員会の原文、`審査省略`、不明の区別）が載ることを、
 `apps/web/app/routes/member-bill-referral.test.tsx` は、議員ページの提出法案が付託委員会のチップで絞り込め（時系列は保つ）、各行に委員会名が出て、委員会名の無い議案が「審査省略」とそれ以外で区別されて落ちないことを確かめる。
 どちらも 2026-12-07 時点では無いので赤。本番項目は表の S-01 の列と同じ 2 つ。
+
+**3 行とも `pnpm exec` を頭に付ける**（2026-12-27）。factory の worktree には `node_modules` が無く、
+素の `node --test --import tsx` は `tsx` を解決できずテストを 1 件も読み込めない。
+そのうえ**終了コードはテストファイルの中身で変わる**: `member-bill-referral.test.ts` は rc=1、
+`polite-fetch.test.ts` は **`fail 1` を出しながら rc=0**（本番の worktree で実測）。
+runner は終了コードしか読まないので、後者は**偽の緑**になる。
+`pnpm exec` を付けると workspace から `tsx` が解決され、同じ worktree で
+`member-bill-referral` は pass 7、`polite-fetch` は pass 3 で緑になる（実測）。
+
+3 つ目の `packages/etl/test/polite-fetch.test.ts` は**取得そのものの頑丈さ**を見る（2026-12-27 に追加。#1343）。
+地方議会のサイトは相手が接続を一瞬で切ることがあり、**1 回で諦めるとその晩の取り込みが丸ごと失敗する**
+（`local-assemblies.yml` が 2026-10-04 と 11-05 に落ちた）。国会側は #1340 で再試行を入れて直っているので、
+同じ形を地方議会側にも要る。**S-01 に足したのは、`allowed_paths` が既に `packages/etl/src/` を含んでいて
+対象が同じだから**で、再試行のためだけに仕様項目を増やす理由が無い。
 | S-16 | 利用者に見える振る舞いは**何も変わらない**。pstack 以前に書かれたコードが、振る舞いを変えずに pstack の原則で書き直されている（読めないコードが次の欠陥を見えなくするのを止める） | `pnpm -r typecheck` と `pnpm -r test` が緑、かつ対象ファイルの diff が**テストを 1 行も含まない** | 進行中（2026-12-17 時点で apps/web と packages の非テスト TS/TSX 183 ファイルがコメント比率 33% / 300 行超 22 ファイル。台帳の対象は 217 件） |
 
 ```factory S-01
 acceptance:
-  - cd packages/etl && node --test --import tsx test/member-bill-referral.test.ts
+  - cd packages/etl && pnpm exec node --test --import tsx test/member-bill-referral.test.ts
   - cd apps/web && pnpm exec vitest run app/routes/member-bill-referral.test.tsx
+  - cd packages/etl && pnpm exec node --test --import tsx test/polite-fetch.test.ts
 acceptance_after_release:
   - test "$(curl -s https://giinrecord.jp/members/h_957e477872/ | grep -c 付託委員会)" -ge 1
   - test "$(curl -s https://giinrecord.jp/data/members/h_957e477872.json | grep -c '"referral"')" -ge 1
