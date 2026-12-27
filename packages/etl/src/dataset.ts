@@ -132,9 +132,8 @@ async function readLocalAssemblyRows(dir: string): Promise<Assembly[]> {
 }
 
 /**
- * 一次資料として出してよいホスト。
- * `kantei.go.jp` は閣僚等名簿（#1152）の出典。**大臣の任免は内閣が行うので国会のサイトに無い**
- * （#1135 の調査。官報は `robots.txt` が機械的取得を拒んでいる）。
+ * 一次資料として出してよいホスト。`kantei.go.jp` は閣僚等名簿（#1152）。大臣の任免は内閣が行うので国会のサイトに無く、
+ * 官報は `robots.txt` が機械的取得を拒んでいるので使えない（#1135）。
  */
 const SOURCE_HOST = /(^|\.)(sangiin\.go\.jp|shugiin\.go\.jp|ndl\.go\.jp|kantei\.go\.jp)$/;
 const VOTE_VALUES = new Set(["賛成", "反対", "投票なし"]);
@@ -150,30 +149,18 @@ const KEIKA_SOURCE = /^https:\/\/www\.shugiin\.go\.jp\/internet\/itdb_gian\.nsf\
 /** bill 行の sourceUrl は参院 議案情報の議案詳細ページ（提出者・審議状況の一次資料）か衆院の経過ページ。 */
 const BILL_SOURCE = /^https:\/\/www\.sangiin\.go\.jp\/japanese\/joho1\/kousei\/gian\/\d+\/meisai\/m\d+\.htm$/;
 const SOURCE_HOUSES = new Set(["sangiin", "shugiin", "both"]);
-/**
- * `meta.sources[].kind`。議員ページの出典の絞り込み（#339）が読む。
- * `cabinet` は官邸の閣僚等名簿（#1152。**house は `both`**——大臣は衆参どちらからも出る）。
- */
+/** `meta.sources[].kind`。議員ページの出典の絞り込み（#339）が読む。`cabinet` は閣僚等名簿（#1152。house は `both`）。 */
 const SOURCE_KINDS = new Set(["roster", "vote", "speech", "committee", "bill", "question", "cabinet"]);
 const STANCE_VALUES = new Set(["賛成", "反対"]);
 /** question 行の sourceUrl は衆院 質問答弁情報の経過ページか参院 質問主意書の詳細ページ（提出日・提出者の一次資料、#106）。 */
 const QUESTION_SOURCE = /^https:\/\/(?:www\.shugiin\.go\.jp\/internet\/itdb_shitsumon\.nsf\/html\/shitsumon\/\d+\.htm|www\.sangiin\.go\.jp\/japanese\/joho1\/kousei\/syuisyo\/\d+\/meisai\/m\d+\.htm)$/;
 /** attendance 行の sourceUrl は国会会議録検索システムの会議録（冒頭情報）。 */
 const ATTENDANCE_SOURCE = /^https:\/\/kokkai\.ndl\.go\.jp\/txt\/[0-9A-Za-z]+\/\d+$/;
-/**
- * cabinetRole 行の sourceUrl は**官邸の閣僚等名簿のページ**（#1152）。
- * **3 ページしか無い**（`index.html` 閣僚等 / `fukudaijin.html` 副大臣 / `seimukan.html` 大臣政務官）。
- * **ページを列挙する**のは、`kantei.go.jp` のどのページでも通る形にすると
- * 「名簿ではないページを出典として付けた」行が素通りするため。
- */
+/** cabinetRole 行の sourceUrl は官邸の閣僚等名簿の 3 ページ（#1152）。列挙するのは名簿でない官邸のページを通さないため。 */
 const CABINET_SOURCE = /^https:\/\/www\.kantei\.go\.jp\/jp\/(\d+)\/meibo\/(?:index|fukudaijin|seimukan)\.html$/;
-/** 名簿のページ区分（`CabinetRoleEntry.section`）。**ページの見出しそのもので、役職名から導いた分類ではない。** */
+/** 名簿のページ区分（`CabinetRoleEntry.section`）。ページの見出しそのもので、役職名から導いた分類ではない。 */
 const CABINET_SECTIONS = new Set(["閣僚等", "副大臣", "大臣政務官"]);
-/**
- * **cabinetRole に付いていてはいけない欄**（#1152）。
- * **「いつまで」は名簿に書かれていない**（#1141 の調査。次のスナップショットとの差分からしか推定できない）。
- * **推定した終了日が `estimated: false` の行に混ざったら、利用者からは区別できない。**
- */
+/** cabinetRole に付いていてはいけない欄（#1152）。「いつまで」は名簿に書かれていない（#1141）。 */
 const CABINET_FORBIDDEN_KEYS = ["endDate", "untilDate", "lastDate", "toDate"] as const;
 /** speech 行の sourceUrl は会議録の該当発言（本会議も委員会も同じ形。#263 が第221回 69,872 件で1形式だけと確認）。 */
 const SPEECH_SOURCE = ATTENDANCE_SOURCE;
@@ -181,27 +168,12 @@ const SPEECH_SOURCE = ATTENDANCE_SOURCE;
 const BILL_ID = /^(\d+)-[^-]+-[^-]+$/;
 
 /**
- * 付託の記録として **出してはいけない値**（#1133）。
- *
- * この欄は「この議案はどの分野か」ではなく「どこに付託されたと一次資料が書いているか」である。
- * 付託先でない文言を付託先として出すと、利用者からは見分けがつかない虚偽になる
- * （「審査省略委員会に付託された」という事実は存在しない）。
- */
-/**
- * 議案の付託（#1133）の検査。**`data/` に書かれる前に、推測が混ざっていないかを見る。**
- *
- * 見るのは 3 つ:
- *   1. **`committee` が、その回次・その院で数えた名前か**（`isKnownReferralCommittee`）。
- *      **知らない値は違反**——CI が赤くなる。**これが強制力の本体**である
- *      （利用者の判断 2026-09-30「推測で入れたくないので強制力を持たせて」）。
- *   2. **1 つの欄が矛盾した値を持っていないか**（`committee` と `noteText` の同居など）。
- *   3. **`bills/index.json` が原本（`bills/{session}/{id}.json`）と食い違っていないか**。
- *      一覧は本付託だけを 衆 → 参 の順に持つ。**ここで原本から導き直して突き合わせる**ので、
- *      **一覧だけを書き換えても、原本だけを書き換えても落ちる。**
- *
- * **パーサ（`referralEntry`）も同じ許可リストで止めている**ので、検査はふつう発火しない。
- * **二重になっているのは意図である**——パーサを迂回して `data/` に書く経路
- * （手で編集した JSON・別の source・将来の参院側 ETL）でも止めるため。
+ * 議案の付託（#1133）に推測が混ざっていないかの検査。付託先は「分野」ではなく一次資料が書いた付託先なので、
+ * 付託先でない文言（「審査省略」など）を出してはいけない。利用者には見分けのつかない虚偽になる。
+ * 1. `committee` はその付託日・その院で数えた名前でなければ違反（`isKnownReferralCommittee`。日付の無い値も止める）
+ * 2. 1 つの欄は committee / noteText / unknownText のどれか 1 つだけ
+ * 3. `bills/index.json` の付託先は原本の本付託（衆 → 参）から導き直して一致しなければ違反
+ * パーサも同じ許可リストで止めている。ここでも止めるのは、パーサを迂回して `data/` に書く経路のため。
  */
 export function billReferralViolations(rel: string, indexRel: string, b: Bill, s: BillSummary): string[] {
   const v: string[] = [];
@@ -216,9 +188,7 @@ export function billReferralViolations(rel: string, indexRel: string, b: Bill, s
     if (e.committee === undefined && e.noteText === undefined && e.unknownText === undefined && e.date === undefined) {
       v.push(`${rel}: referral.${key} is present but empty (omit the field instead)`);
     }
-    // 許可リスト（#1133）。**数えた時期・数えた院の名前でなければ、それが何であれ止める**。
-    // 引くのは**付託日**（議案の session は提出回次で、付託された時期とは限らない）。
-    // **日付の無い committee も止める**（照合できない値を通さない）。
+    // 引くのは付託日（議案の session は提出回次で、付託の時期とは限らない）。日付の無い committee も止める。
     if (e.committee !== undefined && !(e.date !== undefined && isKnownReferralCommittee(e.date, house, e.committee))) {
       v.push(`${rel}: referral.${key}.committee ${JSON.stringify(e.committee)} is not recorded in the source on ${e.date ?? "(no date)"} for ${house} (bill-referral-committees.ts). Count the period before adding it.`);
     }
@@ -227,10 +197,8 @@ export function billReferralViolations(rel: string, indexRel: string, b: Bill, s
       v.push(`${rel}: referral.${key} has ${kinds} of committee/noteText/unknownText (the source records one value)`);
     }
   }
-  // 一覧の行も単独で検査する。**原本を経由せず一覧にだけ差し込まれた値**もここで止まる
-  // （下の突き合わせだけだと "does not match" としか言えず、何が悪いのか分からない）
+  // 一覧の行も単独で検査する（下の突き合わせだけだと何が悪いのか言えない）。日付は原本の同じ院の本付託から引く
   for (const [i, rc] of (s.referredCommittees ?? []).entries()) {
-    // 一覧には日付が無いので、原本の同じ院の本付託の日付で引く（無ければ照合できない＝止める）
     const date = rc.house === "shugiin" ? b.referral?.shugiin?.date : b.referral?.sangiin?.date;
     if (date === undefined || !isKnownReferralCommittee(date, rc.house, rc.committee)) {
       v.push(`${indexRel}: referredCommittees[${i}] ${JSON.stringify(rc.committee)} is not recorded in the source on ${date ?? "(no date in " + rel + ")"} for ${rc.house} (bill-referral-committees.ts)`);
@@ -247,68 +215,12 @@ export function billReferralViolations(rel: string, indexRel: string, b: Bill, s
 }
 
 /**
- * **衆院 議案の提出者・賛成者**が、`data/` の上で
- * **「名簿の誰かに紐づいた」か「未突合として載っている」かのどちらか**になっていることの検査（#1229）。
+ * 衆院 議案の提出者・賛成者は、名簿に紐づくか unmatched に載るかのどちらかでなければならない（#1229）。
+ * 根拠は同じ議案ファイルの中に在る: 氏名（`submitterNames` / `supporterNames`）の数 − id の数 = 未突合の数。
+ * id が 1 つも無い議案は名寄せを試みていない（名簿が覆わない回次）ので対象外。
  *
- * **票にはこの検査が在り、議案には無かった。** `unmatchedKeys` が 1 本の Set で
- * `"rollCallId" in u ? ... : ""` と書かれていたため、`rollCallId` を持たない行
- * （議案の提出者・賛成者、質問主意書、発言、委員会）は**すべて空文字 `""` に畳まれ、鍵として存在しなかった**。
- * 票の側だけが守られ、議案の側は検査が無いまま通っていた。
- *
- * **根拠は同じ議案ファイルの中に在る。** `submitterNames` / `supporterNames` が
- * ページの氏名（原文）で、`submitters` / `supporters` が紐づいた `memberId`。
- * **氏名の数 − id の数 = 未突合の数**でなければならない。
- *
- * **`submitters` / `supporters` が両方とも無い議案は対象外。** 名寄せを試みていないからである
- * （`matchShugiinBills`: 衆院名簿が覆わない回次は紐づけず unmatched にも出さない。
- * 全氏名を確認表に流すと名簿 PBI で解消するものが運用者の表を埋める）。
- * **「名寄せが走ったのに unmatched が無い」形だけを見る。**
- *
- * **この形は `data/` の状態に依存しない。** 根拠（氏名）と結果（id）が同じファイルに在るので、
- * **どの回次が今回の対象だったかに関わらず成立する**。実測でも 5 つの基点すべてで違反 0 件のまま、
- * 実在する不足（1〜2 件）を取りこぼさずに照合できている（下表）。
- *
- * | 基点 | 名寄せが走った議案 | 不足が在る欄 | unmatched で埋まる | 違反 |
- * |---|---:|---:|---:|---:|
- * | `origin/main` (eaff0d40) | 39 | 2 | 2 | **0** |
- * | `origin/data/refresh` (646d54e9) | 39 | 2 | 2 | **0** |
- * | aa3bdf85 | 39 | 2 | 2 | **0** |
- * | 0981a373 | 39 | 1 | 1 | **0** |
- * | da69dee8 | 39 | 1 | 1 | **0** |
- *
- * 不足の実物（main）: 221-衆法-26 は賛成者 153 名中 152 名、221-衆法-27 は 59 名中 58 名が紐づき、
- * 残りの 1 名ずつが `unmatched` に在る（`{"kind":"bill","nameText":"渡辺孝一",...}` /
- * `{"kind":"bill","nameText":"東徹君",...}`。後者は上流が「君」を落としていない原文で、両側とも逐語で一致する）。
- *
- * ## **参法の発議者（`UnmatchedBillProposer`）は、ここでは検査しない**
- *
- * **検査しようとして、前提が成り立たないことを実測で確かめた。** 残す:
- *
- * `matchBills` の入力は `allBills` で、**`targets` の回次ぶんしか取得していない**（`cli.ts`）。
- * 一方 `data/bills/` は **carried の回次の議案も保持する**（#103）。
- * つまり「`data/bills/` に氏名付きの参法が在るのに unmatched にも timeline にも無い」状態は、
- * **その回次が今回の対象でなかっただけ**で正常に起こる。
- *
- * 実測（参法 237 件 = 氏名が載る 231 ＋ 委員会発議 6）: **timeline に在るのは 42 件で、
- * どの基点でも 42 件のまま動かない**。残る 189 件が unmatched に在るかどうかだけが基点で変わる:
- *
- * | 基点 | shards | `unmatched.json` の行 | `billId` 型 | 189 件は unmatched に |
- * |---|---:|---:|---:|---|
- * | da69dee8 | 9 | 549 | 1 | 無い |
- * | 6e6b9b99 | 17 | 223,087 | 190 | 在る |
- * | 0981a373 | 9 | 549 | 1 | 無い |
- * | 02e48234 | 17 | 222,873 | 191 | 在る |
- * | aa3bdf85 | 9 | 335 | 2 | 無い |
- * | eaff0d40 | 17 | 222,578 | 191 | 在る |
- *
- * **8 基点で例外なく `shards=17` ⟷ `billId` 約 190、`shards=9` ⟷ `billId` 1〜2 に対応する。**
- * `shards=17` は全回次を遡った run（`targets` が 200〜221）で、`shards=9` は既定の run。
- * **「191 → 2」は喪失ではなく、遡ったかどうかの差である。**
- * **これを違反にすると、既定の run が毎回 189 件赤くなる**（実測: aa3bdf85 / 0981a373 / da69dee8 の
- * 3 基点すべてで 189 件。どれも正常な出力である）。
- *
- * **参法の発議者を検査するには「どの回次が今回の対象だったか」が `data/` 側に要る。**
- * `meta.sessions` は対象と carried を区別しないので、現状の `data/` では足りない。**別 PBI。**
+ * 参法の発議者はここでは見ない。`data/bills/` は対象外（carried）の回次の議案も持つが、名寄せは対象の回次にしか
+ * 走らないので、「unmatched に無い」が正常に起こる。見るには `data/` 側に「今回の対象の回次」が要る（別 PBI）。
  */
 export function billUnmatchedViolations(rel: string, b: Bill, billNameKeys: ReadonlySet<string>): string[] {
   const v: string[] = [];
@@ -317,9 +229,7 @@ export function billUnmatchedViolations(rel: string, b: Bill, billNameKeys: Read
   for (const [namesKey, idsKey] of [["submitterNames", "submitters"], ["supporterNames", "supporters"]] as const) {
     const names = b[namesKey] ?? [];
     const linked = (b[idsKey] ?? []).length;
-    // 紐づかなかった人数（氏名 − id）ぶんが unmatched に載っていなければならない。
-    // **数えるのは「unmatched に在る氏名」の側である**——「無い側」を数えると紐づいた人まで混ざり、
-    // **1 人落ちても 68 人ぶんの余裕に埋もれて鳴らない**（最初にそう書いて、変異ではなく fixture で気づいた）。
+    // 数えるのは unmatched に在る氏名の側（無い側を数えると紐づいた人まで混ざり、1 人の欠落が埋もれる）
     const listed = names.filter((n) => billNameKeys.has(`${b.id}\t${n}`)).length;
     if (names.length - linked > listed) {
       v.push(`${rel}: ${names.length - linked} of ${names.length} ${namesKey} are not linked (${idsKey} has ${linked}) but only ${listed} are listed in unmatched.json / unmatched/{session}.json (#1229)`);
@@ -360,8 +270,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
     let value: T;
     try { value = JSON.parse(text) as T; } catch { v.push(`${rel}: not JSON`); return undefined; }
     if (text !== stableJson(value)) v.push(`${rel}: not in stableJson form (sorted keys, indent 1, trailing newline)`);
-    // #1226: キーの並びは**テキストから**も見る。上の行だけだと両辺が同じ直列化を通るので、
-    // キーの並びについては恒真になり得る（`JSON.parse` が整数様キーを数値昇順に並べ替えるため）。
+    // #1226: キーの並びはテキストからも見る（`JSON.parse` が整数様キーを並べ替えるので、上の比較だけでは恒真になり得る）。
     for (const line of jsonKeyOrderViolations(text)) v.push(`${rel}: ${line}`);
     return value;
   };
@@ -415,9 +324,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
     // 所属議会（#156）: assemblies/index.json に実在し、国会議員は house と一致する（diet-{house}）。
     if (typeof m.assemblyId !== "string" || !assemblyIds.has(m.assemblyId)) v.push(`members/index.json ${m.id}: assemblyId ${String(m.assemblyId)} not in assemblies/index.json`);
     else if ((m.house === "sangiin" || m.house === "shugiin") && m.assemblyId !== DIET_ASSEMBLY_IDS[m.house]) v.push(`members/index.json ${m.id}: assemblyId ${m.assemblyId} does not match house ${m.house} (expected ${DIET_ASSEMBLY_IDS[m.house]})`);
-    // かなと氏名の検算（#632）: **見るのは名簿の行だけ**（`members/index.json` の氏名とかな）。
-    // **衆院も参院も、氏名とかなは同じ `<tr>` の隣り合う `<td>` から来る**ので「独立した2つの値」ではない（#771）。
-    // **PDF 側の欠落（#617）はここでは拾えない**——名簿が無傷なら比は動かない。詳細は kanaNameRatioExceeds の docblock。
+    // かなと氏名の検算（#632）。氏名とかなは名簿の同じ行から来るので、PDF 側の欠落（#617）はここでは拾えない（#771）。
     if (kanaNameRatioExceeds(m.name, m.kana)) v.push(`members/index.json ${m.id}: kana "${m.kana}" is disproportionate to name "${m.name}" (name may have lost a character. #632)`);
   }
   // members/by-assembly.json（#441）は index.json から機械的に導ける集計。食い違えば
@@ -443,74 +350,12 @@ export async function validateDataset(dir: string): Promise<string[]> {
     for (let i = 0; i < d.timeline.length; i++) {
       const e = d.timeline[i];
       checkSource(rel, e, ` timeline[${i}]`);
-      // 回次（#103）: **cabinetRole 以外の全行が持つ**。vote 行は採決 id の回次（{回次}-MMDD-vNNN）と一致する
-      // （Web の回次ごとの折りたたみと carried の鍵）。
-      //
-      // **`cabinetRole` は欄そのものを持たない**（#1152）——**大臣の任免は内閣が行うので国会の回次と
-      // 結びつかない。** **発足日から逆算すると、一次資料に書かれていない値を作ることになる。**
-      // **だから「無くてよい」ではなく「在ってはいけない」にする**（在れば逆算した跡である）。
-      if (e.kind === "cabinetRole") {
-        if ("session" in e) v.push(`${rel} timeline[${i}]: cabinetRole row must not have a session (大臣の任免は国会の回次と結びつかない。#1152)`);
-      } else if (!Number.isInteger(e.session)) v.push(`${rel} timeline[${i}]: session must be an integer, got ${String(e.session)}`);
-      else if (e.kind === "vote" && String(e.session) !== e.rollCallId.split("-")[0]) v.push(`${rel} timeline[${i}]: vote session ${e.session} !== rollCallId ${e.rollCallId}`);
-      // speech 行は timeline には入らない（#242。発言は members/{id}/speeches.json 側）
+      v.push(...timelineRowViolations(`${rel} timeline[${i}]`, e, d.house));
+      // speech 行は timeline に入らない（#242。発言は members/{id}/speeches.json 側）
       if (e.kind === "speech") v.push(`${rel} timeline[${i}]: speech rows belong in members/${m.id}/speeches.json, not timeline (#242)`);
-      if (e.kind === "bill") {
-        bills++;
-        if (!BILL_SOURCE.test(e.sourceUrl) && !KEIKA_SOURCE.test(e.sourceUrl)) v.push(`${rel} timeline[${i}]: bill sourceUrl must be the 議案ページ (kousei/gian/{session}/meisai/ or gian/keika/), got ${e.sourceUrl}`);
-      }
-      if (e.kind === "stance") {
-        // 推定の行: 型で事実と分ける不変条件（estimated は常に true、出典は衆院の経過ページ）
-        if (d.house !== "shugiin") v.push(`${rel} timeline[${i}]: stance row is allowed only for house=shugiin members, got house=${d.house}`);
-        if (e.estimated !== true) v.push(`${rel} timeline[${i}]: stance row must have estimated: true`);
-        if (!STANCE_VALUES.has(e.stance)) v.push(`${rel} timeline[${i}]: stance must be 賛成/反対, got ${e.stance}`);
-        if (!KEIKA_SOURCE.test(e.sourceUrl)) v.push(`${rel} timeline[${i}]: stance sourceUrl must be the 衆院 経過ページ (gian/keika/), got ${e.sourceUrl}`);
-      }
-      if (e.kind === "question") {
-        questions++;
-        if (!QUESTION_SOURCE.test(e.sourceUrl)) v.push(`${rel} timeline[${i}]: question sourceUrl must be the 衆院 経過ページ (itdb_shitsumon.nsf/html/shitsumon/) or 参院 詳細ページ (kousei/syuisyo/{session}/meisai/), got ${e.sourceUrl}`);
-        if (e.answerUrl !== undefined) {
-          const host = safeHost(e.answerUrl);
-          if (!host || !SOURCE_HOST.test(host)) v.push(`${rel} timeline[${i}]: question answerUrl host not allowed: ${String(e.answerUrl)}`);
-        }
-      }
-      if (e.kind === "attendance") {
-        // 委員会出席（事実）: 出席した発議者は発議者全員ではないので bill 行とは別の kind。参院の委員会の発議者は参議院議員にだけ付く（#109）
-        if (d.house !== "sangiin") v.push(`${rel} timeline[${i}]: attendance row is allowed only for house=sangiin members, got house=${d.house}`);
-        if (e.estimated !== false) v.push(`${rel} timeline[${i}]: attendance row must have estimated: false`);
-        if (e.role !== "発議者") v.push(`${rel} timeline[${i}]: attendance role must be 発議者, got ${String((e as { role: unknown }).role)}`);
-        if (!ATTENDANCE_SOURCE.test(e.sourceUrl)) v.push(`${rel} timeline[${i}]: attendance sourceUrl must be the 会議録 (kokkai.ndl.go.jp/txt/), got ${e.sourceUrl}`);
-      }
-      if (e.kind === "committeeRole") {
-        // 委員会の役職（事実、#244）。**在任期間ではなく出席の事実**なので、
-        // firstDate <= lastDate、meetings >= 1、date == firstDate を不変条件にする（範囲を作らない）。
-        if (e.estimated !== false) v.push(`${rel} timeline[${i}]: committeeRole row must have estimated: false`);
-        if (e.committee === "" || /\s第.*号$/.test(e.committee)) v.push(`${rel} timeline[${i}]: committeeRole committee must be the 委員会名 without 号, got ${JSON.stringify(e.committee)}`);
-        if (e.role === "") v.push(`${rel} timeline[${i}]: committeeRole role must not be empty`);
-        if (!(Number.isInteger(e.meetings) && e.meetings >= 1)) v.push(`${rel} timeline[${i}]: committeeRole meetings must be an integer >= 1, got ${String(e.meetings)}`);
-        if (e.firstDate > e.lastDate) v.push(`${rel} timeline[${i}]: committeeRole firstDate ${e.firstDate} must not be after lastDate ${e.lastDate}`);
-        if (e.date !== e.firstDate) v.push(`${rel} timeline[${i}]: committeeRole date must equal firstDate (出席した最初の会議の日), got ${e.date} !== ${e.firstDate}`);
-        if (!ATTENDANCE_SOURCE.test(e.sourceUrl)) v.push(`${rel} timeline[${i}]: committeeRole sourceUrl must be the 会議録 (kokkai.ndl.go.jp/txt/), got ${e.sourceUrl}`);
-      }
-      if (e.kind === "cabinetRole") {
-        // 閣僚等の役職（事実、#1152）。**名簿に書いてある値だけで組み、推定を 1 つも混ぜない。**
-        if (e.estimated !== false) v.push(`${rel} timeline[${i}]: cabinetRole row must have estimated: false`);
-        if (!CABINET_SECTIONS.has(e.section)) v.push(`${rel} timeline[${i}]: cabinetRole section must be one of ${[...CABINET_SECTIONS].join("/")}, got ${JSON.stringify(e.section)}`);
-        if (e.role === "") v.push(`${rel} timeline[${i}]: cabinetRole role must not be empty`);
-        if (e.effectiveDateText === "") v.push(`${rel} timeline[${i}]: cabinetRole effectiveDateText must not be empty (名簿の原文の日付表記)`);
-        const cab = CABINET_SOURCE.exec(e.sourceUrl);
-        if (!cab) v.push(`${rel} timeline[${i}]: cabinetRole sourceUrl must be the 官邸の閣僚等名簿 (www.kantei.go.jp/jp/{代}/meibo/{index,fukudaijin,seimukan}.html), got ${e.sourceUrl}`);
-        // **代は URL にも値にも在る。食い違ったら、どちらかが別の内閣のものである。**
-        else if (Number(cab[1]) !== e.cabinet) v.push(`${rel} timeline[${i}]: cabinetRole cabinet ${String(e.cabinet)} !== sourceUrl ${cab[1]} (${e.sourceUrl})`);
-        // **終了日を持たせない**（推定値を事実の行に混ぜない。#1141）
-        for (const key of CABINET_FORBIDDEN_KEYS) {
-          if (key in e) v.push(`${rel} timeline[${i}]: cabinetRole row must not have ${key} (「いつまで」は名簿に書かれていない。#1141 / #1152)`);
-        }
-      }
-      if (e.kind === "vote") {
-        votes++;
-        if (!VOTE_VALUES.has(e.value)) v.push(`${rel} timeline[${i}]: vote value must be 賛成/反対/投票なし, got ${e.value}`);
-      }
+      if (e.kind === "bill") bills++;
+      if (e.kind === "question") questions++;
+      if (e.kind === "vote") votes++;
       if (i > 0 && d.timeline[i - 1].date < e.date) v.push(`${rel}: timeline not in descending date order at [${i}]`);
     }
     voteCounts.set(m.id, votes);
@@ -523,12 +368,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
   }
 
   const unmatched = await readUnmatched(dir);
-  // 鍵は **行の種類ごとに別の集合**にする（#1229）。
-  // かつてここは 1 本の Set で、`"rollCallId" in u ? ... : ""` と書いてあった——
-  // **`rollCallId` を持たない行（議案の提出者・賛成者、質問主意書、発言、委員会）はすべて空文字 `""` に畳まれ、
-  // 鍵として存在しなかった。** 票の側だけが守られ、議案の側は検査が無いまま
-  // **191 行 → 2 行（8 ファイル・493 行）が黙って消えた**のに CI が緑だった（実測）。
-  // 畳まない形（種類ごとの Set）にすれば、片方だけ守られる状態が構造として作れない。
+  // 鍵は行の種類ごとに別の集合にする（#1229）。1 本に畳むと、片方の種類だけが守られる状態を作れてしまう。
   const unmatchedVoteKeys = new Set<string>();
   const unmatchedBillNameKeys = new Set<string>();
   for (const u of unmatched) {
@@ -627,6 +467,71 @@ export async function validateDataset(dir: string): Promise<string[]> {
   return v;
 }
 
+
+/** members/{id}.json の timeline の 1 行の形（kind ごとの不変条件と出典の種類）。 */
+function timelineRowViolations(at: string, e: MemberDetail["timeline"][number], house: MemberDetail["house"]): string[] {
+  const v: string[] = [];
+  // 回次（#103）は cabinetRole 以外の全行が持ち、vote 行では採決 id の回次と一致する。
+  // cabinetRole は回次を持ってはいけない（#1152。大臣の任免は国会の回次と結びつかず、在れば発足日から逆算した跡）。
+  if (e.kind === "cabinetRole") {
+    if ("session" in e) v.push(`${at}: cabinetRole row must not have a session (大臣の任免は国会の回次と結びつかない。#1152)`);
+  } else if (!Number.isInteger(e.session)) v.push(`${at}: session must be an integer, got ${String(e.session)}`);
+  else if (e.kind === "vote" && String(e.session) !== e.rollCallId.split("-")[0]) v.push(`${at}: vote session ${e.session} !== rollCallId ${e.rollCallId}`);
+  if (e.kind === "bill" && !BILL_SOURCE.test(e.sourceUrl) && !KEIKA_SOURCE.test(e.sourceUrl)) {
+    v.push(`${at}: bill sourceUrl must be the 議案ページ (kousei/gian/{session}/meisai/ or gian/keika/), got ${e.sourceUrl}`);
+  }
+  if (e.kind === "stance") {
+    // 推定の行: 型で事実と分ける不変条件（estimated は常に true、出典は衆院の経過ページ）
+    if (house !== "shugiin") v.push(`${at}: stance row is allowed only for house=shugiin members, got house=${house}`);
+    if (e.estimated !== true) v.push(`${at}: stance row must have estimated: true`);
+    if (!STANCE_VALUES.has(e.stance)) v.push(`${at}: stance must be 賛成/反対, got ${e.stance}`);
+    if (!KEIKA_SOURCE.test(e.sourceUrl)) v.push(`${at}: stance sourceUrl must be the 衆院 経過ページ (gian/keika/), got ${e.sourceUrl}`);
+  }
+  if (e.kind === "question") {
+    if (!QUESTION_SOURCE.test(e.sourceUrl)) v.push(`${at}: question sourceUrl must be the 衆院 経過ページ (itdb_shitsumon.nsf/html/shitsumon/) or 参院 詳細ページ (kousei/syuisyo/{session}/meisai/), got ${e.sourceUrl}`);
+    if (e.answerUrl !== undefined) {
+      const host = safeHost(e.answerUrl);
+      if (!host || !SOURCE_HOST.test(host)) v.push(`${at}: question answerUrl host not allowed: ${String(e.answerUrl)}`);
+    }
+  }
+  if (e.kind === "attendance") {
+    // 委員会出席（事実）: 出席した発議者は発議者全員ではないので bill 行とは別の kind。参院の委員会の発議者は参議院議員にだけ付く（#109）
+    if (house !== "sangiin") v.push(`${at}: attendance row is allowed only for house=sangiin members, got house=${house}`);
+    if (e.estimated !== false) v.push(`${at}: attendance row must have estimated: false`);
+    if (e.role !== "発議者") v.push(`${at}: attendance role must be 発議者, got ${String((e as { role: unknown }).role)}`);
+    if (!ATTENDANCE_SOURCE.test(e.sourceUrl)) v.push(`${at}: attendance sourceUrl must be the 会議録 (kokkai.ndl.go.jp/txt/), got ${e.sourceUrl}`);
+  }
+  if (e.kind === "committeeRole") {
+    // 委員会の役職（事実、#244）。**在任期間ではなく出席の事実**なので、
+    // firstDate <= lastDate、meetings >= 1、date == firstDate を不変条件にする（範囲を作らない）。
+    if (e.estimated !== false) v.push(`${at}: committeeRole row must have estimated: false`);
+    if (e.committee === "" || /\s第.*号$/.test(e.committee)) v.push(`${at}: committeeRole committee must be the 委員会名 without 号, got ${JSON.stringify(e.committee)}`);
+    if (e.role === "") v.push(`${at}: committeeRole role must not be empty`);
+    if (!(Number.isInteger(e.meetings) && e.meetings >= 1)) v.push(`${at}: committeeRole meetings must be an integer >= 1, got ${String(e.meetings)}`);
+    if (e.firstDate > e.lastDate) v.push(`${at}: committeeRole firstDate ${e.firstDate} must not be after lastDate ${e.lastDate}`);
+    if (e.date !== e.firstDate) v.push(`${at}: committeeRole date must equal firstDate (出席した最初の会議の日), got ${e.date} !== ${e.firstDate}`);
+    if (!ATTENDANCE_SOURCE.test(e.sourceUrl)) v.push(`${at}: committeeRole sourceUrl must be the 会議録 (kokkai.ndl.go.jp/txt/), got ${e.sourceUrl}`);
+  }
+  if (e.kind === "cabinetRole") {
+    // 閣僚等の役職（事実、#1152）。**名簿に書いてある値だけで組み、推定を 1 つも混ぜない。**
+    if (e.estimated !== false) v.push(`${at}: cabinetRole row must have estimated: false`);
+    if (!CABINET_SECTIONS.has(e.section)) v.push(`${at}: cabinetRole section must be one of ${[...CABINET_SECTIONS].join("/")}, got ${JSON.stringify(e.section)}`);
+    if (e.role === "") v.push(`${at}: cabinetRole role must not be empty`);
+    if (e.effectiveDateText === "") v.push(`${at}: cabinetRole effectiveDateText must not be empty (名簿の原文の日付表記)`);
+    const cab = CABINET_SOURCE.exec(e.sourceUrl);
+    if (!cab) v.push(`${at}: cabinetRole sourceUrl must be the 官邸の閣僚等名簿 (www.kantei.go.jp/jp/{代}/meibo/{index,fukudaijin,seimukan}.html), got ${e.sourceUrl}`);
+    // **代は URL にも値にも在る。食い違ったら、どちらかが別の内閣のものである。**
+    else if (Number(cab[1]) !== e.cabinet) v.push(`${at}: cabinetRole cabinet ${String(e.cabinet)} !== sourceUrl ${cab[1]} (${e.sourceUrl})`);
+    // **終了日を持たせない**（推定値を事実の行に混ぜない。#1141）
+    for (const key of CABINET_FORBIDDEN_KEYS.filter((k) => k in e)) {
+      v.push(`${at}: cabinetRole row must not have ${key} (「いつまで」は名簿に書かれていない。#1141 / #1152)`);
+    }
+  }
+  if (e.kind === "vote" && !VOTE_VALUES.has(e.value)) {
+    v.push(`${at}: vote value must be 賛成/反対/投票なし, got ${e.value}`);
+  }
+  return v;
+}
 
 /**
  * `members/{id}/speeches.json`（#242）の不変条件。
