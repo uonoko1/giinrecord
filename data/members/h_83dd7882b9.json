@@ -203,6 +203,12 @@
    "billId": "221-衆法-9",
    "date": "2026-05-15",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "法務",
+     "date": "2026-05-26"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2846.htm",
@@ -279,6 +285,12 @@
    "billId": "221-衆法-7",
    "date": "2026-04-20",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "committee": "厚生労働",
+     "date": "2026-04-20"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE280A.htm",
@@ -992,6 +1004,11 @@
    "billId": "221-決議-1",
    "date": "2026-03-12",
    "kind": "bill",
+   "referral": {
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "賛成者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1FF6.htm",

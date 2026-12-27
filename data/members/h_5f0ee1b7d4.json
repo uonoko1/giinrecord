@@ -59,6 +59,15 @@
    "billId": "221-衆法-23",
    "date": "2026-06-24",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "文教科学",
+     "date": "2026-07-13"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2A2A.htm",

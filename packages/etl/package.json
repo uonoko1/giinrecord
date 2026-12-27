@@ -15,7 +15,7 @@
   "dependencies": {
     "@seiji-kiroku/shared": "workspace:*",
     "iconv-lite": "^0.6.3",
-    "node-html-parser": "^7.0.1",
+    "node-html-parser": "^9.0.22",
     "pdfjs-dist": "^6.2.108"
   },
   "devDependencies": {

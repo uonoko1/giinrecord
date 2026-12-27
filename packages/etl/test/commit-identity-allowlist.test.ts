@@ -163,10 +163,43 @@ import { dirname, resolve, join } from "node:path";
  * **片側だけに足す変異は、どちらの側から当てても `passed 56 / failed 1` で落ちる**（実測）。
  *
  * **ここに足すときは、必ず `merge-when-green.sh` の `ALLOWED_IDENTITIES` にも足すこと。**
+ *
+ * ── **3 件目を足した（2026-12-09。software-factory の決定 0016）** ────────────────────────
+ *
+ * **足した綴り**: `366123946+uonoko-factory[bot]@users.noreply.github.com`
+ *
+ * **逆引きを両方向で確かめた**（この repo の `gh` で実測。2026-12-09）:
+ *
+ * ```
+ * gh api users/'uonoko-factory[bot]'  → id=366123946  login=uonoko-factory[bot]  type=Bot
+ * gh api user/366123946              → login=uonoko-factory[bot]  type=Bot
+ *                                       created_at=2026-12-07T16:20:36Z
+ * ```
+ *
+ * **これは何か**: **この repo に PR を出す GitHub App の bot アカウント**である
+ * （software-factory の runner。決定 0013 で App 化した。`uonoko-factory[bot]` が
+ * PR #1378 以降の `factory/*` の PR の作者）。**`41898282+github-actions[bot]@…` が
+ * 既に通っているのと同じ種類**——**この repo で動く機械の、逆引きが一致する身元**である。
+ *
+ * **これは #1231 が禁じた追加ではない。** **禁じているのは「赤を消すために、
+ * 逆引きが合わない身元を通すこと」**である（#1101 の `MLehnus` は
+ * `219112946` が本人の ID でなかった）。**この 3 件目は逆引きが一致する。**
+ *
+ * **なぜ要ったか（実測）**: **決定 0013 で App 認証に移したとき、runner は
+ * `git config user.email` を渡し忘れ、git の既定 `factory@igor-server.local`
+ * （`<unix ユーザー>@<ホスト名>.local`）で刻んでいた**——**PR #1391 がこの検査で赤になった。**
+ * **直したのは runner 側**（software-factory の決定 0016。`git -c user.email=…` を渡し、
+ * 渡した身元で刻めたかを PR を作る前に自分で照合する）。**この repo 側の変更は、
+ * その正しい身元を母数に入れること**だけである。
+ *
+ * **機械の仕事を `120390190+uonoko1@…`（人）で刻む案は採らなかった**——
+ * **それは「機械がやった仕事を人のコミットとして刻む」ことで、
+ * この検査が #1101 で止めたのと同じ種類の誤帰属になる。**
  */
 export const ALLOWED_IDENTITIES: readonly string[] = [
   "120390190+uonoko1@users.noreply.github.com",
   "41898282+github-actions[bot]@users.noreply.github.com",
+  "366123946+uonoko-factory[bot]@users.noreply.github.com",
 ];
 
 const ALLOWED = new Set(ALLOWED_IDENTITIES.map((e) => e.toLowerCase()));

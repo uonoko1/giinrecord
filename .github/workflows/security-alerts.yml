@@ -51,6 +51,16 @@ on:
 # → **読むには fine-grained PAT が要る＝人間の作業。** 手順は docs/ops/monitoring.md
 #   「GitHub の security アラート」、打つコマンドは `bash scripts/human-tasks.sh`。
 # **PAT が置かれるまでは exit 2（読めない）として報告し続ける。何も見ていない状態にはしない。**
+#
+# **PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013）。
+# `permissions:` に書けないのは **GITHUB_TOKEN のスコープ**の話で、**App の installation token は
+# 別の権限の体系**を持つ——`Secret scanning alerts` と `Dependabot alerts` はどちらも
+# App の repository permission に在る。使う token は **App → PAT → `GITHUB_TOKEN` の順**で、
+# **前のものが無ければ次に落ちる**。App の側は variable `FACTORY_APP_ID` と
+# secret `FACTORY_APP_PRIVATE_KEY` を置くだけで、**ブラウザで PAT を作る作業が消える**
+# （置き方は software-factory の `provision/README.md`）。
+# **この順を変えないこと**——PAT を置いてある運営はそのまま動き続ける必要がある。
+# **どれであっても `GITHUB_TOKEN` に落ちた時点で exit 2（読めない）**で、嘘の緑にはならない。
 permissions:
   contents: read
   issues: write
@@ -67,14 +77,33 @@ jobs:
         run: |
           bash deploy/test/security-alerts.test.sh
           bash deploy/test/security-alerts-report.test.sh
+      # App が置かれていなければ**この step ごと飛ぶ**（`steps.app.outputs.token` は空になり、下は PAT に落ちる）。
+      # `permission-*` は**この検査に要るものだけ**に絞る: 2 つのフィードを読む
+      # `secret-scanning-alerts: read` と `vulnerability-alerts: read`（**Dependabot アラートの
+      # App permission の名前は `vulnerability_alerts`**——action の input に
+      # `permission-dependabot-alerts` は無く、`permission-dependabot-secrets` は**別物**
+      # （secret の管理）なので取り違えないこと）。加えて Issue を開閉する `issues: write`
+      # （報告は deploy/monitor/report.sh が gh で行う）。**`issues` を落とすと読めても報告ができず
+      # step が赤くなる。**
+      - name: GitHub App の token（software-factory 決定 0013。無ければ飛んで PAT に落ちる）
+        id: app
+        if: github.event_name != 'pull_request' && vars.FACTORY_APP_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+          permission-secret-scanning-alerts: read
+          permission-vulnerability-alerts: read
+          permission-issues: write
       # PR では実際のアラートを読まない: fork からの PR に issues:write は渡らず、Issue の開閉もしたくない。
       # アラートそのものの確認は schedule と workflow_dispatch でやる。
       - name: read the security alerts → Issue
         if: github.event_name != 'pull_request'
         env:
           # secret scanning / dependabot のアラートは **`GITHUB_TOKEN` では読めない**（上の注記）。
-          # 人間が fine-grained PAT を置けば自動的にそちらを使う。置かれるまでは「読めない」Issue が開く。
-          GH_TOKEN: ${{ secrets.SECURITY_ALERTS_TOKEN || secrets.GITHUB_TOKEN }}
+          # **App → PAT → `GITHUB_TOKEN` の順**に落ちる: App（上の step）か fine-grained PAT が
+          # 置かれていれば自動的にそちらを使う。どちらも無ければ「読めない」Issue が開く。
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.SECURITY_ALERTS_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           bash deploy/monitor/security-alerts-report.sh \
             "$GITHUB_REPOSITORY" \

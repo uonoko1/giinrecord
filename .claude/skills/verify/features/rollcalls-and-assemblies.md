@@ -1,0 +1,26 @@
+# 国会の採決（`/rollcalls/`）と議会一覧（`/assemblies/`）
+
+## Sub-features
+
+- `/rollcalls/` 回次ごとの採決一覧（`ul.rollcalls-list` → `li.rollcalls-item` → `/rollcalls/<回次>/<id>`）、`/rollcalls/<回次>/`
+- `/rollcalls/<回次>/<id>` 1 件の採決: 賛否の表（本人の記録は事実、衆院は会派の態度＝推定）
+- `/assemblies/` 国会と地方議会 11 県の一覧（`a[href^="/assemblies/pref-"]` が 11。S-09）、`/assemblies/<id>` と `/assemblies/<id>/rollcalls`（地方の表決。#791）
+
+## How to get to it (user POV)
+
+トップの「議会一覧」→ 議会 → その議会の表決。国会の採決はトップの直近の採決か `/rollcalls/`。
+
+## Driving it with drive.mjs
+
+```
+node .claude/skills/verify/drive.mjs --origin $O --out $OUT page /rollcalls/
+node .claude/skills/verify/drive.mjs --origin $O --out $OUT page /assemblies/
+node .claude/skills/verify/drive.mjs --origin $O --out $OUT page /assemblies/pref-17/rollcalls
+```
+
+11 県の数は `page.txt` ではなく HTML で数える: `curl -s $O/assemblies/ | grep -o 'href="/assemblies/pref-[0-9]*' | sort -u | wc -l`（spec の S-09 と同じ式）。
+
+## Gotchas
+
+- 国会の `/rollcalls/<回次>/<id>` と地方の `/assemblies/<id>/rollcalls/<id>` は別 route。回次は数、地方の会期 id は数ではない（`docs/DATA_CONTRACT.md`「地方議会の採決の URL」）。
+- 地方の表決の route は `data/assemblies/<id>/rollcalls/index.json` が 1 議会でも在るときだけ作られる。

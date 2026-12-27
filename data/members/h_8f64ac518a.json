@@ -124,6 +124,15 @@
    "billId": "221-衆法-15",
    "date": "2026-06-16",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "議院運営",
+     "date": "2026-06-18"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE293E.htm",
@@ -226,6 +235,15 @@
    "billId": "221-衆法-10",
    "date": "2026-05-26",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "議院運営",
+     "date": "2026-05-28"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE28CA.htm",

@@ -20,6 +20,15 @@
    "billId": "221-衆法-38",
    "date": "2026-07-22",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "国土交通",
+     "date": "2026-07-22"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2CF6.htm",
@@ -1019,6 +1028,15 @@
    "billId": "221-衆法-4",
    "date": "2026-03-10",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "国土交通",
+     "date": "2026-03-30"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1E6A.htm",

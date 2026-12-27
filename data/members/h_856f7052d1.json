@@ -320,6 +320,15 @@
    "billId": "221-衆法-8",
    "date": "2026-04-22",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "農林水産",
+     "date": "2026-05-18"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE280E.htm",

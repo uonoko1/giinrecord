@@ -33,6 +33,15 @@
    "billId": "221-衆法-29",
    "date": "2026-07-10",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "こども・子育て・若者活躍に関する特別",
+     "date": "2026-07-21"
+    },
+    "shugiin": {
+     "noteText": "審査省略"
+    }
+   },
    "role": "提出者",
    "session": 221,
    "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BCA.htm",

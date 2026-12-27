@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Tests for scripts/ci/shellcheck.sh (Issue #154): one list of shell targets shared by CI and local runs.
-# `--list` enumerates every *.sh and every extensionless file with a bash/sh shebang under scripts/ and
-# deploy/ (node_modules ignored); the default mode passes that list to shellcheck -x. Runs against a
-# throw-away tree under mktemp with a stub shellcheck on PATH.
+# `--list` enumerates every *.sh and every extensionless file with a bash/sh shebang under scripts/,
+# deploy/ and .claude/skills/ (node_modules ignored); the default mode passes that list to shellcheck -x.
+# Runs against a throw-away tree under mktemp with a stub shellcheck on PATH.
 #   bash scripts/ci/test/shellcheck.test.sh
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -24,7 +24,8 @@ test_case() {
 # make_tree → $TMP/tree with the shapes the enumeration must handle
 make_tree() {
   local t="$TMP/tree"; rm -rf "$t"
-  mkdir -p "$t/scripts/po/test/fake-bin" "$t/scripts/ci" "$t/deploy/monitor" "$t/deploy/node_modules/x" "$t/apps"
+  mkdir -p "$t/scripts/po/test/fake-bin" "$t/scripts/ci" "$t/deploy/monitor" "$t/deploy/node_modules/x" \
+           "$t/apps" "$t/.claude/skills/verify" "$t/.claude/agents"
   echo 'echo hi' > "$t/scripts/ci/a.sh"                                    # .sh without shebang → still a target
   printf '#!/usr/bin/env bash\necho x\n' > "$t/deploy/monitor/run.sh"
   printf '#!/usr/bin/env bash\necho gh\n' > "$t/scripts/po/test/fake-bin/gh" # extensionless, bash shebang
@@ -32,7 +33,11 @@ make_tree() {
   printf '#!/usr/bin/env node\nconsole.log(1)\n' > "$t/scripts/po/tool"     # other interpreter → not a target
   echo 'plain text' > "$t/deploy/README.md"
   printf '#!/usr/bin/env bash\n' > "$t/deploy/node_modules/x/skip.sh"       # node_modules → ignored
-  printf '#!/usr/bin/env bash\n' > "$t/apps/outside.sh"                     # outside scripts/ and deploy/
+  printf '#!/usr/bin/env bash\n' > "$t/apps/outside.sh"                     # outside the roots
+  # .claude/skills/ is a root because an external automation parses spec-check.sh's stdout (see the header
+  # of shellcheck.sh); the rest of .claude/ is not, so agents/ here must stay out of the list.
+  printf '#!/usr/bin/env bash\necho pass S-01\n' > "$t/.claude/skills/verify/spec-check.sh"
+  printf '#!/usr/bin/env bash\n' > "$t/.claude/agents/not-a-target.sh"      # .claude but not .claude/skills
   mkdir -p "$t/bin" "$t/no-shellcheck-bin"
   # A PATH with the tools the script needs but no shellcheck. (Emptying PATH would remove bash itself and
   # test the wrong thing -- the first attempt did exactly that and reported "bash: command not found".)
@@ -60,7 +65,8 @@ PINNED=$(cd "$REPO" && bash scripts/ci/shellcheck.sh --pinned-version)
 
 t_list_contents() {
   make_tree; run_list
-  assert_eq "deploy/monitor/run.sh
+  assert_eq ".claude/skills/verify/spec-check.sh
+deploy/monitor/run.sh
 deploy/posix
 scripts/ci/a.sh
 scripts/po/test/fake-bin/gh" "$LIST" "sorted, relative, exactly the shell files"
@@ -71,7 +77,8 @@ t_list_excludes() {
   assert_not_contains "$LIST" "node_modules" "node_modules skipped"
   assert_not_contains "$LIST" "scripts/po/tool" "non-shell shebang skipped"
   assert_not_contains "$LIST" "README" "non-script skipped"
-  assert_not_contains "$LIST" "apps/" "only scripts/ and deploy/"
+  assert_not_contains "$LIST" "apps/" "only scripts/, deploy/ and .claude/skills/"
+  assert_not_contains "$LIST" ".claude/agents" ".claude/ outside skills/ is not a root"
 }
 
 t_runs_shellcheck_with_list() {
@@ -82,6 +89,7 @@ t_runs_shellcheck_with_list() {
   set -e
   assert_eq 0 "$status" "exit"
   assert_eq "-x
+.claude/skills/verify/spec-check.sh
 deploy/monitor/run.sh
 deploy/posix
 scripts/ci/a.sh
@@ -106,6 +114,39 @@ t_real_repo_matches_ci_globs() {
     [[ -e "$REPO/$f" ]] || continue
     assert_contains "$list"$'\n' "$f"$'\n' "covers $f"
   done
+}
+
+t_covers_claude_skills() {
+  # Added 2026-12-09. .claude/skills/verify/spec-check.sh was in no CI check at all, and an automation
+  # *outside this repository* (the software-factory runner) parses its stdout to decide whether to merge a
+  # PR and whether a delivery is done. Breaking it turned nothing red here, so nothing here noticed. Two
+  # assertions, because either alone can be satisfied while the hole is open: the fixture pins the rule
+  # (any *.sh under .claude/skills/ is a target, in a tree that has nothing else to do with this repo),
+  # and the real repo pins the one file the contract actually hangs on.
+  make_tree; run_list
+  assert_contains "$LIST"$'\n' ".claude/skills/verify/spec-check.sh"$'\n' "fixture: *.sh under .claude/skills/ is a target"
+  local list; list=$(cd "$REPO" && bash "$SCRIPT" --list)
+  local f
+  for f in .claude/skills/verify/spec-check.sh .claude/skills/verify/doctor.sh .claude/skills/verify/launch.sh; do
+    [[ -e "$REPO/$f" ]] || continue
+    assert_contains "$list"$'\n' "$f"$'\n' "real repo: covers $f"
+  done
+}
+
+t_missing_root_is_not_an_error() {
+  # A root listed in ROOTS but absent from the checkout must be skipped, not turned into a failure: bare
+  # `find scripts deploy .claude/skills` exits 1 and writes to stderr when the last one is not there, which
+  # would make --list fail (and, under set -euo pipefail, the default mode too) in any tree without
+  # .claude/. Measured before the guard: rc 1 plus "No such file or directory" on stderr.
+  local t="$TMP/no-claude"; rm -rf "$t"; mkdir -p "$t/scripts" "$t/deploy"
+  printf '#!/usr/bin/env bash\necho x\n' > "$t/scripts/only.sh"
+  set +e
+  local out status
+  out=$( cd "$t" && bash "$SCRIPT" --list 2>&1 )
+  status=$?
+  set -e
+  assert_eq 0 "$status" "--list exits 0 with no .claude/skills/"
+  assert_eq "scripts/only.sh" "$out" "lists the roots that do exist, with nothing on stderr"
 }
 
 t_pinned_version_is_a_version() {
@@ -278,11 +319,13 @@ t_sha256_is_documented() {
   assert_contains "$content" "sha256" "the doc's bump procedure mentions updating the sha256"
 }
 
-test_case "--list: every *.sh and bash/sh-shebang file under scripts/ and deploy/" t_list_contents
+test_case "--list: every *.sh and bash/sh-shebang file under scripts/, deploy/ and .claude/skills/" t_list_contents
 test_case "--list: node_modules, other interpreters, non-scripts, other dirs excluded" t_list_excludes
 test_case "default: runs shellcheck -x with the list" t_runs_shellcheck_with_list
 test_case "default: shellcheck failure fails the script" t_propagates_failure
 test_case "real repo: list covers the former ci.yml globs" t_real_repo_matches_ci_globs
+test_case "--list: covers .claude/skills/ (the external spec-check contract)" t_covers_claude_skills
+test_case "--list: a root missing from the checkout is skipped, not an error" t_missing_root_is_not_an_error
 test_case "--pinned-version: prints a single x.y.z" t_pinned_version_is_a_version
 test_case "version pin: a different shellcheck is refused, and nothing is linted (#552)" t_rejects_other_version
 test_case "version pin: the pinned shellcheck is accepted and lints the targets (#552)" t_accepts_pinned_version

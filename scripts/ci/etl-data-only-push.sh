@@ -32,6 +32,7 @@
 #   PUSH            … "no" なら push しない（検査と rebase だけ）
 #   REBASE          … "no" なら rebase しない。**検査だけを単独で効かせるためのもの**（テスト用）。
 #                     PO の言う「2 が本体」——rebase が無くても検査は鳴る、を直接測るために要る。
+#   PUSH_RETRY_DELAY … push を再試行するまでの秒数。既定 30（テストは 0）
 set -euo pipefail
 
 BRANCH=${1:-}
@@ -138,4 +139,13 @@ say "\`$ALLOWED_PREFIX\` の外の差分は 0 件（母数 ${#PATHS[@]} 件を�
 # 既存ブランチへの force-push も、土台が最新であれば .github/ の差分を含まない。
 # 削除してから新規 push するのは従来どおり（PR の履歴を汚さない）。
 git push "$REMOTE" --delete "$BRANCH" 2>/dev/null || true
-git push "$REMOTE" "$BRANCH"
+# #1414: run 50387452257 は fetch の 1 秒後の push が `Connection timed out` で落ち、
+# 2 時間の ETL の成果がデータ PR にならなかった（その夜の本番は更新されず、48 時間の監視が鳴った）。
+# push だけを再試行する。枝は直前に消してあり force もしないので、通ったあとの再試行は
+# 「Everything up-to-date」で終わる。3 回とも落ちたら失敗させる（失敗 Issue が開く）。
+for attempt in 1 2 3; do
+  git push "$REMOTE" "$BRANCH" && exit 0
+  echo "push が落ちた（${attempt}/3 回目）" >&2
+  ((attempt < 3)) && sleep "${PUSH_RETRY_DELAY:-30}"
+done
+exit 1
