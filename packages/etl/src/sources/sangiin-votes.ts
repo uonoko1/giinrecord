@@ -135,7 +135,8 @@ function parseLegacyGroups(box: HTMLElement, groups: RollCall["groups"], votes: 
     groups.push({ group, size, ...tally });
 
     let count = 0;
-    for (const tr of caption.parentNode.querySelectorAll("tr")) {
+    const table = caption.parentNode ?? fail(`会派「${group}」の caption に親要素がありません`);
+    for (const tr of table.querySelectorAll("tr")) {
       const cells = tr.querySelectorAll("td");
       // 見出し行（th のみ）と table 末尾の余白行（class の無い空セル）は票ではない
       if (!cells.some((td) => td.classList.contains("nam"))) continue;

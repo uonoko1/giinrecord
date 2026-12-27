@@ -198,8 +198,10 @@ jobs:
           # 両方入ると差が 4 になり **4 本消えても緑**だった。
           # 関係式（実数 − floor = 3）を機械が見ていないのが根本で、それは #1264。
           # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
-          echo "loop ran: $ran (floor 36)"
-          [ "$ran" -ge 36 ] || { echo "FAIL: fewer test files ran than expected — glob narrowed or files deleted"; exit 1; }
+                    # #1227 で scripts/ci/test/etl-auto-merge-gate.test.sh が増え**実測 40 本**になったので 36 → 37 に上げる
+          # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
+          echo "loop ran: $ran (floor 37)"
+          [ "$ran" -ge 37 ] || { echo "FAIL: fewer test files ran than expected — glob narrowed or files deleted"; exit 1; }
       # #814: **スタブと実装が同じ誤りを共有して緑になった**（`gh secret set --body-file` は存在しない）。
       # リポジトリの中どうしを突き合わせても一致してしまうので、**本物の `gh --help` を一次資料にする。**
       # `--help` だけなので**認証も網も副作用も要らない**（`--no-store` は公開鍵を取りに行くので 401 になる。
@@ -337,6 +339,18 @@ jobs:
             echo "merge-base が取れなかった。#1074 の trailer 検査が skip になるので落とす"; exit 1; }
           echo "merge-base: $(git merge-base refs/remotes/origin/main HEAD)"
       - run: pnpm test
+      # `.claude/skills/verify/*.bats` は **誰も流していなかった**（2026-12-27 に実測:
+      # `pnpm -r test` は package ごとで `.claude/` に届かず、factory の runner も呼んでいない）。
+      # 鳴らない門は「無い」のではなく「緑という嘘をつく門」なので、ここで当てる。
+      # 件数の床を持たせているのは、`.bats` を消しても `bats` が 0 件を成功で返すため。
+      - name: verify スキルの bats（#1455 — 流していない門は緑の嘘）
+        run: |
+          set -euo pipefail
+          command -v bats >/dev/null || sudo apt-get install -y -qq bats
+          n=$(find .claude/skills/verify -maxdepth 1 -name '*.bats' | wc -l)
+          echo ".bats ファイル: $n（床 2）"
+          [ "$n" -ge 2 ] || { echo "FAIL: .bats が床を割った。消したなら床も直す"; exit 1; }
+          bats .claude/skills/verify/*.bats
       - run: pnpm build
         env: { SITE_ORIGIN: "${{ vars.SITE_ORIGIN }}" } # unset → relative URLs (#57); set the repo variable once the domain is decided (#938)
       - name: Smoke — built pages exist, internal links resolve, sitemap.xml lists every page

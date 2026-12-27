@@ -414,6 +414,11 @@ export type BillEntry = {
   submitterText?: string;
   /** 審議状況（議案ページの経過のうち最新のものを「段階名 議決の原文」で）。 */
   status?: string;
+  /**
+   * 付託の記録（#1377 / S-01）。`billId` の `Bill.referral`（data/bills）をそのまま写したもの。
+   * 委員会名は一次資料の原文で、分野への言い換えはしない。欄が 1 つも無い議案は省略（「記録なし」という値は持たない）。
+   */
+  referral?: BillReferral;
   sourceUrl: string;
 };
 export type SpeechEntry = {

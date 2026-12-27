@@ -1677,6 +1677,12 @@
    "billId": "216-参法-2",
    "date": "2024-11-28",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2024-12-17"
+    }
+   },
    "role": "提出者",
    "session": 216,
    "sourceUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/216/meisai/m216100216002.htm",
@@ -1688,6 +1694,12 @@
    "billId": "216-参法-1",
    "date": "2024-11-28",
    "kind": "bill",
+   "referral": {
+    "sangiin": {
+     "committee": "政治改革に関する特別",
+     "date": "2024-12-17"
+    }
+   },
    "role": "提出者",
    "session": 216,
    "sourceUrl": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/216/meisai/m216100216001.htm",

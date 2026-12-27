@@ -1,0 +1,9 @@
+# 構造の予算（software-factory 決定 0022）。1 行 <論理行の上限>	<path>。
+# 論理行 = 制御構造（if|else|elif|for|while|switch|case|catch|until と && ||）を含む行の数。
+# 既定の上限 120 を超えている既存のファイルだけを載せる。値は 2026-12-12 の main の実測。**増えたら赤**。
+# 減らす PR は値も下げる（diff に出るので人が見る）。作り直し:
+#   bash .claude/skills/verify/structure-check.sh --list | awk -F'	' '$1>120 {print $1"	"$3}'
+170	packages/etl/src/dataset.ts
+160	packages/etl/src/local-assemblies.ts
+158	scripts/po/merge-when-green.sh
+152	packages/etl/src/sources/local/shimane/votes-pdf.ts

@@ -168,9 +168,16 @@ bash scripts/human-tasks.sh --yes --set-token     # 打ってから、トーク�
 （`/etc/gikailog/monitor.token`。`docs/ops/monitoring.md`）。
 
 **ワークフロー側の変更は要らない。** `.github/workflows/branch-protection.yml` は既に
-`${{ secrets.BRANCH_PROTECTION_TOKEN || secrets.GITHUB_TOKEN }}` を使っており、
+`${{ steps.app.outputs.token || secrets.BRANCH_PROTECTION_TOKEN || secrets.GITHUB_TOKEN }}` を使っており、
 secret を置いた次の実行から自動的にそちらを使う。置くまでは `GITHUB_TOKEN` に落ちて
 exit 2（読めない）を報告し続ける。
+
+**この PAT の代わりに GitHub App の installation token でも読める**（software-factory 決定 0013。
+式の先頭の `steps.app.outputs.token` がその経路で、**App を置いていなければ step ごと飛んで空になり、
+この PAT に落ちる**）。**App を置くなら、上の 1〜5 の PAT の作業は要らない**——
+置くのは variable `FACTORY_APP_ID` と secret `FACTORY_APP_PRIVATE_KEY` の 2 つだけで、
+**ブラウザで PAT を作る作業が消える**。手順は `docs/ops/monitoring.md`「GitHub App でも読める」。
+**PAT を置いてある運営は何も変わらない**（App を置くまで PAT が使われ、両方在れば App が勝つ）。
 
 置いたあと `gh workflow run branch-protection.yml` を1回叩き、
 `ok branch-protection: main は保護されている` が出ること、

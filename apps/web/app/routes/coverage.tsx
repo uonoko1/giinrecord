@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link, type MetaArgs, useLoaderData } from "react-router";
 import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
@@ -19,21 +20,13 @@ import "./assemblies.css";
 
 const DESCRIPTION = "このサイトに入っている議会・回次・会期と、採決件数・議員数・取得元。すべてデータセットから数えた件数です。";
 
-/* ---------- data (build time only; ssr:false + prerender) ----------
- * 議会・回次・件数は index.json のバンドルから数えるので loader は要らないが、衆院の議案の提出者・賛成者の
- * 氏名（#251）は `bills/index.json` に無く、議案 1 件ずつの JSON にしかない。全部をブラウザに送らずに数えるため、
- * ビルド時に Node で数えた結果だけを loader で渡す（/coverage は prerender.ts の STATIC_PATHS にあるので loader を置ける）。 */
-
+// 議案の氏名・紐づけ件数・地方の meta.json は配信されないので、ビルド時（prerender）に Node で数えて渡す。
 export type CoverageLoaderData = {
   shugiinBillNames: ShugiinBillNameStats | null;
   sangiinVotes: SangiinVoteLinkStats | null;
   unmatchedSpeeches: UnmatchedSpeechStats | null;
-  /** 院ごとの「議員ページに実際に出ている件数」（#251）。#441 でここ（Node 側）に移した */
-  linked: { sangiin: LinkedRecordCounts | null; shugiin: LinkedRecordCounts | null };
-  /**
-   * 地方議会の `meta.json`（#800）。**バンドルもされず `/data/` でも配信されない**ので、
-   * ビルド時に Node で読んでここへ渡すのが唯一の経路。読めていなければ null（「0 件」ではない）。
-   */
+  linked: LinkedCounts;
+  /** null は「読めていない」。空配列（「読んだが 0 議会」）とは別の事実 */
   localMetas: LocalAssemblyMeta[] | null;
 };
 
@@ -43,9 +36,7 @@ export async function loader(): Promise<CoverageLoaderData> {
     shugiinBillNames: await readShugiinBillNameStats(dataDir),
     sangiinVotes: await readSangiinVoteLinkStats(dataDir),
     unmatchedSpeeches: await readUnmatchedSpeechStats(dataDir),
-    // #441: 名簿全件（gzip 40KB）をブラウザに送らずに数えるため、合計だけをビルド時に作る
     linked: await readLinkedRecordCounts(dataDir),
-    // #800: 地方の meta.json は配信もバンドルもされない。ここで読まなければ誰にも見えない
     localMetas: await readLocalAssemblyMetas(dataDir),
   };
 }
@@ -57,31 +48,52 @@ export function meta({ location }: MetaArgs) {
 const n = (v: number) => v.toLocaleString("ja-JP");
 
 const KIND_LABEL = { national: "国会", prefectural: "都道府県議会", municipal: "政令指定都市議会" } as const;
+const HOUSE_LABEL = { sangiin: "参議院", shugiin: "衆議院" } as const;
+
+type LinkedCounts = { sangiin: LinkedRecordCounts | null; shugiin: LinkedRecordCounts | null };
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+function AssemblyHeading({ assemblyId, name }: { assemblyId: string; name: string }) {
+  return (
+    <h3 className="coverage-assembly__name">
+      <Link to={assemblyPath(assemblyId)}>{name}</Link>
+    </h3>
+  );
+}
+
+const sum = <T,>(xs: readonly T[], f: (x: T) => number) => xs.reduce((acc, x) => acc + f(x), 0);
+
+/** 地方議会の meta.json ごとの要約。要約の無い議会は落とし、名前は収録範囲の議会名で引く */
+function summarizeLocal<S>(local: LocalCoverage[], metas: LocalAssemblyMeta[], summarize: (m: LocalAssemblyMeta) => S | null) {
+  const nameOf = new Map(local.map((a) => [a.assemblyId, a.name]));
+  return metas.flatMap((meta) => {
+    const summary = summarize(meta);
+    return summary === null ? [] : [{ meta, name: nameOf.get(meta.assemblyId) ?? meta.assemblyId, summary }];
+  });
+}
 
 export default function CoverageRoute() {
   const { shugiinBillNames, sangiinVotes, unmatchedSpeeches, linked, localMetas } = useLoaderData<typeof loader>();
   return <CoveragePage shugiinBillNames={shugiinBillNames} sangiinVotes={sangiinVotes} unmatchedSpeeches={unmatchedSpeeches} linked={linked} localMetas={localMetas} />;
 }
 
-/**
- * /coverage（#218）: どの議会のどこまでが入っているかを data/ から数えて並べる。
- * 件数・範囲はすべて buildCoverage がデータを数えた値で、この画面には数値を書かない。評価・解釈は書かない。
- */
+/** どの議会のどこまでが入っているか。数値はすべてデータを数えた値で、評価・解釈は書かない */
 export function CoveragePage({
   data = bundled,
   sessions = bundledSessions(),
-  // Issue 408: 議案は Dataset に入っていない（この画面だけが使う）。
-  // Issue 411: 全件（gzip 55KB）ではなく院・回次ごとの件数（gzip 231B）だけを読む。
-  // 差し替えられるように prop にしておく（テストが件数を作れる）
   billsBySession = bundledBillsBySession,
-  // Issue 441: 議員も全件（gzip 40KB）ではなく議会ごとの人数（gzip 187B）だけを読む。
-  // ここが出すのは **total**（元職を含む）——収録範囲は「何を収録しているか」なので元職も数える
   membersByAssembly = bundledMembersByAssembly,
   shugiinBillNames = null,
   sangiinVotes = null,
   unmatchedSpeeches = null,
   linked = { sangiin: null, shugiin: null },
-  // #800: null は「1 件も読めていない」。空配列（「読んだが 0 議会」）と区別する
   localMetas = null,
 }: {
   data?: Dataset;
@@ -91,7 +103,7 @@ export function CoveragePage({
   shugiinBillNames?: ShugiinBillNameStats | null;
   sangiinVotes?: SangiinVoteLinkStats | null;
   unmatchedSpeeches?: UnmatchedSpeechStats | null;
-  linked?: { sangiin: LinkedRecordCounts | null; shugiin: LinkedRecordCounts | null };
+  linked?: LinkedCounts;
   localMetas?: LocalAssemblyMeta[] | null;
 }) {
   const coverage = buildCoverage(data, sessions, billsBySession, membersByAssembly);
@@ -139,7 +151,6 @@ export function CoveragePage({
   );
 }
 
-/** 合計（議会数・議員数・採決件数）。すべて data/ の行数 */
 function TotalsSection({ coverage }: { coverage: Coverage }) {
   const { totals } = coverage;
   return (
@@ -169,10 +180,7 @@ function TotalsSection({ coverage }: { coverage: Coverage }) {
   );
 }
 
-/**
- * 回次の範囲の表示。実際に行のあった回次が範囲より少ない（歯抜け）ときは実数を添える。
- * 例: 第200—221回のうち記名投票のある回次は 11（残りは起立採決などで個人票が無い）。連続収録と読ませない。
- */
+/** 回次の範囲。範囲内に行の無い回次（歯抜け）があれば実数を添え、連続収録と読ませない */
 function SessionRangeCell({ range, unit }: { range: SessionRange | null; unit: string }) {
   const text = formatSessionRange(range);
   if (!text || !range) return <>—</>;
@@ -185,18 +193,10 @@ function SessionRangeCell({ range, unit }: { range: SessionRange | null; unit: s
 }
 
 /**
- * 衆院の記録が議員ページに紐づく範囲（#235 / #251）。#235（質問主意書）と #251（提出者・賛成者）は
- * 根本が同じ 1 つの事実（衆院の名簿は「現在」の 1 時点しかない）なので、節を分けずにまとめて 1 つの説明にする。
- *
- * 書くのは事実だけ:
- * 1. 名簿が公開されている範囲の違い（衆院は 1 時点、参院は回次ごと）。**参院を「制約が無い」とは書かない**:
- *    参院も最古の名簿より前は同じ制約下にあり、それはすぐ上の節（RosterlessSection）が書いている。
- *    ここで「参院にはこの制約が無い」と書くと同じページの隣の節と矛盾する（#259 レビュー）。
- * 2. そのため名簿の範囲外は氏名が一致しても本人と確認できないこと。氏名だけで紐づけない理由
- * 3. 名簿にいちばん多くの氏名が載る回次で、議案の氏名のうち現在の名簿にある数（実数）
- * 4. 種類ごとに議員ページに**実際に出ている件数**。取得した回次からの推論ではなく members/index.json の
- *    counts の合計なので、0 件なら 0 件と書く（「第N回のぶんだけ出る」のような代理値の主張はしない。#259 レビュー）
- * 数値はすべてデータを数えた値。評価・解釈は書かない。
+ * 衆院の記録が議員ページに紐づく範囲。根は 1 つ（衆院の名簿は「現在」の 1 時点しかない）。
+ * 参院を「制約が無い」とは書かない: 参院も最古の名簿より前は同じで、それは RosterlessSection が書いている。
+ * 件数は members/index.json の counts の合計で、代理値の主張はしない。
+ * robots.txt・利用規約・WARP の話は利用者向けの情報ではないので書かない（docs/research/shugiin-tenure-sessions.md 7 節）。
  */
 function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; billNames: ShugiinBillNameStats | null; linked: LinkedRecordCounts | null }) {
   const scope = rosterScope(data.meta);
@@ -217,9 +217,9 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
           <>
             {" "}
             このサイトが持っている衆議院の名簿も
-            <a href={scope.shugiin.url} target="_blank" rel="noopener noreferrer">
+            <ExternalLink href={scope.shugiin.url}>
               議員一覧
-            </a>
+            </ExternalLink>
             の <span className="num">{formatDate(scope.shugiin.asOf)}</span> 現在の 1 枚です。
           </>
         )}
@@ -237,9 +237,6 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
         <strong>氏名がこの名簿と一致しても、その人本人であることを一次資料から確認できません</strong>。
         氏名だけを手がかりに議員に紐づけることはしていません（同姓同名の別人を 1 人にしないため）。
       </p>
-      {/* #316: 衆院サイト以外の一次資料も調べたうえで無い、と書く。#274 が参院について「参議院のサイト以外の
-          一次資料は調べていません」と主張の範囲を限定したのと対。robots.txt / 利用規約の話と WARP（#250 待ち）は
-          利用者向けの情報ではないので書かない（docs/research/shugiin-tenure-sessions.md 7 節）。 */}
       <p className="card__body">
         回次ごとの名簿にあたるものが<strong>衆議院のサイト以外にもないか</strong>を調べました。
         <strong>国会会議録</strong>には発言者の会派が記録されていますが、記録されるのは発言した人だけで、
@@ -252,13 +249,9 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
         総選挙の結果が使えたとしても、それは<strong>その総選挙で当選した人</strong>であって、
         会期の途中の辞職・死去・補欠選挙・繰上補充は反映されません。
         このサイトは、確認できないものを推測で補うことはしていません。調査の記録は{" "}
-        <a
-          href="https://github.com/uonoko1/giinrecord/blob/main/docs/research/shugiin-tenure-sessions.md"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <ExternalLink href="https://github.com/uonoko1/giinrecord/blob/main/docs/research/shugiin-tenure-sessions.md">
           docs/research/shugiin-tenure-sessions.md
-        </a>
+        </ExternalLink>
         にあります。
       </p>
       {bills?.largest && (
@@ -306,26 +299,16 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
 }
 
 /**
- * 発言の収録範囲（#242）。書くのは 2 つの事実だけで、どちらもデータから読む（回次も件数もここには書かない）:
- *
- * 1. **どの会議まで取っているか**（本会議だけか、委員会も含むか）。`meta.sources` の会議録 API の URL に
- *    `nameOfMeeting` が付いているかで決まる（`speechCoverage`）。
- * 2. **議員ページに実際に出ている件数**（`linkedRecordCounts`。members/index.json の counts の合計）。
- *
- * 他院の議員の発言（#313）はここに書く。会議録の院は会議の院であって発言者の院ではないという、収録と突合の範囲の事実である。
- * 書くのは「紐づけるのは名簿が覆う回次だけ」であって、「活動がない」「発言していない」ではない（中立性の原則）。
- *
- * 「どこまで遡っているか」は院で違う（参院は回次ごとの名簿がある範囲、衆院は名簿が覆う 1 回次だけ）が、
- * それは名簿の範囲の話で、すぐ下の 2 節（RosterlessSection / ShugiinRosterSection）が既に書いている。
- * ここで回次を書くと同じことを 2 か所で言うことになるので、**そちらへ案内するだけ**にする。
+ * 発言をどの会議まで取っているか（meta.sources の会議録 API の URL から）と、議員ページに出ている件数。
+ * 遡れる回次は名簿の範囲の話で下の 2 節が書いているので、ここではそちらへ案内するだけにする。
  */
-function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unmatchedSpeeches: UnmatchedSpeechStats | null; linked: { sangiin: LinkedRecordCounts | null; shugiin: LinkedRecordCounts | null } }) {
+function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unmatchedSpeeches: UnmatchedSpeechStats | null; linked: LinkedCounts }) {
   const scopes = speechCoverage(data.meta);
   const unmatched = unmatchedSpeechCoverage(unmatchedSpeeches);
   if (scopes.length === 0) return null;
   const { sangiin, shugiin } = linked;
-  const committees = scopes.filter((c) => c.committees).map((c) => (c.house === "sangiin" ? "参議院" : "衆議院"));
-  const plenaryOnly = scopes.filter((c) => !c.committees).map((c) => (c.house === "sangiin" ? "参議院" : "衆議院"));
+  const committees = scopes.filter((c) => c.committees).map((c) => HOUSE_LABEL[c.house]);
+  const plenaryOnly = scopes.filter((c) => !c.committees).map((c) => HOUSE_LABEL[c.house]);
   return (
     <section className="section" aria-labelledby="coverage-speech-heading">
       <h2 id="coverage-speech-heading" className="section__title">
@@ -333,9 +316,9 @@ function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unm
       </h2>
       <p className="card__body">
         発言は
-        <a href={scopes[0].url} target="_blank" rel="noopener noreferrer">
+        <ExternalLink href={scopes[0].url}>
           国会会議録検索システム 検索用API
-        </a>
+        </ExternalLink>
         から取っています。
         {committees.length > 0 && (
           <>
@@ -358,8 +341,6 @@ function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unm
         <strong>発言した議員の院の名簿がその回次を覆っている場合にかぎり議員ページに紐づけます</strong>。
         覆っていない回次の発言は、会議録には残りますが議員ページには出ません。
       </p>
-      {/* Issue 370: 議案は「X 人のうち名簿にあるのは Y 人」と数を出しているのに、発言は数が無かった。
-          データ（unmatched.json）を数えた実数だけを出す。割合も推定も出さない。 */}
       {unmatched && (
         <p className="card__body">
           いま議員ページに紐づけられていない発言は
@@ -377,9 +358,9 @@ function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unm
             </>
           )}
           。会議録には残っており、
-          <a href={scopes[0].url} target="_blank" rel="noopener noreferrer">
+          <ExternalLink href={scopes[0].url}>
             検索用API
-          </a>
+          </ExternalLink>
           からたどれます。
         </p>
       )}
@@ -405,23 +386,8 @@ function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unm
 }
 
 /**
- * 名簿の無い回次（#219 / #230 / #274）。参議院の回次ごとの議員名簿は最古の 1 回次分より前が公開されていないので、
- * その回次の票の多くは議員ページに紐づかない。#230 より前は「現行名簿と氏名が一致する少数」が在職未確認のまま
- * 紐づいており、この節はそれを「推定を含む」と書いていた。#230 でその経路を塞いだ。
- *
- * #274 で足したのは 3 つで、どれも事実だけを書く:
- * 1. **在職開始日が参議院のどこに無いか**。名簿だけでなく議員個人ページにも無い（あるのは当選年で月日が無い）。
- *    調査は #274（`docs/research/sangiin-tenure.md`）。**主張の範囲は参議院のサイトに限る**: 他の一次資料は調べていないので、
- *    「どこにも無い」「回復できない」とは書かない（実態より強い主張をしない）。
- * 2. **紐づかない票の件数**。`readSangiinVoteLinkStats` が `rollcalls/{回次}/{id}.json` を数えた結果で、
- *    `memberId` の有無という突合結果そのもの。定数も代理値も書かない（データが変われば再ビルドで追随する）。
- *    件数には**測り方**（何を何で数えたか）を添える。
- *    書くのは数えた事実だけで、**個々の票がなぜ紐づいたか**は書かない: 数えているのは `memberId` の有無で、
- *    その理由は数えていない（`data/` の作り直し前は #230 より前の規則で紐づいた票が残っている。docs/ops/etl.md）。
- *    紐づく余地があること自体は突合の規則から言えるので、そちらは上の段落に**規則として**書く。
- * 3. **記録そのものは残る**こと。票以外（発言・議案・質問主意書）も同じで、一次資料へのリンクは生きている。
- *
- * 事実として書き、評価しない。回次も件数もデータから数える（画面に数値を書かない）。
+ * 参院の名簿が公開されていない回次の票。主張の範囲は参議院のサイトに限る（他の一次資料は調べていない）。
+ * 件数は票に memberId があるかを数えた結果で、個々の票がなぜ紐づいたかは数えていないので書かない。
  */
 function RosterlessSection({ meta, votes }: { meta: Dataset["meta"]; votes: SangiinVoteLinkStats | null }) {
   const rosterless = rosterlessSessions(meta);
@@ -444,9 +410,9 @@ function RosterlessSection({ meta, votes }: { meta: Dataset["meta"]; votes: Sang
         現在の名簿と氏名が一致する票も同じです。名簿には任期満了日はありますが<strong>在職開始日にあたる項目が無く</strong>、
         その議員がその回次に在職していたことを一次資料から確認できないためです。
         <strong>在職を確認できない氏名一致では紐づけません</strong>（
-        <a href="https://github.com/uonoko1/giinrecord/issues/230" target="_blank" rel="noopener noreferrer">
+        <ExternalLink href="https://github.com/uonoko1/giinrecord/issues/230">
           Issue #230
-        </a>
+        </ExternalLink>
         ）。名簿より前の回次でも、<strong>より前の回次の名簿に載っていて、任期満了日が採決の日以後である</strong>ことを
         名簿から確認できれば紐づけます。この確認ができる票がどれだけあるかは回次によって違うので、
         名簿より前の回次の票が一律に出ないわけではありません。
@@ -456,9 +422,9 @@ function RosterlessSection({ meta, votes }: { meta: Dataset["meta"]; votes: Sang
         <span className="num">当選年</span>（「昭和61年、平成4年、10年…」）だけで、<strong>月日がありません</strong>。
         参議院の通常選挙は会期の途中に行われるので、当選した年には選挙の前の回次と後の回次の両方があり、
         年だけではどちらの回次から在職していたかが決まりません（
-        <a href="https://github.com/uonoko1/giinrecord/issues/274" target="_blank" rel="noopener noreferrer">
+        <ExternalLink href="https://github.com/uonoko1/giinrecord/issues/274">
           Issue #274
-        </a>
+        </ExternalLink>
         に調査の記録があります）。ここで書いているのは参議院のサイトに載っている情報についてで、
         <strong>参議院のサイト以外の一次資料は調べていません</strong>。
       </p>
@@ -479,10 +445,7 @@ function RosterlessSection({ meta, votes }: { meta: Dataset["meta"]; votes: Sang
   );
 }
 
-/**
- * 国会: 院ごとに個人別の投票記録の有無・回次・件数・議員数。
- * 「個人票が無い」と「データが無い」は別の事実なので、衆院は個人票を「なし」としつつ議案の収録範囲を同じ表に出す。
- */
+/** 「個人票が無い」と「データが無い」は別の事実なので、衆院は個人票を「なし」としつつ議案の範囲を同じ表に出す */
 function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSessions: Coverage["metaSessions"] }) {
   const metaRange = formatSessionRange(metaSessions);
   return (
@@ -523,10 +486,7 @@ function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSession
   );
 }
 
-/**
- * 1 院ぶんの行。個人別の投票（参院のみ）と議案情報は別の記録なので行を分ける
- * （同じ行にすると「個人票が無い＝データが無い」と読めてしまう）。
- */
+/** 個人別の投票と議案情報は行を分ける（同じ行だと「個人票が無い＝データが無い」と読める） */
 function DietRows({ coverage: d }: { coverage: DietCoverage }) {
   const rows = [
     {
@@ -559,9 +519,9 @@ function DietRows({ coverage: d }: { coverage: DietCoverage }) {
           )}
           {i === 0 && (
             <td rowSpan={rows.length}>
-              <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer">
+              <ExternalLink href={d.sourceUrl}>
                 議員一覧（公式）
-              </a>
+              </ExternalLink>
             </td>
           )}
         </tr>
@@ -571,31 +531,17 @@ function DietRows({ coverage: d }: { coverage: DietCoverage }) {
 }
 
 /**
- * **字が落ちたまま名簿に突き合わせた氏名**（#800。`assemblies/{id}/meta.json` の `lossyNameMatches`）。
- *
- * **`unmatched.json` とは別物である**（docs/DATA_CONTRACT.md）:
- * - `unmatched` ＝ **突き合わなかった**（票が誰にも付いていない）。上の「発言」の節と同じ扱い。
- * - `lossyNameMatches` ＝ **字が落ちたまま突き合わせた**（**票は本人に付いている**）。
- *
- * **後者の方が利用者から見えにくい。** 画面上は普通の表決として出るので、
- * 何かが起きていること自体が分からない。だから件数を数えてここに出す（#800 で決めたこと）。
- *
- * **書くのは事実だけ**: 表決結果に印字されていた氏名の原文・名簿の氏名の原文・件数・母数・一次資料。
- * **寄せ方が正しいかどうかは書かない**（我々にも分からない。推測は評価である）。
- *
- * **`metas` が null なら節ごと出さない**（#757）——「0 件」と「1 件も読めていない」は違う。
+ * 字が落ちたまま名簿に突き合わせた氏名（meta.lossyNameMatches）。unmatched と違い票は本人に付いているので、
+ * 画面からは見えない。寄せ方が正しいかは書かない。metas が null なら「0 件」と言えないので節ごと出さない。
  */
 function LossyNameSection({ local, metas }: { local: LocalCoverage[]; metas: LocalAssemblyMeta[] | null }) {
   if (!metas) return null;
-  const nameOf = new Map(local.map((a) => [a.assemblyId, a.name]));
-  const rows = metas
-    .map((m) => ({ meta: m, name: nameOf.get(m.assemblyId) ?? m.assemblyId, summary: lossyNameSummary(m) }))
-    .filter((r): r is { meta: LocalAssemblyMeta; name: string; summary: NonNullable<ReturnType<typeof lossyNameSummary>> } => r.summary !== null);
+  const rows = summarizeLocal(local, metas, lossyNameSummary);
   if (rows.length === 0) return null;
   const hit = rows.filter((r) => r.summary.members > 0);
-  const totalRollCalls = rows.reduce((n, r) => n + r.summary.totalRollCalls, 0);
-  const lossyRollCalls = hit.reduce((n, r) => n + r.summary.rollCalls, 0);
-  const lossyMembers = hit.reduce((n, r) => n + r.summary.members, 0);
+  const totalRollCalls = sum(rows, (r) => r.summary.totalRollCalls);
+  const lossyRollCalls = sum(hit, (r) => r.summary.rollCalls);
+  const lossyMembers = sum(hit, (r) => r.summary.members);
   return (
     <section className="section" aria-labelledby="coverage-lossy-heading">
       <h2 id="coverage-lossy-heading" className="section__title">
@@ -616,9 +562,7 @@ function LossyNameSection({ local, metas }: { local: LocalCoverage[]; metas: Loc
       ) : (
         hit.map((r) => (
           <section key={r.meta.assemblyId} className="coverage-assembly" aria-label={r.name} data-testid={`coverage-lossy-${r.meta.assemblyId}`}>
-            <h3 className="coverage-assembly__name">
-              <Link to={assemblyPath(r.meta.assemblyId)}>{r.name}</Link>
-            </h3>
+            <AssemblyHeading assemblyId={r.meta.assemblyId} name={r.name} />
             <p className="card__body num">
               {n(r.summary.members)} 名 ・ {n(r.summary.rollCalls)} 件（この議会の表決 {n(r.summary.totalRollCalls)} 件のうち）
             </p>
@@ -652,9 +596,9 @@ function LossyNameSection({ local, metas }: { local: LocalCoverage[]; metas: Loc
                 {r.meta.sources.map((s, i) => (
                   <span key={s.url}>
                     {i > 0 && " ・ "}
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink href={s.url}>
                       {s.name}
-                    </a>
+                    </ExternalLink>
                   </span>
                 ))}
               </p>
@@ -667,32 +611,17 @@ function LossyNameSection({ local, metas }: { local: LocalCoverage[]; metas: Loc
 }
 
 /**
- * **記号の数と公表された賛成者数・反対者数の突き合わせ**（#826。`meta.countChecked` / `meta.countMismatches`）。
- *
- * **賛否 PDF には、議員ごとの記号の列とは別に、行ごとの賛成者数・反対者数の欄がある**（別の原文）。
- * **数が食い違えば、記号の取りこぼし・二重取りがあるということ**なので、取得の検算に使ってきた。
- *
- * **だが食い違いには別の原因もある。** **山梨県議会には、公表された賛成者数に議長の `〇` が
- * 入っていない行が 2 つある**（再議→否決の行）。**佐賀県議会には同じ事象の行が実在するが、
- * 佐賀では議長を数えているので合っている。** **同じ事象でも議会ごとに数え方が違う。**
- *
- * **だから食い違いで止めない**——**止めると、正しい記録まで出なくなる。**
- * **記録は出したうえで、食い違ったという事実を件数として出す。**
- * **どちらが正しいかは書かない**（我々には分からない）。
- *
- * **`metas` が null なら節ごと出さない**（#757）——「0 件」と「1 件も読めていない」は違う。
+ * 記号の数と公表された賛成者数・反対者数の突き合わせ（meta.countChecked / countMismatches）。
+ * 議長を数えるかは議会ごとに違うので、食い違いで記録を止めず、両方の数を出す。どちらが正しいかは書かない。
  */
 function CountMismatchSection({ local, metas }: { local: LocalCoverage[]; metas: LocalAssemblyMeta[] | null }) {
   if (!metas) return null;
-  const nameOf = new Map(local.map((a) => [a.assemblyId, a.name]));
-  const rows = metas
-    .map((m) => ({ meta: m, name: nameOf.get(m.assemblyId) ?? m.assemblyId, summary: countMismatchSummary(m) }))
-    .filter((r): r is { meta: LocalAssemblyMeta; name: string; summary: NonNullable<ReturnType<typeof countMismatchSummary>> } => r.summary !== null);
+  const rows = summarizeLocal(local, metas, countMismatchSummary);
   if (rows.length === 0) return null;
-  const checked = rows.reduce((n, r) => n + r.summary.checked, 0);
-  const mismatches = rows.reduce((n, r) => n + r.summary.mismatches, 0);
-  const noCounts = rows.reduce((n, r) => n + r.summary.noCounts, 0);
-  const unreadable = rows.reduce((n, r) => n + r.summary.unreadableCells, 0);
+  const checked = sum(rows, (r) => r.summary.checked);
+  const mismatches = sum(rows, (r) => r.summary.mismatches);
+  const noCounts = sum(rows, (r) => r.summary.noCounts);
+  const unreadable = sum(rows, (r) => r.summary.unreadableCells);
   const hit = rows.filter((r) => r.summary.mismatches > 0);
   return (
     <section className="section" aria-labelledby="coverage-count-mismatch-heading">
@@ -730,9 +659,7 @@ function CountMismatchSection({ local, metas }: { local: LocalCoverage[]; metas:
       ) : (
         hit.map((r) => (
           <section key={r.meta.assemblyId} className="coverage-assembly" aria-label={r.name} data-testid={`coverage-count-mismatch-${r.meta.assemblyId}`}>
-            <h3 className="coverage-assembly__name">
-              <Link to={assemblyPath(r.meta.assemblyId)}>{r.name}</Link>
-            </h3>
+            <AssemblyHeading assemblyId={r.meta.assemblyId} name={r.name} />
             <p className="card__body num">
               {n(r.summary.mismatches)} 件（この議会で突き合わせた {n(r.summary.checked)} 件のうち）
             </p>
@@ -770,26 +697,14 @@ function CountMismatchSection({ local, metas }: { local: LocalCoverage[]; metas:
 }
 
 /**
- * **会期ごとに、その名簿がその会期をどれだけ写しているか**（#951。`meta.sessionRosterCoverage`）。
- *
- * **地方議会の議員名簿は、どの県も「今の名簿」1 枚しか公表していない。**
- * **古い会期の表決 PDF に今の名簿を当てると、その頃の議員の氏名が今の議員に当たることがある**
- * ——**同じ人が再選していたのか、たまたま同姓同名の別人なのかは、公表されているものからは分からない**
- * （#569 の「別の記録が出る」側。**利用者から検出できない**）。
- *
- * **だから「どれだけ違うか」だけを出す。** **誰と誰が入れ替わったかは書かない**（推定になるため）。
- * **「選挙があった」とも書かない**——**選挙かまとまった辞職かは区別できない。**
- *
- * **`metas` が null なら節ごと出さない**（#757）——「0 件」と「1 件も読めていない」は違う。
+ * 今の名簿を古い会期に当てたときの入れ替わりの数（meta.sessionRosterCoverage）。
+ * 同じ氏名が同じ人かは確かめられないので、誰と誰が入れ替わったかも、選挙があったかも書かない。
  */
 function SessionRosterCoverageSection({ local, metas }: { local: LocalCoverage[]; metas: LocalAssemblyMeta[] | null }) {
   if (!metas) return null;
-  const nameOf = new Map(local.map((a) => [a.assemblyId, a.name]));
-  const rows = metas
-    .map((m) => ({ meta: m, name: nameOf.get(m.assemblyId) ?? m.assemblyId, summary: sessionRosterCoverageSummary(m) }))
-    .filter((r): r is { meta: LocalAssemblyMeta; name: string; summary: NonNullable<ReturnType<typeof sessionRosterCoverageSummary>> } => r.summary !== null);
+  const rows = summarizeLocal(local, metas, sessionRosterCoverageSummary);
   if (rows.length === 0) return null;
-  const sessions = rows.reduce((acc, r) => acc + r.summary.sessions, 0);
+  const sessions = sum(rows, (r) => r.summary.sessions);
   const hit = rows.filter((r) => r.summary.flagged.length > 0);
   const maxSeats = rows.reduce((acc, r) => Math.max(acc, r.summary.maxSeatsChanged), 0);
   return (
@@ -819,9 +734,7 @@ function SessionRosterCoverageSection({ local, metas }: { local: LocalCoverage[]
       ) : (
         hit.map((r) => (
           <section key={r.meta.assemblyId} className="coverage-assembly" aria-label={r.name} data-testid={`coverage-session-roster-${r.meta.assemblyId}`}>
-            <h3 className="coverage-assembly__name">
-              <Link to={assemblyPath(r.meta.assemblyId)}>{r.name}</Link>
-            </h3>
+            <AssemblyHeading assemblyId={r.meta.assemblyId} name={r.name} />
             <p className="card__body num">
               {n(r.summary.flagged.length)} 会期（この議会の {n(r.summary.sessions)} 会期のうち。名簿は {n(r.summary.rosterSize)} 人）
             </p>
@@ -856,7 +769,6 @@ function SessionRosterCoverageSection({ local, metas }: { local: LocalCoverage[]
   );
 }
 
-/** 地方議会: 議会ごとに会期の範囲・表決数・議員数・会期ごとの取得元（一次資料） */
 function LocalSection({ local }: { local: LocalCoverage[] }) {
   return (
     <section className="section" aria-labelledby="coverage-local-heading">
@@ -876,9 +788,7 @@ function LocalAssembly({ coverage: a }: { coverage: LocalCoverage }) {
   const range = formatLocalSessionRange(a);
   return (
     <section className="coverage-assembly" aria-label={a.name}>
-      <h3 className="coverage-assembly__name">
-        <Link to={assemblyPath(a.assemblyId)}>{a.name}</Link>
-      </h3>
+      <AssemblyHeading assemblyId={a.assemblyId} name={a.name} />
       <dl className="assembly-facts">
         <div className="assembly-facts__item">
           <dt>種別</dt>
@@ -901,9 +811,9 @@ function LocalAssembly({ coverage: a }: { coverage: LocalCoverage }) {
         <div className="assembly-facts__item">
           <dt>名簿</dt>
           <dd>
-            <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer">
+            <ExternalLink href={a.sourceUrl}>
               議員名簿（公式）
-            </a>
+            </ExternalLink>
           </dd>
         </div>
       </dl>
@@ -927,9 +837,9 @@ function LocalAssembly({ coverage: a }: { coverage: LocalCoverage }) {
                   </td>
                   <td className="num">{n(s.rollcalls)} 件</td>
                   <td>
-                    <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink href={s.sourceUrl}>
                       表決結果（公式）
-                    </a>
+                    </ExternalLink>
                     <span className="assemblies-status-note">取得 {formatDateTime(s.fetchedAt)}</span>
                   </td>
                 </tr>

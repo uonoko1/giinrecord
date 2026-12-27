@@ -61,3 +61,35 @@ test("etl.yml: 日次 cron には rebuild 入力が無く、キャッシュは�
   const fallback = line.match(/\|\|\s*('[^']*')\s*\}\}/)?.[1];
   assert.equal(fallback, "''", `rebuild でないときの値は空文字であること（実際: ${fallback}）`);
 });
+
+/**
+ * Issue #1408: buildx の起動で Docker Hub のログインが拒否されると、その夜の ETL が丸ごと止まる
+ * （run 49903751549）。1 回目を continue-on-error にし、失敗したときだけ logout して匿名で起動し直す。
+ * 2 回目は continue-on-error にしない（もう一度落ちたら job を失敗させ、失敗 Issue を開く）。
+ */
+function steps(): string[] {
+  const body = workflow.slice(workflow.indexOf("\n    steps:\n"));
+  return body.split(/\n(?=      - )/).slice(1);
+}
+
+test("etl.yml: buildx の起動が失敗したら docker logout してから起動し直す", () => {
+  const all = steps();
+  const failed = /^\s*(- )?if: (\$\{\{\s*)?steps\.buildx\.outcome == 'failure'(\s*\}\})?\s*$/m;
+  const isBuildx = (s: string) => /uses: docker\/setup-buildx-action@/.test(s);
+
+  const first = all.findIndex((s) => isBuildx(s) && /^\s*(- )?id: buildx\s*$/m.test(s));
+  assert.ok(first >= 0, "id: buildx の setup-buildx-action ステップが無い");
+  assert.match(all[first], /^\s*(- )?continue-on-error: true\s*$/m, "1 回目の buildx が continue-on-error でない");
+
+  const logout = all.findIndex((s, i) => i > first && /docker logout/.test(s));
+  assert.ok(logout >= 0, "1 回目の buildx のあとに docker logout ステップが無い");
+  assert.match(all[logout], failed, "docker logout が buildx の失敗時だけに絞られていない");
+
+  const retry = all.findIndex((s, i) => i > logout && isBuildx(s));
+  assert.ok(retry >= 0, "logout のあとに 2 回目の setup-buildx-action が無い");
+  assert.match(all[retry], failed, "2 回目の buildx が buildx の失敗時だけに絞られていない");
+  assert.doesNotMatch(all[retry], /^\s*(- )?continue-on-error:/m, "2 回目の buildx の失敗は job を失敗させること");
+
+  const build = all.findIndex((s) => /uses: docker\/build-push-action@/.test(s));
+  assert.ok(retry < build, "buildx の起動と再試行は build-push-action より前に置く");
+});

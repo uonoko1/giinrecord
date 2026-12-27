@@ -243,6 +243,31 @@ analytics_days() {
   done
 }
 
+# health.sh の既定の日数を**その行から読む**。テストが 3 を別に持つと、#1192 の「同じ数が 5 か所」の 6 か所目になる。
+analytics_days_default() {
+  # shellcheck disable=SC2016  # ${…} は health.sh の行の綴りで、sed に逐語で渡す
+  sed -n 's/^ANALYTICS_DAYS="\${MONITOR_ANALYTICS_DAYS:-\([0-9][0-9]*\)}"$/\1/p' "$SCRIPT"
+}
+
+# #1192: 「連続 N 日 0 で鳴る」の N を広げる変異（3 → 30）は、既存のテスト全部が緑のまま通った（PR #1188 のレビュアーが実測）。
+# 広げると #1184 の 39 日の事故が再発しても 1 か月黙る。性質で釘を打つ: 7 日連続 0 ＋ 8 日前に 1 日だけ PV が在る形は**鳴らなければならない**。
+# N を 8 以上に広げると 8 日前の 1 日が窓に入って黙る → このテストが赤になる。N そのものは書かない（上の helper からも読まない）。
+t_analytics_widening_the_window_hides_the_39_day_outage() {
+  fresh anwide
+  analytics_days 0 0 0 0 0 0 0 9
+  run_health && fail "7 日連続 0 を成功として扱っている（窓を広げすぎ。#1184 の 39 日なら 1 か月黙る）"
+  assert_contains "$(cat "$P/monitor.log")" "0 page views in" "連続 0 を「0 件」として報告する"
+}
+
+# #1192: 同じ N が docs 2 か所（docs/ops/monitoring.md・docs/ops/analytics.md）にも書かれている。片方だけ動くと矛盾する。
+# health.sh の値を正にして、docs がその数を言っていることを見る（docs の数は散文なので、ここで機械に突き合わせる）。
+t_analytics_days_default_matches_the_docs() {
+  local n; n=$(analytics_days_default)
+  [ -n "$n" ] || fail "health.sh から ANALYTICS_DAYS の既定を読めない（行の形が変わった。helper の sed を直す）"
+  grep -q "直近 $n 日（\`MONITOR_ANALYTICS_DAYS\`）" "$HERE/../../docs/ops/monitoring.md" || fail "docs/ops/monitoring.md の analytics の行が「直近 $n 日（MONITOR_ANALYTICS_DAYS）」と言っていない"
+  grep -q "直近 $n 日の TSV がぜんぶ" "$HERE/../../docs/ops/analytics.md" || fail "docs/ops/analytics.md が「直近 $n 日の TSV がぜんぶ」と言っていない"
+}
+
 t_analytics_ok_when_recent_days_have_page_views() {
   fresh anok
   analytics_days 5 3 9
@@ -257,7 +282,8 @@ t_analytics_consecutive_zero_is_a_failure() {
   local log; log=$(cat "$P/monitor.log")
   assert_contains "$log" "analytics" "analytics を異常として報告する"
   # こちらは「測れて 0 件」。上の「測れていない」と**別の理由**で落ちること。
-  assert_contains "$log" "0 page views in 3/3" "測れた日数つきで「0 件」と言っていない"
+  local n; n=$(analytics_days_default)
+  assert_contains "$log" "0 page views in $n/$n" "測れた日数つきで「0 件」と言っていない"
   assert_not_contains "$log" "no TSV" "測れているのに「測れていない」と言ってはいけない"
   assert_contains "$(cat "$P/home/monitor/latest.json")" '"analytics"' "latest.json にも出る"
 }
@@ -351,6 +377,8 @@ test_case "checkout: root 以外が所有するファイルがあれば異常（
 test_case "analytics: 直近に pv>0 の日が在れば何も言わない" t_analytics_ok_when_recent_days_have_page_views
 test_case "analytics: 連続 0 行は異常（#1184 の 39 日）" t_analytics_consecutive_zero_is_a_failure
 test_case "analytics: 1 日だけの 0 は異常にしない（静かな日は在りうる）" t_analytics_one_quiet_day_is_not_a_failure
+test_case "analytics: 窓を広げる変異（3 → 30）が黙る形を鳴らす（#1192。7 日連続 0 ＋ 8 日前だけ PV）" t_analytics_widening_the_window_hides_the_39_day_outage
+test_case "analytics: 既定の日数は health.sh が正で、docs 2 か所が同じ数を言う（#1192）" t_analytics_days_default_matches_the_docs
 test_case "analytics: TSV が 1 つも無い（cron が走っていない）も異常" t_analytics_missing_tsv_is_a_failure
 test_case "analytics: 集計を置かない構成では何も言わない" t_analytics_absent_dir_says_nothing
 test_case "analytics: 連続 0 行で Issue が実際に開く（開いた証拠）" t_analytics_zero_actually_opens_an_issue
