@@ -7,6 +7,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MON="$HERE/../monitor"
+ROOT_WF="$HERE/../../.github/workflows"
 PASS=0; FAIL=0
 
 TMP=$(mktemp -d); cleanup() { local __rc=$?; rm -rf "$TMP" || echo "warn: cleanup left $TMP behind (not a test failure)" >&2; exit "$__rc"; }; trap cleanup EXIT
@@ -217,7 +218,7 @@ fresh() {
   unset MONITOR_ESCALATE_HOURS PROBE_MAIN_META_URL PROBE_DEPLOY_LAG_MINUTES
   # #1286: etl.yml の run 一覧と step の fixture、および N のしきい値
   unset H_ETL_RUNS H_ETL_RUNS_EXIT H_STEPS H_RUN_VIEW_EXIT PROBE_ETL_FAIL_STREAK PROBE_ETL_RUN_LIMIT
-  unset MONITOR_ETL_STREAK
+  unset MONITOR_ETL_STREAK MONITOR_DATA_PRS PROBE_DATA_PR_MAX_HOURS
   # `H_STEPS_<run id>` は run ごとに置くので、名前で総なめして消す（残ると次のテストに漏れる）
   while IFS= read -r v; do unset "$v"; done < <(compgen -v | grep '^H_STEPS_' || true)
   unset CF_ACCESS_CLIENT_ID CF_ACCESS_CLIENT_SECRET MONITOR_REQUIRE_CF_ACCESS
@@ -228,6 +229,7 @@ run_run()    { PATH="$BIN:$PATH" bash "$MON/run.sh" "$@" > "$P/out" 2>&1; }
 run_deploy_started() { PATH="$BIN:$PATH" bash "$MON/deploy-started.sh" "$@" > "$P/out" 2>&1; }
 # `etl-streak.sh` は引数を取らない（env と gh だけで決まる）ので `"$@"` を渡さない。
 run_etl_streak() { PATH="$BIN:$PATH" bash "$MON/etl-streak.sh" > "$P/out" 2>&1; }
+run_datapr() { PATH="$BIN:$PATH" bash "$MON/stuck-data-pr.sh" > "$P/out" 2>&1; }
 
 test_case() {
   local name=$1; shift; CURRENT_FAILED=0
@@ -235,7 +237,7 @@ test_case() {
   if [[ $CURRENT_FAILED == 0 ]]; then PASS=$((PASS+1)); echo "ok   $name"; else FAIL=$((FAIL+1)); echo "FAIL $name"; fi
 }
 
-t_syntax() { for s in probe report run deploy-started etl-streak; do bash -n "$MON/$s.sh" || fail "bash -n $s"; done; }
+t_syntax() { for s in probe report run deploy-started etl-streak stuck-data-pr; do bash -n "$MON/$s.sh" || fail "bash -n $s"; done; }
 
 # ---- probe.sh ----
 t_probe_ok() {
@@ -1999,6 +2001,56 @@ test_case "run: 判定の検査は両方のラウンドを見る（片側に狭�
 test_case "report: labels が空でも TSV の欄がずれない（タブは IFS の空白・#1198 受け入れ条件 3）" t_report_handles_an_issue_with_no_labels
 test_case "report: labels も comments も空でも欄がずれない（#1198 受け入れ条件 3）" t_report_handles_an_issue_with_no_labels_and_no_comments
 test_case "report: createdAt が空でも escalated を正しい欄から読む（#1198 受け入れ条件 3）" t_report_sees_escalated_when_created_at_is_empty
+
+# ---- stuck-data-pr.sh: merge の手前で詰まったデータ PR (#1457) ----
+data_pr() { jq -nc --arg h "$1" --argjson ago "$2" '[{number: 1331, headRefName: $h, createdAt: (now - $ago * 3600 | todate)}]'; }
+t_datapr_quiet_when_fresh_or_absent() {
+  fresh datapr_quiet
+  run_datapr || fail "PR が無ければ鳴らない: $(cat "$P/out")"
+  H_PRS=$(data_pr data/districts 47) run_datapr || fail "47 時間では鳴らない: $(cat "$P/out")"
+  H_PRS=$(data_pr data/refresh 900) run_datapr || fail "data/refresh は対象外: $(cat "$P/out")"
+}
+t_datapr_fires_for_each_branch() {
+  local b
+  for b in data/districts data/local-assemblies; do
+    fresh "datapr_${b##*/}"
+    H_PRS=$(data_pr "$b" 49) run_datapr && fail "$b が 49 時間なら鳴る"
+    assert_contains "$(cat "$P/out")" "fail datapr" "$b"
+    assert_contains "$(cat "$P/out")" "#1331 $b 49時間" "$b"
+  done
+}
+t_datapr_unreadable_is_unmeasured() {
+  local body
+  fresh datapr_gh_fails
+  H_PRS_EXIT=1 run_datapr && fail "gh が落ちたら ok にしない"
+  assert_contains "$(cat "$P/out")" "fail datapr 測れなかった" "gh が落ちた"
+  for body in '' '{not json'; do
+    H_PRS="$body" run_datapr && fail "[$body] を ok にしない"
+    assert_contains "$(cat "$P/out")" "fail datapr 測れなかった" "[$body]"
+  done
+}
+# 監視する枝は、データ PR を作る workflow の宣言と一致していること
+t_datapr_branches_match_the_workflows() {
+  local w b
+  for w in districts local-assemblies; do
+    b=$(sed -n 's/^  DATA_BRANCH: //p' "$ROOT_WF/$w.yml")
+    [ -n "$b" ] || fail "$w.yml の DATA_BRANCH を読めない"
+    grep -qE "^BRANCHES=\(.*$b[ )]" "$MON/stuck-data-pr.sh" || fail "$b を見ていない"
+  done
+}
+t_datapr_is_wired() {
+  assert_eq 1 "$(grep -c 'MONITOR_DATA_PRS: "1"' "$ROOT_WF/monitor.yml")" "monitor.yml の production だけが渡す"
+  fresh datapr_wired
+  H_PRS=$(data_pr data/local-assemblies 1200) MONITOR_DATA_PRS=1 run_run production https://x.test && fail "run.sh が赤にならない"
+  assert_contains "$(cat "$LOG")" "[monitor] production: datapr" "Issue の題"
+  fresh datapr_unwired
+  H_PRS=$(data_pr data/local-assemblies 1200) run_run production https://x.test || fail "渡さなければ見ない: $(cat "$P/out")"
+}
+test_case "datapr: 新しい PR・PR なし・data/refresh では鳴らない (#1457)" t_datapr_quiet_when_fresh_or_absent
+test_case "datapr: 2 系統とも、しきい値を超えたら番号と経過を出して鳴る (#1457)" t_datapr_fires_for_each_branch
+test_case "datapr: 読めなければ『測れなかった』（ok にしない・#1056）" t_datapr_unreadable_is_unmeasured
+test_case "datapr: 見る枝が workflow の DATA_BRANCH と一致する (#1457)" t_datapr_branches_match_the_workflows
+test_case "datapr: monitor.yml → run.sh → Issue までつながっている (#1457)" t_datapr_is_wired
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL == 0 ]]

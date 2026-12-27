@@ -41,6 +41,8 @@ if [ -n "$DATA_COMMIT_AT" ]; then CHECKS+=(deploy); fi
 # **人が手で PR を運ぶほど `fetchedAt` は若返り、48h の窓はリセットされる**ので、
 # **症状の計器だけでは機構の故障を永久に見られない。**
 if [ "${MONITOR_ETL_STREAK:-0}" = 1 ]; then CHECKS+=(etl); fi
+# #1457: merge の手前で詰まったデータ PR。production だけ
+if [ "${MONITOR_DATA_PRS:-0}" = 1 ]; then CHECKS+=(datapr); fi
 
 if [ "${MONITOR_REQUIRE_CF_ACCESS:-0}" = 1 ] && { [ -z "${CF_ACCESS_CLIENT_ID:-}" ] || [ -z "${CF_ACCESS_CLIENT_SECRET:-}" ]; }; then
   echo "::warning::$ENV_NAME is behind Cloudflare Access but CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET are not set; probe skipped (docs/ops/staging-access.md)"
@@ -71,6 +73,9 @@ one_round() {
   # 2 回連続の判定・Issue の開閉・エスカレーションは上の仕組みがそのまま扱う。
   if [ "${MONITOR_ETL_STREAK:-0}" = 1 ]; then
     bash "$HERE/etl-streak.sh" >> "$out" || true
+  fi
+  if [ "${MONITOR_DATA_PRS:-0}" = 1 ]; then
+    bash "$HERE/stuck-data-pr.sh" >> "$out" || true
   fi
 }
 
