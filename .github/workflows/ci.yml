@@ -162,7 +162,15 @@ jobs:
           v=$(bash scripts/ci/shellcheck.sh --pinned-version)
           url=$(bash scripts/ci/shellcheck.sh --download-url)
           sha256=$(bash scripts/ci/shellcheck.sh --pinned-sha256)
-          curl -sSfL "$url" -o shellcheck.tar.xz
+          # #1468: 一過性の 5xx で job ごと赤くなるのを止める。`--retry` は 5xx と 408/429 を
+          # 再試行する（実測: 503 を返すサーバに `--retry 5` で 6 回当たった）。
+          # **`--retry-all-errors` は使わない**——404/403 まで再試行するので、版を打ち間違えた
+          # ときに「30 秒待ってから赤」になる。あれは直すべき赤であって、待つべき赤ではない。
+          # `--retry-connrefused` は入れる（実測: これが無いと接続拒否は 1 回で諦める）。
+          # **落ちたときに網のせいだと分かる語を出す**（#1254 の学び: 実害は赤ではなく無言）。
+          curl -sSfL --retry 5 --retry-delay 2 --retry-connrefused --retry-max-time 120 \
+            "$url" -o shellcheck.tar.xz \
+            || { echo "FAIL: shellcheck の tarball を $url から取れなかった（網/配信側の問題で、コードの赤ではない）"; exit 7; }
           echo "$sha256  shellcheck.tar.xz" | sha256sum -c -
           tar -xJ --strip-components=1 -C /usr/local/bin -f shellcheck.tar.xz "shellcheck-v$v/shellcheck"
           rm -f shellcheck.tar.xz
@@ -200,8 +208,10 @@ jobs:
           # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
                     # #1227 で scripts/ci/test/etl-auto-merge-gate.test.sh が増え**実測 40 本**になったので 36 → 37 に上げる
           # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
-          echo "loop ran: $ran (floor 37)"
-          [ "$ran" -ge 37 ] || { echo "FAIL: fewer test files ran than expected — glob narrowed or files deleted"; exit 1; }
+          # #1475 で scripts/ci/test/curl-retry.test.sh が増え**実測 41 本**になったので 37 → 38 に上げる
+          # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
+          echo "loop ran: $ran (floor 38)"
+          [ "$ran" -ge 38 ] || { echo "FAIL: fewer test files ran than expected — glob narrowed or files deleted"; exit 1; }
       # #814: **スタブと実装が同じ誤りを共有して緑になった**（`gh secret set --body-file` は存在しない）。
       # リポジトリの中どうしを突き合わせても一致してしまうので、**本物の `gh --help` を一次資料にする。**
       # `--help` だけなので**認証も網も副作用も要らない**（`--no-store` は公開鍵を取りに行くので 401 になる。
@@ -213,7 +223,23 @@ jobs:
       - run: pnpm lint
       - name: actionlint (all workflows)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash | bash -s 1.7.7 /tmp >/dev/null
+          # #1468: ここは `curl | bash` だった。raw.githubusercontent.com が 503 を返した
+          # 2026-12-27 の run 52065185354 は、**網の話を一言もせずに exit 127** で落ちた:
+          #   curl: (22) ... 503 / /tmp/actionlint: No such file or directory / exit code 127
+          # 機序（実測）: この step の shell は GitHub 既定の `bash -e {0}` で **pipefail が無い**。
+          # パイプの終了コードは末尾の `bash -s` の 0 なので curl の 22 が消え、step は続行し、
+          # 在りもしない /tmp/actionlint を叩いて 127 になる。**lint 違反に見える赤だった。**
+          #
+          # **パイプのまま `--retry` を足しても直らない**（実測）:
+          #   - 本文の途中で切れた応答では curl は再試行しなかった（stdout が seek できないため）
+          #   - 切れる前に流れたバイトは **`bash` が既に実行し終えている**（`PREFIX-CHUNK` が出た）
+          # だから**ファイルに落としてから走らせる**。再試行が意味を持つのはこちら側だけ。
+          curl -sSfL --retry 5 --retry-delay 2 --retry-connrefused --retry-max-time 120 \
+            https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash \
+            -o /tmp/download-actionlint.bash \
+            || { echo "FAIL: actionlint の取得スクリプトを raw.githubusercontent.com から取れなかった（網/配信側の問題で、コードの赤ではない）"; exit 7; }
+          bash /tmp/download-actionlint.bash 1.7.7 /tmp >/dev/null \
+            || { echo "FAIL: actionlint 本体の取得に失敗した（網/配信側の問題で、コードの赤ではない）"; exit 7; }
           /tmp/actionlint -color
       - run: pnpm typecheck
       # #464: apps/web/app/routes/rollcalls-bill-weight.browser.test.tsx は
