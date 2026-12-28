@@ -5,6 +5,7 @@ import { sessionField, type CarriedEntry } from "./aggregate.ts";
 import { DEFAULT_SESSIONS } from "./dataset.ts";
 import { isDietMemberRow, readMemberIndex } from "./local-assemblies.ts";
 import { normalizeName, tenureVerified } from "./match-votes.ts";
+import { settledResult } from "./sources/shugiin-bills.ts";
 
 /**
  * 回次の扱い（#103）。targets は今回取得する回次（指定が無ければ DEFAULT_SESSIONS）、
@@ -283,11 +284,17 @@ export function lostBillFields(previous: readonly Bill[], next: readonly Bill[])
     for (const key of Object.keys(p) as (keyof Bill)[]) {
       if (!fieldPresent(p[key])) continue;      // 前回も「無い」なら消えていない
       if (fieldPresent(now[key])) continue;     // 今回も「在る」なら消えていない
+      if (key === "result" && pendingEnded(p, now)) continue;
       fields.push(key);
     }
     if (fields.length) lost.push({ id: p.id, session: p.session, fields: fields.sort() });
   }
   return lost.sort((x, y) => x.session - y.session || cmp(x.id, y.id));
+}
+
+/** 結果が「閉会中審査」だけだった議案が、審議状況のうえでもう閉会中審査でない。この結果は消えるのが正しい（#1284）。 */
+function pendingEnded(previous: Bill, now: Bill): boolean {
+  return !fieldPresent(settledResult(previous.result)) && now.status !== undefined && !now.status.includes("閉会中審査");
 }
 
 /**
