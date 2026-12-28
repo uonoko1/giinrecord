@@ -7,29 +7,24 @@ import { isKnownReferralCommittee } from "./bill-referral-committees.ts";
 import { warekiToIso } from "./sangiin-members.ts";
 
 /**
- * 衆議院 議案情報（Issue #72）。
- *   一覧: https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/kaiji{回次}.htm（Shift_JIS）
- *   経過: .../gian/keika/{id}.htm（Shift_JIS）
- * 一覧は「審議回次」のページで、前回次から継続している議案（提出回次が小さい）も載る。
- * 経過ページには「議案提出者一覧」「議案提出の賛成者」（個人名＝事実）と「衆議院審議時会派態度／賛成会派／反対会派」（会派単位＝推定の材料）がある。
- * 衆議院は個人別の投票を公開していないので、会派態度を個人の賛否に読み替えるのは推定。ここではページの原文を写すだけで、読み替えはしない。
+ * 衆議院 議案情報（#72）。一覧 gian/kaiji{審議回次}.htm と経過 gian/keika/{id}.htm、どちらも Shift_JIS。
+ * 一覧には前の回次から継続している議案（提出回次が小さい）も載る。
+ * 衆議院は個人別の投票を公開していない。会派態度を個人の賛否に読み替えるのは推定なので、ここでは原文を写すだけにする。
  */
 const BASE = "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian";
 
-/** 議案の一覧ページの URL（meta.sources 用）。 */
 export const shugiinBillListUrl = (session: number) => `${BASE}/kaiji${session}.htm`;
 
-/** 一覧ページの1行。 */
 export interface ShugiinBillListItem {
-  /** 経過ページ（絶対URL）。 */
+  /** 経過ページの絶対 URL。 */
   href: string;
-  /** 種類の原文。表の見出し「○○の一覧」の ○○（衆法・参法・閣法・予算・条約・承認・承諾・決議）。「決算その他」の表は行の種類列（決算・国有財産・ＮＨＫ決算）。 */
+  /** 表の見出し「○○の一覧」の ○○。「決算その他」の表だけは行の種類列（決算・国有財産・ＮＨＫ決算）。 */
   kindText: string;
-  /** 提出回次。 */
+  /** 提出回次（審議回次ではない）。 */
   session: number;
   number?: number;
   title: string;
-  /** 「審議状況」の原文（例「成立」「衆議院で閉会中審査」「本院議了」）。 */
+  /** 「審議状況」の原文。 */
   status: string;
 }
 
@@ -40,15 +35,10 @@ export class ShugiinBillParseError extends Error {
   }
 }
 
-/**
- * 一覧ページ kaiji{回次}.htm。構造（2026-08-23 確認）:
- *   table.table > caption「衆法の一覧」 > tr > td（提出回次 / 番号 / 議案件名 / 審議状況 / 経過(a[href=./keika/XXXX.htm]) / 本文）
- *   承諾・決算その他の表は番号列が無い（td×4）。
- */
+/** 種類ごとの table（caption「衆法の一覧」）。承諾・決算その他の表には番号列が無い（2026-08-23 確認）。 */
 export function parseShugiinBillList(html: string, sourceUrl: string): ShugiinBillListItem[] {
   const out: ShugiinBillListItem[] = [];
-  // ページ全体を一度に parse すると node-html-parser が末尾の <table>（決議の一覧）を落とす（caption が HTML 直下になる）ので、
-  // <table ごとに切って個別に parse する。
+  // ページ全体を 1 度に parse すると node-html-parser が末尾の table（決議の一覧）を落とすので、table ごとに parse する。
   for (const segment of html.split(/(?=<table\b)/i)) {
     const table = parse(segment).querySelector("table");
     if (!table) continue;
@@ -60,7 +50,6 @@ export function parseShugiinBillList(html: string, sourceUrl: string): ShugiinBi
     for (const tr of table.querySelectorAll("tr")) {
       const cells = tr.querySelectorAll("td");
       if (cells.length <= col("経過情報")) continue;
-      // 「決算その他」の表は行ごとに種類列がある。それ以外は見出し「○○の一覧」の ○○。
       const kindText = col("種類") >= 0 ? squash(cells[col("種類")]?.text ?? "") : caption.replace(/の一覧$/, "");
       const a = cells[col("経過情報")]?.querySelector("a[href]");
       const href = a?.getAttribute("href") ?? "";
@@ -79,23 +68,18 @@ export function parseShugiinBillList(html: string, sourceUrl: string): ShugiinBi
   return out;
 }
 
-/** 議案種類の原文 → shared の BillKind。対応の無いもの（決算・国有財産・ＮＨＫ決算・承諾 …）は その他（原文は kindText に残す）。 */
+/** 対応の無い種類（決算・承諾 …）は その他。原文は kindText に残る。 */
 const KINDS: ReadonlySet<string> = new Set<BillKind>(["閣法", "衆法", "参法", "予算", "条約", "承認", "決議"]);
 export function toBillKind(kindText: string): BillKind {
   return KINDS.has(kindText) ? (kindText as BillKind) : "その他";
 }
 
 /**
- * 経過ページ keika/{id}.htm。構造（2026-08-23 確認）:
- *   table[1]（審議経過情報）: tr > td[headers=KOMOKU]（項目名） + td[headers=NAIYO]（内容）
- *     議案種類 / 議案提出回次 / 議案番号 / 議案件名 / 議案提出者 / 議案提出会派（議員提出のみ）
- *     衆議院議案受理年月日 / 衆議院審議終了年月日／衆議院審議結果（「日付 ／ 結果」） / 衆議院審議時会派態度 / 賛成会派 / 反対会派
- *     参議院議案受理年月日 / 参議院審議終了年月日／参議院審議結果 / 公布年月日／法律番号
- *   table[2]（議員提出のみ）: 議案提出者一覧 / 議案提出の賛成者（「氏名君; 氏名君; …」）
- * 空欄は <br> だけ、または「／」だけ。
+ * 経過ページは「項目名セル + 内容セル」の行の並び。議員提出の議案だけ 2 つ目の表（議案提出者一覧 / 議案提出の賛成者）を持つ。
+ * 空欄は <br> だけ、または「／」だけ（2026-08-23 確認）。
  */
 export function parseShugiinBill(html: string, sourceUrl: string, list?: { status?: string }): Bill {
-  // 空欄のセルは <span class="txt03">\n／\n</TD> と span が閉じておらず、そのままだと parser が内容セルを落として次の行の項目名を内容として拾う。
+  // 空欄のセルは span が閉じないまま </TD> になっており、そのままでは parser が内容セルを落として次の行の項目名を拾う。
   const root = parse(html.replace(/(<span[^>]*>[^<]*)<\/TD>/gi, "$1</span></TD>"));
   const cell = (label: string) => squash(valueCell(root, label) ?? "");
   const title = cell("議案件名");
@@ -147,63 +131,35 @@ export function parseShugiinBill(html: string, sourceUrl: string, list?: { statu
 }
 
 /**
- * 付託先の位置に書かれるが、**委員会でないと分かっている**文言（#1133）。
- *
- * **これは「委員会かどうか」の判定ではない**——判定は許可リスト
- * （`bill-referral-committees.ts`）が行い、**知らない値はすべて止まる。**
- * **ここが決めるのは、止めた値を `noteText` と `unknownText` のどちらに置くかだけ**である:
- *   `noteText`    委員会でないと**数えて分かっている**値（下の 2 語）
- *   `unknownText` **まだ数えていない**値（新しい表現かもしれないし、切り出しの誤りかもしれない）
- *
- * **この 2 つを分ける理由**: 「付託を省略した」は**一次資料が書いている事実**で、
- * 「知らない値が出た」は**私たちの表が追いついていない状態**である。混ぜると、
- * **表を直すべき箇所が「省略」に埋もれて見えなくなる。**
- *
- * 2026-09-30 の全数調査（`docs/research/bill-referral.md`）で数えた値:
- *   審査省略      衆 149 件 / 参 6 件
- *   審査省略要求   衆 2 件（204-決議-2 と 201-決議-3。どちらも解任・不信任決議案）
- *
- * **「審査省略」で前方一致させない。** それでは「審査省略要求」と区別できず、
- * **要求しただけなのか省略されたのか**という別の事実を 1 つに潰してしまう。原文で照合する。
+ * 付託先の欄に書かれるが委員会ではないと数えて分かっている原文（#1133。docs/research/bill-referral.md、2026-09-30 全数）。
+ * 審査省略 衆 149 / 参 6、審査省略要求 衆 2（204-決議-2・201-決議-3）。
+ * 委員会かどうかは許可リストが決める。ここが決めるのは止めた値の置き場所だけで、
+ * 一次資料が書いた「省略」と、表が追いついていない未知の値を混ぜないために noteText と unknownText を分ける。
+ * 前方一致にすると「要求しただけ」と「省略された」が 1 つに潰れるので、原文で照合する。
  */
 const NON_COMMITTEE_REFERRAL_TEXTS: ReadonlySet<string> = new Set(["審査省略", "審査省略要求"]);
 
 /**
- * 「令和 8年 3月 5日 ／ 財務金融」→ { date: "2026-03-05", committee: "財務金融" }。
- * 「／ 審査省略」→ { noteText: "審査省略" }（**委員会として扱わない**）。
- * 「／」だけ（空欄）→ undefined（**空文字や「不明」を作らない**）。
- *
- * 付託先の文字列は **原文のまま**。「委員会」を足さない・言い換えない・院どうしで揃えない。
- *
- * ## 知らない値は `committee` にしない（#1133。利用者の判断 2026-09-30）
- *
- * **`committee` に入るのは、その回次・その院で実際に記録されていたと数えた名前だけ**
- * （`bill-referral-committees.ts` の許可リスト）。
- * **それ以外は `unknownText` に原文のまま入れる**——**黙って捨てない**（記録が在ったことは事実なので）
- * **が、委員会名としては出さない**（`toBillSummary` が拾わず、`validateDataset` が違反にする）。
- *
- * **なぜ denylist をやめたか**: 以前は「委員会でない値」を列挙して除外していたが、
- * **列挙に無い値は委員会名として素通りする。実際に `審査省略要求` が素通りしていた。**
+ * 「令和 8年 3月 5日 ／ 財務金融」→ { date, committee }。「／」だけの空欄は undefined。委員会名は原文のまま。
+ * committee に入るのは許可リストにある名前だけで、それ以外も unknownText / noteText に原文のまま残して捨てない（toBillSummary は拾わず、validateDataset が委員会名として違反にする。#1133）。以前の denylist は列挙に無い「審査省略要求」を委員会名として素通しした。
  */
 function referralEntry(house: House, text: string): BillReferralEntry | undefined {
   const { date, text: right } = splitDateResult(text);
   if (right === undefined) return date === undefined ? undefined : { date };
-  // 許可リストは**付託日**で引く（議案の `session` は提出回次で、付託された時期とは限らない）。
-  // **日付が読めない欄は照合できないので通さない**（実測では委員会名のある欄は必ず日付を持つ）。
+  // 許可リストは付託日で引く（議案の session は提出回次で、付託の時期とは限らない）。
+  // 日付の無い欄は照合できないので通さない。実測では委員会名のある欄は必ず日付を持つ。
   if (date !== undefined && isKnownReferralCommittee(date, house, right)) return compactObject({ date, committee: right });
-  // 数えた名前でない = 委員会名として出せない。原文は unknownText に残す（捨てない）。
-  // `審査省略` / `審査省略要求` は「委員会でないと分かっている値」なので noteText に分ける。
   const key = NON_COMMITTEE_REFERRAL_TEXTS.has(right) ? "noteText" : "unknownText";
   return compactObject({ date, [key]: right }) as BillReferralEntry;
 }
 
-/** 値が undefined のキーを落とす。全部 undefined なら undefined（欄ごと持たない）。 */
+/** 全部 undefined なら欄ごと持たない。 */
 function compactObject<T extends object>(obj: T): T | undefined {
   const entries = Object.entries(obj).filter(([, v]) => v !== undefined);
   return entries.length ? (Object.fromEntries(entries) as T) : undefined;
 }
 
-/** 「衆議院審議時会派態度」が空欄なら undefined（未審議・閉会中審査）。unanimous はページが「全会一致」と書いたときだけ。 */
+/** 未審議・閉会中審査では欄が全部空。unanimous はページが「全会一致」と書いたときだけで、反対会派が空でも推論しない。 */
 function groupStance(stanceText: string, yesText: string, noText: string): ShugiinGroupStance | undefined {
   const yes = parseGroupList(yesText);
   const no = parseGroupList(noText);
@@ -211,7 +167,7 @@ function groupStance(stanceText: string, yesText: string, noText: string): Shugi
   return { stanceText, yes, no, ...(stanceText === "全会一致" ? { unanimous: true } : {}) };
 }
 
-/** 会派名の一覧「A; B; C」→ ["A","B","C"]。区切りは半角/全角セミコロン・改行。前後の空白（全角含む）は落とす。会派名自体は変えない。 */
+/** 「A; B；C」→ ["A","B","C"]。会派名そのものは変えない。 */
 export function parseGroupList(text: string): string[] {
   return text
     .replace(/<br\s*\/?>/gi, "")
@@ -220,12 +176,11 @@ export function parseGroupList(text: string): string[] {
     .filter(Boolean);
 }
 
-/** 氏名の一覧「落合貴之君; 中野洋昌君」→ ["落合貴之","中野洋昌"]。敬称「君」だけ落とし、表記はそのまま。 */
+/** 「落合貴之君; 中野洋昌君」→ ["落合貴之","中野洋昌"]。 */
 export function parseNameList(text: string): string[] {
   return parseGroupList(text).map((s) => s.replace(/君$/, "")).filter(Boolean);
 }
 
-/** `data/bills/index.json` の行。 */
 export function toBillSummary(b: Bill): BillSummary {
   const referred = referredCommittees(b);
   return {
@@ -237,118 +192,51 @@ export function toBillSummary(b: Bill): BillSummary {
 }
 
 /**
- * 一覧に出す付託先（#1133）。**本付託だけ**を 衆 → 参 の順で。
- *
- * - **予備付託は入れない**（同じ委員会が 2 回並び、付託が 2 件あったように見える）。
- * - **`noteText`（審査省略）は入れない**——付託先ではないので、一覧の付託先に混ぜない。
- * - **記録が無ければ空配列**を返し、呼び出し側が欄ごと落とす（「分野なし」を値にしない）。
+ * 一覧に出すのは本付託の committee だけ（#1133）。予備付託まで入れると同じ委員会が 2 回並び付託が 2 件に見える。
+ * noteText は付託先ではないので入れない。
  */
 function referredCommittees(b: Bill): BillReferredCommittee[] {
-  const out: BillReferredCommittee[] = [];
-  const push = (house: BillReferredCommittee["house"], e: BillReferralEntry | undefined) => {
-    if (e?.committee) out.push({ house, committee: e.committee });
-  };
-  push("shugiin", b.referral?.shugiin);
-  push("sangiin", b.referral?.sangiin);
-  return out;
+  return (["shugiin", "sangiin"] as const).flatMap((house) => {
+    const committee = b.referral?.[house]?.committee;
+    return committee ? [{ house, committee }] : [];
+  });
 }
 
 /**
- * **同じ議案の、審議回次ごとの経過ページを重ねる**（#1218）。
+ * 同じ議案の、審議回次ごとの経過ページを重ねる（#1218）。
  *
- * ## なぜ要るか（実測で分かった原因）
+ * 衆院は (提出回次, 番号, 審議回次) ごとに別 URL の経過ページを出し、継続審議の議案ではそれらが同じ id に衝突する。
+ * 各ページはその審議回次の部分的な記録で、空欄は「付託されていない」ではなく「その回次ではまだ」である。
+ * 後勝ちで解いていた頃は、欄が空の最新回次のページが勝って前の事実が消えた。実測（data/bills/ 1,941 件全数）で
+ * 18 件のキーが消え（result 18 / received 16 / referral 4）、referral の 4 件は kaiji220 で付託欄が空だった
+ * 216-衆法-9 / 12 / 13 / 22 と一致した（referredCommittees 1,660 → 1,656）。kaiji220 に載った残り 7 件は付託が記録されていて消えておらず、
+ * 特別委員会か・閉会中審査かは関係なく、最新ページの欄が空かどうかだけで決まっていた。
  *
- * **衆院は「議案 1 件につき 1 ページ」ではなく「(提出回次, 番号, 審議回次) につき 1 ページ」を出す。**
- * 継続審議の議案は、審議回次ごとに **別 URL の経過ページ**が増える。
- * **`id` は `{提出回次}-{種類}-{番号}` なので、それら全部が同じ id に衝突する。**
- *
- * 実測（2026-10-07、一次資料を直接取得。`216-衆法-9`）:
- * ```
- *   kaiji216  keika/1DDDBA6  付託 2024-12-10 政治改革に関する特別  結果 閉会中審査  受理 2024-12-09
- *   kaiji217  keika/1DDDD82  付託 2025-01-24 政治改革に関する特別  結果 閉会中審査  受理 (空)
- *   kaiji218  keika/1DDF436  付託 2025-08-01 政治改革に関する特別  結果 閉会中審査  受理 (空)
- *   kaiji219  keika/1DE0196  付託 2025-10-24 政治改革に関する特別  結果 閉会中審査  受理 (空)
- *   kaiji220  keika/1DE0AEE  **付託 (空)**                         結果 (空)       受理 (空)
- * ```
- *
- * **各ページは「その審議回次に何が起きたか」の部分的な記録**であって、議案の全体像ではない。
- * **欄が空なのは「付託されていない」ではなく「その回次ではまだ付託されていない」である。**
- *
- * 衝突を `Map.set` の後勝ちで解いていたため、**審議の途中で欄がまだ空の最新回次のページが勝ち、
- * 前の回次が記録していた事実が丸ごと消えた。** 実測（`origin/main` → PR #1222 の `data/`。
- * `data/bills/` の **1,941 件を全数**）:
- * ```
- *   キーが消えた議案     18 件 / 1,941   （18/18 すべて sourceUrl が別ページに変わっている）
- *     result   が消えた  18 件
- *     received が消えた  16 件
- *     referral が消えた   4 件  ← bills/index.json の referredCommittees 1,660 → 1,656（#1218）
- * ```
- * **kaiji220 の一覧に載った 216-衆法 は 11 件で、そのうち付託欄が空だったのがちょうど 4 件。
- * 落ちた 4 件と完全に一致する**（`216-衆法-9 / 12 / 13 / 22`）。
- * 残りの 7 件は第220回の付託が記録されていたので件数が変わらず、**「特別委員会だから」でも
- * 「閉会中審査だから」でもない**——**最新ページの欄が空かどうか**だけで決まっていた。
- *
- * ## 規則
- *
- * **後のページが書いていない欄は、前のページが書いた値を消さない。**
- * **後のページが書いている欄は、後のページを採る**（「新しい状態を採る」は変えない。
- * 付託日が回次ごとに更新されるのは一次資料がそう書いているからで、潰してはいけない）。
- *
- * - **`undefined`（欄が無い）では上書きしない。**
- * - **空文字・空配列・空オブジェクトでも上書きしない**——ただし `supporterNames` は例外で、
- *   パーサが「欄が無い」= `undefined` と「欄はあるが空」= `[]` を分けている（`parseShugiinBill`）。
- *   **`[]` は「賛成者の欄が在って空」という事実の記録**なので、そちらは採る。
- * - **`id` が違うものは混ぜない**（取り違えを黙って通さない）。
- *
- * **欄ごとの浅いマージである**（`referral` の中を欄単位で混ぜない）。
- * **理由**: `referral` は 1 ページが 4 欄を一度に書く。欄単位で混ぜると
- * **第216回の衆院付託と第220回の参院付託を 1 件の `referral` に並べる**ことになり、
- * **一次資料のどのページにも無い組み合わせを作ってしまう。** ページ単位で採る。
+ * 後のページが書いていない欄は前の値を残し、書いている欄は後のページを採る（付託日は回次ごとに更新される）。
+ * 欄ごとの浅いマージにする。referral の中まで混ぜると、どのページにも無い付託の組み合わせを作る。
  */
 export function mergeShugiinBill(previous: Bill, next: Bill): Bill {
   if (previous.id !== next.id) throw new Error(`mergeShugiinBill: 違う議案を混ぜようとした（${previous.id} と ${next.id}）`);
-  // **「後のページが書いた欄だけ」を集めてから重ねる。** `Bill` に index signature を足さずに
-  // 欄ごとの判定を書くため、`Partial<Bill>` を組み立てて最後に 1 回展開する。
-  const written: Partial<Bill> = {};
-  for (const key of Object.keys(next) as (keyof Bill)[]) {
-    const value = next[key];
-    if (keepsPrevious(key, value)) continue;
-    Object.assign(written, { [key]: value });
-  }
-  return { ...previous, ...written };
+  const written = Object.entries(next).filter(([key, value]) => !keepsPrevious(key, value));
+  return { ...previous, ...Object.fromEntries(written) };
 }
 
 /**
- * **取り込みの 1 歩**: 取得したページ `page` を `bills` に重ねる（#1218 のレビュー指摘 1）。
- * **既にその id が在れば重ねた**ことを示す `true` を返す（cli がログで数を言うため）。
- *
- * ## なぜ cli のループではなく関数にするか
- *
- * **引数順は「`mergeShugiinBill` という語が在るか」では守れない。**
- * `mergeShugiinBill(previous, page)` を `mergeShugiinBill(page, previous)` に取り違えると
- * **「古いページが新しいページを上書きする」**——#1218 が直したバグがそのまま戻るのに、
- * **語は在るのでソースを見る検査は落ちない。**
- *
- * **実測（レビューが一次資料 79 件で測った）**: 引数を逆にすると
- * **21/79 件の付託日が古い値に化けるのに、`referredCommittees` の件数は 1 件しか動かない。**
- * **件数でも語でも鳴らない＝「黙って別の値が出る」**形で、
- * **「記録が出ない」より重い**（利用者が自分では気づけない）。
- *
- * **だから順序を 1 か所に閉じ込めて、振る舞いで固定する。**
- * **呼び出し側は `previous` を触らない**ので、取り違えようがない。
+ * 取得したページを bills に重ね、既にその id が在ったかを返す（#1218 レビュー指摘 1）。
+ * 引数順を取り違えると古いページが新しいページを上書きする。レビューの実測では一次資料 79 件中 21 件の付託日が
+ * 古い値に化けたのに referredCommittees の件数は 1 件しか動かず、件数でもソースの語でも気づけない。
+ * だから順序をこの 1 か所に閉じ込め、呼び出し側に previous を触らせない。
  */
 export function addShugiinBillPage(bills: Map<string, Bill>, page: Bill): boolean {
   const previous = bills.get(page.id);
-  // **`previous` が先・`page`（新しいページ）が後**。この順序がこの関数の全部である。
   bills.set(page.id, previous ? mergeShugiinBill(previous, page) : page);
   return previous !== undefined;
 }
 
-/** パーサが「欄が無い」と「欄はあるが空」を分けている欄（空配列も事実として採る）。 */
+/** パーサが「欄が無い」(undefined) と「欄はあるが空」([]) を分けている欄。[] は事実として採る。 */
 const EMPTY_IS_RECORDED: ReadonlySet<string> = new Set(["supporterNames"]);
 
-/** 後のページのこの値では上書きしない（= 前のページの値を残す）か。 */
-function keepsPrevious(key: keyof Bill, value: unknown): boolean {
+function keepsPrevious(key: string, value: unknown): boolean {
   if (value === undefined) return true;
   if (EMPTY_IS_RECORDED.has(key)) return false;
   if (value === "") return true;
@@ -357,10 +245,7 @@ function keepsPrevious(key: keyof Bill, value: unknown): boolean {
   return false;
 }
 
-/**
- * 一覧→各経過ページを順に取得して Bill[] にする。経過ページは審議が進むと内容が変わるので、ディスクキャッシュを使わない。
- * どちらも Shift_JIS。
- */
+/** 経過ページは審議が進むと内容が変わるので、ディスクキャッシュを使わない。 */
 export async function fetchShugiinBills(session: number): Promise<Bill[]> {
   const listUrl = shugiinBillListUrl(session);
   const items = parseShugiinBillList(await fetchText(listUrl, "shift_jis", { noCache: true, session }), listUrl);
@@ -376,7 +261,7 @@ function splitDateResult(s: string): { date?: string; text?: string } {
   return { date: warekiToIso(left ?? ""), ...(text ? { text } : {}) };
 }
 
-/** 項目名セル（td[headers=KOMOKU] または表2の左列）の右隣の内容セルのテキスト。無ければ undefined。 */
+/** 項目名セルの右隣の内容セル。 */
 function valueCell(root: HTMLElement, label: string): string | undefined {
   for (const td of root.querySelectorAll("td")) {
     if (squash(td.text) !== label) continue;
@@ -396,7 +281,7 @@ function toInt(s: string): number | undefined {
   return /^\d+$/.test(s) ? Number(s) : undefined;
 }
 
-/** NBSP（空欄の &nbsp;）・全角空白を含む空白の連続を1つにして trim。 */
+/** 空欄の &nbsp; と全角空白も 1 つの半角空白に寄せる。 */
 function squash(s: string): string {
   return s.replace(/[\s 　]+/g, " ").trim();
 }
