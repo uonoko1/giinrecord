@@ -252,3 +252,23 @@ describe("LocalRollCallPage 議決結果が一次資料に無いとき（#1003�
     expect(desc.content).not.toMatch(/・・/);
   });
 });
+
+describe("LocalRollCallPage 議決結果の欄が「〃」の採決（#1609）", () => {
+  const dittoNote = () => screen.queryByTestId("local-rollcall-result-ditto");
+
+  it("上の行から継いだ結果を出し、一次資料の欄が「〃」であることを添える", () => {
+    renderPage({ ...withCounts, result: "原案可決", resultRaw: "〃" });
+    expect(document.querySelector(".rollcall-note")).toHaveTextContent(/ ・ 原案可決$/);
+    expect(dittoNote()).toHaveTextContent("議決結果の欄は、一次資料では「〃」（上の行と同じ）です。上の行の「原案可決」を書いています。");
+  });
+
+  it("継がなかった採決は「〃」のまま出し、置き換えていない理由を書く", () => {
+    renderPage({ ...withCounts, result: "〃", resultRaw: "〃" });
+    expect(dittoNote()).toHaveTextContent("上の行の結果がこの議案の件名と合わないため、置き換えていません。");
+  });
+
+  it("欄に結果が書かれている採決には添えない", () => {
+    renderPage();
+    expect(dittoNote()).not.toBeInTheDocument();
+  });
+});

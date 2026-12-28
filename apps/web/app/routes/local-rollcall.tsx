@@ -90,6 +90,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
             {[rollCall.kind, rollCall.number, rollCall.method?.raw, rollCall.result].filter(Boolean).join(" ・ ")}
           </p>
           <ResultAbsentNote rollCall={rollCall} />
+          <ResultDittoNote rollCall={rollCall} />
           {/* #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。原文をそのまま添える */}
           {(rollCall.voteSubject || rollCall.committeeReport) && (
             <p className="rollcall-note">{[rollCall.voteSubject, rollCall.committeeReport && `委員長報告 ${rollCall.committeeReport}`].filter(Boolean).join(" ・ ")}</p>
@@ -169,6 +170,18 @@ function ResultAbsentNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result"
   return (
     <p className="rollcall-note" data-testid="local-rollcall-result-absent">
       議決結果は、一次資料（表決結果）の欄が空のため記載がありません。
+    </p>
+  );
+}
+
+/** 一次資料の議決結果の欄が「〃」（上の行と同じ）だった採決に、そのことを書く（#1609）。`result` も「〃」なら継いでいない。 */
+function ResultDittoNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" | "resultRaw"> }) {
+  const { result, resultRaw } = rollCall;
+  if (resultRaw === undefined) return null;
+  return (
+    <p className="rollcall-note" data-testid="local-rollcall-result-ditto">
+      議決結果の欄は、一次資料では「{resultRaw}」（上の行と同じ）です。
+      {result === resultRaw ? "上の行の結果がこの議案の件名と合わないため、置き換えていません。" : `上の行の「${result}」を書いています。`}
     </p>
   );
 }
