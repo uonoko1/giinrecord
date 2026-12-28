@@ -201,7 +201,8 @@ describe("測定・調査の作業ディレクトリ .measure/ (#787, #830)", ()
   // ここが担っているのは**母数**——「無視されない」と言っている data/ に、本当に成果物が在ること。
   // これが空になったら、上の data/ の検査は「存在しないものが無視されない」を確かめているだけになる。
   it("data/ 配下に追跡中のファイルが実際に在る（上の data/ の検査の母数）", () => {
-    const tracked = execFileSync("git", ["ls-files", "data"], { cwd: repoRoot, encoding: "utf8" })
+    // data/ のパスの一覧は 1 MiB（maxBuffer の既定）を超える
+    const tracked = execFileSync("git", ["ls-files", "data"], { cwd: repoRoot, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
       .trim()
       .split("\n")
       .filter(Boolean);
