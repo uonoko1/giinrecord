@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { FAKE_PERSON, FAKE_BOT, REQUIRED_TRAILER_ADDRESS } from "./fake-addresses.ts";
 
 /**
@@ -1005,8 +1006,24 @@ const isAncestorByGit = (a: string, b: string): boolean => {
 };
 
 /** **origin が実際に持っている `main` の sha**（`ls-remote`。**ローカルの ref では書き換えられない**）。**既定の源 2。** */
-const remoteMainByLsRemote = (): string =>
-  git("ls-remote", "origin", "refs/heads/main").split("\t")[0]?.trim() ?? "";
+const remoteMainByLsRemote = (dir: string = root): string => {
+  const sha = execFileSync("git", ["-C", dir, "ls-remote", "origin", "refs/heads/main"], { encoding: "utf8" }).split("\t")[0]?.trim() ?? "";
+  if (sha !== "") fetchIfMissing(dir, sha);
+  return sha;
+};
+
+/**
+ * テストの途中で main が進むと、`ls-remote` の返す sha はまだ手元に無い。無いまま `--is-ancestor` に渡すと
+ * 「祖先ではない」と区別が付かず、main をそのまま検査していても赤くなる（2026-12-28 の factory の #1513）。
+ * 取れなければ例外のまま（呼ぶ側が「確かめられなかった」で落とす）。
+ */
+const fetchIfMissing = (dir: string, sha: string): void => {
+  try {
+    execFileSync("git", ["-C", dir, "cat-file", "-e", `${sha}^{commit}`], { stdio: "ignore" });
+  } catch {
+    execFileSync("git", ["-C", dir, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", sha], { stdio: "ignore" });
+  }
+};
 
 const emptyRangeIsTrustworthy = (
   isAncestor: (a: string, b: string) => boolean = isAncestorByGit,
@@ -1833,6 +1850,29 @@ test("「範囲が空でよい」の裏づけが、4 つの分岐で実際に火
     "既定の 2 源が番人に配線されていない（既定を差し替える変異が素通りする）",
   );
   assert.equal(FORGED.length, 8, "綴りの長さが変わっている");
+});
+
+test("clone した後に main が進んでも、main をそのまま検査している限り祖先だと分かる（取れなければ例外）", () => {
+  const dir = mkdtempSync(join(tmpdir(), "main-advanced-"));
+  try {
+    const upstream = join(dir, "upstream");
+    const clone = join(dir, "clone");
+    const run = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    const commit = (message: string) =>
+      run("-C", upstream, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", message);
+    run("init", "-q", "-b", "main", upstream);
+    commit("1");
+    run("clone", "-q", `file://${upstream}`, clone);
+    const tracked = run("-C", clone, "rev-parse", "refs/remotes/origin/main");
+    commit("2");
+    const ancestor = (sha: string) => run("-C", clone, "merge-base", "--is-ancestor", "HEAD", sha);
+    assert.throws(() => ancestor(run("-C", upstream, "rev-parse", "HEAD").trim()), "取り寄せる前から在る（この検査が空回りしている）");
+    ancestor(remoteMainByLsRemote(clone));
+    assert.equal(run("-C", clone, "rev-parse", "refs/remotes/origin/main"), tracked, "取り寄せが origin/main を動かしている");
+    assert.throws(() => fetchIfMissing(clone, "0".repeat(39) + "1"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 /**
