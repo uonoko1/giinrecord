@@ -5,7 +5,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects, localVoteTone, voteSubjectNote } from "../lib/assemblies";
-import type { BillEntry, BillRole, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
+import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
@@ -279,9 +279,17 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
             />
           )}
           {tab === "cabinetRole" && (
-            <p className="member-tab-note">
-              首相官邸の閣僚等名簿に載っている現在の役職です。日付は内閣の発足日で、退任の記録は名簿に載りません。
-            </p>
+            <>
+              {all.some((e) => e.kind === "cabinetRole" && !e.past) && (
+                <p className="member-tab-note">
+                  「就任」は、首相官邸の閣僚等名簿に載っている現在の役職です。日付は内閣の発足日で、退任の記録は名簿に載りません。
+                </p>
+              )}
+              <p className="member-tab-note">
+                「在任」は、首相官邸の歴代内閣の名簿に載っている過去の役職です。名簿に載った日の記録で、就任日・退任日は名簿に書かれている人だけ出します。
+                国会の公式プロフィールで本人と確かめられた役職だけなので、ここに無い役職もあります。副大臣と大臣政務官は、第96代（平成24年12月発足）より前の名簿に載っていません。
+              </p>
+            </>
           )}
           {tab === "committeeRole" && (
             <p className="member-tab-note">
@@ -585,7 +593,7 @@ function entryKey(e: TimelineEntry): string {
       return `committeeRole:${e.meetingId}:${e.committee}:${e.role}`;
     case "cabinetRole":
       // 1 人が同じ内閣で複数の役職を持つ（兼務）。**役職名まで鍵に入れる**（#1152）
-      return `cabinetRole:${e.cabinet}:${e.section}:${e.role}`;
+      return `cabinetRole:${e.cabinet}:${e.past?.cabinetName ?? ""}:${e.section}:${e.role}:${e.date}`;
     case "speech":
       return `speech:${e.speechId}`;
     case "localVote":
@@ -695,10 +703,11 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
       );
     case "cabinetRole":
       // 役職名は名簿の原文のまま。名簿に「いつまで」は書かれていないので、終了日・期間・退任は出さない。
+      // 終わった内閣の行（past）は、就任の日ではなく「名簿から在任と言える日」に置いているので判を分ける。
       // 名簿の区分（閣僚等／副大臣／大臣政務官）はリンクのラベルだけに持たせる（meta と 2 回並べない）
       return (
-        <RecordRow stamp={<Stamp value="就任" />} title={entry.role} parts={[entry.effectiveDateText]}>
-          <ExternalLink href={entry.sourceUrl}>{`${entry.section}名簿`}</ExternalLink>
+        <RecordRow stamp={<Stamp value={entry.past ? "在任" : "就任"} />} title={entry.role} parts={cabinetRoleParts(entry)}>
+          <ExternalLink href={entry.sourceUrl}>{`${entry.past ? "歴代内閣 " : ""}${entry.section}名簿`}</ExternalLink>
         </RecordRow>
       );
     case "speech":
@@ -719,6 +728,12 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
         </RecordRow>
       );
   }
+}
+
+/** 閣僚等の役職の行の meta。どの日付も名簿の原文で、書かれていない終わりの日は補わない（#1141）。 */
+export function cabinetRoleParts({ cabinet, effectiveDateText, past }: CabinetRoleEntry): (string | undefined)[] {
+  if (!past) return [effectiveDateText];
+  return [`第${cabinet}代 ${past.cabinetName}（${effectiveDateText}）`, past.periodText ?? past.asOfText];
 }
 
 /** 委員会の役職の行の meta。どの日付にも「出席」の語を付け、在任期間（範囲）に読めないようにする。 */
@@ -976,7 +991,7 @@ function QuestionTable({ questions }: { questions: QuestionEntry[] }) {
 
 /* ---------- primitives ---------- */
 
-type StampValue = "賛成" | "反対" | "投票なし" | "提出" | "賛同" | "質問" | "出席" | "就任" | "発言";
+type StampValue = "賛成" | "反対" | "投票なし" | "提出" | "賛同" | "質問" | "出席" | "就任" | "在任" | "発言";
 const STAMP_TONE: Record<StampValue, "yes" | "no" | "none" | "act"> = {
   賛成: "yes",
   反対: "no",
@@ -986,6 +1001,7 @@ const STAMP_TONE: Record<StampValue, "yes" | "no" | "none" | "act"> = {
   質問: "act",
   出席: "act",
   就任: "act",
+  在任: "act",
   発言: "act",
 };
 

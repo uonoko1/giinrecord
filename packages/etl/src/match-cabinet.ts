@@ -1,4 +1,4 @@
-import type { House, Member, MemberId } from "@seiji-kiroku/shared";
+import type { House, Member, MemberId, PastCabinetRole } from "@seiji-kiroku/shared";
 import { indexByName, normalizeName, resolveMember, tenureVerified, type NameIndex, type RecordAt } from "./match-votes.ts";
 import type { CabinetPost, CabinetPostKind } from "./sources/kantei-cabinet.ts";
 
@@ -45,6 +45,8 @@ export interface MatchedCabinetRole {
   resolvedBy: "name" | "kana";
   /** 名簿ページの URL（役職 1 件ごとの一次資料）。 */
   sourceUrl: string;
+  /** 終わった内閣の役職（#1141）だけに在る。 */
+  past?: PastCabinetRole;
 }
 
 /** 名寄せできなかった名簿の行。誰か分からないので役職ごとには分けず、1 人 1 行。 */

@@ -13,6 +13,7 @@
     "test": "pnpm -r test",
     "etl": "pnpm --filter @seiji-kiroku/etl run etl",
     "etl:districts": "pnpm --filter @seiji-kiroku/etl run etl:districts",
+    "etl:cabinet-history": "pnpm --filter @seiji-kiroku/etl run etl:cabinet-history",
     "etl:local": "pnpm --filter @seiji-kiroku/etl run etl:local"
   }
 }
