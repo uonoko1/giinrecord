@@ -1393,6 +1393,32 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 89,
+   "date": "2005-09-21",
+   "effectiveDateText": "平成17年9月21日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次小泉内閣"
+   },
+   "role": "内閣府特命担当大臣〔金融〕",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/089.html"
+  },
+  {
+   "cabinet": 88,
+   "date": "2004-09-27",
+   "effectiveDateText": "平成16年9月27日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第2次小泉内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣〔金融〕",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/088.html"
   }
  ]
 }

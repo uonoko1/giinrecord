@@ -1406,6 +1406,76 @@
    "role": "理事",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122104339X00120260220/0"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "国家公安委員会委員長",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "国土強靱化担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "領土問題担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（防災 海洋政策）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "復興副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
   }
  ]
 }

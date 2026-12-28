@@ -1419,6 +1419,20 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "外務大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
   }
  ]
 }

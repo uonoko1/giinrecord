@@ -1406,6 +1406,34 @@
    "role": "委員",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105387X00120260220/0"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "防衛大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "安全保障法制担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
   }
  ]
 }

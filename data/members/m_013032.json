@@ -1819,6 +1819,20 @@
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121914319X00120251118/0"
   },
   {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "農林水産副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
    "committee": "農林水産委員会",
    "date": "2025-08-05",
    "estimated": false,

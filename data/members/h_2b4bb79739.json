@@ -1414,6 +1414,19 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 91,
+   "date": "2007-09-26",
+   "effectiveDateText": "平成19年9月26日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "福田（康）内閣"
+   },
+   "role": "文部科学大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/091.html"
   }
  ]
 }

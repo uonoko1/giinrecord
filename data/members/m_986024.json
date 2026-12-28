@@ -3304,6 +3304,71 @@
    "role": "委員",
    "session": 216,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121613950X00120241210/0"
+  },
+  {
+   "cabinet": 92,
+   "date": "2008-09-24",
+   "effectiveDateText": "平成20年9月24日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "麻生内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/092.html"
+  },
+  {
+   "cabinet": 85,
+   "date": "2000-04-05",
+   "effectiveDateText": "平成12年4月5日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次森内閣"
+   },
+   "role": "文部大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/085.html"
+  },
+  {
+   "cabinet": 85,
+   "date": "2000-04-05",
+   "effectiveDateText": "平成12年4月5日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次森内閣"
+   },
+   "role": "科学技術庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/085.html"
+  },
+  {
+   "cabinet": 84,
+   "date": "1999-10-05",
+   "effectiveDateText": "平成11年10月5日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "小渕内閣 第2次改造内閣"
+   },
+   "role": "文部大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html"
+  },
+  {
+   "cabinet": 84,
+   "date": "1999-10-05",
+   "effectiveDateText": "平成11年10月5日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "小渕内閣 第2次改造内閣"
+   },
+   "role": "科学技術庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html"
   }
  ]
 }

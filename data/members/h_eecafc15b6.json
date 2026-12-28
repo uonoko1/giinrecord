@@ -1445,6 +1445,48 @@
    "role": "委員",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122104024X00220260219/0"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "外務大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "外務大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "厚生労働大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
   }
  ]
 }

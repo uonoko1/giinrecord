@@ -1469,6 +1469,84 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 94,
+   "date": "2011-01-14",
+   "effectiveDateText": "平成23年1月14日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣 第2次改造内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
+  },
+  {
+   "cabinet": 94,
+   "date": "2010-09-17",
+   "effectiveDateText": "平成22年9月17日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣 第1次改造内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
+  },
+  {
+   "cabinet": 94,
+   "date": "2010-06-08",
+   "effectiveDateText": "平成22年6月8日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣"
+   },
+   "role": "国土交通大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
+  },
+  {
+   "cabinet": 94,
+   "date": "2010-06-08",
+   "effectiveDateText": "平成22年6月8日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣"
+   },
+   "role": "内閣府特命担当大臣〔沖縄及び北方対策〕",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
+  },
+  {
+   "cabinet": 93,
+   "date": "2009-09-16",
+   "effectiveDateText": "平成21年9月16日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "鳩山（由）内閣"
+   },
+   "role": "国土交通大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/093.html"
+  },
+  {
+   "cabinet": 93,
+   "date": "2009-09-16",
+   "effectiveDateText": "平成21年9月16日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "鳩山（由）内閣"
+   },
+   "role": "内閣府特命担当大臣（沖縄及び北方対策）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/093.html"
   }
  ]
 }

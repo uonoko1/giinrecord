@@ -1380,6 +1380,97 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 91,
+   "date": "2007-09-26",
+   "effectiveDateText": "平成19年9月26日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "福田（康）内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/091.html"
+  },
+  {
+   "cabinet": 90,
+   "date": "2007-08-27",
+   "effectiveDateText": "平成19年8月27日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次安倍内閣 改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/090.html"
+  },
+  {
+   "cabinet": 89,
+   "date": "2005-10-31",
+   "effectiveDateText": "平成17年10月31日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次小泉内閣 改造内閣"
+   },
+   "role": "防衛庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/089.html"
+  },
+  {
+   "cabinet": 85,
+   "date": "2000-04-05",
+   "effectiveDateText": "平成12年4月5日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次森内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/085.html"
+  },
+  {
+   "cabinet": 84,
+   "date": "1999-10-05",
+   "effectiveDateText": "平成11年10月5日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "小渕内閣 第2次改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html"
+  },
+  {
+   "cabinet": 84,
+   "date": "1998-07-30",
+   "effectiveDateText": "平成10年7月30日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "小渕内閣"
+   },
+   "role": "防衛庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/084.html"
+  },
+  {
+   "cabinet": 83,
+   "date": "1997-09-11",
+   "effectiveDateText": "平成9年9月11日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第2次橋本内閣 改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html"
   }
  ]
 }
