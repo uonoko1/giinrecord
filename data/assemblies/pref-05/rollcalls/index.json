@@ -2,6 +2,1744 @@
  {
   "assemblyId": "pref-05",
   "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-員会提出意見書案第12号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "員会提出意見書案第12号",
+  "page": 2,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "国選弁護報酬等の抜本的改善を求める意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-意見書案第13号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "意見書案第13号",
+  "page": 2,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "偏在性の小さい地方税体系の構築及び東京２３区内における大学等の学生の収容定員抑制の延長を求める意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-意見書案第14号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "意見書案第14号",
+  "page": 2,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "脳脊髄液漏出症患者の救済を求める意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-知事提出議案第173号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "知事提出議案第173号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県一般会計補正予算（第５号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-請願第34号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "請願第34号",
+  "page": 2,
+  "result": "採択",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "「国選弁護報酬等の抜本的改善を求める意見書」採択について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 30,
+   "voting": 40,
+   "yes": 10
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議員提出意見書案第15号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議員提出意見書案第15号",
+  "page": 2,
+  "result": "否決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "非核三原則を堅持することを求める意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議員提出議案第215号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議員提出議案第215号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県議会の保有する個人情報の保護に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第174号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第174号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県工業団地開発事業特別会計補正予算（第１号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第175号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第175号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県能代港エネルギー基地建設用地整備事業特別会計補正予算（第１号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第176号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第176号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県港湾整備事業特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第177号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第177号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県電気事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第178号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第178号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県工業用水道事業会計補正予算（第１号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第179号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第179号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "令和８年度秋田県下水道事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 39,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第180号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第180号",
+  "page": 1,
+  "result": "同意",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県人事委員会の委員の選任について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 39,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第181号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第181号",
+  "page": 1,
+  "result": "同意",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県教育委員会の委員の任命について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第182号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第182号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "県議会議員の議員報酬等に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第183号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第183号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "一般職の職員の給与に関する条例等の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第184号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第184号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "知事等の給与および旅費に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第185号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第185号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "会計年度任用職員の給与及び費用弁償に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第186号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第186号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "災害に際し応急措置の業務に従事した者に係る損害補償に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第187号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第187号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県政治資金規正法関係手数料徴収条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第188号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第188号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県政党助成法関係手数料徴収条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第189号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第189号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県ふるさと応援基金条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第190号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第190号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "企業職員の給与の種類および基準を定める条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第191号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第191号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "下水道法施行条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第192号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第192号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県港湾施設管理条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第193号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第193号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "一般職の職員の給与に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第194号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第194号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "一般職の職員の給与に関する条例及び市町村立学校職員の給与等に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第195号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第195号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "市町村立学校職員の給与等に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第196号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第196号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "教育長の給与及び旅費等に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第197号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第197号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県立美術館条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第198号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第198号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "秋田県自然体験活動センター条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第200号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第200号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "当せん金付証票の発売について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第201号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第201号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第202号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第202号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "公の施設の指定管理者の指定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 40,
+   "yes": 39
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第203号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第203号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "地方独立行政法人秋田県立病院機構の中期計画の変更に関する認可について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第204号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第204号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "公の施設の指定管理者の指定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第205号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第205号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "公の施設の指定管理者の指定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第206号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第206号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第207号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第207号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第208号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第208号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第209号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第209号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第210号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第210号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第211号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第211号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第212号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第212号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "交通事故に係る和解について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第213号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第213号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "交通事故に係る和解について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-12-18",
+  "id": "pref-05-2026-12-18-20261218-議案第214号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第214号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-12-18",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081218.pdf",
+  "title": "交通事故に係る和解について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 40,
+   "yes": 40
+  },
+  "date": "2026-11-24",
+  "id": "pref-05-2026-11-24-20261124-知事提出議案第199号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "知事提出議案第199号",
+  "page": 1,
+  "result": "同意",
+  "sessionId": "2026-11-24",
+  "sessionLabel": "令和８年第２回定例会（12月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081124.pdf",
+  "title": "秋田県名誉県民の選定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 39,
+   "yes": 38
+  },
+  "date": "2026-11-02",
+  "id": "pref-05-2026-11-02-20261102-知事提出認定第3号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "知事提出認定第3号",
+  "page": 1,
+  "result": "認定",
+  "sessionId": "2026-11-02",
+  "sessionLabel": "令和８年第２回定例会（10月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081102.pdf",
+  "title": "令和7年度秋田県歳入歳出決算の認定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-員会提出意見書案第7号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "員会提出意見書案第7号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "私学助成の充実強化等に関する意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-意見書案第10号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "意見書案第10号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "国土強靱化の強力な推進に必要な予算の確保を求める意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-意見書案第8号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "意見書案第8号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "障害基礎年金と障害厚生年金の「制度の狭間」解消に関する意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-意見書案第9号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "意見書案第9号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "米の安定的な生産及び消費を実現する米政策の確立を求める意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 38,
+   "yes": 37
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-知事提出議案第153号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "知事提出議案第153号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和８年度秋田県一般会計補正予算（第３号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 38,
+   "yes": 37
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-認定第1号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "認定第1号",
+  "page": 1,
+  "result": "認定",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和７年度秋田県公営企業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-認定第2号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "認定第2号",
+  "page": 1,
+  "result": "認定",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和７年度秋田県公営企業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 32,
+   "voting": 38,
+   "yes": 6
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-請願第30号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "請願第30号",
+  "page": 1,
+  "result": "不採択",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "特定利用空港・港湾の指定について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-請願第31号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "請願第31号",
+  "page": 1,
+  "result": "採択",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "私学助成に関する意見書の提出を求める請願について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 34,
+   "voting": 38,
+   "yes": 4
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-請願第32号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "請願第32号",
+  "page": 1,
+  "result": "不採択",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "特定利用空港・港湾の指定に同意しないことを求める請願について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 32,
+   "voting": 38,
+   "yes": 6
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議員提出意見書案第11号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議員提出意見書案第11号",
+  "page": 1,
+  "result": "否決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "航空自衛隊航空救難団秋田救難隊の設置運用に関する協定についての意見書"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第154号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第154号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和８年度秋田県港湾整備事業特別会計補正予算（第１号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第155号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第155号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和８年度秋田県電気事業会計補正予算（第１号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第156号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第156号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "秋田県公営企業の設置等に関する条例等の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第157号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第157号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "市町村への権限移譲の推進に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 38,
+   "yes": 37
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第158号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第158号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "秋田県立衛生看護学院条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第159号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第159号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "秋田県環境影響評価条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第160号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第160号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "秋田県信用保証協会に対する損失補償に係る回収納付金を受け取る権利の放棄に関する条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第161号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第161号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "秋田県中東情勢に係る中小企業経営安定臨時対策基金条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第162号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第162号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "秋田県警察組織条例の一部を改正する条例案"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 38,
+   "yes": 37
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第163号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第163号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "地方独立行政法人秋田県立病院機構の中期目標の変更について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第164号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第164号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和７年度秋田県公営企業会計未処分利益剰余金の処分について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第165号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第165号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和７年度秋田県公営企業会計未処分利益剰余金の処分について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第166号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第166号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "工事請負契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第167号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第167号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "工事請負契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第168号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第168号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第169号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第169号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "工事請負変更契約の締結について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第170号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第170号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "交通事故に係る和解について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 0,
+   "voting": 38,
+   "yes": 38
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第171号",
+  "kind": "議案等",
+  "method": {
+   "legend": "簡易表決（異議の有無を諮る）",
+   "raw": "簡易"
+  },
+  "number": "議案第171号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "交通事故に係る和解について"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
+   "no": 1,
+   "voting": 38,
+   "yes": 37
+  },
+  "date": "2026-10-07",
+  "id": "pref-05-2026-10-07-20261007-議案第172号",
+  "kind": "議案等",
+  "method": {
+   "legend": "起立表決",
+   "raw": "起立"
+  },
+  "number": "議案第172号",
+  "page": 1,
+  "result": "原案可決",
+  "sessionId": "2026-10-07",
+  "sessionLabel": "令和８年第２回定例会（９月議会）",
+  "sourceUrl": "https://pref.akita.gsl-service.net/doc/2026021300064/file_contents/081007.pdf",
+  "title": "令和８年度秋田県一般会計補正予算（第４号）"
+ },
+ {
+  "assemblyId": "pref-05",
+  "counts": {
    "no": 2,
    "voting": 40,
    "yes": 38

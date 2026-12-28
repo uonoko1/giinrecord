@@ -1,8 +1,8 @@
 {
- "asOf": "2025-11-18",
+ "asOf": "2026-12-21",
  "assemblyId": "pref-24",
  "counts": {
-  "rollcalls": 733
+  "rollcalls": 838
  },
  "current": true,
  "district": "東紀州",
@@ -14,12 +14,1482 @@
  "sourceUrl": "https://www.pref.mie.lg.jp/KENGIKAI/08089011294.htm",
  "terms": [
   {
-   "asOf": "2025-11-18",
+   "asOf": "2026-12-21",
    "district": "東紀州",
    "group": "草莽"
   }
  ],
  "timeline": [
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-意見書案-第20号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "私学助成の充実を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-24-r08-20261221-意見書案-第21号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "我が国が核兵器に依存しない世界を目指す基本姿勢を堅持することを求める意見書案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-24-r08-20261221-意見書案-第22号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "新型コロナワクチン接種による健康への影響の調査及び情報提供を求める意見書案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-意見書案-第23号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "診療報酬、介護報酬及び障害福祉サービス等報酬の引上げと労働環境の改善を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-24-r08-20261221-請願-第65号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "外国人材確保支援事業の見直しを求めることについて",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261221-請願-第66号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "私学助成に関することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-24-r08-20261221-請願-第67号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県における「飼い主のいない猫」の取組に対する持続可能な推進・職員の対応改善に関することについて",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261221-請願-第68号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "「医療・介護・障害福祉等報酬の大幅引き上げの意見書」提出を求めることについて",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-24-r08-20261221-請願-第69号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "「県営水道料金を値上げしないでください」と求めることについて",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議提議案-第4号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県議会議員の議員報酬、費用弁償及び期末手当に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議提議案-第5号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県議会個人情報保護条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第112号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県一般会計補正予算（第６号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第113号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県県債管理特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第114号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度地方独立行政法人三重県立総合医療センター資金貸付特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第115号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県国民健康保険事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第116号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県母子及び父子並びに寡婦福祉資金貸付事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第117号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県立子ども心身発達医療センター事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第118号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県就農施設等資金貸付事業等特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第119号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県地方卸売市場事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第120号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県林業改善資金貸付事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第121号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県沿岸漁業改善資金貸付事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第122号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県中小企業者等支援資金貸付事業等特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第123号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県港湾整備事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第124号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県水道事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第125号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県工業用水道事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第126号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県病院事業会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第127号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県流域下水道事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第128号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県地域未来基金条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第129号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "知事及び副知事の給与及び旅費に関する条例等の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第130号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "職員の給与に関する条例等の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第131号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "会計年度任用職員の報酬等に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第132号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "職員の特殊勤務手当に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第133号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "職員の勤務時間、休暇等に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第134号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県新型コロナウイルス感染症・物価高騰対応中小企業者等金融支援臨時基金条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第135号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "公立学校職員の給与に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第136号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "公立学校の会計年度任用職員の報酬等に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第137号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "公立学校職員の勤務時間、休暇等に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第138号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県立高等学校条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第139号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "企業庁企業職員の給与の種類及び基準に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第140号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "病院事業庁企業職員の給与の種類及び基準に関する条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第141号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "当せん金付証票の発売について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第142号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "工事請負契約の変更について（一般国道422号（下地工区）道路改良（下地トンネル（仮称））工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第143号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "工事請負契約の変更について（盲学校・聾学校建築工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第144号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "工事請負契約の変更について（盲学校・聾学校電気設備工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第145号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "工事請負契約の変更について（盲学校・聾学校機械設備工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第146号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "財産の取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第147号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "公立大学法人三重県立看護大学定款の一部変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第148号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "第３次三重県男女共同参画基本計画の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第149号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "みえ県民交流センターの指定管理者の指定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第150号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "訴えの提起（和解を含む。）について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第151号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "三重県消防、火薬、高圧ガス及び電気関係手数料条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第152号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県一般会計補正予算（第７号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261221-議案-第153号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "令和8年度三重県一般会計補正予算（第８号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-24-r08-20261221-議案-第154号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001290578.pdf",
+   "title": "教育委員会委員の選任につき同意を得るについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第10号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県立子ども心身発達医療センター事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第11号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県就農施設等資金貸付事業等特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第12号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県地方卸売市場事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第13号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県林業改善資金貸付事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第14号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県沿岸漁業改善資金貸付事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第15号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県中小企業者等支援資金貸付事業等特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第16号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県港湾整備事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第5号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県一般会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第6号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県県債管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第7号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度地方独立行政法人三重県立総合医療センター資金貸付特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第8号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県国民健康保険事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261119-認定-第9号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001286192.pdf",
+   "title": "令和7年度三重県母子及び父子並びに寡婦福祉資金貸付事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第11号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "ホルムズ海峡の安定化に向けたイラン周辺における紛争の停止に向けた取組を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第12号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "カーボンニュートラル実現に向けた自動車産業への支援の拡充等に関する意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第13号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "自動車関係諸税等の見直しを求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第14号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "子どもの貧困対策等を踏まえた就学及び修学支援に関する制度の拡充を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第15号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "教職員の欠員等を速やかに解消する施策の実行並びに教職員定数改善計画の策定及び実施並びに教育予算の拡充を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第16号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "学校における防災対策の充実を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第17号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "義務教育費国庫負担制度の充実を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第18号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "特定の有機フッ素化合物による水環境汚染の防止対策に係る法整備及び財政支援を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-意見書案-第19号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "難病医療費助成制度に係る臨床調査個人票等の取得に係る患者の自己負担軽減を求める意見書案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261016-認定-第1号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "令和7年度三重県水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261016-認定-第2号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "令和7年度三重県工業用水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261016-認定-第3号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "令和7年度三重県病院事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-24-r08-20261016-認定-第4号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "令和7年度三重県流域下水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第56号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "自動車関係諸税などの見直しに関する意見書の提出を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第57号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "カーボンニュートラル達成に向けた自動車産業への支援の拡充等に関することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第58号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "子どもの貧困対策の推進と就学・修学支援に関わる制度の拡充を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第59号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "教職員の欠員を速やかに解消する施策の実行および教職員定数改善計画の策定・実施と教育予算拡充を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第60号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "防災対策の充実を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第61号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "義務教育費国庫負担制度の充実を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第62号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "子どもの豊かな学びを保障するため、教職員の欠員の速やかな解消および教職員配置のさらなる充実を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第63号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "県独自の学級編制基準の改善によって、25人下限条件をなくし、真の30人学級実現を求めることについて",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-24-r08-20261016-請願-第64号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "先生増やして、ゆきとどいた教育を求めることについて",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第100号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "三重県環境影響評価条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第101号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "三重県景観づくり条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第102号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "工事請負契約について（三重県立国児学園寮舎棟ほか建築工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第103号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "工事請負契約について（近江島地区農村地域排水対策事業排水機製作据付工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第104号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "工事請負契約について（奈屋浦漁港県営水産生産基盤整備事業Ａ防波堤地盤改良工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第105号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "工事請負契約について（一級河川木津川河川改修（統合堰下部工）工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第106号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "工事請負契約の変更について（一般国道422号（下地工区）道路改良（下地トンネル（仮称））工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第107号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "工事請負契約の変更について（盲学校・聾学校建築工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第108号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "損害賠償の額の決定及び和解について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第109号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "公立大学法人三重県立看護大学第四期中期目標について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第110号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "地方独立行政法人三重県立総合医療センター第四期中期目標について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-24-r08-20261016-議案-第111号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "収用委員会委員の選任につき同意を得るについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第97号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "令和8年度三重県一般会計補正予算（第５号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第98号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "三重県カスタマーハラスメント防止条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20261016-議案-第99号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001280381.pdf",
+   "title": "三重県手数料条例の一部を改正する条例案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "〇"
+   }
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20260928-議案-第95号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001277412.pdf",
+   "title": "令和8年度三重県一般会計補正予算（第４号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-24-r08-20260928-議案-第96号",
+   "sessionLabel": "令和８年定例会",
+   "sourceUrl": "https://www.pref.mie.lg.jp/common/content/001277412.pdf",
+   "title": "令和8年度三重県病院事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
   {
    "date": "2026-06-30",
    "kind": "localVote",
