@@ -5,6 +5,8 @@ import { legendOf, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pd
 // 氏名の突き合わせは 8 県で共通（#636）。滋賀の PDF はフルネーム（縦書き 1 文字 1 アイテム）。
 import { localNameKey as nameKey, matchBySubsequence as matchName } from "../name-match.ts";
 
+import { matchShigaName } from "./roster.ts";
+
 export { nameKey, matchName };
 
 /**
@@ -158,7 +160,7 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
   const matchOf = new Map<string, ReturnType<typeof matchName>>();
   for (const { pdf, pdfUrl } of sources) {
     const resolved = pdf.members.map((m) => {
-      const hit = matchName(m.nameText, roster);
+      const hit = matchShigaName(m.nameText, roster);
       matchOf.set(`${m.nameText}\t${m.group}`, hit);
       return hit;
     });
