@@ -4,7 +4,7 @@ import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
 import { assemblyPath, bundledSessions } from "../lib/assemblies";
 import { billsBySession as bundledBillsBySession } from "../lib/bills";
-import { buildCoverage, type Coverage, type DietCoverage, formatLocalSessionRange, formatSessionRange, hasSessionGaps, type LinkedRecordCounts, type LocalCoverage, rosterlessSessions, rosterScope, sangiinUnlinkedVotes, type SangiinVoteLinkStats, type SessionRange, shugiinBillNameCoverage, type ShugiinBillNameStats, shugiinQuestionCoverage, speechCoverage, type UnmatchedSpeechStats, unmatchedSpeechCoverage } from "../lib/coverage";
+import { buildCoverage, countedSpeechSessions, type Coverage, type DietCoverage, formatLocalSessionRange, formatSessionRange, hasSessionGaps, type LinkedRecordCounts, type LocalCoverage, rosterlessSessions, rosterScope, sangiinUnlinkedVotes, type SangiinVoteLinkStats, type SessionRange, shugiinBillNameCoverage, type ShugiinBillNameStats, shugiinQuestionCoverage, speechCoverage, type UnmatchedSpeechStats, unmatchedSpeechCoverage } from "../lib/coverage";
 import type { BillSessionCount, MemberAssemblyCount } from "@seiji-kiroku/shared";
 import type { AssemblySession, LocalAssemblyMeta } from "../lib/data-contract";
 import { countMismatchSummary } from "../lib/count-mismatch";
@@ -305,6 +305,7 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
 function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unmatchedSpeeches: UnmatchedSpeechStats | null; linked: LinkedCounts }) {
   const scopes = speechCoverage(data.meta);
   const unmatched = unmatchedSpeechCoverage(unmatchedSpeeches);
+  const counted = countedSpeechSessions(data.meta);
   if (scopes.length === 0) return null;
   const { sangiin, shugiin } = linked;
   const committees = scopes.filter((c) => c.committees).map((c) => HOUSE_LABEL[c.house]);
@@ -357,7 +358,15 @@ function SpeechSection({ data, unmatchedSpeeches, linked }: { data: Dataset; unm
               ）
             </>
           )}
-          。会議録には残っており、
+          。
+          {counted && (
+            <>
+              直近の取り込みで取得した
+              {counted.map((x) => `${HOUSE_LABEL[x.house]}の第${x.sessions.join("・")}回`).join("と")}
+              の会議録を数えた件数です。ほかの回次の発言は数えていません（0 件という意味ではありません）。
+            </>
+          )}
+          会議録に役職の記載がある発言者（政府参考人など）の分は、この件数に入れていません。会議録には残っており、
           <ExternalLink href={scopes[0].url}>
             検索用API
           </ExternalLink>

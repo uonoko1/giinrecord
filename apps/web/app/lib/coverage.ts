@@ -35,6 +35,7 @@ export function formatSessionRange(range: SessionRange | null): string | null {
 }
 
 const SANGIIN_ROSTER_SOURCE = /^参議院 議員一覧（第(\d+)回）$/;
+const SANGIIN_BILL_SOURCE = /^参議院 議案情報（第(\d+)回）$/;
 const SHUGIIN_QUESTION_SOURCE = /^衆議院 質問答弁情報（第(\d+)回）$/;
 
 /** `meta.sources` の出典名から回次を読む（重複はそのまま）。回次は出典から数え、推定しない。 */
@@ -209,6 +210,20 @@ export interface UnmatchedSpeechStats {
 export function unmatchedSpeechCoverage(stats: UnmatchedSpeechStats | null | undefined): UnmatchedSpeechStats | null {
   if (!stats || stats.speeches === 0) return null;
   return stats;
+}
+
+/**
+ * `unmatched.json` の発言が、直近の取り込みで会議録を取得したどの回次のものか（#1060）。
+ * `packages/etl/src/cli.ts` の取得範囲と同じ: 参院は取得対象の回次のうち名簿が在るもの、衆院は最新回次だけ。
+ * 取得対象の回次は議案情報の出典に出る（`meta.sessions` は前回から引き継いだ回次も含む）。
+ */
+export function countedSpeechSessions(meta: DatasetMeta | undefined): { house: House; sessions: number[] }[] | null {
+  const fetched = new Set(sourceSessions(meta, SANGIIN_BILL_SOURCE));
+  if (!meta || fetched.size === 0) return null;
+  return [
+    { house: "sangiin" as const, sessions: rosterScope(meta).sangiinSessions.filter((s) => fetched.has(s)) },
+    { house: "shugiin" as const, sessions: [Math.max(...meta.sessions)] },
+  ].filter((x) => x.sessions.length > 0);
 }
 
 export interface ShugiinBillNameCoverage extends ShugiinBillNameStats {
