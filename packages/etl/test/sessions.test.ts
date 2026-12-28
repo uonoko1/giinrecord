@@ -797,7 +797,15 @@ describe("lostBillFields: 前回出力の議案が持っていた項目が消え
   test("項目が在った → 無くなった を、項目名つきで名指しする", () => {
     const before = [bill({ result: { shugiin: "閉会中審査" }, received: { shugiin: "2024-11-28" }, status: "衆議院で閉会中審査" })];
     const after = [bill({ status: "未了" })];
-    assert.deepEqual(lostBillFields(before, after), [{ id: "216-衆法-9", session: 216, fields: ["received", "result"] }]);
+    assert.deepEqual(lostBillFields(before, after), [{ id: "216-衆法-9", session: 216, fields: ["received"] }]);
+  });
+
+  test("#1284 「閉会中審査」が消えてよいのは、審議状況が閉会中審査でなくなったときだけ。議決の結果は消えたら鳴る", () => {
+    const lost = (result: Bill["result"], status?: string) => lostBillFields([bill({ result })], [bill(status ? { status } : {})]).flatMap((l) => l.fields);
+    assert.deepEqual(lost({ shugiin: "閉会中審査" }, "未了"), []);
+    assert.deepEqual(lost({ shugiin: "閉会中審査" }, "衆議院で閉会中審査"), ["result"]);
+    assert.deepEqual(lost({ shugiin: "閉会中審査" }), ["result"]);
+    assert.deepEqual(lost({ shugiin: "可決", sangiin: "閉会中審査" }, "未了"), ["result"]);
   });
 
   test("#1218 の実データの形（最新回次のページで 3 欄が空）をそのまま固定する", () => {
