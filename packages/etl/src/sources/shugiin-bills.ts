@@ -245,12 +245,15 @@ function keepsPrevious(key: string, value: unknown): boolean {
   return false;
 }
 
-/** 経過ページは審議が進むと内容が変わるので、ディスクキャッシュを使わない。 */
-export async function fetchShugiinBills(session: number): Promise<Bill[]> {
+/**
+ * 経過ページは審議が進むと内容が変わるので、ディスクキャッシュを使わない。
+ * `submittedThrough` を渡すと、提出回次がそれより後の議案の経過ページは取りに行かない。
+ */
+export async function fetchShugiinBills(session: number, submittedThrough = Infinity): Promise<Bill[]> {
   const listUrl = shugiinBillListUrl(session);
   const items = parseShugiinBillList(await fetchText(listUrl, "shift_jis", { noCache: true, session }), listUrl);
   const out: Bill[] = [];
-  for (const item of items) out.push(parseShugiinBill(await fetchText(item.href, "shift_jis", { noCache: true, session }), item.href, item));
+  for (const item of items.filter((i) => i.session <= submittedThrough)) out.push(parseShugiinBill(await fetchText(item.href, "shift_jis", { noCache: true, session }), item.href, item));
   return out;
 }
 
