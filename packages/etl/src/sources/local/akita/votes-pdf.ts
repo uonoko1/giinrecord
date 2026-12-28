@@ -32,6 +32,13 @@ export const UNKNOWN_LEGEND = "抽出不能";
 const VOTE_SYMBOLS = new Set([..."○×議欠棄除－"]);
 export const isVoteSymbol = (c: string): boolean => VOTE_SYMBOLS.has(c);
 
+/**
+ * 本文セルの `-`(U+002D)。凡例 A の `－`(U+FF0D)＝「議場に不在」を半角で打った本がある
+ * （`081218.pdf` の議案第180号・第181号。表決者数 39 ＝ 41 − 議長 − この 1 人）。
+ * `VOTE_SYMBOLS` には入れない: 議案名や数の欄の `-` まで票の候補になる。両隣が票のときだけ `voteRows` が拾う。
+ */
+const HALF_DASH = "-";
+
 /** 異体字セレクタ（SVS U+FE00–FE0F / IVS U+E0100–E01EF）。`name-match.ts` の `localNameKey` と同じ範囲 */
 const VARIATION_SELECTORS = /[︀-️\u{E0100}-\u{E01EF}]/gu;
 
@@ -259,9 +266,36 @@ export function voteRows(page: PageGeometry): VoteRow[] {
       else marks.push(...splitRowItem(it));
     }
     if (marks.length < 20) continue;
-    out.push({ cy: b.cy, h: b.h, marks: marks.sort((a, c) => a.cx - c.cx) });
+    const dashes = page.items.filter((i) => i.str.trim() === HALF_DASH && Math.abs(i.cy - b.cy) <= Math.max(b.h, 1) * 0.5);
+    out.push({ cy: b.cy, h: b.h, marks: withInnerDashes(marks.sort((a, c) => a.cx - c.cx), dashes) });
   }
   return out;
+}
+
+/** 隣り合う記号の間隔の中央値（＝列の幅）。`marks` は cx の昇順で 2 個以上 */
+const columnStep = (marks: readonly { cx: number }[]): number => {
+  const gaps = marks.slice(1).map((m, k) => m.cx - marks[k].cx).sort((a, b) => a - b);
+  return gaps[Math.floor(gaps.length / 2)];
+};
+/** この間隔までは隣の列（`voteRowCore` の docblock） */
+const NEIGHBOR = 1.9;
+
+/**
+ * 票の並びの内側にある `-` を記号に足す。左右どちらに辿っても隣の列づたいに票へ着くものだけを採る。
+ * 端の `-` は議員の列か左の数の欄か見分けられないので採らない（その行は `不明` に落ちる）。
+ */
+function withInnerDashes(marks: { cx: number; ch: string }[], dashes: readonly Item[]): { cx: number; ch: string }[] {
+  if (dashes.length === 0) return marks;
+  const reach = columnStep(marks) * NEIGHBOR;
+  const all = [...marks, ...dashes.map((d) => ({ cx: d.cx, ch: HALF_DASH }))].sort((a, b) => a.cx - b.cx);
+  const reachesVote = (from: number, dir: 1 | -1): boolean => {
+    for (let k = from; ; k += dir) {
+      const next = all[k + dir];
+      if (!next || Math.abs(next.cx - all[k].cx) > reach) return false;
+      if (next.ch !== HALF_DASH) return true;
+    }
+  };
+  return all.filter((m, k) => m.ch !== HALF_DASH || (reachesVote(k, -1) && reachesVote(k, 1)));
 }
 
 /**
@@ -278,12 +312,11 @@ export function voteRowCore(marks: readonly { cx: number; ch: string }[]): { cx:
   if (marks.length < 3) return [...marks];
   const xs = marks.map((m) => m.cx);
   const gaps = xs.slice(1).map((v, k) => v - xs[k]);
-  const sorted = [...gaps].sort((a, b) => a - b);
-  const step = sorted[Math.floor(sorted.length / 2)];
+  const step = columnStep(marks);
   if (!(step > 0)) return [...marks];
   let bestStart = 0, bestLen = 1, start = 0, len = 1;
   for (let k = 0; k < gaps.length; k++) {
-    if (gaps[k] <= step * 1.9) len++;
+    if (gaps[k] <= step * NEIGHBOR) len++;
     else { if (len > bestLen) { bestLen = len; bestStart = start; } start = k + 1; len = 1; }
   }
   if (len > bestLen) { bestLen = len; bestStart = start; }
@@ -549,8 +582,11 @@ export function splitRowItem(it: Item): { cx: number; ch: string }[] {
   return out;
 }
 
-/** セルの原文 → 凡例の意味。凡例に無ければ `抽出不能`（例外にしない＝読めた票は残す。#569） */
+/**
+ * セルの原文 → 凡例の意味。凡例に無ければ `抽出不能`（例外にしない＝読めた票は残す。#569）。
+ * `-` → `－` は秋田の中だけで寄せる（共有の表に足せない理由は `glyph-variants.ts`。宮城と同じ形）。
+ */
 export function legendOf(raw: string, votes: Record<string, string>): string {
   if (raw === UNKNOWN_CELL) return UNKNOWN_LEGEND;
-  return votes[legendKey(raw)] ?? UNKNOWN_LEGEND;
+  return votes[raw === HALF_DASH ? "－" : legendKey(raw)] ?? UNKNOWN_LEGEND;
 }
