@@ -1,9 +1,8 @@
 /**
- * URL-mode smoke (Issue #85): checks a *served* site (the nginx container behind
- * `docker compose up`) instead of the build directory. Pure functions only — scripts/smoke.ts
- * does the fetching. The expected header values are the ones the production server block
- * has always sent (deploy/nginx/site.conf); packages/etl/test/deploy-docker.test.ts pins the
- * same values against the nginx config, so a drift in either place fails CI.
+ * URL-mode smoke (Issue #85): checks the *served* site (the nginx container behind `docker compose up`),
+ * not the build directory. scripts/smoke.ts does the fetching. The expected headers are the ones
+ * deploy/nginx/site.conf sends; packages/etl/test/deploy-docker.test.ts pins the same values against the
+ * nginx config, so a drift in either place fails CI.
  */
 
 import { externalResourceUrls } from "./smoke";
@@ -16,30 +15,24 @@ export interface ServedResponse {
 }
 
 export interface UrlSmokeTargets {
-  /** site-relative page URLs that must return 200 */
+  /** must return 200 */
   pages: string[];
-  /**
-   * Real routes that are deliberately NOT pre-rendered (/compare, #104): no HTML file exists for them,
-   * so they are served from the SPA shell and must still return 200. Kept apart from `unknown`,
-   * which must return 404 (#325) — the two used to be the same case.
-   */
+  /** real routes with no pre-rendered HTML (#104); served from the SPA shell, must return 200 */
   spa: string[];
-  /** a path that is not a route at all; must return 404 (#325; it used to be 200 via the SPA fallback) */
+  /**
+   * not a route; must return 404 (#325). It used to be 200 via the SPA fallback (then the same case as
+   * `spa`), which let search engines index a page that does not exist.
+   */
   unknown: string | null;
   /**
-   * Issue #746: paths that exist as files in the build but must NOT be reachable as their own 200 URL
-   * (`internal` in deploy/nginx/site.conf) — the pre-rendered not-found page and every spelling that
-   * `try_files $uri $uri/index.html` can resolve to it. **They must return 404.**
-   *
-   * **This list used to be missing, and `pages` silently contained `/__not-found/`**: because the build
-   * really does write `__not-found/index.html`, the generic "every index.html must be 200" rule
-   * *asserted the bug*. Production served `/__not-found/` with 200 and the body
-   * 「ページが見つかりません」, and this smoke test called that a pass (measured 2026-09-13).
+   * Files the build writes but nginx marks `internal` (#746); must return 404.
+   * `pages` once contained `/__not-found/`, so the "every index.html is 200" sweep asserted the bug:
+   * production served it with 200 and 「ページが見つかりません」 and the smoke passed (measured 2026-09-13).
    */
   internal: string[];
   /** one hashed asset (null = none built) */
   asset: string | null;
-  /** one file under data/ (the archive zip today; null = none built) */
+  /** one file under data/ (null = none built) */
   data: string | null;
 }
 
@@ -61,34 +54,26 @@ export const EXPECTED_CACHE_CONTROL = {
 
 export const UNKNOWN_PATH = "/__smoke-no-such-page__/";
 
-/**
- * #104: /compare is query-driven and not pre-rendered. #325 made unknown paths 404, so this is exactly the
- * route a careless `=404` breaks; the smoke test fetches it on every run.
- */
+/** #104 / #325: the route a careless `try_files … =404` breaks, so every run fetches it. */
 export const SPA_ONLY_PATHS = ["/compare?m=m_1,m_2"];
 
 /**
- * Issue #610 / #746: the pre-rendered not-found page. The build writes it, so it turns up in the
- * `index.html` sweep — but nginx marks it `internal`, so **every spelling must answer 404.**
- * All three are listed because `try_files $uri $uri/index.html` resolves the first two to the third.
+ * #610 / #746: `try_files $uri $uri/index.html` resolves the first two spellings to the third, and nginx's
+ * `internal` rejects only external requests, so all three once answered 200 with the not-found body at a
+ * second, indexable URL — what #325 set out to prevent.
  */
 export const INTERNAL_ONLY_PATHS = ["/__not-found", "/__not-found/", "/__not-found/index.html"];
 
-/** build-relative files that must be dropped from the "every page is 200" sweep (they are `internal`) */
+/** the build really writes this file, so the page sweep must drop it or it pins the #746 hole */
 const INTERNAL_PAGE_FILES = new Set(["__not-found/index.html"]);
 
 /** `members/m_1/index.html` -> `/members/m_1/`; `index.html` -> `/` */
-function pageUrl(file: string): string {
-  const dir = file.replace(/index\.html$/, "");
-  return `/${dir}`;
-}
+const pageUrl = (file: string): string => `/${file.replace(/index\.html$/, "")}`;
 
 export function urlSmokeTargets(pageFiles: string[], otherFiles: string[]): UrlSmokeTargets {
-  const asset = otherFiles.find((f) => f.startsWith("assets/")) ?? null;
-  const data = otherFiles.find((f) => f.startsWith("data/")) ?? null;
+  const asset = otherFiles.find((f) => f.startsWith("assets/"));
+  const data = otherFiles.find((f) => f.startsWith("data/"));
   return {
-    // #746: `internal` なファイルを「200 であるべきページ」から外す。**外し忘れると穴を固定してしまう**
-    // ——`__not-found/index.html` はビルドが実際に書き出すので、この掃き出しに混ざっていた。
     pages: pageFiles.filter((f) => !INTERNAL_PAGE_FILES.has(f)).map(pageUrl),
     spa: [...SPA_ONLY_PATHS],
     unknown: UNKNOWN_PATH,
@@ -103,79 +88,55 @@ export interface ServedReport {
   failures: string[];
 }
 
-function expectHeader(url: string, r: ServedResponse, name: string, expected: string, failures: string[]): void {
-  const actual = r.headers[name];
-  if (actual === undefined) failures.push(`${url}: header ${name} missing (expected "${expected}")`);
-  else if (actual !== expected) failures.push(`${url}: header ${name} = "${actual}" (expected "${expected}")`);
+/** What one served URL must look like. Every URL also carries the security headers. */
+interface Expectation {
+  url: string;
+  status: 200 | 404;
+  /** appended to the expected status in the failure message */
+  statusNote?: string;
+  /** #168: served HTML must not load anything off-site (Google Fonts etc.) */
+  noExternalResources?: boolean;
+  cacheControl?: string;
 }
 
-function expectSecurityHeaders(url: string, r: ServedResponse, failures: string[]): void {
-  for (const [name, value] of Object.entries(EXPECTED_SECURITY_HEADERS)) expectHeader(url, r, name, value, failures);
+/**
+ * In checking order. `spa` precedes `unknown` because the SPA 200 is what a `=404` regresses.
+ * #482: /assets/ and /data/ once skipped the security headers ("location's add_header replaces the server
+ * level, by design") — that was a hole, not a design: production /assets/*.js had no CSP or nosniff.
+ * site.conf now repeats the headers per location; deploy/test/nginx-headers.test.sh checks the real server.
+ */
+function expectations(t: UrlSmokeTargets): Expectation[] {
+  return [
+    ...t.pages.map((url) => ({ url, status: 200 as const, noExternalResources: true })),
+    ...t.spa.map((url) => ({ url, status: 200 as const })),
+    ...t.internal.map((url) => ({ url, status: 404 as const, statusNote: " — internal, #746" })),
+    ...(t.unknown ? [{ url: t.unknown, status: 404 as const }] : []),
+    ...(t.asset ? [{ url: t.asset, status: 200 as const, cacheControl: EXPECTED_CACHE_CONTROL.assets }] : []),
+    ...(t.data ? [{ url: t.data, status: 200 as const, cacheControl: EXPECTED_CACHE_CONTROL.data }] : []),
+  ];
+}
+
+function headerFailure(url: string, r: ServedResponse, name: string, expected: string): string | undefined {
+  const actual = r.headers[name];
+  if (actual === undefined) return `${url}: header ${name} missing (expected "${expected}")`;
+  if (actual !== expected) return `${url}: header ${name} = "${actual}" (expected "${expected}")`;
+  return undefined;
+}
+
+function failuresOf(e: Expectation, r: ServedResponse): string[] {
+  const failures: (string | undefined)[] = [];
+  if (r.status !== e.status) failures.push(`${e.url}: status ${r.status} (expected ${e.status}${e.statusNote ?? ""})`);
+  for (const [name, value] of Object.entries(EXPECTED_SECURITY_HEADERS)) failures.push(headerFailure(e.url, r, name, value));
+  if (e.noExternalResources) for (const u of externalResourceUrls(r.body)) failures.push(`${e.url}: external resource ${u}`);
+  if (e.cacheControl) failures.push(headerFailure(e.url, r, "cache-control", e.cacheControl));
+  return failures.filter((f) => f !== undefined);
 }
 
 export function checkServed(got: Map<string, ServedResponse>, t: UrlSmokeTargets): ServedReport {
-  const failures: string[] = [];
-  let checked = 0;
-  const take = (url: string): ServedResponse | undefined => {
-    checked++;
-    const r = got.get(url);
-    if (!r) failures.push(`${url}: no response`);
-    return r;
-  };
-
-  for (const url of t.pages) {
-    const r = take(url);
-    if (!r) continue;
-    if (r.status !== 200) failures.push(`${url}: status ${r.status} (expected 200)`);
-    expectSecurityHeaders(url, r, failures);
-    // #168: the served HTML must not load anything off-site (Google Fonts etc.)
-    for (const u of externalResourceUrls(r.body)) failures.push(`${url}: external resource ${u}`);
-  }
-  // #104: not pre-rendered but a real route — 200 from the SPA shell. Checked before `unknown` because
-  // this is the regression a `try_files … =404` introduces.
-  for (const url of t.spa ?? []) {
-    const r = take(url);
-    if (!r) continue;
-    if (r.status !== 200) failures.push(`${url}: status ${r.status} (expected 200)`);
-    expectSecurityHeaders(url, r, failures);
-  }
-  // #746: the not-found page must not be reachable as its own 200 URL, in ANY spelling.
-  // `internal` in nginx only rejects *external* requests; `try_files $uri $uri/index.html` resolves
-  // /__not-found internally and used to answer 200 with the 「ページが見つかりません」 body — the same
-  // text served at a second, indexable URL, which is exactly what #325 set out to prevent.
-  for (const url of t.internal ?? []) {
-    const r = take(url);
-    if (!r) continue;
-    if (r.status !== 404) failures.push(`${url}: status ${r.status} (expected 404 — internal, #746)`);
-    expectSecurityHeaders(url, r, failures);
-  }
-  // #325: an unknown path must be 404, not 200 — a 200 makes search engines index a page that does not exist.
-  if (t.unknown) {
-    const r = take(t.unknown);
-    if (r) {
-      if (r.status !== 404) failures.push(`${t.unknown}: status ${r.status} (expected 404)`);
-      expectSecurityHeaders(t.unknown, r, failures);
-    }
-  }
-  if (t.asset) {
-    const r = take(t.asset);
-    if (r) {
-      if (r.status !== 200) failures.push(`${t.asset}: status ${r.status} (expected 200)`);
-      // #482: ここは以前「location の add_header が server 階層を置き換えるので Cache-Control しか
-      // 付かない。仕様なので見ない」としていたが、**それは仕様ではなく穴だった**——本番の
-      // /assets/*.js には CSP も nosniff も出ていなかった。site.conf 側で location ごとに
-      // ヘッダを複製して直したので、ここでも**必ず確かめる**（実機での確認は deploy/test/nginx-headers.test.sh）。
-      expectSecurityHeaders(t.asset, r, failures);
-      expectHeader(t.asset, r, "cache-control", EXPECTED_CACHE_CONTROL.assets, failures);
-    }
-  }
-  if (t.data) {
-    const r = take(t.data);
-    if (r) {
-      if (r.status !== 200) failures.push(`${t.data}: status ${r.status} (expected 200)`);
-      expectSecurityHeaders(t.data, r, failures);  // #482: /assets/ と同じ理由
-      expectHeader(t.data, r, "cache-control", EXPECTED_CACHE_CONTROL.data, failures);
-    }
-  }
-  return { checked, failures };
+  const all = expectations(t);
+  const failures = all.flatMap((e) => {
+    const r = got.get(e.url);
+    return r ? failuresOf(e, r) : [`${e.url}: no response`];
+  });
+  return { checked: all.length, failures };
 }
