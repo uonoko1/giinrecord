@@ -617,7 +617,10 @@ test("#556 値が実測から外れていない（短すぎる = 偽陽性 / 長
     // **それでも n はまだ薄い**（月次なので溜まるのが遅い。`districts` n=5 / `local-assemblies` n=7）。
     // **溜まったら測り直すこと**（`security.yml:issue-secrets` と同じ扱い）。
     "districts.yml:districts": 40,
-    "local-assemblies.yml:local-assemblies": 40,
+    // #1207: 40 → 65。上の表のあと議会が 11 に増え、2026-11-08 の run は取り込みだけで 491s かかった。
+    // 待ち合わせの途中で 40 分に達して cancelled になり、失敗 Issue も立たなかった。
+    // 65 分は、取り込みの上限（ETL_TOTAL_SEC）と待ち合わせが両方収まる値（下の #1179 の検査が関係を固定する）。
+    "local-assemblies.yml:local-assemblies": 65,
     // #646: 実測 171s（2026-09-08、本番の data/ 83 件を手元から通しで。1 ラウンド 83 秒 +
     // 再試行の待ち 60 秒 + 落ちた 3 件）。最悪（83 × 30s タイムアウト × 2 ラウンド ≒ 83 分）は切りたいので 20 分。
     "link-check.yml:link-check": 20,
@@ -712,8 +715,8 @@ test("#1179 データ PR の待ち合わせ（seq 1 N × sleep 秒）＋ 固定�
   /** 固定費の上限（秒）。上の表の max 185s の 2 倍強。**実測から取った定数で、assert していない** */
   const FIXED_COST_BUDGET_SEC = 400;
   const files = readdirSync(wfDir).filter((f) => f.endsWith(".yml") || f.endsWith(".yaml")).sort();
-  /** `{ "<file>:<job>": { loops, sleepSec, timeout } }`。**数はワークフローから読む**（定数を置かない） */
-  const found: Record<string, { loops: number; sleepSec: number; timeout: number | undefined }> = {};
+  /** `{ "<file>:<job>": { loops, sleepSec, etlSec, timeout } }`。**数はワークフローから読む**（定数を置かない） */
+  const found: Record<string, { loops: number; sleepSec: number; etlSec: number; timeout: number | undefined }> = {};
   for (const f of files) {
     // **コメントを落とさない生のテキストを読む**（`run:` の中で `#` を落とすと行が壊れる。
     // メモリの「YAML の # 落としは安全ではない」。ここは逐語の正規表現しか当てない）
@@ -724,7 +727,9 @@ test("#1179 データ PR の待ち合わせ（seq 1 N × sleep 秒）＋ 固定�
     assert.ok(slp, `${f}: 待ち合わせのループが在るのに sleep の行が読めない（この検査が空回りする）`);
     const jobs = jobsOf(f).filter((j) => j.kind === "runs-on");
     assert.equal(jobs.length, 1, `${f}: 待ち合わせを持つワークフローの job が 1 本でない（${jobs.length} 本）。どの job の予算か決められない`);
-    found[id(jobs[0])] = { loops: Number(loop[1]), sleepSec: Number(slp[1]), timeout: jobs[0].timeout };
+    // 取り込みに上限を宣言しているワークフロー（#1207）は、その上限も予算に入れる
+    const etlSec = Number(text.match(/^\s*ETL_TOTAL_SEC: (\d+)\s*$/m)?.[1] ?? 0);
+    found[id(jobs[0])] = { loops: Number(loop[1]), sleepSec: Number(slp[1]), etlSec, timeout: jobs[0].timeout };
   }
   // **母数を先に固定する**（#757 / #500: 入口を固定しないと、本体が痩せても誰も気づかない）。
   // **待ち合わせを持つワークフローを足したら、ここが落ちて「予算が足りるか」を考えることになる**
@@ -733,13 +738,14 @@ test("#1179 データ PR の待ち合わせ（seq 1 N × sleep 秒）＋ 固定�
     "etl.yml:etl",
     "local-assemblies.yml:local-assemblies",
   ], "データ PR の待ち合わせ（seq 1 N）を持つ job の集合が変わった。足したなら予算が足りるかを確かめること（#1179）");
-  const over: Record<string, { 待ち合わせ秒: number; 固定費: number; 必要: number; 予算: number }> = {};
+  assert.ok(found["local-assemblies.yml:local-assemblies"].etlSec > 0, "local-assemblies.yml: 取り込みの上限 ETL_TOTAL_SEC が読めない（#1207）");
+  const over: Record<string, { 待ち合わせ秒: number; 取り込み秒: number; 固定費: number; 必要: number; 予算: number }> = {};
   for (const [key, v] of Object.entries(found)) {
     assert.ok(v.timeout !== undefined, `${key}: timeout-minutes が無い（#556 の検査が先に落ちるはずだが、念のため）`);
     const waitSec = v.loops * v.sleepSec;
-    const need = waitSec + FIXED_COST_BUDGET_SEC;
+    const need = waitSec + v.etlSec + FIXED_COST_BUDGET_SEC;
     const budget = v.timeout * 60;
-    if (need > budget) over[key] = { 待ち合わせ秒: waitSec, 固定費: FIXED_COST_BUDGET_SEC, 必要: need, 予算: budget };
+    if (need > budget) over[key] = { 待ち合わせ秒: waitSec, 取り込み秒: v.etlSec, 固定費: FIXED_COST_BUDGET_SEC, 必要: need, 予算: budget };
   }
   assert.deepEqual(over, {}, "待ち合わせ（seq 1 N × sleep 秒）＋ 固定費が timeout-minutes を超えている。"
     + "**job が先に殺されるので `exit 1` に到達せず、GITHUB_STEP_SUMMARY の診断が残らない**（止まった理由が消える。#1179）。"
