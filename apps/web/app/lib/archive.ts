@@ -29,6 +29,7 @@ const FIXED_DOS_DATE = (0 << 9) | (1 << 5) | 1;
 const FIXED_DOS_TIME = 0;
 const METHOD_STORE = 0;
 const METHOD_DEFLATE = 8;
+/** also written as "version made by": MS-DOS, 2.0 */
 const VERSION_NEEDED = 20;
 /** general purpose flag bit 11: file names are UTF-8 */
 const FLAG_UTF8 = 0x0800;
@@ -49,6 +50,73 @@ function compareBytes(a: string, b: string): number {
   return Buffer.compare(Buffer.from(a, "utf8"), Buffer.from(b, "utf8"));
 }
 
+interface EncodedEntry {
+  name: Buffer;
+  method: number;
+  crc: number;
+  /** bytes as stored: deflated only when that is smaller */
+  body: Buffer;
+  size: number;
+}
+
+function encodeEntry(e: ZipEntry): EncodedEntry {
+  const deflated = deflateRawSync(e.data, { level: 9 });
+  const useDeflate = deflated.length < e.data.length;
+  const body = useDeflate ? deflated : e.data;
+  if (e.data.length > MAX_SIZE || body.length > MAX_SIZE) throw new Error(`archive: entry too large for ZIP: ${e.path}`);
+  return {
+    name: Buffer.from(e.path, "utf8"),
+    method: useDeflate ? METHOD_DEFLATE : METHOD_STORE,
+    crc: crc32(e.data),
+    body,
+    size: e.data.length,
+  };
+}
+
+/** The run of fields the local header (from byte 4) and the central header (from byte 6) share, in the same order. */
+function writeSharedFields(header: Buffer, at: number, entry: EncodedEntry): void {
+  header.writeUInt16LE(VERSION_NEEDED, at);
+  header.writeUInt16LE(FLAG_UTF8, at + 2);
+  header.writeUInt16LE(entry.method, at + 4);
+  header.writeUInt16LE(FIXED_DOS_TIME, at + 6);
+  header.writeUInt16LE(FIXED_DOS_DATE, at + 8);
+  header.writeUInt32LE(entry.crc, at + 10);
+  header.writeUInt32LE(entry.body.length, at + 14);
+  header.writeUInt32LE(entry.size, at + 18);
+  header.writeUInt16LE(entry.name.length, at + 22);
+}
+
+// Buffer.alloc zero-fills, so every field not written below (extra and comment lengths,
+// disk numbers, file attributes) is 0.
+
+function localHeader(entry: EncodedEntry): Buffer {
+  const header = Buffer.alloc(30 + entry.name.length);
+  header.writeUInt32LE(LOCAL_SIG, 0);
+  writeSharedFields(header, 4, entry);
+  entry.name.copy(header, 30);
+  return header;
+}
+
+function centralHeader(entry: EncodedEntry, localOffset: number): Buffer {
+  const header = Buffer.alloc(46 + entry.name.length);
+  header.writeUInt32LE(CENTRAL_SIG, 0);
+  header.writeUInt16LE(VERSION_NEEDED, 4);
+  writeSharedFields(header, 6, entry);
+  header.writeUInt32LE(localOffset, 42);
+  entry.name.copy(header, 46);
+  return header;
+}
+
+function endOfCentralDirectory(count: number, centralSize: number, centralOffset: number): Buffer {
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(EOCD_SIG, 0);
+  eocd.writeUInt16LE(count, 8);
+  eocd.writeUInt16LE(count, 10);
+  eocd.writeUInt32LE(centralSize, 12);
+  eocd.writeUInt32LE(centralOffset, 16);
+  return eocd;
+}
+
 /** Build a ZIP file in memory. Pure: same entries (in any order) → same bytes. */
 export function buildZip(entries: ZipEntry[]): Buffer {
   const sorted = [...entries].sort((a, b) => compareBytes(a.path, b.path));
@@ -63,66 +131,16 @@ export function buildZip(entries: ZipEntry[]): Buffer {
   const locals: Buffer[] = [];
   const centrals: Buffer[] = [];
   let offset = 0;
-  for (const e of sorted) {
-    const name = Buffer.from(e.path, "utf8");
-    const deflated = deflateRawSync(e.data, { level: 9 });
-    const useDeflate = deflated.length < e.data.length;
-    const method = useDeflate ? METHOD_DEFLATE : METHOD_STORE;
-    const body = useDeflate ? deflated : e.data;
-    if (e.data.length > MAX_SIZE || body.length > MAX_SIZE) throw new Error(`archive: entry too large for ZIP: ${e.path}`);
-    const crc = crc32(e.data);
-
-    const local = Buffer.alloc(30 + name.length);
-    local.writeUInt32LE(LOCAL_SIG, 0);
-    local.writeUInt16LE(VERSION_NEEDED, 4);
-    local.writeUInt16LE(FLAG_UTF8, 6);
-    local.writeUInt16LE(method, 8);
-    local.writeUInt16LE(FIXED_DOS_TIME, 10);
-    local.writeUInt16LE(FIXED_DOS_DATE, 12);
-    local.writeUInt32LE(crc, 14);
-    local.writeUInt32LE(body.length, 18);
-    local.writeUInt32LE(e.data.length, 22);
-    local.writeUInt16LE(name.length, 26);
-    local.writeUInt16LE(0, 28);
-    name.copy(local, 30);
-
-    const central = Buffer.alloc(46 + name.length);
-    central.writeUInt32LE(CENTRAL_SIG, 0);
-    central.writeUInt16LE(VERSION_NEEDED, 4); // version made by (MS-DOS, 2.0)
-    central.writeUInt16LE(VERSION_NEEDED, 6);
-    central.writeUInt16LE(FLAG_UTF8, 8);
-    central.writeUInt16LE(method, 10);
-    central.writeUInt16LE(FIXED_DOS_TIME, 12);
-    central.writeUInt16LE(FIXED_DOS_DATE, 14);
-    central.writeUInt32LE(crc, 16);
-    central.writeUInt32LE(body.length, 20);
-    central.writeUInt32LE(e.data.length, 24);
-    central.writeUInt16LE(name.length, 28);
-    central.writeUInt16LE(0, 30); // extra
-    central.writeUInt16LE(0, 32); // comment
-    central.writeUInt16LE(0, 34); // disk
-    central.writeUInt16LE(0, 36); // internal attrs
-    central.writeUInt32LE(0, 38); // external attrs
-    central.writeUInt32LE(offset, 42);
-    name.copy(central, 46);
-
-    locals.push(local, body);
-    centrals.push(central);
-    offset += local.length + body.length;
+  for (const entry of sorted.map(encodeEntry)) {
+    const local = localHeader(entry);
+    centrals.push(centralHeader(entry, offset));
+    locals.push(local, entry.body);
+    offset += local.length + entry.body.length;
   }
 
   const centralSize = centrals.reduce((n, b) => n + b.length, 0);
   if (offset + centralSize > MAX_SIZE) throw new Error("archive: total size exceeds ZIP limit; ZIP64 not supported");
-  const eocd = Buffer.alloc(22);
-  eocd.writeUInt32LE(EOCD_SIG, 0);
-  eocd.writeUInt16LE(0, 4);
-  eocd.writeUInt16LE(0, 6);
-  eocd.writeUInt16LE(sorted.length, 8);
-  eocd.writeUInt16LE(sorted.length, 10);
-  eocd.writeUInt32LE(centralSize, 12);
-  eocd.writeUInt32LE(offset, 16);
-  eocd.writeUInt16LE(0, 20);
-  return Buffer.concat([...locals, ...centrals, eocd]);
+  return Buffer.concat([...locals, ...centrals, endOfCentralDirectory(sorted.length, centralSize, offset)]);
 }
 
 export interface ZipDirectoryEntry {
