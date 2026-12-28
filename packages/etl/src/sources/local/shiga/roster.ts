@@ -1,5 +1,6 @@
 import { parse } from "node-html-parser";
 import type { LocalMember } from "@seiji-kiroku/shared";
+import { localNameKey, matchByExact, matchBySubsequence, type NameMatch } from "../name-match.ts";
 import { cleanText, resolveShigaUrl, SHIGA_ASSEMBLY, SHIGA_ROSTER_URL } from "./site.ts";
 
 /**
@@ -21,6 +22,35 @@ export interface Roster {
   members: LocalMember[];
   /** as-of（取得日。ページに掲載日が無い） */
   asOf: string;
+}
+
+/**
+ * 名簿が表記を変える前の氏名（プロフィール番号 `SrchID` → 旧表記）。#1535。
+ *
+ * PDF の票は当時の表記のままなので、名簿だけ見ると在職中の本人から過去の票が外れる。
+ * 根拠は議会の名簿そのもの: 同じ `SrchID`・同じふりがな・同じ選挙区のまま氏名だけがかなに変わった
+ * （2026-09-13 の名簿 `test/fixtures/shiga/giinlist.html` と 2026-12-28 の名簿の突き合わせ）。
+ * **読みが同じというだけの人を足さない。** 番号が同じ 2 枚の名簿で旧表記を確かめてから足す。
+ */
+const FORMER_NAMES: Readonly<Record<string, { name: string; kana: string }>> = {
+  "171": { name: "小川 泰江", kana: "おがわ やすえ" },
+  "174": { name: "佐口 佳恵", kana: "さぐち よしえ" },
+  "94": { name: "中沢 啓子", kana: "なかざわ けいこ" },
+};
+
+/**
+ * PDF の氏名 → 名簿の議員。名簿の氏名で 1 人も候補が無いときだけ、旧表記との完全一致で引く。
+ * 番号が別人に振り直されていたら寄せないよう、名簿のふりがなも一致することを求める。
+ */
+export function matchShigaName(nameText: string, roster: readonly LocalMember[]): NameMatch {
+  const now = matchBySubsequence(nameText, roster);
+  if (now.memberId !== "" || now.candidates.length > 0) return now;
+  const former = roster.flatMap((m) => {
+    const f = FORMER_NAMES[m.id.slice(`p_${SHIGA_ASSEMBLY.prefCode}_`.length)];
+    return f && localNameKey(f.kana) === localNameKey(m.kana) ? [{ id: m.id, name: f.name }] : [];
+  });
+  const hit = matchByExact(nameText, former);
+  return hit.memberId === "" ? now : hit;
 }
 
 /** 議員の行（1 人ぶんの td の中身）。`<br>` で区切られた項目を読む */
