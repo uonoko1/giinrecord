@@ -4,7 +4,7 @@ import type { Bill, BillSummary, Member, MemberDetail, MemberSpeeches, MemberSum
 import { sessionField, type CarriedEntry } from "./aggregate.ts";
 import { DEFAULT_SESSIONS } from "./dataset.ts";
 import { isDietMemberRow, readMemberIndex } from "./local-assemblies.ts";
-import { tenureVerified } from "./match-votes.ts";
+import { normalizeName, tenureVerified } from "./match-votes.ts";
 
 /**
  * 回次の扱い（#103）。targets は今回取得する回次（指定が無ければ DEFAULT_SESSIONS）、
@@ -42,6 +42,8 @@ export interface Carried {
   matchedVotes: Map<string, number>;
   /** data/bills/ の全議案。継続審議の議案は今回の回次の一覧にも載るので、全部を先に入れて取得分で上書きする。 */
   bills: Bill[];
+  /** 前回出力の国会議員の個票（回次で絞らない。lostMemberFields の基点）。 */
+  members: MemberDetail[];
   /** carried の回次の timeline 行のうち、ファイルから作り直せないもの。 */
   entries: CarriedEntry[];
   /** 回次の引けない行（#103 以前の speech / attendance）の数。cli が警告して取り直しを促す。 */
@@ -279,8 +281,8 @@ export function lostBillFields(previous: readonly Bill[], next: readonly Bill[])
     if (!now) continue; // 議案ごと消えた分はここの担当ではない（lostSessionEntries / by-session.json）
     const fields: string[] = [];
     for (const key of Object.keys(p) as (keyof Bill)[]) {
-      if (!billFieldPresent(p[key])) continue;      // 前回も「無い」なら消えていない
-      if (billFieldPresent(now[key])) continue;     // 今回も「在る」なら消えていない
+      if (!fieldPresent(p[key])) continue;      // 前回も「無い」なら消えていない
+      if (fieldPresent(now[key])) continue;     // 今回も「在る」なら消えていない
       fields.push(key);
     }
     if (fields.length) lost.push({ id: p.id, session: p.session, fields: fields.sort() });
@@ -289,7 +291,7 @@ export function lostBillFields(previous: readonly Bill[], next: readonly Bill[])
 }
 
 /**
- * 議案の項目が「在る」か。**`undefined` / 空文字 / 空配列 / 空オブジェクトは「無い」。**
+ * 議案・議員の項目が「在る」か。**`undefined` / 空文字 / 空配列 / 空オブジェクトは「無い」。**
  *
  * **`supporterNames: []` は「欄はあるが賛成者が居ない」という事実**で、
  * `shugiin-bills.ts` の `EMPTY_IS_RECORDED` はそれを事実として採る。
@@ -297,12 +299,50 @@ export function lostBillFields(previous: readonly Bill[], next: readonly Bill[])
  * （どちらも利用者には「賛成者の記録が無い」と出るので、区別して止める意味が無い）。
  * **逆向き（欄ごと無し → `[]`）も鳴らない。** 対称にしてある。
  */
-function billFieldPresent(v: unknown): boolean {
+function fieldPresent(v: unknown): boolean {
   if (v === undefined || v === null) return false;
   if (v === "") return false;
   if (Array.isArray(v)) return v.length > 0;
   if (typeof v === "object") return Object.keys(v).length > 0;
   return true;
+}
+
+/**
+ * 一次資料が記載をやめたと確認した「議員 id 項目」（#1283）。`lostMemberFields` はここに在る組だけ通す。
+ * - `m_025019 legalName`: 参院の名簿は「[ ]内は、通称名使用議員の本名」。第218回まで [ ] が在り、第219〜222回の名簿と
+ *   プロフィールには無い（2026-12-29 確認。https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7025019.htm ）。
+ */
+const CONFIRMED_WITHDRAWN: ReadonlySet<string> = new Set(["m_025019 legalName"]);
+
+type LostMemberFields = { id: string; name: string; fields: string[] };
+
+/**
+ * 前回出力の国会議員が持っていた項目が、同じ id の今回の出力で消えていないか（#1283。lostBillFields の議員版）。
+ * 会派・選挙区・任期満了・当選回数は最新の term（`terms[0]`）で見る。移籍や改選で値が変わるのは正しい変化なので落とさない。
+ * 議員ごと消えた分（衆院の名簿は「現在」だけなので辞職で消える）と timeline（lostTimelineEntries）は対象外。
+ */
+export function lostMemberFields(
+  previous: readonly Member[], next: readonly Member[], withdrawn: ReadonlySet<string> = CONFIRMED_WITHDRAWN,
+): LostMemberFields[] {
+  const after = new Map(next.map((m) => [m.id, m]));
+  return previous.flatMap((p) => {
+    const now = after.get(p.id);
+    if (!now) return [];
+    const present = presentMemberFields(now);
+    // 本名で活動するようになった人は [本名] の記載が無くなるのが正しい
+    if (p.legalName && normalizeName(now.name) === normalizeName(p.legalName)) present.add("legalName");
+    const fields = [...presentMemberFields(p)].filter((f) => !present.has(f) && !withdrawn.has(`${p.id} ${f}`)).sort();
+    return fields.length ? [{ id: p.id, name: p.name, fields }] : [];
+  }).sort((x, y) => cmp(x.id, y.id));
+}
+
+/** `timesElectedText` は当選回数の欄が数値だけなら省くのが正しい（shared の MemberTerm）ので数えない。 */
+function presentMemberFields(m: Member): Set<string> {
+  const present = (o: object) => Object.entries(o).filter(([, v]) => fieldPresent(v)).map(([k]) => k);
+  return new Set([
+    ...present(m).filter((k) => k !== "timeline"),
+    ...present(m.terms[0] ?? {}).filter((k) => k !== "timesElectedText").map((k) => `terms[0].${k}`),
+  ]);
 }
 
 /** 参院 議案情報の議案ページ。衆院の bill 行（経過ページ）は bills/ から作り直すので引き継がない。 */const SANGIIN_BILL_SOURCE = /^https:\/\/www\.sangiin\.go\.jp\/japanese\/joho1\/kousei\/gian\/\d+\/meisai\//;
@@ -336,10 +376,12 @@ export async function readCarried(dir: string, carried: readonly number[]): Prom
     bills.push(bill);
   }
 
+  const members: MemberDetail[] = [];
   const entries: CarriedEntry[] = [];
   let withoutSession = 0;
   for (const row of (await readMemberIndex(dir)).filter(isDietMemberRow)) {
     const { detail, speechFile } = await readMemberFiles(dir, row.id);
+    if (detail) members.push(detail);
     const timeline = detail?.timeline ?? [];
     const rows = speechFile ? [...withoutSpeeches(timeline), ...(speechFile.speeches ?? [])] : timeline;
     for (const entry of rows.filter(isCarriable)) {
@@ -348,7 +390,7 @@ export async function readCarried(dir: string, carried: readonly number[]): Prom
       else if (set.has(session)) entries.push({ memberId: row.id, entry: { ...entry, session } });
     }
   }
-  return { rollCalls, decisions, previousDecisions, matchedVotes, bills, entries, withoutSession };
+  return { rollCalls, decisions, previousDecisions, matchedVotes, bills, members, entries, withoutSession };
 }
 
 /**

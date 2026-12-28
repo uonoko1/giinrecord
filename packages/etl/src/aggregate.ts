@@ -50,6 +50,8 @@ export interface Roster { session: number; members: readonly Member[] }
 
 /**
  * 回次ごとの名簿をプロフィール ID で 1 人に統合する。氏名などの表記は最新回次に従う。
+ * 個票は項目ごとに畳まず最新の名簿で差し替える（#1283）: 参院の名簿の [ ] は「通称名使用議員の本名」なので、新しい名簿に
+ * 無いのは「もう通称使用ではない」という記載であり、古い本名を残すと誤りになる。前回出力から消えた項目は cli.ts の lostMemberFields が止める。
  * terms は隣接する回次で同じなら 1 つに畳み、新しい順。current は最新回次の名簿に載っているか（退任者も残す）。
  */
 export function mergeRosters(rosters: readonly Roster[]): Member[] {

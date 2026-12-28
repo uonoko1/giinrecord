@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Bill, Member, MemberDetail, RollCall, RollCallSummary, TimelineEntry } from "@seiji-kiroku/shared";
-import { planSessions, shugiinBillSessions, readCarried, decisionOfResult, lostBillFields, lostVoteMatches, lostTimelineEntries, lostSessionEntries, readSessionCounts, sessionCounts, sessionOfEntry, dropCarriedSpeeches, dropCarriedCommitteeRoles, carriedTenureVerified } from "../src/sessions.ts";
+import { planSessions, shugiinBillSessions, readCarried, decisionOfResult, lostBillFields, lostMemberFields, lostVoteMatches, lostTimelineEntries, lostSessionEntries, readSessionCounts, sessionCounts, sessionOfEntry, dropCarriedSpeeches, dropCarriedCommitteeRoles, carriedTenureVerified } from "../src/sessions.ts";
 import { sessionField, type CarriedEntry } from "../src/aggregate.ts";
 import { stableJson } from "../src/json.ts";
 
@@ -127,7 +127,7 @@ describe("readCarried: 前回出力（data/）から引き継ぐ回次の採決�
     const dir = await mkdtemp(join(tmpdir(), "carried-"));
     try {
       // previousDecisions（#1206）は回次で絞らない復元元。前回出力が無いので空。
-      assert.deepEqual(await readCarried(dir, [200]), { rollCalls: [], decisions: new Map(), previousDecisions: new Map(), matchedVotes: new Map(), bills: [], entries: [], withoutSession: 0 });
+      assert.deepEqual(await readCarried(dir, [200]), { rollCalls: [], decisions: new Map(), previousDecisions: new Map(), matchedVotes: new Map(), bills: [], members: [], entries: [], withoutSession: 0 });
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
@@ -847,5 +847,48 @@ describe("lostBillFields: 前回出力の議案が持っていた項目が消え
     ];
     const after = before.map((b) => bill({ id: b.id, session: b.session }));
     assert.deepEqual(lostBillFields(before, after).map((l) => l.id), ["215-衆法-1", "216-衆法-12", "216-衆法-9"]);
+  });
+});
+
+describe("lostMemberFields: 前回出力の議員が持っていた項目が消えていないか（#1283）", () => {
+  // 実物（第221回の名簿）: 宮出 千慧 [高森 千慧]
+  const term: Member["terms"][number] = { house: "sangiin", group: "参政党", district: "大阪", from: "", to: "2031-07-28", sessionFrom: 217, sessionTo: 221 };
+  const member = (over: Partial<Member> = {}): Member => ({
+    id: "m_025056", name: "宮出 千慧", legalName: "高森 千慧", kana: "みやで ちさと", house: "sangiin", current: true, terms: [term],
+    sourceUrl: "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giin.htm", ...over,
+  });
+
+  test("本名・ふりがな・任期満了・当選回数が消えたら項目名で名指しする", () => {
+    const before = member({ terms: [{ ...term, timesElected: 1 }] });
+    const after = member({ legalName: undefined, kana: "", terms: [{ ...term, to: undefined }] });
+    assert.deepEqual(lostMemberFields([before], [after]), [
+      { id: "m_025056", name: "宮出 千慧", fields: ["kana", "legalName", "terms[0].timesElected", "terms[0].to"] },
+    ]);
+  });
+
+  test("辞職・会派の移籍・本名での活動への切り替え・項目の追加では鳴らない", () => {
+    const moved = { ...term, group: "無所属", sessionFrom: 222, sessionTo: 222 };
+    for (const after of [member(), member({ current: false }), member({ terms: [moved, term] }), member({ name: "高森 千慧", legalName: undefined, kana: "たかもり ちさと" })]) {
+      assert.deepEqual(lostMemberFields([member()], [after]), []);
+    }
+    assert.deepEqual(lostMemberFields([member({ legalName: undefined })], [member()]), []);
+    // 本名とも違う氏名になって [本名] が消えたら、名簿の読み方が壊れた場合と区別できないので止める
+    assert.deepEqual(lostMemberFields([member()], [member({ name: "別 名", legalName: undefined })]).map((l) => l.fields), [["legalName"]]);
+  });
+
+  test("当選回数の欄が「1（参2）」から数値だけになるのは正しい変化", () => {
+    const before = member({ terms: [{ ...term, timesElected: 1, timesElectedText: "1（参2）" }] });
+    assert.deepEqual(lostMemberFields([before], [member({ terms: [{ ...term, timesElected: 2 }] })]), []);
+  });
+
+  test("議員ごと消えた分は対象外", () => {
+    assert.deepEqual(lostMemberFields([member()], []), []);
+  });
+
+  test("一次資料が記載をやめたと確認した組だけ通す（ほかの人・ほかの項目は止まる）", () => {
+    const before = member({ id: "m_025019" });
+    assert.deepEqual(lostMemberFields([before], [member({ id: "m_025019", legalName: undefined })]), []);
+    assert.deepEqual(lostMemberFields([before], [member({ id: "m_025019", legalName: undefined, kana: "" })]).map((l) => l.fields), [["kana"]]);
+    assert.deepEqual(lostMemberFields([before], [member({ id: "m_025019", legalName: undefined })], new Set()).map((l) => l.fields), [["legalName"]]);
   });
 });
