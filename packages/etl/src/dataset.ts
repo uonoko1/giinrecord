@@ -7,6 +7,7 @@ import { DIET_ASSEMBLY_IDS } from "./assemblies.ts";
 import { isDietMemberRow, kanaNameRatioExceeds, membersByAssembly, mergeAssemblies, mergeMemberIndex, readMemberIndex, validateLocalAssemblies } from "./local-assemblies.ts";
 export { membersByAssembly } from "./local-assemblies.ts";
 import { jsonKeyOrderViolations, stableJson } from "./json.ts";
+import { pastRoleViolations } from "./sources/kantei-past-cabinets.ts";
 import type { GroupMismatch } from "./match-votes.ts";
 import { readUnmatched, writeUnmatched, type UnmatchedRow } from "./unmatched.ts";
 import { toBillSummary } from "./sources/shugiin-bills.ts";
@@ -518,10 +519,11 @@ function timelineRowViolations(at: string, e: MemberDetail["timeline"][number], 
     if (!CABINET_SECTIONS.has(e.section)) v.push(`${at}: cabinetRole section must be one of ${[...CABINET_SECTIONS].join("/")}, got ${JSON.stringify(e.section)}`);
     if (e.role === "") v.push(`${at}: cabinetRole role must not be empty`);
     if (e.effectiveDateText === "") v.push(`${at}: cabinetRole effectiveDateText must not be empty (名簿の原文の日付表記)`);
+    v.push(...pastRoleViolations(e).map((why) => `${at}: ${why}`));
     const cab = CABINET_SOURCE.exec(e.sourceUrl);
-    if (!cab) v.push(`${at}: cabinetRole sourceUrl must be the 官邸の閣僚等名簿 (www.kantei.go.jp/jp/{代}/meibo/{index,fukudaijin,seimukan}.html), got ${e.sourceUrl}`);
+    if (!cab && !e.past) v.push(`${at}: cabinetRole sourceUrl must be the 官邸の閣僚等名簿 (www.kantei.go.jp/jp/{代}/meibo/{index,fukudaijin,seimukan}.html), got ${e.sourceUrl}`);
     // **代は URL にも値にも在る。食い違ったら、どちらかが別の内閣のものである。**
-    else if (Number(cab[1]) !== e.cabinet) v.push(`${at}: cabinetRole cabinet ${String(e.cabinet)} !== sourceUrl ${cab[1]} (${e.sourceUrl})`);
+    else if (cab && Number(cab[1]) !== e.cabinet) v.push(`${at}: cabinetRole cabinet ${String(e.cabinet)} !== sourceUrl ${cab[1]} (${e.sourceUrl})`);
     // **終了日を持たせない**（推定値を事実の行に混ぜない。#1141）
     for (const key of CABINET_FORBIDDEN_KEYS.filter((k) => k in e)) {
       v.push(`${at}: cabinetRole row must not have ${key} (「いつまで」は名簿に書かれていない。#1141 / #1152)`);

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdtemp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -125,6 +125,9 @@ async function etl(...runs: number[][]): Promise<{ bills: Record<string, Bill>; 
     await mkdir(join(data, rel, ".."), { recursive: true });
     await writeFile(join(data, rel), stableJson([]));
   }
+  // 歴代の内閣の役職（#1141）は cli.ts が読むだけのファイル。無ければ cli.ts は止まるので、実物を置く。
+  await mkdir(join(data, "cabinets"));
+  await copyFile(join(repo, "data/cabinets/history.json"), join(data, "cabinets/history.json"));
   const hook = await writeHook(work);
   let log = "";
   for (const sessions of runs) {
