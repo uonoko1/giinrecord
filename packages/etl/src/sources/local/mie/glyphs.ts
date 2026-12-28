@@ -15,7 +15,8 @@ export { CMAP_DIR, CMAP_PACKED };
  * CMap を渡さないと古い本のフォントで showText が空になり文字が黙って消える（`../pdf-cmap.ts`。#867）。
  */
 export async function readGlyphPages(bytes: Buffer, options: ReadGlyphOptions = {}): Promise<PageGeometry[]> {
-  const loadingTask = getDocument({ data: new Uint8Array(bytes), verbosity: 0, ...CMAP_OPTIONS });
+  // fontExtraProperties: フォントの ToUnicode を読むため（`undeclaredGlyphText`）
+  const loadingTask = getDocument({ data: new Uint8Array(bytes), verbosity: 0, fontExtraProperties: true, ...CMAP_OPTIONS });
   const doc = await loadingTask.promise;
   const out: PageGeometry[] = [];
   try {
@@ -32,7 +33,7 @@ export async function readGlyphPages(bytes: Buffer, options: ReadGlyphOptions = 
       if (page.rotate !== 0 && !options.allowRotated) {
         throw new Error(`page ${i}: rotated page (/Rotate ${page.rotate}): the text matrix can be un-rotated, but the group headings are laid out horizontally on these pages and readVerticalHeading would reverse them (#867 / #569)`);
       }
-      out.push(readGlyphPageOps(ops.fnArray, ops.argsArray, i, { ...options, pageRotate: page.rotate, pageWidth: view[2] - view[0] }));
+      out.push(readGlyphPageOps(ops.fnArray, ops.argsArray, i, { ...options, pageRotate: page.rotate, pageWidth: view[2] - view[0], fontOf: (name) => page.commonObjs.has(name) ? page.commonObjs.get(name) as GlyphFont : undefined }));
     }
   } finally {
     await loadingTask.destroy();
@@ -57,8 +58,37 @@ export interface ReadGlyphOptions {
   pageRotate?: number;
   /** `view` の幅。`pageRotate` が 0 でないときだけ使う（打ち消しは `y = W − x`）。 */
   pageWidth?: number;
+  /** フォント名（`setFont` の引数）→ フォント。無ければ pdfjs の `unicode` をそのまま使う */
+  fontOf?: (name: string) => GlyphFont | undefined;
   /** 回転したページから票を作ってよいか（既定 `false`）。打ち消しの計算を測るテストだけが渡す。 */
   allowRotated?: boolean;
+}
+
+/** pdfjs のフォントのうち使う欄（`fontExtraProperties` で渡る）。`_map` は PDF が宣言した ToUnicode（文字コード → 文字） */
+export interface GlyphFont {
+  type?: string;
+  toUnicode?: { _map?: Readonly<Record<number, string | undefined>> };
+}
+
+/**
+ * ＭＳ ゴシックのグリフ番号 → 字。PDF が ToUnicode を書き落とした字だけを補う（#1535）。
+ * 22184 は「辻」の 1 点しんにょう。県の別の PDF 27 本が同じフォントの同じ番号を `辻󠄀`（U+8FBB U+E0100）と宣言しており、
+ * 書き落としている `001277412.pdf` の埋め込みフォントの輪郭も `001263901.pdf`・`001280381.pdf` と一致する。
+ */
+const MS_GOTHIC_GLYPHS: Readonly<Record<number, string>> = { 22184: "辻\u{E0100}" };
+/** グリフ番号はフォントごとに違う。同じ PDF が宣言しているこの 3 字の番号が全部合うときだけ ＭＳ ゴシックとみなす */
+const MS_GOTHIC_ANCHORS: readonly (readonly [number, string])[] = [[3526, "内"], [6786, "新"], [4427, "団"]];
+
+/**
+ * ToUnicode に無いグリフの字。宣言されていれば undefined（pdfjs の `unicode` が正しい）。
+ * pdfjs は宣言の無いグリフに文字コードをそのまま Unicode として返すので、22184（0x56A8）が「嚨」という
+ * PDF のどこにも無い字になる。番号から字が分からなければ、読めない字として 〓 にする。
+ */
+function undeclaredGlyphText(font: GlyphFont | undefined, code: number | undefined): string | undefined {
+  const map = font?.toUnicode?._map;
+  if (!map || code === undefined || !font?.type?.startsWith("CIDFont") || map[code] !== undefined) return undefined;
+  const isMsGothic = MS_GOTHIC_ANCHORS.every(([c, text]) => map[c] === text);
+  return (isMsGothic ? MS_GOTHIC_GLYPHS[code] : undefined) ?? "〓";
 }
 
 const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];
@@ -117,7 +147,7 @@ const opName = (fn: number): string => Object.keys(OPS).find((k) => (OPS as Reco
  */
 const READABLE_TEXT_RENDERING_MODES: ReadonlySet<number> = new Set([0, 2]);
 
-type Glyph = number | { unicode?: string; width?: number } | null;
+type Glyph = number | { unicode?: string; width?: number; originalCharCode?: number } | null;
 
 /**
  * 1 ページぶんのオペレータ列を読む。配列 2 本で受けるのは、PDF を作らずに入れ子や行送りを直接テストするため。
@@ -130,7 +160,7 @@ type Glyph = number | { unicode?: string; width?: number } | null;
  * 止める判定は状態に溜めず、演算子を見た瞬間に行う（文字の無い区間だけ通る、を作らない）。
  */
 export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLike<unknown>, pageNo: number, options: ReadGlyphOptions = {}): PageGeometry {
-  const { splitGlyphs = false, pageRotate = 0, pageWidth = 0 } = options;
+  const { splitGlyphs = false, pageRotate = 0, pageWidth = 0, fontOf } = options;
   const items: Item[] = [];
   const display = pageRotationMatrix(pageRotate, pageWidth);
   // 三重の上下反転の本は罫線を少数の constructPath に畳んでいるので割る。佐賀では割ると字の輪郭を罫線と読むので、共通層の既定は false
@@ -139,6 +169,7 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
   let ctm: Matrix = display;
   const ctmStack: Matrix[] = [];
   let fontSize = 0;
+  let font: GlyphFont | undefined;
   let charSpacing = 0;
   let hScale = 1;
   // PDF 32000-1 9.3.5 の既定値。実データでは T* の前に必ず TD が来るので、test/local-glyphs-leading.test.ts だけが守っている
@@ -175,6 +206,7 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
         ctm = multiplyMatrix(ctm, args as ArrayLike<number>);
         break;
       case OPS.setFont:
+        font = fontOf?.(args[0] as string);
         fontSize = args[1] as number;
         break;
       case OPS.setCharSpacing:
@@ -274,7 +306,7 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
       if (!g || typeof g !== "object") continue;
       const w = ((g.width ?? 0) / 1000) * fontSize * hScale * sx;
       // 私用領域（外字）は読めない。原文に無い文字を作らない
-      const u = (g.unicode ?? "").replace(/[-]/g, "〓");
+      const u = (undeclaredGlyphText(font, g.originalCharCode) ?? g.unicode ?? "").replace(/[-]/g, "〓");
       if (u.trim() !== "") {
         // 字間は字の一部ではないので、グリフ 1 つの幅は w だけ（規格 PDF 32000-1 9.4.4 の「字送り = 幅 + 字間」）
         if (splitGlyphs) items.push({ str: u, x, y: ty, w, h, cx: x + w / 2, cy: ty + h / 2 });

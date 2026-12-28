@@ -67,7 +67,7 @@ export interface VotePdfRow {
   dateText: string;
   /** 出席者数・表決者数・賛成数・反対数（数として読めたときだけ） */
   counts?: { present: number; voting: number; yes: number; no: number };
-  /** 議決結果の原文（「可決」「否決」「不採択」「同意」） */
+  /** 議決結果の原文（「可決」「否決」「不採択」「同意」）。2 段に書かれた 2 つの結果は空白で区切る（「可決 不採択」） */
   result: string;
   /** members と同じ順。置けなかったセルは UNKNOWN_CELL */
   cells: string[];
@@ -388,6 +388,32 @@ function readMembers(page: PageGeometry, grid: Grid, page1: readonly VotePdfMemb
 const joinText = (chars: readonly Item[]): string =>
   squash([...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join(""));
 
+/**
+ * 議決結果の欄。1 つの採決に 2 つの結果が 2 段で書かれた行（議案は `可決`、請願は `不採択`）は空白で区切る。
+ * 空白を潰すと、原文に無い `可決不採択` という 1 語になる。
+ *
+ * 欄の幅で折り返しただけの行（`知事の裁決` / `案は適当と` / `認める`）は繋ぐ。上の行の残りに次の 1 文字が
+ * 入る余地があれば改行、無ければ折り返しと見る。
+ */
+export function readResultCell(chars: readonly Item[], x0: number, x1: number): string {
+  const lines: Item[][] = [];
+  for (const it of [...chars].sort((a, b) => b.y - a.y || a.x - b.x)) {
+    const line = lines[lines.length - 1];
+    if (line && Math.abs(line[0].y - it.y) < Math.max(line[0].h, 1) / 2) line.push(it);
+    else lines.push([it]);
+  }
+  let out = "";
+  lines.forEach((line, k) => {
+    if (k > 0) {
+      const above = lines[k - 1];
+      const used = Math.max(...above.map((i) => i.x + i.w)) - Math.min(...above.map((i) => i.x));
+      if (x1 - x0 - used >= Math.max(...line.map((i) => i.h))) out += " ";
+    }
+    out += joinText(line);
+  });
+  return out;
+}
+
 function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number): VotePdfRow[] {
   const rows: VotePdfRow[] = [];
   const voteLeft = grid.voteCols[0];
@@ -412,7 +438,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const leftText = (a: number, b: number) => joinText(leftItems.filter((i) => within(i.cx, a, b)));
     const title = dateIdx >= 1 ? leftText(lc[0], lc[dateIdx]) : leftText(lc[0], lc[Math.max(0, nLeft - 1)]);
     const dateText = dateIdx >= 0 ? leftText(lc[dateIdx], lc[dateIdx + 1]) : "";
-    const resultCell = leftText(lc[nLeft - 1], lc[nLeft]);
+    const resultCell = readResultCell(leftItems.filter((i) => within(i.cx, lc[nLeft - 1], lc[nLeft])), lc[nLeft - 1], lc[nLeft]);
     const result = resultCell !== "" ? resultCell : resultFromSymbolItems(inRow, grid);
     // 集計の 4 欄は 1 アイテムにまとまることがある（`"44 43 43"` ＋ `"0"`）。空白を潰すと数が繋がるので区切りを残す。
     const numsText = dateIdx >= 0
