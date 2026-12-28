@@ -2,12 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { LocalMember, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
 import { buildLocalAssembly, rollCallIndexOf, validateLocalAssemblies, writeLocalAssembly, MIYAGI_ASSEMBLY } from "../src/local-assemblies.ts";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { stableJson } from "../src/json.ts";
+import { DATA, LOCAL_PREFS, measuredRollCalls, publishedRollCalls } from "./published-data.ts";
+import type { LocalPref } from "./published-data.ts";
 
 /**
  * **`rollcalls/index.json` は採決の原本（`rollcalls/{sessionId}/{id}.json`）と食い違ってはいけない**（Issue #851）。
@@ -32,7 +33,6 @@ import { stableJson } from "../src/json.ts";
  * 同じループで原本も読んでいたのに、両者の中身を比べていなかった**（`id` / `assemblyId` だけ見ていた）。
  */
 
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const PDF = "https://www.pref.miyagi.jp/documents/62682/hyouketsu071217.pdf";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const walk = async (dir: string): Promise<string[]> => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(async (e) =>
@@ -62,7 +62,8 @@ test("#851 公表した rollcalls/index.json は、公表した採決の原本�
   // **母数はいつも出す**（「0 件」は「見た上での 0」でなければ意味が無い。#757）
   // **#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584 にしたので 1,369 → 3,036**
   // （動いたのは pref-24 / pref-36 / pref-39 だけ）
-  assert.equal(rows, 4_599, "**11 県で 4,599 行を突き合わせた**（2026-09-24 実測。#901 で 11 議会すべてを広げ終えた）");
+  assert.equal(rows, LOCAL_PREFS.reduce((n, p) => n + publishedRollCalls(p).length, 0), "公表した採決を全部突き合わせた");
+  assert.equal(LOCAL_PREFS.reduce((n, p) => n + measuredRollCalls(p).length, 0), 4_599, "**測った範囲は 11 県で 4,599 行**（2026-09-24 実測。過去の採決が消えたら減る）");
 });
 
 /**
@@ -82,7 +83,8 @@ test("#851 counts を持つ採決の数は index と原本で一致する（11 �
     const inIndex = index.filter((s) => s.counts !== undefined).length;
     const inFiles = rollCalls.filter((rc) => rc.counts !== undefined).length;
     assert.equal(inIndex, inFiles, `${p}: counts を持つ採決が index に ${inIndex} 本、原本に ${inFiles} 本`);
-    got[p] = inIndex;
+    const ids = new Set(measuredRollCalls(p as LocalPref).map((r) => r.id));
+    got[p] = index.filter((s) => s.counts !== undefined && ids.has(s.id)).length;
   }
   // **2026-09-20 実測**（`counts` の欄が無い県は 0。奈良・高知・徳島は PDF に人数欄が無い）。
   // **#901 で三重が 365 → 733**（三重は全行に `counts` があるので採決の本数と同じ）、

@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
+import type { LocalRollCall } from "@seiji-kiroku/shared";
+import { DATA, measuredMeta, measuredRollCalls, personOf, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-02/` に出したものを、出した後から読み直して数える**（Issue #750）。
@@ -15,36 +15,26 @@ import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
  * **PO が #761 のレビューで手元に走らせた検算をそのまま置いた**——
  * **人が 1 回走らせただけの数字は、次の会期で静かに変わる。**
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const DIR = join(DATA, "assemblies", "pref-02");
 
-const rollCalls = (): LocalRollCall[] => {
-  const out: LocalRollCall[] = [];
-  const walk = (d: string): void => {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (e.name !== "index.json" && e.name.endsWith(".json")) out.push(JSON.parse(readFileSync(p, "utf-8")) as LocalRollCall);
-    }
-  };
-  walk(join(DIR, "rollcalls"));
-  return out;
-};
+const PREF = "pref-02";
+/** 測った範囲の採決。全会期の検査は `published-invariants.test.ts` */
+const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
 
 test("#750 本番 pref-02: 採決・セル・不明セルの数（meta.json と実物が一致する）", { skip: !hasData }, () => {
-  const meta = JSON.parse(readFileSync(join(DIR, "meta.json"), "utf-8")) as LocalAssemblyMeta;
+  const meta = measuredMeta(PREF);
   const rcs = rollCalls();
   // **#901 で `--sessions` の既定を 2 → 14 にした**（2023年4月の一般選挙の後まで。`local-assemblies.ts`）。
   // **113 → 611 採決 / 5,111 → 29,015 セル。** **不明セルは広げても 0**（56 / 56 本が読める）
   assert.equal(meta.counts.rollcalls, 611);
-  assert.equal(meta.counts.members, 46);
+  assert.ok(rosterSizeIsPlausible(meta.counts.members, 46), `名簿の人数が大きく動いた（測ったとき 46 人、今 ${meta.counts.members} 人）`);
   assert.equal(meta.counts.cells, 29_015);
   assert.equal(meta.counts.unknownCells, 0, "**推定せず残した不明セルは 0**");
   assert.equal(meta.counts.unmatchedNames, 10);
   // **meta の数が、書いた実物と一致する**（meta だけを書き換えても落ちる）
-  assert.equal(rcs.length, meta.counts.rollcalls, "rollcalls/ の実ファイル数");
-  assert.equal(rcs.reduce((s, r) => s + r.votes.length, 0), meta.counts.cells, "票の実数");
+  assert.equal(publishedRollCalls(PREF).length, publishedMeta(PREF).counts.rollcalls, "rollcalls/ の実ファイル数（全会期）");
+  assert.equal(publishedRollCalls(PREF).reduce((s, r) => s + r.votes.length, 0), publishedMeta(PREF).counts.cells, "票の実数（全会期）");
 });
 
 /**
@@ -160,7 +150,7 @@ test("#750 本番 pref-02: unmatched 10 行の内訳（どちらが正しいか�
   // **票そのものは残っている**（`memberId` が空なだけ。「記録が出ない」にしていない）
   const votes = rollCalls().flatMap((r) => r.votes);
   assert.equal(votes.length, 29_015, "母数（#757）");
-  const orphan = votes.filter((v) => v.memberId === "");
+  const orphan = votes.filter((v) => wasUnmatched(PREF, v));
   assert.equal(orphan.length, 2_306, "7.95% の票が名簿に寄っていない（6 名ぶん）");
   assert.deepEqual(orphan.filter((v) => v.value.mapped === undefined), [], "寄らなくても票は読めている");
   // **寄らなかった票の氏名は、`unmatched.json` の 10 行に 1 つ残らず現れる**
@@ -177,7 +167,7 @@ test("#750 本番 pref-02: unmatched 10 行の内訳（どちらが正しいか�
  * **「書き忘れ」ではない**ことを、`sources` の本数と突き合わせて確かめる。
  */
 test("#750 本番 pref-02: 読めなかった一次資料は 0 本（出典は名簿 2 + index 1 + PDF 14）", { skip: !hasData }, () => {
-  const meta = JSON.parse(readFileSync(join(DIR, "meta.json"), "utf-8")) as LocalAssemblyMeta;
+  const meta = measuredMeta(PREF);
   // **#901 で 2 → 14 会期に広げても、読めなかった本は 1 本も無い**
   // （**index の 56 本すべてを `parseVotePdf` と `toLocalRollCalls` に掛けて 56 / 56 本が通る**。実測）
   assert.equal(meta.unreadableSources, undefined, "読めなかった本が無いので省略される");
@@ -191,7 +181,7 @@ test("#750 本番 pref-02: 読めなかった一次資料は 0 本（出典は�
   // 出るのは第300・301回（2019-11 / 2020-02）で、`--sessions 29` まで広げないと入らない。**
   // **`--sessions 14`（2023-05臨時 まで）はその手前で止まる**（一般選挙の境）
   assert.equal(meta.lossyNameMatches, undefined);
-  assert.equal(meta.rosterAsOf, "2026-05-25");
+  assert.ok(meta.rosterAsOf >= "2026-05-25", `名簿の日付が測ったときより戻っている（${meta.rosterAsOf}）`);
   // **最古の採決が `rosterAsOf` から 1 任期（1,461 日）の内側にいる**（#928）。
   // **実測 1,109 日**——**一般選挙の境で止めた結果であって、#928 が止めたのではない**
   // （**#928 が鳴るのは 19 会期目の 1,544 日で、境より 4 会期も後ろ**。`local-assemblies.ts`）
@@ -236,8 +226,9 @@ test("#901 本番 pref-02: unmatched 10 行とも候補 0 人（別人に寄る�
   const rcs = rollCalls();
   const byMember = new Map<string, Set<string>>();
   for (const r of rcs) for (const v of r.votes) {
-    if (v.memberId === "") continue;
-    byMember.set(v.memberId, (byMember.get(v.memberId) ?? new Set()).add(v.nameText.replace(/[\s　]/g, "")));
+    const id = personOf(PREF, v);
+    if (id === "") continue;
+    byMember.set(id, (byMember.get(id) ?? new Set()).add(v.nameText.replace(/[\s　]/g, "")));
   }
   assert.equal(byMember.size, 45, "票が寄った議員（名簿 46 人のうち `和田 寬司` だけ寄らない）");
   const multi = [...byMember].filter(([, names]) => names.size > 1).map(([id, names]) => `${id}: ${[...names].sort().join("/")}`);

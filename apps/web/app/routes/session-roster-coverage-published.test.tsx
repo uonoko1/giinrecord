@@ -62,30 +62,31 @@ describe("#951 本番データ: 会期ごとの名簿の写り方が画面に出
    * 「`11 議会 … N 会期` と書いた所すべての N が実測と一致する」を見るようにしたので、
    * 次に腐ったら落ちる。**
    */
-  it("本番の母数と印の件数を固定する（119 会期・最大 5・印 0 件）", async () => {
-    const metas = await realLocalMetas();
-    const local = metas.filter((m) => m.assemblyId.startsWith("pref-"));
-    const sums = local.map((m) => sessionRosterCoverageSummary(m)!);
-    expect({
-      assemblies: local.length,
-      sessions: sums.reduce((n, s) => n + s.sessions, 0),
-      maxSeatsChanged: sums.reduce((n, s) => Math.max(n, s.maxSeatsChanged), 0),
-      flagged: sums.reduce((n, s) => n + s.flagged.length, 0),
-    }).toEqual({ assemblies: 11, sessions: 119, maxSeatsChanged: 5, flagged: 0 });
-    // **線は今までに起きた最大（5）の外に在る**（内側に引けば今すぐ赤くなり、誰も見なくなる。#785）
-    // **実測から引く**（`4` を直書きすると、最大が 5 に動いた #973 のあとも緑のままだった。#1007）
-    const maxSeatsChanged = sums.reduce((n, s) => Math.max(n, s.maxSeatsChanged), 0);
-    expect(SEATS_CHANGED_FLAG).toBeGreaterThan(maxSeatsChanged);
+  it("本番の印は 0 件で、画面の集計は meta.json の値そのまま", async () => {
+    const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
+    expect(local.length).toBe(11);
+    for (const m of local) {
+      const s = sessionRosterCoverageSummary(m)!;
+      const seats = m.sessionRosterCoverage.map((r) => r.seatsChanged);
+      expect({ sessions: s.sessions, max: s.maxSeatsChanged, rosterSize: s.rosterSize }, m.assemblyId)
+        .toEqual({ sessions: m.sessions.length, max: Math.max(...seats), rosterSize: m.counts.members });
+    }
+    // 測ったとき（2026-09-25）の会期数より減っていたら、過去の会期が消えている
+    expect(local.reduce((n, m) => n + m.sessions.length, 0)).toBeGreaterThanOrEqual(119);
+    // **本丸**: 印の付く会期は 0 件（増えたら、名簿か氏名の寄せを疑う）
+    expect(local.flatMap((m) => sessionRosterCoverageSummary(m)!.flagged.map((r) => `${m.assemblyId} ${r.sessionId}: ${r.seatsChanged}`))).toEqual([]);
   });
 
-  it("/coverage に、本番の母数（119 会期）と「印の付いた会期は無い」が出る", async () => {
-    await renderCoverage(await realLocalMetas());
+  it("/coverage に、本番の母数（会期の数）と「印の付いた会期は無い」が出る", async () => {
+    const metas = await realLocalMetas();
+    const rows = metas.filter((m) => m.assemblyId.startsWith("pref-")).flatMap((m) => m.sessionRosterCoverage);
+    await renderCoverage(metas);
     const section = screen.getByRole("region", { name: SECTION });
     // **母数が出ていること**（#757。「0 件」は「見た上での 0」でなければ意味が無い）
-    expect(section).toHaveTextContent("119");
+    expect(section).toHaveTextContent(`いま数えたのは ${rows.length.toLocaleString("ja-JP")} 会期`);
     // **今までに起きた最大も出す**（「入れ替わりは無い」と読ませない）
-    expect(section).toHaveTextContent("5");
-    expect(within(section).getByTestId("coverage-session-roster-none")).toBeInTheDocument();
+    expect(section).toHaveTextContent(`入れ替わりがいちばん多い会期でも ${Math.max(...rows.map((r) => r.seatsChanged))} 人`);
+    expect(within(section).getByTestId("coverage-session-roster-none")).toHaveTextContent(`入れ替わりが ${SEATS_CHANGED_FLAG} 人以上の会期はありません`);
     // **推定を書いていない**（#569）——**「選挙」や「同一人物」と断定しない**
     expect(section).toHaveTextContent("誰と誰が入れ替わったかは書きません");
     expect(section).toHaveTextContent("選挙があったとも書きません");
@@ -117,8 +118,8 @@ describe("#951 本番データ: 会期ごとの名簿の写り方が画面に出
     expect(block).toHaveTextContent("2022-09");
     expect(block).toHaveTextContent("17");
     // **母数（この議会の会期数と名簿の人数）も一緒に出る**（#757）
-    expect(block).toHaveTextContent("5 会期");
-    expect(block).toHaveTextContent("40 人");
+    expect(block).toHaveTextContent(`この議会の ${nara!.sessionRosterCoverage.length + 1} 会期のうち`);
+    expect(block).toHaveTextContent(`名簿は ${nara!.counts.members} 人`);
     // **またいでいない議会のブロックは出ない**（**否定的対照**。全議会に出るなら何も言っていない）
     expect(within(section).queryByTestId("coverage-session-roster-pref-24")).toBeNull();
     expect(within(section).queryByTestId("coverage-session-roster-none")).toBeNull();

@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { LocalAssemblyMeta } from "@seiji-kiroku/shared";
 import { SEATS_CHANGED_FLAG, sessionRosterCoverageOf } from "../src/local-assemblies.ts";
+import { DATA, LOCAL_PREFS, MEASURED, measuredCoverage, publishedMeta } from "./published-data.ts";
+import type { LocalPref } from "./published-data.ts";
 
 /**
  * # **`seatsChanged` の線（10）と実測の距離を書いた所を、全部まとめて数え直す**（Issue #1007）
@@ -73,11 +74,14 @@ import { SEATS_CHANGED_FLAG, sessionRosterCoverageOf } from "../src/local-assemb
  */
 
 const REPO = fileURLToPath(new URL("../../../", import.meta.url));
-const DATA = join(REPO, "data");
 
 const read = (p: string) => readFile(join(REPO, p), "utf-8");
 
-/** **本番 `data/` の 11 県を数え直す**（**文章から読まない。数え直す**）。 */
+/**
+ * **本番 `data/` の 11 県を数え直す**（**文章から読まない。数え直す**）。
+ * 文章の数は「測った時点」の記録なので、測った範囲（`published-data.ts` の `MEASURED`）で数える。
+ * いま公表している全会期の印は、下のテストが別に見る。
+ */
 const measure = async () => {
   const dirs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true }))
     .filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
@@ -86,8 +90,7 @@ const measure = async () => {
   // **これが無いと `max = 5;` と定数に潰しても緑だった**（#1007 のレビュー。**自己参照**）。
   const hist = new Map<number, number>();
   for (const d of dirs) {
-    const meta = JSON.parse(await readFile(join(DATA, "assemblies", d, "meta.json"), "utf-8")) as LocalAssemblyMeta;
-    for (const c of meta.sessionRosterCoverage) {
+    for (const c of measuredCoverage(d as LocalPref)) {
       sessions++; rollcalls += c.rollcalls; votes += c.votes;
       hist.set(c.seatsChanged, (hist.get(c.seatsChanged) ?? 0) + 1);
       if (c.seatsChanged > max) max = c.seatsChanged;
@@ -181,14 +184,11 @@ const BOUNDARY_IN_OUT: Readonly<Record<string, { inAtBoundary: number; outAtBoun
 
 /** **境の会期を組み立てて、本番の `sessionRosterCoverageOf` に通す**（**式を書き写さない**）。 */
 const boundarySeatsChanged = async (pref: string): Promise<number> => {
-  const meta = JSON.parse(
-    await readFile(join(DATA, "assemblies", pref, "meta.json"), "utf-8"),
-  ) as LocalAssemblyMeta;
-  const oldest = meta.sessionRosterCoverage.at(-1)!;
+  const oldest = measuredCoverage(pref as LocalPref).at(-1)!;
   const b = BOUNDARY_IN_OUT[pref];
   const stays = oldest.rosterSeen - b.outAtBoundary;
   const gone = oldest.unmatchedNames + b.inAtBoundary;
-  const members = Array.from({ length: meta.counts.members }, (_, i) => ({ id: `m${i}` }));
+  const members = Array.from({ length: MEASURED[pref as LocalPref].members }, (_, i) => ({ id: `m${i}` }));
   const votes = [
     ...members.slice(0, stays).map((m) => ({ memberId: m.id, nameText: `在 ${m.id}` })),
     ...Array.from({ length: gone }, (_, k) => ({ memberId: "", nameText: `退 ${k}` })),
@@ -325,6 +325,9 @@ test("#1007 線と実測の距離を書いた 6 か所が、本番 data/ の実�
     "**印の件数は分布から数え直したものと一致する**");
   assert.equal([...m.hist.values()].reduce((a, b) => a + b, 0), m.sessions, "**分布の合計は会期数**（母数の検算）");
   assert.equal(m.flagged, 0, "**`seatsChanged >= 10` の会期は 0 件**（**この欄で最も重い主張**）");
+  // **いま公表している全会期でも 0 件**（文章の「0 件」は、会期が増えても名簿が変わっても成り立つと読まれる）
+  assert.deepEqual(LOCAL_PREFS.flatMap((p) => publishedMeta(p).sessionRosterCoverage
+    .filter((c) => c.seatsChanged >= SEATS_CHANGED_FLAG).map((c) => `${p} ${c.sessionId}: ${c.seatsChanged}`)), [], "全会期で印の付く会期");
   assert.equal(PLACES.length, 6, "見る所の数（母数。rg の 14 本のうち数字を書いている所）");
 
   // **数え直しの母数**（**検査した (所 × 数) の組の数。0 を緑にしない**。#757）
