@@ -511,7 +511,7 @@ describe("紐づけられなかった発言の件数（#370）", () => {
     /** `targets` の回次を取得した実行の meta。名簿と meta.sessions は、どの実行でも全回次ぶん載る */
     const ranWith = (targets: number[]): Dataset => ({
       ...withLocal,
-      meta: { ...dataset.meta, sessions: range(200, 221), sources: [...range(216, 221).map(giin), speechApi, ...targets.map(gian)] },
+      meta: { ...dataset.meta!, sessions: range(200, 221), sources: [...range(216, 221).map(giin), speechApi, ...targets.map(gian)] },
     });
     const show = (data: Dataset) => {
       const { unmount } = render(<MemoryRouter><CoveragePage data={data} unmatchedSpeeches={stats} /></MemoryRouter>);
