@@ -35,6 +35,12 @@ export interface SessionIndex {
 const YEAR_HEADING = /^(令和|平成)(\d+|元)年 定例会の概要$/;
 const SESSION_HEADING = /^(\d+)月 (定例会|臨時会)$/;
 
+const sessionIdOf = (year: number, month: number): string => `${year}-${String(month).padStart(2, "0")}`;
+
+/** 左ナビの前年の年ページの文言。令和2年の前年は「平成31年・令和元年」なので、この文言では見つからない（→ undefined） */
+const previousYearLabel = (year: number): string =>
+  year - 1 >= 2019 ? `令和${year - 1 - 2018}年 定例会の概要` : `平成${year - 1 - 1988}年 定例会の概要`;
+
 /**
  * 会期 index（今年のページ・年ページ）→ 年と会期（新しい順）。見出しの形が崩れていれば例外（別のページを黙って読まない）。
  * **`tally` を渡すと母数が入る**（#895）。**候補は `<figure>`**（会期はどれも figure に入っている）。
@@ -58,7 +64,7 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     if (links.length !== 1) throw new Error(`${baseUrl} ${heading}: expected exactly one 各議員の表決態度 link, got ${links.length}`);
     const month = Number(m[1]);
     if (month < 1 || month > 12) throw new Error(`${baseUrl} ${heading}: bad month`);
-    const sessionId = `${year}-${String(month).padStart(2, "0")}`;
+    const sessionId = sessionIdOf(year, month);
     if (sessions.some((s) => s.sessionId === sessionId)) throw new Error(`${baseUrl}: duplicate session ${sessionId}`);
     sessions.push({ sessionId, month, heading, url: resolveTokushimaUrl(links[0].getAttribute("href") ?? "", baseUrl) });
     tally?.take();
@@ -67,11 +73,18 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
   for (let i = 1; i < sessions.length; i++) {
     if (sessions[i - 1].month <= sessions[i].month) throw new Error(`${baseUrl}: sessions not in descending order at ${sessions[i].heading}`);
   }
-  // 前年の年ページ: 左ナビの「令和N年 定例会の概要」リンクのうち前年のもの（令和2年の前年は「平成31年・令和元年」なので見つからない → undefined）
-  const prevLabel = year - 1 >= 2019 ? `令和${year - 1 - 2018}年 定例会の概要` : `平成${year - 1 - 1988}年 定例会の概要`;
+  const prevLabel = previousYearLabel(year);
   const prev = root.querySelectorAll("a").find((a) => cleanText(a.text) === prevLabel);
   const previousYearUrl = prev ? resolveTokushimaUrl(prev.getAttribute("href") ?? "", baseUrl) : undefined;
   return previousYearUrl ? { yearLabel, year, sessions, previousYearUrl } : { yearLabel, year, sessions };
+}
+
+interface SessionPdf {
+  /** リンク文言の原文（「各議員の表決態度（7月3日採決）」） */
+  text: string;
+  month: number;
+  day: number;
+  url: string;
 }
 
 export interface SessionPage {
@@ -80,7 +93,7 @@ export interface SessionPage {
   year: number;
   month: number;
   /** 採決日ごとの表決 PDF（ページの並び順） */
-  pdfs: { text: string; month: number; day: number; url: string }[];
+  pdfs: SessionPdf[];
 }
 
 const H1 = /^(令和|平成)(\d+|元)年(\d+)月(定例会|臨時会)\s*各議員の表決態度/;
@@ -95,7 +108,7 @@ export function parseSessionPage(html: string, baseUrl: string): SessionPage {
   const year = warekiYear(m[1], m[2]);
   const month = Number(m[3]);
   const sessionLabel = `${m[1]}${m[2]}年${m[3]}月${m[4]}`;
-  const pdfs: SessionPage["pdfs"] = [];
+  const pdfs: SessionPdf[] = [];
   for (const a of root.querySelectorAll("a")) {
     const href = a.getAttribute("href") ?? "";
     if (!/\.pdf$/i.test(href.trim())) continue;
