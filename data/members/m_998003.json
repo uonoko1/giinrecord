@@ -1797,6 +1797,34 @@
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121914080X00120251118/0"
   },
   {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "環境大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "内閣府特命担当大臣（原子力防災）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
    "date": "2025-06-20",
    "groupValue": "賛成",
    "kind": "vote",
@@ -3291,6 +3319,34 @@
    "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/217/217-0219-v001.htm",
    "title": "日程第１　国家公務員等の任命に関する件「検査官（田中淳子君）」",
    "value": "賛成"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "環境大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "内閣府特命担当大臣（原子力防災）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
   }
  ]
 }

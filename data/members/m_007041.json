@@ -3285,6 +3285,84 @@
    "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/217/217-0219-v001.htm",
    "title": "日程第１　国家公務員等の任命に関する件「検査官（田中淳子君）」",
    "value": "賛成"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-10-01",
+   "effectiveDateText": "平成24年10月1日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第3次改造内閣"
+   },
+   "role": "環境大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-10-01",
+   "effectiveDateText": "平成24年10月1日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第3次改造内閣"
+   },
+   "role": "原発事故の収束及び再発防止担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-10-01",
+   "effectiveDateText": "平成24年10月1日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第3次改造内閣"
+   },
+   "role": "内閣府特命担当大臣〔原子力防災〕",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-06-04",
+   "effectiveDateText": "平成24年6月4日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第2次改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-01-13",
+   "effectiveDateText": "平成24年1月13日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第1次改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2011-09-02",
+   "effectiveDateText": "平成23年9月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
   }
  ]
 }

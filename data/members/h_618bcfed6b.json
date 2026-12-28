@@ -1406,6 +1406,20 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "農林水産大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
   }
  ]
 }
