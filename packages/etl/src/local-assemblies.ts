@@ -20,6 +20,7 @@ import { SHIMANE_ASSEMBLY } from "./sources/local/shimane/site.ts";
 import { runShimane } from "./sources/local/shimane/index.ts";
 import { KOCHI_ASSEMBLY } from "./sources/local/kochi/site.ts";
 import { runKochi } from "./sources/local/kochi/index.ts";
+import { DITTO } from "./sources/local/kochi/rollcalls.ts";
 import { SHIGA_ASSEMBLY } from "./sources/local/shiga/site.ts";
 import { runShiga } from "./sources/local/shiga/index.ts";
 import { AOMORI_ASSEMBLY } from "./sources/local/aomori/site.ts";
@@ -795,6 +796,8 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if (typeof rc.result !== "string") v.push(`${rel}: result required`);
       else if (rc.result === "" && rc.resultAbsent !== true) v.push(`${rel}: result required`);
       else if (rc.result !== "" && "resultAbsent" in rc) v.push(`${rel}: resultAbsent is only for an empty result (result is ${JSON.stringify(rc.result)})`);
+      // 「〃」だけでは読む人に分からない。継いだか、継げないと分かったうえで残したかを resultRaw が示す（#1609）
+      if (DITTO.test(rc.result) ? rc.resultRaw !== rc.result : "resultRaw" in rc && !DITTO.test(String(rc.resultRaw))) v.push(`${rel}: resultRaw must hold the ditto mark of the source (result ${JSON.stringify(rc.result)}, resultRaw ${JSON.stringify(rc.resultRaw)})`);
       if ("resultAbsent" in rc && rc.resultAbsent !== true) v.push(`${rel}: resultAbsent must be true when present`);
       // counts はその欄がある PDF（宮城・鳥取・島根）だけ。あれば yes / no は数値、present（宮城）・voting（宮城・鳥取）は公表する議会だけ
       if (rc.counts !== undefined && ([rc.counts.yes, rc.counts.no].some((n) => typeof n !== "number") || ("present" in rc.counts && typeof rc.counts.present !== "number") || ("voting" in rc.counts && typeof rc.counts.voting !== "number"))) v.push(`${rel}: counts.yes / no must be numbers (counts, present and voting optional)`);

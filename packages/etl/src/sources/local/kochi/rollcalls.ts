@@ -11,7 +11,7 @@ export { nameKey, matchName };
 
 /**
  * 高知県議会の表決 PDF の行 → LocalRollCall（Issue #220）。
- * - 議決年月日の「〃」は「上の行と同じ」なので日付は上の行から継ぐ。原文は VotePdfRow.dateText に「〃」のまま残る。
+ * - 議決年月日・議決結果の「〃」は「上の行と同じ」なので上の行から継ぐ。議決結果は原文の「〃」を resultRaw に残す（#1609）。
  * - 表決方法・人数の欄は LocalRollCall に無いので method は書かない（推定しない）。
  * - mapped は凡例の文言が MAPPED と完全一致するときだけ（docs/DATA_CONTRACT.md）。
  */
@@ -53,7 +53,15 @@ export interface PdfSource {
 
 /** 議決年月日の原文（「R8.7.10」。R は令和） */
 const DATE = /^R([0-9]+)\.([0-9]+)\.([0-9]+)$/;
-const DITTO = /^[〃″”]$/;
+/** 「上の行と同じ」の記号 */
+export const DITTO = /^[〃″”]$/;
+
+/**
+ * 件名の「同意議案」と、議決結果の「同意」は必ず対になる（16 会期 756 行のうち、原文に結果が書かれた 121 行すべて）。
+ * 対にならない「〃」は県の PDF の書き落としなので継がない。令和6年12月の第41号・第42号がそれで、
+ * PDF は「原案可決」の続きに「〃」と書き、県の HTML は「同意」と書いている。どちらにも寄せない（#1609）。
+ */
+const fitsTitle = (result: string, title: string): boolean => (result === "同意") === title.includes("同意議案");
 
 export function parseDateText(text: string): string | undefined {
   const m = text.normalize("NFKC").replace(/[\s　]/g, "").match(DATE);
@@ -73,6 +81,7 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
       if (resolved[i].memberId === "" && resolved[i].candidates.length > 0) candidates.set(nameGroupKey(m.nameText, m.group), resolved[i].candidates);
     });
     let date: string | undefined;
+    let above: string | undefined;
     for (const row of pdf.rows) {
       if (DITTO.test(row.dateText)) {
         if (!date) throw new Error(`${pdfUrl}: ${row.number}: 議決年月日が「${row.dateText}」だが上の行が無い`);
@@ -81,6 +90,9 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
         if (!parsed) throw new Error(`${pdfUrl}: ${row.number}: 議決年月日 "${row.dateText}" が読めない`);
         date = parsed;
       }
+      const ditto = DITTO.test(row.result);
+      if (!ditto) above = row.result;
+      if (above === undefined) throw new Error(`${pdfUrl}: ${row.number}: 議決結果が「${row.result}」だが上の行が無い`);
       if (/[\s/\\]/.test(row.kind + row.number)) throw new Error(`${pdfUrl}: kind/number "${row.kind} ${row.number}" cannot be used in an id`);
       const id = `${KOCHI_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.kind}-${row.number}`;
       const votes: LocalRollCall["votes"] = row.cells.map((raw, i) => {
@@ -97,7 +109,8 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
         kind: row.kind,
         number: row.number,
         title: row.title,
-        result: row.result,
+        result: fitsTitle(above, row.title) ? above : row.result,
+        ...(ditto ? { resultRaw: row.result } : {}),
         votes,
         page: row.page,
         sourceUrl: pdfUrl,
