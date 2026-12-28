@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-24",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2026-12",
   "label": "令和８年12月定例会",
   "rollcalls": 72,
@@ -9,7 +9,7 @@
  },
  {
   "date": "2026-10-20",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2026-09",
   "label": "令和８年９月定例会",
   "rollcalls": 23,
@@ -17,7 +17,7 @@
  },
  {
   "date": "2026-07-10",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2026-06",
   "label": "令和８年６月定例会",
   "rollcalls": 23,
@@ -25,7 +25,7 @@
  },
  {
   "date": "2026-03-24",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2026-02",
   "label": "令和８年２月定例会",
   "rollcalls": 81,
@@ -33,7 +33,7 @@
  },
  {
   "date": "2025-12-19",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2025-12",
   "label": "令和７年12月定例会",
   "rollcalls": 75,
@@ -41,7 +41,7 @@
  },
  {
   "date": "2025-10-14",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2025-09",
   "label": "令和７年９月定例会",
   "rollcalls": 18,
@@ -49,10 +49,82 @@
  },
  {
   "date": "2025-06-27",
-  "fetchedAt": "2026-12-28T16:08:12.075Z",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
   "id": "2025-06",
   "label": "令和７年６月定例会",
   "rollcalls": 24,
   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00141109/0706.pdf"
+ },
+ {
+  "date": "2025-03-24",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2025-02",
+  "label": "令和７年２月定例会",
+  "rollcalls": 83,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf"
+ },
+ {
+  "date": "2024-12-20",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2024-12",
+  "label": "令和６年12月定例会",
+  "rollcalls": 77,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf"
+ },
+ {
+  "date": "2024-10-11",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2024-09",
+  "label": "令和６年９月定例会",
+  "rollcalls": 35,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf"
+ },
+ {
+  "date": "2024-07-05",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2024-06",
+  "label": "令和６年６月定例会",
+  "rollcalls": 27,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf"
+ },
+ {
+  "date": "2024-03-21",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2024-02",
+  "label": "令和６年２月定例会",
+  "rollcalls": 94,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf"
+ },
+ {
+  "date": "2023-12-27",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2023-12",
+  "label": "令和５年12月定例会",
+  "rollcalls": 73,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf"
+ },
+ {
+  "date": "2023-10-13",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2023-09",
+  "label": "令和５年９月定例会",
+  "rollcalls": 18,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf"
+ },
+ {
+  "date": "2023-07-06",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2023-06",
+  "label": "令和５年６月定例会",
+  "rollcalls": 28,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf"
+ },
+ {
+  "date": "2023-05-11",
+  "fetchedAt": "2026-12-28T16:57:37.248Z",
+  "id": "2023-05-rinji",
+  "label": "令和５年５月臨時会",
+  "rollcalls": 5,
+  "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf"
  }
 ]

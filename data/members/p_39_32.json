@@ -2,7 +2,7 @@
  "asOf": "2026-07-30",
  "assemblyId": "pref-39",
  "counts": {
-  "rollcalls": 316
+  "rollcalls": 756
  },
  "current": true,
  "district": "高知市",
@@ -4438,6 +4438,6166 @@
    "sessionLabel": "令和７年６月定例会",
    "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00141109/0706.pdf",
    "title": "日本学術会議の独立性と自主性を保障することを求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2025-02-20250324-提出議員-議発第7号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "選択的夫婦別姓制度の法制化に向けた議論の促進を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "承認",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-報第1号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県が当事者である訴えの提起の専決処分報告",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第10号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県災害救助基金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第11号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県母子父子寡婦福祉資金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第12号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県中小企業近代化資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第13号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県流通団地及び工業団地造成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第14号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県農業改良資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第15号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県県営林事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第16号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県林業・木材産業改善資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第17号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県沿岸漁業改善資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第18号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県港湾整備事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第19号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県高等学校等奨学金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第1号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県一般会計予算",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第20号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県流域下水道事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第21号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県電気事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第22号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県工業用水道事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第23号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県病院事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第24号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第25号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県収入証紙等管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第26号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県旅費集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第27号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県用品等調達特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第28号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県会計事務集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第29号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県県債管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第2号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県収入証紙等管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第30号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県土地取得事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第31号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県国民健康保険事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第32号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県災害救助基金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第33号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県中小企業近代化資金助成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第34号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県流通団地及び工業団地造成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第35号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県県営林事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第36号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県沿岸漁業改善資金助成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第37号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県港湾整備事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第38号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県高等学校等奨学金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第39号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県流域下水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第3号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県給与等集中管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第40号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和６年度高知県病院事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第41号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県一時保護施設の設備及び運営に関する基準を定める条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第42号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "こうちグローバル人材育成基金条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第43号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県職員等こころざし特例基金条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第44号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "職員の旅費に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第45号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "職員の育児休業等に関する条例及び高知県獣医師修学資金貸与条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第46号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "職員の勤務時間、休日及び休暇に関する条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第47号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "職員の退職手当に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第48号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県住民基本台帳法施行条例及び高知県行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用並びに特定個人情報の利用及び提供並びに個人番号カードの利用に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第49号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県軽費老人ホーム等の設備及び運営に関する基準を定める条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第4号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県旅費集中管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第50号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県立県民文化ホールの設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第51号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県の事務処理の特例に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第52号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県立県民体育館の設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第53号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県浄化槽保守点検業者の登録に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第54号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県宅地建物取引業法関係手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第55号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県建築士法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第56号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県建築基準法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第57号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第58号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "職員の給与に関する条例等の一部を改正する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第59号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県認定こども園条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第5号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県用品等調達特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第60号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県立香北青少年の家の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第61号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "権利の放棄に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第62号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "県有財産（教学機器）の取得に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第63号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "県が行う土地改良事業に対する市町村の負担の一部変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第64号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "県が行う土地改良事業に対する市町村の負担の一部変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第65号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "包括外部監査契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第66号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "日高特別支援学校寄宿舎改築建築主体工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第67号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "国道441号防災・安全交付金（口屋内トンネル（Ⅱ））工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第68号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "和食ダム本体建設工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第69号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "県道の路線の認定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第6号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県会計事務集中管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第70号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県副知事の選任についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第71号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県教育委員会の教育長の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第72号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知海区漁業調整委員会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第73号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県収用委員会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第74号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県収用委員会の予備委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第75号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "高知県監査委員の選任についての同意議案（土森議員）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第7号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県県債管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第8号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県土地取得事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-知事提出議案-第9号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "令和７年度高知県国民健康保険事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2025-02-20250324-議員提出議案-議発第1号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "公立医療機関等の厳しい経営状況に対する支援策を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-議員提出議案-議発第2号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "性犯罪の再犯防止の取組への支援の強化を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-議員提出議案-議発第3号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "米の価格高騰対策と安定供給の仕組みづくりを一体で進めることを求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2025-02-20250324-議員提出議案-議発第4号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "持続可能な学校の実現を目指す意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-議員提出議案-議発第5号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "適格請求書等保存方式（インボイス制度）の廃止等を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2025-02-20250324-議員提出議案-議発第6号",
+   "sessionLabel": "令和７年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf",
+   "title": "選択的夫婦別姓の早期導入を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第10号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第11号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県工業用水道条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第12号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県警察の設置及び定員に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第13号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県警察手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第14号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和７年度当せん金付証票の発売総額に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第15号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立交通安全こどもセンターの指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第16号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立県民体育館、高知県立武道館及び高知県立弓道場の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第17号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立森林研修センター情報交流館の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第18号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立甫喜ヶ峰森林公園の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第19号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立室戸広域公園の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第1号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第20号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立土佐西南大規模公園（大方地区・佐賀地区）の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第21号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立土佐西南大規模公園（中村地区）の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第22号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知港係留施設等の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第23号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県立高知青少年の家及び高知県立青少年体育館の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第24号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県道路照明灯一括ＬＥＤ化委託業務契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第25号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "国道494号社会資本整備総合交付金（野瀧トンネル）工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第26号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "和食ダム本体建設工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第27号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県議会議員の議員報酬、費用弁償及び期末手当に関する条例及び知事等の給与、旅費等に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第28号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "職員の給与に関する条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第29号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第2号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県港湾整備事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第30号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県給与等集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第31号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県会計事務集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第32号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県国民健康保険事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第33号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県農業改良資金助成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第34号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県県営林事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第35号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県港湾整備事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第36号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県高等学校等奨学金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第37号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県流域下水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第38号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県電気事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第39号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県工業用水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第3号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県電気事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第40号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和６年度高知県病院事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第41号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県教育委員会の委員の任命についての同意議案（町田氏）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第42号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県公安委員会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第4号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県における言語としての手話の普及等の推進に関する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第5号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "刑法等の一部を改正する法律の施行に伴う関係条例の整理等に関する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第6号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "職員の旅費に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第7号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県手数料徴収条例の一部を改正する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第8号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県保護施設の設備及び運営に関する基準を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-知事提出議案-第9号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県旅券法関係手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-39-2024-12-20241220-請願-請第2-1号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "すべての子どもにゆきとどいた教育をすすめるための請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-請願-請第2-2号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "すべての子どもにゆきとどいた教育をすすめるための請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-請願-請第3-1号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "教育費負担の公私間格差をなくし、子どもたちにゆきとどいた教育を求める私学助成の請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-請願-請第3-2号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "教育費負担の公私間格差をなくし、子どもたちにゆきとどいた教育を求める私学助成の請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-請願-請第4号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "「特定利用港湾」指定同意の撤回を高知県に求める請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-12-20241220-議員提出議案-議発第1号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高知県議会の保有する個人情報の保護に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-議員提出議案-議発第2号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "邦人保護のため中国における万全の措置を取るように求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-議員提出議案-議発第3号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "脳脊髄液漏出症患者救済に関する意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241220-議員提出議案-議発第4号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "森林吸収源対策及び林業・木材産業の活性化対策の推進を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-20",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2024-12-20241220-議員提出議案-議発第5号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "高額療養費制度の自己負担限度額の引上げに反対する意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-39-2024-12-20241206-提出議案知事-372報第22号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県工業用水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-提出議案知事-372報第23号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県病院事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第10号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県災害救助基金特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第11号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県母子父子寡婦福祉資金特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第12号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県中小企業近代化資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第13号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県流通団地及び工業団地造成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第14号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県農業改良資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第15号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県県営林事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第16号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県林業・木材産業改善資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第17号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県沿岸漁業改善資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第18号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県港湾整備事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第19号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県高等学校等奨学金特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第1号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県一般会計歳入歳出決算",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第20号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県流域下水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第21号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県電気事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第2号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県収入証紙等管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第3号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県給与等集中管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第4号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県旅費集中管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第5号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県用品等調達特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第6号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県会計事務集中管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第7号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県県債管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第8号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県土地取得事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372報第9号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県国民健康保険事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372第26号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県電気事業会計未処分利益剰余金の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-12-20241206-知事提出議案-372第27号",
+   "sessionLabel": "令和６年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf",
+   "title": "令和５年度高知県工業用水道事業会計未処分利益剰余金の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第10号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立県民文化ホールの設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第11号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立美術館の設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第12号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立文学館の設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第13号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立歴史民俗資料館の設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第14号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立牧野植物園の設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第15号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "公有地の拡大の推進に関する法律施行令第３条第３項ただし書の規定に基づく規模を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第16号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県都市計画法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第17号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立都市公園条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第18号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県営病院事業料金徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第19号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "公立学校職員の給与に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第1号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "令和６年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第20号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "県有財産（教学機器）の取得に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第21号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "国道493号（北川道路・柏木２号橋上部工）道路改築工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第22号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "国道441号防災・安全交付金工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第23号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "室戸警察署庁舎新築建築主体工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第24号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "国道441号防災・安全交付金（口屋内トンネル（Ⅱ））工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第25号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "県道の路線の廃止に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第28号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "令和６年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第29号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県公害審査会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第2号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "令和６年度高知県母子父子寡婦福祉資金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第3号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "令和６年度高知県流通団地及び工業団地造成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第4号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "令和６年度高知県電気事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第5号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "令和６年度高知県病院事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第6号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県特定都市河川浸水被害対策法施行条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第7号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県立学校における学校給食等の実施及び学校給食費等の管理に関する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第8号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県行政手続条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-知事提出議案-第9号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "高知県手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第2号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "議員を派遣することについて議会の決定を求める議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第4号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "自動運転移動サービス等の社会実装に向けた環境整備を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第5号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "地方財政の充実・強化に関する意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第6号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "慢性閉塞性肺疾患（ＣＯＰＤ）の潜在的な患者に対する適切な対応を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第7号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "ひきこもり支援基本法の制定を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第8号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "「刑事訴訟法の再審規定（再審法）」の改正を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-09-20241011-議員提出議案-議発第9号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "現行の健康保険証の存続を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-09-19",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-09-20240919-議員提出議案-議発第1号",
+   "sessionLabel": "令和６年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf",
+   "title": "議員を派遣することについて議会の決定を求める議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "承認",
+   "rollCallId": "pref-39-2024-06-20240705-知事-報第2号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県税条例の一部を改正する条例の専決処分報告",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "承認",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-報第1号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "令和５年度高知県一般会計補正予算の専決処分報告",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第10号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "国道494号社会資本整備総合交付金（野瀧トンネル）工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第11号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県公立大学法人定款の変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第12号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県収用委員会の委員の任命についての同意議案（稲田氏）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第13号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県収用委員会の予備委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第1号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "令和６年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第2号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "令和６年度高知県工業用水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第3号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県税条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第4号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県地方活力向上地域における県税の特例措置に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第5号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県過疎地域における県税の課税免除に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第6号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県食品衛生法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第7号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県認定こども園条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第8号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "高知県指定障害児通所支援事業者等が行う障害児通所支援の事業等の人員、設備及び運営に関する基準等を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-知事提出議案-第9号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "警察職員の給与に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-39-2024-06-20240705-請願-請第1号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "地震がくる前に伊方原発３号機の運転停止を求める請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第10号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "政治資金の高い透明性の確保を求める意見書議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第11号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "改定地方自治法における自治体への指示権を濫用行使しないことを求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第12号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "学校給食費無償化の早期実現を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第3号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "聴覚補助機器等の積極的な活用への支援を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第4号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "防災・減災、国土強靱化対策の強化を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第5号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "地域における「こども誰でも通園制度」の制度拡充等を求める意見書議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第6号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "災害発生時における信頼性の高い情報連携体制の構築への支援を求める意見書議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第7号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "地方創生に貢献するサーキュラーエコノミー（循環経済）の一層の推進を求める意見書議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第8号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "下水道の維持管理・更新におけるウォーターＰＰＰ導入に向けての丁寧な対応を求める意見書議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-07-05",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2024-06-20240705-議員提出議案-議発第9号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "企業団体献金禁止など、政治資金規正法の抜本的な改正を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-06-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-06-20240621-議員提出議案-議発第1号",
+   "sessionLabel": "令和６年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf",
+   "title": "議員を派遣することについて議会の決定を求める議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第10号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県災害救助基金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第11号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県母子父子寡婦福祉資金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第12号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県中小企業近代化資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第13号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県流通団地及び工業団地造成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第14号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県農業改良資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第15号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県県営林事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第16号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県林業・木材産業改善資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第17号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県沿岸漁業改善資金助成事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第18号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県港湾整備事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第19号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県高等学校等奨学金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第1号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県一般会計予算",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第20号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県流域下水道事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第21号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県電気事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第22号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県工業用水道事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第23号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県病院事業会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第24号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第25号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県収入証紙等管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第26号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県旅費集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第27号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県用品等調達特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第28号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県会計事務集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第29号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県県債管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第2号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県収入証紙等管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第30号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県土地取得事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第31号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県国民健康保険事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第32号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県災害救助基金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第33号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県母子父子寡婦福祉資金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第34号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県中小企業近代化資金助成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第35号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県流通団地及び工業団地造成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第36号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県県営林事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第37号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県沿岸漁業改善資金助成事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第38号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県港湾整備事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第39号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県高等学校等奨学金特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第3号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県給与等集中管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第40号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県流域下水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第41号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和５年度高知県病院事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第42号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "障害のある人もない人も共に安心して豊かに暮らせる高知県づくり条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第43号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県女性自立支援施設の設備及び運営に関する基準を定める条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第44号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "こうち奨学金返還支援基金条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第45号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県公立学校情報機器整備基金条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第46号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県部設置条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第47号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "公益的法人等への職員の派遣等に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第48号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "知事等の損害賠償責任の一部免責に関する条例及び高知県税条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第49号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "職員の退職手当に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第4号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県旅費集中管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第50号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県住民基本台帳法施行条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第51号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県消防法関係手数料徴収条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第52号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県後期高齢者医療財政安定化基金条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第53号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県国民健康保険法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第54号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県住民基本台帳法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第55号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県介護保険財政安定化基金条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第56号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県介護保険法関係手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第57号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県軽費老人ホーム等の設備及び運営に関する基準を定める条例及び高知県指定居宅サービス等の事業等の人員、施設及び設備並びに運営に関する基準等を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第58号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県立療育福祉センターの設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第59号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県指定障害児通所支援事業者等が行う障害児通所支援の事業等の人員、設備及び運営に関する基準等を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第5号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県用品等調達特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第60号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県指定障害福祉サービスの事業等の人員、設備及び運営に関する基準等を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第61号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県精神科病院における任意入院者の症状等の報告に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第62号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県安心こども基金条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第63号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県女性相談支援センター設置条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第64号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県立紙産業技術センターの設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第65号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県新型コロナウイルス感染症対応地方創生臨時交付金基金条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第66号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県の事務処理の特例に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第67号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県家畜保健衛生所条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第68号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県漁港管理条例及び高知県漁港区域内における行為の規制に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第69号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県営住宅の設置及び管理に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第6号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県会計事務集中管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第70号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県建築基準法施行条例及び高知県手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第71号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県港湾施設管理条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第72号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県警察の設置及び定員に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第73号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県警察手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第74号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県県立高校通学支援奨学金貸与条例を廃止する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第75号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県が当事者である訴えの提起に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第76号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "公平委員会の事務の受託の廃止に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第77号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "公平委員会の事務の受託の廃止に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第78号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "行政不服審査法第81条第１項の機関の事務の受託の廃止に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第79号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "権利の放棄に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第7号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県県債管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第80号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "県が行う土地改良事業に対する市町村の負担の一部変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第81号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "県が行う土地改良事業に対する市町村の負担の一部変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第82号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "県が行う土木その他の建設事業に対する市町村の負担の一部変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第83号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "県が行う流域下水道の維持管理に要する費用に対する市の負担の変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第84号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "包括外部監査契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第85号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "一級河川の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第86号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県公安委員会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第87号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県監査委員の選任についての同意議案（横山議員）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第8号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県土地取得事業特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-知事提出議案-第9号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "令和６年度高知県国民健康保険事業特別会計予算",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第1号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "情報通信技術を活用した高知県議会の活動の推進に関する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第2号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県議会会議規則の一部を改正する規則議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第3号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "高知県議会委員会条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第4号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "若者のオーバードーズ（薬物の過剰摂取）防止対策の強化を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第5号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "訪問介護事業所への支援を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第6号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "ＪＲ四国のローカル線維持・確保を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-21",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2024-02-20240321-議員提出議案-議発第7号",
+   "sessionLabel": "令和６年２月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf",
+   "title": "食料・農業・農村基本法の改正に当たり、国内農業の基盤強化を図ることを求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第10号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県議会議員の議員報酬、費用弁償及び期末手当に関する条例及び知事等の給与、旅費等に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第11号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "職員の給与に関する条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第12号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県税条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第13号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県病院等の人員及び施設に関する基準等を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第14号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県国民健康保険法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第15号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和６年度当せん金付証票の発売総額に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第16号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "公平委員会の事務の受託の廃止に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第17号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立県民文化ホールの指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第18号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立美術館の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第19号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立文学館の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第1号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第20号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立歴史民俗資料館の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第21号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立坂本龍馬記念館の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第22号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立牧野植物園の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第23号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "田ノ浦漁港製氷貯氷施設の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第24号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立のいち動物公園の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第25号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県立春野総合運動公園の指定管理者の指定に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第26号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "県有財産（高知中央産業団地）の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第27号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "野根海岸海岸災害復旧工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第28号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "都市計画道路はりまや町一宮線防災・安全交付金工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第29号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "和食ダム本体建設工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第2号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県給与等集中管理特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第30号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県教育委員会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第31号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県収用委員会の委員の任命についての同意議案（髙橋氏）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第32号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知海区漁業調整委員会の委員の任命についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第3号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県国民健康保険事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第4号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県県営林事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第5号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県港湾整備事業特別会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第6号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県流域下水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第7号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県電気事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第8号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県工業用水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-知事提出議案-第9号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和５年度高知県病院事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-39-2023-12-20231227-請願-請第1-1号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "すべての子どもにゆきとどいた教育をすすめるための請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-請願-請第1-2号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "すべての子どもにゆきとどいた教育をすすめるための請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-請願-請第2-1号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "教育費負担の公私間格差をなくし、子どもたちにゆきとどいた教育を求める私学助成の請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-請願-請第2-2号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "教育費負担の公私間格差をなくし、子どもたちにゆきとどいた教育を求める私学助成の請願について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第10号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "政治資金規正法の改正も含めた再発防止を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第11号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "自衛官の命を守る観点から、自衛隊へのオスプレイ配備の見直しを求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第2号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "高知県議会委員会条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第3号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "政治資金規正法に係る疑惑解明を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第4号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "医療・介護・障害福祉分野における処遇改善等を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第5号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "認知症との共生社会の実現を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第6号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "食品ロス削減への国民運動のさらなる推進を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第7号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "森林吸収源対策及び林業・木材産業の活性化対策の推進を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第8号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "持続可能な社会保障制度の確立に向けた適切な財源確保を求める意見書議案",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2023-12-27",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2023-12-20231227-議員提出議案-議発第9号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "政治資金規正法の抜本的改正を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-12-20231220-議員提出議案-議発第1号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "ガザ地区における一刻も早い停戦と人道状況の改善を求める決議議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第10号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県災害救助基金特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第11号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県母子父子寡婦福祉資金特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第12号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県中小企業近代化資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第13号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県流通団地及び工業団地造成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第14号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県農業改良資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第15号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県県営林事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第16号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県林業・木材産業改善資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第17号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県沿岸漁業改善資金助成事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第18号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県港湾整備事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第19号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県高等学校等奨学金特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第1号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県一般会計歳入歳出決算",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第20号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県流域下水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第21号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県電気事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第22号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県工業用水道事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第23号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県病院事業会計決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第2号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県収入証紙等管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第3号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県給与等集中管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第4号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県旅費集中管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第5号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県用品等調達特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第6号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県会計事務集中管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第7号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県県債管理特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第8号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県土地取得事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368報第9号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県国民健康保険事業特別会計歳入歳出決算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368第13号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県流域下水道事業会計未処分利益剰余金の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368第14号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県電気事業会計未処分利益剰余金の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-12-20231212-知事提出議案-368第15号",
+   "sessionLabel": "令和５年12月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf",
+   "title": "令和４年度高知県工業用水道事業会計未処分利益剰余金の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第10号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "宿毛警察署庁舎新築建築主体工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第11号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "国道493号（北川道路）道路改築（和田トンネル（Ⅱ））工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第12号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "高知県公立大学法人定款の変更に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第16号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "高知県人事委員会の委員の選任についての同意議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第1号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "令和５年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第2号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "令和５年度高知県流域下水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第3号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "令和５年度高知県電気事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第4号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "令和５年度高知県病院事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第5号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "知事等の損害賠償責任の一部免責に関する条例等の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第6号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "高知県旅館業法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第7号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "高知県公営企業の設置等に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第8号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "県有財産（教学機器）の取得に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-知事提出議案-第9号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "国道493号（北川道路・柏木１号橋上部工）道路改築工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-09-20231013-議員提出議案-議発第1号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "議員を派遣することについて議会の決定を求める議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-議員提出議案-議発第3号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "軽油引取税の免税措置の堅持を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-09-20231013-議員提出議案-議発第4号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "ブラッドパッチ療法（硬膜外自家血注入療法）に対する適正な診療上の評価等を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-議員提出議案-議発第5号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "脱炭素と自然再興に貢献するサーキュラーエコノミー（循環型経済）の推進を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-13",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-09-20231013-議員提出議案-議発第6号",
+   "sessionLabel": "令和５年９月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf",
+   "title": "下水サーベイランス事業の実施を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第10号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県港湾施設管理条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第11号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県警察手数料徴収条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第12号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県高齢者、障害者等の移動等の円滑化の促進に係る特定道路及び旅客特定車両停留施設の構造、特定公園施設の設置並びに重点整備地区の信号機等に関する基準を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第13号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "権利の放棄に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第14号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "権利の放棄に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第15号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "県有財産（立木）の処分に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第16号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "宿毛合同庁舎建築主体工事請負契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第17号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "都市計画道路高知駅秦南町線防災・安全交付金（久万川橋耐震・補強）工事請負契約の一部を変更する契約の締結に関する議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第18号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "令和５年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第1号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "令和５年度高知県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第2号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "職員の給与に関する条例及び警察職員の給与に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第3号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "公益的法人等への職員の派遣等に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第4号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県税条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第5号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県地域経済牽引事業に係る同意促進区域における県税の課税免除に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第6号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "半島振興対策実施地域における県税の不均一課税に関する条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第7号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県指定障害児通所支援事業者等が行う障害児通所支援の事業等の人員、設備及び運営に関する基準等を定める条例及び高知県指定障害福祉サービスの事業等の人員、設備及び運営に関する基準等を定める条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第8号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県特定非営利活動促進法施行条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-知事提出議案-第9号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "高知県立都市公園条例の一部を改正する条例議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第10号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "最低賃金法の改正と中小企業支援策の拡充を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第1号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "議員を派遣することについて議会の決定を求める議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第2号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "地方財政の充実・強化に関する意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第3号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "特別支援学校・学級等への教員等の適切な配置を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第4号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "薬剤耐性菌感染症の蔓延防止への取組体制の強化を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第5号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "ジェンダー平等の実現に向け男女賃金格差の是正を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第6号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "森林環境譲与税の譲与基準の見直しを求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第7号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "生物多様性の保全・ネイチャーポジティブの対策の強化を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第8号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "保育所等保育施設の職員配置基準改善を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-06",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-06-20230706-議員提出議案-議発第9号",
+   "sessionLabel": "令和５年６月定例会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf",
+   "title": "マイナンバーカードの健康保険証利用の運用停止及び現行健康保険証の存続を求める意見書議案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-05-11",
+   "kind": "localVote",
+   "result": "承認",
+   "rollCallId": "pref-39-2023-05-rinji-20230511-知事提出議案-報第1号",
+   "sessionLabel": "令和５年５月臨時会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf",
+   "title": "令和４年度高知県一般会計補正予算の専決処分報告",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-05-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-05-rinji-20230511-知事提出議案-報第2号",
+   "sessionLabel": "令和５年５月臨時会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf",
+   "title": "高知県税条例の一部を改正する条例の専決処分報告",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-05-11",
+   "kind": "localVote",
+   "result": "〃",
+   "rollCallId": "pref-39-2023-05-rinji-20230511-知事提出議案-報第3号",
+   "sessionLabel": "令和５年５月臨時会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf",
+   "title": "高知県が当事者である和解の専決処分報告",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-05-11",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-39-2023-05-rinji-20230511-知事提出議案-第1号",
+   "sessionLabel": "令和５年５月臨時会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf",
+   "title": "高知県監査委員の選任についての同意議案（加藤議員）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2023-05-11",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-39-2023-05-rinji-20230511-議員提出議案-議発第1号",
+   "sessionLabel": "令和５年５月臨時会",
+   "sourceUrl": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf",
+   "title": "議員を派遣することについて議会の決定を求める議案",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
