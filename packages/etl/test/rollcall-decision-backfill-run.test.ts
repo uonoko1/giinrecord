@@ -135,6 +135,8 @@ async function seed(dir: string): Promise<void> {
   await put("members/index.json", []);
   await put("assemblies/index.json", []);
   await put("unmatched.json", []);
+  // 歴代の内閣の役職（#1141）は cli.ts が読むだけのファイル。無ければ cli.ts は止まるので、実物を置く。
+  await put("cabinets/history.json", JSON.parse(await readFile(join(repo, "data/cabinets/history.json"), "utf8")));
 }
 
 /**
