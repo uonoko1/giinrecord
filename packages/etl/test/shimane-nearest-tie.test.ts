@@ -263,14 +263,14 @@ test("#1023 島根: 本物の座標（行の基準と票の y）を摂動させ�
     }
   }
   // **母数**（#757。0 回なら何も主張していない）
-  assert.equal(books, 8, `前提: 読めた本が ${books} 本（実測は 8 本）`);
-  assert.equal(pages, 28, `前提: 票の行があるページが ${pages}（実測は 28）`);
-  assert.equal(anchorCount, 329, `前提: 行の基準が ${anchorCount}（実測は 329。parseVotePdf の行数と同じ）`);
-  // **読めた 8 本ぶんで 11,119**。全 9 本を数えると 11,154 になるが、
+  assert.equal(books, 9, `前提: 読めた本が ${books} 本（実測は 9 本）`);
+  assert.equal(pages, 32, `前提: 票の行があるページが ${pages}（実測は 32）`);
+  assert.equal(anchorCount, 390, `前提: 行の基準が ${anchorCount}（実測は 390。parseVotePdf の行数と同じ）`);
+  // **読めた 9 本ぶんで 13,213**。全 10 本を数えると 13,248 になるが、
   // **r0705rinji は「1 つのセルに票が 2 つ」で例外になる**ので rowAssignments が返らない（既知）。
-  assert.equal(markCount, 11119, `前提: 票が ${markCount} 個（実測は 11,119）`);
-  assert.equal(trials, 11119 * SEEDS.length * PERTURBATIONS.length,
-    `前提: 試行が ${trials}（11,119 × 種 3 × 摂動 2 = 66,714）`);
+  assert.equal(markCount, 13213, `前提: 票が ${markCount} 個（実測は 13,213）`);
+  assert.equal(trials, 13213 * SEEDS.length * PERTURBATIONS.length,
+    `前提: 試行が ${trials}（13,213 × 種 3 × 摂動 2 = 79,278）`);
   // **本題**
   assert.deepEqual(wrong.slice(0, 5), [], `摂動で票が別の行へ移った（${movedToOtherRow} 件 / ${trials} 回。**#569 の重いほう**）`);
   assert.equal(movedToTie, 0, `摂動でタイになり ${UNKNOWN_CELL} に落ちた（${movedToTie} 件 / ${trials} 回。安全な向きだが実測は 0）`);
@@ -312,8 +312,8 @@ test("#1023 島根: 本番が使う 5 本でタイは 0 件（＝この直しは
   assert.equal(tiedItems, 0, `本番で行が決まらなかった文字が ${tiedItems} 個（実測は 0）`);
 });
 
-/** フィクスチャ全部（本番の 5 本 + 過去の 3 本）でも同じ。**母数は実測で固定する。** */
-test("#1023 島根: フィクスチャ 8 本 329 行 11,613 セルでタイは 0 件", async () => {
+/** フィクスチャ全部（本番の 5 本 + 過去の 4 本）でも同じ。**母数は実測で固定する。** */
+test("#1023 島根: フィクスチャ 9 本 390 行 13,809 セルでタイは 0 件", async () => {
   let books = 0, rows = 0, cells = 0, tiedItems = 0, tiedMarks = 0;
   for (const file of votePdfs()) {
     let pdf: Awaited<ReturnType<typeof parseVotePdf>>;
@@ -325,9 +325,9 @@ test("#1023 島根: フィクスチャ 8 本 329 行 11,613 セルでタイは 0
     tiedMarks += pdf.tiedMarks;
     for (const r of pdf.rows) cells += r.cells.length;
   }
-  assert.equal(books, 8, `前提: 読めた本が ${books} 本（実測は 8 本 / 置いてあるのは 9 本）`);
-  assert.equal(rows, 329, `前提: 行が ${rows}（実測は 329）`);
-  assert.equal(cells, 11613, `前提: セルが ${cells} 個（実測は 11,613 個）`);
+  assert.equal(books, 9, `前提: 読めた本が ${books} 本（実測は 9 本 / 置いてあるのは 10 本）`);
+  assert.equal(rows, 390, `前提: 行が ${rows}（実測は 390）`);
+  assert.equal(cells, 13809, `前提: セルが ${cells} 個（実測は 13,809 個）`);
   assert.equal(tiedMarks, 0, `票が ${tiedMarks} 個、行が決まらなかった（実測は 0）`);
   assert.equal(tiedItems, 0, `行が決まらなかった文字が ${tiedItems} 個（実測は 0）`);
 });
@@ -432,7 +432,7 @@ test("#1023 島根: フィクスチャ 8 本 329 行 11,613 セルでタイは 0
  * **倒れる向きは安全（赤くなって人が見る）だが、落ちる理由は「事故」ではなく「入力が変わった」である。**
  * **フィクスチャを足した／差し替えたときも同じ**。**そのときは測り直して 13 と `sites` を更新する。**
  */
-test("#1023/#1056 島根: タイで落とした票は必ず 不明 になる（ラベルで埋めない。13 組に絞り、防壁を外すと 4 セル出ることも測る）", async () => {
+test("#1023/#1056 島根: タイで落とした票は必ず 不明 になる（ラベルで埋めない。20 組に絞り、防壁を外すと 4 セル出ることも測る）", async () => {
   let combos = 0, combosProd = 0, dropped = 0, droppedProd = 0;
   let detected = 0, detectedProd = 0;
   const leaked: string[] = [];
@@ -472,9 +472,9 @@ test("#1023/#1056 島根: タイで落とした票は必ず 不明 になる（�
     }
   }
   // **母数**（#757。**0 組を見ても何も主張しない**。実測 ref `0f734507` + この PR）
-  assert.equal(combos, 13, `前提: 絞った (ページ, 列) の組が ${combos}（実測は 13。総当たりは 990）`);
+  assert.equal(combos, 20, `前提: 絞った (ページ, 列) の組が ${combos}（実測は 20。総当たりは 990）`);
   assert.equal(combosProd, 8, `前提: 本番 5 本の組が ${combosProd}（実測は 8。総当たりは 630）`);
-  assert.equal(dropped, 13, `前提: 票が落ちた組が ${dropped}（実測は 13 ＝ 全部）。dropForTest が効いていない疑い`);
+  assert.equal(dropped, 20, `前提: 票が落ちた組が ${dropped}（実測は 20 ＝ 全部）。dropForTest が効いていない疑い`);
   assert.equal(droppedProd, 8, `前提: 本番で票が落ちた組が ${droppedProd}（実測は 8 ＝ 全部）`);
   // **絞った先が「同じ場所」であること**（予測を並べる。並びが変われば落ちる ＝ 黙って痩せない）
   assert.deepEqual(sites, [
@@ -483,6 +483,13 @@ test("#1023/#1056 島根: タイで落とした票は必ず 不明 になる（�
     "r0606_giinbetu_kekka.pdf 4:29",
     "r0609_giinbetu_kekka.pdf 2:33",
     "r0609_giinbetu_kekka.pdf 3:7",
+    "r0611_giinbetu_kekka.pdf 1:27",
+    "r0611_giinbetu_kekka.pdf 1:35",
+    "r0611_giinbetu_kekka.pdf 2:27",
+    "r0611_giinbetu_kekka.pdf 2:35",
+    "r0611_giinbetu_kekka.pdf 3:15",
+    "r0611_giinbetu_kekka.pdf 3:27",
+    "r0611_giinbetu_kekka.pdf 3:35",
     "r0706_giinbetu_kekka.pdf 4:8",
     "r0706_giinbetu_kekka.pdf 4:18",
     "r0706_giinbetu_kekka.pdf 4:20",
@@ -491,7 +498,7 @@ test("#1023/#1056 島根: タイで落とした票は必ず 不明 になる（�
     "r0802_giinbetu_kekka.pdf 4:33",
     "r0806_giinbetu_kekka.pdf 4:21",
     "r0806_giinbetu_kekka.pdf 4:23",
-  ], "絞り込んだ組が実測（13 組）と変わった。#1056 の測り直しが要る");
+  ], "絞り込んだ組が実測（20 組）と変わった。#1056 の測り直しが要る");
   /*
    * **検出能力**（#1056 の本題。**これが無いと下の `leaked` は `0 === 0` の比較になる**）。
    * **防壁を外すと、罫線の無い r0806 の 2 組から 4 セルが必ずラベルになる。`dropForTest` が効かなくなればここが 0 になる。**
@@ -617,7 +624,7 @@ test("#1056 島根: 本物のタイが出ても、keepTiedColsForTest 単独で�
  * **そして実データの 1 位 2 位差の最小は 8.15996 pt で、1e-14 の領域とは 14 桁離れている。**
  * **だからこれは「いま壊れる」ではなく「守る範囲は 66% である」という事実の記録である。**
  */
-test("#1023 島根 nearestAnchor: 幾何学的な中点 301 対のうち 200 対がタイ、101 対は 1e-14 pt の差で行が選ばれる", async () => {
+test("#1023 島根 nearestAnchor: 幾何学的な中点 358 対のうち 222 対がタイ、136 対は 1e-14 pt の差で行が選ばれる", async () => {
   let pairs = 0, tie = 0, picked = 0, orderDependent = 0;
   const gaps: number[] = [];
   for (const file of votePdfs()) {
@@ -640,10 +647,10 @@ test("#1023 島根 nearestAnchor: 幾何学的な中点 301 対のうち 200 対
   }
   gaps.sort((a, b) => a - b);
   // **母数**（実測で固定する。#757）
-  assert.equal(pairs, 301, `前提: 隣り合う中点が ${pairs} 対（実測は 301）`);
-  assert.equal(tie, 200, `前提: タイと判定されたのが ${tie} 対（実測は 200 = 66.4%）`);
-  assert.equal(picked, 101, `前提: 行が選ばれたのが ${picked} 対（実測は 101 = 33.6%）`);
-  // **選ばれた 101 対の差は、どれも丸め誤差の下端の桁である**（1e-13 pt 未満）
+  assert.equal(pairs, 358, `前提: 隣り合う中点が ${pairs} 対（実測は 358）`);
+  assert.equal(tie, 222, `前提: タイと判定されたのが ${tie} 対（実測は 222 = 62.0%）`);
+  assert.equal(picked, 136, `前提: 行が選ばれたのが ${picked} 対（実測は 136 = 38.0%）`);
+  // **選ばれた 136 対の差は、どれも丸め誤差の下端の桁である**（1e-13 pt 未満）
   assert.ok(gaps.at(-1)! < 1e-12, `選ばれた対の差の最大が ${gaps.at(-1)} pt（実測は 1.14e-13 pt 未満）`);
   // **本題: 並び順に依らない**（#1023 の元の問題が消えていること）
   assert.equal(orderDependent, 0,

@@ -56,6 +56,14 @@
   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/"
  },
  {
+  "date": "2024-12-19",
+  "fetchedAt": "2026-12-28T18:24:06.151Z",
+  "id": "2024-11",
+  "label": "令和6年11月定例会",
+  "rollcalls": 61,
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/"
+ },
+ {
   "date": "2024-10-09",
   "fetchedAt": "2026-12-28T18:24:06.151Z",
   "id": "2024-09",
