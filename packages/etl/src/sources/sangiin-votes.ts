@@ -6,13 +6,12 @@ const BASE = "https://www.sangiin.go.jp/japanese/touhyoulist";
 
 export interface RollCallListItem { href: string; title: string; dateJa: string }
 
-/** List roll-call result pages for a Diet session. Verified 2026-08-22. */
+/** URL verified 2026-08-22. */
 export async function listRollCalls(session: number): Promise<RollCallListItem[]> {
   return parseRollCallList(await fetchText(`${BASE}/${session}/vote_ind.htm`, "utf-8", { noCache: true, session }), session);
 }
 
 /**
- * 一覧ページ vote_ind.htm を解析する純粋関数。
  * 採決が1件も無い回次（第218回・第220回のような特別国会・短い臨時国会）は見出しだけのページで、0件を正常に返す。
  * 旧レイアウト（第200〜216回、#103）は日付が `th.touhyo_date` ではなく `td[scope=row]`（rowspan で後続行に日付セルが無い）。
  * コメントアウトされたリンク（第205回に他回次のものが残っている）は node-html-parser が既定で落とすので拾わない。
@@ -55,8 +54,7 @@ export function standingVoteNote(html: string): string | undefined {
 }
 
 /**
- * Parse one result page (e.g. 221-0605-v001.htm) into per-member votes.
- * Page structure (verified 2026-08-22):
+ * Page structure (e.g. 221-0605-v001.htm, verified 2026-08-22):
  *   h2.kaiji_nichiji   第221回国会<br>2026年 6月 5日<br>投票結果
  *   dl.ankenmei dd     案件名
  *   h3.tohyosousu      投票総数 N <span>賛成票 N 反対票 N</span>
@@ -86,9 +84,7 @@ export function parseRollCall(html: string, sourceUrl: string, session: number):
   const votes: RollCall["votes"] = [];
   if (legacy) parseLegacyGroups(box, groups, votes, fail);
   for (const h4 of box.querySelectorAll("h4.party")) {
-    const head = squash(h4.text).match(/^(.+?)\s*[(（]\s*(\d+)\s*名\s*[)）]$/) ?? fail(`会派見出しを解釈できません: ${squash(h4.text)}`);
-    const group = head[1].trim();
-    const size = +head[2];
+    const { group, size } = parseGroupHead(h4.text) ?? fail(`会派見出しを解釈できません: ${squash(h4.text)}`);
     const list = h4.nextElementSibling?.classList.contains("sanpilist") ? h4.nextElementSibling : fail(`会派「${group}」の投票一覧が見つかりません`);
     const tally = parseTally(list.querySelector("dt")?.text ?? "") ?? fail(`会派「${group}」の賛否集計を解釈できません`);
     groups.push({ group, size, ...tally });
@@ -115,22 +111,15 @@ function lowercaseRawTextClosers(html: string): string {
   return html.replace(/<\/(style|script)(\s*)>/gi, (_, tag: string, ws: string) => `</${tag.toLowerCase()}${ws}>`);
 }
 
-/** 旧レイアウトの案件名: `<TH>案件名：</TH><TD>…</TD>` の TD。 */
 function legacyTitle(box: HTMLElement): string {
   const th = box.querySelectorAll("th").find((t) => squash(t.text, "").startsWith("案件名"));
   return th?.nextElementSibling?.text ?? "";
 }
 
-/**
- * 旧レイアウトの会派ブロック: `table > caption.party` ごとに、その table の td.pro / td.con / td.nam の3つ組を票にする。
- * 会派見出しの人数と票数の不一致は fail（新レイアウトと同じ「黙って通さない」）。
- */
 function parseLegacyGroups(box: HTMLElement, groups: RollCall["groups"], votes: RollCall["votes"], fail: (msg: string) => never): void {
   for (const caption of box.querySelectorAll("caption.party")) {
     const [headText, ...rest] = caption.innerHTML.split(/<br\s*\/?>/i);
-    const head = squash(parse(headText).text).match(/^(.+?)\s*[(（]\s*(\d+)\s*名\s*[)）]$/) ?? fail(`会派見出しを解釈できません: ${squash(caption.text)}`);
-    const group = head[1].trim();
-    const size = +head[2];
+    const { group, size } = parseGroupHead(parse(headText).text) ?? fail(`会派見出しを解釈できません: ${squash(caption.text)}`);
     const tally = parseTally(parse(rest.join(" ")).text) ?? fail(`会派「${group}」の賛否集計を解釈できません`);
     groups.push({ group, size, ...tally });
 
@@ -153,7 +142,6 @@ function parseLegacyGroups(box: HTMLElement, groups: RollCall["groups"], votes: 
   }
 }
 
-/** 旧レイアウトの票: 賛成列の img（sansei.jpg）→ 賛成、反対列の img（hantai.jpg）→ 反対、両方とも空 → 投票なし。それ以外は不明（fail）。 */
 function parseLegacyVoteValue(pro: HTMLElement, con: HTMLElement): VoteValue | undefined {
   const yes = /sansei/i.test(pro.querySelector("img")?.getAttribute("src") ?? "");
   const no = /hantai/i.test(con.querySelector("img")?.getAttribute("src") ?? "");
@@ -164,10 +152,7 @@ function parseLegacyVoteValue(pro: HTMLElement, con: HTMLElement): VoteValue | u
   return blank(pro) && blank(con) ? "投票なし" : undefined;
 }
 
-/**
- * Whitespace runs of any width (incl. U+3000) → one `sep`, trimmed.
- * Names: 「青木　　一彦」→「青木 一彦」, 「阿達 　 雅志」→「阿達 雅志」, 「いんどう周作」はそのまま。
- */
+/** Names: 「青木　　一彦」→「青木 一彦」, 「阿達 　 雅志」→「阿達 雅志」, 「いんどう周作」はそのまま。 */
 function squash(s: string, sep = " "): string {
   return s.replace(/[\s　]+/g, sep).trim();
 }
@@ -175,6 +160,12 @@ function squash(s: string, sep = " "): string {
 function parseDate(text: string): string | undefined {
   const m = squash(text).match(/(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);
   return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : undefined;
+}
+
+/** 「会派名(N名)」 */
+function parseGroupHead(text: string): { group: string; size: number } | undefined {
+  const m = squash(text).match(/^(.+?)\s*[(（]\s*(\d+)\s*名\s*[)）]$/);
+  return m ? { group: m[1].trim(), size: +m[2] } : undefined;
 }
 
 function parseTotals(text: string): RollCall["totals"] | undefined {
