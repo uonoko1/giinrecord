@@ -1,13 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readdir, readFile } from "node:fs/promises";
+import { mkdtemp, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
+import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import {
   buildLocalAssembly, LOCAL_TERM_DAYS, MIYAGI_ASSEMBLY, rosterWindowOf, validateLocalAssemblies, writeLocalAssembly,
 } from "../src/local-assemblies.ts";
+import { DATA, MEASURED, measuredRollCalls, publishedMeta, publishedRollCalls } from "./published-data.ts";
+import type { LocalPref } from "./published-data.ts";
 
 /**
  * **名簿の掲載日（`rosterAsOf`）と、その名簿を当てた採決の日付の関係を見張る**（Issue #928）。
@@ -76,38 +77,22 @@ import {
  * 2019 年の採決は 1 本も無い**ので、**本番は緑のままである。**
  * **つまり「#901 が広げたら鳴る」が、広げた形のテストで実際に起きた。**
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
-
-const walk = async (dir: string): Promise<string[]> => {
-  const out: string[] = [];
-  let entries;
-  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return out; }
-  for (const e of entries) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) out.push(...(await walk(p)));
-    else if (e.name.endsWith(".json") && e.name !== "index.json") out.push(p);
-  }
-  return out;
-};
-
 const localPrefs = async (): Promise<string[]> =>
   (await readdir(join(DATA, "assemblies"), { withFileTypes: true }))
     .filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
 
-const windowOfPref = async (p: string): Promise<ReturnType<typeof rosterWindowOf>> => {
-  const meta = JSON.parse(await readFile(join(DATA, "assemblies", p, "meta.json"), "utf-8")) as LocalAssemblyMeta;
-  const rcs: LocalRollCall[] = [];
-  for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rcs.push(JSON.parse(await readFile(f, "utf-8")) as LocalRollCall);
-  return rosterWindowOf(meta.rosterAsOf, rcs);
-};
+/** 測ったときの窓（名簿の日付も採決も測った範囲） */
+const windowOfPref = (p: string): ReturnType<typeof rosterWindowOf> =>
+  rosterWindowOf(MEASURED[p as LocalPref].rosterAsOf, measuredRollCalls(p as LocalPref));
+/** いま公表している名簿と採決の窓 */
+const publishedWindowOf = (p: string): ReturnType<typeof rosterWindowOf> =>
+  rosterWindowOf(publishedMeta(p as LocalPref).rosterAsOf, publishedRollCalls(p as LocalPref));
 
 /* ==================== 1. 本番 data/ の実測値を固定する ==================== */
 
 /**
- * **本番 `data/` の 11 議会ぶんの窓を、そのまま表にして固定する**（#928 が測った値そのもの）。
- *
- * **これは「今どうなっているか」の記録である。**
- * **`rosterAsOf` を書き換えても、採決を足しても、会期を広げてもここが落ちて数え直しを強制する。**
+ * **測った範囲の 11 議会ぶんの窓を、そのまま表にして固定する**（#928 が測った値そのもの）。
+ * **いま公表している全会期が 1 任期の内側にいることは、次のテストが見る。**
  *
  * **母数を一緒に持つ**（#757）——**`rollcalls` の合計が 3,036 であることを下で検算する。**
  * **「6 議会がはみ出している」は、11 議会を全部見た上での 6 でなければ意味が無い。**
@@ -117,7 +102,7 @@ test("#928 本番 data/: 11 議会の rosterAsOf と採決日の窓（6 議会�
   assert.equal(prefs.length, 11, "11 議会ぶんを見ていること（母数。#757）");
   const got: Record<string, { daysAfter: number; daysBefore: number; votesAfter: number; rollcalls: number }> = {};
   for (const p of prefs) {
-    const w = await windowOfPref(p);
+    const w = windowOfPref(p);
     got[p] = { daysAfter: w.daysAfter, daysBefore: w.daysBefore, votesAfter: w.votesAfter, rollcalls: w.rollcalls };
   }
   // **実測 2026-09-20**（`data/` を直に読んだ値。#928 の表と一致する）
@@ -180,12 +165,18 @@ test("#928 本番 data/: 11 議会とも rosterAsOf から 1 任期（1,461 日�
   const prefs = await localPrefs();
   const slack: Record<string, number> = {};
   for (const p of prefs) {
-    const w = await windowOfPref(p);
+    const w = windowOfPref(p);
     // **両側の余裕のうち小さいほう**（前にはみ出す三重も同じ線で見る）
     slack[p] = LOCAL_TERM_DAYS - Math.max(w.daysAfter, w.daysBefore);
   }
   assert.equal(Object.keys(slack).length, 11, "11 議会ぶん（母数）");
   for (const [p, s] of Object.entries(slack)) assert.ok(s > 0, `${p}: 1 任期を ${-s} 日超えている`);
+  // **いま公表している全会期でも内側**
+  for (const p of prefs) {
+    const w = publishedWindowOf(p);
+    const s = LOCAL_TERM_DAYS - Math.max(w.daysAfter, w.daysBefore);
+    assert.ok(s > 0, `${p}: いまの名簿と採決が 1 任期を ${-s} 日超えている`);
+  }
   // **#901 で滋賀を 2 → 19 会期にしたので、いちばん余裕が無いのは秋田（296）から滋賀（228）に変わった。**
   // **滋賀の 19 会期は 11 議会でいちばん広い窓**（3 年 4 か月ぶん）。**実測 2026-09-23**
   assert.equal(Math.min(...Object.values(slack)), 228, "最小の余裕（滋賀）");

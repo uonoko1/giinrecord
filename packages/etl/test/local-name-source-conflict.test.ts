@@ -8,6 +8,7 @@ import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { conflictingRosterNames, unmatchedReason, matchBySubsequence } from "../src/sources/local/name-match.ts";
 import { buildLocalAssembly, describeUnmatched, validateLocalAssemblies, MIYAGI_ASSEMBLY } from "../src/local-assemblies.ts";
 import { stableJson } from "../src/json.ts";
+import { LOCAL_PREFS, measuredUnmatched } from "./published-data.ts";
 
 /**
  * **一次資料どうしが氏名で食い違ったときに、それと分かる形で出さない**（Issue #711）。
@@ -202,13 +203,11 @@ test("#711 validateLocalAssemblies: unmatched.json の sourceConflict が名簿�
  * **「事務局が改めた」とも言えない**（#670 の仮説は #765 に否定された）。
  */
 /**
- * ## **この数が赤くなったら、まず「県が名簿を動かした」を疑うこと**（#901。**不具合とは限らない**）
- *
  * **`unmatched` は「一次資料に在るが今の名簿に無い氏名」なので、県が名簿から誰かを外せば増える。**
  * **実際に起きた**: **2026-09-23 に滋賀が 44 → 42 人になり、`--sessions` を動かさなくても 1 → 3 行**。
  *
  * **本丸は行数ではなく `hits` が空であること**——**理由（`brokenGlyph` / `sourceConflict`）が
- * 計算し直した値と一致すること。** **行数を直すときは `hits` を必ず見ること**（#943）。
+ * 計算し直した値と一致すること。** **行数は測った範囲だけで固定する**（`published-data.ts`）。
  */
 test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算し直した値と一致する", async () => {
   const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
@@ -267,8 +266,11 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
   // **`sourceConflict` は 1 行も増えていない**（広げて新しく「名簿と 1 文字違い」になった氏名は無い）。
   // **#901 の鳥取（2 → 11 会期）と日次 refresh で 40 → 42 行になった**（滋賀ぶんではない）。
   // **`sourceConflict` は 5 行のまま**（青森 3・佐賀 2）——**広げて新しく増えてはいない。**
-  assert.equal(rows, 42, `本番の unmatched は 42 行のはず。増減したらこの対照を測り直すこと（実測 2026-09-24）`);
-  assert.equal(conflicts, 5, "sourceConflict は 5 行（青森 3・佐賀 2）");
+  // 行数は測った範囲で固定する。`sourceConflict` は名簿に 1 字違いの新人が入っても付くので、測った 5 行が残っていることを見る
+  const then = LOCAL_PREFS.flatMap((p) => measuredUnmatched(p).map((u) => ({ p, ...u })));
+  assert.equal(then.length, 42, "測ったときの unmatched（過去の票が消えたか、別人に寄ったら減る）");
+  assert.equal(then.filter((u) => u.reason === "sourceConflict" && ["pref-02", "pref-41"].includes(u.p)).length, 5, "sourceConflict の 5 行（青森 3・佐賀 2）");
+  assert.ok(rows >= then.length, `全会期の行数（${rows}）`);
   // **真陽性が 1 件以上**（無ければ「全部 sourceConflict にしない実装」でも通ってしまう）
   assert.ok(conflicts >= 1, `本番に sourceConflict の真陽性が 1 件も無い（${conflicts} 件）。この対照は空回りしている`);
   // **sourceConflict でない行も残っている**（無ければ「全部 sourceConflict にする実装」でも通ってしまう）

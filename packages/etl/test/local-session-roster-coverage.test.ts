@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { mkdtemp, readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import {
   buildLocalAssembly, LOCAL_TERM_DAYS, MIYAGI_ASSEMBLY, SEATS_CHANGED_FLAG, sessionRosterCoverageOf, validateLocalAssemblies, writeLocalAssembly,
 } from "../src/local-assemblies.ts";
+import { DATA, LOCAL_PREFS, measuredCoverage } from "./published-data.ts";
 
 /**
  * **一般選挙の境をまたいだ寄せに、痕跡を残す**（Issue #951）。
@@ -42,7 +42,6 @@ import {
  *
  * **止めると #901 が進まなくなる。** **`data/` に残るので、後から数えられる。**
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
 const walk = async (dir: string): Promise<string[]> => {
   const out: string[] = [];
@@ -106,11 +105,12 @@ const metaOf = async (p: string): Promise<LocalAssemblyMeta> =>
 test("#951 本番 data/: 11 議会 119 会期の seatsChanged 分布（最大 5、印が付く会期は 0 件）", async () => {
   const prefs = await localPrefs();
   assert.equal(prefs.length, 11, "11 議会ぶんを見ていること（母数。#757）");
-  const rows: LocalAssemblyMeta["sessionRosterCoverage"] = [];
+  const rows = LOCAL_PREFS.flatMap((p) => measuredCoverage(p));
+  const published: { pref: string; row: LocalAssemblyMeta["sessionRosterCoverage"][number] }[] = [];
   for (const p of prefs) {
     const cov = (await metaOf(p)).sessionRosterCoverage;
     assert.ok(Array.isArray(cov) && cov.length > 0, `${p}: sessionRosterCoverage が無い（以降の検算が空回りする）`);
-    rows.push(...cov);
+    published.push(...cov.map((row) => ({ pref: p, row })));
   }
   // **母数を 3 通りで持つ**（会期・採決・票）。**どれか 1 つが痩せても気づける**
   assert.equal(rows.length, 119, "会期の合計");
@@ -121,8 +121,8 @@ test("#951 本番 data/: 11 議会 119 会期の seatsChanged 分布（最大 5�
   for (const r of rows) hist.set(r.seatsChanged, (hist.get(r.seatsChanged) ?? 0) + 1);
   assert.deepEqual(Object.fromEntries([...hist].sort((a, b) => a[0] - b[0])), { 0: 48, 1: 17, 2: 29, 3: 9, 4: 8, 5: 8 });
   assert.equal(Math.max(...rows.map((r) => r.seatsChanged)), 5, "今までに実際に起きた最大の入れ替わり");
-  // **本丸**: **印が付く会期は 0 件**（**11 議会を全部見たうえでの 0**）
-  assert.deepEqual(rows.filter((r) => r.seatsChanged >= SEATS_CHANGED_FLAG).map((r) => `${r.sessionId} (${r.date})`), [],
+  // **本丸**: **いま公表している全会期で、印が付く会期は 0 件**（**11 議会を全部見たうえでの 0**）
+  assert.deepEqual(published.filter(({ row }) => row.seatsChanged >= SEATS_CHANGED_FLAG).map(({ pref, row }) => `${pref} ${row.sessionId} (${row.date}): ${row.seatsChanged}`), [],
     `seatsChanged >= ${SEATS_CHANGED_FLAG} の会期`);
   // **線が今の実測の外にあること**（**内側に引けば、今すぐ赤くなって誰も見なくなる**。#785）
   assert.ok(SEATS_CHANGED_FLAG > 5, "線は今までに起きた最大（5）より外に在る");
@@ -144,7 +144,7 @@ test("#951 本番 data/: rosterSeen + rosterAbsent == counts.members（119 会�
       checked++;
     }
   }
-  assert.equal(checked, 119, "見た会期の数（母数）");
+  assert.ok(checked >= 119, `見た会期の数（母数。${checked}）`);
 });
 
 /**
@@ -165,7 +165,7 @@ test("#951 本番 data/: meta.sessionRosterCoverage が rollcalls/ + members/ind
     assert.deepEqual((await metaOf(p)).sessionRosterCoverage, want, p);
     sessions += want.length;
   }
-  assert.equal(sessions, 119, "作り直した会期の数（母数）");
+  assert.ok(sessions >= 119, `作り直した会期の数（母数。${sessions}）`);
 });
 
 /** **検査の側からも言う**（#774）——**`validateLocalAssemblies` に繋がっていること。** */

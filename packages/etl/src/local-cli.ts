@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { buildLocalAssembly, defaultSessionsFor, describeUnmatched, LOCAL_SOURCES, validateLocalAssemblies, writeLocalAssembly } from "./local-assemblies.ts";
+import { publishedSessionIds, runKeepingPublished } from "./local-published-sessions.ts";
 import { DEFAULT_SESSIONS, dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
 
 /**
@@ -64,7 +65,9 @@ if (!source || !Number.isInteger(sessions) || sessions < 1) {
 }
 const fetchedAt = new Date().toISOString();
 
-const run = await source.run({ sessions, fetchedAt, log: (line) => console.log(line) });
+// 既定で走るときだけ、公開済みの会期を落とさない（`--sessions` を明示した人は範囲を自分で決めている）
+const published = sessionsArg >= 0 ? [] : await publishedSessionIds(DATA, source.assembly.id);
+const run = await runKeepingPublished(source, published, { sessions, fetchedAt, log: (line) => console.log(line) });
 const built = buildLocalAssembly({
   assembly: source.assembly,
   members: run.roster.members,
