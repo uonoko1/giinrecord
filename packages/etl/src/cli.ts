@@ -23,7 +23,7 @@ import { CABINET, fetchCabinetPosts, meiboPageUrl } from "./sources/kantei-cabin
 import { matchCabinetPosts, type MatchedCabinetRole } from "./match-cabinet.ts";
 import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
 import { dietAssemblies, readSessionsOnDisk, validateDataset, writeDataset } from "./dataset.ts";
-import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
+import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
 import { readMemberIndex } from "./local-assemblies.ts";
 
 /**
@@ -228,9 +228,12 @@ unmatched.push(...proposed.unmatched);
 //
 // 前回出力の議案（data/bills/）を先に入れ、今回取得した分を重ねる（引き継ぐ回次の議案を消さない。#103）。
 const shugiinBills = new Map<string, SharedBill>(carried.bills.map((b) => [b.id, b]));
+// 指定より後の回次も読み直す（#1284）。そこでは、指定した回次に載り得ない議案（提出回次が後）は取りに行かない。
+const billSessions = shugiinBillSessions(plan);
+const lastTarget = Math.max(...targets);
 let shugiinMergedPages = 0;
-for (const session of targets) {
-  const list = await fetchShugiinBills(session);
+for (const session of billSessions) {
+  const list = await fetchShugiinBills(session, targets.includes(session) ? undefined : lastTarget);
   console.log(`session ${session}: ${list.length} shugiin bills (${list.filter((b) => b.shugiinGroupStance).length} with group stance)`);
   for (const b of list) if (addShugiinBillPage(shugiinBills, b)) shugiinMergedPages++;
 }
@@ -437,7 +440,7 @@ const dataset = {
       { name: "国会会議録検索システム 検索用API（参議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "sangiin"), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
       { name: "国会会議録検索システム 検索用API（衆議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "shugiin"), fetchedAt, house: "shugiin" as const, kind: "committee" as const },
       ...targets.map((s) => ({ name: `参議院 議案情報（第${s}回）`, url: billListUrl(s), fetchedAt, house: "sangiin" as const, kind: "bill" as const })),
-      ...targets.map((s) => ({ name: `衆議院 議案情報（第${s}回）`, url: shugiinBillListUrl(s), fetchedAt, house: "shugiin" as const, kind: "bill" as const })),
+      ...billSessions.map((s) => ({ name: `衆議院 議案情報（第${s}回）`, url: shugiinBillListUrl(s), fetchedAt, house: "shugiin" as const, kind: "bill" as const })),
       ...targets.map((s) => ({ name: `衆議院 質問答弁情報（第${s}回）`, url: shugiinQuestionListUrl(s), fetchedAt, house: "shugiin" as const, kind: "question" as const })),
       ...targets.map((s) => ({ name: `参議院 質問主意書（第${s}回）`, url: sangiinQuestionListUrl(s), fetchedAt, house: "sangiin" as const, kind: "question" as const })),
       // **house は both**（大臣は衆参どちらからも出る。実測 2026-10-08: 134 行のうち 衆 103 / 参 31）
