@@ -5,19 +5,17 @@ import { warekiToIso } from "./sangiin-members.ts";
 
 const BASE = "https://www.sangiin.go.jp/japanese/joho1/kousei/gian";
 
-/** 議案情報 一覧ページの URL（meta.sources 用）。 */
 export const billListUrl = (session: number) => `${BASE}/${session}/gian.htm`;
 
-/** 一覧ページの1行。 */
 export interface BillListItem {
-  /** 議案詳細ページ（絶対URL）。 */
+  /** 議案詳細ページの絶対 URL。 */
   href: string;
   title: string;
-  /** 表の summary 属性から「○○一覧」を除いたもの（例「法律案（内閣提出）」「人事案件」）。 */
+  /** 表の summary 属性から末尾の「一覧」を除いたもの（例「法律案（内閣提出）」「人事案件」）。 */
   category: string;
 }
 
-/** 議案詳細ページの内容のうち、採決への紐づけ（plenary）と提出者の名寄せ（proposers）に必要な部分。 */
+/** 議案詳細ページのうち、採決への紐づけ（plenary）と発議者の名寄せ（proposers）に使う部分。 */
 export interface Bill {
   /** `{提出回次}-{種別}-{提出番号}`（例 "221-参法-16"）。shared の Bill.id と同じ形。 */
   id: string;
@@ -27,34 +25,34 @@ export interface Bill {
   title: string;
   category: string;
   sourceUrl: string;
-  /** 「提出日」（参法なら参議院への提出＝受理の日）。ISO。無ければ undefined。 */
+  /** 「提出日」の ISO。参法なら参議院が受理した日。 */
   submittedOn?: string;
-  /** 「発議者」欄の原文（例「打越さく良君 外9名」）。欄が無い（内閣提出など）なら undefined。 */
+  /** 「発議者」欄の原文（例「打越さく良君 外9名」）。内閣提出などは欄が無い。 */
   proposerText?: string;
-  /** 発議者欄に氏名として載っている人（筆頭のみ。「外N名」の氏名はページに無いので含めない）。委員会発議なら空。 */
+  /** 発議者欄に氏名が載っている人。筆頭だけで、委員会発議なら空。 */
   proposers: string[];
-  /** 「提出者」欄の原文（委員会発議の参法。例「厚生労働委員長」）。個人の氏名ではないので名寄せしない。欄が無ければ undefined。 */
+  /** 委員会発議の参法の「提出者」欄の原文（例「厚生労働委員長」）。個人の氏名ではないので名寄せしない。 */
   submitterText?: string;
-  /** 「提出者区分」欄の原文（「議員発議」「委員会発議」）。閣法など欄が無ければ undefined。 */
+  /** 「提出者区分」欄の原文（「議員発議」「委員会発議」）。閣法などは欄が無い。 */
   submitterKind?: string;
-  /** 審議状況: 最も日付の新しい経過ブロックの「段階名 ＋ 議決の原文」（例「参議院本会議 可決」「参議院 ○○委員会 未了」「公布（法律第13号）」）。経過が無ければ undefined。 */
+  /** 日付が最新の経過ブロックの「段階名 議決の原文」（例「参議院本会議 可決」「参議院 ○○委員会 未了」「公布（法律第13号）」）。 */
   status?: string;
-  /** 「参議院本会議経過」ブロックごとの議決（原文）と、採決方法欄がリンクする投票結果ページの id。未議決（空欄）は含めない。 */
+  /** 参議院本会議の議決（原文）と、採決方法欄がリンクする投票結果ページの id。未議決は含めない。 */
   plenary: { decision: string; rollCallId?: string }[];
 }
 
-/** 議案1件の参議院本会議での議決1つ（突合の入力）。 */
+/** 参議院本会議での議決 1 つ。matchBillResults の入力。 */
 export interface BillDecision {
   title: string;
   /** 議決の原文（可決・否決・修正議決・同意・是認 など）。言い換えない。 */
   decision: string;
-  /** 議案ページが投票結果ページにリンクしていればその id（例 221-0331-v009）。 */
+  /** 議案ページがリンクする投票結果ページの id（例 221-0331-v009）。 */
   rollCallId?: string;
   /** 議案詳細ページ。 */
   sourceUrl: string;
 }
 
-/** 審議結果と突合できなかった採決（`data/unmatched-bills.json`）。人事・決議など議案情報に載らないものは正常にここへ来る。 */
+/** 審議結果と突合できなかった採決（`data/unmatched-bills.json`）。人事・決議など議案情報に載らない採決は正常にここへ来る。 */
 export interface UnmatchedBill {
   rollCallId: string;
   title: string;
@@ -68,11 +66,7 @@ export class BillParseError extends Error {
   }
 }
 
-/**
- * 一覧ページ gian.htm（UTF-8）。構造（2026-08-22 確認）:
- *   table.list_c[summary="法律案（内閣提出）一覧"] > tr > td×5（提出回次 / 提出番号 / 件名(a[href=./meisai/mNNN.htm]) / 議案要旨 / 提出法律案）
- * カテゴリごとに同形の table が並ぶ。人事案件等は末尾2列が空。
- */
+/** gian.htm（UTF-8）はカテゴリごとに table.list_c[summary="○○一覧"] が並び、件名が meisai/mNNN.htm にリンクする（2026-08-22 確認）。 */
 export function parseBillList(html: string, sourceUrl: string): BillListItem[] {
   const out: BillListItem[] = [];
   for (const table of parse(html).querySelectorAll("table.list_c")) {
@@ -88,32 +82,27 @@ export function parseBillList(html: string, sourceUrl: string): BillListItem[] {
 }
 
 /**
- * 議案詳細ページ meisai/mNNN.htm。構造（2026-08-22 確認）:
- *   table[summary="議案審議情報一覧"]      th 件名 / 種別 / 提出回次 / 提出番号 / 提出日 / 発議者（議員発議のみ）
- *   table[summary="参議院委員会等経過情報"] th 本付託日 / 付託委員会等 / 議決日 / 議決・継続結果
- *   table[summary="参議院本会議経過情報"]  th 議決日 / 議決 → td（可決・否決・同意・是認…／未議決は &nbsp;）
- *                                          th 採決方法 → td 押しボタン<a href="/japanese/joho1/kousei/vote/221/221-0331-v009.htm">
- *   table[summary="衆議院委員会等経過情報"] / table[summary="衆議院本会議経過情報"]  同形
- *   table[summary="その他の情報"]          th 公布年月日 / 法律番号
- * 発議者欄は「筆頭者君 外N名」の形で、外N名の氏名はこのページ（および提出法律案PDF）に載らない。載っている氏名だけを事実として取る。
- * 委員会発議の参法（提出者区分「委員会発議」）には発議者欄が無く、代わりに「提出者」欄に委員長名（例「厚生労働委員長」）が載る。
- * 委員長名は個人の氏名ではないので proposers には入れず、原文を submitterText に残す（Issue #64）。
- * plenary は参院の議決だけ（参院の採決に紐づけるため）。status は全ブロックから日付が最新のもの。
+ * meisai/mNNN.htm は table[summary] ごとに th と td が並ぶ（2026-08-22 確認）。未議決の議決欄は &nbsp;。
+ * 発議者欄は「筆頭者君 外N名」で、外N名の氏名はこのページにも提出法律案 PDF にも載らない。
+ * 委員会発議の参法は発議者欄が無く、「提出者」欄に委員長名が載る（#64）。
+ * plenary を参院の議決に限るのは、参院の採決に紐づけるため。
  */
 export function parseBill(html: string, sourceUrl: string): Bill {
   const root = parse(html);
-  const title = squash(cellAfter(root, "件名") ?? "");
+  const cell = (header: string) => squash(cellAfter(root, header) ?? "");
+  const title = cell("件名");
   if (!title) throw new BillParseError("件名が取得できません", sourceUrl);
-  const category = squash(cellAfter(root, "種別") ?? "");
-  const session = Number((cellAfter(root, "提出回次") ?? "").replace(/\D/g, ""));
+  const category = cell("種別");
+  const session = Number(cell("提出回次").replace(/\D/g, ""));
   if (!session) throw new BillParseError("提出回次が取得できません", sourceUrl);
-  const numberText = squash(cellAfter(root, "提出番号") ?? "");
+  const numberText = cell("提出番号");
   const number = /^\d+$/.test(numberText) ? Number(numberText) : undefined;
   const kind = billKind(category);
-  const submittedOn = warekiToIso(cellAfter(root, "提出日") ?? "");
-  const proposerText = squash(cellAfter(root, "発議者") ?? "") || undefined;
-  const submitterText = squash(cellAfter(root, "提出者") ?? "") || undefined;
-  const submitterKind = squash(cellAfter(root, "提出者区分") ?? "") || undefined;
+  const submittedOn = warekiToIso(cell("提出日"));
+  const proposerText = cell("発議者") || undefined;
+  const submitterText = cell("提出者") || undefined;
+  const submitterKind = cell("提出者区分") || undefined;
+  const status = statusOf(root);
   const plenary: Bill["plenary"] = [];
   for (const table of root.querySelectorAll('table[summary="参議院本会議経過情報"]')) {
     const decision = squash(cellAfter(table, "議決") ?? "");
@@ -126,16 +115,16 @@ export function parseBill(html: string, sourceUrl: string): Bill {
     id: `${session}-${kind}-${number ?? numberText}`, session, kind, ...(number !== undefined ? { number } : {}),
     title, category, sourceUrl, ...(submittedOn ? { submittedOn } : {}), ...(proposerText ? { proposerText } : {}),
     proposers: parseProposers(proposerText ?? ""), ...(submitterText ? { submitterText } : {}), ...(submitterKind ? { submitterKind } : {}),
-    ...(statusOf(root) ? { status: statusOf(root) } : {}), plenary,
+    ...(status ? { status } : {}), plenary,
   };
 }
 
-/** 参法のうち発議者の氏名が無いもの（委員会発議。「提出者 ○○委員長」）。timeline の bill 行にならないので件数をログに出す（黙ってスキップしない）。 */
+/** 発議者の氏名が無い参法（委員会発議）。timeline の bill 行にならないので、cli が件数をログに出す（黙って落とさない）。 */
 export function committeeBills(bills: readonly Bill[]): Bill[] {
   return bills.filter((b) => b.kind === "参法" && b.proposers.length === 0);
 }
 
-/** 種別（例「法律案（参法）」「人事案件」）→ BillKind。括弧内があればそれ、無ければ先頭2文字で既知のものに寄せ、残りは「その他」。 */
+/** 種別の原文（例「法律案（参法）」「人事案件」）。括弧の中、次に含まれる語で決め、どれでもなければ その他。 */
 function billKind(category: string): BillKind {
   const inner = category.match(/（([^（）]+)）/)?.[1];
   if (inner === "内閣提出") return "閣法";
@@ -144,10 +133,7 @@ function billKind(category: string): BillKind {
   return "その他";
 }
 
-/**
- * 発議者欄の原文「打越さく良君 外9名」→ ["打越さく良"]。
- * 「外N名」は人数であって氏名ではないので含めない（誰かは公表されていない。推測しない）。
- */
+/** 「打越さく良君 外9名」→ ["打越さく良"]。外N名が誰かは公表されていないので推測しない。 */
 export function parseProposers(text: string): string[] {
   return squash(text)
     .split(/\s+/)
@@ -156,7 +142,7 @@ export function parseProposers(text: string): string[] {
     .filter(Boolean);
 }
 
-/** 経過ブロック（段階名, 日付, 議決の原文）のうち日付が最新のものを「段階名 議決」で返す。同日は後のブロック（より後の段階）を優先。 */
+/** 同じ日付なら後に並ぶブロック（より後の段階）を採る。 */
 function statusOf(root: HTMLElement): string | undefined {
   const stages: { label: string; date: string; text: string }[] = [];
   const add = (label: string, date: string | undefined, text: string) => { if (date && text) stages.push({ label, date, text }); };
@@ -179,10 +165,7 @@ function statusOf(root: HTMLElement): string | undefined {
   return latest.label === "公布" ? `公布${latest.text}` : `${latest.label} ${latest.text}`;
 }
 
-/**
- * 一覧→各詳細ページを順に取得して Bill[] にする（採決の審議結果と、参法の発議者の両方に使う。詳細ページの取得は1回）。
- * 議案ページは審議が進むと内容が変わる（未議決→可決）ので、投票結果ページと違いディスクキャッシュを使わない。
- */
+/** 議案ページは審議が進むと書き換わる（未議決→可決）ので、投票結果ページと違ってディスクキャッシュを読まない。 */
 export async function fetchBills(session: number): Promise<Bill[]> {
   const listUrl = billListUrl(session);
   const items = parseBillList(await fetchText(listUrl, "utf-8", { noCache: true, session }), listUrl);
@@ -191,16 +174,13 @@ export async function fetchBills(session: number): Promise<Bill[]> {
   return out;
 }
 
-/** Bill[] のうち参議院本会議で議決済みのものを BillDecision[] にする（matchBillResults の入力）。 */
 export function toBillDecisions(bills: readonly Bill[]): BillDecision[] {
   return bills.flatMap((bill) => bill.plenary.map((p) => ({ title: bill.title, ...p, sourceUrl: bill.sourceUrl })));
 }
 
 /**
- * 投票結果ページの案件名から、議案名の比較に不要な装飾を除く。
- *   「日程第９　」（先頭の議事日程番号）
- *   「（内閣提出、衆議院送付）」「（衆議院提出）」「（○○君外３名発議）」（末尾の提出者・送付の注記）
- * 件名の一部である括弧（「（第１号）」「第五十条（ａ）」）は末尾であっても提出・送付・発議の語を含まないので残る。
+ * 投票結果ページの案件名から、先頭の「日程第９」と末尾の「（内閣提出、衆議院送付）」「（○○君外３名発議）」を除く。
+ * 件名の一部の括弧（「（第１号）」「第五十条（ａ）」）は提出・送付・発議の語を含まないので残る。
  */
 export function normalizeTitle(title: string): string {
   return squash(title)
@@ -209,12 +189,7 @@ export function normalizeTitle(title: string): string {
     .trim();
 }
 
-/**
- * 採決 ↔ 議決の突合。
- *   1. 議案ページが投票結果ページの id を指していればそれ（案件名の表記に依らない、最も確かな紐づけ）
- *   2. 無ければ正規化した案件名の完全一致。同名の議決が複数あり結果が割れるなら紐づけない（推測しない）
- * 紐づかなかった採決は unmatched に列挙する（人事・決議など議案情報に無いものは正常）。
- */
+/** 議案ページが指す投票結果ページの id を先に使う。案件名の表記に依らないので、正規化した案件名の一致より確か。 */
 export function matchBillResults(
   rollCalls: readonly RollCall[],
   decisions: readonly BillDecision[],
@@ -235,7 +210,7 @@ export function matchBillResults(
   return { results, unmatched };
 }
 
-/** 候補が1件、または全候補の議決が同じならそれ。割れていれば undefined（どれかを選ぶ＝推測になる）。 */
+/** 候補の議決が割れていれば undefined。どれかを選ぶのは推測になる。 */
 function unanimous(cands: BillDecision[] | undefined): BillDecision | undefined {
   if (!cands?.length) return undefined;
   return cands.every((c) => c.decision === cands[0].decision) ? cands[0] : undefined;
@@ -251,7 +226,7 @@ function rowOf(scope: HTMLElement, header: string): HTMLElement | undefined {
   return scope.querySelectorAll("tr").find((tr) => squash(tr.querySelector("th")?.text ?? "") === header);
 }
 
-/** header と一致する th の直後の td（「提出回次 / 提出番号」のように1行に th-td が2組ある行にも対応）。 */
+/** 「提出回次 / 提出番号」のように 1 行に th と td が 2 組並ぶので、行ではなく th の後ろの td を読む。 */
 function cellAfter(scope: HTMLElement, header: string): string | undefined {
   const th = scope.querySelectorAll("th").find((el) => squash(el.text) === header);
   let next = th?.nextElementSibling;
@@ -259,7 +234,7 @@ function cellAfter(scope: HTMLElement, header: string): string | undefined {
   return next?.text;
 }
 
-/** NBSP（空欄の &nbsp;）・全角空白を含む空白の連続を1つにして trim。 */
+/** 空欄は &nbsp; で書かれている。 */
 function squash(s: string): string {
   return s.replace(/[\s\u00a0　]+/g, " ").trim();
 }
