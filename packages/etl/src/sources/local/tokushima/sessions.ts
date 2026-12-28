@@ -33,7 +33,8 @@ export interface SessionIndex {
 }
 
 const YEAR_HEADING = /^(令和|平成)(\d+|元)年 定例会の概要$/;
-const SESSION_HEADING = /^(\d+)月 (定例会|臨時会)$/;
+/** 県は `6月 定例会` と `11月定例会` の 2 通りに書く（#1273） */
+const SESSION_HEADING = /^(\d+)月 ?(定例会|臨時会)$/;
 
 const sessionIdOf = (year: number, month: number): string => `${year}-${String(month).padStart(2, "0")}`;
 
@@ -59,7 +60,11 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     if (!caption) { tally?.drop("", "not-a-candidate"); continue; }
     const heading = cleanText(caption.text);
     const m = heading.match(SESSION_HEADING);
-    if (!m) { tally?.drop(heading, "not-a-session"); continue; }
+    if (!m) {
+      if (/定例会|臨時会/.test(heading)) throw new Error(`${baseUrl}: session heading "${heading}" cannot be read`);
+      tally?.drop(heading, "not-a-session");
+      continue;
+    }
     const links = fig.querySelectorAll("a").filter((a) => cleanText(a.text).startsWith("各議員の表決態度"));
     if (links.length !== 1) throw new Error(`${baseUrl} ${heading}: expected exactly one 各議員の表決態度 link, got ${links.length}`);
     const month = Number(m[1]);
@@ -97,7 +102,8 @@ export interface SessionPage {
 }
 
 const H1 = /^(令和|平成)(\d+|元)年(\d+)月(定例会|臨時会)\s*各議員の表決態度/;
-const PDF_TEXT = /^各議員の表決態度（(\d+)月(\d+)日採決）$/;
+/** 括弧は全角と半角、採決日は `閉会日` などの付くものがある（#1273） */
+const PDF_TEXT = /^各議員の表決態度[（(](\d+)月(\d+)日(?:開会日|閉会日)?採決[）)]$/;
 
 /** 会期ページ → 会期の原文と表決 PDF の一覧。表決態度の PDF が 1 本も無ければ例外。 */
 export function parseSessionPage(html: string, baseUrl: string): SessionPage {
@@ -114,7 +120,10 @@ export function parseSessionPage(html: string, baseUrl: string): SessionPage {
     if (!/\.pdf$/i.test(href.trim())) continue;
     const text = cleanText(a.text);
     const pm = text.match(PDF_TEXT);
-    if (!pm) continue;
+    if (!pm) {
+      if (text.startsWith("各議員の表決態度")) throw new Error(`${baseUrl}: 採決日の読めない表決態度の PDF "${text}"`);
+      continue;
+    }
     pdfs.push({ text, month: Number(pm[1]), day: Number(pm[2]), url: resolveTokushimaUrl(href, baseUrl) });
   }
   if (pdfs.length === 0) throw new Error(`${baseUrl}: no 各議員の表決態度 PDF`);

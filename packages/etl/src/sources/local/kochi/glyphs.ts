@@ -53,6 +53,13 @@ const opName = (fn: number): string => Object.keys(OPS).find((k) => (OPS as Reco
  */
 const READABLE_TEXT_RENDERING_MODES: ReadonlySet<number> = new Set([0, 2]);
 
+/**
+ * text matrix の拡大率として読んでよい 1 からの差。0702.pdf が a / d に 1.0000200271606445 を使う（#1273）。
+ * 拡大率は位置に正しく掛けるが、実データで確かめたのはこの幅だけなので、ほかの拡大は止める。
+ */
+const MAX_TEXT_SCALE_DRIFT = 1e-4;
+const isReadableScale = (s: number): boolean => Math.abs(s - 1) <= MAX_TEXT_SCALE_DRIFT;
+
 type Glyph = number | { unicode?: string; width?: number } | null;
 
 /**
@@ -78,12 +85,17 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
   let ty = 0;
   let lx = 0;
   let ly = 0;
+  // text matrix の拡大率（a と d）
+  let scaleX = 1;
+  let scaleY = 1;
   const startLine = (x: number, y: number): void => {
     lx = x;
     ly = y;
     tx = x;
     ty = y;
   };
+  /** Td / TD / T* の移動量は text matrix の拡大率が掛かる */
+  const moveLine = (dx: number, dy: number): void => startLine(lx + dx * scaleX, ly + dy * scaleY);
 
   for (let k = 0; k < fnArray.length; k++) {
     const fn = fnArray[k];
@@ -111,6 +123,8 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
         hScale = (args[0] as number) / 100;
         break;
       case OPS.beginText:
+        scaleX = 1;
+        scaleY = 1;
         startLine(0, 0);
         break;
       case OPS.setTextMatrix: {
@@ -118,19 +132,21 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
         const first = args[0] as unknown;
         const matrix = (args.length === 1 && typeof first === "object" && first !== null && "length" in (first as object) ? first : args) as ArrayLike<number>;
         const [a, b, c, d, e, f] = Array.from(matrix);
-        if (a !== 1 || b !== 0 || c !== 0 || d !== 1) throw new Error(`page ${pageNo}: rotated/scaled text matrix [${a},${b},${c},${d}] not supported`);
+        if (!isReadableScale(a) || b !== 0 || c !== 0 || !isReadableScale(d)) throw new Error(`page ${pageNo}: rotated/scaled text matrix [${a},${b},${c},${d}] not supported`);
+        scaleX = a;
+        scaleY = d;
         startLine(e, f);
         break;
       }
       case OPS.setLeadingMoveText:
         leading = -(args[1] as number);
-        startLine(lx + (args[0] as number), ly + (args[1] as number));
+        moveLine(args[0] as number, args[1] as number);
         break;
       case OPS.moveText:
-        startLine(lx + (args[0] as number), ly + (args[1] as number));
+        moveLine(args[0] as number, args[1] as number);
         break;
       case OPS.nextLine:
-        startLine(lx, ly - leading);
+        moveLine(0, -leading);
         break;
       case OPS.nextLineShowText:
       case OPS.nextLineSetSpacingShowText:
@@ -173,7 +189,7 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
     let x0: number | undefined;
     for (const g of glyphs) {
       if (typeof g === "number") {
-        x -= (g / 1000) * fontSize * hScale;
+        x -= (g / 1000) * fontSize * hScale * scaleX;
         continue;
       }
       if (!g || typeof g !== "object") continue;
@@ -183,11 +199,12 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
         x0 ??= x;
         str += u;
       }
-      x += ((g.width ?? 0) / 1000) * fontSize * hScale + charSpacing * hScale;
+      x += (((g.width ?? 0) / 1000) * fontSize + charSpacing) * hScale * scaleX;
     }
     if (str !== "" && x0 !== undefined) {
       const w = x - x0;
-      items.push({ str, x: x0, y: ty, w, h: fontSize, cx: x0 + w / 2, cy: ty + fontSize / 2 });
+      const h = fontSize * scaleY;
+      items.push({ str, x: x0, y: ty, w, h, cx: x0 + w / 2, cy: ty + h / 2 });
     }
     return x;
   }

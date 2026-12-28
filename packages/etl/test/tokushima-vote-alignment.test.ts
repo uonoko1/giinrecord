@@ -445,56 +445,40 @@ test("#875 G: 1012533.pdf の請願の節は凡例に `退` が無いのに `退
   await assert.rejects(parseVotePdf(FX("1012533.pdf")), /cell value "退" is not in the legend/);
 });
 
-/* ---------------- index が本数を取りこぼす ---------------- */
+/* ---------------- index と会期ページの、書き方の揺れ ---------------- */
 
 /**
- * **会期 index は 51 本の「各議員の表決態度」ページを持つが、`parseSessionIndex` は 33 本しか返さない。**
- *
- * 1. **figcaption が `11月定例会`（`月` の後に空白が無い）だと、正規表現 `/^(\d+)月 (定例会|臨時会)$/`
- *    に合わず、`continue` で黙って飛ばされる**——**例外にならないので気づけない。** **15 本。**
- * 2. **`平成31年・令和元年 定例会の概要` の年ページは、年見出しの正規表現に合わず例外になる**——**5 本。**
- *    **しかも前年リンクの文言も合わないので、令和2年ページから先へ辿れない。**
+ * 県は同じ文言を 2 通りに書く。見出しは `11月 定例会` と `11月定例会`、PDF のリンクは `（10月7日採決）` と `(10月7日採決)`。
+ * 片方しか読めないと会期が黙って抜ける（#875 で記録、#1273 で本番の令和8年11月定例会が抜けていた）。
  */
-test("#875 index: figcaption `11月定例会`（空白なし）が黙って飛ばされる。r06 は 4 本中 2 本しか返らない", () => {
-  const url = "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r06/";
-  const idx = parseSessionIndex(HTML("year-r06.html"), url);
-  assert.deepEqual(idx.sessions.map((s) => s.sessionId), ["2024-06", "2024-02"], "**実装が返す会期**");
-  // **実際には 4 本ある**
-  const links = [...HTML("year-r06.html").matchAll(/各議員の表決態度/g)];
-  assert.ok(links.length >= 4, `「各議員の表決態度」の出現 ${links.length}`);
-  // **飛ばされた 2 本の figcaption は `11月定例会` と `9月定例会`**（`月` の後に空白が無い）
-  assert.ok(HTML("year-r06.html").includes("11月定例会"), "**空白の無い figcaption**");
-  assert.ok(!/11月\s定例会/.test(HTML("year-r06.html")), "**空白ありの形は無い**");
+const yearPage = (n: string) => parseSessionIndex(HTML(`year-${n}.html`), `https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/${n}/`);
+
+test("#1273 index: `月` の後に空白が無い見出しも会期として読む", () => {
+  assert.deepEqual(yearPage("r06").sessions.map((s) => s.sessionId), ["2024-11", "2024-09", "2024-06", "2024-02"]);
+  assert.deepEqual(yearPage("h29").sessions.map((s) => s.sessionId), ["2017-11", "2017-09", "2017-06", "2017-02"]);
+  assert.deepEqual(yearPage("r02").sessions.map((s) => s.sessionId), ["2020-11", "2020-09", "2020-06", "2020-04", "2020-02"]);
 });
 
-test("#875 index: h29（4 本）も 3 本しか返らない／r02（5 本）は 2 本しか返らず前年へも辿れない", () => {
-  const h29 = parseSessionIndex(HTML("year-h29.html"), "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/h29/");
-  assert.deepEqual(h29.sessions.map((s) => s.sessionId), ["2017-09", "2017-06", "2017-02"], "**11月定例会 が落ちる**");
-  const r02 = parseSessionIndex(HTML("year-r02.html"), "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r02/");
-  assert.deepEqual(r02.sessions.map((s) => s.sessionId), ["2020-04", "2020-02"], "**11月・9月・6月 が落ちる**");
-  // **前年（平成31年・令和元年）へのリンクを見つけられない**——`令和1年 定例会の概要` を探すが、実物は `平成31年・令和元年 定例会の概要`
-  assert.equal(r02.previousYearUrl, undefined, "**ここで年の連鎖が切れる**");
+test("#1273 index: 会期らしいのに読めない見出しは、黙って飛ばさず例外にする", () => {
+  const html = HTML("year-r06.html").replace("11月定例会", "第11回定例会");
+  assert.throws(() => parseSessionIndex(html, "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r06/"), /第11回定例会/);
 });
 
-/**
- * **会期ページの PDF も取りこぼす。** **リンク文言が半角括弧 `(…)` や `閉会日採決` だと `PDF_TEXT` に合わない。**
- * **87 本のうち `parseSessionPage` が返すのは 36 本。**
- */
-test("#875 会期ページ: `(10月7日採決)`（半角括弧）は PDF_TEXT に合わず、r07 9月定例会は例外になる", () => {
-  const url = "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7307585/";
-  const html = HTML("sess-r07-7307585.html");
-  assert.ok(html.includes("各議員の表決態度(10月7日採決)"), "**ページには半角括弧の文言が在る**");
-  assert.throws(() => parseSessionPage(html, url), /no 各議員の表決態度 PDF/, "**それでも「PDF が無い」と言う**");
-  // **その PDF は実在して、しかも `parseVotePdf` では読める**（=「取りに行けていない」だけ）
-  // 1017725.pdf がその本である（フィクスチャに置いた）
+/** 平成31年・令和元年のページは年の見出しが違うので、令和2年から先へは辿れない。選挙の前なので読む必要は無い */
+test("#875 index: 令和2年のページから前年へは辿れない", () => {
+  assert.equal(yearPage("r02").previousYearUrl, undefined);
 });
 
-test("#875 会期ページ: `閉会日採決` も PDF_TEXT に合わない（h29 11月定例会は 3 本中 1 本）", () => {
-  const url = "https://www.pref.tokushima.lg.jp/gikai/honkaigi/h29/gika1711-3.html";
-  const page = parseSessionPage(HTML("sess-h29-gika1711-3.html"), url);
-  assert.equal(page.pdfs.length, 1, "**実装が返す PDF**");
-  assert.ok(HTML("sess-h29-gika1711-3.html").includes("各議員の表決態度（12月15日閉会日採決）"), "**拾えていない 1 本**");
-  assert.ok(HTML("sess-h29-gika1711-3.html").includes("各議員の表決態度（11月27日開会日採決）"), "**拾えていない もう 1 本**");
+test("#1273 会期ページ: 半角括弧・`開会日採決`・`閉会日採決` のリンクも PDF として読む", () => {
+  const r07 = parseSessionPage(HTML("sess-r07-7307585.html"), "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7307585/");
+  assert.deepEqual(r07.pdfs.map((p) => [p.month, p.day]), [[10, 7]]);
+  const h29 = parseSessionPage(HTML("sess-h29-gika1711-3.html"), "https://www.pref.tokushima.lg.jp/gikai/honkaigi/h29/gika1711-3.html");
+  assert.equal(h29.pdfs.length, 3);
+});
+
+test("#1273 会期ページ: 表決態度の PDF なのに採決日が読めないリンクは、黙って飛ばさず例外にする", () => {
+  const html = HTML("sess-r07-7307585.html").replace("(10月7日採決)", "(最終日)");
+  assert.throws(() => parseSessionPage(html, "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7307585/"), /最終日/);
 });
 
 /* ---------------- 名簿に無い議員（2025 年の 2 本） ---------------- */
@@ -527,6 +511,8 @@ test("#875 2025 年の 2 本は 38 人。`北島 一人` と `古川 広志` は
  * |---|---|---|
  * | 共通 | 6 本 | 6 本 |
  * | 違い | `1017725.pdf`（到達できない） | **`1028727.pdf`（この PR で読めるようになった）** |
+ *
+ * #1273 で会期ページのリンクが読めるようになり、`1017725.pdf` も本番に出た（上の #875 の測定がこの本を見ている）。
  *
  * ## **`members` は行ごとに取る**
  *
