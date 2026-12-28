@@ -1,6 +1,6 @@
 import type { LocalMember, LocalRollCall, LocalUnmatchedName, LocalVote, VoteValue } from "@seiji-kiroku/shared";
 import { TOKUSHIMA_ASSEMBLY } from "./site.ts";
-import { legendKey, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
+import { legendOf, type VotePdf } from "./votes-pdf.ts";
 // 氏名の突き合わせは 7 県で共通（#636）。徳島の PDF はフルネーム。
 import { localNameKey as nameKey, matchBySubsequence as matchName } from "../name-match.ts";
 
@@ -27,8 +27,7 @@ const MAPPED_BY_LEGEND: Record<string, VoteValue> = {
 };
 
 export function mapLegend(raw: string, legend: Record<string, string>, label: string): LocalVote {
-  if (raw === UNKNOWN_CELL) return { raw, legend: UNKNOWN_LEGEND };
-  const meaning = legend[legendKey(raw)];
+  const meaning = legendOf(raw, legend);
   // 失敗メッセージは ETL が落ちたとき人間が最初に読むもの。label（どの議会・会期・議案か）が無いと
   // 「どこかで凡例に無い値が出た」としか分からない（#679）。他の 6 県の legendOf と同じ形にそろえる。
   if (!meaning) throw new Error(`${label}: cell "${raw}" is not in the legend (${Object.keys(legend).join("")})`);
