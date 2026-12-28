@@ -235,6 +235,17 @@ export type CabinetRoleEntry = {
   cabinet: number;
   /** 名簿ページの URL。一次資料。 */
   sourceUrl: string;
+  /** 終わった内閣の役職だけに在る（#1141）。無ければ現職。 */
+  past?: PastCabinetRole;
+};
+/** 首相官邸「歴代内閣」の名簿の原文（#1141）。この欄が在る行の `date` は就任日ではなく、名簿から在任と言える日。 */
+export type PastCabinetRole = {
+  /** 例「第2次岸田内閣 改造内閣」。 */
+  cabinetName: string;
+  /** 例「令和5年8月4日現在」。 */
+  asOfText?: string;
+  /** 本人の在任期間。書かれている行だけ。 */
+  periodText?: string;
 };
 export type TimelineEntry = VoteEntry | BillEntry | SpeechEntry | StanceEntry | QuestionEntry | AttendanceEntry | CommitteeRoleEntry | CabinetRoleEntry | LocalVoteEntry;
 
