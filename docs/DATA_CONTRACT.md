@@ -311,7 +311,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
   `/`・`/assemblies`・`/coverage` は議員について「議会ごとに何人か」しか使わないのに `members/index.json` 全件（1,057 行 / raw 259KB / gzip 40KB）を読んでいたので、この集計（raw 602B / gzip 187B）だけを読むようにした。`members/index.json` は `/members` の一覧と `/assemblies/{id}` で使うので残る（**あちらは全件が要る**）。
   書くのは `members/index.json` を書く側（国会の日次 ETL の `writeDataset` と地方 ETL の `writeLocalAssembly`）の両方。
   不変条件（`validateDataset`）: **`members/index.json` を数え直した結果と完全に一致すること**、および**ファイルが存在すること**。`stableJson` どうしの比較なので、**議会間で人数を入れ替えても（合計が同じでも）違反になる**（#435 と同じ穴を作らない）。食い違えば 3 ページが違う人数を出すので違反にする（「記録が出ない」より重い、利用者から検出できない虚偽）。
-- `Member.terms` は回次ごとの名簿の (会派, 選挙区, 任期満了) を新しい順に並べ、隣接する回次で同じなら1つに畳む（`sessionFrom`〜`sessionTo`）。氏名・かなは最新回次の表記。
+- `Member.terms` は回次ごとの名簿の (会派, 選挙区, 任期満了) を新しい順に並べ、隣接する回次で同じなら1つに畳む（`sessionFrom`〜`sessionTo`）。氏名・かな・本名（`legalName`）は最新回次の表記。最新の名簿に `[本名]` の記載が無ければ `legalName` は持たない（名簿の [ ] は「通称名使用議員の本名」なので、無いことが記載である）。前回出力に在った項目が消えるときは `data/` を書かずに止まる（`lostMemberFields`、#1283）。
 - 採決時点の会派は回次で引く（`groupAt(member, session)`）。名簿は会期後のスナップショットなので、第 N 回の採決には第 N 回の名簿の term、無ければ（会期中の辞職・任期満了）手元で最も新しい過去の回次の term を使う。後の回次の名簿しか無ければ「不明」とし、会派移動の時期を推定しない。
 - 名寄せは「氏名＋採決時点の会派」。氏名で1人に絞れるときは会派が食い違っても紐づけるが、投票結果ページの会派がその議員のどの回次の名簿の会派（略称・旧称を含む）とも一致しなければ `group-mismatch.json` に載る（`voteGroup` は投票ページの原文、`rosterGroup` は採決時点の名簿の会派。採決時点の名簿が無ければ手元の全会派を `/` で連結）。同姓同名は採決時点の会派で分け、分けられなければ `unmatched.json` に載る（別の回次の会派では推定しない）。`memberId` は `members/index.json` に、`rollCallId` は `rollcalls/index.json` に存在する。
 - `timeline` は日付降順（回次をまたいでも一つの timeline）。
