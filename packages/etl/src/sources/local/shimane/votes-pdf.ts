@@ -112,29 +112,19 @@ function columnsOf(page: PageGeometry, head: Item, pageNo: number): Omit<Columns
 }
 
 /**
- * 隣り合う 2 欄の境目を、[lo, hi) の本文の文字の左端の一番広い隙間の中点に置く。
- * right は右の欄の書き出し。左の欄の文字列がここまで届いていれば、右の欄の中身も同じ文字列に入っている。
+ * 議案番号｜件名 の境目。件名は左揃えなので、[lo, hi) で一番多く並ぶ左端を件名の書き出し（right）とし、その左隣との中点で切る。
+ * 一番広い隙間で切ると、件名の途中で分かれた文字列（2024-11 の 3 ページ目、2025-02 の 3 ページ目）を件名の書き出しと取り違える。
  */
-function boundaryBetween(pages: PageGeometry[], bodyTops: number[], lo: number, hi: number, what: string): { boundary: number; right: number } {
-  const xs: number[] = [];
-  for (const [pi, page] of pages.entries()) {
-    for (const i of page.items) {
-      if (i.y < bodyTops[pi] && i.x > lo && i.x < hi) xs.push(i.x);
-    }
-  }
+function numberTitleBoundary(pages: PageGeometry[], bodyTops: number[], lo: number, hi: number): { boundary: number; right: number } {
+  const xs = pages.flatMap((page, pi) => page.items.filter((i) => i.y < bodyTops[pi] && i.x > lo && i.x < hi).map((i) => i.x));
   const groups = cluster(xs, 1);
-  let gap = 0;
-  let boundary = 0;
-  let right = 0;
-  for (let i = 0; i + 1 < groups.length; i++) {
-    if (groups[i + 1] - groups[i] > gap) {
-      gap = groups[i + 1] - groups[i];
-      boundary = (groups[i] + groups[i + 1]) / 2;
-      right = groups[i + 1];
-    }
-  }
-  if (gap < MIN_COLUMN_GAP) throw new Error(`${what} columns cannot be told apart (widest gap ${gap.toFixed(1)}pt)`);
-  return { boundary, right };
+  const count = (x: number): number => xs.filter((v) => Math.abs(v - x) <= 1).length;
+  // 件名がどれも 1 行なら議案番号と同数になるので、同数なら右を採る
+  const k = groups.reduce((best, x, n) => (count(x) >= count(groups[best]) ? n : best), 0);
+  if (k === 0) throw new Error("議案番号 and 件名 columns cannot be told apart (no text left of 件名)");
+  const gap = groups[k] - groups[k - 1];
+  if (gap < MIN_COLUMN_GAP) throw new Error(`議案番号 and 件名 columns cannot be told apart (gap ${gap.toFixed(1)}pt)`);
+  return { boundary: (groups[k - 1] + groups[k]) / 2, right: groups[k] };
 }
 
 /** 欄の中心が同じとみなす x の差。 */
@@ -392,7 +382,7 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
   });
   const bodyTops = pages.map((page, pi) => bodyTopOf(page, heads[pi]));
   const raw = pages.map((page, pi) => columnsOf(page, heads[pi], pi + 1));
-  const numberTitle = boundaryBetween(pages, bodyTops, raw[0].numberCenter - 40, raw[0].titleCenter, "議案番号 and 件名");
+  const numberTitle = numberTitleBoundary(pages, bodyTops, raw[0].numberCenter - 40, raw[0].titleCenter);
   const titleReferred = leftAlignedBoundary(pages, bodyTops, raw[0].titleCenter, raw[0].referred[1], numberTitle.right, "件名 and 付託委員会");
   const cols: Columns[] = raw.map((r) => ({
     number: [0, numberTitle.boundary],

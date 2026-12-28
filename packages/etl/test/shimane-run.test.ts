@@ -8,6 +8,7 @@ import { runShimane, type Fetcher } from "../src/sources/local/shimane/index.ts"
 import { SHIMANE_ASSEMBLY } from "../src/sources/local/shimane/site.ts";
 import { DISTRICT_PAGES } from "../src/sources/local/shimane/roster.ts";
 import { buildLocalAssembly, validateLocalAssemblies, writeLocalAssembly } from "../src/local-assemblies.ts";
+import { runKeepingPublished } from "../src/local-published-sessions.ts";
 
 // 島根県議会 ETL の取得部（Issue #221）: 名簿（選挙区別 index → 12 選挙区）→ 会期 index（最近＋過去）
 // → 会期ページ →「議員別採決結果一覧」PDF（＋議決日を読む「議決結果一覧」PDF）。
@@ -44,11 +45,11 @@ function fakeFetcher(): Fetcher & { urls: string[] } {
 
 const run = await runShimane({ sessions: 1, fetchedAt: "2026-08-24T00:00:00.000Z", fetcher: fakeFetcher() });
 
-test("runShimane: 名簿 35 人・直近 1 会期の採決 30 件。会期は通算回次で識別する", async () => {
+test("runShimane: 名簿 35 人・直近 1 会期の採決 30 件。会期は年月で識別する", async () => {
   assert.equal(run.roster.members.length, 35);
   assert.equal(run.roster.asOf, "2023-05-17");
   assert.deepEqual(run.sessions.map((s) => [s.sessionId, s.sessionLabel, s.rollcalls, s.unknownCells, s.sourceUrl, s.pdfUrl]), [
-    ["499", "令和8年6月定例会（第499回）", 30, 0, session0806, `${session0806}index.data/r0806_giinbetu_kekka.pdf`],
+    ["2026-06", "令和8年6月定例会（第499回）", 30, 0, session0806, `${session0806}index.data/r0806_giinbetu_kekka.pdf`],
   ]);
   assert.equal(run.rollCalls.length, 30);
   assert.deepEqual(run.unmatched, []);
@@ -96,7 +97,7 @@ test("writeLocalAssembly + validateLocalAssemblies（島根）: 契約違反な�
   // 議員数 × 議案数 のセル（不明を含む）と、不明セル 0
   assert.deepEqual(built.meta.counts, { members: 35, rollcalls: 30, cells: 35 * 30, unknownCells: 0, unmatchedNames: 0 });
 
-  const rc = JSON.parse(await readFile(join(dir, "assemblies/pref-32/rollcalls/499/pref-32-499-20260702-議案-第77号.json"), "utf8"));
+  const rc = JSON.parse(await readFile(join(dir, "assemblies/pref-32/rollcalls/2026-06/pref-32-2026-06-20260702-議案-第77号.json"), "utf8"));
   assert.deepEqual(rc.referredCommittees, ["総務委員会", "防災地域建設委員会", "環境厚生委員会", "農林水産商工委員会"]);
   assert.deepEqual(rc.counts, { yes: 34, no: 0 });
   assert.equal(rc.method, undefined);
@@ -115,7 +116,7 @@ test("writeLocalAssembly + validateLocalAssemblies（島根）: 契約違反な�
 
   // 会期一覧の date は最終議決日
   const sessions = JSON.parse(await readFile(join(dir, "assemblies/pref-32/sessions.json"), "utf8"));
-  assert.deepEqual(sessions, [{ id: "499", label: "令和8年6月定例会（第499回）", date: "2026-07-02", rollcalls: 30, sourceUrl: session0806, fetchedAt: "2026-08-24T00:00:00.000Z" }]);
+  assert.deepEqual(sessions, [{ id: "2026-06", label: "令和8年6月定例会（第499回）", date: "2026-07-02", rollcalls: 30, sourceUrl: session0806, fetchedAt: "2026-08-24T00:00:00.000Z" }]);
 });
 
 test("validateLocalAssemblies: referredCommittees が空の配列なら契約違反", async () => {
@@ -131,7 +132,7 @@ test("validateLocalAssemblies: referredCommittees が空の配列なら契約違
     unmatched: run.unmatched,
   });
   await writeLocalAssembly(dir, built);
-  const path = join(dir, "assemblies/pref-32/rollcalls/499/pref-32-499-20260702-議案-第77号.json");
+  const path = join(dir, "assemblies/pref-32/rollcalls/2026-06/pref-32-2026-06-20260702-議案-第77号.json");
   const rc = JSON.parse(await readFile(path, "utf8"));
   const { writeFile } = await import("node:fs/promises");
   const { stableJson } = await import("../src/json.ts");
@@ -145,14 +146,14 @@ const run2 = await runShimane({ sessions: 2, fetchedAt: "2026-08-24T00:00:00.000
 
 test("runShimane: 2 会期（第499回・第498回）を新しい順に読む。回次の無い会期は西暦＋月の sessionId", () => {
   assert.deepEqual(run2.sessions.map((s) => [s.sessionId, s.sessionLabel, s.rollcalls, s.unknownCells]), [
-    ["499", "令和8年6月定例会（第499回）", 30, 0],
+    ["2026-06", "令和8年6月定例会（第499回）", 30, 0],
     // 過去の定例会の概要のリンク文言には回次が無いので {西暦}-{月2桁}
     ["2026-02", "令和8年2月定例会", 82, 0],
   ]);
   assert.equal(run2.rollCalls.length, 30 + 82);
   // どちらの会期でも名簿に寄せられなかった氏名は無い
   assert.deepEqual(run2.unmatched, []);
-  assert.deepEqual(run2.summary.map((s) => [s.sessionId, s.members, s.rows, s.unknownCells]), [["499", 35, 30, 0], ["2026-02", 35, 82, 0]]);
+  assert.deepEqual(run2.summary.map((s) => [s.sessionId, s.members, s.rows, s.unknownCells]), [["2026-06", 35, 30, 0], ["2026-02", 35, 82, 0]]);
 });
 
 test("runShimane: 令和8年2月の議決日は議決結果一覧から（3月12日）。全角の「承認第１号」も突き合わせる", () => {
@@ -213,7 +214,7 @@ test("writeLocalAssembly + validateLocalAssemblies（島根・2 会期）: 契�
   // 会期一覧は新しい順で、date は会期ごとの最終議決日
   const sessions = JSON.parse(await readFile(join(dir, "assemblies/pref-32/sessions.json"), "utf8"));
   assert.deepEqual(sessions.map((s: { id: string; date: string; rollcalls: number }) => [s.id, s.date, s.rollcalls]), [
-    ["499", "2026-07-02", 30],
+    ["2026-06", "2026-07-02", 30],
     ["2026-02", "2026-03-12", 82],
   ]);
 
@@ -257,4 +258,39 @@ test("#866 validateLocalAssemblies: members の timeline の件名が原本と�
   await writeFile(path, stableJson(d));
   const violations = await validateLocalAssemblies(dir);
   assert.ok(violations.some((x) => /title/.test(x) && /timeline/.test(x)), violations.join("\n") || "違反が 1 件も出ていない");
+});
+
+/* ---------- 会期が「最近」から「過去」へ移る（#1273） ---------- */
+
+const archived0806 = session0806.replace("/saikin/", "/gikai_kako/");
+/** 令和8年6月定例会が「過去の定例会の概要」に載った後の県のサイト。`still` なら「最近」にもまだ残っている */
+function movedFetcher(still: boolean): Fetcher {
+  const now = fakeFetcher();
+  const link = '<a href="/gikai/ugoki/gikai_kako/r0802/">';
+  return {
+    text: async (url) => {
+      if (url === `${origin}/gikai/ugoki/gikai_kako/`) return (await now.text(url)).replace(link, `<a href="${archived0806}">令和８年６月定例会</a>${link}`);
+      if (url === `${origin}/gikai/ugoki/saikin/` && !still) return '<div id="page-content"><a href="r0809/">令和８年９月定例会（第５００回）の概要</a></div>';
+      if (url === `${origin}/gikai/ugoki/saikin/r0809/`) return '<div id="page-content"><h1>令和８年９月定例会の概要</h1></div>';
+      if (url === archived0806) return (await now.text(session0806)).replaceAll("/saikin/r0806/", "/gikai_kako/r0806/");
+      return now.text(url);
+    },
+    bytes: (url) => now.bytes(url.replace(archived0806, session0806)),
+  };
+}
+const fetchedAt = "2026-09-20T00:00:00.000Z";
+const idsOf = (r: { rollCalls: { id: string }[] }): string[] => r.rollCalls.map((rc) => rc.id);
+
+test("#1273 会期が「過去」へ移っても取り込みは止まらず、採決の id は変わらない", async () => {
+  const source = { assembly: SHIMANE_ASSEMBLY, run: (o: { sessions: number; fetchedAt: string }) => runShimane({ ...o, fetcher: movedFetcher(false) }) };
+  const moved = await runKeepingPublished(source, run.sessions.map((s) => s.sessionId), { sessions: 1, fetchedAt });
+  assert.deepEqual(moved.sessions.map((s) => s.sourceUrl), [archived0806]);
+  assert.equal(idsOf(moved).length, 30);
+  assert.deepEqual(idsOf(moved), idsOf(run));
+});
+
+test("#1273 同じ会期が「最近」と「過去」の両方に載っていても、1 回だけ読む", async () => {
+  const both = await runShimane({ sessions: 2, fetchedAt, fetcher: movedFetcher(true) });
+  assert.deepEqual(both.sessions.map((s) => s.sessionLabel), ["令和8年6月定例会（第499回）", "令和8年2月定例会"]);
+  assert.equal(new Set(idsOf(both)).size, both.rollCalls.length);
 });
