@@ -9,15 +9,12 @@
  "referral": {
   "shugiin": {
    "committee": "総務",
-   "date": "2026-07-23"
+   "date": "2026-10-05"
   }
  },
- "result": {
-  "shugiin": "閉会中審査"
- },
  "session": 221,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BEE.htm",
- "status": "衆議院で閉会中審査",
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D32.htm",
+ "status": "撤回",
  "submitterGroups": [
   "国民民主党・無所属クラブ"
  ],

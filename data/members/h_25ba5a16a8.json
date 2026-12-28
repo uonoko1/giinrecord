@@ -1,5 +1,6 @@
 {
  "assemblyId": "diet-shugiin",
+ "current": true,
  "house": "shugiin",
  "id": "h_25ba5a16a8",
  "kana": "いしい けいいち",
@@ -12,6 +13,7 @@
    "group": "無所属",
    "house": "shugiin",
    "sessionFrom": 221,
+   "sessionTo": 222,
    "timesElected": 11
   }
  ],

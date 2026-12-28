@@ -1,0 +1,52 @@
+{
+ "house": "shugiin",
+ "id": "222-衆法-4",
+ "kind": "衆法",
+ "number": 4,
+ "received": {
+  "sangiin": "2026-11-26",
+  "shugiin": "2026-11-25"
+ },
+ "referral": {
+  "sangiin": {
+   "committee": "経済産業",
+   "date": "2026-12-09"
+  },
+  "shugiin": {
+   "noteText": "審査省略"
+  }
+ },
+ "result": {
+  "lawNumber": "101",
+  "promulgated": "2026-12-18",
+  "sangiin": "可決",
+  "shugiin": "可決"
+ },
+ "session": 222,
+ "shugiinGroupStance": {
+  "no": [
+   "日本共産党"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "中道",
+   "日本維新の会",
+   "国民民主党・無所属クラブ",
+   "参政党",
+   "チームみらい",
+   "志士の会"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3866.htm",
+ "status": "成立",
+ "submitterNames": [
+  "岩田和親"
+ ],
+ "submitterText": "経済産業委員長",
+ "submitters": [
+  "h_2b1a9091f7"
+ ],
+ "supporterNames": [],
+ "title": "フュージョンエネルギーの研究開発及び利用の推進に関する法律案"
+}
