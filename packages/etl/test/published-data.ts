@@ -15,7 +15,7 @@ export const DATA = process.env.SEIJI_DATA_DIR ?? fileURLToPath(new URL("../../.
 export type LocalPref = keyof typeof MEASURED;
 
 /**
- * 実測値を固定したときの範囲と名簿。`through` は最終議決日（会期で切らないのは、同じ会期に採決が増える県があるため）。
+ * 実測値を固定したときの範囲と名簿。`from` は最初の議決日（測ったあとで古い会期を足した議会だけが持つ）。`through` は最終議決日（会期で切らないのは、同じ会期に採決が増える県があるため）。
  * `unmatched` はそのとき名簿に寄らなかった氏名（原文のまま）。**新しい `data/` に合わせて書き換えない。**
  */
 export const MEASURED = {
@@ -28,9 +28,9 @@ export const MEASURED = {
   "pref-31": { through: "2026-06-29", rosterAsOf: "2023-04-30", members: 35, unmatched: ["内田隆議員", "藤縄議員"] },
   "pref-32": { through: "2026-07-02", rosterAsOf: "2023-05-17", members: 35, unmatched: [] },
   "pref-36": { through: "2026-09-11", rosterAsOf: "2026-09-20", members: 36, unmatched: ["北島 一人", "古川 広志"] },
-  "pref-39": { through: "2026-07-10", rosterAsOf: "2026-07-30", members: 36, unmatched: ["橋本敏男", "武石利彦", "田所裕介"] },
+  "pref-39": { from: "2025-06-27", through: "2026-07-10", rosterAsOf: "2026-07-30", members: 36, unmatched: ["橋本敏男", "武石利彦", "田所裕介"] },
   "pref-41": { through: "2026-07-01", rosterAsOf: "2025-04-01", members: 37, unmatched: ["桃崎裕介", "猪村理恵子"] },
-} as const satisfies Record<string, { through: string; rosterAsOf: string; members: number; unmatched: readonly string[] }>;
+} as const satisfies Record<string, { from?: string; through: string; rosterAsOf: string; members: number; unmatched: readonly string[] }>;
 
 export const LOCAL_PREFS = Object.keys(MEASURED).sort() as LocalPref[];
 
@@ -58,8 +58,10 @@ export const publishedMembers = (pref: LocalPref): LocalMember[] =>
   readJson<LocalMember[]>("members", "index.json").filter((m) => m.assemblyId === pref);
 
 /** 測った範囲の採決（中身は公表したまま） */
-export const measuredRollCalls = (pref: LocalPref): LocalRollCall[] =>
-  publishedRollCalls(pref).filter((rc) => rc.date <= MEASURED[pref].through);
+export const measuredRollCalls = (pref: LocalPref): LocalRollCall[] => {
+  const { from = "", through }: { from?: string; through: string } = MEASURED[pref];
+  return publishedRollCalls(pref).filter((rc) => from <= rc.date && rc.date <= through);
+};
 
 /**
  * 測ったときに名簿へ寄っていなかった票か。名簿は選挙・辞職で動くので、いまの `memberId` では数えない
