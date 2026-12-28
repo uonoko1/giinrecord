@@ -25,7 +25,7 @@ import { pastCabinetRoles, readCabinetHistory } from "./match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "./sources/kantei-past-cabinets.ts";
 import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
 import { dietAssemblies, readSessionsOnDisk, validateDataset, writeDataset } from "./dataset.ts";
-import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
+import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostMemberFields, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
 import { readMemberIndex } from "./local-assemblies.ts";
 
 /**
@@ -518,6 +518,15 @@ if (lostWords.length) {
     console.error("  If the 一次資料 really stopped publishing them, confirm it on the source page before changing this guard.");
     process.exit(1);
   }
+}
+
+// 前回出力の議員の個票が持っていた項目（本名 legalName など）が、今回の出力で消えていないか（#1283）。
+// mergeRosters は新しい名簿を正とするので、名簿の側（またはパーサ）で項目が落ちると個票からも落ちる。
+const lostMembers = lostMemberFields(carried.members, dataset.details);
+if (lostMembers.length) {
+  refuseToPublish(`member fields lost since the previous output (same member id, field was present and is now absent): ${lostMembers.length} members of ${carried.members.length}`,
+    lostMembers.map((l) => `${l.id} (${l.name}): ${l.fields.join(" ")}`),
+    "data/ is unchanged. If the 名簿 and the profile page both stopped publishing the field, add it to CONFIRMED_WITHDRAWN in sessions.ts with the URL (#1283).");
 }
 
 await writeDataset(DATA, dataset);

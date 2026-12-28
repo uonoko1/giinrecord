@@ -47,6 +47,14 @@ describe("mergeRosters: 回次ごとの名簿をプロフィールIDで1人に�
     assert.equal(merged[0].sourceUrl, roster(221));
   });
 
+  test("実HTML: 新しい名簿が [本名] の記載をやめた人は legalName を持たない（#1283。第218回まで記載・第219回から無い）", () => {
+    const parsed = [218, 219].map((s) => ({ session: s, members: parseMemberList(fixture(`sangiin-giin-${s}`), roster(s), s) }));
+    const legalNameOf = (members: readonly Member[]) => members.find((m) => m.id === "m_025019")!.legalName;
+    assert.ok(legalNameOf(parsed[0].members));
+    assert.equal(legalNameOf(parsed[1].members), undefined);
+    assert.equal(legalNameOf(mergeRosters(parsed)), undefined);
+  });
+
   test("最新の名簿にいない人（辞職・任期満了）も Member として残り、term の sessionTo は最後にいた回次", () => {
     const merged = mergeRosters([
       { session: 217, members: [member("m_1", 217, "一 郎"), member("m_2", 217, "二 郎")] },
