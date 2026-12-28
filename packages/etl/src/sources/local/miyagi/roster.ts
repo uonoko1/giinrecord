@@ -3,9 +3,8 @@ import type { LocalMember } from "@seiji-kiroku/shared";
 import { cleanText, MIYAGI_ASSEMBLY, MIYAGI_ORIGIN, parsePostedDate, resolveMiyagiUrl } from "./site.ts";
 
 /**
- * 宮城県議会 議員名簿（Issue #157）。3 ページを合わせて 1 人分にする。
- *   会派別（会派の正式名称）・選挙区別（選挙区）・五十音順（ふりがな）。各ページの a 要素の href がプロフィールページで、
- *   その slug（例 meibo_yuzuki）を id の元にする（氏名からは作らない）。3 ページで人が食い違えば例外。
+ * 宮城県議会 議員名簿（Issue #157）。会派別（会派）・選挙区別（選挙区）・五十音順（ふりがな）の 3 ページを
+ * プロフィールページの slug（例 meibo_yuzuki）で突き合わせる。id は slug から作り、氏名からは作らない。
  */
 export const ROSTER_URLS = {
   kaiha: `${MIYAGI_ORIGIN}/site/kengikai/18meibo-kaiha.html`,
@@ -33,6 +32,12 @@ interface Link {
   text: string;
 }
 
+interface Section {
+  heading: string;
+  links: Link[];
+  texts: string[];
+}
+
 const SLUG = /\/site\/kengikai\/([A-Za-z0-9_-]+)\.html$/;
 
 function memberLinks(el: HTMLElement, baseUrl: string): Link[] {
@@ -44,13 +49,13 @@ function memberLinks(el: HTMLElement, baseUrl: string): Link[] {
   });
 }
 
-/** 見出し（h2/h3）ごとに、次の見出しまでの p 要素内のリンクを集める。 */
-function sections(html: string, headingTag: "h2" | "h3", baseUrl: string): { heading: string; links: Link[]; texts: string[] }[] {
+/** 見出しから次の同じ見出しまでの p 要素を 1 節にする。 */
+function sections(html: string, headingTag: "h2" | "h3", baseUrl: string): Section[] {
   const root = parse(html);
   const contents = root.querySelector("#tmp_contents") ?? root;
-  const out: { heading: string; links: Link[]; texts: string[] }[] = [];
+  const out: Section[] = [];
   for (const h of contents.querySelectorAll(headingTag)) {
-    const section = { heading: cleanText(h.text), links: [] as Link[], texts: [] as string[] };
+    const section: Section = { heading: cleanText(h.text), links: [], texts: [] };
     for (let el = h.nextElementSibling; el && el.tagName !== headingTag.toUpperCase(); el = el.nextElementSibling) {
       if (el.tagName !== "P") continue;
       section.links.push(...memberLinks(el, baseUrl));
@@ -64,9 +69,14 @@ function sections(html: string, headingTag: "h2" | "h3", baseUrl: string): { hea
 const GROUP_HEADING = /^(.+?)（(\d+)名）$/;
 const DISTRICT_HEADING = /^(.+?)（定数：(\d+)名）$/;
 const KANA_TEXT = /^(.+?)\s*（(.+?)）$/;
+const VACANCY_TEXT = /^欠員(\d+)名$/;
+
+function vacanciesIn(s: Section): number {
+  return s.texts.reduce((n, t) => n + Number(t.match(VACANCY_TEXT)?.[1] ?? 0), 0);
+}
 
 export function parseRoster(pages: RosterPages): Roster {
-  // 会派別: 「会派名（N名）」の見出し。N は実際のリンク数と一致しなければならない（原文の整合）。
+  // 見出しの N 名はリンクの数と一致する（原文の整合）。食い違えば止める。
   const byId = new Map<string, { slug: string; profileUrl: string; name: string; group: string }>();
   for (const s of sections(pages.kaiha, "h2", ROSTER_URLS.kaiha)) {
     const m = s.heading.match(GROUP_HEADING);
@@ -79,7 +89,7 @@ export function parseRoster(pages: RosterPages): Roster {
   }
   if (byId.size === 0) throw new Error("会派別: no members found");
 
-  // 選挙区別: 「選挙区（定数：N名）」の見出し。「欠員N名」は p の原文から。
+  // 欠員は見出しではなく p の原文「欠員N名」にしか書かれていない。
   const district = new Map<string, string>();
   let vacancies = 0;
   const seatErrors: string[] = [];
@@ -90,16 +100,13 @@ export function parseRoster(pages: RosterPages): Roster {
       if (district.has(l.slug)) throw new Error(`${l.text} (${l.slug}) listed twice in 選挙区別`);
       district.set(l.slug, m[1]);
     }
-    for (const t of s.texts) {
-      const v = t.match(/^欠員(\d+)名$/);
-      if (v) vacancies += Number(v[1]);
-    }
-    if (s.links.length + s.texts.reduce((n, t) => n + Number(t.match(/^欠員(\d+)名$/)?.[1] ?? 0), 0) !== Number(m[2])) {
+    const sectionVacancies = vacanciesIn(s);
+    vacancies += sectionVacancies;
+    if (s.links.length + sectionVacancies !== Number(m[2])) {
       seatErrors.push(`${s.heading}: ${s.links.length} members + vacancies do not add up to 定数`);
     }
   }
 
-  // 五十音順: 「氏名（ふりがな）」
   const kana = new Map<string, string>();
   for (const s of sections(pages.gojuuon, "h2", ROSTER_URLS.gojuuon)) for (const l of s.links) {
     const m = l.text.match(KANA_TEXT);
@@ -108,7 +115,7 @@ export function parseRoster(pages: RosterPages): Roster {
     kana.set(l.slug, m[2]);
   }
 
-  // 3 ページの突合: 1 人でも欠ければ例外（どのページを正とするか推定しない）
+  // 1 人でも欠ければ止める。どのページを正とするかは推定しない。
   const missing = (label: string, ids: Map<string, unknown>) => {
     for (const [slug, m] of byId) if (!ids.has(slug)) throw new Error(`${m.name} (${slug}) is in 会派別 but not in ${label}`);
     for (const slug of ids.keys()) if (!byId.has(slug)) throw new Error(`${slug} is in ${label} but not in 会派別`);
