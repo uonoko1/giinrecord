@@ -34,12 +34,8 @@ import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCal
  * 1. **ホストが `gikai.pref.kochi.lg.jp`**——**議会が県庁本体とは別のホストにある。**
  *    ほかの 10 議会はすべて `www.pref.<県>.lg.jp` である。
  *    **「`www.pref.` で始まる」と書いた検算を写すと、高知では嘘になる。**
- * 2. **`result` に `〃`（U+3003）が 86 / 104 行で残っている。**
- *    **一方 `date` には `〃` が 1 つも無い**（104 行とも ISO）。
- *    **同じ PDF の同じ「同上」を、日付は継いで、結果は継がない**——
- *    **`kochi/rollcalls.ts` がそう決めている**（「議決年月日の『〃』は上の行と同じ日なので継ぐ。
- *    セルの原文は `VotePdfRow.dateText` に残る」。**結果の `〃` は原文のまま**）。
- *    **これは非対称で、写し間違えやすい。だから固定する。**
+ * 2. **議決結果の欄の `〃`（U+3003）は、上の行の結果を継いで `result` に出し、原文を `resultRaw` に残す**（#1609）。
+ *    日付の `〃` も継ぐが、こちらは原文を `LocalRollCall` に残さない（`VotePdfRow.dateText` にだけ在る）。
  * 3. **`counts` が 104 行とも無い。** **PDF には賛成者数・反対者数の欄があり、
  *    `votes-pdf.ts` はそれを読んでいる**（`kochi-votes-pdf.test.ts` が 47 行で突き合わせている）が、
  *    **`rollcalls.ts` が `LocalRollCall` に載せていない。**
@@ -140,18 +136,8 @@ test("#901 本番 pref-39: counts は 221 行とも無い（PDF には欄があ�
   assert.deepEqual(meta().countChecked, { checked: 0, noCounts: 221, rows: 221, unreadableCells: 0 });
 });
 
-/**
- * ## **`result` の `〃` は残り、`date` の `〃` は解けている**——**非対称を固定する**
- *
- * **同じ PDF の同じ「同上」を、日付は上の行から継ぎ、結果は原文のまま残す**
- * （`kochi/rollcalls.ts` / `kochi/votes-pdf.ts` の docblock）。
- *
- * **`result` に `〃` が 86 / 104 行**、**`date` に `〃` が 0 行**。
- * **どちらかが崩れたら、片方の方針が静かに変わっている**——
- * **日付が `〃` のまま出たら記録が一次資料に辿れなくなり、
- * 結果を勝手に継いだら「原文に無いことを書いた」ことになる**（#569）。
- */
-test("#901 本番 pref-39: result の `〃`(U+3003) は 182 行に残り、date の `〃` は 0 行（日付だけ継いでいる）", { skip: !hasData }, () => {
+/** 日付と議決結果の「〃」は、どちらも上の行から継ぐ。議決結果は原文の「〃」を `resultRaw` に残す（#1609）。 */
+test("#1609 本番 pref-39: 議決結果の欄の `〃`(U+3003) 182 行は結果を継いで出し、原文を resultRaw に残す。date の `〃` は 0 行", { skip: !hasData }, () => {
   const rcs = rollCalls();
   assert.equal(rcs.length, 221, "母数");
   assert.equal("〃".codePointAt(0), 0x3003, "`〃` DITTO MARK");
@@ -168,21 +154,25 @@ test("#901 本番 pref-39: result の `〃`(U+3003) は 182 行に残り、date 
     "2025-12|2025-12-05": 25, "2025-12|2025-12-19": 50,
     "2026-02|2026-03-24": 81, "2026-06|2026-07-10": 23,
   });
-  // **`result` の `〃` は 182 行、原文のまま残っている**（上の行から継いでいない）
-  const ditto = rcs.filter((r) => r.result === "〃");
-  assert.equal(ditto.length, 182, "`〃` の残った result");
+  const ditto = rcs.filter((r) => r.resultRaw === "〃");
+  assert.equal(ditto.length, 182, "欄の原文が `〃` の行");
   assert.deepEqual(
     Object.fromEntries([...new Set(ditto.map((r) => r.date))].sort().map((d) => [d, ditto.filter((r) => r.date === d).length])),
     { "2025-06-27": 19, "2025-10-14": 14, "2025-12-05": 22, "2025-12-19": 41, "2026-03-24": 70, "2026-07-10": 16 },
   );
-  // **`result` の内訳**（`〃` を含めて 221 行を分類しきる。**`〃` を「原案可決」に読み替えていない**）。
-  // **広げて `不採択` と `認定` が新しく出た**（`不採択` は請願、`認定` は決算）
+  assert.deepEqual(rcs.filter((r) => r.result === "〃").map((r) => r.id), [], "`〃` のまま出ている結果");
+  // **`不採択` は請願、`認定` は決算**
   const results = new Map<string, number>();
   for (const r of rcs) results.set(r.result, (results.get(r.result) ?? 0) + 1);
-  assert.deepEqual(Object.fromEntries([...results].sort()), { "〃": 182, "不採択": 1, "否決": 6, "原案可決": 22, "同意": 4, "承認": 4, "認定": 2 });
+  assert.deepEqual(Object.fromEntries([...results].sort()), { "不採択": 4, "原案可決": 167, "同意": 9, "否決": 12, "承認": 6, "認定": 23 });
   assert.equal([...results.values()].reduce((a, b) => a + b, 0), 221, "result の合計");
   // **全部の採決に result がある**（空の結果を出していない）
   assert.deepEqual(rcs.filter((r) => !r.result).map((r) => r.id), [], "result が空の採決");
+});
+
+test("#1609 本番 pref-39: 全会期で `〃` のまま出るのは、県の PDF と HTML が食い違う 2 件だけ", { skip: !hasData }, () => {
+  const left = publishedRollCalls(PREF).filter((r) => r.date <= "2026-12-24" && r.result === "〃");
+  assert.deepEqual(left.map((r) => [r.sessionId, r.number, r.resultRaw]), [["2024-12", "第41号", "〃"], ["2024-12", "第42号", "〃"]]);
 });
 
 /**

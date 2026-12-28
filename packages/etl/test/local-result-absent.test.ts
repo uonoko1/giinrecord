@@ -133,4 +133,15 @@ test("#901 契約: `resultAbsent: true` のときだけ `result` の空を通す
   // #1226: `includes("resultAbsent")` で数えると、キーの並びの違反（`keys out of order: "votes" before "resultAbsent"`）
   // も当たってしまう（この fixture は JSON.stringify で書くのでキーが未ソート）。見たいのはこの 1 文なので、そこで数える。
   assert.equal(v3.filter((l) => l.includes("resultAbsent is only for an empty result")).length, 1, `${JSON.stringify(v3)}`);
+
+  // (4) **「〃」だけの結果は違反**（#1609。どの議会でも、読む人には何の結果か分からない）。resultRaw が在れば通る
+  delete rc.resultAbsent;
+  const dittoViolations = async (patch: Record<string, unknown>) => {
+    await writeFile(file, JSON.stringify({ ...rc, ...patch }));
+    return (await validateLocalAssemblies(dir)).filter((l) => l.includes("resultRaw must hold the ditto mark")).length;
+  };
+  assert.equal(await dittoViolations({ result: "〃" }), 1);
+  assert.equal(await dittoViolations({ result: "〃", resultRaw: "〃" }), 0);
+  assert.equal(await dittoViolations({ result: "可決", resultRaw: "〃" }), 0);
+  assert.equal(await dittoViolations({ result: "可決", resultRaw: "否決" }), 1, "「〃」でない原文を継いだことにしない");
 });
