@@ -2,7 +2,7 @@
  "asOf": "2026-12-29",
  "assemblyId": "pref-36",
  "counts": {
-  "rollcalls": 182
+  "rollcalls": 240
  },
  "current": true,
  "district": "海部選挙区",
@@ -20,6 +20,513 @@
   }
  ],
  "timeline": [
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第10号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県立あすたむらんど等の指定管理者の指定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第11号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県立航空旅客取扱施設の指定管理者の指定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第12号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県立阿波十郎兵衛屋敷の指定管理者の指定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第13号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県立人権教育啓発推進センターの指定管理者の指定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第14号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "県営電気事業の売電料金等について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第15号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "職員の給与に関する条例等の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第16号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "知事等の給与に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第17号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "技能労務職員の給与の種類及び基準を定める条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第18号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "会計年度任用職員の給与及び費用弁償に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第19号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県学校職員給与条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第1号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "令和８年度徳島県一般会計補正予算（第４号）",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第20号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県会計年度任用学校職員の給与及び費用弁償に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第21号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県地方警察職員の給与に関する条例及び一般職の任期付研究員の採用等に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第22号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県会計年度任用警察職員の給与及び費用弁償に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第23号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "企業職員の給与の種類及び基準に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第24号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "病院事業職員の給与の種類及び基準に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第25号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "令和８年度徳島県一般会計補正予算（第５号）",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第26号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "教育委員会委員の任命について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第27号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "人事委員会委員の選任について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第2号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県企画総務関係手数料条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第3号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県特殊詐欺等の被害の防止に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第4号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県都市公園条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第5号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県流域下水道事業の設置等に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第6号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県工業用水道事業料金等徴収条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第7号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "一般国道438号道路改築工事宮平トンネルの請負契約について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第8号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "港湾海岸保全施設整備事業浅川港海岸水門整備工事の請負契約について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-知事提出議案-第9号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "当せん金付証票の発売について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-36-2026-11-20261218-請願-第23号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "国の教育政策における財政的支援に関する請願",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-議員提出議案-第1号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県議会の保有する個人情報の保護に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-議員提出議案-第2号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "徳島県議会議員の議員報酬、費用弁償及び期末手当に関する条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-議員提出議案-第3号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "国の教育政策における財政的支援を求める意見書",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2026-11-20261218-議員提出議案-第4号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf",
+   "title": "森林・林業・木材産業関係事業の推進に関する意見書",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-8年9月定例会提出分",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県一般会計歳入歳出決算並びに各特別会計歳入歳出決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-無番号1",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県病院事業会計決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "可決及び認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-無番号2",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県電気事業会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "可決及び認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-無番号3",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県工業用水道事業会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "可決及び認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-無番号4",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県土地造成事業会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "可決及び認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-無番号5",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県駐車場事業会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-36-2026-11-20261127-知事提出議案-無番号6",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf",
+   "title": "令和７年度徳島県流域下水道事業会計決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
   {
    "date": "2026-10-07",
    "kind": "localVote",
@@ -2382,6 +2889,253 @@
    "sessionLabel": "令和7年11月定例会",
    "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1024978.pdf",
    "title": "令和６年度徳島県流域下水道事業会計決算の認定について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第10号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度広域漁港整備事業費等に対する受益市町負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第11号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度県営林道開設事業費に対する受益市町負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第12号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度県単独道路事業費に対する受益市町負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第13号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度県営都市計画事業費に対する受益市町負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第14号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度県単独砂防事業費等に対する受益市町村負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第15号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度流域下水道事業費に対する受益市町負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第16号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度港湾建設事業費に対する受益市負担金について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第17号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "徳島津田インター線道路改築工事津田高架橋上部工の請負契約について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第18号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "検査室ユニットの購入契約について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第19号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "損害賠償（道路事故）の額の決定及び和解について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第1号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度徳島県一般会計補正予算（第４号）",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第2号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度徳島県港湾等整備事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第3号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度徳島県工業用水道事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第4号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "徳島県南海トラフ巨大地震等に係る震災に強い社会づくり条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第5号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "徳島県災害医療推進基金条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第6号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "徳島県公告式条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第7号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "徳島県県土整備関係手数料条例の一部改正について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第8号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "徳島県収入証紙条例の廃止等について",
+   "vote": {
+    "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-36-2025-09-20251007-知事提出議案-第9号",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf",
+   "title": "令和７年度県営土地改良事業費に対する受益市町負担金について",
    "vote": {
     "legend": "委員会審査結果又は議長宣告に起立（賛成）した者",
     "raw": "○"
