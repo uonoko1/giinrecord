@@ -21,6 +21,8 @@ import { committeePageUrl, fetchCommitteeRosters } from "./sources/kokkai-commit
 import { matchCommitteeRoles, type MatchedCommitteeRole } from "./match-committee.ts";
 import { CABINET, fetchCabinetPosts, meiboPageUrl } from "./sources/kantei-cabinet.ts";
 import { matchCabinetPosts, type MatchedCabinetRole } from "./match-cabinet.ts";
+import { pastCabinetRoles, readCabinetHistory } from "./match-past-cabinets.ts";
+import { PAST_CABINET_INDEX_URL } from "./sources/kantei-past-cabinets.ts";
 import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
 import { dietAssemblies, readSessionsOnDisk, validateDataset, writeDataset } from "./dataset.ts";
 import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
@@ -369,6 +371,19 @@ const cabinetRoles: MatchedCabinetRole[] = [];
   }
   cabinetRoles.push(...matched.entries);
 }
+// 終わった内閣の役職（#1141）。名簿は変わらないので毎日は取りに行かず、`pnpm etl:cabinet-history` が書いたファイルを読む。
+const cabinetHistory = await readCabinetHistory(DATA);
+{
+  const past = pastCabinetRoles(cabinetHistory, [...members, ...shugiin.members]);
+  const t = cabinetHistory.tally;
+  console.log(`past cabinets (fetched ${cabinetHistory.fetchedAt}): ${t.total} rows = ${t.resolved} resolved + ${t.unresolved} unresolved + ${t.notOnRoster} not on roster + ${t.outOfScope} 補佐官 + ${t.current} current cabinet`
+    + `; ${past.length} cabinetRole entries for ${new Set(past.map((e) => e.memberId)).size} members`);
+  // 新しい内閣が発足すると、1 つ前の内閣は現職の名簿からも history.json からも漏れる。
+  const covered = cabinetHistory.cabinets.at(-1)!;
+  const current = cabinetRoles.find((e) => e.kind === "閣僚等")?.effectiveDate;
+  if (covered.startDate !== current) console.warn(`::warning::閣僚名簿の発足日 ${current} が歴代内閣の最後 ${covered.name}（${covered.startDate}）と違う。pnpm etl:cabinet-history を流すこと（#1141）`);
+  cabinetRoles.push(...past);
+}
 
 // 引き継ぐ回次の speech / question / attendance / 参法 bill 行（#103）。名簿から消えた memberId の行は付け先が無いので落とし、件数を出す
 // （その回次を指定して取り直せば現行名簿で名寄せし直される）。
@@ -445,6 +460,7 @@ const dataset = {
       ...targets.map((s) => ({ name: `参議院 質問主意書（第${s}回）`, url: sangiinQuestionListUrl(s), fetchedAt, house: "sangiin" as const, kind: "question" as const })),
       // **house は both**（大臣は衆参どちらからも出る。実測 2026-10-08: 134 行のうち 衆 103 / 参 31）
       { name: `首相官邸 閣僚等名簿（第${CABINET}代内閣）`, url: meiboPageUrl(CABINET, "index.html"), fetchedAt, house: "both" as const, kind: "cabinet" as const },
+      { name: "首相官邸 歴代内閣の閣僚等名簿", url: PAST_CABINET_INDEX_URL, fetchedAt: cabinetHistory.fetchedAt, house: "both" as const, kind: "cabinet" as const },
     ],
   },
 };
