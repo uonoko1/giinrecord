@@ -800,8 +800,9 @@ export interface LocalAssemblyMeta {
    * そこに賛否は公表されているのに、**機械では読めない**。
    * 何も書かないと「その日の採決は無かった」と読めてしまうので、URL と理由を残す。
    * **理由は推定しない**（例外のメッセージをそのまま写す）。読める議会では省略。
+   * `sessionLabel` は会期の原文。どの会期が抜けているかを `/coverage` に出すため（#1273。会期を渡さない議会は省略）。
    */
-  unreadableSources?: { url: string; reason: string }[];
+  unreadableSources?: { url: string; reason: string; sessionLabel?: string }[];
   /**
    * **字が落ちたまま名簿に寄った氏名**（青森 #750 が最初）。
    *

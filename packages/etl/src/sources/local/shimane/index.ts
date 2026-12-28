@@ -4,7 +4,7 @@ import { SessionTally } from "../session-tally.ts";
 import { SHIMANE_HOST, SHIMANE_ROSTER_URL } from "./site.ts";
 import { DISTRICT_PAGES, parseDistrictIndex, parseRoster, type Roster } from "./roster.ts";
 import { parseSessionIndex, parseSessionPage, SESSION_ARCHIVE_URL, SESSION_INDEX_URL } from "./sessions.ts";
-import { parseResultsPdf, parseVotePdf, type ResultRow } from "./votes-pdf.ts";
+import { parseResultsPdf, parseVotePdf, type ResultRow, type VotePdf } from "./votes-pdf.ts";
 import { toLocalRollCalls } from "./rollcalls.ts";
 
 /**
@@ -13,7 +13,10 @@ import { toLocalRollCalls } from "./rollcalls.ts";
  *   → 会期 index（「最近の定例会の概要」＋「過去の定例会の概要」を合わせて新しい順）
  *   → 会期ページ →「議員別採決結果一覧」PDF（＋議決日を読むための「議決結果一覧」PDF）。
  * 取得先は県の公式ホストだけ（PoliteFetcher。UA 明記・1 秒以上間隔・robots.txt 遵守）。
- * 表決 PDF がまだ無い会期（会期中・議決前）は飛ばして、表決 PDF のある会期を新しい順に N 会期読む。
+ * 表決 PDF がまだ無い会期（会期中・議決前）は飛ばして、読める会期が N そろうまで新しい順に読む。
+ *
+ * 表の形が違って読めない表決 PDF は `unreadableSources` に URL と理由を残して先へ進む（佐賀と同じ。#1273）。
+ * 1 本で止めると、その先の読める会期が全部出なくなる。取得の失敗と、会期の食い違いは記録せずに止める。
  */
 export interface Fetcher {
   text(url: string): Promise<string>;
@@ -26,6 +29,8 @@ export interface ShimaneRun {
   unmatched: LocalUnmatchedName[];
   sessions: LocalAssemblyMeta["sessions"];
   sources: LocalAssemblyMeta["sources"];
+  /** meta.json の unreadableSources */
+  unreadableSources: NonNullable<LocalAssemblyMeta["unreadableSources"]>;
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; pdfUrls: string[] }[];
 }
 
@@ -52,19 +57,6 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
   for (const s of archived) if (!index.some((x) => x.url === s.url)) index.push(s);
   index.sort((a, b) => b.year * 100 + b.month - (a.year * 100 + a.month));
 
-  const targets: { sessionId: string; sessionLabel: string; url: string; pdfUrls: string[]; resultsPdfUrl: string }[] = [];
-  for (const s of index) {
-    if (targets.length >= opts.sessions) break;
-    const page = parseSessionPage(await f.text(s.url), s.url, { sessionLabel: s.sessionLabel });
-    if (page.pdfUrls.length === 0) { log(`  ${s.sessionLabel}: no 議員別採決結果一覧 PDF yet (skip)`); continue; }
-    // 議決日は「議決結果一覧」PDF からしか取れないので、無ければここで落とす（#896）。
-    // **PDF を取りに行く前に落とす**——取ってから落ちると、1MB 超の PDF を無駄に取ることになる。
-    if (!page.resultsPdfUrl) throw new Error(`${s.url}: 議決結果一覧 PDF link not found (議決日 comes from it)`);
-    targets.push({ sessionId: s.sessionId, sessionLabel: s.sessionLabel, url: s.url, pdfUrls: page.pdfUrls, resultsPdfUrl: page.resultsPdfUrl });
-  }
-  if (targets.length === 0) throw new Error("no session with a 議員別採決結果一覧 PDF found");
-  log(`sessions: ${targets.map((t) => `${t.sessionId}（${t.sessionLabel}）`).join(" / ")}`);
-
   const rollCalls: LocalRollCall[] = [];
   const unmatched = new Map<string, LocalUnmatchedName>();
   const sessions: LocalAssemblyMeta["sessions"] = [];
@@ -73,11 +65,28 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
     { name: "島根県議会 最近の定例会の概要", url: SESSION_INDEX_URL, fetchedAt: opts.fetchedAt },
     { name: "島根県議会 過去の定例会の概要", url: SESSION_ARCHIVE_URL, fetchedAt: opts.fetchedAt },
   ];
+  const unreadableSources: ShimaneRun["unreadableSources"] = [];
   const summary: ShimaneRun["summary"] = [];
-  for (const t of targets) {
+  for (const s of index) {
+    if (sessions.length >= opts.sessions) break;
+    const page = parseSessionPage(await f.text(s.url), s.url, { sessionLabel: s.sessionLabel });
+    if (page.pdfUrls.length === 0) { log(`  ${s.sessionLabel}: no 議員別採決結果一覧 PDF yet (skip)`); continue; }
+    if (page.pdfUrls.length > 1) throw new Error(`${s.url}: expected 1 議員別採決結果一覧 PDF, got ${page.pdfUrls.length}`);
+    // 議決日は「議決結果一覧」PDF からしか取れないので、無ければここで落とす（#896）。
+    // **PDF を取りに行く前に落とす**——取ってから落ちると、1MB 超の PDF を無駄に取ることになる。
+    if (!page.resultsPdfUrl) throw new Error(`${s.url}: 議決結果一覧 PDF link not found (議決日 comes from it)`);
+    const t = { ...s, pdfUrls: page.pdfUrls, resultsPdfUrl: page.resultsPdfUrl };
     const pdfUrl = t.pdfUrls[0];
-    if (t.pdfUrls.length > 1) throw new Error(`${t.url}: expected 1 議員別採決結果一覧 PDF, got ${t.pdfUrls.length}`);
-    const pdf = await parseVotePdf(await f.bytes(pdfUrl));
+    const bytes = await f.bytes(pdfUrl);
+    let pdf: VotePdf;
+    try {
+      pdf = await parseVotePdf(bytes);
+    } catch (e) {
+      const reason = e instanceof Error ? e.message : String(e);
+      unreadableSources.push({ url: pdfUrl, reason, sessionLabel: t.sessionLabel });
+      log(`  ${t.sessionLabel}: 読めない PDF（${reason}）: ${pdfUrl}`);
+      continue;
+    }
     // 議決日は議員別採決結果一覧に書かれていないので、同じ会期ページの「議決結果一覧」から読む。
     // **URL は組み立てず、会期ページに貼られているリンクをそのまま使う**（#896）。
     // **組み立てていたときは 14 本中 4 本で外れ、うち 1 本は HTTP 200 で「表決 PDF そのもの」が返っていた**
@@ -107,5 +116,7 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
     summary.push({ sessionId: t.sessionId, sessionLabel: t.sessionLabel, members: pdf.members.length, rows: converted.rollCalls.length, unknownCells: pdf.unknownCells, pdfUrls: t.pdfUrls });
     log(`  ${t.sessionLabel}: ${converted.rollCalls.length} roll calls × ${pdf.members.length} members, unknown cells ${pdf.unknownCells}, unmatched names ${converted.unmatched.length} (${t.url})`);
   }
-  return { roster, rollCalls, unmatched: [...unmatched.values()], sessions, sources, summary };
+  if (sessions.length === 0) throw new Error("no session with a readable 議員別採決結果一覧 PDF found");
+  log(`sessions: 頼んだ ${opts.sessions} / 読めた ${sessions.length} / 読めなかった ${unreadableSources.length}`);
+  return { roster, rollCalls, unmatched: [...unmatched.values()], sessions, sources, unreadableSources, summary };
 }

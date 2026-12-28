@@ -41,7 +41,7 @@ export interface LocalSourceRun {
   /** 取得部が付けた名寄せの候補（鳥取 #184。姓だけの表記で同姓が 2 人以上のとき）。無い議会は省略 */
   unmatched?: LocalUnmatchedName[];
   /** 読めなかった一次資料（滋賀の画像 PDF 3 本。#741）。無い議会は省略 */
-  unreadableSources?: { url: string; reason: string }[];
+  unreadableSources?: LocalAssemblyMeta["unreadableSources"];
 }
 export interface LocalSource {
   assembly: Assembly;
@@ -94,8 +94,8 @@ const LOCAL_SESSIONS_DEFAULT: Readonly<Record<string, number>> = {
   nara: 4,
   // 読めるのは先頭 13 会期。12・13 本目（第389・388回）は 2023-10 の選挙の前（IN 18 / OUT 19）
   miyagi: 11,
-  // 議員別 PDF を持つのは 14 会期だけ（#874）。6 会期目（2025-05 臨時会）は番号の無い議案で `parseVotePdf` が落ちる
-  shimane: 5,
+  // 読める会期の数。議員別 PDF を持つのは 2023-04 の選挙より後の 16 会期だけで、うち 5 会期は読めずに `unreadableSources` へ残る（#1273）
+  shimane: 11,
   // 14 本目（令和5年2月定）は 2023-04 の選挙の前（IN 4 / OUT 5）。#928 は 753 日で鳴らない
   saga: 13,
   // 12 会期目（令和5年9月）は会派の見出しの罫線が無く読めない。読める範囲はすべて選挙の後
@@ -131,7 +131,7 @@ export interface LocalAssemblyInput {
   /** 取得部が付けた名寄せの候補（同姓が 2 人以上のとき。#184）。unmatched.json は rollCalls の memberId 空の票から作り直すので、候補だけここから写す */
   unmatched?: LocalUnmatchedName[];
   /** 読めなかった一次資料（滋賀の画像 PDF 3 本。#741）。無い議会は省略 */
-  unreadableSources?: { url: string; reason: string }[];
+  unreadableSources?: LocalAssemblyMeta["unreadableSources"];
 }
 
 export interface LocalAssemblyDataset {
