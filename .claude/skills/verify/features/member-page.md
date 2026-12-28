@@ -6,7 +6,7 @@
 - 提出法案タブの付託委員会チップ `.member-chip`（`role=group` `aria-label="付託委員会で絞り込む"`。#1377 / S-01）
 - 記録の各行に一次資料リンク（`#member-records a[href^='http']`。S-07）と取得日時
 - 衆院議員の「会派の態度」は推定として別の見た目（`--est-*`。S-08）
-- 役職タブに大臣・副大臣・政務官（`cabinetRole`、首相官邸へのリンク。S-02）
+- 役職タブに大臣・副大臣・政務官（`cabinetRole`、首相官邸へのリンク。S-02）。終わった内閣の役職は判が「在任」（S-11）
 - スマホ幅 375px の表（S-13。2 列モードは CSS の `data-sp-keep`）
 
 ## How to get to it (user POV)

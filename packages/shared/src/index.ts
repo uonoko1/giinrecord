@@ -546,9 +546,8 @@ export type CommitteeRoleEntry = {
  * ## なぜ終了日を持たないか（`--act-*`＝記録された値 と `--est-*`＝推定された値 の使い分け）
  *
  * - **「いつから」= 内閣の発足日。名簿に書いてある**（記録された値）。
- * - **「いつまで」は名簿に書かれていない**（#1141 の調査）。**次のスナップショットとの差分からしか
- *   推定できない。** **この型が載せるのは現職だけ**なので、推定値を作る必要が無い。
- *   **歴代（#1141）で終了日が要るなら、別の欄を足して `estimated` で事実と分ける。**
+ * - **「いつまで」は名簿に書かれていない**（#1141 の調査）。次の内閣の発足日からの推定は載せない。
+ *   終わった内閣の役職は `past` を持ち、名簿に書いてある日付だけを原文で運ぶ。
  *
  * 1 行 = 1 人 × 1 役職。**兼務は別の行になる**（実測 2026-09-30: 赤澤 亮正が最大 7 行）。
  */
@@ -565,8 +564,24 @@ export type CabinetRoleEntry = {
   effectiveDateText: string;
   /** 内閣の代（名簿 URL に入る。例 105）。 */
   cabinet: number;
-  /** 名簿ページの URL（www.kantei.go.jp/jp/{代}/meibo/*.html）。一次資料。 */
+  /** 名簿ページの URL。一次資料。現職は www.kantei.go.jp/jp/{代}/meibo/*.html、終わった内閣は jp/rekidainaikaku/{代}.html。 */
   sourceUrl: string;
+  /** 終わった内閣の役職だけに在る（#1141）。無ければ現職。 */
+  past?: PastCabinetRole;
+};
+/**
+ * 終わった内閣の役職に付く欄（首相官邸「歴代内閣」。#1141）。どれも名簿の原文。
+ *
+ * この欄が在る行の `date` は就任日ではなく「その役職に在ったと名簿から言える日」:
+ * `periodText` の日付、無ければ `asOfText`、それも無ければ `effectiveDateText`。
+ */
+export type PastCabinetRole = {
+  /** 例「第2次岸田内閣 改造内閣」。 */
+  cabinetName: string;
+  /** 名簿がいつの断面か（例「令和5年8月4日現在」）。書かれていない内閣もある。 */
+  asOfText?: string;
+  /** 本人の在任期間（例「令和４年８月１０日～令和４年１１月１１日」）。書かれている行だけ。 */
+  periodText?: string;
 };
 export type TimelineEntry = VoteEntry | BillEntry | SpeechEntry | StanceEntry | QuestionEntry | AttendanceEntry | CommitteeRoleEntry | CabinetRoleEntry;
 
