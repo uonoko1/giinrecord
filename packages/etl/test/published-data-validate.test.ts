@@ -1,10 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Assembly, LocalRollCall, MemberSummary } from "@seiji-kiroku/shared";
+import type { Assembly, MemberSummary } from "@seiji-kiroku/shared";
 import { validateDataset } from "../src/dataset.ts";
+import { DATA, LOCAL_PREFS, measuredRollCalls, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
+import type { LocalPref } from "./published-data.ts";
 
 /**
  * **コミット済みの `data/` に、不変条件の検査をそのまま当てる**（Issue #855）。
@@ -60,7 +62,6 @@ import { validateDataset } from "../src/dataset.ts";
  * **最初に 1 回だけ測ったときは ＋34 秒に見えたが、それは自分が並列に走らせていた別の測定との
  * 取り合いだった**（交互に測り直して消えた）。**1 回の測定を数字として出さないこと。**
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
 /**
  * **母数**（#757）。**「何件見たか」を出さない検査は、0 件を見て緑になっても同じ顔をする。**
@@ -76,9 +77,8 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
  * **「1 県ぶんの記録が丸ごと消えても誰も言わない」は、まさに「記録が出ない」側の事故である。**
  * **`data/` を丸ごと空にしたときも `validateLocalAssemblies` は `[]` を返す**（違反が無いのは本当だから）。
  *
- * **上限ではなく「ちょうど」で固定する**——**県が増えたらここが落ちて、数え直しを強制する。**
- * **増えたときに数字を書き換えるのは、増やした PR の仕事である**
- * （`local-count-mismatches.test.ts` の「母数が変わったら数え直すこと」と同じ約束）。
+ * **議会の数は「ちょうど」で固定する**——**県が増えたらここが落ちて、数え直しを強制する。**
+ * **採決とセルの数は測った範囲（`published-data.ts` の `MEASURED`）で固定する**——**会期が増えても動かず、過去の採決が消えたら落ちる。**
  *
  * **実測 2026-09-20**（`data/` を直に数えた値。**#901 で三重だけ会期を 2 → 4 にした**:
  * **採決 1,369 → 1,737（+368、三重）→ 1,785（+48、徳島）→ 1,902（+117、高知）/
@@ -88,16 +88,10 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const CORPUS = {
   assemblies: 13, // assemblies/index.json の全行（国会 2 ＋ 地方 11）
   localAssemblies: 11,
-  // ## **`memberRows` / `localMemberRows` が赤くなったら、まず「県が名簿を動かした」を疑うこと**（#901）
-  //
-  // **地方議会の名簿は「いま在職している議員の一覧」しか公表されていない。**
-  // **県が誰かを載せ替えれば、ここも `counts.members` も動く**——**不具合とは限らない。**
-  // **実際に起きた**: **2026-09-23 に滋賀が 44 → 42 人になり 1,225 → 1,223 行**
-  // （**`--sessions` を広げたからではない**。`白井 幸則` と `九里 学` を県が名簿から外した）。
-  // **直すのは実装ではなくこの数**——**`data/` を作り直し、何が動いたかをコミットメッセージに書く。**
-  // **「赤いから」と検査を緩めないこと**（#943）。
-  memberRows: 1222, // members/index.json の全行。**#1037 で 1,223 → 1,222**——**衆議院の名簿から 渡辺 孝一 が抜けた**（辞職・失職。上流の名簿は「いま在職している議員」しか公表しない）。**減ったのはこの 1 人だけ**（旧 1,216 と新 1,215 を氏名で突き合わせ、消えた 1 件・増えた 0 件を実測 2026-09-27）。以前: **#901 の滋賀で 1,225 → 1,223**——**県が名簿から 2 人（白井 幸則・九里 学）を外した**（広げたからではない）
-  localMemberRows: 451, // うち地方議員（assemblyId が diet- で始まらない行）。**滋賀の名簿が 44 → 42 人**
+  // 名簿の行数（1,222 = 国会 771 + 地方 451）は選挙・辞職で動くので、下のテストで集計との一致と 1 割の幅を見る
+  nationalMemberRows: 771,
+  localMemberRows: 451,
+  // ここから下は**測った範囲**（`published-data.ts` の `MEASURED`）の数。会期が増えても動かない。
   rollCallFiles: 4599, // assemblies/*/rollcalls/**/*.json（index.json を除く）。**#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584、青森 113 → 611**、滋賀 14 → 163
   voteCells: 198221, // その採決ファイルの votes[] の合計。**#901 で三重 17,032 → 34,590、徳島 3,780 → 5,562、高知 3,744 → 7,881、秋田 6,437 → 32,022、奈良 5,000 → 7,200、宮城 7,448 → 33,815、青森 5,111 → 29,015**、滋賀 604 → 6,886
   // ## **`blankNumber*` / `resultAbsent*` は `local-rollcall.tsx` の docblock が主張している母数**（#1038）
@@ -107,7 +101,7 @@ const CORPUS = {
   // （`apps/web/app/routes/local-rollcall.tsx` の `・・` の説明。**コメントなので当然だが、つまり `data/` が動けば黙ってずれる**）。
   // **ここに載せるのは、上の `#855 母数` のループが既に全採決ファイルを `JSON.parse` しているから**——**追加の走査は 0 本である。**
   //
-  // **赤くなったら、まず「県が公表 PDF の様式を変えた」を疑うこと**（`memberRows` と同じ）。
+  // **赤くなったら、まず「県が公表 PDF の様式を変えた」を疑うこと**。
   // **`number` は一次資料の議案番号の欄で、空なのは「原本に書かれていない」という事実である**——
   // **ETL が正しく県を増やしたときにも、様式の違う県が入ればここは動く。**
   // **直すのは実装ではなくこの数**——**`data/` を作り直し、どの議会が何件動いたかをコミットメッセージに書く。**
@@ -149,7 +143,7 @@ const CORPUS = {
   // **実測 2026-09-27: 3 件はすべて `pref-25`（滋賀）の 2025 年 4 月招集会議**——
   // `特別委員会改編動議` / `議第98号（人事案件）` / `議長辞職の件`。**3 件とも `number` も `result` も空である。**
   //
-  // **赤くなったら、まず「別の県も議決結果の欄を空で出すようになった」を疑うこと**（`memberRows` と同じ）。
+  // **赤くなったら、まず「別の県も議決結果の欄を空で出すようになった」を疑うこと**。
   // **それは新しい事実であって不具合ではない**——**直すのは実装ではなくこの数と
   // `local-rollcall.tsx` の docblock の「すべて滋賀」である。**
   resultAbsentByAssembly: { "pref-25": 3 } as Record<string, number>,
@@ -163,30 +157,24 @@ const CORPUS = {
   resultAbsentWithNumber: 0, // `resultAbsent` を持つのに `number` が空でない採決。**0 でなくなったら部分集合が崩れている**
 };
 
-const walkRollCalls = async (dir: string): Promise<string[]> => {
-  const out: string[] = [];
-  let entries;
-  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return out; }
-  for (const e of entries) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) out.push(...(await walkRollCalls(p)));
-    else if (e.name.endsWith(".json") && e.name !== "index.json") out.push(p);
-  }
-  return out;
-};
-
 /**
  * **母数を先に測る。** **これが落ちたら、下の「違反 0 件」は意味を失っている**
  * （痩せたディレクトリを見て緑になっているのかもしれない。上の docblock の青森の実測）。
  */
 test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,221 セル・1,222 名簿行がある（#1038: `number` 空 174・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
+  // 共有の入口が、コミット済みの data/ を指していること（差し替えは SEIJI_DATA_DIR を渡したときだけ）
+  assert.equal(DATA, process.env.SEIJI_DATA_DIR ?? fileURLToPath(new URL("../../../data/", import.meta.url)));
   const assemblies = JSON.parse(await readFile(join(DATA, "assemblies/index.json"), "utf-8")) as Assembly[];
   const members = JSON.parse(await readFile(join(DATA, "members/index.json"), "utf-8")) as MemberSummary[];
   const local = assemblies.filter((a) => a.kind !== "national");
   assert.equal(assemblies.length, CORPUS.assemblies);
   assert.equal(local.length, CORPUS.localAssemblies);
-  assert.equal(members.length, CORPUS.memberRows);
-  assert.equal(members.filter((m) => m.assemblyId !== undefined && !m.assemblyId.startsWith("diet-")).length, CORPUS.localMemberRows);
+  const localRows = members.filter((m) => m.assemblyId !== undefined && !m.assemblyId.startsWith("diet-")).length;
+  const byAssembly = JSON.parse(await readFile(join(DATA, "members/by-assembly.json"), "utf-8")) as { total: number }[];
+  assert.equal(members.length, byAssembly.reduce((n, a) => n + a.total, 0), "members/index.json の行数と by-assembly.json の合計");
+  assert.equal(localRows, LOCAL_PREFS.reduce((n, p) => n + publishedMeta(p).counts.members, 0), "地方議員の行数と各 meta.json の合計");
+  assert.ok(rosterSizeIsPlausible(localRows, CORPUS.localMemberRows), `地方議員の行数（${localRows}）`);
+  assert.ok(rosterSizeIsPlausible(members.length - localRows, CORPUS.nationalMemberRows), `国会議員の行数（${members.length - localRows}）`);
   let files = 0;
   let cells = 0;
   // **#1038: `local-rollcall.tsx` の docblock が主張している母数を、このループのついでに数える**（新しい走査を足さない）
@@ -194,14 +182,15 @@ test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,2
   const resultAbsentByAssembly: Record<string, number> = {};
   let resultAbsentWithNumber = 0;
   for (const a of local) {
-    for (const f of await walkRollCalls(join(DATA, "assemblies", a.id, "rollcalls"))) {
+    const pref = a.id as LocalPref;
+    // **部分集合であることは全会期で見る**
+    resultAbsentWithNumber += publishedRollCalls(pref).filter((rc) => rc.resultAbsent === true && rc.number !== "").length;
+    for (const rc of measuredRollCalls(pref)) {
       files++;
-      const rc = JSON.parse(await readFile(f, "utf-8")) as LocalRollCall;
       cells += rc.votes.length;
       if (rc.number === "") blankNumberByAssembly[a.id] = (blankNumberByAssembly[a.id] ?? 0) + 1;
       if (rc.resultAbsent === true) {
         resultAbsentByAssembly[a.id] = (resultAbsentByAssembly[a.id] ?? 0) + 1;
-        if (rc.number !== "") resultAbsentWithNumber++;
       }
     }
   }

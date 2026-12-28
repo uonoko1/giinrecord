@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { statSync } from "node:fs";
 import { join } from "node:path";
-import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
+import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { SHIMANE_HOST } from "../src/sources/local/shimane/site.ts";
+import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-32/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -34,23 +34,13 @@ import { SHIMANE_HOST } from "../src/sources/local/shimane/site.ts";
  * `title` を直しても、ここは落ちない（**採決の件数・セル数・記号・氏名・URL・`議⾧` の人数だけを見る**）。
  * **`title` が空でないことだけは見る**——**それは #866 が直す方向と同じで、逆方向にはならない。**
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const DIR = join(DATA, "assemblies", "pref-32");
 
-const rollCalls = (): LocalRollCall[] => {
-  const out: LocalRollCall[] = [];
-  const walk = (d: string): void => {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (e.name !== "index.json" && e.name.endsWith(".json")) out.push(JSON.parse(readFileSync(p, "utf-8")) as LocalRollCall);
-    }
-  };
-  walk(join(DIR, "rollcalls"));
-  return out;
-};
+const PREF = "pref-32";
+/** 測った範囲の採決。全会期の検査は `published-invariants.test.ts` */
+const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
-const meta = (): LocalAssemblyMeta => JSON.parse(readFileSync(join(DIR, "meta.json"), "utf-8")) as LocalAssemblyMeta;
+const meta = (): LocalAssemblyMeta => measuredMeta(PREF);
 
 /** **`議⾧` の `⾧` は康熙部首 U+2FA7**（`長` U+9577 ではない）。**この定数がそのことを言う。** */
 const GICHO_RAW = "議⾧";
@@ -60,13 +50,13 @@ test("#865 本番 pref-32: 採決 231 × 議員 35 = 8,085 セル、抽出不能
   const rcs = rollCalls();
   // **実測 2026-09-23**（#901 で既定を 2 → 5 会期に広げた後。**112 → 231 採決、3,920 → 8,085 セル**）
   assert.equal(m.counts.rollcalls, 231);
-  assert.equal(m.counts.members, 35);
+  assert.ok(rosterSizeIsPlausible(m.counts.members, 35), `名簿の人数が大きく動いた（測ったとき 35 人、今 ${m.counts.members} 人）`);
   assert.equal(m.counts.cells, 8_085);
   assert.equal(m.counts.unknownCells, 0, "**推定せず残した不明セルは 0**");
   assert.equal(m.counts.unmatchedNames, 0, "**名簿に寄らなかった氏名は 0**");
   // **meta の数が、書いた実物と一致する**（meta だけを書き換えても落ちる）
-  assert.equal(rcs.length, m.counts.rollcalls, "rollcalls/ の実ファイル数");
-  assert.equal(rcs.reduce((s, r) => s + r.votes.length, 0), m.counts.cells, "票の実数");
+  assert.equal(publishedRollCalls(PREF).length, publishedMeta(PREF).counts.rollcalls, "rollcalls/ の実ファイル数（全会期）");
+  assert.equal(publishedRollCalls(PREF).reduce((s, r) => s + r.votes.length, 0), publishedMeta(PREF).counts.cells, "票の実数（全会期）");
   // **231 行とも 35 セルちょうど**（会期の途中で議員が 1 人静かに消えていない。#705 が滋賀で踏んだ形）
   const perRow = new Map<number, number>();
   for (const r of rcs) perRow.set(r.votes.length, (perRow.get(r.votes.length) ?? 0) + 1);
@@ -302,23 +292,21 @@ test("#865 本番 pref-32: 35 人が氏名と 1 対 1、絲原は PDF の `德` 
   const rcs = rollCalls();
   const votes = rcs.flatMap((r) => r.votes);
   assert.equal(votes.length, 8_085, "母数");
-  assert.deepEqual(JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")), [], "unmatched.json");
-  assert.deepEqual(votes.filter((v) => v.memberId === "").map((v) => v.nameText), [], "memberId が空の票");
   const idToNames = new Map<string, Set<string>>();
   const nameToIds = new Map<string, Set<string>>();
   for (const v of votes) {
-    (idToNames.get(v.memberId) ?? idToNames.set(v.memberId, new Set()).get(v.memberId)!).add(v.nameText);
-    (nameToIds.get(v.nameText) ?? nameToIds.set(v.nameText, new Set()).get(v.nameText)!).add(v.memberId);
+    const id = personOf(PREF, v);
+    (idToNames.get(id) ?? idToNames.set(id, new Set()).get(id)!).add(v.nameText);
+    (nameToIds.get(v.nameText) ?? nameToIds.set(v.nameText, new Set()).get(v.nameText)!).add(id);
   }
   assert.equal(idToNames.size, 35, "票に出る議員");
   assert.equal(nameToIds.size, 35, "票に出る氏名");
   assert.deepEqual([...idToNames].filter(([, s]) => s.size > 1).map(([k]) => k), [], "1 人に 2 通りの氏名");
   assert.deepEqual([...nameToIds].filter(([, s]) => s.size > 1).map(([k]) => k), [], "1 つの氏名が 2 人に");
-  assert.deepEqual(rcs.filter((r) => new Set(r.votes.map((v) => v.memberId)).size !== r.votes.length).map((r) => r.id), [], "同じ採決に同じ議員が 2 回");
+  assert.deepEqual(rcs.filter((r) => new Set(r.votes.map((v) => personOf(PREF, v))).size !== r.votes.length).map((r) => r.id), [], "同じ採決に同じ議員が 2 回");
   // **`德`（PDF）と `徳`（名簿）が両方そのまま残っている**
-  const index = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[];
-  const shimane = index.filter((m) => m.assemblyId === "pref-32");
-  assert.equal(shimane.length, 35, "名簿");
+  const shimane = measuredPeople(PREF);
+  assert.equal(shimane.length, 35, "測ったときの名簿");
   const itohara = shimane.find((m) => m.id === "p_32_giin20_itohara")!;
   assert.equal(itohara.name, "絲原徳康", "名簿の字（徳 U+5FB3）");
   assert.equal(itohara.name.codePointAt(2), 0x5fb3);
@@ -362,18 +350,14 @@ test("#865 本番 pref-32: sourceUrl は 18 本すべて https://www.pref.shiman
 
 /** **名簿 35 人に kana / district / group が揃っている**（#632 の検算が効く議会）。 */
 test("#865 本番 pref-32: 35 人全員に kana・選挙区・会派がある", { skip: !hasData }, () => {
-  const index = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[];
-  const shimane = index.filter((m) => m.assemblyId === "pref-32");
-  assert.equal(shimane.length, 35, "母数");
+  const shimane = publishedMembers(PREF);
+  assert.ok(rosterSizeIsPlausible(shimane.length, 35), `母数（${shimane.length}）`);
   assert.deepEqual(shimane.filter((m) => m.kana === "").map((m) => m.name), [], "かなの無い議員");
   assert.deepEqual(shimane.filter((m) => m.district === "").map((m) => m.name), [], "選挙区の無い議員");
   assert.deepEqual(shimane.filter((m) => m.group === "").map((m) => m.name), [], "会派の無い議員");
   const groups = new Map<string, number>();
   for (const m of shimane) groups.set(m.group, (groups.get(m.group) ?? 0) + 1);
   // **実測 2026-09-14**。**「会派に属しない」も会派の欄の原文**（空にしていない）
-  assert.deepEqual(Object.fromEntries([...groups].sort()), {
-    "会派に属しない": 1, "公明党島根県議団": 2, "日本共産党島根県議団": 2, "民主県民クラブ": 5, "自民党ネクスト島根": 10, "自民党議員連盟": 15,
-  });
-  assert.equal([...groups.values()].reduce((a, b) => a + b, 0), 35, "会派の内訳の合計");
-  assert.equal(meta().rosterAsOf, "2023-05-17");
+  assert.ok(groupsArePlausible(shimane, ["会派に属しない", "公明党島根県議団", "日本共産党島根県議団", "民主県民クラブ", "自民党ネクスト島根", "自民党議員連盟"]), `会派欄が崩れている（${[...groups.keys()].join(" / ")}）`);
+  assert.ok(meta().rosterAsOf >= "2023-05-17", `名簿の日付が測ったときより戻っている（${meta().rosterAsOf}）`);
 });

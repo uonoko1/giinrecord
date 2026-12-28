@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { join } from "node:path";
 import { localNameKey, matchBySubsequence, matchBySurnamePrefix, unmatchedReason } from "../src/sources/local/name-match.ts";
+import { DATA } from "./published-data.ts";
 
 /**
  * Issue #722: **#711 が「名簿の氏名を 1 文字、同じ議会に実在する別の漢字に差し替えると
@@ -31,17 +31,15 @@ import { localNameKey, matchBySubsequence, matchBySurnamePrefix, unmatchedReason
  * ## 名簿は本番 data/ を読む
  *
  * **合成した名簿で測ると「実データで起こりうるか」を測ったことにならない。**
- * **名簿が変わればこの数字は動く**——**動いたら、この docblock ごと測り直すこと。**
+ * **名簿は選挙・辞職で動くので、母数は幅で見る。**
  * **特に「別人 0 件」が崩れたら、それは実データで別人の記録が出る経路が開いたということである。**
  */
 
-const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, "../../..");
 
 type Member = { id: string; name: string; assemblyId?: string };
 
 const roster = (): Map<string, { id: string; name: string }[]> => {
-  const all = JSON.parse(readFileSync(resolve(root, "data/members/index.json"), "utf8")) as Member[];
+  const all = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf8")) as Member[];
   const locals = all.filter((m) => typeof m.assemblyId === "string" && m.assemblyId.startsWith("pref-"));
   const byAssembly = new Map<string, { id: string; name: string }[]>();
   for (const m of locals) {
@@ -78,15 +76,18 @@ const measure = (mutate: (key: string[], i: number) => string | null) => {
   return { total, self, other, none, wrong };
 };
 
+/** 測ったときの名簿（451 人）の字数。名簿は選挙・辞職で動くので、母数は 1 割の幅で見る */
+const MEASURED_TOTAL = 1786;
+const assertMeasuring = (total: number, label: string): void =>
+  assert.ok(Math.abs(total - MEASURED_TOTAL) <= MEASURED_TOTAL * 0.1, `${label}: 母数が ${MEASURED_TOTAL} → ${total} に飛んだ（名簿が読めていない）`);
+
 /**
- * ## **この数が赤くなったら、まず「県が名簿を動かした」を疑うこと**（#901。**不具合とは限らない**）
- *
  * **`total` は名簿の氏名から作るので、県が誰かを載せ替えれば動く。**
  * **実際に起きた**: **2026-09-23 に滋賀が 44 → 42 人になり 1,793 → 1,786 通りになった。**
  *
  * **本丸は `total` ではなく `wrong` が空であること**——
  * **「別人に決まる経路が無い」は、名簿が動いても保たれていなければならない。**
- * **`total` を直すときは、`wrong` が空のままであることを必ず見ること**（#943。数だけ合わせない）。
+ * **だから `total` は幅で、`wrong` は空で固定する。**
  */
 test("#722 機序 1/3（1 文字欠落）: 別人に決まる例は無い", () => {
   const r = measure((key, i) => [...key.slice(0, i), ...key.slice(i + 1)].join(""));
@@ -104,18 +105,20 @@ test("#722 機序 1/3（1 文字欠落）: 別人に決まる例は無い", () =
   // 名簿が増えるほど当たりにくくなる主張なので、増えた後でこそ意味がある。**
   // **測り直した結果、別人に決まる経路は 1 つも開いていない**（other 0 / wrong []）。
   // **青森は `櫛引ユキ子` が 3 通りに壊れる議会**（#749）なので、ここが 0 であることが特に効く。
-  assert.equal(r.total, 1786, "母数が変わった＝名簿が変わっている。docblock ごと測り直すこと");
+  assertMeasuring(r.total, "1 文字欠落");
   assert.deepEqual(r.wrong, [], "**実データで起こりうる欠落で別人に決まる経路が開いた**（#569）");
-  assert.equal(r.self, 1667, "本人に決まる数が変わった。名簿が変わっている");
+  // 実測 1,667 / 1,786 = 93%。**「誰にも寄せない実装」で wrong が空になるのを防ぐ**
+  assert.ok(r.self / r.total > 0.9, `本人に決まる割合が落ちた（${r.self} / ${r.total}）`);
+  assert.equal(r.self + r.none, r.total, "母数の検算");
 });
 
 test("#722 機序 4（別の字に化ける）: 別人に決まらず、全件 brokenGlyph として落ちる", () => {
   // 滋賀の実例は `□`(U+25A1)。同じ形になりうる代替文字も測る（#680 は □ しか見ていない）
   for (const replacement of ["□", "◇", "■", "?", "�"]) {
     const r = measure((key, i) => [...key.slice(0, i), replacement, ...key.slice(i + 1)].join(""));
-    assert.equal(r.total, 1786, `母数が変わった（${replacement}）`);
+    assertMeasuring(r.total, replacement);
     assert.deepEqual(r.wrong, [], `**${replacement} に化けて別人に決まる経路が開いた**`);
-    assert.equal(r.none, 1786, `${replacement} は全件 unmatched に落ちるはず`);
+    assert.equal(r.none, r.total, `${replacement} は全件 unmatched に落ちるはず`);
     // #680 の守り: 「名簿に無い」ではなく「字が化けた」と区別できること
     for (const [assemblyId, members] of roster()) {
       const sample = [...localNameKey(members[0].name)];

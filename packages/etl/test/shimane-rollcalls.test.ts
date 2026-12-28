@@ -144,6 +144,13 @@ test("toLocalRollCalls: 議決結果一覧の議決結果が議員別 PDF と食
 const feb = await parseVotePdf(fixture("r0802_giinbetu_kekka.pdf"));
 const febResults = await parseResultsPdf(fixture("r0802_giketu_kekka.pdf"));
 
+test("#1494 toLocalRollCalls: 議決結果が中黒の有無だけ違うなら同じとみなし、議決結果一覧の表記を採る（第501回 第121号）", () => {
+  const listed = new Map(results);
+  listed.set("第77号", { date: "2026-07-02", result: "原案・可決" });
+  const { rollCalls: rcs } = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results: listed, lastDate: "2026-07-02" });
+  assert.equal(rcs[0].result, "原案・可決");
+});
+
 test("#695 toLocalRollCalls: 別の会期の PDF を渡せば例外（令和8年2月の PDF を令和8年6月定例会として読ませない）", () => {
   // 実物どうしの取り違え: 第498回（令和8年2月定例会）の PDF を、第499回（令和8年6月定例会）として渡す
   assert.throws(

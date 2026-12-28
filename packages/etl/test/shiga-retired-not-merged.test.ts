@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { statSync } from "node:fs";
 import { join } from "node:path";
-import type { LocalMember, LocalRollCall, LocalUnmatchedName } from "@seiji-kiroku/shared";
+import type { LocalRollCall, LocalUnmatchedName } from "@seiji-kiroku/shared";
 import { localNameKey, matchBySubsequence } from "../src/sources/local/name-match.ts";
+import { DATA, measuredPeople, measuredRollCalls, measuredUnmatched } from "./published-data.ts";
 
 /**
  * # **引退した議員の票が、同じ姓の現職に寄っていないこと**（Issue #901 / #569）
@@ -55,42 +55,16 @@ import { localNameKey, matchBySubsequence } from "../src/sources/local/name-matc
  * | **`candidates` を持つ行** | **0**（**「2 人いて選べない」ですらない**） |
  */
 
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const DIR = join(DATA, "assemblies", "pref-25");
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
 
-const rollCalls = (): LocalRollCall[] => {
-  const out: LocalRollCall[] = [];
-  const walk = (d: string): void => {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (e.name !== "index.json" && e.name.endsWith(".json")) out.push(JSON.parse(readFileSync(p, "utf-8")) as LocalRollCall);
-    }
-  };
-  walk(join(DIR, "rollcalls"));
-  return out;
-};
-const members = (): LocalMember[] =>
-  (JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[]).filter((m) => m.assemblyId === "pref-25");
-const unmatched = (): LocalUnmatchedName[] =>
-  JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")) as LocalUnmatchedName[];
+const PREF = "pref-25";
+const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
+/** 測ったときの名簿 42 人（いまの名簿から消えた人は票の氏名） */
+const members = () => measuredPeople(PREF);
+const unmatched = (): LocalUnmatchedName[] => measuredUnmatched(PREF);
 
-/**
- * ## **このテストが赤くなったら、まず「県が名簿を動かした」を疑うこと**（#901。**不具合とは限らない**）
- *
- * **滋賀の名簿は「いま在職している議員の一覧」しか公表されていない**ので、
- * **県が誰かを載せ替えれば、ここで固定している数は全部動く。**
- *
- * **実際に起きた**: **2026-09-13 → 09-23 のあいだに県が `白井 幸則` と `九里 学` を名簿から外し、
- * 名簿 44 → 42 人・`unmatchedNames` 1 → 3 になった**（`--sessions` は 2 のまま。**広げたからではない**）。
- *
- * **そのとき直すのは実装ではなく、この数である**——**`pnpm etl:local shiga` で `data/` を作り直し、
- * 新しい数に置き換えて、何が動いたかをコミットメッセージに書く。**
- * **「赤いから」と検査のほうを緩めないこと**（#943）。
- *
- * **赤くなること自体は正しい振る舞いである**——**県が名簿を動かしたことを、黙って通さずに知らせている。**
- */
+/** 測った範囲と、測ったときの名簿で固定する。県が名簿を動かしても動かない（数を置き換えて緑にしない。#943）。 */
 test("#901 本番 pref-25: 寄らなかった氏名の票は 1 つ残らず `memberId` 空（現職に寄った票は 0）", { skip: !hasData }, () => {
   const names = new Set(unmatched().map((u) => u.nameText));
   assert.equal(names.size, 9, "母数（氏名。`九里 学` と `大野和三郎` は会派違いで 2 行ずつ）");
