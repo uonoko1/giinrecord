@@ -1406,6 +1406,243 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "デジタル大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "デジタル行財政改革担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "デジタル田園都市国家構想担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "行政改革担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "国家公務員制度担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "内閣府特命担当大臣（規制改革）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "デジタル大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（デジタル改革 消費者及び食品安全）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "国家公務員制度担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "防衛大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "国家公安委員会委員長",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "行政改革担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "国家公務員制度担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（消費者及び食品安全規制改革防災）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
   }
  ]
 }

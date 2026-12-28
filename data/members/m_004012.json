@@ -3304,6 +3304,48 @@
    "role": "委員",
    "session": 216,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121615206X00120241210/0"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "財務副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
   }
  ]
 }

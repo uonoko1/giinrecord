@@ -3172,6 +3172,34 @@
    "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/217/217-0219-v001.htm",
    "title": "日程第１　国家公務員等の任命に関する件「検査官（田中淳子君）」",
    "value": "投票なし"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "総務副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "兼内閣府副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
   }
  ]
 }

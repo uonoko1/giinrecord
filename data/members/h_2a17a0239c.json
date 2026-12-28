@@ -1427,6 +1427,36 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-10",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣",
+    "periodText": "令和４年８月１０日～令和４年１２月２７日"
+   },
+   "role": "復興大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-10",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣",
+    "periodText": "令和４年８月１０日～令和４年１２月２７日"
+   },
+   "role": "福島原発事故再生総括担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
   }
  ]
 }

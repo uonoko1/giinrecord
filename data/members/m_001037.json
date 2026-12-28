@@ -3369,6 +3369,89 @@
    "role": "委員",
    "session": 216,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121614370X00120241210/0"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "農林水産大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-07-28",
+   "effectiveDateText": "平成28年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成29年7月28日現在",
+    "cabinetName": "第3次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣官房副長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "国土交通副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
   }
  ]
 }

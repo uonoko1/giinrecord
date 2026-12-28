@@ -1466,6 +1466,34 @@
    "role": "委員",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122104536X00120260220/0"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "デジタル大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "兼内閣府大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
   }
  ]
 }

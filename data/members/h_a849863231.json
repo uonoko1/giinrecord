@@ -1406,6 +1406,90 @@
    "role": "委員長",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105387X00120260220/0"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "復興大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "福島原発事故再生総括担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "内閣府特命担当大臣（沖縄及び北方対策）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 100,
+   "date": "2021-11-04",
+   "effectiveDateText": "令和3年10月4日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年11月4日現在",
+    "cabinetName": "第1次岸田内閣"
+   },
+   "role": "復興大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/100.html"
+  },
+  {
+   "cabinet": 100,
+   "date": "2021-11-04",
+   "effectiveDateText": "令和3年10月4日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年11月4日現在",
+    "cabinetName": "第1次岸田内閣"
+   },
+   "role": "福島原発事故再生総括担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/100.html"
+  },
+  {
+   "cabinet": 100,
+   "date": "2021-11-04",
+   "effectiveDateText": "令和3年10月4日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年11月4日現在",
+    "cabinetName": "第1次岸田内閣"
+   },
+   "role": "内閣府特命担当大臣（沖縄及び北方対策）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/100.html"
   }
  ]
 }
