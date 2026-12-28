@@ -17,28 +17,18 @@ env:
   DATA_BRANCH: data/local-assemblies
   # `pnpm etl:local <name>` の name と assemblyId（name=id の組。順に直列で走らせる）
   ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41"
+  # 取り込みの上限（scripts/ci/etl-local-each.sh）。実測 2026-11-08 は 11 県で 491s、最長は 83s（佐賀）。
+  # その後 #1494 で、会期が既定より増えた県は 2 回読むようになったので、その分を見込む。
+  ASSEMBLY_LIMIT_SEC: 480
+  ETL_TOTAL_SEC: 1500
   FAILURE_ISSUE_TITLE: "地方議会 ETL 月次実行が失敗した（local-assemblies.yml）"
 jobs:
   local-assemblies:
     runs-on: ubuntu-latest
-    # **40 分（#1179 のレビュー）。** **30 分では、待ち合わせの 30 分と job の予算が同じで、
-    # ループが最後まで回れなかった**——**`exit 1` の行に到達せず、
-    # `GITHUB_STEP_SUMMARY` に書いている「なぜ止まったか」が残らない。**
-    # **診断が消えるのは #1175 の主題そのもの**なので、予算を広げるほうを採った。
-    #
-    # **実測（2026-10-04、基点 `53e121fe`。待ち合わせより前の全 step の合計 = 固定費）:**
-    #
-    #   job                               n   min   med   p90   max
-    #   districts.yml:districts           5    97   114   138   138s
-    #   local-assemblies.yml:local-assemblies
-    #                                     7    89   130   185   185s
-    #   両方あわせて                      12    89   115   175   185s
-    #
-    # **予算の計算**: 待ち合わせ 90 × 20s = 1,800s ＋ 固定費 max 185s = **1,985s**。
-    # **30 分（1,800s）では足りない。40 分（2,400s）なら余裕 415s（6.9 分）。**
-    # **この関係は `packages/etl/test/workflow-timeout.test.ts` が検査で固定している**
-    # （「待ち合わせの上限 × 20s ＋ 固定費 ≤ timeout-minutes」。片方だけ動かすと落ちる）。
-    timeout-minutes: 40
+    # 取り込み ETL_TOTAL_SEC 1,500s ＋ 待ち合わせ 90 × 20s ＋ そのほか 400s = 3,700s が収まる値。
+    # 超えると GitHub が job を cancelled にし、failure() の失敗 Issue も立たない（2026-11-08 に
+    # 40 分で起きた。取り込み 491s ＋ 待ち合わせ 31 分）。関係は packages/etl/test/workflow-timeout.test.ts が固定する。
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
 
@@ -56,18 +46,10 @@ jobs:
 
       # 名簿・会期 index・会期ページ（HTML）は毎回取得、表決 PDF（URL 固定）は実行中だけキャッシュする（月次なのでキャッシュの復元はしない）。
       # 取得は県の公式ホストだけ・UA 明記・1 秒以上間隔・robots.txt 遵守（packages/etl/src/sources/local/polite-fetch.ts）。
-      # `shell: bash` で pipefail を効かせる（ETL の非0終了が tee に隠れないように。packages/etl/test/workflow-local-assemblies.test.ts）。
+      # 県ごとに独立して流す。落ちた県の data/ は前のまま、成功した県だけで PR を作る。全県が落ちたらここで失敗する。
       - name: Run local assemblies ETL
-        shell: bash
-        run: |
-          mkdir -p packages/etl/.cache
-          for pair in $ASSEMBLIES; do
-            name="${pair%%=*}"
-            echo "### $name (${pair#*=})" | tee -a etl.log
-            docker run --rm --user "$(id -u):$(id -g)" \
-              -v "$PWD/data:/app/data" -v "$PWD/packages/etl/.cache:/app/packages/etl/.cache" \
-              --entrypoint node giinrecord-etl:ci --import tsx src/local-cli.ts "$name" 2>&1 | tee -a etl.log
-          done
+        id: etl
+        run: bash scripts/ci/etl-local-each.sh
 
       - name: Open / update data PR
         id: pr
@@ -128,6 +110,7 @@ jobs:
           CHANGED: ${{ steps.pr.outputs.changed }}
           STATUS: ${{ job.status }}
           GATE: ${{ steps.pr.outputs.gate }}
+          FAILED: ${{ steps.etl.outputs.failed }}
         run: |
           field() { node -e 'const m=JSON.parse(require("fs").readFileSync("data/assemblies/"+process.argv[2]+"/meta.json","utf8"));console.log(process.argv[1].split(".").reduce((o,k)=>o?.[k],m)??"?")' "$1" "$2" 2>/dev/null || echo "?"; }
           if [ -n "$PR" ]; then PR_CELL="#$PR"; else PR_CELL="なし（data/ に変更なし）"; fi
@@ -136,6 +119,7 @@ jobs:
             echo "| 項目 | 値 |"
             echo "|---|---|"
             echo "| 結果 | $STATUS |"
+            echo "| 失敗した県（data/ は前のまま） | ${FAILED:-なし} |"
             echo "| データ PR | $PR_CELL |"
             # #1227: armed にしたか、していないかを必ず 1 行にする（黙って止まらない。#1056）。
             case "${GATE:-}" in
@@ -146,6 +130,14 @@ jobs:
             esac
             echo "| 変更ファイル数 | ${CHANGED:-?} |"
             echo
+            if [ -s etl-failures.log ]; then
+              echo "### 失敗した県と理由"
+              echo
+              echo '```'
+              cat etl-failures.log
+              echo '```'
+              echo
+            fi
             echo "| 議会 | 名簿の as-of | 議員 | 表決（議案） | セル（議員数×議案数） | 不明セル（推定せず「不明」にした数） | 名簿に寄せられなかった氏名（unmatched.json） |"
             echo "|---|---|---|---|---|---|---|"
             for pair in $ASSEMBLIES; do
@@ -193,6 +185,15 @@ jobs:
           echo "PR #$PR が 30 分以内にマージされなかった（required check が走っていない／失敗？）" >> "$GITHUB_STEP_SUMMARY"
           exit 1
 
+      # 成功した県を公開し終えてから job を失敗にする（黙って緑にしない）。
+      - name: Fail if any assembly failed
+        if: steps.etl.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.etl.outputs.failed }}
+        run: |
+          echo "::error::取り込みに失敗した県: $FAILED"
+          exit 1
+
       - name: Open failure Issue (deduped by title)
         if: failure()
         uses: actions/github-script@v7
@@ -200,19 +201,24 @@ jobs:
           script: |
             const title = process.env.FAILURE_ISSUE_TITLE;
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const fs = require("fs");
+            const failures = fs.existsSync("etl-failures.log") ? fs.readFileSync("etl-failures.log", "utf8").trim().replaceAll("`", "'") : "";
+            const failed = failures === "" ? [] : ["", "失敗した県と理由（ほかの県は更新を続けている。全県が失敗した回は何も更新していない）:", "```", failures, "```"];
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
             const dup = open.find((i) => i.title === title && !i.pull_request);
             if (dup) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: `再度失敗: ${runUrl}` });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`再度失敗: ${runUrl}`, ...failed].join("\n") });
               core.info(`commented on existing #${dup.number}`);
               return;
             }
             const { data } = await github.rest.issues.create({
               ...context.repo, title, labels: ["etl", "infra"],
               body: [
-                "地方議会 ETL ワークフロー（月次、宮城県議会・徳島県議会）が失敗しました。",
+                "地方議会 ETL ワークフロー（月次）が失敗しました。",
                 "",
                 `- 実行: ${runUrl}`,
+                ...failed,
+                "",
                 "- 手順と失敗モード: docs/ops/etl.md（地方議会 ETL の節）",
                 "- 出典と契約: docs/DATA_CONTRACT.md（地方議会）、docs/research/local-assemblies.md",
                 "",
