@@ -283,17 +283,20 @@ describe("cli.ts の結線: 名簿が覆わない回次へ氏名の突合を行�
     // 第142〜199回の全票が未突合になるのは #217 からの設計で、**遡りの価値はそこに在る**。
     // ここを `nameMatchableTargets` に替えると、名簿の無い回次の採決が取れなくなる（#1247 の対象外）。
     //
-    // **数を数えて固定する**: 絞らないループが 4 本在ることを確かめる。
+    // **数を数えて固定する**: 絞らないループが 4 本在ることを確かめる（うち衆院議案は targets より広い
+    // `shugiinBillSessions(plan)` を回す。#1284）。
     // 1 本でも `nameMatchableTargets` に替わったら落ちるし、新しい `targets` のループが
     // 黙って増えたときも落ちる（「0 件」と「数えていない」を区別する。#757 / #1056）。
     const targetLoops = [...src.matchAll(/for \(const session of targets\) \{/g)].length;
+    const shugiinBillLoops = [...src.matchAll(/for \(const session of billSessions\) \{\n  const list = await fetchShugiinBills\(session,/g)].length;
     const fetched = [
       /for \(const session of targets\) \{[\s\S]{0,400}?fetchBills\(session\)/,
-      /for \(const session of targets\) \{[\s\S]{0,400}?fetchShugiinBills\(session\)/,
       /for \(const session of targets\) \{[\s\S]{0,400}?fetchShugiinQuestions\(session\)/,
     ];
-    assert.equal(targetLoops, 4,
-      `targets の全回次を回すループが ${targetLoops} 本（採決・議案・衆院議案・質問主意書の 4 本のはず）。` +
+    assert.match(src, /const billSessions = shugiinBillSessions\(plan\);/, "衆院議案の回次を shugiinBillSessions から作っていない");
+    assert.equal(shugiinBillLoops, 1, "衆院議案が billSessions を回していない（#1284）");
+    assert.equal(targetLoops, 3,
+      `targets の全回次を回すループが ${targetLoops} 本（採決・議案・質問主意書の 3 本のはず）。` +
       "絞ったのなら遡りが取れなくなっていないか、増えたのならその種別の未突合が unmatched.json に入らないかを確かめること（#1247）");
     for (const re of fetched) {
       assert.ok(re.test(src), `targets で回していないループが在る: ${re.source.slice(-40)}（#1247 の対象外のはず）`);
