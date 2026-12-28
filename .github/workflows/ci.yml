@@ -210,8 +210,10 @@ jobs:
           # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
           # #1475 で scripts/ci/test/curl-retry.test.sh が増え**実測 41 本**になったので 37 → 38 に上げる
           # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
-          echo "loop ran: $ran (floor 38)"
-          [ "$ran" -ge 38 ] || { echo "FAIL: fewer test files ran than expected — glob narrowed or files deleted"; exit 1; }
+          # #1207 で scripts/ci/test/etl-local-each.test.sh が増え**実測 42 本**になったので 38 → 39 に上げる
+          # （#720 の「実数 − 3」。テストを増やした PR がそのついでに上げる）。
+          echo "loop ran: $ran (floor 39)"
+          [ "$ran" -ge 39 ] || { echo "FAIL: fewer test files ran than expected — glob narrowed or files deleted"; exit 1; }
       # #814: **スタブと実装が同じ誤りを共有して緑になった**（`gh secret set --body-file` は存在しない）。
       # リポジトリの中どうしを突き合わせても一致してしまうので、**本物の `gh --help` を一次資料にする。**
       # `--help` だけなので**認証も網も副作用も要らない**（`--no-store` は公開鍵を取りに行くので 401 になる。
