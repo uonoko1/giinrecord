@@ -118,29 +118,18 @@ export function parseRosterHeader(speech: string, house: House): RosterMember[] 
 /* ---------------- 衆議院 ---------------- */
 
 /**
- * 衆議院の出席委員欄。「　出席委員」（全角空白 1 つ）から始まり、氏名行（末尾が「君」）が続く。
- * 氏名行でない行（「…………」の区切り・「委員の異動」など）で終わる。
+ * 衆議院の出席委員欄。「　出席委員」「　出席小委員」（分科会・小委員会）の次の行から、氏名行（末尾が「君」）が続くあいだ。
+ * 氏名行でない行（「…………」の区切り・「委員の異動」・「本日の会議に付した案件」）で欄が終わる。
  * 1 行に 2 名（2 段組）で、役職は氏名の前に付く（「理事　黄川田仁志君　理事　國場幸之助君」）。
  */
 function parseShugiinRoster(speech: string): RosterMember[] {
   const out: RosterMember[] = [];
-  let inBlock = false;
-  for (const raw of speech.split(/\r?\n/)) {
-    const line = raw.replace(/[\s　]+$/, "");
-    if (!inBlock) {
-      if (SHUGIIN_BLOCK_START.test(line)) inBlock = true;
-      continue;
-    }
-    // 出席委員欄は氏名行が連続するだけ。氏名行でない行が来たら欄の終わり
-    // （「　　　　…………………」の区切り行、「委員の異動」、「本日の会議に付した案件」）。
+  for (const line of linesAfter(speech, (l) => /^　出席(小)?委員$/.test(l))) {
     if (!line.endsWith("君")) break;
     out.push(...parseShugiinLine(line));
   }
   return out;
 }
-
-/** 「　出席委員」「　出席小委員」（分科会・小委員会）。 */
-const SHUGIIN_BLOCK_START = /^　出席(小)?委員$/;
 
 /**
  * 衆院の出席委員欄の 1 行を 1 名ずつに割る純粋関数（export はテスト用ではなく院別パーサの単位）。
@@ -153,7 +142,7 @@ const SHUGIIN_BLOCK_START = /^　出席(小)?委員$/;
  */
 export function parseShugiinLine(line: string): RosterMember[] {
   const out: RosterMember[] = [];
-  const s = line.replace(/[\s　]+$/, "");
+  const s = trimEnd(line);
   let i = 0;
   while (i < s.length) {
     while (isSpace(s[i])) i++;
@@ -161,14 +150,13 @@ export function parseShugiinLine(line: string): RosterMember[] {
     let role = "委員";
     for (const r of INLINE_ROLES) if (s.startsWith(r, i)) { role = r; i += r.length; break; }
     while (isSpace(s[i])) i++;
-    // この 1 名を終わらせる「君」＝ 次が行末か全角空白であるもの
     let j = i, end = -1;
     while ((j = s.indexOf("君", j)) >= 0) {
       if (j + 1 >= s.length || isSpace(s[j + 1])) { end = j; break; }
       j++;
     }
     if (end < 0) throw new CommitteeParseError(`出席委員欄の行を解釈できません（「君」で終わらない）: ${JSON.stringify(line)}`);
-    const nameText = s.slice(i, end).replace(/[\s　]/g, "");
+    const nameText = stripSpaces(s.slice(i, end));
     if (nameText === "") throw new CommitteeParseError(`出席委員欄の行に氏名がありません: ${JSON.stringify(line)}`);
     out.push({ role, nameText });
     i = end + 1;
@@ -177,10 +165,10 @@ export function parseShugiinLine(line: string): RosterMember[] {
 }
 
 /**
- * 氏名の前に付きうる役職の原文（実データで確認したもの。長いものから先に試す）。
- * 第204回・第217回の衆参で出現したのは 委員長・理事・幹事・会長・小委員長・委員長代理理事 の 6 種。
- * ここに無い役職が付いた行は、役職ごと氏名として読んでしまうので、`matchCommitteeRoles` の
- * 名寄せで落ちて unmatched に出る（推測で役職を切らない）。
+ * 氏名の前に付きうる役職の原文（長いものから先に試す）。
+ * 第204回・第217回の衆参で出現したのはこの 6 種。
+ * ここに無い役職が付いた行は役職ごと氏名として読むので、`matchCommitteeRoles` の名寄せで落ちて
+ * unmatched に出る（推測で役職を切らない）。
  */
 const INLINE_ROLES = ["委員長代理理事", "小委員長", "委員長", "理事", "幹事", "会長"] as const;
 
@@ -191,56 +179,48 @@ const INLINE_ROLES = ["委員長代理理事", "小委員長", "委員長", "理
  * - 全角空白 4 つのインデントが委員の役職見出し（`委　員` `理　事` `幹　事` `小委員`）と
  *   行内役職（`委員長　　…　和田　政宗君` `会　長　…`）。
  * - 全角空白 3 つのインデントが委員以外の見出し（`国務大臣` `事務局側` `政府参考人` `衆議院議員` …）で、
- *   その下の氏名行はインデント 7。**インデント 15 以上の氏名行は委員の役職見出しの下にしか現れない**
- *   （第204・217回の実データ 4 ファイル 11,000 行で確認。officials は 7、委員は 15 か 16）。
- * この 2 つを使って、委員以外（大臣・政府参考人・専門員・衆議院議員）を確実に外す。
+ *   その下の氏名行はインデント 7。委員の氏名行は委員の役職見出しの下にしか現れず、インデント 15 か 16
+ *   （`MEMBER_NAME_INDENT` の実測）。
+ * この 2 つで委員以外（大臣・政府参考人・専門員・衆議院議員）を外す。
+ * 「委　員」の並びの後に「─────」の区切りを挟んで議長・副議長が続く会議録（議院運営委員会）があり、
+ * 区切り行では見出しが変わらないので、見出しだけでなくインデントでも切る。
  */
 function parseSangiinRoster(speech: string): RosterMember[] {
   const out: RosterMember[] = [];
-  let inBlock = false;
-  let section: string | undefined;
-  for (const raw of speech.split(/\r?\n/)) {
-    const line = raw.replace(/[\s　]+$/, "");
-    if (!inBlock) {
-      if (line.includes("出席者は左のとおり")) inBlock = true;
-      continue;
-    }
+  let memberRole: string | undefined;
+  for (const line of linesAfter(speech, (l) => l.includes("出席者は左のとおり"))) {
     if (line.includes("本日の会議に付した案件")) break;
     const body = line.replace(/^　*/, "");
     if (body === "") continue;
     const indent = line.length - body.length;
     if (!line.endsWith("君")) {
-      // 見出し行。インデント 4 は委員の役職見出し、それ以外（3 など）は委員以外の見出し。
-      // 「─────」の区切り行は見出しではないので、そこでは section を変えない。
-      if (!/^[─―—-]+$/.test(body)) section = indent === 4 ? normalizeRole(body) : undefined;
+      if (!/^[─―—-]+$/.test(body)) memberRole = indent === 4 ? memberRoleOf(body) : undefined;
       continue;
     }
     if (indent === 4) {
-      // 行内に役職がある（「委員長　　　　　　　　　和田　政宗君」「会　長　…」）。
       const m = /^(.+?)　{2,}(.+)君$/.exec(body);
       if (!m) continue;
-      out.push({ role: normalizeRole(m[1]), nameText: m[2].replace(/[\s　]/g, "") });
-      section = undefined;
+      out.push({ role: stripSpaces(m[1]), nameText: stripSpaces(m[2]) });
+      memberRole = undefined;
       continue;
     }
-    // 見出しの下の氏名行。委員の役職見出しの下で、かつ委員のインデント（15 以上）の行だけを採る。
-    // 「委　員」の並びの後に「─────」の区切りを挟んで議長・副議長が続く会議録（議院運営委員会）が
-    // あり、区切り行では見出しが変わらないので、インデントでも切る（議長・副議長・政府参考人はインデント 7）。
-    if (indent >= MEMBER_NAME_INDENT && section !== undefined && MEMBER_ROLES.has(section)) {
-      out.push({ role: section, nameText: body.replace(/君$/, "").replace(/[\s　]/g, "") });
+    if (indent >= MEMBER_NAME_INDENT && memberRole !== undefined) {
+      out.push({ role: memberRole, nameText: stripSpaces(body.replace(/君$/, "")) });
     }
   }
   return out;
 }
 
-/** 参院の見出し・行内役職は字間に全角空白が入る（`理　事` `委　員` `会　長`）ので詰める。 */
-const normalizeRole = (s: string): string => s.replace(/[\s　]/g, "");
-
 /**
- * 委員として名簿に載せる役職（参院の見出し）。これ以外の見出し（国務大臣・事務局側・政府参考人・
- * 衆議院議員・参考人・説明員 …）の下の氏名は委員ではないので採らない。
+ * 見出しが委員の役職ならその役職（字間の全角空白を詰めたもの）。それ以外の見出し（国務大臣・事務局側・
+ * 政府参考人・衆議院議員・参考人・説明員 …）の下の氏名は委員ではないので undefined。
  * `委員長` `会長` `小委員長` は見出しではなく行内に付くので、ここには要らない。
  */
+function memberRoleOf(heading: string): string | undefined {
+  const role = stripSpaces(heading);
+  return MEMBER_ROLES.has(role) ? role : undefined;
+}
+
 const MEMBER_ROLES = new Set(["委員", "理事", "幹事", "小委員"]);
 
 /**
@@ -261,7 +241,8 @@ export async function fetchCommitteeRosters(session: number, house: House): Prom
   const out: CommitteeRoster[] = [];
   let start: number | null = 1;
   while (start !== null) {
-    const page = parseCommitteeRosterPage(JSON.parse(await fetchText(committeePageUrl(session, house, start), "utf-8", { noCache: true, session })), session, house);
+    const url = committeePageUrl(session, house, start);
+    const page = parseCommitteeRosterPage(JSON.parse(await fetchText(url, "utf-8", { noCache: true, session })), session, house);
     out.push(...page.rosters);
     start = page.nextRecordPosition;
     // キャッシュ命中（#294）ではリクエストを出していないので待たない。間隔が律速するのはリクエスト。
@@ -270,6 +251,16 @@ export async function fetchCommitteeRosters(session: number, house: House): Prom
   return out;
 }
 
+/** `isStart` に当たる最初の行の次からの行（行末の空白は落とす）。開始行が無ければ空。 */
+function linesAfter(speech: string, isStart: (line: string) => boolean): string[] {
+  const lines = speech.split(/\r?\n/).map(trimEnd);
+  const at = lines.findIndex(isStart);
+  return at < 0 ? [] : lines.slice(at + 1);
+}
+
+const trimEnd = (s: string): string => s.replace(/[\s　]+$/, "");
+/** 氏名・参院の役職は字間に全角空白が入る（`和田　政宗` `理　事`）ので詰める。 */
+const stripSpaces = (s: string): string => s.replace(/[\s　]/g, "");
 const isSpace = (c: string | undefined): boolean => c === "　" || c === " ";
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 const str = (v: unknown): string | undefined => (typeof v === "string" && v !== "" ? v : undefined);
