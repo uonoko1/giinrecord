@@ -1380,6 +1380,187 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 100,
+   "date": "2021-11-04",
+   "effectiveDateText": "令和3年10月4日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年11月4日現在",
+    "cabinetName": "第1次岸田内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/100.html"
+  },
+  {
+   "cabinet": 100,
+   "date": "2021-11-04",
+   "effectiveDateText": "令和3年10月4日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年11月4日現在",
+    "cabinetName": "第1次岸田内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/100.html"
+  },
+  {
+   "cabinet": 100,
+   "date": "2021-11-04",
+   "effectiveDateText": "令和3年10月4日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年11月4日現在",
+    "cabinetName": "第1次岸田内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/100.html"
+  },
+  {
+   "cabinet": 87,
+   "date": "2002-09-30",
+   "effectiveDateText": "平成14年9月30日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次小泉内閣 第1次改造内閣"
+   },
+   "role": "環境大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/087.html"
   }
  ]
 }

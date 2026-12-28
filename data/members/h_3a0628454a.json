@@ -1420,6 +1420,20 @@
    "role": "委員",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122104536X00120260220/0"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "財務副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
   }
  ]
 }

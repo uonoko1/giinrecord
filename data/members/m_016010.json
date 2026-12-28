@@ -1859,6 +1859,34 @@
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121915382X00120251021/0"
   },
   {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "内閣府大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "兼復興大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
    "committee": "内閣委員会",
    "date": "2025-08-05",
    "estimated": false,
@@ -3470,6 +3498,20 @@
    "role": "委員",
    "session": 216,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121615359X00120241128/0"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣府大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
   }
  ]
 }
