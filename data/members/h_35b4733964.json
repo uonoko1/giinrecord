@@ -1458,6 +1458,34 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "総務副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "外務大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
   }
  ]
 }

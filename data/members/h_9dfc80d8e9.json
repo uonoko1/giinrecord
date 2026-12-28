@@ -1393,6 +1393,34 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "文部科学大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "教育再生担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
   }
  ]
 }

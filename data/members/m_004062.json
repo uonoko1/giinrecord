@@ -3330,6 +3330,90 @@
    "role": "委員",
    "session": 216,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121614601X00120241210/0"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "国家公安委員会委員長",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "国土強靱化担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（防災）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "国土交通副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "兼内閣府副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "兼復興副大臣",
+   "section": "副大臣",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
   }
  ]
 }

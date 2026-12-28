@@ -1406,6 +1406,19 @@
    "role": "会長",
    "session": 221,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/122104541X00120260220/0"
+  },
+  {
+   "cabinet": 78,
+   "date": "1992-12-12",
+   "effectiveDateText": "平成4年12月12日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "宮澤内閣 改造内閣"
+   },
+   "role": "経済企画庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/078.html"
   }
  ]
 }

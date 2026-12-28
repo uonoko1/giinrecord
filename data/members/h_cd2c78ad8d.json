@@ -1380,6 +1380,666 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-10-31",
+   "effectiveDateText": "令和元年9月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年10月31日現在",
+    "cabinetName": "第4次安倍内閣 第2次改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2019-08-28",
+   "effectiveDateText": "平成30年10月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和元年8月28日現在",
+    "cabinetName": "第4次安倍内閣 改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-07-28",
+   "effectiveDateText": "平成28年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成29年7月28日現在",
+    "cabinetName": "第3次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-07-28",
+   "effectiveDateText": "平成28年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成29年7月28日現在",
+    "cabinetName": "第3次安倍内閣 第2次改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-07-28",
+   "effectiveDateText": "平成28年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成29年7月28日現在",
+    "cabinetName": "第3次安倍内閣 第2次改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-07-28",
+   "effectiveDateText": "平成28年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成29年7月28日現在",
+    "cabinetName": "第3次安倍内閣 第2次改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "デフレ脱却担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "内閣法第九条の第一順位指定大臣（副総理）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "内閣府特命担当大臣（金融）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "デフレ脱却・円高対策担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 92,
+   "date": "2008-09-24",
+   "effectiveDateText": "平成20年9月24日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "麻生内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/092.html"
+  },
+  {
+   "cabinet": 90,
+   "date": "2006-09-26",
+   "effectiveDateText": "平成18年9月26日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次安倍内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/090.html"
+  },
+  {
+   "cabinet": 89,
+   "date": "2005-10-31",
+   "effectiveDateText": "平成17年10月31日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次小泉内閣 改造内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/089.html"
+  },
+  {
+   "cabinet": 89,
+   "date": "2005-09-21",
+   "effectiveDateText": "平成17年9月21日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次小泉内閣"
+   },
+   "role": "総務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/089.html"
+  },
+  {
+   "cabinet": 88,
+   "date": "2004-09-27",
+   "effectiveDateText": "平成16年9月27日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第2次小泉内閣 改造内閣"
+   },
+   "role": "総務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/088.html"
+  },
+  {
+   "cabinet": 88,
+   "date": "2003-11-19",
+   "effectiveDateText": "平成15年11月19日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第2次小泉内閣"
+   },
+   "role": "総務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/088.html"
+  },
+  {
+   "cabinet": 87,
+   "date": "2003-09-22",
+   "effectiveDateText": "平成15年9月22日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次小泉内閣 第2次改造内閣"
+   },
+   "role": "総務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/087.html"
+  },
+  {
+   "cabinet": 83,
+   "date": "1996-11-07",
+   "effectiveDateText": "平成8年11月7日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第2次橋本内閣"
+   },
+   "role": "経済企画庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/083.html"
   }
  ]
 }

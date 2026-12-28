@@ -538,6 +538,20 @@
    "title": "民法等の一部を改正する法律案"
   },
   {
+   "cabinet": 105,
+   "date": "2026-04-01",
+   "effectiveDateText": "令和8年2月18日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和8年4月1日現在",
+    "cabinetName": "第2次高市内閣"
+   },
+   "role": "総務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/105.html"
+  },
+  {
    "billId": "221-閣法-41",
    "date": "2026-03-31",
    "estimated": true,
@@ -1381,6 +1395,282 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 104,
+   "date": "2025-10-21",
+   "effectiveDateText": "令和7年10月21日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次高市内閣"
+   },
+   "role": "総務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/104.html"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "内閣官房長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "沖縄基地負担軽減担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "拉致問題担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "内閣官房長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "沖縄基地負担軽減担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "拉致問題担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "内閣官房長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "沖縄基地負担軽減担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2024-08-27",
+   "effectiveDateText": "令和5年9月13日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年8月27日現在",
+    "cabinetName": "第2次岸田内閣 第2次改造内閣"
+   },
+   "role": "拉致問題担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2023-08-04",
+   "effectiveDateText": "令和4年8月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和5年8月4日現在",
+    "cabinetName": "第2次岸田内閣 改造内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 101,
+   "date": "2022-08-01",
+   "effectiveDateText": "令和3年11月10日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和4年8月1日現在",
+    "cabinetName": "第2次岸田内閣"
+   },
+   "role": "外務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/101.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "文部科学大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 98,
+   "date": "2018-02-27",
+   "effectiveDateText": "平成29年11月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成30年2月27日現在",
+    "cabinetName": "第4次安倍内閣"
+   },
+   "role": "教育再生担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/098.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "文部科学大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2017-08-03",
+   "effectiveDateText": "平成29年8月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第3次安倍内閣 第3次改造内閣"
+   },
+   "role": "教育再生担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "農林水産大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-08-18",
+   "effectiveDateText": "平成24年12月26日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年8月18日現在",
+    "cabinetName": "第2次安倍内閣"
+   },
+   "role": "農林水産大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 92,
+   "date": "2009-07-02",
+   "effectiveDateText": "平成20年9月24日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "麻生内閣",
+    "periodText": "平成21年7月2日～"
+   },
+   "role": "内閣府特命担当大臣（経済財政政策）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/092.html"
+  },
+  {
+   "cabinet": 91,
+   "date": "2008-08-02",
+   "effectiveDateText": "平成20年8月2日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "福田（康）内閣 改造内閣"
+   },
+   "role": "防衛大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/091.html"
   }
  ]
 }

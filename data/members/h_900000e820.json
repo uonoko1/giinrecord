@@ -15,5 +15,19 @@
    "timesElected": 13
   }
  ],
- "timeline": []
+ "timeline": [
+  {
+   "cabinet": 92,
+   "date": "2008-09-24",
+   "effectiveDateText": "平成20年9月24日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "麻生内閣"
+   },
+   "role": "法務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/092.html"
+  }
+ ]
 }

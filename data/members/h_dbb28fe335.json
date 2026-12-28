@@ -1393,6 +1393,99 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 103,
+   "date": "2025-09-01",
+   "effectiveDateText": "令和6年11月11日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和7年9月1日現在",
+    "cabinetName": "第2次石破内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/103.html"
+  },
+  {
+   "cabinet": 102,
+   "date": "2024-10-03",
+   "effectiveDateText": "令和6年10月1日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和6年10月3日現在",
+    "cabinetName": "第1次石破内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/102.html"
+  },
+  {
+   "cabinet": 92,
+   "date": "2008-09-24",
+   "effectiveDateText": "平成20年9月24日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "麻生内閣"
+   },
+   "role": "農林水産大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/092.html"
+  },
+  {
+   "cabinet": 91,
+   "date": "2007-09-26",
+   "effectiveDateText": "平成19年9月26日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "福田（康）内閣"
+   },
+   "role": "防衛大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/091.html"
+  },
+  {
+   "cabinet": 88,
+   "date": "2003-11-19",
+   "effectiveDateText": "平成15年11月19日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第2次小泉内閣"
+   },
+   "role": "防衛庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/088.html"
+  },
+  {
+   "cabinet": 87,
+   "date": "2003-09-22",
+   "effectiveDateText": "平成15年9月22日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次小泉内閣 第2次改造内閣"
+   },
+   "role": "防衛庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/087.html"
+  },
+  {
+   "cabinet": 87,
+   "date": "2002-09-30",
+   "effectiveDateText": "平成14年9月30日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "第1次小泉内閣 第1次改造内閣"
+   },
+   "role": "防衛庁長官",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/087.html"
   }
  ]
 }
