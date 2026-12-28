@@ -1,9 +1,7 @@
 /**
- * /compare（Issue #104）: 複数議員の記録を同じ採決・議案で横並びにする純粋ロジック。Browser-safe。
- *
- * 行＝案件、列＝議員。参院の個人票（事実）は rollCallId で、衆院の会派の態度（推定）は billId で揃える。
- * 2 人以上に記録のある案件だけを行にする（比べる相手の無い行は作らず、件数だけ `unsharedVotes` に残す）。
- * 一致率・スコア・並べ替えの評価指標はここには無い。並びは日付降順（同日は id 降順）だけ。
+ * /compare（Issue #104）。Browser-safe。行＝案件、列＝議員。
+ * 比べる相手の無い案件は行にせず、件数だけ `unsharedVotes` に残す。
+ * 一致率・スコアなどの評価指標は持たない。並びは日付降順（同日は id 降順）だけ。
  */
 import type { MemberDetail, StanceEntry, VoteEntry } from "./data-contract";
 
@@ -12,7 +10,7 @@ export const COMPARE_STORAGE_KEY = "seiji-kiroku:compare";
 
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
 
-/** `?m=id1,id2` → 最大 COMPARE_MAX 件の id（重複・空・不正な文字を落とす）。 */
+/** `?m=id1,id2` を読む。 */
 export function parseCompareIds(raw: string | null | undefined): string[] {
   if (!raw) return [];
   const out: string[] = [];
@@ -27,14 +25,12 @@ export function parseCompareIds(raw: string | null | undefined): string[] {
 
 export type ToggleResult = { ids: string[]; added: boolean; full?: true };
 
-/** 比較リストの出し入れ。登録済みなら外し、未登録なら末尾に足す。上限なら変えずに `full`。 */
 export function toggleCompareId(ids: string[], id: string): ToggleResult {
   if (ids.includes(id)) return { ids: ids.filter((x) => x !== id), added: false };
   if (ids.length >= COMPARE_MAX) return { ids, added: false, full: true };
   return { ids: [...ids, id], added: true };
 }
 
-/** 列の議員（見出し用）。 */
 export interface CompareColumn {
   id: string;
   name: string;
@@ -45,9 +41,9 @@ export interface FactRow {
   id: string;
   date: string;
   title: string;
-  /** 採決の結果（得票を含む原文）。どの列も同じ採決なので行に1つ。 */
+  /** 得票を含む原文。どの列も同じ採決なので行に 1 つ。 */
   result: string;
-  /** 列ごとの票。記録の無い議員は null（「記録なし」）。 */
+  /** null は「記録なし」。 */
   cells: (VoteEntry | null)[];
 }
 
@@ -55,17 +51,17 @@ export interface EstimatedRow {
   id: string;
   date: string;
   title: string;
-  /** 列ごとの会派の態度（推定）。会派がどちらにも載らない・衆院でない議員は null。 */
+  /** 会派がどちらにも載らない・衆院でない議員は null。 */
   cells: (StanceEntry | null)[];
 }
 
 export interface CompareRows {
   columns: CompareColumn[];
-  /** 事実: 参院の記名投票（rollCallId で揃える）。 */
+  /** 事実: 参院の記名投票。 */
   facts: FactRow[];
-  /** 推定: 衆院の会派の態度（billId で揃える）。 */
+  /** 推定: 衆院の会派の態度。 */
   estimated: EstimatedRow[];
-  /** 列ごとの、行にならなかった（他の誰にも記録が無い）採決の数。事実を隠さないために件数を残す。 */
+  /** 他の誰にも記録が無い採決の列ごとの数。事実を隠さないために残す。 */
   unsharedVotes: number[];
 }
 
@@ -73,7 +69,7 @@ function byDateDesc<T extends { date: string; id: string }>(a: T, b: T): number 
   return b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
 }
 
-function alignBy<E extends { date: string; title: string }, R extends { id: string; date: string; title: string; cells: (E | null)[] }>(
+function alignBy<E, R extends { id: string; date: string }>(
   members: MemberDetail[],
   pick: (m: MemberDetail) => Map<string, E>,
   make: (id: string, first: E, cells: (E | null)[]) => R,
@@ -87,9 +83,8 @@ function alignBy<E extends { date: string; title: string }, R extends { id: stri
       if (seen.has(id)) continue;
       seen.add(id);
       const cells = maps.map((m) => m.get(id) ?? null);
-      const holders = cells.filter((c) => c !== null).length;
-      if (holders >= 2) rows.push(make(id, first, cells));
-      else unshared[col] = (unshared[col] ?? 0) + 1;
+      if (cells.filter((c) => c !== null).length >= 2) rows.push(make(id, first, cells));
+      else unshared[col]++;
     }
   });
   rows.sort(byDateDesc);
@@ -111,7 +106,7 @@ export function alignTimelines(members: MemberDetail[]): CompareRows {
   return { columns, facts: facts.rows, estimated: estimated.rows, unsharedVotes: facts.unshared };
 }
 
-/* ---------- localStorage（議員ページの「比較に追加」、Issue #104）。Cookie は使わない。必ず try/catch。 ---------- */
+/* localStorage（議員ページの「比較に追加」）。Cookie は使わない。ストレージが使えない環境があるので必ず try/catch。 */
 
 export function readStoredCompareIds(): string[] {
   try {
