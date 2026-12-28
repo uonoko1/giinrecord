@@ -3,26 +3,25 @@ import { cleanText, resolveTottoriUrl, TOTTORI_ORIGIN } from "./site.ts";
 import { SessionTally } from "../session-tally.ts";
 
 /**
- * 鳥取県議会の会期の入口（Issue #184）。
- *   「定例会・臨時会の概要」/87621.htm: 年ごとの h2「◆令和８年」の下に「9月定例会 ／ 6月定例会 ／ 2月定例会」のリンク（新しい年・新しい月が先）。
- *   会期ページ（「令和8年6月定例会の日程」）: サブメニューに「議案等の議決結果」のリンク。まだ議決していない会期には無い。
- *   議決結果ページ: 知事提出議案・議員提出議案・請願陳情の表。議決結果の列のリンク文言は「6月29日可決」（議決日＋結果）で、
- *   リンク先が議員別の賛否を載せた PDF。請願・陳情の節には「議員別の賛否の状況」のリンクもある。陳情ごとの「不採択(pdf)」は
- *   陳情の文書であって賛否表ではないので取らない。
- * 会期 id は議会に通算回次の表記が無いので「{西暦}-{月2桁}」（臨時会は「-rinji」を付ける）。ラベルは見出しとリンク文言を NFKC で寄せた「令和8年6月定例会」。
+ * 鳥取県議会の会期の入口。
+ *   index（87621.htm）: 年ごとの h2「◆令和８年」の下に「9月定例会 ／ 6月定例会」のリンク（新しい順）。
+ *   会期ページ: 議決済みの会期にだけ、サブメニューに「議案等の議決結果」へのリンクがある。
+ *   議決結果ページ（知事提出議案・議員提出議案・請願陳情の表）: 議決結果の列のリンク「6月29日可決」と請願・陳情の「議員別の賛否の状況」の先が賛否 PDF。
+ *   陳情ごとの「不採択(pdf)」は陳情の文書であって賛否表ではない。
+ * 議会に通算回次の表記が無いので、会期 id は「{西暦}-{月2桁}」（臨時会は「-rinji」を付ける）。
  */
 export const SESSION_INDEX_URL = `${TOTTORI_ORIGIN}/87621.htm`;
 
 export interface SessionLink {
   /** 議会内で一意（「2026-06」「2023-08-rinji」） */
   sessionId: string;
-  /** 「令和8年6月定例会」 */
+  /** 見出しとリンク文言を NFKC で寄せたもの（「令和8年6月定例会」） */
   sessionLabel: string;
   /** 会期ページ（日程） */
   url: string;
 }
 
-/** 「令和8年」「平成31(令和元)年」（NFKC 後）。括弧があればその中の元号表記をラベルに使う（同じ年） */
+/** 「令和8年」「平成31(令和元)年」（NFKC 後）。括弧の中は同じ年の別の元号で、ラベルにはそちらを使う */
 const YEAR_HEADING = /(令和|平成)(\d+|元)(?:\((令和|平成)(\d+|元)\))?年/;
 const SESSION_TEXT = /^(\d{1,2})月(定例会|臨時会)$/;
 
@@ -32,9 +31,8 @@ function westernYear(era: string, n: string): number {
 }
 
 /**
- * 会期 index → 新しい順の会期。年の見出しが読めない・会期が無い・id が重複すれば例外。
- * **`tally` を渡すと母数が入る**（#895）。**このページの `<a>` は 88 本あるが、会期は 73 本**——
- * **残り 15 本は `<a id="itemid…"></a>`（`href` 無しのアンカーだけ）14 本と「次のページ」1 本**（実測）。
+ * index → 新しい順の会期。年の見出しが読めない・会期が無い・id が重複すれば例外。
+ * 実測でこのページの `<a>` 88 本のうち会期は 73 本。残りは `href` の無いアンカー 14 本と「次のページ」1 本。
  */
 export function parseSessionIndex(html: string, baseUrl: string, tally?: SessionTally): SessionLink[] {
   const root = parse(html);
@@ -48,12 +46,11 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     const year = westernYear(ym[1], ym[2]);
     if (ym[3] && westernYear(ym[3], ym[4]) !== year) throw new Error(`year heading inconsistent: ${heading}`);
     const eraLabel = ym[3] ? `${ym[3]}${ym[4]}年` : `${ym[1]}${ym[2]}年`;
-    // 見出しの次の h2 までの a 要素（同じ親の中を順に見る）
     for (let el = h2.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
       for (const a of el.tagName === "A" ? [el] : el.querySelectorAll("a")) {
         const text = cleanText(a.text).normalize("NFKC").replace(/\s+/g, "");
         const m = text.match(SESSION_TEXT);
-        // **`href` の無い `<a>`（アンカーだけ）とページ送りは会期の候補ですらない**（#895）
+        // `href` の無いアンカーは会期の候補ですらない
         if (!m) { tally?.drop(text, a.getAttribute("href") ? "not-a-session" : "not-a-candidate"); continue; }
         const month = Number(m[1]);
         if (month < 1 || month > 12) throw new Error(`${heading} ${text}: month out of range`);
@@ -70,16 +67,12 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
 }
 
 /**
- * 会期ページ → 議決結果のリンク。無ければ undefined。2 本以上なら例外。
- *
- * **#895 で文言をひろげた。** **#873 が実測したとおり、`議案等の議決結果` の完全一致では
- * 73 会期のうち 47 会期しか当たらず、残り 26 会期は文言が `議決結果` で、黙って落ちていた**
- * （**`undefined` を返すので「まだ議決していない会期」と区別が付かない**）。
- * **末尾一致 `議決結果` にする**——**`議案等の議決結果` も `議決結果` も当たる。**
- * **`議員別の賛否の状況` のような別物には当たらない。**
+ * 末尾一致にする理由: 実測で 73 会期のうち 26 会期は文言が「議決結果」だけで、「議案等の議決結果」の完全一致では
+ * 黙って落ちる（undefined は「まだ議決していない会期」と区別が付かない）。「議員別の賛否の状況」には当たらない。
  */
 const RESULTS_LINK = /議決結果$/;
 
+/** 会期ページ → 議決結果のリンク。無ければ undefined。2 本以上なら例外。 */
 export function parseSessionPage(html: string, baseUrl: string): string | undefined {
   const root = parse(html);
   const links = root.querySelectorAll("a").filter((a) => RESULTS_LINK.test(cleanText(a.text)));
@@ -95,14 +88,13 @@ export function parseResultsPage(html: string, baseUrl: string): { title: string
   const root = parse(html);
   const contents = root.querySelector("#ContentPane") ?? root;
   const title = cleanText(root.querySelector("h1")?.text ?? "");
-  const urls: string[] = [];
+  const urls = new Set<string>();
   for (const a of contents.querySelectorAll("a")) {
     const text = cleanText(a.text).normalize("NFKC");
-    const href = a.getAttribute("href") ?? "";
-    if (!/\.pdf$/i.test(href.trim())) continue;
+    const href = (a.getAttribute("href") ?? "").trim();
+    if (!/\.pdf$/i.test(href)) continue;
     if (!DATED_RESULT.test(text) && !text.startsWith("議員別の賛否の状況")) continue;
-    const url = resolveTottoriUrl(href.trim(), baseUrl);
-    if (!urls.includes(url)) urls.push(url);
+    urls.add(resolveTottoriUrl(href, baseUrl));
   }
-  return { title, pdfUrls: urls };
+  return { title, pdfUrls: [...urls] };
 }
