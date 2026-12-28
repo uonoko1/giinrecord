@@ -94,6 +94,9 @@ export interface Dates {
   lastDate: string;
 }
 
+/** 同じ議決結果を、片方の PDF だけが中黒なしで書くことがある（第501回 第121号「原案可決認定」と「原案可決・認定」）。突き合わせにだけ使う。 */
+const withoutSeparator = (result: string): string => result.replaceAll("・", "");
+
 /** 請願の賛否の対象（PDF の※注記の言い換えではなく、注記が言っていることをそのまま短く書いたもの）。 */
 const PETITION_SUBJECT = "付託先委員会の報告に対する賛否";
 
@@ -120,7 +123,7 @@ export function toLocalRollCalls(
       // 番号の突き合わせは全角・半角を寄せて（NFKC）行う。同じ会期でも 2 本の PDF で
       // 数字の全角・半角が違うことがある（令和8年2月は議員別が「承認第１号」、議決結果一覧が「承認第1号」）。
       const hit = resultsByNumber.get(row.number.normalize("NFKC"));
-      if (hit && hit.result !== row.result) {
+      if (hit && withoutSeparator(hit.result) !== withoutSeparator(row.result)) {
         throw new Error(`${row.number}: 議決結果 differs: 議員別採決結果一覧 "${row.result}" vs 議決結果一覧 "${hit.result}"`);
       }
       const date = hit?.date ?? dates.lastDate;
@@ -146,7 +149,7 @@ export function toLocalRollCalls(
         number: row.number,
         title: row.title,
         referredCommittees: row.referredCommittees,
-        result: row.result,
+        result: hit?.result ?? row.result,
         counts: { yes: row.counts.yes, no: row.counts.no },
         ...(isPetition ? { voteSubject: PETITION_SUBJECT, committeeReport: row.result } : {}),
         votes,

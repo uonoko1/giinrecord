@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { localNameKey, matchByExact, matchBySubsequence, matchBySurnamePrefix } from "../src/sources/local/name-match.ts";
 import { buildLocalAssembly, lossyNameMatchesOf, MIYAGI_ASSEMBLY } from "../src/local-assemblies.ts";
+import { DATA, LOCAL_PREFS, measuredRollCalls, publishedRollCalls } from "./published-data.ts";
 
 /**
  * **字が落ちたまま名簿に寄った氏名を、11 県すべてで `meta.lossyNameMatches` に残す**（Issue #778）。
@@ -170,21 +170,15 @@ test("#778 同じ氏名は 1 行にまとめ、rollCalls に採決の数を数�
  * **公表データのどこにも出ていなかった。** この PR で `meta.json` に出る。
  */
 test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件だけ（測定の固定）", async () => {
-  const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
   const members = JSON.parse(await readFile(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
-  const walk = async (dir: string): Promise<string[]> => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(async (e) =>
-    e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".json") && e.name !== "index.json" ? [join(dir, e.name)] : []))).flat();
   const found: Record<string, string[]> = {};
+  const everywhere: string[] = [];
   let votes = 0;
-  const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true })).filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
-  assert.equal(prefs.length, 11, "11 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
-  for (const p of prefs) {
-    const rollCalls: LocalRollCall[] = [];
-    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) {
-      const rc = JSON.parse(await readFile(f, "utf8")) as LocalRollCall;
-      votes += rc.votes.length;
-      rollCalls.push(rc);
-    }
+  assert.equal(LOCAL_PREFS.length, 11, "11 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
+  for (const p of LOCAL_PREFS) {
+    const rollCalls = measuredRollCalls(p);
+    for (const rc of rollCalls) votes += rc.votes.length;
+    everywhere.push(...lossyNameMatchesOf(publishedRollCalls(p), members).map((l) => `${p} ${l.nameText}→${l.rosterName}`));
     const lossy = lossyNameMatchesOf(rollCalls, members);
     if (lossy.length) found[p] = lossy.map((l) => `${l.nameText}→${l.rosterName} (${l.rollCalls})`).sort();
   }
@@ -199,12 +193,14 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
   // **#901 で滋賀を 2 → 19 会期にして 159,590 → 165,872**（**+6,282 セル増えても、寄った件数は奈良の 2 件のまま**）。
   // **青森で字が落ちたまま寄る `引 ユキ子`（#749 の機序 ②）は第300・301回にあり、
   // `--sessions 14` はその手前（2023-05臨時 まで）で止まるので、この範囲には 1 件も入らない。**
-  assert.equal(votes, 198221, "母数が変わったら数え直すこと");
+  assert.equal(votes, 198221, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
   // **徳島を広げても 1 件も増えない**——**徳島の名寄せは空白を除いた完全一致だけで、
   // 寄らなかった 2 人（北島 一人・古川 広志）は `memberId` 空のまま残る**（**字を落として寄せていない**。#569）。
   // **奈良を 2 → 4 会期にすると `西川` が 125 → 180 に増える**（**同じ欠落が続く本が増えただけ**——
   // **増えた 3 本では `芦高 清友` は `芦󠄀髙清友` と IVS 付きに書かれており、字は落ちていない**）。
   assert.deepEqual(found, { "pref-29": ["西川→西川 均 (180)", "髙清友→芦高 清友 (37)"] });
+  // **全会期でも、寄った組はこの 2 つだけ**（新しい会期で別の字が落ちたら赤くなる）
+  assert.deepEqual(everywhere.sort(), ["pref-29 西川→西川 均", "pref-29 髙清友→芦高 清友"]);
 });
 
 /**
@@ -218,7 +214,6 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
  * **`rollcalls/` のほうを正とする**——**票が一次資料に最も近い形だから。**
  */
 test("#778 公表した meta.json は、公表した票から計算し直したものと一致する", async () => {
-  const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
   const members = JSON.parse(await readFile(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
   const walk = async (dir: string): Promise<string[]> => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(async (e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".json") && e.name !== "index.json" ? [join(dir, e.name)] : []))).flat();

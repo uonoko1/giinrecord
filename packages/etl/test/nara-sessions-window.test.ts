@@ -8,6 +8,7 @@ import { parseRoster } from "../src/sources/local/nara/roster.ts";
 import { matchBySubsequence } from "../src/sources/local/name-match.ts";
 import { legendKey } from "../src/sources/local/glyph-variants.ts";
 import { defaultSessionsFor, LOCAL_TERM_DAYS, rosterWindowOf } from "../src/local-assemblies.ts";
+import { LOCAL_PREFS, measuredRollCalls } from "./published-data.ts";
 
 /**
  * # 奈良: `--sessions` をどこで止めたか、なぜそこかを固定する（Issue #901）
@@ -305,32 +306,18 @@ test("#901 否定的対照: `-` → `―` を共有表に足すと、滋賀の�
 
 test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、本番に出ている 95 票が凡例から外れる", async () => {
   // **本番 `data/` を読み直して数える**（#865 と同じ層。**推測ではない**）
-  const { readdirSync, statSync } = await import("node:fs");
-  const { join } = await import("node:path");
-  const DATA = fileURLToPath(new URL("../../../data/assemblies/", import.meta.url));
+  // 数は測った範囲で固定する（記号の数は会期が増えれば増える）
   const foldFF0D = (raw: string): string => legendKey(raw).replace(/－/g, "―");
   let total = 0;
   const brokenPerAssembly = new Map<string, number>();
-  for (const a of readdirSync(DATA, { withFileTypes: true })) {
-    if (!a.isDirectory()) continue;
-    const dir = join(DATA, a.name, "rollcalls");
-    try { if (!statSync(dir).isDirectory()) continue; } catch { continue; }
+  for (const pref of LOCAL_PREFS) {
     // その議会が実際に使っている凡例（本番の票の原文から作る）
-    const files: string[] = [];
-    const walk = (d: string): void => {
-      for (const e of readdirSync(d, { withFileTypes: true })) {
-        const p = join(d, e.name);
-        if (e.isDirectory()) walk(p);
-        else if (e.name !== "index.json" && e.name.endsWith(".json")) files.push(p);
-      }
-    };
-    walk(dir);
-    const rcs = files.map((f) => JSON.parse(readFileSync(f, "utf-8")) as { votes?: { value: { raw: string; legend: string } }[] });
+    const rcs = measuredRollCalls(pref);
     const legend = new Set<string>();
     for (const rc of rcs) for (const v of rc.votes ?? []) legend.add(legendKey(v.value.raw));
     let broken = 0;
     for (const rc of rcs) for (const v of rc.votes ?? []) { total++; if (!legend.has(foldFF0D(v.value.raw))) broken++; }
-    if (broken) brokenPerAssembly.set(a.name, broken);
+    if (broken) brokenPerAssembly.set(pref, broken);
   }
   assert.ok(total > 50_000, `母数が小さすぎる（${total} 票）。data/ が無いなら、この検算は空回りしている（#757）`);
   // **宮城（pref-04）が 5 → 11 に増えたのは、#901 の宮城で `--sessions` を 2 → 11 に広げたから**
