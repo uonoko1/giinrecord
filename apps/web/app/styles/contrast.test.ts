@@ -108,7 +108,7 @@ export function contrast(a: string, b: string): number {
  * （`docs/WORKING_AGREEMENT.md`「CSS や TS を『テキストとして』正規表現で読まない」）。
  *
  * そこで**本物の CSS を jsdom に食わせ、本物と同じ形の DOM を組み、`getComputedStyle` に聞く**。
- * 後勝ち・詳細度・継承は**ブラウザと同じ実装**が解く。実測（jsdom 26）:
+ * 後勝ち・詳細度・継承は**ブラウザと同じ実装**が解く。実測（jsdom 27）:
  *
  *     .member-tab（素のまま）  background = "rgba(0, 0, 0, 0)"   ← 塗らない。親の地が透ける
  *     上の変異 1・2・3 のどれか  background = "var(--paper)"      ← **どれでも見える**
@@ -147,7 +147,7 @@ const ALL_CSS = CSS_TEXTS.map(([, text]) => text).join("\n");
 
 /**
  * **jsdom の `getComputedStyle` は at-rule の中身を評価しない。**
- * 実測（jsdom 26。下の「素通りする形」の検査が同じことを毎回測り直す）:
+ * 実測（jsdom 27。下の「素通りする形」の検査が同じことを毎回測り直す）:
  *
  *     @media (min-width: 1px)   { .member-tab { background: var(--paper) } }  → 素通りした
  *     @supports (display: flex) { .member-tab { background: var(--paper) } }  → 素通りした
@@ -164,6 +164,14 @@ const ALL_CSS = CSS_TEXTS.map(([, text]) => text).join("\n");
  * （#333 / #499 の学び）。実測で `CSSContainerRule` も `CSSScopeRule` も存在するので、これは机上の心配ではない。
  */
 const UNDERSTOOD_RULE_TYPES: ReadonlySet<string> = new Set(["CSSStyleRule"]);
+
+/**
+ * CSS の入れ子（`.a { & .b { … } }`）を持つか。jsdom 27 は入れ子を解析して `CSSStyleRule` の中に
+ * 置くが、`getComputedStyle` は中身を見ない。**種類だけで通すと、入れ子に書いた上書きが素通りする。**
+ */
+function hasNestedRules(rule: CSSRule): boolean {
+  return rule.constructor.name === "CSSStyleRule" && (rule as CSSStyleRule).cssRules.length > 0;
+}
 
 /**
  * `tokens.css` の `@media (prefers-color-scheme: dark)` は**実在するので落としてはいけない**。
@@ -236,22 +244,22 @@ function unreadableRules(css: string, allowRootTokenAtRules: boolean): string[] 
   try {
     const sheet = style.sheet;
     /*
-     * **`sheet` が `null` になることがある。** 実測: `@scope (.x) { … }` と CSS の入れ子（`& …`）は
-     * jsdom が**シートまるごと落とす**（`document.styleSheets.length` が 0 になる）。
+     * **`sheet` が `null` になりうる**（jsdom 26 は `@scope` と入れ子でシートまるごと落とした）。
      * そうなると `mount` した CSS が**一つも効かない**まま `getComputedStyle` が答えるので、
      * 「読めなかった」ではなく「読んだ結果」に見えてしまう。**黙って空集合を返さない。**
      */
-    if (!sheet) return ["シートを jsdom が解析できなかった（@scope や CSS の入れ子など。CSS が一つも効かない状態になる）"];
+    if (!sheet) return ["シートを jsdom が解析できなかった（CSS が一つも効かない状態になる）"];
     const unreadable: string[] = [];
     const walk = (rules: CSSRuleList): void => {
       for (const rule of Array.from(rules)) {
         const kind = rule.constructor.name;
-        if (UNDERSTOOD_RULE_TYPES.has(kind)) continue;
+        if (UNDERSTOOD_RULE_TYPES.has(kind) && !hasNestedRules(rule)) continue;
         if (kind === "CSSMediaRule") {
           const inner = Array.from((rule as CSSMediaRule).cssRules);
           // 中身が「:root にカスタムプロパティだけ」（tokens.css のみ）か「display と width だけ」なら、地の話に影響しないので通す
           const harmless = (r: CSSRule) =>
             r.constructor.name === "CSSStyleRule" &&
+            !hasNestedRules(r) &&
             ((allowRootTokenAtRules && onlyRedefinesRootTokens(r as CSSStyleRule)) || onlyLayout(r as CSSStyleRule));
           if (inner.length > 0 && inner.every(harmless)) continue;
         }
@@ -730,6 +738,10 @@ describe("文字色として使うトークンは全部 AA（4.5:1）を満た�
     ["入れ子の @supports", "@media (min-width: 1px) { @supports (display: flex) { .member-tab { background: var(--paper); } } }", "CSSMediaRule"],
     // 新しい at-rule。**名指しで除いていない**ので、知らないまま落ちるのが正しい（allowlist の効き目）
     ["@container", "@container (min-width: 1px) { .member-tab { background: var(--paper); } }", "CSSContainerRule"],
+    // jsdom 26 はこの 2 つでシートごと落ちた。27 は解析するが、`getComputedStyle` はやはり中身を見ない
+    ["@scope", "@scope (.member-tabs) { .member-tab { background: var(--paper); } }", "CSSScopeRule"],
+    ["CSS の入れ子", ".member-tabs { & .member-tab { background: var(--paper); } }", "CSSStyleRule"],
+    ["@media の中の入れ子", "@media (min-width: 1px) { .member-tabs { display: flex; & .member-tab { background: var(--paper); } } }", "CSSMediaRule"],
   ])("%s に包んだ上書きを「読めない」として落とす", (_name, css, kind) => {
     /*
      * (1) `getComputedStyle` はいまもこれを見ていない ＝ この検査が無ければ素通りする。
@@ -789,24 +801,6 @@ describe("文字色として使うトークンは全部 AA（4.5:1）を満た�
     expect(unreadableRules(swapped, true).join(" ")).toContain("CSSMediaRule");
     // 空の `@media` を「無害」と数えない
     expect(unreadableRules("@media (prefers-color-scheme: dark) { :root { } }", true).join(" ")).toContain("CSSMediaRule");
-  });
-
-  /*
-   * **jsdom がシートごと落とす形**（`@scope` と CSS の入れ子）。`sheet` が `null` になり、
-   * `document.styleSheets.length` が **0** になる（実測）——**CSS が一つも効かない**状態で
-   * `getComputedStyle` が答えるので、「規則が無い」と「シートが死んだ」が見分けられない。
-   * **黙って空集合を返さない**ことをここで固定する。
-   */
-  it.each([
-    ["@scope", "@scope (.member-tabs) { .member-tab { background: var(--paper); } }"],
-    ["CSS の入れ子", ".member-tabs { & .member-tab { background: var(--paper); } }"],
-  ])("%s のように jsdom が解析できない CSS は「読めなかった」として落とす", (_name, css) => {
-    const style = document.createElement("style");
-    style.textContent = css;
-    document.head.appendChild(style);
-    expect(style.sheet, "jsdom が解析できるようになったなら、この検査は作り直す").toBeNull();
-    style.remove();
-    expect(unreadableRules(css, true).join(" ")).toContain("解析できなかった");
   });
 
   /*

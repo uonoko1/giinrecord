@@ -31,7 +31,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "jsdom": "^26.0.0",
+    "jsdom": "^27.4.0",
     "oxlint": "^1.75.0",
     "playwright": "^1.62.1",
     "sharp": "0.35.5",
