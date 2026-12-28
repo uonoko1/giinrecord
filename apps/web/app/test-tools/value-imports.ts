@@ -1,182 +1,149 @@
 /**
- * **tsx で直に走るビルドスクリプトが、Vite 専用のモジュール（`import.meta.glob`）を
- * 引き込んでいないか**を、ソースの形（AST）で見るための道具。テストからだけ使う。
+ * tsx で直に走るビルドスクリプトが Vite 専用の `import.meta.glob` を引き込んでいないかを、
+ * ソースの AST で見る道具。テストからだけ使う。
  *
- * なぜ要るか（#441 が実際に踏み、#451 で検査になった罠）:
- * `apps/web/package.json` の `build` は `react-router build` のあとに **tsx でスクリプトを直に走らせる**。
- * tsx には `import.meta.glob` が無いので、そこから辿れるモジュールが 1 本でも
- * `assemblies.ts` / `dataset.ts` のような glob 持ちに繋がると
- * `import.meta.glob is not a function` でビルドが落ちる。
+ * `apps/web/package.json` の `build` は `react-router build` のあと tsx でスクリプトを直に走らせる。
+ * tsx には `import.meta.glob` が無いので、辿れるモジュールが 1 本でも `assemblies.ts` /
+ * `dataset.ts` のような glob 持ちに繋がると `import.meta.glob is not a function` でビルドが落ちる（#441、#451）。
  *
- * **#490 まで、この検査は `linked-counts.ts` 1 ファイルにしか当たっていなかった。**
- * `data-files.ts` に `export { isDietAssemblyId } from "./assemblies";` を足すと
- * **テストは 0 件落ちるのにビルドは落ちる**（レビュアーの実測）。
- * 対象を手で並べると増えたときに漏れるので、**入口（`scripts/*.ts`）から辿って集める。**
+ * #490 まで検査は `linked-counts.ts` 1 ファイルにしか当たらず、`data-files.ts` に
+ * `export { isDietAssemblyId } from "./assemblies";` を足すとテスト 0 件落ちでビルドだけ落ちた。
+ * 対象を手で並べると増えたときに漏れるので、入口（`scripts/*.ts`）から辿って集める。
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
+type ImportKind = "副作用 import" | "default import" | "namespace import" | "値 import" | "値 export ... from" | "export * from";
+
+const readUtf8 = (f: string): string => readFileSync(f, "utf8");
+
+/** `getText(sf)` を呼ぶ関数はこれで読む。`setParentNodes` が false だと `getText` は空文字を返して検査が静かに黙る */
+const parseWithParents = (code: string, fileName: string): ts.SourceFile => ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, true);
+
+const forEachNode = (node: ts.Node, visit: (node: ts.Node) => void): void => {
+  visit(node);
+  ts.forEachChild(node, (child) => forEachNode(child, visit));
+};
+
+const isDynamicImport = (node: ts.Node): node is ts.CallExpression => ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword;
+
+const textsWhere = (code: string, fileName: string, match: (node: ts.Node) => boolean): string[] => {
+  const sf = parseWithParents(code, fileName);
+  const found: string[] = [];
+  forEachNode(sf, (node) => {
+    if (match(node)) found.push(node.getText(sf));
+  });
+  return found;
+};
+
 /**
- * **そのソースが「読み込んだ時点で実行時に引き込むもの」**を数える。
- * 型だけの形（`import type` / `export type` / インラインの `{ type A }`）は
- * TypeScript が出力から消すので数えない。
+ * 文が実行時に引き込む import / export なら、その種類と指定子。引き込まなければ undefined。
  *
- * `import {} from "..."` / `export {} from "..."`（束縛が空）も数えない——
- * **実測で TS が消し、ビルドは落ちない**（対照として `import "..."` は落ちる）。
- * 実害の無いものを落とすと、正しい書き方ができなくなる。
- *
- * `require()` / `import a = require()` も見ない。**静かには壊れないから**——
- * 実測で `ERR_AMBIGUOUS_MODULE_SYNTAX` になり、その場で止まる。
- *
- * **束縛が空を通すのは、#490 で TS に実際に吐かせて確かめた**（`ts.transpileModule`）:
+ * TypeScript が出力から消す形は数えない: 型だけ（`import type` / `export type` / 全部 `type` の `{ }`）と、
+ * 束縛が空の `import {} from` / `export {} from`。#490 で `ts.transpileModule` に吐かせて確かめた:
  *
  *     import {} from "./assemblies"; export const x = 1;  →  export const x = 1;   （消える）
  *     import "./assemblies";                              →  import "./assemblies";（残る）
  *     import { type A, b } from "./assemblies"; ... = b;  →  import { b } from "./assemblies";（残る）
+ *
+ * 実害の無いものを落とすと正しい書き方ができなくなる。
+ */
+function runtimeImport(st: ts.Statement): { kind: ImportKind; specifier: ts.Expression } | undefined {
+  if (ts.isImportDeclaration(st)) {
+    const clause = st.importClause;
+    const kind = ((): ImportKind | undefined => {
+      if (!clause) return "副作用 import";
+      if (clause.isTypeOnly) return undefined;
+      if (clause.name) return "default import";
+      const nb = clause.namedBindings;
+      if (nb && ts.isNamespaceImport(nb)) return "namespace import";
+      return nb?.elements.some((e) => !e.isTypeOnly) ? "値 import" : undefined;
+    })();
+    return kind && { kind, specifier: st.moduleSpecifier };
+  }
+  if (ts.isExportDeclaration(st) && st.moduleSpecifier && !st.isTypeOnly) {
+    const clause = st.exportClause;
+    if (!clause || ts.isNamespaceExport(clause)) return { kind: "export * from", specifier: st.moduleSpecifier };
+    return clause.elements.some((e) => !e.isTypeOnly) ? { kind: "値 export ... from", specifier: st.moduleSpecifier } : undefined;
+  }
+  return undefined;
+}
+
+/**
+ * ソースが読み込んだ時点で実行時に引き込むもの。
+ *
+ * `require()` / `import a = require()` は見ない。実測で `ERR_AMBIGUOUS_MODULE_SYNTAX` になり、
+ * その場で止まるので静かには壊れない。
  */
 export function valueImports(code: string, fileName = "x.ts"): { label: string; specifier: string }[] {
-  const sf = ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, true);
-  const found: { label: string; specifier: string }[] = [];
-  const push = (kind: string, node: ts.Expression): void => {
-    found.push({
-      label: `${kind} ${node.getText(sf)}`,
-      specifier: ts.isStringLiteralLike(node) ? node.text : "",
-    });
-  };
-  for (const st of sf.statements) {
-    if (ts.isImportDeclaration(st)) {
-      const clause = st.importClause;
-      // `import "./x"`（束縛が無い）＝副作用だけの import。**必ず実行される**
-      if (!clause) {
-        push("副作用 import", st.moduleSpecifier);
-        continue;
-      }
-      if (clause.isTypeOnly) continue; // import type { A } from "./x"
-      if (clause.name) {
-        push("default import", st.moduleSpecifier);
-        continue;
-      }
-      const nb = clause.namedBindings;
-      if (nb && ts.isNamespaceImport(nb)) {
-        push("namespace import", st.moduleSpecifier);
-        continue;
-      }
-      // `import { a, type B }` は a が値なので数える。全部 type なら数えない
-      if (nb && ts.isNamedImports(nb) && nb.elements.some((e) => !e.isTypeOnly)) push("値 import", st.moduleSpecifier);
-    } else if (ts.isExportDeclaration(st) && st.moduleSpecifier) {
-      if (st.isTypeOnly) continue; // export type { A } from / export type * from
-      const clause = st.exportClause;
-      if (clause && ts.isNamedExports(clause)) {
-        if (clause.elements.some((e) => !e.isTypeOnly)) push("値 export ... from", st.moduleSpecifier);
-        continue;
-      }
-      // export * from / export * as ns from
-      push("export * from", st.moduleSpecifier);
-    }
-  }
-  return found;
+  const sf = parseWithParents(code, fileName);
+  return sf.statements.flatMap((st) => {
+    const found = runtimeImport(st);
+    if (!found) return [];
+    const { kind, specifier } = found;
+    return [{ label: `${kind} ${specifier.getText(sf)}`, specifier: ts.isStringLiteralLike(specifier) ? specifier.text : "" }];
+  });
 }
 
-/** 動的 import（`import(...)`）。式の中まで歩く。静的 import と違い**呼ばれたときだけ**落ちる */
+/** 動的 import（`import(...)`）。静的 import と違い、呼ばれたときだけ落ちる */
 export function dynamicImports(code: string, fileName = "x.ts"): string[] {
-  const sf = ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, true);
-  const found: string[] = [];
-  const walk = (node: ts.Node): void => {
-    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) found.push(node.getText(sf));
-    ts.forEachChild(node, walk);
-  };
-  walk(sf);
-  return found;
+  return textsWhere(code, fileName, isDynamicImport);
 }
 
-/**
- * `import.meta.glob` が**式として**書かれている箇所。
- * 素の文字列検索だと「glob に触るな」と書いた doc コメント自身を拾って落ちる。
- * AST なら、コメントも文字列リテラルも最初から対象外。
- */
+/** `import.meta.glob` が式として書かれている箇所。AST なので、glob に触るなと書いた doc コメント自身は拾わない */
 export function metaGlobs(code: string, fileName = "x.ts"): string[] {
-  const sf = ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, true);
-  const found: string[] = [];
-  const walk = (node: ts.Node): void => {
-    if (ts.isPropertyAccessExpression(node) && node.name.text === "glob" && ts.isMetaProperty(node.expression)) found.push(node.getText(sf));
-    ts.forEachChild(node, walk);
-  };
-  walk(sf);
-  return found;
+  return textsWhere(code, fileName, (node) => ts.isPropertyAccessExpression(node) && node.name.text === "glob" && ts.isMetaProperty(node.expression));
 }
 
 /**
- * **そのソースが書いているモジュール指定子を、種類を問わず全部**集める（#500）。
- *
- * `valueImports` と違い、**型だけの import も、動的 import も、副作用 import も**数える。
- * 用途が違うため: `valueImports` は「実行時に何を引き込むか」を見るのに対し、こちらは
- * 「**どんな書き方の指定子が書かれているか**」を見る。`~/` のように
- * **どの実行環境でも解決できない指定子**は、型だけの import でも `tsc` を通ってしまい、
- * vitest / Vite ビルド / tsx のいずれかで読み込みが失敗する。
- *
- * コメントと文字列リテラルは AST なので最初から対象外（`"~/lib/x"` という**ただの文字列**は拾わない）。
+ * ソースが書いているモジュール指定子を、型だけ・動的・副作用を問わず全部集める（#500）。
+ * `~/` のようにどの実行環境でも解決できない指定子は、型だけの import でも `tsc` を通り、
+ * vitest / Vite ビルド / tsx のどれかで読み込みに失敗する。
  */
 export function moduleSpecifiers(code: string, fileName = "x.ts"): string[] {
-  // **`setParentNodes` は立てない（#1242）。** この関数は `.parent` も `node.getText()` も
-  // 使わない（指定子は `StringLiteralLike.text` から直に取る）。立てると親リンクを張る分だけ
-  // 遅くなる。**実測は同一プロセスで true / false を交互に 8 回ずつ回した median**:
-  // **637ms（true）対 505ms（false）＝ 1.26 倍**（195 ファイル、load 28）。
-  // **別プロセスで測ると順番の効果に埋もれる**——先に走ったほうが必ず遅く出て、
-  // 順番を入れ替えると差が逆転した（JIT の暖機。最初これを 1.3 倍の根拠にして間違えた）。
-  // 答えは 1 件も変わらない（195 ファイルと 20 形の fixture すべてで突き合わせ済み・差 0 件）。
-  // **`valueImports` / `dynamicImports` / `metaGlobs` は `node.getText(sf)` を呼ぶので
-  // そちらは `true` のままでなければならない**（false にすると空文字が返って静かに黙る）。
+  // setParentNodes は立てない（#1242）。指定子は `.text` から直に取るので親リンクは要らない。
+  // 同一プロセスで true / false を交互に 8 回ずつ回した median で 637ms 対 505ms（195 ファイル、load 28）。
+  // 別プロセスで測ると先に走ったほうが必ず遅く出る（JIT の暖機）ので、その比較は使えない。
+  // 答えは 195 ファイルと fixture 20 形で差 0 件。
   const sf = ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, false);
   const found: string[] = [];
-  const walk = (node: ts.Node): void => {
-    // import / export ... from（型だけ・副作用・再エクスポートを含む）
+  forEachNode(sf, (node) => {
     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteralLike(node.moduleSpecifier)) {
       found.push(node.moduleSpecifier.text);
     }
-    // 動的 import("...")
-    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
-      const arg = node.arguments[0];
-      if (arg && ts.isStringLiteralLike(arg)) found.push(arg.text);
-    }
-    ts.forEachChild(node, walk);
-  };
-  walk(sf);
+    const arg = isDynamicImport(node) ? node.arguments[0] : undefined;
+    if (arg && ts.isStringLiteralLike(arg)) found.push(arg.text);
+  });
   return found;
 }
 
-/** 相対指定子をファイルに直す。解決できなければ null（パッケージ名などは辿らない） */
+/** 相対指定子をファイルに直す。パッケージ名などは辿らず null */
 export function resolveRelative(fromFile: string, specifier: string): string | null {
   if (!specifier.startsWith(".")) return null;
   const base = path.resolve(path.dirname(fromFile), specifier);
-  for (const candidate of [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts"), path.join(base, "index.tsx")]) {
-    if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
-  }
-  return null;
+  const candidates = [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts"), path.join(base, "index.tsx")];
+  return candidates.find((c) => existsSync(c) && statSync(c).isFile()) ?? null;
 }
 
-/** 1 モジュールが「誰から辿り着けたか」 */
+/** 入口から値として辿り着いたモジュール */
 export type Reached = {
   /** 絶対パス */
   file: string;
-  /** 入口から辿った道（入口 → ... → このファイル）。絶対パス */
+  /** 入口 → ... → このファイル。絶対パス */
   via: string[];
 };
 
 /**
- * 入口のファイル群から、**値として引き込まれるもの**だけを辿って集める。
- * 型だけの import は辿らない（実行時には存在しないので、glob に繋がらない）。
+ * 入口から値として引き込まれるものだけを幅優先で辿る。型だけの import は実行時に存在しないので辿らない。
  * 入口自身は結果に含めない。
  */
-export function reachableFrom(entries: string[], readFile: (f: string) => string = (f) => readFileSync(f, "utf8")): Reached[] {
+export function reachableFrom(entries: string[], readFile: (f: string) => string = readUtf8): Reached[] {
+  const entrySet = new Set(entries);
   const seen = new Map<string, Reached>();
   const queue: Reached[] = entries.map((file) => ({ file, via: [file] }));
-  const entrySet = new Set(entries);
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (!current) break;
+  for (const current of queue) {
     for (const { specifier } of valueImports(readFile(current.file), current.file)) {
-      if (!specifier) continue;
       const resolved = resolveRelative(current.file, specifier);
       if (!resolved || entrySet.has(resolved) || seen.has(resolved)) continue;
       const next: Reached = { file: resolved, via: [...current.via, resolved] };
@@ -184,118 +151,86 @@ export function reachableFrom(entries: string[], readFile: (f: string) => string
       queue.push(next);
     }
   }
-  // 並びはコードポイント順（`localeCompare` はロケールで変わる。#244 の事故）
+  // コードポイント順。`localeCompare` はロケールで並びが変わる（#244）
   return [...seen.values()].sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
 }
 
+/** 入口から深さ優先で辿り、`find` が当たる最初のモジュール。入口は tsx が直に走らせるので `find` に掛けない */
+function firstReaching(entry: string, find: (source: string, file: string) => unknown[], readFile: (f: string) => string): Reached | undefined {
+  const visited = new Set([entry]);
+  const stack: Reached[] = [{ file: entry, via: [entry] }];
+  for (let current = stack.pop(); current; current = stack.pop()) {
+    if (current.file !== entry && find(readFile(current.file), current.file).length > 0) return current;
+    for (const { specifier } of valueImports(readFile(current.file), current.file)) {
+      const resolved = resolveRelative(current.file, specifier);
+      if (!resolved || visited.has(resolved)) continue;
+      visited.add(resolved);
+      stack.push({ file: resolved, via: [...current.via, resolved] });
+    }
+  }
+  return undefined;
+}
+
 /**
- * **入口 1 本ずつについて、「その入口から `find` が当たるソースに辿り着くか」だけを答える（#514）。**
+ * 入口ごとに、`find` が当たるソースに辿り着くかだけを答える（#514）。モジュールの一覧は作らない。
  *
- * `reachableFrom` と**答えの形が違う**のが要点。こちらは**モジュールの一覧を作らない**——
- * 入口ごとに `true` / `false`（＋辿った道）を返すだけ。
+ * 検査が `reachableFrom` の一覧を変数に受けて件数・顔ぶれ・無罪判決を突き合わせていると、その変数を
+ * `.filter((r) => !r.file.includes("assemblies"))` で 1 行絞るだけで基準ごと痩せ、
+ * 本物の違反を植えたまま 6/6 緑になった（実測）。返すのは入口の名前なので、
+ * モジュールのパスに対する述語が引っ掛かる場所が無い。入口を絞れば `package.json` との突き合わせが捕まえる（#490）。
  *
- * なぜ 2 本目が要るか（#514 で実測した穴）:
- * 検査が `reachableFrom(entries)` の結果を**一覧として変数に受け**、
- * 件数・顔ぶれ・無罪判決をすべてその変数と突き合わせていると、
- * **その変数を 1 行絞るだけ**（`.filter((r) => !r.file.includes("assemblies"))`）で
- * **全部が痩せた基準に対して整合し、6/6 緑になる**（本物の違反を植えたまま。実測）。
- * 一覧を基準にしている限り、一覧を痩せさせる変異は基準ごと痩せる。
- *
- * そこで**一覧を経由しない経路**を用意する。返すのは入口の名前なので、
- * **モジュールのパスに対する述語（`assemblies` を除く等）が引っ掛かる場所が無い。**
- * 入口を絞るなら `entries` を絞ることになるが、それは
- * 「入口の顔ぶれ」と `package.json` の突き合わせが捕まえる（#490）。
- *
- * 探索は `reachableFrom` と**独立に書く**（深さ優先・訪問済み集合も別）。
- * 同じ実装を呼び直すと、実装を 1 箇所壊しただけで両方黙るため。
+ * 探索は `reachableFrom` と独立に書く。同じ実装を呼び直すと、1 箇所壊しただけで両方黙る。
  */
 export function entriesReaching(
   entries: string[],
   find: (source: string, file: string) => unknown[],
-  readFile: (f: string) => string = (f) => readFileSync(f, "utf8"),
+  readFile: (f: string) => string = readUtf8,
 ): { entry: string; hit: string; via: string[] }[] {
-  const hits: { entry: string; hit: string; via: string[] }[] = [];
-  for (const entry of entries) {
-    const visited = new Set<string>([entry]);
-    const stack: { file: string; via: string[] }[] = [{ file: entry, via: [entry] }];
-    let found: { file: string; via: string[] } | null = null;
-    while (stack.length > 0 && !found) {
-      const current = stack.pop();
-      if (!current) break;
-      // 入口自身は `find` に掛けない（入口は tsx が直に走らせるので、この検査の対象は「その先」）
-      if (current.file !== entry && find(readFile(current.file), current.file).length > 0) {
-        found = current;
-        break;
-      }
-      for (const { specifier } of valueImports(readFile(current.file), current.file)) {
-        if (!specifier) continue;
-        const resolved = resolveRelative(current.file, specifier);
-        if (!resolved || visited.has(resolved)) continue;
-        visited.add(resolved);
-        stack.push({ file: resolved, via: [...current.via, resolved] });
-      }
-    }
-    if (found) hits.push({ entry, hit: found.file, via: found.via });
-  }
-  return hits;
+  return entries.flatMap((entry) => {
+    const found = firstReaching(entry, find, readFile);
+    return found ? [{ entry, hit: found.file, via: found.via }] : [];
+  });
 }
 
 /**
- * **同じ内容を 2 度パースしない形で、ファイル群の指定子を集める（#1242）。**
+ * ファイル群の指定子を、同じ内容を 2 度パースせずに集める（#1242）。
  *
- * なぜ要るか: `no-path-alias.test.ts` は 2 つの `it` が**同じ 195 ファイルをそれぞれ走査する**。
- * 2026-10-07 に**2 人の実装者が独立に**、`apps/web` を 1 行も触っていない枝で
- * この 1 ファイルが共有の `testTimeout: 20000` を超えて落ちるのを踏んだ。
+ * `no-path-alias.test.ts` の 2 つの `it` が同じ 195 ファイルをそれぞれ走査し、`apps/web` を触っていない枝で
+ * 共有の `testTimeout: 20000` を超えて落ちた（2026-10-07、2 人が独立に）。vitest の worker 内、load 28〜43 での内訳:
  *
- * **内訳**（vitest の worker 内、load average 28〜43）:
+ *     tsconfig の解析と走査                      54ms
+ *     readFileSync x195（1.25MB）                22ms
+ *     ts.createSourceFile x195（1 回目）      1,754ms
+ *     ts.createSourceFile x195（2 回目）      1,148ms   ← 同じものをもう一度
  *
- *     tsconfig の解析と走査                      54ms   ← 走査は問題ではない
- *     readFileSync x195（1.25MB）                22ms   ← **I/O は問題ではない**
- *     ts.createSourceFile x195（1 回目）      1,754ms   ← **ここが全部**
- *     ts.createSourceFile x195（2 回目）      1,148ms   ← **同じものをもう一度**
+ * I/O は 22ms しか無いので、#538 の `Promise.all` による並列化は効かない。
  *
- * **#538 の手（`Promise.all` での I/O 並列化）は効かない**——並列化できる I/O が 22ms しか無く、
- * 残りはパースの CPU 時間である。**#501 の「2 回読むのをやめる」が当たる形。**
+ * `beforeAll` や module scope に上げないのは、`testTimeout` が `collect`（import 時）に効かず、
+ * 誰も見ていない予算に荷重が移るだけだから（#520 / #556）。`no-path-alias.test.ts` は走査を `it` の中に置き、
+ * 読んだ顔ぶれをその場で tsconfig と突き合わせてループ内の `continue` で絞る変異を捕まえている。
+ * だから走査は各 `it` が自分でやり、パースだけを共有する。
  *
- * **なぜ `beforeAll` や module scope に上げないか**（#520 / #556）:
- * `testTimeout` は `tests` にだけ効き、`collect`（import 時）は管轄外。上に上げると
- * **速くなるのではなく、誰も見ていない予算に荷重が移るだけ**になる。
- * それに `no-path-alias.test.ts` の設計は「走査を `it` の中に置き、読んだ顔ぶれを
- * その場で tsconfig と突き合わせる」ことで変異（ループ内の `continue` で絞る形）を捕まえている。
- * **上に上げるとその結合が切れる。** だから `it` は従来どおり自分で全ファイルを走査しつつ、
- * **パースだけを共有する。**
- *
- * **キーは内容そのもの**（ファイル名や mtime ではない）。名前でキャッシュすると
- * **書き換えたのに古い答えを返す**——`~/` を足したのに緑、という最悪の形になる。
- * `scan-budget.test.ts` が「同じ名前で内容を変えたら新しい答えを返す」ことを固定している。
- *
- * `parsed` は**実際にパースした回数**。時間ではなく回数で見るのは、
- * 時間が負荷で 3 倍以上ぶれるため（負荷の高い日に誤って落ちる検査にしない）。
+ * キーは内容そのもの。名前や mtime でキャッシュすると、`~/` を足したのに古い答えで緑になる。
  */
 type ScanSources = {
   (files: string[], readFile?: (f: string) => string): Map<string, string[]>;
-  /** 実際に `ts.createSourceFile` を通った回数（memo が効いていれば 2 周目は増えない） */
+  /** 実際にパースした回数。時間は負荷で 3 倍以上ぶれるので回数で見る */
   parsed: number;
 };
 
 const specifierMemo = new Map<string, string[]>();
 
+const memoizedSpecifiers = (code: string, file: string): string[] => {
+  const cached = specifierMemo.get(code);
+  if (cached) return cached;
+  const specs = moduleSpecifiers(code, file);
+  scanSources.parsed += 1;
+  specifierMemo.set(code, specs);
+  return specs;
+};
+
 export const scanSources: ScanSources = Object.assign(
-  (files: string[], readFile: (f: string) => string = (f) => readFileSync(f, "utf8")): Map<string, string[]> => {
-    const out = new Map<string, string[]>();
-    for (const file of files) {
-      const code = readFile(file);
-      const cached = specifierMemo.get(code);
-      if (cached) {
-        out.set(file, cached);
-        continue;
-      }
-      const specs = moduleSpecifiers(code, file);
-      scanSources.parsed += 1;
-      specifierMemo.set(code, specs);
-      out.set(file, specs);
-    }
-    return out;
-  },
+  (files: string[], readFile: (f: string) => string = readUtf8): Map<string, string[]> =>
+    new Map(files.map((file): [string, string[]] => [file, memoizedSpecifiers(readFile(file), file)])),
   { parsed: 0 },
 );
