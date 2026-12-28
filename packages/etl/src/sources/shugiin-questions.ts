@@ -8,7 +8,7 @@ import { warekiToIso } from "./sangiin-members.ts";
  *   一覧: https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/kaiji{回次}_l.htm（Shift_JIS）
  *   経過: .../shitsumon/{回次}{番号3桁}.htm（Shift_JIS）。提出年月日・会派名・答弁書受領年月日はここにしか無い。
  * 一覧は提出者氏名（空白なし「緒方林太郎君」）、経過ページは「緒方　林太郎君」。名寄せは空白を除くので同じ人に落ちる。
- * 提出者は1人（「外N名」の形は第217〜221回に無い）。複数人の形が出たら submitterNames が複数になるよう分割だけする。
+ * 提出者欄に載る氏名は1人。複数人で出した質問は「田村　智子君外三名」（第222回 質問第12号）で、残りの氏名はページに無い。
  */
 const BASE = "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon";
 
@@ -99,9 +99,10 @@ export function parseShugiinQuestion(html: string, sourceUrl: string, links: { q
 /** 提出者欄の原文「緒方 林太郎君」→ ["緒方 林太郎"]。「外N名」は人数であって氏名ではないので含めない。 */
 export function parseSubmitterNames(text: string): string[] {
   return squash(text)
+    .replace(/(?<=君)\s*外[\d一二三四五六七八九十]+名$/, "")
     .split(/君(?:\s*[、，,]\s*|\s+|$)/)
     .map((t) => t.trim())
-    .filter((t) => t && !/^外\d+名$/.test(t));
+    .filter(Boolean);
 }
 
 /** 一覧→各経過ページを順に取得して Question[] にする。経過ページは答弁の受領で内容が変わるのでキャッシュしない。 */

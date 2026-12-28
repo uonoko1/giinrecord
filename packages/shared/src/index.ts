@@ -566,7 +566,7 @@ export type CabinetRoleEntry = {
   cabinet: number;
   /** 名簿ページの URL。一次資料。現職は www.kantei.go.jp/jp/{代}/meibo/*.html、終わった内閣は jp/rekidainaikaku/{代}.html。 */
   sourceUrl: string;
-  /** 終わった内閣の役職だけに在る（#1141）。無ければ現職。 */
+  /** 終わった内閣の役職（#1141）と、いまの内閣を退任した人の役職だけに在る。無ければ現職。 */
   past?: PastCabinetRole;
 };
 /**

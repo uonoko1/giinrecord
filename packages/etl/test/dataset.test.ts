@@ -929,8 +929,8 @@ describe("resolveSessions: 今回処理する回次 = 指定回次 ∪ data/ に
     assert.deepEqual(resolveSessions([220, 217], [221]), [217, 220, 221]);
   });
   test("指定が空なら既定の回次 ∪ 既存", () => {
-    assert.deepEqual(resolveSessions([], [216]), [216, 217, 218, 219, 220, 221]);
-    assert.deepEqual(resolveSessions([], []), [217, 218, 219, 220, 221]);
+    assert.deepEqual(resolveSessions([], [216]), [216, 218, 219, 220, 221, 222]);
+    assert.deepEqual(resolveSessions([], []), [218, 219, 220, 221, 222]);
   });
 });
 

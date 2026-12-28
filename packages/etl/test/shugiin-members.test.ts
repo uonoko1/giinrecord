@@ -5,7 +5,7 @@ import iconv from "iconv-lite";
 import {
   decodeRosterPage, memberIdFromName, memberListUrl, parseAsOf, parseShugiinMemberList, ROSTER_PAGES, setFetchTextForTest, unmatchedShugiinGroups, fetchShugiinMembers,
 } from "../src/sources/shugiin-members.ts";
-import { isKnownShugiinGroup, resolveShugiinGroup, SHUGIIN_GROUPS } from "../src/sources/shugiin-groups.ts";
+import { isKnownShugiinGroup, resolveShugiinGroup, SHUGIIN_GROUP_FORMER_NAMES, SHUGIIN_GROUPS } from "../src/sources/shugiin-groups.ts";
 import { parseMemberList } from "../src/sources/sangiin-members.ts";
 import { buildDataset } from "../src/aggregate.ts";
 import { stableJson } from "../src/json.ts";
@@ -137,7 +137,8 @@ test("会派略称の対応表は会派名及び会派別所属議員数ペー�
   const rows: [string, string][] = [];
   for (let i = start; i + 2 < text.length && text[i] !== "計" && !text[i].startsWith("欠員"); i += 3) rows.push([text[i + 1], text[i]]);
   assert.equal(rows.length, 8);
-  for (const [abbr, full] of rows) assert.equal(SHUGIIN_GROUPS[abbr], full, abbr);
+  for (const [abbr, full] of rows) assert.equal(SHUGIIN_GROUP_FORMER_NAMES[abbr] ?? SHUGIIN_GROUPS[abbr], full, abbr);
+  assert.equal(resolveShugiinGroup("中道"), "中道", "第222回の経過ページの会派名と同じ表記（違うと会派態度の行が付かない）");
   assert.equal(resolveShugiinGroup("無"), "無所属");
   assert.equal(resolveShugiinGroup("未知"), "未知");
 });

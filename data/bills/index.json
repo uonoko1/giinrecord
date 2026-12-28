@@ -1,6 +1,790 @@
 [
  {
   "house": "shugiin",
+  "id": "222-参法-1",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3352.htm",
+  "status": "未了",
+  "title": "旧氏を通称として使用する機会の拡大を図るための措置等に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-10",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3932.htm",
+  "status": "未了",
+  "title": "特別児童扶養手当等の支給に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-11",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE394A.htm",
+  "status": "未了",
+  "title": "児童扶養手当法の一部を改正する等の法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-12",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3962.htm",
+  "status": "未了",
+  "title": "国籍法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-13",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE398A.htm",
+  "status": "未了",
+  "title": "国による全ての水俣病の被害者の救済の実現に向けた給付金等の支給に係る制度の創設に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-14",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE39A2.htm",
+  "status": "未了",
+  "title": "海洋鉱物資源開発等の推進に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-15",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE39D6.htm",
+  "status": "未了",
+  "title": "都道府県議会議員の選挙における比例代表選挙の導入等に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-2",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3762.htm",
+  "status": "議決不要",
+  "title": "消費税の税率を当分の間の措置として引き下げる等のために講ずべき措置に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-3",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE377A.htm",
+  "status": "参議院議了",
+  "title": "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-4",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE37A2.htm",
+  "status": "未了",
+  "title": "公職にある者の街頭演説に対する妨害の防止に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-5",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE37BA.htm",
+  "status": "未了",
+  "title": "特別児童扶養手当等の支給に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-6",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE37D2.htm",
+  "status": "未了",
+  "title": "外国人土地法の定める外国人及び外国法人の土地に関する権利の制限を実施するために講ずべき措置に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-7",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE37EA.htm",
+  "status": "未了",
+  "title": "公職選挙法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-8",
+  "kind": "参法",
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE38EA.htm",
+  "status": "参議院議了",
+  "title": "生活負担軽減給付等の実施等のために講ずべき措置に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-参法-9",
+  "kind": "参法",
+  "referredCommittees": [
+   {
+    "committee": "政治改革に関する特別",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3906.htm",
+  "status": "参議院で閉会中審査",
+  "title": "政治資金規正法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-国有財産-1DE384E",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE384E.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度国有財産増減及び現在額総計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-国有財産-1DE3862",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3862.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度国有財産無償貸付状況総計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-条約-1",
+  "kind": "条約",
+  "referredCommittees": [
+   {
+    "committee": "外務",
+    "house": "shugiin"
+   },
+   {
+    "committee": "外交防衛",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3662.htm",
+  "status": "両院承認",
+  "title": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-決算-1DE37FE",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE37FE.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度一般会計歳入歳出決算"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-決算-1DE3812",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3812.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度特別会計歳入歳出決算"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-決算-1DE3826",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3826.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度国税収納金整理資金受払計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-決算-1DE383A",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE383A.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度政府関係機関決算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-1",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "財務金融",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE36B6.htm",
+  "status": "本院議了",
+  "title": "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-2",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "議院運営",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE374A.htm",
+  "status": "成立",
+  "title": "国会議員の秘書の給与等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-3",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "政治改革に関する特別",
+    "house": "shugiin"
+   },
+   {
+    "committee": "政治改革に関する特別",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
+  "status": "成立",
+  "title": "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-4",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "経済産業",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3866.htm",
+  "status": "成立",
+  "title": "フュージョンエネルギーの研究開発及び利用の推進に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-5",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "国土交通",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE386A.htm",
+  "status": "成立",
+  "title": "官公庁施設の建設等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-6",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "災害対策及び東日本大震災復興特別",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE386E.htm",
+  "status": "成立",
+  "title": "豪雪地帯対策特別措置法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-7",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "文教科学",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE390A.htm",
+  "status": "成立",
+  "title": "スポーツ競技不正対策の推進に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-衆法-8",
+  "kind": "衆法",
+  "referredCommittees": [
+   {
+    "committee": "政治改革に関する特別",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE391E.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "公職選挙法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-1",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "財務金融",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE342E.htm",
+  "status": "成立",
+  "title": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-10",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "安全保障",
+    "house": "shugiin"
+   },
+   {
+    "committee": "外交防衛",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE34E2.htm",
+  "status": "成立",
+  "title": "防衛省の職員の給与等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-11",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "経済産業",
+    "house": "shugiin"
+   },
+   {
+    "committee": "経済産業",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE34F6.htm",
+  "status": "成立",
+  "title": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-12",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "経済産業",
+    "house": "shugiin"
+   },
+   {
+    "committee": "経済産業",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE350A.htm",
+  "status": "成立",
+  "title": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-13",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "経済産業",
+    "house": "shugiin"
+   },
+   {
+    "committee": "経済産業",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE351E.htm",
+  "status": "成立",
+  "title": "独立行政法人エネルギー・金属鉱物資源機構法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-14",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "環境",
+    "house": "shugiin"
+   },
+   {
+    "committee": "環境",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3532.htm",
+  "status": "成立",
+  "title": "公害健康被害の補償等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-15",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3626.htm",
+  "status": "成立",
+  "title": "警察官職務執行法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-16",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "政治改革に関する特別",
+    "house": "shugiin"
+   },
+   {
+    "committee": "政治改革に関する特別",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE363A.htm",
+  "status": "成立",
+  "title": "地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-17",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "国土交通",
+    "house": "shugiin"
+   },
+   {
+    "committee": "国土交通",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE364E.htm",
+  "status": "成立",
+  "title": "特定タンカーに係る特定賠償義務履行担保契約等に関する特別措置法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-18",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE36CA.htm",
+  "status": "成立",
+  "title": "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-19",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE36DE.htm",
+  "status": "成立",
+  "title": "法人等の実質的支配者に係る情報の把握等に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-2",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3442.htm",
+  "status": "成立",
+  "title": "一般職の職員の給与に関する法律等の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-20",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE36F2.htm",
+  "status": "成立",
+  "title": "法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-21",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "法務",
+    "house": "shugiin"
+   },
+   {
+    "committee": "法務",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3706.htm",
+  "status": "成立",
+  "title": "商法及び国際海上物品運送法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-3",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3456.htm",
+  "status": "成立",
+  "title": "特別職の職員の給与に関する法律及び二千二十七年国際園芸博覧会政府委員の設置に関する臨時措置法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-4",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "内閣",
+    "house": "shugiin"
+   },
+   {
+    "committee": "内閣",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE346A.htm",
+  "status": "成立",
+  "title": "国家公務員災害補償法及び国家公務員共済組合法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-5",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "総務",
+    "house": "shugiin"
+   },
+   {
+    "committee": "総務",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE347E.htm",
+  "status": "成立",
+  "title": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-6",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "法務",
+    "house": "shugiin"
+   },
+   {
+    "committee": "法務",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3492.htm",
+  "status": "成立",
+  "title": "裁判官の報酬等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-7",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "法務",
+    "house": "shugiin"
+   },
+   {
+    "committee": "法務",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE34A6.htm",
+  "status": "成立",
+  "title": "検察官の俸給等に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-8",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "文部科学",
+    "house": "shugiin"
+   },
+   {
+    "committee": "文教科学",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE34BA.htm",
+  "status": "成立",
+  "title": "公立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償に関する法律の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-閣法-9",
+  "kind": "閣法",
+  "referredCommittees": [
+   {
+    "committee": "厚生労働",
+    "house": "shugiin"
+   },
+   {
+    "committee": "厚生労働",
+    "house": "sangiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE34CE.htm",
+  "status": "成立",
+  "title": "特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案"
+ },
+ {
+  "house": "shugiin",
+  "id": "222-ＮＨＫ決算-1DE39BA",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "総務",
+    "house": "shugiin"
+   }
+  ],
+  "session": 222,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE39BA.htm",
+  "status": "未了",
+  "title": "日本放送協会令和七年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
+ },
+ {
+  "house": "shugiin",
   "id": "221-予算-1",
   "kind": "予算",
   "referredCommittees": [
@@ -462,6 +1246,51 @@
  },
  {
   "house": "shugiin",
+  "id": "221-承諾-1DE2D5A",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 221,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D5A.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
+ },
+ {
+  "house": "shugiin",
+  "id": "221-承諾-1DE2D5E",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 221,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D5E.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
+ },
+ {
+  "house": "shugiin",
+  "id": "221-承諾-1DE2D62",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 221,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D62.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和七年度特別会計予算総則第二十二条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
+ },
+ {
+  "house": "shugiin",
   "id": "221-条約-1",
   "kind": "条約",
   "referredCommittees": [
@@ -708,7 +1537,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE153E.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D1E.htm",
   "status": "衆議院で閉会中審査",
   "title": "政治資金規正法の一部を改正する法律案"
  },
@@ -757,7 +1586,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE290A.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D22.htm",
   "status": "衆議院で閉会中審査",
   "title": "政党等の政治資金の収入に関する制度の在り方に係る措置に関する法律案"
  },
@@ -787,7 +1616,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE293A.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D26.htm",
   "status": "衆議院で閉会中審査",
   "title": "政治資金規正法の一部を改正する法律案"
  },
@@ -817,7 +1646,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE295A.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D16.htm",
   "status": "衆議院で閉会中審査",
   "title": "自動車税及び軽自動車税の税率の上乗せに係る特例の廃止に関する法律案"
  },
@@ -832,7 +1661,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE296E.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D6A.htm",
   "status": "衆議院で閉会中審査",
   "title": "自動車重量税率の上乗せに係る特例の廃止に関する法律案"
  },
@@ -866,7 +1695,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29BA.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D06.htm",
   "status": "衆議院で閉会中審査",
   "title": "自動車盗難対策等の推進に関する法律案"
  },
@@ -881,7 +1710,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1F62.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D52.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和八年度における公債の発行の特例に関する法律案"
  },
@@ -896,7 +1725,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29CE.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D0E.htm",
   "status": "衆議院で閉会中審査",
   "title": "盗難自動車等の処分の防止に関する法律案"
  },
@@ -911,7 +1740,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE29E2.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D3A.htm",
   "status": "衆議院で閉会中審査",
   "title": "組織的な犯罪の処罰及び犯罪収益の規制等に関する法律及び刑事訴訟法の一部を改正する法律案"
  },
@@ -956,7 +1785,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2A92.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2CFE.htm",
   "status": "衆議院で閉会中審査",
   "title": "特別市の設置に係る制度の整備の推進に関する法律案"
  },
@@ -1024,8 +1853,8 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2AE2.htm",
-  "status": "衆議院で閉会中審査",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D42.htm",
+  "status": "撤回",
   "title": "衆議院議員の選挙制度改革及び定数削減に関する法律案"
  },
  {
@@ -1069,8 +1898,8 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BEA.htm",
-  "status": "衆議院で閉会中審査",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D72.htm",
+  "status": "撤回",
   "title": "賃金上昇を上回る所得税の負担増加に対処するために所得税に関し講ずべき措置に関する法律案"
  },
  {
@@ -1084,8 +1913,8 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BEE.htm",
-  "status": "衆議院で閉会中審査",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D32.htm",
+  "status": "撤回",
   "title": "賃金上昇を上回る個人住民税の負担増加等に対処するために個人住民税に関し講ずべき措置に関する法律案"
  },
  {
@@ -1099,7 +1928,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BF2.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DC6.htm",
   "status": "衆議院で閉会中審査",
   "title": "受託中小企業振興法の一部を改正する法律案"
  },
@@ -1114,7 +1943,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2BF6.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DD6.htm",
   "status": "衆議院で閉会中審査",
   "title": "ものづくり基盤技術振興基本法の一部を改正する法律案"
  },
@@ -1129,7 +1958,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C4A.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D4A.htm",
   "status": "衆議院で閉会中審査",
   "title": "新型コロナウイルス感染症対策検証委員会等の設置等に関する法律案"
  },
@@ -1144,7 +1973,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C6E.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D2A.htm",
   "status": "衆議院で閉会中審査",
   "title": "公職選挙法の一部を改正する法律案"
  },
@@ -1159,7 +1988,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C82.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DB6.htm",
   "status": "衆議院で閉会中審査",
   "title": "非居住住宅税及び超短期所有住宅等の譲渡に係る事業所得等の課税の特例の創設等に関する法律案"
  },
@@ -1174,7 +2003,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2C92.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DDE.htm",
   "status": "衆議院で閉会中審査",
   "title": "自動車産業における脱炭素化の推進に関する法律案"
  },
@@ -1234,7 +2063,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE233A.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DAE.htm",
   "status": "衆議院で閉会中審査",
   "title": "障害者及びその家族に対する福祉、教育等に係る支援に関する施策の総合的な推進に関する法律案"
  },
@@ -1249,7 +2078,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE280A.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DBE.htm",
   "status": "衆議院で閉会中審査",
   "title": "全ての国民が安心して医療を受けられる環境の整備を図るための高額療養費等の制度の在り方に係る措置に関する法律案"
  },
@@ -2701,6 +3530,36 @@
  },
  {
   "house": "shugiin",
+  "id": "219-国有財産-1DE2DA2",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 219,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DA2.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和六年度国有財産増減及び現在額総計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "219-国有財産-1DE2DA6",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 219,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DA6.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和六年度国有財産無償貸付状況総計算書"
+ },
+ {
+  "house": "shugiin",
   "id": "219-決算-1DE06AA",
   "kind": "その他",
   "referredCommittees": [
@@ -2876,6 +3735,66 @@
   ],
   "session": 219,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE116A.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和六年度政府関係機関決算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "219-決算-1DE2D92",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 219,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D92.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和六年度一般会計歳入歳出決算"
+ },
+ {
+  "house": "shugiin",
+  "id": "219-決算-1DE2D96",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 219,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D96.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和六年度特別会計歳入歳出決算"
+ },
+ {
+  "house": "shugiin",
+  "id": "219-決算-1DE2D9A",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 219,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D9A.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和六年度国税収納金整理資金受払計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "219-決算-1DE2D9E",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 219,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D9E.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和六年度政府関係機関決算書"
  },
@@ -6552,6 +7471,36 @@
  },
  {
   "house": "shugiin",
+  "id": "216-国有財産-1DE2D8A",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 216,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D8A.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和五年度国有財産増減及び現在額総計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "216-国有財産-1DE2D8E",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 216,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D8E.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和五年度国有財産無償貸付状況総計算書"
+ },
+ {
+  "house": "shugiin",
   "id": "216-承諾-1DDD862",
   "kind": "その他",
   "referredCommittees": [
@@ -7043,6 +7992,66 @@
   ],
   "session": 216,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1152.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和五年度政府関係機関決算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "216-決算-1DE2D7A",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 216,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7A.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和五年度一般会計歳入歳出決算"
+ },
+ {
+  "house": "shugiin",
+  "id": "216-決算-1DE2D7E",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 216,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7E.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和五年度特別会計歳入歳出決算"
+ },
+ {
+  "house": "shugiin",
+  "id": "216-決算-1DE2D82",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 216,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D82.htm",
+  "status": "衆議院で閉会中審査",
+  "title": "令和五年度国税収納金整理資金受払計算書"
+ },
+ {
+  "house": "shugiin",
+  "id": "216-決算-1DE2D86",
+  "kind": "その他",
+  "referredCommittees": [
+   {
+    "committee": "決算行政監視",
+    "house": "shugiin"
+   }
+  ],
+  "session": 216,
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D86.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和五年度政府関係機関決算書"
  },

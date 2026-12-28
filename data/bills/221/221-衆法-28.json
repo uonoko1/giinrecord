@@ -9,15 +9,12 @@
  "referral": {
   "shugiin": {
    "committee": "政治改革に関する特別",
-   "date": "2026-06-26"
+   "date": "2026-10-05"
   }
  },
- "result": {
-  "shugiin": "閉会中審査"
- },
  "session": 221,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2AE2.htm",
- "status": "衆議院で閉会中審査",
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D42.htm",
+ "status": "撤回",
  "submitterGroups": [
   "自由民主党・無所属の会",
   "日本維新の会"

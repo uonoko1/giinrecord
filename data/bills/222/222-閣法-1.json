@@ -1,0 +1,46 @@
+{
+ "house": "shugiin",
+ "id": "222-閣法-1",
+ "kind": "閣法",
+ "number": 1,
+ "received": {
+  "sangiin": "2026-11-06",
+  "shugiin": "2026-10-09"
+ },
+ "referral": {
+  "sangiin": {
+   "date": "2026-11-11",
+   "unknownText": "消費税・支援金法案に関する特別"
+  },
+  "shugiin": {
+   "committee": "財務金融",
+   "date": "2026-10-20"
+  }
+ },
+ "result": {
+  "lawNumber": "102",
+  "promulgated": "2026-12-18",
+  "sangiin": "可決",
+  "shugiin": "可決"
+ },
+ "session": 222,
+ "shugiinGroupStance": {
+  "no": [
+   "中道",
+   "国民民主党・無所属クラブ",
+   "参政党",
+   "チームみらい",
+   "日本共産党",
+   "志士の会"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "日本維新の会"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE342E.htm",
+ "status": "成立",
+ "submitterText": "内閣",
+ "title": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案"
+}

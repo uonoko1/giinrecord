@@ -1,5 +1,6 @@
 {
  "assemblyId": "diet-shugiin",
+ "current": true,
  "house": "shugiin",
  "id": "h_7e2ca90ea1",
  "kana": "かわむら たかし",
@@ -12,10 +13,70 @@
    "group": "無所属",
    "house": "shugiin",
    "sessionFrom": 221,
+   "sessionTo": 222,
    "timesElected": 7
   }
  ],
  "timeline": [
+  {
+   "date": "2026-12-18",
+   "kind": "question",
+   "questionId": "222-shugiin-48",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222048.htm",
+   "status": "答弁延期",
+   "submitterText": "河村 たかし君",
+   "title": "楽天証券における顧客情報の漏えいと金融機関等によるマイナンバーの保有に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-12-18",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222041.htm",
+   "date": "2026-12-07",
+   "kind": "question",
+   "questionId": "222-shugiin-41",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222041.htm",
+   "status": "答弁受理",
+   "submitterText": "河村 たかし君",
+   "title": "地方税の課税自主権と地方財政法第五条の四第四項等に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-12-08",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222029.htm",
+   "date": "2026-11-26",
+   "kind": "question",
+   "questionId": "222-shugiin-29",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222029.htm",
+   "status": "答弁受理",
+   "submitterText": "河村 たかし君",
+   "title": "原子力発電所の法的性格に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-11-27",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222026.htm",
+   "date": "2026-11-17",
+   "kind": "question",
+   "questionId": "222-shugiin-26",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222026.htm",
+   "status": "答弁受理",
+   "submitterText": "河村 たかし君",
+   "title": "財政法第四条及び地方財政法第五条に関する質問主意書"
+  },
+  {
+   "committee": "財務金融委員会",
+   "date": "2026-10-20",
+   "estimated": false,
+   "firstDate": "2026-10-20",
+   "kind": "committeeRole",
+   "lastDate": "2026-10-30",
+   "meetingId": "122204376X00120261020_000",
+   "meetings": 6,
+   "role": "委員",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204376X00120261020/0"
+  },
   {
    "answerDate": "2026-07-31",
    "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b221040.htm",

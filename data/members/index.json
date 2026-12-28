@@ -4,8 +4,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 41
+   "rollcalls": 322,
+   "speeches": 81
   },
   "current": true,
   "district": "比例",
@@ -21,12 +21,12 @@
   "counts": {
    "bills": 0,
    "questions": 6,
-   "rollcalls": 287,
-   "speeches": 126
+   "rollcalls": 322,
+   "speeches": 145
   },
   "current": true,
   "district": "比例",
-  "group": "立憲民主・無所属",
+  "group": "自由党",
   "house": "sangiin",
   "id": "m_007006",
   "kana": "あおき あい",
@@ -38,8 +38,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 355
+   "rollcalls": 322,
+   "speeches": 356
   },
   "current": true,
   "district": "鳥取・島根",
@@ -55,8 +55,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 253
+   "rollcalls": 322,
+   "speeches": 263
   },
   "current": true,
   "district": "比例",
@@ -106,8 +106,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 56
+   "rollcalls": 322,
+   "speeches": 61
   },
   "current": true,
   "district": "比例",
@@ -123,8 +123,8 @@
   "counts": {
    "bills": 1,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 290
+   "rollcalls": 322,
+   "speeches": 330
   },
   "current": true,
   "district": "福岡",
@@ -140,7 +140,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 272
   },
   "current": true,
@@ -157,8 +157,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 204
+   "rollcalls": 322,
+   "speeches": 210
   },
   "current": true,
   "district": "大阪",
@@ -174,8 +174,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 22
+   "rollcalls": 322,
+   "speeches": 32
   },
   "current": true,
   "district": "東京",
@@ -191,8 +191,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 45
+   "rollcalls": 322,
+   "speeches": 145
   },
   "current": true,
   "district": "比例",
@@ -225,7 +225,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 36
   },
   "current": true,
@@ -259,8 +259,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 643
+   "rollcalls": 322,
+   "speeches": 763
   },
   "current": true,
   "district": "兵庫",
@@ -276,8 +276,8 @@
   "counts": {
    "bills": 6,
    "questions": 1,
-   "rollcalls": 287,
-   "speeches": 353
+   "rollcalls": 322,
+   "speeches": 366
   },
   "current": true,
   "district": "愛知",
@@ -292,9 +292,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 0,
-   "rollcalls": 287,
-   "speeches": 361
+   "questions": 1,
+   "rollcalls": 322,
+   "speeches": 388
   },
   "current": true,
   "district": "沖縄",
@@ -310,8 +310,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 53
+   "rollcalls": 322,
+   "speeches": 65
   },
   "current": true,
   "district": "東京",
@@ -344,7 +344,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 1
   },
   "current": true,
@@ -361,8 +361,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 119
+   "rollcalls": 322,
+   "speeches": 132
   },
   "current": true,
   "district": "秋田",
@@ -395,8 +395,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 191
+   "rollcalls": 322,
+   "speeches": 199
   },
   "current": true,
   "district": "比例",
@@ -411,9 +411,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 83,
-   "rollcalls": 287,
-   "speeches": 506
+   "questions": 108,
+   "rollcalls": 322,
+   "speeches": 522
   },
   "current": true,
   "district": "宮城",
@@ -444,10 +444,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 1,
+   "bills": 2,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 276
+   "rollcalls": 322,
+   "speeches": 329
   },
   "current": true,
   "district": "大阪",
@@ -463,7 +463,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 81
   },
   "current": true,
@@ -478,10 +478,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 3,
-   "questions": 5,
-   "rollcalls": 287,
-   "speeches": 495
+   "bills": 4,
+   "questions": 8,
+   "rollcalls": 322,
+   "speeches": 533
   },
   "current": true,
   "district": "比例",
@@ -497,7 +497,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 9
   },
   "current": true,
@@ -514,8 +514,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 350
+   "rollcalls": 322,
+   "speeches": 362
   },
   "current": true,
   "district": "比例",
@@ -531,8 +531,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 277
+   "rollcalls": 322,
+   "speeches": 323
   },
   "current": true,
   "district": "千葉",
@@ -548,8 +548,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 380
+   "rollcalls": 322,
+   "speeches": 424
   },
   "current": true,
   "district": "比例",
@@ -565,8 +565,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 70
+   "rollcalls": 322,
+   "speeches": 89
   },
   "current": true,
   "district": "比例",
@@ -582,8 +582,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 535
+   "rollcalls": 322,
+   "speeches": 562
   },
   "current": true,
   "district": "比例",
@@ -599,8 +599,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 75
+   "rollcalls": 322,
+   "speeches": 84
   },
   "current": true,
   "district": "北海道",
@@ -616,8 +616,8 @@
   "counts": {
    "bills": 1,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 180
+   "rollcalls": 322,
+   "speeches": 228
   },
   "current": true,
   "district": "比例",
@@ -633,8 +633,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 241
+   "rollcalls": 322,
+   "speeches": 256
   },
   "current": true,
   "district": "埼玉",
@@ -650,7 +650,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 19
   },
   "current": true,
@@ -667,8 +667,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 34
+   "rollcalls": 322,
+   "speeches": 42
   },
   "current": true,
   "district": "千葉",
@@ -683,9 +683,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 1,
-   "questions": 1,
-   "rollcalls": 287,
-   "speeches": 247
+   "questions": 2,
+   "rollcalls": 322,
+   "speeches": 309
   },
   "current": true,
   "district": "新潟",
@@ -701,8 +701,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 317
+   "rollcalls": 322,
+   "speeches": 349
   },
   "current": true,
   "district": "比例",
@@ -718,8 +718,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 16
+   "rollcalls": 322,
+   "speeches": 19
   },
   "current": true,
   "district": "山口",
@@ -752,8 +752,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 520
+   "rollcalls": 322,
+   "speeches": 529
   },
   "current": true,
   "district": "比例",
@@ -769,8 +769,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 321
+   "rollcalls": 322,
+   "speeches": 338
   },
   "current": true,
   "district": "比例",
@@ -803,8 +803,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 556
+   "rollcalls": 322,
+   "speeches": 579
   },
   "current": true,
   "district": "岡山",
@@ -837,8 +837,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 86
+   "rollcalls": 322,
+   "speeches": 94
   },
   "current": true,
   "district": "比例",
@@ -854,8 +854,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 8
+   "rollcalls": 322,
+   "speeches": 33
   },
   "current": true,
   "district": "福岡",
@@ -871,12 +871,12 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 287,
-   "speeches": 512
+   "rollcalls": 322,
+   "speeches": 533
   },
   "current": true,
   "district": "比例",
-  "group": "いのちの党",
+  "group": "自由党",
   "house": "sangiin",
   "id": "m_007017",
   "kana": "おおしま くすお",
@@ -939,7 +939,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 1
   },
   "current": true,
@@ -973,8 +973,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 351
+   "rollcalls": 322,
+   "speeches": 384
   },
   "current": true,
   "district": "比例",
@@ -990,8 +990,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 112
+   "rollcalls": 322,
+   "speeches": 121
   },
   "current": true,
   "district": "兵庫",
@@ -1007,8 +1007,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 52
+   "rollcalls": 322,
+   "speeches": 62
   },
   "current": true,
   "district": "茨城",
@@ -1024,8 +1024,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 384
+   "rollcalls": 322,
+   "speeches": 426
   },
   "current": true,
   "district": "比例",
@@ -1041,8 +1041,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 59
+   "rollcalls": 322,
+   "speeches": 65
   },
   "current": true,
   "district": "比例",
@@ -1058,8 +1058,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 1325
+   "rollcalls": 322,
+   "speeches": 1739
   },
   "current": true,
   "district": "比例",
@@ -1075,8 +1075,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 454
+   "rollcalls": 322,
+   "speeches": 461
   },
   "current": true,
   "district": "兵庫",
@@ -1092,8 +1092,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 251
+   "rollcalls": 322,
+   "speeches": 283
   },
   "current": true,
   "district": "北海道",
@@ -1109,8 +1109,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 328
+   "rollcalls": 322,
+   "speeches": 331
   },
   "current": true,
   "district": "比例",
@@ -1124,10 +1124,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 8,
+   "bills": 15,
    "questions": 43,
-   "rollcalls": 287,
-   "speeches": 241
+   "rollcalls": 322,
+   "speeches": 263
   },
   "current": true,
   "district": "比例",
@@ -1143,7 +1143,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 64
   },
   "current": true,
@@ -1177,8 +1177,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 339
+   "rollcalls": 322,
+   "speeches": 455
   },
   "current": true,
   "district": "比例",
@@ -1228,12 +1228,12 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 427
+   "rollcalls": 322,
+   "speeches": 438
   },
   "current": true,
   "district": "岩手",
-  "group": "立憲民主・無所属",
+  "group": "自由党",
   "house": "sangiin",
   "id": "m_016015",
   "kana": "きどぐち えいじ",
@@ -1245,12 +1245,12 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 165
+   "rollcalls": 322,
+   "speeches": 174
   },
   "current": true,
   "district": "比例",
-  "group": "いのちの党",
+  "group": "各派に属しない議員",
   "house": "sangiin",
   "id": "m_019015",
   "kana": "きむら えいこ",
@@ -1262,8 +1262,8 @@
   "counts": {
    "bills": 1,
    "questions": 2,
-   "rollcalls": 287,
-   "speeches": 399
+   "rollcalls": 322,
+   "speeches": 421
   },
   "current": true,
   "district": "東京",
@@ -1279,8 +1279,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 356
+   "rollcalls": 322,
+   "speeches": 372
   },
   "current": true,
   "district": "比例",
@@ -1296,7 +1296,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 390
   },
   "current": true,
@@ -1313,8 +1313,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 291
+   "rollcalls": 322,
+   "speeches": 320
   },
   "current": true,
   "district": "比例",
@@ -1330,8 +1330,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 356
+   "rollcalls": 322,
+   "speeches": 403
   },
   "current": true,
   "district": "比例",
@@ -1345,10 +1345,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 320
+   "rollcalls": 322,
+   "speeches": 377
   },
   "current": true,
   "district": "埼玉",
@@ -1381,8 +1381,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 54
+   "rollcalls": 322,
+   "speeches": 56
   },
   "current": true,
   "district": "滋賀",
@@ -1398,8 +1398,8 @@
   "counts": {
    "bills": 0,
    "questions": 1,
-   "rollcalls": 287,
-   "speeches": 443
+   "rollcalls": 322,
+   "speeches": 472
   },
   "current": true,
   "district": "比例",
@@ -1414,9 +1414,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 2,
-   "questions": 15,
-   "rollcalls": 287,
-   "speeches": 497
+   "questions": 22,
+   "rollcalls": 322,
+   "speeches": 551
   },
   "current": true,
   "district": "千葉",
@@ -1432,8 +1432,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 54
+   "rollcalls": 322,
+   "speeches": 65
   },
   "current": true,
   "district": "新潟",
@@ -1449,8 +1449,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 335
+   "rollcalls": 322,
+   "speeches": 341
   },
   "current": true,
   "district": "比例",
@@ -1466,7 +1466,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 55
   },
   "current": true,
@@ -1483,8 +1483,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 425
+   "rollcalls": 322,
+   "speeches": 457
   },
   "current": true,
   "district": "福岡",
@@ -1500,8 +1500,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 246
+   "rollcalls": 322,
+   "speeches": 252
   },
   "current": true,
   "district": "大分",
@@ -1517,8 +1517,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 73
+   "rollcalls": 322,
+   "speeches": 87
   },
   "current": true,
   "district": "茨城",
@@ -1551,8 +1551,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 62
+   "rollcalls": 322,
+   "speeches": 66
   },
   "current": true,
   "district": "奈良",
@@ -1602,8 +1602,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 168
+   "rollcalls": 322,
+   "speeches": 184
   },
   "current": true,
   "district": "愛知",
@@ -1618,9 +1618,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 9,
-   "rollcalls": 287,
-   "speeches": 145
+   "questions": 10,
+   "rollcalls": 322,
+   "speeches": 172
   },
   "current": true,
   "district": "比例",
@@ -1636,7 +1636,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 103
   },
   "current": true,
@@ -1653,8 +1653,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 299
+   "rollcalls": 322,
+   "speeches": 323
   },
   "current": true,
   "district": "宮城",
@@ -1670,8 +1670,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 376
+   "rollcalls": 322,
+   "speeches": 388
   },
   "current": true,
   "district": "愛知",
@@ -1704,7 +1704,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 31
   },
   "current": true,
@@ -1721,8 +1721,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 65
+   "rollcalls": 322,
+   "speeches": 140
   },
   "current": true,
   "district": "比例",
@@ -1754,9 +1754,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 15,
-   "rollcalls": 287,
-   "speeches": 362
+   "questions": 20,
+   "rollcalls": 322,
+   "speeches": 388
   },
   "current": true,
   "district": "東京",
@@ -1772,8 +1772,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 311
+   "rollcalls": 322,
+   "speeches": 323
   },
   "current": true,
   "district": "比例",
@@ -1789,8 +1789,8 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 287,
-   "speeches": 354
+   "rollcalls": 322,
+   "speeches": 366
   },
   "current": true,
   "district": "比例",
@@ -1806,8 +1806,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 385
+   "rollcalls": 322,
+   "speeches": 405
   },
   "current": true,
   "district": "福岡",
@@ -1840,8 +1840,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 88
+   "rollcalls": 322,
+   "speeches": 105
   },
   "current": true,
   "district": "比例",
@@ -1857,8 +1857,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 276
+   "rollcalls": 322,
+   "speeches": 304
   },
   "current": true,
   "district": "静岡",
@@ -1874,8 +1874,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 40
+   "rollcalls": 322,
+   "speeches": 41
   },
   "current": true,
   "district": "兵庫",
@@ -1891,8 +1891,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 171
+   "rollcalls": 322,
+   "speeches": 193
   },
   "current": true,
   "district": "大阪",
@@ -1908,8 +1908,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 618
+   "rollcalls": 322,
+   "speeches": 699
   },
   "current": true,
   "district": "長野",
@@ -1925,8 +1925,8 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 285,
-   "speeches": 357
+   "rollcalls": 320,
+   "speeches": 375
   },
   "current": true,
   "district": "比例",
@@ -1942,8 +1942,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 1700
+   "rollcalls": 322,
+   "speeches": 1809
   },
   "current": true,
   "district": "埼玉",
@@ -1959,8 +1959,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 398
+   "rollcalls": 322,
+   "speeches": 458
   },
   "current": true,
   "district": "愛知",
@@ -1993,8 +1993,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 177
+   "rollcalls": 322,
+   "speeches": 178
   },
   "current": true,
   "district": "青森",
@@ -2010,8 +2010,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 514
+   "rollcalls": 322,
+   "speeches": 556
   },
   "current": true,
   "district": "比例",
@@ -2027,8 +2027,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 454
+   "rollcalls": 322,
+   "speeches": 478
   },
   "current": true,
   "district": "比例",
@@ -2044,8 +2044,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 219
+   "rollcalls": 322,
+   "speeches": 228
   },
   "current": true,
   "district": "大阪",
@@ -2061,8 +2061,8 @@
   "counts": {
    "bills": 2,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 317
+   "rollcalls": 322,
+   "speeches": 355
   },
   "current": true,
   "district": "埼玉",
@@ -2078,7 +2078,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 44
   },
   "current": true,
@@ -2112,8 +2112,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 80
+   "rollcalls": 322,
+   "speeches": 86
   },
   "current": true,
   "district": "北海道",
@@ -2129,8 +2129,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 255
+   "rollcalls": 322,
+   "speeches": 275
   },
   "current": true,
   "district": "兵庫",
@@ -2180,7 +2180,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 70
   },
   "current": true,
@@ -2197,8 +2197,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 179
+   "rollcalls": 322,
+   "speeches": 263
   },
   "current": true,
   "district": "比例",
@@ -2214,8 +2214,8 @@
   "counts": {
    "bills": 2,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 489
+   "rollcalls": 322,
+   "speeches": 500
   },
   "current": true,
   "district": "比例",
@@ -2231,7 +2231,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 151
   },
   "current": true,
@@ -2265,8 +2265,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 182
+   "rollcalls": 322,
+   "speeches": 185
   },
   "current": true,
   "district": "比例",
@@ -2298,9 +2298,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 9,
-   "rollcalls": 287,
-   "speeches": 253
+   "questions": 31,
+   "rollcalls": 322,
+   "speeches": 400
   },
   "current": true,
   "district": "比例",
@@ -2316,8 +2316,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 545
+   "rollcalls": 322,
+   "speeches": 556
   },
   "current": true,
   "district": "和歌山",
@@ -2333,8 +2333,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 188
+   "rollcalls": 322,
+   "speeches": 204
   },
   "current": true,
   "district": "秋田",
@@ -2350,12 +2350,12 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 534
+   "rollcalls": 322,
+   "speeches": 571
   },
   "current": true,
   "district": "比例",
-  "group": "いのちの党",
+  "group": "各派に属しない議員",
   "house": "sangiin",
   "id": "m_022026",
   "kana": "てんばた だいすけ",
@@ -2384,7 +2384,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 239
   },
   "current": true,
@@ -2401,8 +2401,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 316
+   "rollcalls": 322,
+   "speeches": 371
   },
   "current": true,
   "district": "北海道",
@@ -2418,8 +2418,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 43
+   "rollcalls": 322,
+   "speeches": 50
   },
   "current": true,
   "district": "比例",
@@ -2451,9 +2451,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 1,
-   "rollcalls": 287,
-   "speeches": 141
+   "questions": 3,
+   "rollcalls": 322,
+   "speeches": 151
   },
   "current": true,
   "district": "愛媛",
@@ -2469,8 +2469,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 79
+   "rollcalls": 322,
+   "speeches": 86
   },
   "current": true,
   "district": "比例",
@@ -2486,7 +2486,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 109
   },
   "current": true,
@@ -2520,8 +2520,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 86
+   "rollcalls": 322,
+   "speeches": 99
   },
   "current": true,
   "district": "徳島・高知",
@@ -2537,8 +2537,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 41
+   "rollcalls": 322,
+   "speeches": 48
   },
   "current": true,
   "district": "山梨",
@@ -2554,8 +2554,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 176
+   "rollcalls": 322,
+   "speeches": 185
   },
   "current": true,
   "district": "千葉",
@@ -2587,9 +2587,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 3,
-   "rollcalls": 287,
-   "speeches": 516
+   "questions": 5,
+   "rollcalls": 322,
+   "speeches": 580
   },
   "current": true,
   "district": "比例",
@@ -2622,7 +2622,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 275
   },
   "current": true,
@@ -2639,8 +2639,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 54
+   "rollcalls": 322,
+   "speeches": 55
   },
   "current": true,
   "district": "埼玉",
@@ -2656,7 +2656,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 121
   },
   "current": true,
@@ -2690,7 +2690,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 0
   },
   "current": true,
@@ -2707,12 +2707,12 @@
   "counts": {
    "bills": 0,
    "questions": 1,
-   "rollcalls": 287,
-   "speeches": 236
+   "rollcalls": 322,
+   "speeches": 264
   },
   "current": true,
   "district": "長野",
-  "group": "立憲民主・無所属",
+  "group": "自由党",
   "house": "sangiin",
   "id": "m_021002",
   "kana": "はた じろう",
@@ -2741,8 +2741,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 534
+   "rollcalls": 322,
+   "speeches": 545
   },
   "current": true,
   "district": "山形",
@@ -2758,8 +2758,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 10
+   "rollcalls": 322,
+   "speeches": 11
   },
   "current": true,
   "district": "北海道",
@@ -2775,8 +2775,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 24
+   "rollcalls": 322,
+   "speeches": 31
   },
   "current": true,
   "district": "比例",
@@ -2792,8 +2792,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 10
+   "rollcalls": 322,
+   "speeches": 23
   },
   "current": true,
   "district": "熊本",
@@ -2809,7 +2809,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 0
   },
   "current": true,
@@ -2824,10 +2824,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 468
+   "rollcalls": 322,
+   "speeches": 541
   },
   "current": true,
   "district": "比例",
@@ -2860,8 +2860,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 292
+   "rollcalls": 322,
+   "speeches": 370
   },
   "current": true,
   "district": "比例",
@@ -2894,8 +2894,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 267
+   "rollcalls": 322,
+   "speeches": 349
   },
   "current": true,
   "district": "比例",
@@ -2911,8 +2911,8 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 287,
-   "speeches": 150
+   "rollcalls": 322,
+   "speeches": 161
   },
   "current": true,
   "district": "静岡",
@@ -2928,8 +2928,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 420
+   "rollcalls": 322,
+   "speeches": 461
   },
   "current": true,
   "district": "徳島・高知",
@@ -2945,8 +2945,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 1103
+   "rollcalls": 322,
+   "speeches": 1119
   },
   "current": true,
   "district": "佐賀",
@@ -2961,9 +2961,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 24,
-   "rollcalls": 287,
-   "speeches": 476
+   "questions": 28,
+   "rollcalls": 322,
+   "speeches": 570
   },
   "current": true,
   "district": "比例",
@@ -2979,8 +2979,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 301
+   "rollcalls": 322,
+   "speeches": 304
   },
   "current": true,
   "district": "京都",
@@ -2996,8 +2996,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 60
+   "rollcalls": 322,
+   "speeches": 69
   },
   "current": true,
   "district": "比例",
@@ -3013,8 +3013,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 487
+   "rollcalls": 322,
+   "speeches": 572
   },
   "current": true,
   "district": "愛知",
@@ -3030,8 +3030,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 270
+   "rollcalls": 322,
+   "speeches": 283
   },
   "current": true,
   "district": "比例",
@@ -3064,8 +3064,8 @@
   "counts": {
    "bills": 2,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 488
+   "rollcalls": 322,
+   "speeches": 500
   },
   "current": true,
   "district": "山形",
@@ -3098,8 +3098,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 111
+   "rollcalls": 322,
+   "speeches": 137
   },
   "current": true,
   "district": "北海道",
@@ -3115,8 +3115,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 131
+   "rollcalls": 322,
+   "speeches": 227
   },
   "current": true,
   "district": "埼玉",
@@ -3132,8 +3132,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 31
+   "rollcalls": 322,
+   "speeches": 32
   },
   "current": true,
   "district": "福島",
@@ -3149,8 +3149,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 62
+   "rollcalls": 322,
+   "speeches": 77
   },
   "current": true,
   "district": "奈良",
@@ -3166,8 +3166,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 83
+   "rollcalls": 322,
+   "speeches": 99
   },
   "current": true,
   "district": "比例",
@@ -3183,8 +3183,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 302
+   "rollcalls": 322,
+   "speeches": 303
   },
   "current": true,
   "district": "比例",
@@ -3200,8 +3200,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 680
+   "rollcalls": 322,
+   "speeches": 700
   },
   "current": true,
   "district": "静岡",
@@ -3216,9 +3216,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 21,
-   "rollcalls": 287,
-   "speeches": 378
+   "questions": 34,
+   "rollcalls": 322,
+   "speeches": 415
   },
   "current": true,
   "district": "神奈川",
@@ -3234,8 +3234,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 125
+   "rollcalls": 322,
+   "speeches": 132
   },
   "current": true,
   "district": "大阪",
@@ -3251,8 +3251,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 359
+   "rollcalls": 322,
+   "speeches": 389
   },
   "current": true,
   "district": "神奈川",
@@ -3268,7 +3268,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 184
   },
   "current": true,
@@ -3285,8 +3285,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 231
+   "rollcalls": 322,
+   "speeches": 242
   },
   "current": true,
   "district": "比例",
@@ -3302,8 +3302,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 11
+   "rollcalls": 322,
+   "speeches": 53
   },
   "current": true,
   "district": "熊本",
@@ -3319,7 +3319,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 32
   },
   "current": true,
@@ -3336,8 +3336,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 363
+   "rollcalls": 322,
+   "speeches": 468
   },
   "current": true,
   "district": "神奈川",
@@ -3368,10 +3368,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 253
+   "rollcalls": 322,
+   "speeches": 292
   },
   "current": true,
   "district": "広島",
@@ -3387,8 +3387,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 229
+   "rollcalls": 322,
+   "speeches": 230
   },
   "current": true,
   "district": "神奈川",
@@ -3421,7 +3421,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 108
   },
   "current": true,
@@ -3489,8 +3489,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 383
+   "rollcalls": 322,
+   "speeches": 405
   },
   "current": true,
   "district": "比例",
@@ -3506,7 +3506,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 103
   },
   "current": true,
@@ -3523,8 +3523,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 369
+   "rollcalls": 322,
+   "speeches": 375
   },
   "current": true,
   "district": "石川",
@@ -3540,8 +3540,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 582
+   "rollcalls": 322,
+   "speeches": 648
   },
   "current": true,
   "district": "比例",
@@ -3557,8 +3557,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 84
+   "rollcalls": 322,
+   "speeches": 88
   },
   "current": true,
   "district": "福島",
@@ -3573,9 +3573,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 0,
-   "rollcalls": 287,
-   "speeches": 298
+   "questions": 1,
+   "rollcalls": 322,
+   "speeches": 321
   },
   "current": true,
   "district": "広島",
@@ -3710,10 +3710,10 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 297,
    "speeches": 1
   },
-  "current": true,
+  "current": false,
   "district": "福井",
   "group": "自由民主党・無所属の会",
   "house": "sangiin",
@@ -3727,7 +3727,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 144
   },
   "current": true,
@@ -3760,9 +3760,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 1,
-   "questions": 2,
-   "rollcalls": 287,
-   "speeches": 861
+   "questions": 3,
+   "rollcalls": 322,
+   "speeches": 985
   },
   "current": true,
   "district": "東京",
@@ -3778,8 +3778,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 161
+   "rollcalls": 322,
+   "speeches": 168
   },
   "current": true,
   "district": "比例",
@@ -3812,7 +3812,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 37
   },
   "current": true,
@@ -3829,8 +3829,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 99
+   "rollcalls": 322,
+   "speeches": 107
   },
   "current": true,
   "district": "比例",
@@ -3846,8 +3846,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 192
+   "rollcalls": 322,
+   "speeches": 201
   },
   "current": true,
   "district": "長崎",
@@ -3863,7 +3863,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 68
   },
   "current": true,
@@ -3880,7 +3880,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
+   "rollcalls": 322,
    "speeches": 11
   },
   "current": true,
@@ -3931,12 +3931,12 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 455
+   "rollcalls": 322,
+   "speeches": 469
   },
   "current": true,
   "district": "岩手",
-  "group": "立憲民主・無所属",
+  "group": "自由党",
   "house": "sangiin",
   "id": "m_019040",
   "kana": "よこさわ たかのり",
@@ -3948,8 +3948,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 324
+   "rollcalls": 322,
+   "speeches": 343
   },
   "current": true,
   "district": "比例",
@@ -3965,8 +3965,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 46
+   "rollcalls": 322,
+   "speeches": 51
   },
   "current": true,
   "district": "京都",
@@ -3982,8 +3982,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 483
+   "rollcalls": 322,
+   "speeches": 618
   },
   "current": true,
   "district": "比例",
@@ -4033,8 +4033,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 72
+   "rollcalls": 322,
+   "speeches": 77
   },
   "current": true,
   "district": "静岡",
@@ -4067,8 +4067,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 287,
-   "speeches": 15
+   "rollcalls": 322,
+   "speeches": 83
   },
   "current": true,
   "district": "岐阜",
@@ -4084,8 +4084,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 167
+   "rollcalls": 186,
+   "speeches": 204
   },
   "current": true,
   "district": "比例",
@@ -4101,8 +4101,8 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 151,
-   "speeches": 308
+   "rollcalls": 186,
+   "speeches": 353
   },
   "current": true,
   "district": "比例",
@@ -4117,9 +4117,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 0,
-   "rollcalls": 151,
-   "speeches": 122
+   "questions": 1,
+   "rollcalls": 186,
+   "speeches": 167
   },
   "current": true,
   "district": "比例",
@@ -4135,8 +4135,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 138
+   "rollcalls": 186,
+   "speeches": 182
   },
   "current": true,
   "district": "比例",
@@ -4152,8 +4152,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 70
+   "rollcalls": 186,
+   "speeches": 84
   },
   "current": true,
   "district": "比例",
@@ -4169,8 +4169,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 165
+   "rollcalls": 186,
+   "speeches": 229
   },
   "current": true,
   "district": "兵庫",
@@ -4185,13 +4185,13 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 14,
-   "rollcalls": 151,
-   "speeches": 221
+   "questions": 15,
+   "rollcalls": 186,
+   "speeches": 243
   },
   "current": true,
   "district": "比例",
-  "group": "いのちの党",
+  "group": "各派に属しない議員",
   "house": "sangiin",
   "id": "m_025008",
   "kana": "いせざき けんじ",
@@ -4203,8 +4203,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 104
+   "rollcalls": 186,
+   "speeches": 115
   },
   "current": true,
   "district": "比例",
@@ -4219,9 +4219,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 0,
-   "rollcalls": 151,
-   "speeches": 189
+   "questions": 2,
+   "rollcalls": 186,
+   "speeches": 219
   },
   "current": true,
   "district": "比例",
@@ -4237,8 +4237,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 54
+   "rollcalls": 186,
+   "speeches": 61
   },
   "current": true,
   "district": "比例",
@@ -4254,8 +4254,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 168
+   "rollcalls": 186,
+   "speeches": 181
   },
   "current": true,
   "district": "東京",
@@ -4271,8 +4271,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 109
+   "rollcalls": 186,
+   "speeches": 136
   },
   "current": true,
   "district": "埼玉",
@@ -4288,8 +4288,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 192
+   "rollcalls": 186,
+   "speeches": 211
   },
   "current": true,
   "district": "埼玉",
@@ -4305,8 +4305,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 50
+   "rollcalls": 186,
+   "speeches": 69
   },
   "current": true,
   "district": "大阪",
@@ -4321,13 +4321,13 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 10,
-   "rollcalls": 151,
-   "speeches": 125
+   "questions": 28,
+   "rollcalls": 186,
+   "speeches": 164
   },
   "current": true,
   "district": "比例",
-  "group": "いのちの党",
+  "group": "各派に属しない議員",
   "house": "sangiin",
   "id": "m_025012",
   "kana": "おくだ ふみよ",
@@ -4339,8 +4339,8 @@
   "counts": {
    "bills": 3,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 135
+   "rollcalls": 186,
+   "speeches": 161
   },
   "current": true,
   "district": "東京",
@@ -4356,8 +4356,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 87
+   "rollcalls": 186,
+   "speeches": 101
   },
   "current": true,
   "district": "鹿児島",
@@ -4373,8 +4373,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 121
+   "rollcalls": 186,
+   "speeches": 160
   },
   "current": true,
   "district": "神奈川",
@@ -4390,8 +4390,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 44
+   "rollcalls": 186,
+   "speeches": 49
   },
   "current": true,
   "district": "比例",
@@ -4407,8 +4407,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 213
+   "rollcalls": 186,
+   "speeches": 260
   },
   "current": true,
   "district": "東京",
@@ -4424,8 +4424,8 @@
   "counts": {
    "bills": 0,
    "questions": 1,
-   "rollcalls": 151,
-   "speeches": 212
+   "rollcalls": 186,
+   "speeches": 260
   },
   "current": true,
   "district": "比例",
@@ -4441,8 +4441,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 34
+   "rollcalls": 186,
+   "speeches": 40
   },
   "current": true,
   "district": "比例",
@@ -4458,8 +4458,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 214
+   "rollcalls": 186,
+   "speeches": 242
   },
   "current": true,
   "district": "比例",
@@ -4475,8 +4475,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 195
+   "rollcalls": 186,
+   "speeches": 220
   },
   "current": true,
   "district": "三重",
@@ -4492,8 +4492,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 135
+   "rollcalls": 186,
+   "speeches": 157
   },
   "current": true,
   "district": "比例",
@@ -4509,8 +4509,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 60
+   "rollcalls": 186,
+   "speeches": 79
   },
   "current": true,
   "district": "山梨",
@@ -4526,8 +4526,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 72
+   "rollcalls": 186,
+   "speeches": 84
   },
   "current": true,
   "district": "岡山",
@@ -4541,10 +4541,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 268
+   "rollcalls": 186,
+   "speeches": 330
   },
   "current": true,
   "district": "千葉",
@@ -4560,8 +4560,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 112
+   "rollcalls": 186,
+   "speeches": 161
   },
   "current": true,
   "district": "茨城",
@@ -4577,8 +4577,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 179
+   "rollcalls": 186,
+   "speeches": 208
   },
   "current": true,
   "district": "比例",
@@ -4594,8 +4594,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 100
+   "rollcalls": 186,
+   "speeches": 112
   },
   "current": true,
   "district": "大阪",
@@ -4611,8 +4611,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 85
+   "rollcalls": 186,
+   "speeches": 95
   },
   "current": true,
   "district": "東京",
@@ -4628,8 +4628,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 260
+   "rollcalls": 186,
+   "speeches": 287
   },
   "current": true,
   "district": "比例",
@@ -4645,8 +4645,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 184
+   "rollcalls": 186,
+   "speeches": 209
   },
   "current": true,
   "district": "愛知",
@@ -4662,7 +4662,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
+   "rollcalls": 186,
    "speeches": 36
   },
   "current": true,
@@ -4679,8 +4679,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 74
+   "rollcalls": 186,
+   "speeches": 95
   },
   "current": true,
   "district": "比例",
@@ -4695,9 +4695,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 14,
-   "rollcalls": 151,
-   "speeches": 96
+   "questions": 21,
+   "rollcalls": 186,
+   "speeches": 127
   },
   "current": true,
   "district": "沖縄",
@@ -4713,8 +4713,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 236
+   "rollcalls": 186,
+   "speeches": 261
   },
   "current": true,
   "district": "比例",
@@ -4730,8 +4730,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 35
+   "rollcalls": 186,
+   "speeches": 40
   },
   "current": true,
   "district": "鳥取・島根",
@@ -4747,8 +4747,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 100
+   "rollcalls": 186,
+   "speeches": 136
   },
   "current": true,
   "district": "福岡",
@@ -4764,8 +4764,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 140
+   "rollcalls": 186,
+   "speeches": 172
   },
   "current": true,
   "district": "京都",
@@ -4781,7 +4781,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
+   "rollcalls": 186,
    "speeches": 55
   },
   "current": true,
@@ -4798,7 +4798,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
+   "rollcalls": 186,
    "speeches": 89
   },
   "current": true,
@@ -4815,8 +4815,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 80
+   "rollcalls": 186,
+   "speeches": 98
   },
   "current": true,
   "district": "神奈川",
@@ -4832,8 +4832,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 170
+   "rollcalls": 186,
+   "speeches": 201
   },
   "current": true,
   "district": "比例",
@@ -4849,8 +4849,8 @@
   "counts": {
    "bills": 1,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 118
+   "rollcalls": 186,
+   "speeches": 159
   },
   "current": true,
   "district": "香川",
@@ -4866,7 +4866,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
+   "rollcalls": 186,
    "speeches": 36
   },
   "current": true,
@@ -4883,8 +4883,8 @@
   "counts": {
    "bills": 0,
    "questions": 6,
-   "rollcalls": 151,
-   "speeches": 177
+   "rollcalls": 186,
+   "speeches": 252
   },
   "current": true,
   "district": "比例",
@@ -4900,8 +4900,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 115
+   "rollcalls": 186,
+   "speeches": 192
   },
   "current": true,
   "district": "比例",
@@ -4917,8 +4917,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 137
+   "rollcalls": 186,
+   "speeches": 193
   },
   "current": true,
   "district": "青森",
@@ -4934,8 +4934,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 13
+   "rollcalls": 186,
+   "speeches": 16
   },
   "current": true,
   "district": "比例",
@@ -4951,8 +4951,8 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 151,
-   "speeches": 107
+   "rollcalls": 186,
+   "speeches": 115
   },
   "current": true,
   "district": "比例",
@@ -4968,8 +4968,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 141
+   "rollcalls": 186,
+   "speeches": 179
   },
   "current": true,
   "district": "愛知",
@@ -4985,8 +4985,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 151
+   "rollcalls": 186,
+   "speeches": 165
   },
   "current": true,
   "district": "大阪",
@@ -5002,7 +5002,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
+   "rollcalls": 186,
    "speeches": 59
   },
   "current": true,
@@ -5019,8 +5019,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 62
+   "rollcalls": 186,
+   "speeches": 78
   },
   "current": true,
   "district": "和歌山",
@@ -5036,12 +5036,12 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 89
+   "rollcalls": 186,
+   "speeches": 107
   },
   "current": true,
   "district": "比例",
-  "group": "立憲民主・無所属",
+  "group": "自由党",
   "house": "sangiin",
   "id": "m_001047",
   "kana": "もり ゆうこ",
@@ -5051,10 +5051,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 216
+   "rollcalls": 186,
+   "speeches": 292
   },
   "current": true,
   "district": "宮崎",
@@ -5068,10 +5068,10 @@
  {
   "assemblyId": "diet-sangiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 239
+   "rollcalls": 186,
+   "speeches": 303
   },
   "current": true,
   "district": "比例",
@@ -5087,8 +5087,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 89
+   "rollcalls": 186,
+   "speeches": 128
   },
   "current": true,
   "district": "比例",
@@ -5104,8 +5104,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 121
+   "rollcalls": 186,
+   "speeches": 141
   },
   "current": true,
   "district": "大分",
@@ -5120,9 +5120,9 @@
   "assemblyId": "diet-sangiin",
   "counts": {
    "bills": 0,
-   "questions": 16,
-   "rollcalls": 151,
-   "speeches": 190
+   "questions": 18,
+   "rollcalls": 186,
+   "speeches": 226
   },
   "current": true,
   "district": "比例",
@@ -5138,7 +5138,7 @@
   "counts": {
    "bills": 0,
    "questions": 2,
-   "rollcalls": 151,
+   "rollcalls": 186,
    "speeches": 168
   },
   "current": true,
@@ -5155,8 +5155,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 39
+   "rollcalls": 186,
+   "speeches": 42
   },
   "current": true,
   "district": "岐阜",
@@ -5172,8 +5172,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 61
+   "rollcalls": 186,
+   "speeches": 65
   },
   "current": true,
   "district": "神奈川",
@@ -5189,8 +5189,8 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 151,
-   "speeches": 143
+   "rollcalls": 186,
+   "speeches": 196
   },
   "current": true,
   "district": "比例",
@@ -5206,7 +5206,7 @@
   "counts": {
    "bills": 0,
    "questions": 0,
-   "rollcalls": 120,
+   "rollcalls": 155,
    "speeches": 9
   },
   "current": true,
@@ -5240,7 +5240,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 86
+   "speeches": 102
   },
   "current": true,
   "district": "（比）北関東",
@@ -5256,7 +5256,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 59
+   "speeches": 65
   },
   "current": true,
   "district": "大阪14",
@@ -5272,7 +5272,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 26
+   "speeches": 33
   },
   "current": true,
   "district": "兵庫8",
@@ -5288,7 +5288,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 22
   },
   "current": true,
   "district": "愛知12",
@@ -5304,7 +5304,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 1050
+   "speeches": 1470
   },
   "current": true,
   "district": "鳥取2",
@@ -5320,11 +5320,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 23
+   "speeches": 38
   },
   "current": true,
   "district": "（比）近畿",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_10cea3670d",
   "kana": "あかば かずよし",
@@ -5381,10 +5381,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 20,
+   "bills": 22,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 100
+   "speeches": 125
   },
   "current": true,
   "district": "茨城5",
@@ -5400,7 +5400,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 16
   },
   "current": true,
   "district": "北海道6",
@@ -5413,10 +5413,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 27
+   "speeches": 35
   },
   "current": true,
   "district": "大阪3",
@@ -5432,7 +5432,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 17
   },
   "current": true,
   "district": "東京6",
@@ -5461,10 +5461,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 6,
+   "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 69
+   "speeches": 101
   },
   "current": true,
   "district": "兵庫2",
@@ -5480,7 +5480,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 65
+   "speeches": 87
   },
   "current": true,
   "district": "（比）東京",
@@ -5512,7 +5512,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 19
   },
   "current": true,
   "district": "（比）九州",
@@ -5528,7 +5528,7 @@
    "bills": 7,
    "questions": 4,
    "rollcalls": 0,
-   "speeches": 237
+   "speeches": 317
   },
   "current": true,
   "district": "（比）東北",
@@ -5544,7 +5544,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 18
+   "speeches": 23
   },
   "current": true,
   "district": "東京28",
@@ -5557,10 +5557,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 21,
+   "bills": 24,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 79
+   "speeches": 90
   },
   "current": true,
   "district": "（比）四国",
@@ -5589,10 +5589,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 51
+   "speeches": 67
   },
   "current": true,
   "district": "大阪10",
@@ -5605,10 +5605,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 42
+   "speeches": 50
   },
   "current": true,
   "district": "（比）近畿",
@@ -5624,11 +5624,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 160
+   "speeches": 211
   },
   "current": true,
   "district": "（比）近畿",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_064d6bc841",
   "kana": "いさ しんいち",
@@ -5640,7 +5640,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 48
+   "speeches": 64
   },
   "current": true,
   "district": "（比）北関東",
@@ -5656,7 +5656,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 12
+   "speeches": 15
   },
   "current": true,
   "district": "愛知13",
@@ -5672,7 +5672,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 1
+   "speeches": 13
   },
   "current": true,
   "district": "（比）北関東",
@@ -5688,7 +5688,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 65
+   "speeches": 89
   },
   "current": true,
   "district": "（比）近畿",
@@ -5701,7 +5701,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 6
@@ -5720,7 +5720,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 12
+   "speeches": 17
   },
   "current": true,
   "district": "（比）近畿",
@@ -5784,7 +5784,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 10
+   "speeches": 16
   },
   "current": true,
   "district": "三重3",
@@ -5800,11 +5800,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 103
+   "speeches": 120
   },
   "current": true,
   "district": "京都3",
-  "group": "志士",
+  "group": "志士の会",
   "house": "shugiin",
   "id": "h_761d532f90",
   "kana": "いずみ けんた",
@@ -5813,10 +5813,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 38
+   "speeches": 49
   },
   "current": true,
   "district": "（比）近畿",
@@ -5832,7 +5832,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 23
+   "speeches": 49
   },
   "current": true,
   "district": "（比）近畿",
@@ -5848,7 +5848,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 37
+   "speeches": 161
   },
   "current": true,
   "district": "長野3",
@@ -5861,10 +5861,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 168
+   "speeches": 211
   },
   "current": true,
   "district": "（比）東京",
@@ -5880,7 +5880,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 17
+   "speeches": 27
   },
   "current": true,
   "district": "（比）東海",
@@ -5896,7 +5896,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 11
   },
   "current": true,
   "district": "（比）南関東",
@@ -5912,7 +5912,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 30
+   "speeches": 33
   },
   "current": true,
   "district": "（比）東北",
@@ -5960,7 +5960,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 41
+   "speeches": 48
   },
   "current": true,
   "district": "（比）近畿",
@@ -6005,7 +6005,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 6
@@ -6024,11 +6024,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 120
+   "speeches": 133
   },
   "current": true,
   "district": "（比）東海",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_bef5e031ac",
   "kana": "いぬかい あきよし",
@@ -6053,10 +6053,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 2,
+   "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 2
   },
   "current": true,
   "district": "東京25",
@@ -6088,7 +6088,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 362
+   "speeches": 433
   },
   "current": true,
   "district": "大阪1",
@@ -6104,7 +6104,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 153
   },
   "current": true,
   "district": "静岡2",
@@ -6120,7 +6120,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 4
+   "speeches": 9
   },
   "current": true,
   "district": "愛媛2",
@@ -6133,10 +6133,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 13
   },
   "current": true,
   "district": "埼玉5",
@@ -6152,7 +6152,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 32
+   "speeches": 90
   },
   "current": true,
   "district": "愛知14",
@@ -6165,10 +6165,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 10
+   "speeches": 21
   },
   "current": true,
   "district": "東京26",
@@ -6181,10 +6181,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 6
   },
   "current": true,
   "district": "（比）南関東",
@@ -6197,10 +6197,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 39
+   "speeches": 167
   },
   "current": true,
   "district": "佐賀1",
@@ -6216,7 +6216,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 132
+   "speeches": 139
   },
   "current": true,
   "district": "大阪13",
@@ -6248,7 +6248,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 6
   },
   "current": true,
   "district": "福島3",
@@ -6280,7 +6280,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 1382
+   "speeches": 1669
   },
   "current": true,
   "district": "滋賀2",
@@ -6309,10 +6309,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 8
   },
   "current": true,
   "district": "神奈川9",
@@ -6328,11 +6328,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 36
+   "speeches": 52
   },
   "current": true,
   "district": "（比）北海道",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_ba10ec8d65",
   "kana": "うきしま ともこ",
@@ -6344,7 +6344,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 69
+   "speeches": 108
   },
   "current": true,
   "district": "（比）東京",
@@ -6357,10 +6357,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 147
+   "speeches": 195
   },
   "current": true,
   "district": "（比）北海道",
@@ -6373,7 +6373,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 7
@@ -6389,10 +6389,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 46
+   "speeches": 54
   },
   "current": true,
   "district": "大阪5",
@@ -6408,7 +6408,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 28
+   "speeches": 42
   },
   "current": true,
   "district": "大阪15",
@@ -6421,10 +6421,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 56
+   "speeches": 65
   },
   "current": true,
   "district": "大阪8",
@@ -6469,10 +6469,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 12
   },
   "current": true,
   "district": "大分1",
@@ -6488,7 +6488,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 10
+   "speeches": 23
   },
   "current": true,
   "district": "千葉5",
@@ -6533,7 +6533,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 1,
+   "bills": 2,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 8
@@ -6568,7 +6568,7 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 207
+   "speeches": 238
   },
   "current": true,
   "district": "（比）北関東",
@@ -6584,7 +6584,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 21
   },
   "current": true,
   "district": "東京15",
@@ -6600,7 +6600,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 4
   },
   "current": true,
   "district": "埼玉9",
@@ -6616,7 +6616,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 17
   },
   "current": true,
   "district": "東京16",
@@ -6629,7 +6629,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 2
@@ -6648,11 +6648,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 115
+   "speeches": 143
   },
   "current": true,
   "district": "（比）東京",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_6dbb7e7200",
   "kana": "おおもり えりこ",
@@ -6662,13 +6662,13 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 0,
-   "questions": 5,
+   "questions": 18,
    "rollcalls": 0,
-   "speeches": 63
+   "speeches": 72
   },
   "current": true,
   "district": "福岡9",
-  "group": "志士",
+  "group": "志士の会",
   "house": "shugiin",
   "id": "h_93effd86cb",
   "kana": "おがた りんたろう",
@@ -6677,10 +6677,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 83
+   "speeches": 111
   },
   "current": true,
   "district": "（比）南関東",
@@ -6696,11 +6696,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 84
+   "speeches": 93
   },
   "current": true,
   "district": "（比）東京",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_1e39f0232d",
   "kana": "おかもと みつなり",
@@ -6709,10 +6709,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 20
   },
   "current": true,
   "district": "愛知5",
@@ -6726,13 +6726,13 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 7,
-   "questions": 3,
+   "questions": 10,
    "rollcalls": 0,
    "speeches": 42
   },
   "current": true,
   "district": "香川1",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_2ec72163a5",
   "kana": "おがわ じゅんや",
@@ -6741,10 +6741,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 27
+   "speeches": 36
   },
   "current": true,
   "district": "大阪7",
@@ -6760,7 +6760,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 24
   },
   "current": true,
   "district": "高知2",
@@ -6805,10 +6805,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 217
+   "speeches": 286
   },
   "current": true,
   "district": "（比）北陸信越",
@@ -6824,7 +6824,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 21
   },
   "current": true,
   "district": "東京21",
@@ -6838,9 +6838,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 7,
-   "questions": 1,
+   "questions": 2,
    "rollcalls": 0,
-   "speeches": 118
+   "speeches": 188
   },
   "current": true,
   "district": "（比）東京",
@@ -6856,7 +6856,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 20
+   "speeches": 23
   },
   "current": true,
   "district": "福岡2",
@@ -6885,7 +6885,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 24
@@ -6936,11 +6936,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 66
+   "speeches": 80
   },
   "current": true,
   "district": "（比）東京",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_5be55d5f17",
   "kana": "かさい こういち",
@@ -6952,7 +6952,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 10
+   "speeches": 16
   },
   "current": true,
   "district": "千葉4",
@@ -6984,7 +6984,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 68
+   "speeches": 97
   },
   "current": true,
   "district": "（比）北関東",
@@ -7013,10 +7013,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 101
+   "speeches": 126
   },
   "current": true,
   "district": "京都1",
@@ -7048,7 +7048,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 8
   },
   "current": true,
   "district": "山形3",
@@ -7061,10 +7061,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 2
+   "speeches": 3
   },
   "current": true,
   "district": "岡山3",
@@ -7077,7 +7077,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 7
@@ -7144,7 +7144,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 22
+   "speeches": 26
   },
   "current": true,
   "district": "神奈川20",
@@ -7160,7 +7160,7 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 59
+   "speeches": 89
   },
   "current": true,
   "district": "（比）東北",
@@ -7205,10 +7205,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 79
+   "speeches": 98
   },
   "current": true,
   "district": "（比）南関東",
@@ -7240,7 +7240,7 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 130
+   "speeches": 219
   },
   "current": true,
   "district": "北海道10",
@@ -7256,7 +7256,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 205
+   "speeches": 249
   },
   "current": true,
   "district": "（比）北陸信越",
@@ -7269,10 +7269,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 84
+   "speeches": 121
   },
   "current": true,
   "district": "（比）近畿",
@@ -7288,7 +7288,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 163
+   "speeches": 197
   },
   "current": true,
   "district": "（比）南関東",
@@ -7320,7 +7320,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 15
+   "speeches": 18
   },
   "current": true,
   "district": "（比）九州",
@@ -7336,11 +7336,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 107
+   "speeches": 151
   },
   "current": true,
   "district": "（比）九州",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_844a5df0db",
   "kana": "かわの よしひろ",
@@ -7352,7 +7352,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 14
+   "speeches": 27
   },
   "current": true,
   "district": "東京23",
@@ -7366,9 +7366,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 0,
-   "questions": 2,
+   "questions": 6,
    "rollcalls": 0,
-   "speeches": 61
+   "speeches": 93
   },
   "current": true,
   "district": "愛知1",
@@ -7384,7 +7384,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 50
   },
   "current": true,
   "district": "（比）東北",
@@ -7400,7 +7400,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 32
+   "speeches": 39
   },
   "current": true,
   "district": "青森2",
@@ -7416,7 +7416,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 126
+   "speeches": 180
   },
   "current": true,
   "district": "静岡7",
@@ -7448,7 +7448,7 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 48
+   "speeches": 89
   },
   "current": true,
   "district": "（比）北陸信越",
@@ -7496,7 +7496,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 18
+   "speeches": 33
   },
   "current": true,
   "district": "（比）中国",
@@ -7512,7 +7512,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 2
+   "speeches": 4
   },
   "current": true,
   "district": "京都4",
@@ -7528,7 +7528,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 201
+   "speeches": 249
   },
   "current": true,
   "district": "（比）九州",
@@ -7544,7 +7544,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 25
   },
   "current": true,
   "district": "東京20",
@@ -7560,7 +7560,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 559
+   "speeches": 627
   },
   "current": true,
   "district": "熊本1",
@@ -7592,11 +7592,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 90
+   "speeches": 119
   },
   "current": true,
   "district": "（比）九州",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_e7eb4eac12",
   "kana": "きんじょう やすくに",
@@ -7608,7 +7608,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 12
   },
   "current": true,
   "district": "神奈川19",
@@ -7640,7 +7640,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 39
+   "speeches": 46
   },
   "current": true,
   "district": "（比）南関東",
@@ -7653,10 +7653,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 23
+   "speeches": 31
   },
   "current": true,
   "district": "新潟2",
@@ -7672,11 +7672,11 @@
    "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 196
+   "speeches": 248
   },
   "current": true,
   "district": "（比）近畿",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_ba9d324469",
   "kana": "くにしげ とおる",
@@ -7704,7 +7704,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 1
   },
   "current": true,
   "district": "（比）東海",
@@ -7720,7 +7720,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 53
+   "speeches": 57
   },
   "current": true,
   "district": "福岡5",
@@ -7736,7 +7736,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 5
   },
   "current": true,
   "district": "東京27",
@@ -7749,10 +7749,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 101
+   "speeches": 105
   },
   "current": true,
   "district": "大阪16",
@@ -7768,7 +7768,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 8
   },
   "current": true,
   "district": "千葉10",
@@ -7784,7 +7784,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 680
+   "speeches": 898
   },
   "current": true,
   "district": "神奈川11",
@@ -7896,11 +7896,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 60
+   "speeches": 62
   },
   "current": true,
   "district": "（比）北関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_55b31a24d5",
   "kana": "こしみず けいいち",
@@ -7912,7 +7912,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 21
+   "speeches": 36
   },
   "current": true,
   "district": "（比）近畿",
@@ -7948,7 +7948,7 @@
   },
   "current": true,
   "district": "（比）南関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_4dce3c1125",
   "kana": "ごとう ゆういち",
@@ -7957,10 +7957,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 183
+   "speeches": 215
   },
   "current": true,
   "district": "（比）九州",
@@ -7976,7 +7976,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 14
   },
   "current": true,
   "district": "奈良1",
@@ -7992,7 +7992,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 14
+   "speeches": 77
   },
   "current": true,
   "district": "（比）南関東",
@@ -8037,10 +8037,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 36
+   "speeches": 49
   },
   "current": true,
   "district": "石川1",
@@ -8072,11 +8072,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 182
+   "speeches": 260
   },
   "current": true,
   "district": "（比）北陸信越",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_68342e9055",
   "kana": "こんどう かずや",
@@ -8085,10 +8085,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 97
+   "speeches": 141
   },
   "current": true,
   "district": "（比）九州",
@@ -8120,7 +8120,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 3
   },
   "current": true,
   "district": "（比）北関東",
@@ -8136,7 +8136,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 21
+   "speeches": 55
   },
   "current": true,
   "district": "（比）近畿",
@@ -8152,7 +8152,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 13
+   "speeches": 65
   },
   "current": true,
   "district": "千葉7",
@@ -8168,11 +8168,11 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 3
+   "speeches": 5
   },
   "current": true,
   "district": "（比）中国",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_3b5c4328a2",
   "kana": "さいとう てつお",
@@ -8184,7 +8184,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 185
+   "speeches": 198
   },
   "current": true,
   "district": "新潟3",
@@ -8229,10 +8229,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 516
+   "speeches": 637
   },
   "current": true,
   "district": "熊本3",
@@ -8248,7 +8248,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 26
   },
   "current": true,
   "district": "福島4",
@@ -8264,7 +8264,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 18
+   "speeches": 153
   },
   "current": true,
   "district": "群馬3",
@@ -8293,10 +8293,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 149
+   "speeches": 170
   },
   "current": true,
   "district": "（比）東北",
@@ -8312,11 +8312,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 76
+   "speeches": 92
   },
   "current": true,
   "district": "（比）北海道",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_b545d7a577",
   "kana": "さとう ひでみち",
@@ -8344,7 +8344,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 306
+   "speeches": 364
   },
   "current": true,
   "district": "（比）北関東",
@@ -8360,7 +8360,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 60
+   "speeches": 72
   },
   "current": true,
   "district": "愛媛1",
@@ -8376,11 +8376,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 29
   },
   "current": true,
   "district": "（比）東海",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_1ac7f1e069",
   "kana": "しげとく かずひこ",
@@ -8392,7 +8392,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 11
   },
   "current": true,
   "district": "（比）近畿",
@@ -8408,7 +8408,7 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 77
+   "speeches": 95
   },
   "current": true,
   "district": "岩手1",
@@ -8424,7 +8424,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 10
   },
   "current": true,
   "district": "埼玉8",
@@ -8456,7 +8456,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 11
   },
   "current": true,
   "district": "（比）近畿",
@@ -8472,7 +8472,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 63
+   "speeches": 86
   },
   "current": true,
   "district": "（比）中国",
@@ -8504,11 +8504,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 103
+   "speeches": 131
   },
   "current": true,
   "district": "（比）東北",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_630a3461e1",
   "kana": "しょうじ けんいち",
@@ -8520,7 +8520,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 11
   },
   "current": true,
   "district": "（比）九州",
@@ -8536,7 +8536,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 5
   },
   "current": true,
   "district": "広島4",
@@ -8552,7 +8552,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 28
+   "speeches": 38
   },
   "current": true,
   "district": "埼玉2",
@@ -8584,7 +8584,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 75
+   "speeches": 96
   },
   "current": true,
   "district": "三重4",
@@ -8597,7 +8597,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 1,
+   "bills": 2,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 0
@@ -8632,7 +8632,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 6
   },
   "current": true,
   "district": "（比）東海",
@@ -8677,10 +8677,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 692
+   "speeches": 780
   },
   "current": true,
   "district": "山形2",
@@ -8712,7 +8712,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 40
+   "speeches": 57
   },
   "current": true,
   "district": "（比）東京",
@@ -8725,10 +8725,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 119
+   "speeches": 174
   },
   "current": true,
   "district": "（比）北関東",
@@ -8744,7 +8744,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 53
+   "speeches": 72
   },
   "current": true,
   "district": "（比）東海",
@@ -8757,10 +8757,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 30
+   "speeches": 36
   },
   "current": true,
   "district": "（比）近畿",
@@ -8776,7 +8776,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 25
+   "speeches": 43
   },
   "current": true,
   "district": "（比）東海",
@@ -8792,7 +8792,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 121
+   "speeches": 350
   },
   "current": true,
   "district": "兵庫3",
@@ -8840,7 +8840,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 75
   },
   "current": true,
   "district": "（比）四国",
@@ -8888,7 +8888,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 1262
+   "speeches": 1617
   },
   "current": true,
   "district": "奈良2",
@@ -8904,7 +8904,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 19
   },
   "current": true,
   "district": "島根1",
@@ -8920,7 +8920,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 38
+   "speeches": 44
   },
   "current": true,
   "district": "東京12",
@@ -8936,7 +8936,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 16
   },
   "current": true,
   "district": "北海道3",
@@ -8949,10 +8949,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 92
+   "speeches": 114
   },
   "current": true,
   "district": "（比）東京",
@@ -8984,7 +8984,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 14
   },
   "current": true,
   "district": "北海道2",
@@ -9000,7 +9000,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 33
+   "speeches": 46
   },
   "current": true,
   "district": "島根2",
@@ -9016,7 +9016,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 102
+   "speeches": 110
   },
   "current": true,
   "district": "大阪2",
@@ -9032,7 +9032,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 325
+   "speeches": 378
   },
   "current": true,
   "district": "（比）東京",
@@ -9045,10 +9045,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 4
+   "speeches": 71
   },
   "current": true,
   "district": "（比）九州",
@@ -9080,7 +9080,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 21
+   "speeches": 206
   },
   "current": true,
   "district": "北海道12",
@@ -9096,7 +9096,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 223
+   "speeches": 235
   },
   "current": true,
   "district": "滋賀3",
@@ -9112,7 +9112,7 @@
    "bills": 7,
    "questions": 1,
    "rollcalls": 0,
-   "speeches": 127
+   "speeches": 163
   },
   "current": true,
   "district": "（比）南関東",
@@ -9125,10 +9125,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 2,
+   "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 7
   },
   "current": true,
   "district": "富山3",
@@ -9142,9 +9142,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 3,
-   "questions": 1,
+   "questions": 5,
    "rollcalls": 0,
-   "speeches": 243
+   "speeches": 316
   },
   "current": true,
   "district": "（比）近畿",
@@ -9160,7 +9160,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 63
   },
   "current": true,
   "district": "茨城1",
@@ -9189,10 +9189,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 20,
+   "bills": 22,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 194
+   "speeches": 256
   },
   "current": true,
   "district": "（比）東海",
@@ -9208,7 +9208,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 23
   },
   "current": true,
   "district": "（比）東京",
@@ -9224,7 +9224,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 27
   },
   "current": true,
   "district": "埼玉15",
@@ -9272,7 +9272,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 142
+   "speeches": 180
   },
   "current": true,
   "district": "（比）近畿",
@@ -9288,7 +9288,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 12
   },
   "current": true,
   "district": "大阪19",
@@ -9333,10 +9333,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 20,
+   "bills": 23,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 33
+   "speeches": 43
   },
   "current": true,
   "district": "香川2",
@@ -9352,7 +9352,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 25
   },
   "current": true,
   "district": "千葉9",
@@ -9366,9 +9366,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 3,
-   "questions": 0,
+   "questions": 1,
    "rollcalls": 0,
-   "speeches": 71
+   "speeches": 91
   },
   "current": true,
   "district": "（比）東京",
@@ -9381,10 +9381,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 2,
+   "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 16
   },
   "current": true,
   "district": "三重1",
@@ -9413,10 +9413,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 143
+   "speeches": 216
   },
   "current": true,
   "district": "愛知11",
@@ -9432,7 +9432,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 18
+   "speeches": 81
   },
   "current": true,
   "district": "東京2",
@@ -9448,7 +9448,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 14
+   "speeches": 24
   },
   "current": true,
   "district": "（比）東海",
@@ -9464,7 +9464,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 35
+   "speeches": 47
   },
   "current": true,
   "district": "（比）東京",
@@ -9528,11 +9528,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 57
+   "speeches": 85
   },
   "current": true,
   "district": "（比）南関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_9dfa33d4d2",
   "kana": "つのだ ひでお",
@@ -9592,7 +9592,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 240
+   "speeches": 243
   },
   "current": true,
   "district": "秋田1",
@@ -9624,7 +9624,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 39
+   "speeches": 64
   },
   "current": true,
   "district": "（比）東京",
@@ -9640,7 +9640,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 191
+   "speeches": 217
   },
   "current": true,
   "district": "（比）北関東",
@@ -9672,7 +9672,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 11
+   "speeches": 16
   },
   "current": true,
   "district": "北海道11",
@@ -9685,10 +9685,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 4
+   "speeches": 9
   },
   "current": true,
   "district": "（比）東海",
@@ -9704,11 +9704,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 114
+   "speeches": 132
   },
   "current": true,
   "district": "（比）北陸信越",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_ac39a6e3b5",
   "kana": "なかがわ ひろまさ",
@@ -9720,11 +9720,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 33
+   "speeches": 34
   },
   "current": true,
   "district": "（比）東海",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_1fdbb4637f",
   "kana": "なかがわ やすひろ",
@@ -9749,7 +9749,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 0
@@ -9784,7 +9784,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 10
+   "speeches": 20
   },
   "current": true,
   "district": "群馬1",
@@ -9800,7 +9800,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 8
+   "speeches": 10
   },
   "current": true,
   "district": "富山1",
@@ -9864,7 +9864,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 11
+   "speeches": 213
   },
   "current": true,
   "district": "大阪11",
@@ -9878,9 +9878,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 7,
-   "questions": 9,
+   "questions": 11,
    "rollcalls": 0,
-   "speeches": 388
+   "speeches": 461
   },
   "current": true,
   "district": "（比）東京",
@@ -9893,10 +9893,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 20,
+   "bills": 23,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 111
+   "speeches": 132
   },
   "current": true,
   "district": "宮崎2",
@@ -9944,7 +9944,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 4
+   "speeches": 6
   },
   "current": true,
   "district": "埼玉7",
@@ -9960,11 +9960,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 88
+   "speeches": 120
   },
   "current": true,
   "district": "（比）近畿",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_7951e87c23",
   "kana": "なかの ひろまさ",
@@ -9992,7 +9992,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 23
+   "speeches": 29
   },
   "current": true,
   "district": "茨城7",
@@ -10069,10 +10069,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 106
+   "speeches": 126
   },
   "current": true,
   "district": "（比）中国",
@@ -10088,7 +10088,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 37
+   "speeches": 45
   },
   "current": true,
   "district": "徳島1",
@@ -10101,10 +10101,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 20,
+   "bills": 22,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 117
+   "speeches": 138
   },
   "current": true,
   "district": "長崎1",
@@ -10117,10 +10117,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 110
+   "speeches": 136
   },
   "current": true,
   "district": "（比）南関東",
@@ -10136,11 +10136,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 88
+   "speeches": 108
   },
   "current": true,
   "district": "（比）東海",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_1a3750bd43",
   "kana": "にしぞの かつひで",
@@ -10149,10 +10149,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 6,
+   "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 94
+   "speeches": 112
   },
   "current": true,
   "district": "大阪6",
@@ -10168,7 +10168,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 12
+   "speeches": 16
   },
   "current": true,
   "district": "石川3",
@@ -10214,9 +10214,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 7,
-   "questions": 1,
+   "questions": 3,
    "rollcalls": 0,
-   "speeches": 225
+   "speeches": 284
   },
   "current": true,
   "district": "（比）北陸信越",
@@ -10296,7 +10296,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 187
+   "speeches": 213
   },
   "current": true,
   "district": "愛知6",
@@ -10328,11 +10328,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 138
+   "speeches": 167
   },
   "current": true,
   "district": "（比）南関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_06e901fbfd",
   "kana": "ぬまざき みつこ",
@@ -10344,7 +10344,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 12
   },
   "current": true,
   "district": "福島2",
@@ -10360,7 +10360,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 56
+   "speeches": 192
   },
   "current": true,
   "district": "愛知15",
@@ -10396,7 +10396,7 @@
   },
   "current": true,
   "district": "千葉14",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_8b37288147",
   "kana": "のだ よしひこ",
@@ -10422,9 +10422,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 7,
-   "questions": 1,
+   "questions": 2,
    "rollcalls": 0,
-   "speeches": 85
+   "speeches": 135
   },
   "current": true,
   "district": "鹿児島3",
@@ -10437,10 +10437,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 20,
+   "bills": 22,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 200
+   "speeches": 246
   },
   "current": true,
   "district": "（比）東海",
@@ -10472,7 +10472,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 38
+   "speeches": 56
   },
   "current": true,
   "district": "大阪9",
@@ -10501,10 +10501,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 1,
    "rollcalls": 0,
-   "speeches": 103
+   "speeches": 150
   },
   "current": true,
   "district": "（比）北関東",
@@ -10517,10 +10517,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 77
+   "speeches": 93
   },
   "current": true,
   "district": "愛媛3",
@@ -10536,7 +10536,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 165
+   "speeches": 201
   },
   "current": true,
   "district": "（比）南関東",
@@ -10568,7 +10568,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 1
+   "speeches": 128
   },
   "current": true,
   "district": "茨城3",
@@ -10581,10 +10581,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 15
+   "speeches": 18
   },
   "current": true,
   "district": "大阪17",
@@ -10616,11 +10616,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 95
+   "speeches": 123
   },
   "current": true,
   "district": "（比）九州",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_a510978531",
   "kana": "はまち まさかず",
@@ -10632,7 +10632,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 81
+   "speeches": 110
   },
   "current": true,
   "district": "（比）東北",
@@ -10664,11 +10664,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 103
+   "speeches": 151
   },
   "current": true,
   "district": "（比）南関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_e6b17206ba",
   "kana": "はらだ なおき",
@@ -10677,10 +10677,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 44
+   "speeches": 55
   },
   "current": true,
   "district": "（比）近畿",
@@ -10693,10 +10693,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 9
   },
   "current": true,
   "district": "（比）近畿",
@@ -10709,10 +10709,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
-   "questions": 1,
+   "bills": 21,
+   "questions": 2,
    "rollcalls": 0,
-   "speeches": 184
+   "speeches": 228
   },
   "current": true,
   "district": "愛知7",
@@ -10776,7 +10776,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 39
+   "speeches": 47
   },
   "current": true,
   "district": "（比）中国",
@@ -10792,11 +10792,11 @@
    "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 112
+   "speeches": 141
   },
   "current": true,
   "district": "（比）中国",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_32e312ebb5",
   "kana": "ひらばやし あきら",
@@ -10805,7 +10805,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 55
@@ -10821,10 +10821,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 99
+   "speeches": 135
   },
   "current": true,
   "district": "（比）南関東",
@@ -10856,11 +10856,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 80
+   "speeches": 108
   },
   "current": true,
   "district": "（比）北関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_f3e072dccb",
   "kana": "ふくしげ たかひろ",
@@ -10869,10 +10869,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 21,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 96
+   "speeches": 115
   },
   "current": true,
   "district": "（比）東海",
@@ -10920,7 +10920,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 26
   },
   "current": true,
   "district": "秋田2",
@@ -10936,7 +10936,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 248
+   "speeches": 474
   },
   "current": true,
   "district": "兵庫4",
@@ -10952,7 +10952,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 9
+   "speeches": 21
   },
   "current": true,
   "district": "（比）東海",
@@ -10965,10 +10965,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 10
+   "speeches": 15
   },
   "current": true,
   "district": "長野2",
@@ -10981,10 +10981,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 4,
+   "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 22
   },
   "current": true,
   "district": "大阪12",
@@ -11048,7 +11048,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 76
+   "speeches": 81
   },
   "current": true,
   "district": "岩手3",
@@ -11096,7 +11096,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 12
   },
   "current": true,
   "district": "（比）北陸信越",
@@ -11112,7 +11112,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 169
+   "speeches": 192
   },
   "current": true,
   "district": "（比）九州",
@@ -11128,7 +11128,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 46
+   "speeches": 54
   },
   "current": true,
   "district": "神奈川6",
@@ -11141,10 +11141,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 22,
+   "bills": 25,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 19
   },
   "current": true,
   "district": "愛知2",
@@ -11173,7 +11173,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 1,
+   "bills": 2,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 0
@@ -11192,7 +11192,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 154
+   "speeches": 229
   },
   "current": true,
   "district": "岐阜5",
@@ -11208,7 +11208,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 19
+   "speeches": 20
   },
   "current": true,
   "district": "埼玉4",
@@ -11240,7 +11240,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 24
   },
   "current": true,
   "district": "（比）東海",
@@ -11256,7 +11256,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 14
+   "speeches": 135
   },
   "current": true,
   "district": "静岡5",
@@ -11272,7 +11272,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 16
+   "speeches": 17
   },
   "current": true,
   "district": "山梨2",
@@ -11288,7 +11288,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 8
+   "speeches": 9
   },
   "current": true,
   "district": "京都5",
@@ -11304,7 +11304,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 10
   },
   "current": true,
   "district": "（比）北関東",
@@ -11320,7 +11320,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 20
+   "speeches": 106
   },
   "current": true,
   "district": "京都2",
@@ -11352,7 +11352,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 269
+   "speeches": 412
   },
   "current": true,
   "district": "（比）九州",
@@ -11368,7 +11368,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 12
+   "speeches": 16
   },
   "current": true,
   "district": "北海道9",
@@ -11413,10 +11413,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 10
   },
   "current": true,
   "district": "千葉8",
@@ -11509,10 +11509,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 5,
+   "bills": 6,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 69
+   "speeches": 76
   },
   "current": true,
   "district": "（比）近畿",
@@ -11544,7 +11544,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 11
+   "speeches": 20
   },
   "current": true,
   "district": "鹿児島2",
@@ -11560,7 +11560,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 93
+   "speeches": 107
   },
   "current": true,
   "district": "神奈川8",
@@ -11576,7 +11576,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 6
   },
   "current": true,
   "district": "埼玉13",
@@ -11592,7 +11592,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 142
+   "speeches": 206
   },
   "current": true,
   "district": "（比）東京",
@@ -11608,7 +11608,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 130
+   "speeches": 134
   },
   "current": true,
   "district": "大阪4",
@@ -11621,10 +11621,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 30
   },
   "current": true,
   "district": "（比）東北",
@@ -11672,7 +11672,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 31
+   "speeches": 40
   },
   "current": true,
   "district": "沖縄2",
@@ -11685,10 +11685,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 203
+   "speeches": 208
   },
   "current": true,
   "district": "鹿児島1",
@@ -11717,10 +11717,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 9
+   "speeches": 14
   },
   "current": true,
   "district": "北海道8",
@@ -11733,10 +11733,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
-   "questions": 1,
+   "bills": 21,
+   "questions": 2,
    "rollcalls": 0,
-   "speeches": 112
+   "speeches": 124
   },
   "current": true,
   "district": "（比）近畿",
@@ -11752,7 +11752,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 100
+   "speeches": 107
   },
   "current": true,
   "district": "（比）北関東",
@@ -11768,7 +11768,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 41
   },
   "current": true,
   "district": "岐阜3",
@@ -11784,7 +11784,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 14
   },
   "current": true,
   "district": "（比）近畿",
@@ -11813,10 +11813,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 19,
+   "bills": 22,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 143
+   "speeches": 196
   },
   "current": true,
   "district": "秋田3",
@@ -11848,7 +11848,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 23
+   "speeches": 34
   },
   "current": true,
   "district": "（比）九州",
@@ -11880,7 +11880,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 777
+   "speeches": 1058
   },
   "current": true,
   "district": "栃木5",
@@ -11896,7 +11896,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 515
+   "speeches": 689
   },
   "current": true,
   "district": "千葉11",
@@ -11909,10 +11909,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 21,
+   "bills": 24,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 248
+   "speeches": 307
   },
   "current": true,
   "district": "（比）東京",
@@ -11928,7 +11928,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 22
+   "speeches": 34
   },
   "current": true,
   "district": "宮城4",
@@ -11976,7 +11976,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 11
+   "speeches": 12
   },
   "current": true,
   "district": "兵庫1",
@@ -11992,7 +11992,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 24
+   "speeches": 38
   },
   "current": true,
   "district": "（比）九州",
@@ -12008,7 +12008,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 115
+   "speeches": 138
   },
   "current": true,
   "district": "（比）北関東",
@@ -12024,11 +12024,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 154
+   "speeches": 234
   },
   "current": true,
   "district": "（比）北海道",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_9043ec12a9",
   "kana": "やまおか たつまる",
@@ -12056,7 +12056,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 365
+   "speeches": 402
   },
   "current": true,
   "district": "徳島2",
@@ -12072,7 +12072,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 20
   },
   "current": true,
   "district": "埼玉10",
@@ -12104,11 +12104,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 147
+   "speeches": 230
   },
   "current": true,
   "district": "（比）四国",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_48a1e79b6e",
   "kana": "やまさき まさやす",
@@ -12117,10 +12117,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 6
   },
   "current": true,
   "district": "愛知16",
@@ -12136,7 +12136,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 608
+   "speeches": 821
   },
   "current": true,
   "district": "岡山2",
@@ -12152,7 +12152,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 96
+   "speeches": 121
   },
   "current": true,
   "district": "（比）南関東",
@@ -12168,7 +12168,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 34
+   "speeches": 99
   },
   "current": true,
   "district": "兵庫7",
@@ -12200,7 +12200,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 12
   },
   "current": true,
   "district": "兵庫11",
@@ -12216,11 +12216,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 163
+   "speeches": 218
   },
   "current": true,
   "district": "（比）近畿",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_90c8b710d4",
   "kana": "やまもと かなえ",
@@ -12229,10 +12229,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 3,
+   "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 11
+   "speeches": 15
   },
   "current": true,
   "district": "（比）東海",
@@ -12246,7 +12246,7 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 0,
-   "questions": 6,
+   "questions": 19,
    "rollcalls": 0,
    "speeches": 4
   },
@@ -12264,7 +12264,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 5
+   "speeches": 10
   },
   "current": true,
   "district": "広島5",
@@ -12280,7 +12280,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 22
+   "speeches": 30
   },
   "current": true,
   "district": "和歌山1",
@@ -12312,7 +12312,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 59
+   "speeches": 70
   },
   "current": true,
   "district": "（比）南関東",
@@ -12328,7 +12328,7 @@
    "bills": 3,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 132
+   "speeches": 168
   },
   "current": true,
   "district": "（比）東京",
@@ -12344,7 +12344,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 13
   },
   "current": true,
   "district": "（比）中国",
@@ -12360,11 +12360,11 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 190
+   "speeches": 258
   },
   "current": true,
   "district": "（比）九州",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_96e209a05b",
   "kana": "よしだ のぶひろ",
@@ -12389,7 +12389,7 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
    "speeches": 15
@@ -12424,11 +12424,11 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 31
+   "speeches": 39
   },
   "current": true,
   "district": "（比）南関東",
-  "group": "中道改革連合・無所属",
+  "group": "中道",
   "house": "shugiin",
   "id": "h_e402af3d9c",
   "kana": "りゅう ひろふみ",
@@ -12440,7 +12440,7 @@
    "bills": 4,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 31
+   "speeches": 52
   },
   "current": true,
   "district": "（比）北陸信越",
@@ -12456,7 +12456,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 9
+   "speeches": 26
   },
   "current": true,
   "district": "長野1",
@@ -12488,7 +12488,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 23
+   "speeches": 35
   },
   "current": true,
   "district": "愛知10",
@@ -12504,7 +12504,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 6
+   "speeches": 7
   },
   "current": true,
   "district": "新潟4",
@@ -12518,9 +12518,9 @@
   "assemblyId": "diet-shugiin",
   "counts": {
    "bills": 7,
-   "questions": 5,
+   "questions": 8,
    "rollcalls": 0,
-   "speeches": 238
+   "speeches": 289
   },
   "current": true,
   "district": "（比）南関東",
@@ -12536,7 +12536,7 @@
    "bills": 5,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 300
+   "speeches": 382
   },
   "current": true,
   "district": "（比）東北",
@@ -12552,7 +12552,7 @@
    "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 7
+   "speeches": 16
   },
   "current": true,
   "district": "北海道5",
@@ -12568,7 +12568,7 @@
    "bills": 2,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 62
+   "speeches": 92
   },
   "current": true,
   "district": "（比）東海",
@@ -12581,10 +12581,10 @@
  {
   "assemblyId": "diet-shugiin",
   "counts": {
-   "bills": 0,
+   "bills": 1,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 0
+   "speeches": 6
   },
   "current": true,
   "district": "宮城2",
@@ -12600,7 +12600,7 @@
    "bills": 0,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 39
+   "speeches": 47
   },
   "current": true,
   "district": "栃木3",
@@ -12616,7 +12616,7 @@
    "bills": 7,
    "questions": 0,
    "rollcalls": 0,
-   "speeches": 70
+   "speeches": 77
   },
   "current": true,
   "district": "宮崎1",
