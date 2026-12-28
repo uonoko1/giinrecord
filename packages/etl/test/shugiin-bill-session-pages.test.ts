@@ -66,10 +66,10 @@ describe("同じ議案の回次ごとの経過ページ: 事実が在ること�
 });
 
 describe("mergeShugiinBill: 後のページが書いていない欄は、前のページの値を消さない（#1218）", () => {
-  test("kaiji220 のページを後から重ねても、付託・結果・受理が残る", () => {
+  test("kaiji220 のページを後から重ねても、付託・受理が残り、終わった「閉会中審査」は残らない（#1284）", () => {
     const merged = mergeShugiinBill(bill(S216), bill(S220));
     assert.deepEqual(merged.referral, { shugiin: { date: "2024-12-10", committee: "政治改革に関する特別" } });
-    assert.deepEqual(merged.result, { shugiin: "閉会中審査" });
+    assert.equal(merged.result, undefined);
     assert.deepEqual(merged.received, { shugiin: "2024-12-09" });
     // **index 側（一覧の付託先）も戻る**——ここが 1,660 → 1,656 の 4 件分である。
     assert.deepEqual(toBillSummary(merged).referredCommittees, [{ house: "shugiin", committee: "政治改革に関する特別" }]);
@@ -126,7 +126,6 @@ describe("mergeShugiinBill: 後のページが書いていない欄は、前の�
     assert.ok("referral" in next, "前提: このオブジェクトは referral のキーを持つ");
     const merged = mergeShugiinBill(bill(S216), next);
     assert.deepEqual(merged.referral, { shugiin: { date: "2024-12-10", committee: "政治改革に関する特別" } });
-    assert.deepEqual(merged.result, { shugiin: "閉会中審査" });
     assert.deepEqual(merged.received, { shugiin: "2024-12-09" });
   });
 
@@ -187,6 +186,32 @@ describe("同じ回次の一覧の中でも衝突する（回次を跨がなく�
   });
 });
 
+describe("受理日と結果は院ごとに重ねる（#1284）", () => {
+  const merge = (...ids: string[]) => ids.map(bill).reduce(mergeShugiinBill);
+
+  test("217-閣法-21: 参院の受理日だけを書いた第219回のページを重ねても、衆院の最初の受理日が残る", () => {
+    assert.deepEqual(bill("1DDE412").received, { shugiin: "2025-02-14" });
+    assert.deepEqual(bill("1DE0296").received, { sangiin: "2025-11-27" });
+    const merged = merge("1DDE412", "1DE0296");
+    assert.deepEqual(merged.received, { shugiin: "2025-02-14", sangiin: "2025-11-27" });
+    assert.deepEqual(merged.result, { shugiin: "修正", sangiin: "可決", promulgated: "2025-12-12", lawNumber: "87" });
+  });
+
+  test("217-予算-1: 回付案のページを重ねても、受理日は提出時のまま、参院の結果も残る", () => {
+    assert.deepEqual(bill("1DDEE9E").received, { shugiin: "2025-03-31" });
+    const merged = merge("1DDE03E", "1DDEE9E");
+    assert.deepEqual(merged.received, { shugiin: "2025-01-24", sangiin: "2025-03-04" });
+    assert.deepEqual(merged.result, { shugiin: "同意", sangiin: "修正" });
+    // 前回出力にもう一度重ねても（日次）変わらない
+    assert.deepEqual([bill("1DDE03E"), bill("1DDEE9E")].reduce(mergeShugiinBill, merged), merged);
+  });
+
+  test("「閉会中審査」だけを落とし、先に済んだ衆院の議決は残す", () => {
+    const prev: Bill = { ...bill(S216), result: { shugiin: "可決", sangiin: "閉会中審査" } };
+    assert.deepEqual(mergeShugiinBill(prev, bill(S220)).result, { shugiin: "可決" });
+  });
+});
+
 describe("cli.ts の取り込みループが後勝ちに戻っていないこと（#1218）", () => {
   /**
    * **`mergeShugiinBill` が在っても、`cli.ts` が呼ばなければ喪失は戻る。**
@@ -242,7 +267,6 @@ describe("取り込みの順序: 新しいページが古いページに負け�
     addShugiinBillPage(bills, bill(S220));
     const got = bills.get("216-衆法-9")!;
     assert.deepEqual(got.referral, { shugiin: { date: "2024-12-10", committee: "政治改革に関する特別" } });
-    assert.deepEqual(got.result, { shugiin: "閉会中審査" });
   });
 
   test("addShugiinBillPage: 3 ページを順に重ねると、最後に書かれた付託日になる", () => {

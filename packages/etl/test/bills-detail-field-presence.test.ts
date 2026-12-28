@@ -140,11 +140,13 @@ const PRESENCE: Record<string, number> = {
   // submitterText 1939→1940。母数は 1,941 件で不動、項目の集合も同じ。
   // 増えたのは継続審議の議案が次の回次で結果・受理日・付託を得たため（#1218 / #1232 が直した後勝ちの逆向き）。
   // **このファイルの作法どおり「増えたので表を書き換えて内訳を残す」**。減った方向には合わせていない
+  // 2026-12-29（#1284）: result 1362→1281。「未了」「撤回」になった 81 件に残っていた前の回次の「閉会中審査」を落とした
+  // （81 件とも、sourceUrl のページの審議結果の欄が空であることを確認した）。received 1329→1331（215-衆法-1・2 の受理日）。
   submitterText: 1940,
   referral: 1713,
   number: 1435,
-  result: 1362,
-  received: 1329,
+  result: 1281,
+  received: 1331,
   shugiinGroupStance: 928,
   submitterNames: 540,
   kindText: 521,
