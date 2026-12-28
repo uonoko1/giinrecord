@@ -27,7 +27,7 @@ export const MEASURED = {
   "pref-29": { through: "2026-07-02", rosterAsOf: "2026-04-24", members: 40, unmatched: [] },
   "pref-31": { through: "2026-06-29", rosterAsOf: "2023-04-30", members: 35, unmatched: ["内田隆議員", "藤縄議員"] },
   "pref-32": { through: "2026-07-02", rosterAsOf: "2023-05-17", members: 35, unmatched: [] },
-  "pref-36": { through: "2026-09-11", rosterAsOf: "2026-09-20", members: 36, unmatched: ["北島 一人", "古川 広志"] },
+  "pref-36": { from: "2025-11-28", through: "2026-09-11", rosterAsOf: "2026-09-20", members: 36, unmatched: ["北島 一人", "古川 広志"] },
   "pref-39": { from: "2025-06-27", through: "2026-07-10", rosterAsOf: "2026-07-30", members: 36, unmatched: ["橋本敏男", "武石利彦", "田所裕介"] },
   "pref-41": { through: "2026-07-01", rosterAsOf: "2025-04-01", members: 37, unmatched: ["桃崎裕介", "猪村理恵子"] },
 } as const satisfies Record<string, { from?: string; through: string; rosterAsOf: string; members: number; unmatched: readonly string[] }>;
