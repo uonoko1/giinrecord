@@ -93,8 +93,8 @@ export async function load(url, ctx, next) {
 
 interface Kept { name: string; current: boolean | undefined; terms: [string, number, number | undefined][]; speeches: number[] }
 
-/** 空の `data/` から `pnpm etl <回次…>` を順に走らせ、最後の衆院議員を返す。 */
-async function etl(...runs: number[][]): Promise<Record<string, Kept>> {
+/** 空の `data/` から `pnpm etl <回次…>` を順に走らせ、最後の衆院議員と最後の実行のログを返す。 */
+async function etl(...runs: number[][]): Promise<{ members: Record<string, Kept>; log: string }> {
   const work = await mkdtemp(join(tmpdir(), "giinrecord-1643-"));
   const data = join(work, "data");
   for (const rel of ["rollcalls/index.json", "members/index.json", "assemblies/index.json", "unmatched.json"]) {
@@ -104,9 +104,10 @@ async function etl(...runs: number[][]): Promise<Record<string, Kept>> {
   await mkdir(join(data, "cabinets"));
   await copyFile(join(repo, "data/cabinets/history.json"), join(data, "cabinets/history.json"));
   const hook = await writeHook(work);
+  let log = "";
   for (const sessions of runs) {
-    await run(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/cli.ts"), ...sessions.map(String)],
-      { cwd: join(repo, "packages/etl"), timeout: 180_000, maxBuffer: 32 * 1024 * 1024 });
+    ({ stdout: log } = await run(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/cli.ts"), ...sessions.map(String)],
+      { cwd: join(repo, "packages/etl"), timeout: 180_000, maxBuffer: 32 * 1024 * 1024 }));
   }
   const read = async <T>(rel: string, fallback: T): Promise<T> => {
     try { return JSON.parse(await readFile(join(data, "members", rel), "utf8")) as T; } catch { return fallback; }
@@ -118,7 +119,7 @@ async function etl(...runs: number[][]): Promise<Record<string, Kept>> {
     const { speeches } = await read<MemberSpeeches>(`${id}/speeches.json`, { id, speeches: [] });
     out[m.name] = { name: m.name, current: m.current, terms: m.terms.map((t) => [t.group, t.sessionFrom, t.sessionTo]), speeches: speeches.map((s) => s.session) };
   }
-  return out;
+  return { members: out, log };
 }
 
 const AFTER: Record<string, Kept> = {
@@ -133,6 +134,12 @@ for (const [name, runs] of [
   ["第222回が始まった次の日も同じ", [[221], [221, 222], [221, 222]]],
 ] satisfies [string, number[][]][]) {
   test(`#1643 ${name}: 第221回の衆院の発言は、当時の名簿に居た人に紐づいたまま残る`, async () => {
-    assert.deepEqual(await etl(...runs), AFTER);
+    assert.deepEqual((await etl(...runs)).members, AFTER);
   });
 }
+
+test("#236 過去の回次だけの実行でも、最新回次の衆院の発言を取得する。名簿の無い第216回は取らない", async () => {
+  const { members, log } = await etl([221], [222], [216]);
+  assert.deepEqual(members, AFTER);
+  assert.deepEqual([...log.matchAll(/^session (\d+): \d+ shugiin speeches/gm)].map((m) => Number(m[1])), [222]);
+});

@@ -77,12 +77,15 @@ export function pastRoleDate(e: { startText: string; asOfText?: string; periodTe
 }
 
 const PAST_SOURCE = /^https:\/\/www\.kantei\.go\.jp\/jp\/rekidainaikaku\/(\d{3})\.html$/;
+/** いまの内閣の名簿。退任した人の行だけが `past` を持ち、必ず在任期間が書いてある。 */
+const CURRENT_SOURCE = /^https:\/\/www\.kantei\.go\.jp\/jp\/(\d+)\/meibo\/(?:index|fukudaijin|seimukan)\.html$/;
 
 /** 終わった内閣の行（`past` を持つ行）の不変条件。現職の行には何も言わない。`validateDataset` が使う。 */
 export function pastRoleViolations(e: CabinetRoleEntry): string[] {
   if (e.past === undefined) return [];
   const v: string[] = [];
-  if (Number(PAST_SOURCE.exec(e.sourceUrl)?.[1]) !== e.cabinet) v.push(`past cabinetRole sourceUrl must be rekidainaikaku/{代}.html of cabinet ${e.cabinet}, got ${e.sourceUrl}`);
+  const source = PAST_SOURCE.exec(e.sourceUrl) ?? (e.past.periodText ? CURRENT_SOURCE.exec(e.sourceUrl) : null);
+  if (Number(source?.[1]) !== e.cabinet) v.push(`past cabinetRole sourceUrl must be rekidainaikaku/{代}.html (or meibo/ with periodText) of cabinet ${e.cabinet}, got ${e.sourceUrl}`);
   if (e.past.cabinetName === "") v.push("past cabinetRole cabinetName must not be empty");
   // 日付は原文のどれかから出ていなければならない（作った日付を混ぜない）。
   const date = pastRoleDate({ startText: e.effectiveDateText, ...e.past });
@@ -153,7 +156,7 @@ function joinBrokenParens(items: readonly string[]): string[] {
 }
 const openParens = (s: string): number => (s.match(/[（(〔]/g)?.length ?? 0) - (s.match(/[）)〕]/g)?.length ?? 0);
 
-const isPeriod = (s: string): boolean => PERIOD.test(squash(s));
+export const isPeriod = (s: string): boolean => PERIOD.test(squash(s));
 /** 数字の全角・空白・波線の字形を寄せた、照合用の形。 */
 const squash = (s: string): string => s.normalize("NFKC").replace(/\s+/g, "").replace(/[〜～]/g, "~");
 const tidy = (s: string): string => s.replace(/[\s　]+/g, " ").trim();
