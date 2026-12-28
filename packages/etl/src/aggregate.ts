@@ -214,11 +214,12 @@ export function buildDataset(
       firstDate: c.firstDate, lastDate: c.lastDate, meetingId: c.firstMeetingId, sourceUrl: c.sourceUrl,
     });
   }
-  // 1 人 × 1 役職で 1 行。date は内閣の発足日。回次も終了日も名簿に無いので持たない（#1141 / #1152）。
+  // 1 人 × 1 役職で 1 行。date は内閣の発足日（終わった内閣は `pastRoleDate`）。回次は名簿に無いので持たない（#1141 / #1152）。
   for (const c of cabinetRoles) {
     timelineIn(c.memberId, `cabinetRole ${c.role} ("${c.nameText}")`, c.house, `名簿の院は ${c.house}`).push({
       kind: "cabinetRole", estimated: false, date: c.effectiveDate,
       section: c.kind, role: c.role, effectiveDateText: c.effectiveDateText, cabinet: c.cabinet, sourceUrl: c.sourceUrl,
+      ...(c.past ? { past: { ...c.past } } : {}),
     });
   }
   // 引き継ぎ行は再解釈せずに戻す。speech は speeches 側へ（#242）。

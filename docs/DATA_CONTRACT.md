@@ -35,6 +35,8 @@ data/
   unmatched-bills.json              議案情報の審議結果と紐づかなかった採決の一覧（人事案件・決議など。得票のみの result になる）
   unmatched-groups.json             名簿の会派略称のうち対応表（sangiin-groups.ts）に無いものの一覧（group は原文のまま公開され、運用者が対応表に追記する）
   group-mismatch.json               氏名で1人に紐づいたが、投票結果ページの会派がその議員のどの回次の名簿の会派とも一致しなかった票の一覧 {memberId, nameText, voteGroup, rosterGroup, rollCallId}（運用者が確認する）
+  cabinets/
+    history.json                    CabinetHistory   終わった内閣の役職と、名寄せの内訳（#1141。日次の ETL は読むだけ。`pnpm etl:cabinet-history` が書く）
   districts/
     by-zip.json                     Record<郵便番号7桁, { sangiin: string[]; shugiin: string[]; municipalities: string[] }>  郵便番号 → 選挙区の候補と市区町村名（Issue #111 / #120、月次）
     municipalities.json             { code, pref, city, shugiin: string[], split: boolean }[]   市区町村 → 小選挙区の候補（団体コード順）
@@ -370,6 +372,13 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
   なお `members/{id}.json` の timeline 自体は `buildDataset` が日付降順に並べ直し、`validateDataset` が「降順であること」を検査する（この並びとは別）。
 - **引き継ぎ（carried）と消失検出**: `committeeRole` は `isCarriable`（`sessions.ts`）で**引き継ぐ**。ファイルから作り直せない行なので、引き継がないと回次を絞った実行で `writeDataset` が `members/` を消した後に戻らない（#235 と同型）。
   さらに `counts` を持たない種別なので、`counts` を読む `lostTimelineEntries`（#235）は**構造的に見られない**。`sessionCounts` は timeline を直接数えるので、**`counts` を増やさずに** `lostSessionEntries`（#256）で消失を検出する（種別名 `committeeRoles`）。**`counts` に入れないことと、消失検出に載せないことは別**で、後者は穴なので塞いである。
+
+## 終わった内閣の役職（`cabinets/history.json` と timeline の `cabinetRole` 行の `past`、Issue #1141）
+- 出典は首相官邸「歴代内閣」`https://www.kantei.go.jp/jp/rekidainaikaku/{代 3 桁}.html`。`sourceUrl` はその代のページ。所属院の欄は無く、ふりがなは第96代から。副大臣・大臣政務官の名簿も第96代からで、それより前は `cabinets[].listed` が `null`（0 人ではなく、名簿が無い）。
+- **結びつける条件**は 3 つ全部: 氏名（在ればふりがなも）が一致し、その日に議員だったと衆参の公式プロフィールの当選回から言え、同じ役職がプロフィールに書かれている。候補がちょうど 1 人のときだけ `resolved`（根拠のページは `profileUrl`）。それ以外は `unresolved` に理由つきで残し、議員ページには出さない。氏名だけの一致は使わない（第57代の内閣官房副長官 鈴木 俊一 は、いまの同姓同名の議員とは別人）。
+- **`date` は就任日ではない**。`periodText`（本人の期間）、無ければ `asOfText`（名簿の「現在」の日）、それも無ければ発足日で、どれも原文に在る日付。名簿は「現在」の日の断面で、途中で交代した人も日付なしで載るため、発足日を就任日として出さない。改造や内閣の終わりの日は書かれていないので持たない。首相の在職期間は書かれているが、内閣の終わりとは一致しない（第69代は 6 月 12 日まで、次の内閣の成立は 7 月 17 日）ので使わない。
+- **内訳**: `tally.total` = `resolved` + `unresolved` + `notOnRoster`（氏名が名簿に無い）+ `outOfScope`（内閣総理大臣補佐官）+ `current`（いまの内閣。日次の名簿が覆う）。合わなければ ETL が例外で止まる。
+- 流し直すのは、内閣が代わったとき・国政選挙のあと。いまの内閣が `history.json` の最後の内閣と違うと、日次の ETL が警告を出す。
 
 ## 議案（`bills/`、Issue #72）
 - 出典は衆議院 議案情報。一覧 `https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/kaiji{審議回次}.htm` から各議案の経過ページ `…/gian/keika/{id}.htm` を辿る（どちらも Shift_JIS）。`sourceUrl` は必ず経過ページ。`house` は `"shugiin"`。

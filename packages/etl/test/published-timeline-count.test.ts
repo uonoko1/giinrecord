@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import type { Bill, LocalRollCall, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
 import { groupAt } from "../src/group-history.ts";
 import { sessionField } from "../src/aggregate.ts";
+import { readCabinetHistory } from "../src/match-past-cabinets.ts";
+import { PAST_CABINET_INDEX_URL } from "../src/sources/kantei-past-cabinets.ts";
 import { assertSameByMember } from "./same-by-member.ts";
 
 /**
@@ -293,8 +295,9 @@ const scanOnce = async () => {
    * **`meta.json` の出典**。**閣僚等名簿（#1152）が「まだ生成されていない」のか
    * 「消えた」のかを区別する唯一の観測点**である（下の cabinetRole の検査が読む）。
    */
-  const meta = await readJson<{ sources?: { kind?: string }[] }>(join(DATA, "meta.json"));
+  const meta = await readJson<{ sources?: { kind?: string; url?: string }[] }>(join(DATA, "meta.json"));
   const cabinetSourceDeclared = (meta.sources ?? []).some((x) => x.kind === "cabinet");
+  const pastCabinetDeclared = (meta.sources ?? []).some((x) => x.url === PAST_CABINET_INDEX_URL);
   /** `{ 種別: { 議員id: 件数 } }`。**0 件の議員は載せない**（「無い」と「0」を同じ形にする） */
   const byKind: Record<string, Record<string, number>> = {};
   const byKindAssembly: Record<string, Record<string, number>> = {};
@@ -320,13 +323,15 @@ const scanOnce = async () => {
     seenRows: new Set<string>(),
     dupRows: [] as string[],
   };
+  const pastCabinetRows = new Map<string, number>();
   const details = new Map<string, MemberDetail>();
   let empty = 0;
   for (const m of index) {
     const d = await readJson<MemberDetail>(join(DATA, `members/${m.id}.json`));
     details.set(m.id, d);
     const timeline = d.timeline ?? [];
-    if (timeline.length === 0) empty++;
+    // 歴代内閣の役職（#1141）は国会の記録とは別の出典なので除いて数える。混ぜると、国会の記録が丸ごと消えた議員が隠れる。
+    if (timeline.every((e) => e.kind === "cabinetRole" && e.past)) empty++;
     const seen: Record<string, Set<string>> = {};
     for (const e of timeline) {
       (byKind[e.kind] ??= {})[m.id] = ((byKind[e.kind] ?? {})[m.id] ?? 0) + 1;
@@ -344,7 +349,11 @@ const scanOnce = async () => {
       // **閣僚等の役職**（#1152）。**回次を持たないので上の `byKindAssemblySession` は
       // 全件を `(no session)` に落とす**——そこでは「どの回次が消えた」が言えないので、
       // **人数・院・区分・内閣の代を別に数える**（下の 2 本のテストが読む）。
-      if (e.kind === "cabinetRole") {
+      // 終わった内閣の役職（#1141）。下の現職の検査（代は 1 つ・出典は 3 ページ・下限）に混ぜると、現職が全滅しても緑になる。
+      if (e.kind === "cabinetRole" && e.past) {
+        const rowKey = `${m.id}|${e.past.cabinetName}|${e.section}|${e.role}|${e.past.periodText ?? ""}|${e.sourceUrl}`;
+        pastCabinetRows.set(rowKey, (pastCabinetRows.get(rowKey) ?? 0) + 1);
+      } else if (e.kind === "cabinetRole") {
         cabinet.rows++;
         cabinet.people.add(m.id);
         cabinet.byHouse[m.house ?? "(none)"] = (cabinet.byHouse[m.house ?? "(none)"] ?? 0) + 1;
@@ -359,7 +368,7 @@ const scanOnce = async () => {
       }
     }
   }
-  return { index, byKind, byKindAssembly, byKindAssemblySession, dupRowKeys, cabinet, cabinetSourceDeclared, details, empty };
+  return { index, byKind, byKindAssembly, byKindAssemblySession, dupRowKeys, cabinet, cabinetSourceDeclared, pastCabinetRows, pastCabinetDeclared, details, empty };
 };
 
 let scan: ReturnType<typeof scanOnce> | undefined;
@@ -761,6 +770,30 @@ test("#1152 cabinetRole: 行の同一性（議員id × 内閣の代 × 区分 ×
   // **人数 × 役職数の関係**: 行数は人数以上（1 人 1 役職以上）。**人数より少なければ数え落としている**
   assert.ok(cabinet.rows >= cabinet.people.size,
     `cabinetRole の行 ${cabinet.rows} が人数 ${cabinet.people.size} より少ない（1 人 1 役職以上なので在り得ない）`);
+});
+
+/**
+ * 終わった内閣の役職（#1141）。元は `data/cabinets/history.json` なので、下限ではなく「元と 1 行ずつ同じ」を要求する。
+ * 日次の ETL がまだ流れていない間（meta に出典の宣言が無い間）は、行も無いことだけを確かめる。
+ */
+test("#1141 歴代内閣の役職: data/members の行が data/cabinets/history.json と 1 行ずつ一致する", async () => {
+  const { index, pastCabinetRows, pastCabinetDeclared } = await countTimelines();
+  if (!pastCabinetDeclared) {
+    assert.equal(pastCabinetRows.size, 0, "meta.json に歴代内閣の出典が無いのに行が在る");
+    return;
+  }
+  const ids = new Set(index.map((m) => m.id));
+  const history = await readCabinetHistory(DATA);
+  const expected = new Map<string, number>();
+  for (const r of history.resolved) {
+    if (!ids.has(r.memberId)) continue;
+    for (const role of r.roles) {
+      const key = `${r.memberId}|${r.cabinetName}|${r.section}|${role}|${r.periodText ?? ""}|${r.sourceUrl}`;
+      expected.set(key, (expected.get(key) ?? 0) + 1);
+    }
+  }
+  assert.ok(expected.size > 0, "history.json に結びついた行が無い");
+  assert.deepEqual([...pastCabinetRows].sort(), [...expected].sort());
 });
 
 /**
