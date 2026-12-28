@@ -7,12 +7,7 @@ import type { ResolveResult, ResolvedMunicipality, ZipDistricts } from "./resolv
 import { SOUMU_PAGE_URL } from "./soumu-districts.ts";
 import { RENAMED_MUNICIPALITIES, TOKYO_BRANCH_OFFICES } from "./static-areas.ts";
 
-/**
- * `data/districts/`（docs/DATA_CONTRACT.md「選挙区」、Issue #111）。
- *   by-zip.json          Record<郵便番号7桁, { sangiin: string[]; shugiin: string[]; municipalities: string[] }>
- *   municipalities.json  { code, pref, city, shugiin[], split }[]（団体コード順）
- *   meta.json            DistrictsMeta（出典 URL・取得日時・基準日・件数・分割市区町村）
- */
+/** `data/districts/` の契約は docs/DATA_CONTRACT.md「選挙区」（Issue #111）。municipalities.json は団体コード順。 */
 export interface DistrictsMeta {
   fetchedAt: string;
   /** 基準日: KEN_ALL の更新日（ダウンロードページの表記）、小選挙区の区域の施行日（区割り改定法）。 */
@@ -60,16 +55,21 @@ export async function writeDistricts(dataDir: string, resolved: ResolveResult, m
 }
 
 const DISTRICT_NAME = /^[^\d\s]+\d+$/; // 名簿表記「東京4」「北海道12」
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** 不変条件。違反を全部列挙する（空なら OK）。 */
 export async function validateDistricts(dataDir: string): Promise<string[]> {
   const dir = join(dataDir, "districts");
   const v: string[] = [];
   const read = async <T>(name: string): Promise<T | undefined> => {
     let text: string;
-    try { text = await readFile(join(dir, name), "utf8"); } catch { v.push(`districts/${name} missing or not JSON`); return undefined; }
     let value: T;
-    try { value = JSON.parse(text) as T; } catch { v.push(`districts/${name} missing or not JSON`); return undefined; }
+    try {
+      text = await readFile(join(dir, name), "utf8");
+      value = JSON.parse(text) as T;
+    } catch {
+      v.push(`districts/${name} missing or not JSON`);
+      return undefined;
+    }
     // #1226: キーの並びは**テキストから**見る。`text === stableJson(JSON.parse(text))` だと
     // 両辺が同じ直列化を通るので恒真になり得るし、`JSON.parse` 自体が整数様キー（郵便番号）を
     // 数値昇順に並べ替えるので、パース後の `Object.keys` でも並びを観測できない。
@@ -82,7 +82,6 @@ export async function validateDistricts(dataDir: string): Promise<string[]> {
   const meta = await read<DistrictsMeta>("meta.json");
   if (!byZip || !municipalities || !meta) return v;
 
-  const sangiinNames = new Set<string>();
   const shugiinNames = new Set<string>();
   for (const m of municipalities) {
     if (!/^\d{5}$/.test(m.code)) v.push(`municipalities: bad code ${m.code}`);
@@ -95,19 +94,20 @@ export async function validateDistricts(dataDir: string): Promise<string[]> {
     if (!d.sangiin?.length) v.push(`by-zip: ${zip} has no sangiin district`);
     if (!d.shugiin?.length) v.push(`by-zip: ${zip} has no shugiin district`);
     if (!d.municipalities?.length) v.push(`by-zip: ${zip} has no municipalities`);
-    for (const s of d.sangiin ?? []) { if (/\d/.test(s) || !s) v.push(`by-zip: ${zip} bad sangiin name ${s}`); sangiinNames.add(s); }
+    for (const s of d.sangiin ?? []) if (/\d/.test(s) || !s) v.push(`by-zip: ${zip} bad sangiin name ${s}`);
     for (const s of d.shugiin ?? []) {
       if (!DISTRICT_NAME.test(s)) v.push(`by-zip: ${zip} bad shugiin name ${s}`);
       else if (!shugiinNames.has(s)) v.push(`by-zip: ${zip} district ${s} is not in municipalities.json`);
     }
   }
-  if (meta.counts.zips !== Object.keys(byZip).length) v.push(`meta: counts.zips ${meta.counts.zips} != ${Object.keys(byZip).length}`);
+  const zips = Object.keys(byZip).length;
+  if (meta.counts.zips !== zips) v.push(`meta: counts.zips ${meta.counts.zips} != ${zips}`);
   if (meta.counts.municipalities !== municipalities.length) v.push(`meta: counts.municipalities ${meta.counts.municipalities} != ${municipalities.length}`);
   if (meta.counts.shugiinDistricts !== shugiinNames.size) v.push(`meta: counts.shugiinDistricts ${meta.counts.shugiinDistricts} != ${shugiinNames.size}`);
   if (meta.counts.splitMunicipalities !== municipalities.filter((m) => m.split).length) v.push("meta: counts.splitMunicipalities mismatch");
   if (meta.splitMunicipalities.length !== meta.counts.splitMunicipalities) v.push("meta: splitMunicipalities list does not match count");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.asOf?.kenAll ?? "")) v.push("meta: asOf.kenAll missing");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.asOf?.shugiinDistricts ?? "")) v.push("meta: asOf.shugiinDistricts missing");
+  if (!ISO_DATE.test(meta.asOf?.kenAll ?? "")) v.push("meta: asOf.kenAll missing");
+  if (!ISO_DATE.test(meta.asOf?.shugiinDistricts ?? "")) v.push("meta: asOf.shugiinDistricts missing");
   if (!meta.fetchedAt) v.push("meta: fetchedAt missing");
   for (const s of meta.sources ?? []) if (!s.name || !/^https:\/\//.test(s.url) || !s.fetchedAt) v.push(`meta: bad source ${JSON.stringify(s)}`);
   if (!meta.sources?.length) v.push("meta: sources empty");
