@@ -924,10 +924,11 @@ test("#1137 レビュー: `${pair#*=}` / `PR_CELL=\"#$PR\"` を途中で切ら�
     assert.match(uncommented(yaml), new RegExp(must.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `\`${must}\` が切り落とされている: ${raw.trim()}`);
   }
   // 実ファイルでも確かめる（母数つき。#757）
-  const hashInRun = ["etl.yml", "local-assemblies.yml"]
+  // #1207: 県のループが scripts/ci/etl-local-each.sh に移って 1 行減ったので、同じ形を持つ districts.yml も見る（下限は変えない）
+  const hashInRun = ["etl.yml", "local-assemblies.yml", "districts.yml"]
     .flatMap((f) => uncommented(read(f)).split("\n"))
     .filter((l) => /\$\{[A-Za-z_][A-Za-z0-9_]*#/.test(l) || /PR_CELL="#/.test(l)).length;
-  assert.ok(hashInRun >= 4, `\`run:\` の中の語中 \`#\` が ${hashInRun} 行しか残っていない（実測 2026-10-04: 5 行）`);
+  assert.ok(hashInRun >= 4, `\`run:\` の中の語中 \`#\` が ${hashInRun} 行しか残っていない（実測 2026-12-28: 4 行）`);
 });
 
 test("#1137 レビュー: `secrets` の照合は大文字小文字を区別しない（`SECRETS.` が素通りしていた）", () => {
