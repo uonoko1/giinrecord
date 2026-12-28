@@ -1,7 +1,15 @@
 [
  {
+  "date": "2026-12-18",
+  "fetchedAt": "2026-12-28T17:16:29.213Z",
+  "id": "2026-11",
+  "label": "令和8年11月定例会",
+  "rollcalls": 39,
+  "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r08/7318259/"
+ },
+ {
   "date": "2026-10-07",
-  "fetchedAt": "2026-12-28T16:01:36.149Z",
+  "fetchedAt": "2026-12-28T17:16:29.213Z",
   "id": "2026-09",
   "label": "令和8年9月定例会",
   "rollcalls": 30,
@@ -9,7 +17,7 @@
  },
  {
   "date": "2026-07-03",
-  "fetchedAt": "2026-12-28T16:01:36.149Z",
+  "fetchedAt": "2026-12-28T17:16:29.213Z",
   "id": "2026-06",
   "label": "令和8年6月定例会",
   "rollcalls": 20,
@@ -17,7 +25,7 @@
  },
  {
   "date": "2026-03-11",
-  "fetchedAt": "2026-12-28T16:01:36.149Z",
+  "fetchedAt": "2026-12-28T17:16:29.213Z",
   "id": "2026-02",
   "label": "令和8年2月定例会",
   "rollcalls": 85,
@@ -25,10 +33,18 @@
  },
  {
   "date": "2025-12-19",
-  "fetchedAt": "2026-12-28T16:01:36.149Z",
+  "fetchedAt": "2026-12-28T17:16:29.213Z",
   "id": "2025-11",
   "label": "令和7年11月定例会",
   "rollcalls": 47,
   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7308466/"
+ },
+ {
+  "date": "2025-10-07",
+  "fetchedAt": "2026-12-28T17:16:29.213Z",
+  "id": "2025-09",
+  "label": "令和7年9月定例会",
+  "rollcalls": 19,
+  "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7307585/"
  }
 ]
