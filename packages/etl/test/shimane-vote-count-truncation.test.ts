@@ -167,7 +167,8 @@ test("#1055 島根: 公表された票数は、その行に並んだ ○ ● の
     }
   }
   assert.equal(rows, 329, `前提: 行が ${rows}（実測は 329）`);
-  assert.equal(rowsWithUnknown, 27, `前提: ${UNKNOWN_CELL} のセルを持つ行が ${rowsWithUnknown}（実測は 27）`);
+  // 2024-09 の議長の列に、原本が空欄のセルが 2 つある（#1273 で議長の結合セルを罫線で読むまでは 27）
+  assert.equal(rowsWithUnknown, 2, `前提: ${UNKNOWN_CELL} のセルを持つ行が ${rowsWithUnknown}（実測は 2）`);
   assert.deepEqual(mismatch, [], `公表値と ○ ● の数が食い違う行がある（${mismatch.length} 行）。`
     + "**この前提が崩れたなら、votes-pdf.ts の突き合わせ検査は本番を壊す**——測り直すこと");
 });

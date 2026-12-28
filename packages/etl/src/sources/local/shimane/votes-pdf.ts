@@ -174,12 +174,15 @@ function leftAlignedBoundary(pages: PageGeometry[], bodyTops: number[], titleCen
   return { boundary: (titleRight + right) / 2, right };
 }
 
-const LEGEND_LINE = /「(.+?)」\s*[･・.]{2,}\s*([^、。]+)/g;
+/** 除斥の説明は「…議員」で終わる本と「…議員は、採決の際に退席…」と続く本がある。続く本の「は」は意味に入れない。 */
+const LEGEND_LINE = /「(.+?)」\s*[･・.]{2,}\s*([^、。]+?)(?=は?(?:[、。]|$))/g;
 const SECTION = /^[（(](.+?)[）)]$/;
 const TITLE_LINE = /^第.+回島根県議会（.+）採決結果$/;
 const FOOTNOTE = /^※/;
+/** 表の外のページ番号「1 / 3 ページ」（2023-06）。議員の列の x に重なる。 */
+const PAGE_NUMBER = /^\d+\s*\/\s*\d+\s*ページ$/;
 const GICHO_CELL = /^議[長⾧]$/;
-const GICHO_NOTE = /議[長⾧]の職務を行う者は採決に加わりません/;
+const GICHO_NOTE = /議[長⾧](?:の職務を行う者)?は採決に加わりません/;
 
 /** ヘッダの字そのものを本文に入れないための余白。ヘッダ下端と次の字の隙間は実測 3.36〜6.86pt（#896）。 */
 const HEADER_EPS = 0.5;
@@ -215,7 +218,7 @@ const SAME_LINE = 2;
 const MAX_TITLE_OFFSET = 15;
 /** 付託委員会のずれの上限。正しい側の最大 0.30pt と壊れた側の最小 4.44pt の間（#896）。 */
 const MAX_REFERRED_OFFSET = 2;
-/** 縦書きのセル（議⾧・除斥）を 1 つにまとめる距離。1 文字ぶん（約 11.4pt）より少し大きい。 */
+/** 罫線の無い本で、縦書きのセル（議⾧・除斥）を 1 つにまとめる距離。1 文字ぶん（約 11.4pt）より少し大きい。 */
 const CELL_GAP = 13;
 
 const inX = (it: Item, [lo, hi]: readonly [number, number]): boolean => it.x >= lo && it.x < hi;
@@ -231,6 +234,28 @@ function groupLines(items: Item[]): Item[][] {
     else lines.push([it]);
   }
   return lines;
+}
+
+/**
+ * 文字を囲む上下の罫線。縦書きのラベルは結合セルなので、罫線があればどの行を覆うかがそのまま分かる。
+ * 罫線を描かない本（2025-11 以降）では undefined。
+ */
+function ruledCell(it: Item, hlines: PageGeometry["hlines"]): { lo: number; hi: number } | undefined {
+  const ys = hlines.filter((l) => l.x0 <= it.cx && it.cx <= l.x1).map((l) => l.y);
+  const lo = Math.max(...ys.filter((y) => y < it.cy));
+  const hi = Math.min(...ys.filter((y) => y > it.cy));
+  return Number.isFinite(lo) && Number.isFinite(hi) ? { lo, hi } : undefined;
+}
+
+/** 連合審査会の名前は欄に収まらず折り返される（2024-02 第1号）。「・」で始まる行と、「会」で終わっていない行の続きを前の行につなぐ。 */
+function joinWrappedCommittees(lines: string[]): string[] {
+  const out: string[] = [];
+  for (const line of lines) {
+    const last = out.at(-1);
+    if (last !== undefined && (line.startsWith("・") || !last.endsWith("会"))) out[out.length - 1] = last + line;
+    else out.push(line);
+  }
+  return out;
 }
 
 /** セルの文字の y の中心と行の中心 a のずれ（文字が無ければ 0）。 */
@@ -423,6 +448,7 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
     const body: Item[] = [];
     for (const i of page.items) {
       if (i.y >= top) continue;
+      if (PAGE_NUMBER.test(i.str.trim())) continue;
       if (FOOTNOTE.test(i.str)) { if (!notes.includes(i.str.trim())) notes.push(i.str.trim()); continue; }
       body.push(i);
     }
@@ -500,7 +526,7 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
     if (refCells) {
       for (const [a, items] of refCells) {
         refYs.set(a, items.map((i) => i.y));
-        refByRow.set(a, groupLines(items).map((l) => l.map((i) => i.str.trim()).join("")).filter((t) => t !== ""));
+        refByRow.set(a, joinWrappedCommittees(groupLines(items).map((l) => l.map((i) => i.str.trim()).join("")).filter((t) => t !== "")));
       }
     } else {
       for (const l of refLines) {
@@ -536,16 +562,23 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
       }
     }
     const markCols = [...new Set([...markByRow.values()].flatMap((m) => [...m.keys()]))].sort((a, b) => a - b);
-    const labelBlocks = new Map<number, { text: string; y0: number; y1: number }[]>();
+    /** ラベルの塊と、それが覆う y の範囲 */
+    const labelBlocks = new Map<number, { text: string; lo: number; hi: number; ruled: boolean }[]>();
     for (const [col, items] of labelByCol) {
       const sorted = [...items].sort((a, b) => b.y - a.y);
-      const blocks: Item[][] = [];
+      const blocks: { items: Item[]; cell: ReturnType<typeof ruledCell> }[] = [];
       for (const it of sorted) {
         const last = blocks.at(-1);
-        if (last && last.at(-1)!.y - it.y <= CELL_GAP) last.push(it);
-        else blocks.push([it]);
+        const cell = ruledCell(it, page.hlines);
+        const joins = last && (cell && last.cell ? cell.lo === last.cell.lo : last.items.at(-1)!.y - it.y <= CELL_GAP);
+        if (joins) last.items.push(it);
+        else blocks.push({ items: [it], cell });
       }
-      labelBlocks.set(col, blocks.map((b) => ({ text: b.map((i) => i.str).join("").replace(/\s+/g, ""), y0: b.at(-1)!.y, y1: b[0].y })));
+      labelBlocks.set(col, blocks.map(({ items: b, cell }) => ({
+        text: b.map((i) => i.str).join("").replace(/\s+/g, ""),
+        ruled: cell !== undefined,
+        ...(cell ?? { lo: b.at(-1)!.y - CELL_GAP, hi: b[0].y + CELL_GAP }),
+      })));
     }
     rowAssignments.push({
       page: pi + 1, anchors: [...anchors], markYs, markCols,
@@ -578,9 +611,9 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
         const unguard = dropForTest?.pageCol !== undefined && dropForTest.keepTiedColsForTest === true;
         if (tiedCols.has(col) && !unguard) { unknownCells++; return UNKNOWN_CELL; }
         const blocks = labelBlocks.get(col) ?? [];
-        const hit = blocks.filter((b) => b.y0 - CELL_GAP <= a && a <= b.y1 + CELL_GAP);
+        const hit = blocks.filter((b) => b.lo <= a && a <= b.hi);
         if (hit.length === 1) return hit[0].text;
-        if (hit.length === 0 && blocks.length === 1) return blocks[0].text;
+        if (hit.length === 0 && blocks.length === 1 && !blocks[0].ruled) return blocks[0].text;
         unknownCells++;
         return UNKNOWN_CELL;
       });

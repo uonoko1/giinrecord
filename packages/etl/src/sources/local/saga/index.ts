@@ -35,7 +35,7 @@ export interface SagaRun {
   sessions: LocalAssemblyMeta["sessions"];
   sources: LocalAssemblyMeta["sources"];
   /** meta.json の unreadableSources */
-  unreadableSources: { url: string; reason: string }[];
+  unreadableSources: NonNullable<LocalAssemblyMeta["unreadableSources"]>;
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; pdfUrls: string[] }[];
 }
 
@@ -79,14 +79,14 @@ async function readPdfs(
     try {
       const pdf = await parseVotePdf(await f.bytes(url));
       if (!sameSession(pdf, t)) {
-        unreadable.push({ url, reason: `PDF の表題「${pdf.headingText}」が会期「${t.sessionLabel}」と食い違う（#689 の罠 7）` });
+        unreadable.push({ url, sessionLabel: t.sessionLabel, reason: `PDF の表題「${pdf.headingText}」が会期「${t.sessionLabel}」と食い違う（#689 の罠 7）` });
         log(`  ${t.sessionLabel}: 表題が食い違う PDF（${pdf.headingText}）: ${url}`);
         continue;
       }
       pdfs.push({ pdf, pdfUrl: url });
     } catch (e) {
       const reason = e instanceof Error ? e.message : String(e);
-      unreadable.push({ url, reason });
+      unreadable.push({ url, sessionLabel: t.sessionLabel, reason });
       log(`  ${t.sessionLabel}: 読めない PDF（${reason}）: ${url}`);
     }
   }
