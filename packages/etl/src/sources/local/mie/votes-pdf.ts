@@ -290,7 +290,11 @@ function buildGrid(page: PageGeometry, legendBottom: number, pageNo: number): Gr
 /* ---------- members ---------- */
 
 /**
- * 縦書きの見出しを、列を右から左へ、各列を上から下へ読む（#901）。
+ * 見出しを読む。全部の文字が同じ高さに並ぶなら横書きなので左から右へ、そうでなければ縦書きなので
+ * 列を右から左へ、各列を上から下へ読む（#901）。
+ *
+ * 横書きは、グリフに割って読み直した本にだけ 1 文字ずつ現れる（`001277412.pdf` は会派見出し 4 つが
+ * 1 つの showText に入っている）。縦書きとして読むと `新政みえ` が `えみ政新` になる（#1535）。
  *
  * 長い会派名は 2 列に折り返す。y を先に見て並べると左右の列が 1 文字ずつ混ざり、
  * `草の根運動いが` が `運草動のい根が` になっていた。x を文字高さの半分の幅でクラスタに分け、
@@ -299,6 +303,8 @@ function buildGrid(page: PageGeometry, legendBottom: number, pageNo: number): Gr
 export function readVerticalHeading(chars: readonly Item[]): string {
   if (chars.length === 0) return "";
   const w = Math.max(...chars.map((c) => c.h), 1) / 2;
+  const ys = chars.map((c) => c.y);
+  if (Math.max(...ys) - Math.min(...ys) < w) return squash([...chars].sort((a, b) => a.x - b.x).map((c) => c.str).join(""));
   const xs = cluster(chars.map((c) => c.x), w).sort((a, b) => b - a);
   let out = "";
   for (const cx of xs) {
