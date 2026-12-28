@@ -212,14 +212,33 @@ function referredCommittees(b: Bill): BillReferredCommittee[] {
  * 216-衆法-9 / 12 / 13 / 22 と一致した（referredCommittees 1,660 → 1,656）。kaiji220 に載った残り 7 件は付託が記録されていて消えておらず、
  * 特別委員会か・閉会中審査かは関係なく、最新ページの欄が空かどうかだけで決まっていた。
  *
- * 後のページが書いていない欄は前の値を残し、書いている欄は後のページを採る（付託日は回次ごとに更新される）。
- * 欄ごとの浅いマージにする。referral の中まで混ぜると、どのページにも無い付託の組み合わせを作る。
+ * 後のページが書いていない欄は前の値を残し、書いている欄は後のページを採る。#1284 で経過ページを並べて決めた項目ごとの理由:
+ * - 提出者・賛成者: 訂正ではなく、その回次の顔ぶれ。堤かなめは第217→218回で 5 議案から同時に消え、第217回のページには今も載る。
+ *   増える議案もある（216-衆法-9 は第218回に 1 人増）。リンク先のページと同じ、後の回次を採る。
+ * - 付託: 回次ごとに付託し直され、日付が進む。中まで混ぜると、どのページにも無い付託の組み合わせを作る。
+ * - 結果: 院ごとに後のページを採る。「閉会中審査」は次の回次に持ち越さない（settledResult）。
+ * - 受理日: 院ごとに最も早い日。後のページは空か、他院から戻った日（217-予算-1 は提出 2025-01-24、回付 2025-03-31）を書く。
  */
 export function mergeShugiinBill(previous: Bill, next: Bill): Bill {
   if (previous.id !== next.id) throw new Error(`mergeShugiinBill: 違う議案を混ぜようとした（${previous.id} と ${next.id}）`);
+  const { result: _result, received: _received, ...kept } = previous;
   const written = Object.entries(next).filter(([key, value]) => !keepsPrevious(key, value));
-  return { ...previous, ...Object.fromEntries(written) };
+  const result = compact({ ...settledResult(previous.result), ...next.result });
+  const received = compact({
+    shugiin: earlier(previous.received?.shugiin, next.received?.shugiin),
+    sangiin: earlier(previous.received?.sangiin, next.received?.sangiin),
+  });
+  return { ...kept, ...Object.fromEntries(written), ...(result ? { result } : {}), ...(received ? { received } : {}) };
 }
+
+const PENDING_RESULT = "閉会中審査";
+
+/** 次の回次のページに持ち越してよい結果。「閉会中審査」は次の回次が始まれば終わる状態なので持ち越さない。 */
+export function settledResult(result: Bill["result"]): NonNullable<Bill["result"]> {
+  return Object.fromEntries(Object.entries(result ?? {}).filter(([, text]) => text !== PENDING_RESULT));
+}
+
+const earlier = (a?: string, b?: string) => (a && b ? (a < b ? a : b) : a ?? b);
 
 /**
  * 取得したページを bills に重ね、既にその id が在ったかを返す（#1218 レビュー指摘 1）。

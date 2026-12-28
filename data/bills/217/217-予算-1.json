@@ -4,7 +4,8 @@
  "kind": "予算",
  "number": 1,
  "received": {
-  "shugiin": "2025-03-31"
+  "sangiin": "2025-03-04",
+  "shugiin": "2025-01-24"
  },
  "referral": {
   "sangiin": {
@@ -21,6 +22,7 @@
   }
  },
  "result": {
+  "sangiin": "修正",
   "shugiin": "同意"
  },
  "session": 217,

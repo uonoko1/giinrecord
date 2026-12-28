@@ -22,32 +22,20 @@ const run = promisify(execFile);
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 const GIAN = "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian";
 
-/** 経過ページの実物（216-衆法-9 の第216・217・220回）。 */
+/** 経過ページの実物（215-衆法-2 の第215・216・220回と、216-衆法-9 の第216・217・220回）。 */
 const realPage = (id: string) => iconv.decode(readFileSync(new URL(`./fixtures/shugiin-keika-${id}.htm`, import.meta.url)), "Shift_JIS");
 
-/** 215-衆法-2 の経過ページ。欄の値は公開済みの data/ に入っていた 2 ページ分（eaff0d40 と 5fb62347）で、氏名は縮めた。 */
-const page215 = (cells: Record<string, string>) =>
-  `<table>${Object.entries({ 議案種類: "衆法", 議案提出回次: "215", 議案番号: "2", 議案件名: "就労支援給付制度の導入に関する法律案", ...cells })
-    .map(([label, value]) => `<tr><td>${label}</td><td>${value}</td></tr>`).join("")}</table>`;
-
 interface Listed { session: number; number: number; keika: string; status: string; html: string }
-const bill215 = (keika: string, status: string, cells: Record<string, string>): Listed => ({ session: 215, number: 2, keika, status, html: page215(cells) });
+const bill215 = (keika: string, status: string): Listed => ({ session: 215, number: 2, keika, status, html: realPage(keika) });
 const bill216 = (keika: string, status: string): Listed => ({ session: 216, number: 9, keika, status, html: realPage(keika) });
 
 /** 審議回次 → その回次の一覧に載る議案。 */
 const LISTS: Record<number, Listed[]> = {
-  215: [bill215("1DDD7B6", "衆議院で閉会中審査", {
-    議案提出者: "階 猛君外六名", 議案提出者一覧: "階猛君; 堤かなめ君",
-    "衆議院付託年月日／衆議院付託委員会": "令和 6年11月28日 ／ 厚生労働",
-    "衆議院審議終了年月日／衆議院審議結果": "／ 閉会中審査",
-  })],
-  216: [bill216("1DDDBA6", "衆議院で閉会中審査")],
+  215: [bill215("1DDD786", "衆議院で閉会中審査")],
+  216: [bill215("1DDD7B6", "衆議院で閉会中審査"), bill216("1DDDBA6", "衆議院で閉会中審査")],
   217: [bill216("1DDDD82", "衆議院で閉会中審査")],
   220: [
-    bill215("1DE0CA6", "未了", {
-      議案提出者: "階 猛君外五名", 議案提出者一覧: "階猛君",
-      "衆議院付託年月日／衆議院付託委員会": "令和 8年 1月23日 ／ 厚生労働",
-    }),
+    bill215("1DE0CA6", "未了"),
     bill216("1DE0AEE", "未了"),
   ],
 };
@@ -154,12 +142,15 @@ test("#1284 全回次を読んだとき、後の回次のページが書いた�
   const b = bills["215-衆法-2"];
   assert.equal(b.status, "未了");
   assert.equal(b.submitterText, "階 猛君外五名");
-  assert.deepEqual(b.submitterNames, ["階猛"]);
+  assert.deepEqual(b.submitterNames, ["階猛", "山井和則", "柚木道義", "中島克仁", "井坂信彦", "早稲田ゆき"]);
+  assert.deepEqual(b.received, { shugiin: "2024-11-13" });
   assert.deepEqual(b.referral, { shugiin: { date: "2026-01-23", committee: "厚生労働" } });
+  assert.equal(b.result, undefined, "「未了」の議案に、第215回の「閉会中審査」が残っている");
   assert.equal(b.sourceUrl, `${GIAN}/keika/1DE0CA6.htm`);
   const c = bills["216-衆法-9"];
   assert.equal(c.status, "未了");
   assert.deepEqual(c.received, { shugiin: "2024-12-09" });
+  assert.equal(c.result, undefined, "「未了」の議案に、第216・217回の「閉会中審査」が残っている");
   assert.deepEqual(c.referral, { shugiin: { date: "2025-01-24", committee: "政治改革に関する特別" } });
   assert.equal(c.sourceUrl, `${GIAN}/keika/1DE0AEE.htm`);
 });
@@ -180,5 +171,5 @@ for (const [name, runs] of [
 test("#1284 指定より後の回次では、指定した回次に載り得ない議案（提出回次が後）の経過ページを取りに行かない", async () => {
   const { log } = await etl(ALL, [215]);
   const got = [...log.matchAll(/^GET .*\/(\w+)\.htm$/gm)].map((m) => m[1]);
-  assert.deepEqual(got, ["kaiji215", "1DDD7B6", "kaiji216", "kaiji217", "kaiji220", "1DE0CA6"]);
+  assert.deepEqual(got, ["kaiji215", "1DDD786", "kaiji216", "1DDD7B6", "kaiji217", "kaiji220", "1DE0CA6"]);
 });

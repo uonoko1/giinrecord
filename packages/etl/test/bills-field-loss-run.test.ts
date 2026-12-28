@@ -113,7 +113,7 @@ const LATER_PAGE: Bill = {
   number: 1,
   session: 215,
   sourceUrl: "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1E0D1AE.htm",
-  status: "衆議院で閉会中審査",
+  status: "未了",
   submitterGroups: ["立憲民主党・無所属"],
   submitterNames: ["森田俊和"],
   submitterText: "森田 俊和君外十二名",
@@ -132,7 +132,7 @@ const MEMBER: Member = {
 };
 
 /** **消える側の項目**（#1218 / #1232 で実際に落ちたもの）。**数は散文に書かず fixture から導く**（#1189）。 */
-const VANISHING_FIELDS = ["received", "referral", "result"] as const;
+const VANISHING_FIELDS = ["received", "referral"] as const;
 
 /** 前回出力（`data/`）を一時ディレクトリに作る。`meta.json` の sessions が carried / targets を決める。 */
 async function seed(dir: string): Promise<void> {
@@ -321,6 +321,8 @@ test("#1266 継続審議の議案に後の回次の空のページが重なっ�
     presentFields(bill), [...VANISHING_FIELDS],
     `個票から項目が消えた。cli.ts の addShugiinBillPage の重ね方を見る:\n${log.slice(-2000)}`,
   );
+  // 前の回次の「閉会中審査」は「未了」になったら残さない。その消え方では歯止めも鳴らない（#1284）
+  assert.equal(bill.result, undefined, "「未了」の議案に前の回次の「閉会中審査」が残っている");
   // **重ねたことをログで言っている**こと（黙って通るのと区別する。#1056）
   assert.match(log, /merged 1 additional session pages onto existing bills/, `重ねたことがログに出ていない:\n${log.slice(-2000)}`);
   // 後のページが書いている欄は後を採る（`sourceUrl` は第221回のページ）
