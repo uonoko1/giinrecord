@@ -10,7 +10,7 @@ import assembliesFixture from "../test-fixtures/assemblies/index.json";
 import sessionsFixture from "../test-fixtures/assemblies/sessions.json";
 import { billsBySession, dataset } from "../test-fixtures/dataset";
 import { CoveragePage, meta as routeMeta } from "./coverage";
-import type { LinkedRecordCounts, SangiinVoteLinkStats, ShugiinBillNameStats } from "../lib/coverage";
+import { countedSpeechSessions, type LinkedRecordCounts, type SangiinVoteLinkStats, type ShugiinBillNameStats } from "../lib/coverage";
 import { source } from "../test-fixtures/source";
 
 /** #251: 事実の記述だけを載せる。言い訳・評価にあたる語もここで塞ぐ（「残念」「限界」「不十分」など） */
@@ -501,6 +501,55 @@ describe("紐づけられなかった発言の件数（#370）", () => {
       expect(section().textContent).not.toContain("紐づけられていない発言");
       unmount();
     }
+  });
+
+  describe("どの回次を数えた件数か（#1060）", () => {
+    const giin = (session: number) => source({ name: `参議院 議員一覧（第${session}回）`, url: `https://www.sangiin.go.jp/japanese/joho1/kousei/giin/${session}/giin.htm` });
+    const gian = (session: number) => source({ name: `参議院 議案情報（第${session}回）`, url: `https://www.sangiin.go.jp/japanese/joho1/kousei/gian/${session}/gian.htm`, kind: "bill" });
+    const speechApi = source({ name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: "https://kokkai.ndl.go.jp/api/speech?sessionFrom=221", kind: "speech" });
+    const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    /** `targets` の回次を取得した実行の meta。名簿と meta.sessions は、どの実行でも全回次ぶん載る */
+    const ranWith = (targets: number[]): Dataset => ({
+      ...withLocal,
+      meta: { ...dataset.meta, sessions: range(200, 221), sources: [...range(216, 221).map(giin), speechApi, ...targets.map(gian)] },
+    });
+    const show = (data: Dataset) => {
+      const { unmount } = render(<MemoryRouter><CoveragePage data={data} unmatchedSpeeches={stats} /></MemoryRouter>);
+      const text = section().textContent ?? "";
+      unmount();
+      return text;
+    };
+
+    it("日次の取り込み: 取得した回次を院ごとに書く。名簿はあるが取得していない第216回は書かない", () => {
+      expect(show(ranWith(range(217, 221)))).toContain("参議院の第217・218・219・220・221回と衆議院の第221回の会議録を数えた件数です");
+    });
+
+    it("過去の回次の取り込み: 名簿の無い回次は会議録を取得しないので書かない", () => {
+      expect(show(ranWith(range(200, 216)))).toContain("参議院の第216回と衆議院の第221回の会議録を数えた件数です");
+    });
+
+    it("参院の会議録を 1 回次も取得していない取り込みでは、衆院だけを書く", () => {
+      expect(show(ranWith(range(200, 215)))).toContain("直近の取り込みで取得した衆議院の第221回の会議録を数えた件数です");
+    });
+
+    it("ほかの回次は 0 件ではなく数えていないと書く", () => {
+      expect(show(ranWith(range(217, 221)))).toContain("ほかの回次の発言は数えていません（0 件という意味ではありません）");
+    });
+
+    it("取得した回次が出典から読めなければ、範囲を書かずに件数だけ出す", () => {
+      const text = show(ranWith([]));
+      expect(text).toContain("301");
+      expect(text).not.toContain("会議録を数えた件数です");
+    });
+
+    it("公開中の data/ では、件数の内訳に出る回次がすべて、数えたと書く回次に入る", () => {
+      const read = (file: string) => JSON.parse(readFileSync(join(import.meta.dirname, "../../../../data", file), "utf8"));
+      const scope = countedSpeechSessions(read("meta.json"));
+      const rows: { speechId?: string; session?: number }[] = read("unmatched.json");
+      const sessionsInRows = [...new Set(rows.filter((r) => r.speechId !== undefined).map((r) => r.session))];
+      expect(scope).not.toBeNull();
+      expect(sessionsInRows.filter((s) => !scope?.some((x) => x.sessions.includes(s!)))).toEqual([]);
+    });
   });
 
   // #339 と同じ移行の形: session を持たない古い unmatched.json でも件数は出す
