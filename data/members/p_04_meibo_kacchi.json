@@ -1,8 +1,8 @@
 {
- "asOf": "2026-09-17",
+ "asOf": "2026-11-01",
  "assemblyId": "pref-04",
  "counts": {
-  "rollcalls": 584
+  "rollcalls": 612
  },
  "current": true,
  "district": "太白",
@@ -14,12 +14,432 @@
  "sourceUrl": "https://www.pref.miyagi.jp/site/kengikai/18meibo-kaiha.html",
  "terms": [
   {
-   "asOf": "2026-09-17",
+   "asOf": "2026-11-01",
    "district": "太白",
    "group": "立憲・無所属クラブ"
   }
  ],
  "timeline": [
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-1",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "私学助成の充実強化に関する意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-2",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "北方領土問題の早期解決及び北方墓参等の再開を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-3",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "米価の安定及び食料安全保障の確保等を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-4",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "公立学校の体育館等における空調設備の早期整備を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-5",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "非核三原則の堅持を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-6",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "防災庁発足を見据えた地方公共団体との連携強化及び防災体制の充実を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-意見書案-7",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "事業承継に配慮した株式評価を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-119",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "令和８年度宮城県一般会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-120",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "令和８年度宮城県工業用水道事業会計補正予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-121",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "一時保護委託者の登録等に関する基準を定める条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-122",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "事務処理の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-123",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "損失補償契約に係る回収納付金を受け取る権利の放棄に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-124",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "公共用財産管理条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-125",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "公営企業の設置等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-126",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "流域下水道の構造及び終末処理場の維持管理の基準を定める条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-127",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "工事請負契約の締結について（（仮称）高等技術専門校７号館新築工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-128",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "工事請負契約の締結について（気仙沼漁港岸壁整備工事（その２））",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-129",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "工事請負契約の締結について（一般国道286号支倉２号トンネル（仮称）工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-130",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "工事請負契約の締結について（宮城県築館高等学校第一グラウンド整備工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-131",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "工事請負変更契約の締結について（漆沢ダム法面災害復旧工事）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-132",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "認定",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-135",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "令和７年度宮城県一般会計決算及び各特別会計決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "認定",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-136",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "令和７年度宮城県公営企業会計決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-137",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "令和７年度宮城県地域整備事業会計未処分利益剰余金の処分について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "可決",
+   "rollCallId": "pref-04-401-20261014-知事提出議案-138",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "令和７年度宮城県流域下水道事業会計未処分利益剰余金の処分について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "採択",
+   "rollCallId": "pref-04-401-20261014-請願-401の1",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "政府及び国会に対し私学助成に関する意見書の提出を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-09-30",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "同意",
+   "rollCallId": "pref-04-401-20260930-知事提出議案-133",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "教育委員会委員の任命につき同意を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-09-30",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "同意",
+   "rollCallId": "pref-04-401-20260930-知事提出議案-134",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "title": "土地利用審査会委員の任命につき同意を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
   {
    "date": "2026-07-07",
    "kind": "localVote",

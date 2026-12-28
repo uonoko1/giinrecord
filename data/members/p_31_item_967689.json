@@ -2,7 +2,7 @@
  "asOf": "2023-04-30",
  "assemblyId": "pref-31",
  "counts": {
-  "rollcalls": 434
+  "rollcalls": 493
  },
  "current": true,
  "district": "鳥取市選挙区",
@@ -20,6 +20,891 @@
   }
  ],
  "timeline": [
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "決定",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "決算認定に係る指摘事項[９月定例会第７号、第８号及び第９号並びに11月定例会第21号]",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "認定",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-9月定例会第7号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和７年度鳥取県天神川流域下水道事業会計決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "認定",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-9月定例会第8号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和７年度鳥取県営企業決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "認定",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-9月定例会第9号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和７年度鳥取県営病院事業決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第10号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "財産を無償で貸し付けること（鳥取砂丘コナン空港脱炭素化推進計画関連用地）についての議決の一部変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第11号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "損害賠償に係る和解及び損害賠償の額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第12号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "損害賠償に係る和解及び損害賠償の額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第13号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "請求異議事件に係る和解について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第14号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "公の施設の指定管理者の指定（鳥取県立大山自然歴史館）について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第15号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県西部広域行政管理組合と鳥取県の間における個人情報の保護に関する法律に基づく合議制の機関に係る事務の委託に関する規約を定める協議について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第16号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県西部広域行政管理組合と鳥取県の間における情報公開条例及び議会個人情報保護条例に基づく合議制の機関に係る事務の委託に関する規約を定める協議について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第17号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "事業契約（鳥取県立美術館整備運営事業）の締結及び公の施設の指定管理者の指定（鳥取県立美術館）についての議決の一部変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第18号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "事業契約（鳥取県西部総合事務所新棟・米子市役所糀町庁舎整備等事業）の締結についての議決の一部変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第19号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "地方独立行政法人鳥取県産業技術センター中期目標の制定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第1号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和８年度鳥取県一般会計補正予算（第３号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第20号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "当せん金付証票の発売について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "認定",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第21号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和７年度決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第22号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "職員の給与に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第23号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "職員の勤務時間、休暇等に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第24号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県天神川流域下水道事業の設置等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "同意",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第25号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県教育委員会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第2号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和８年度鳥取県用品調達等集中管理事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第3号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和８年度鳥取県港湾整備事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第4号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "令和８年度鳥取県営病院事業会計補正予算（第３号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第5号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県立産業体育館の設置及び管理に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第6号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県営境港水産物地方卸売市場の設置等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第7号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "鳥取県手数料徴収条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第8号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "工事請負契約（国道１８１号（江府道路）トンネル工事（久連トンネル）（２工区）(補助改良））の締結についての議決の一部変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-知事提案-第9号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf",
+   "title": "財産を無償で貸し付けること（鳥取砂丘コナン空港運営権設定対象施設）について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第1号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "鳥取県議会議員の議員報酬、期末手当及び費用弁償に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第2号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "鳥取県議会個人情報保護条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第3号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "鳥取県歯と口腔の健康づくり推進条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第4号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "地域の発展と防災対応力の強化のために不可欠な道路整備、維持管理及びそれらに要する財源の確保を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第5号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "偏在性の小さい地方税体系の構築及び東京23区内における大学等の学生の収容定員抑制の延長を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第6号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "米価変動に対応できる経営安定対策の充実等を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "否決",
+   "rollCallId": "pref-31-2026-11-20261221-議員提案-第7号",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf",
+   "title": "衆議院比例定数削減法案の廃案を求める意見書",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "研究留保",
+   "rollCallId": "pref-31-2026-11-20261221-陳情-7年-11",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf",
+   "title": "旧姓の通称使用の法制化を求める陳情夫婦同姓制度を維持するとともに、国民が求めている「婚姻に伴う改姓後の不便さや不利益を」完全に解消することができる「旧姓の通称使用」の法制化を速やかに実現することを求める意見書を国に対し提出すること。",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "趣旨採択",
+   "rollCallId": "pref-31-2026-11-20261221-陳情-8年-20",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf",
+   "title": "私学助成に関する意見書の提出について私学助成に係る国庫補助制度をはじめとする様々な支援が一層拡充されるよう、鳥取県議会から政府及び国会に対し、意見書を提出すること。",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-31-2026-11-20261221-陳情-8年-21",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf",
+   "title": "安定的な皇位継承に向けた継続的な国会議論を求める陳情皇族数確保に関する令和８年７月の皇室典範改正及びその付帯決議を踏まえ、安定的な皇位継承と、皇位継承資格及び皇族の範囲の在り方について、皇室の歴史と伝統を尊重しつつ、日本国憲法第１条、第２条及び第",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "同意",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第10号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "鳥取県公安委員会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第1号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "令和８年度鳥取県一般会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第2号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "令和８年度鳥取県営電気事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第3号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "令和８年度鳥取県営病院事業会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第4号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "鳥取県税条例及び特定地域等の振興を促進するための県税の課税の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第5号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "鳥取県児童福祉施設に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第6号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "損害賠償に係る和解及び損害賠償の額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "継続審査",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第7号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "令和７年度鳥取県天神川流域下水道事業会計決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "継続審査",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第8号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "令和７年度鳥取県営企業決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "簡易",
+   "result": "継続審査",
+   "rollCallId": "pref-31-2026-09-20261013-知事提案-第9号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "令和７年度鳥取県営病院事業決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-議員提案-第1号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "「特殊土壌地帯災害防除及び振興臨時措置法」の期限延長に関する意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-議員提案-第2号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "ドナーミルクの利用拡大を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-議員提案-第3号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "「防災庁」発足を見据えた地方自治体との連携強化及び防災体制の抜本的強化を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "可決",
+   "rollCallId": "pref-31-2026-09-20261013-議員提案-第4号",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "自衛官への理解促進による社会的地位向上、処遇・勤務環境の改善、退職後支援の拡充を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "研究留保",
+   "rollCallId": "pref-31-2026-09-20261013-陳情-7年-11",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "旧姓の通称使用の法制化を求める陳情",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-31-2026-09-20261013-陳情-8年-15",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "『ＴＶアニメ「Ｒｅ：ゼロから始める異世界生活」４ｔｈ ｓｅａｓｏｎ』コラボレーション企画における広報物の表現及び県の対応について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-31-2026-09-20261013-陳情-8年-16",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "島根原子力発電所２号機におけるプルサーマル発電に議会として反対の意思表明を求める陳情",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-31-2026-09-20261013-陳情-8年-17",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "鳥取県議会の政務活動費に係る利息の取扱いの適正化について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-31-2026-09-20261013-陳情-8年-18",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "鳥取県議会議員等の選挙における選挙運動用自動車使用等に係る県費負担条例の改正について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-31-2026-09-20261013-陳情-8年-19",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf",
+   "title": "非核３原則の堅持を求める意見書を提出するよう求める陳情",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
   {
    "date": "2026-06-29",
    "kind": "localVote",
