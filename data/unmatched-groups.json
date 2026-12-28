@@ -1,5 +1,22 @@
 [
  {
+  "group": "立憲",
+  "memberIds": [
+   "h_b7a7966a3d",
+   "h_6149a36aa6",
+   "h_91a9197df1",
+   "h_392ecbc47c",
+   "h_45d72395e4",
+   "h_df233d889b",
+   "h_f77d9db55c",
+   "h_b177ce7a15",
+   "h_160953340c",
+   "h_6dd73a2eb2",
+   "h_828ba83d45"
+  ],
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm"
+ },
+ {
   "group": "志士",
   "memberIds": [
    "h_761d532f90",

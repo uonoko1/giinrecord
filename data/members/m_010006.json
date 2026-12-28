@@ -3464,6 +3464,62 @@
    "role": "理事",
    "session": 216,
    "sourceUrl": "https://kokkai.ndl.go.jp/txt/121614575X00120241128/0"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "防衛大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2015-06-25",
+   "effectiveDateText": "平成26年12月24日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成27年6月25日現在",
+    "cabinetName": "第3次安倍内閣"
+   },
+   "role": "兼内閣府大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "防衛大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
+  },
+  {
+   "cabinet": 96,
+   "date": "2014-10-21",
+   "effectiveDateText": "平成26年9月3日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成26年10月21日現在",
+    "cabinetName": "第2次安倍内閣 改造内閣"
+   },
+   "role": "兼内閣府大臣政務官",
+   "section": "大臣政務官",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/096.html"
   }
  ]
 }

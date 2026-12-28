@@ -1454,6 +1454,76 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "東京オリンピック競技大会・東京パラリンピック競技大会担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "女性活躍担当",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 99,
+   "date": "2021-09-01",
+   "effectiveDateText": "令和2年9月16日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "令和3年9月1日現在",
+    "cabinetName": "菅（義）内閣"
+   },
+   "role": "内閣府特命担当大臣（男女共同参画）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/099.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "環境大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
+  },
+  {
+   "cabinet": 97,
+   "date": "2016-04-01",
+   "effectiveDateText": "平成27年10月7日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "asOfText": "平成28年4月1日現在",
+    "cabinetName": "第3次安倍内閣 改造内閣"
+   },
+   "role": "内閣府特命担当大臣（原子力防災）",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/097.html"
   }
  ]
 }

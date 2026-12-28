@@ -1489,6 +1489,97 @@
    "stanceText": "多数",
    "status": "成立",
    "title": "令和八年度一般会計予算"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-10-01",
+   "effectiveDateText": "平成24年10月1日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第3次改造内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-06-04",
+   "effectiveDateText": "平成24年6月4日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第2次改造内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2012-01-13",
+   "effectiveDateText": "平成24年1月13日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣 第1次改造内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 95,
+   "date": "2011-09-02",
+   "effectiveDateText": "平成23年9月2日発足",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "野田内閣"
+   },
+   "role": "内閣総理大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/095.html"
+  },
+  {
+   "cabinet": 94,
+   "date": "2011-01-14",
+   "effectiveDateText": "平成23年1月14日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣 第2次改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
+  },
+  {
+   "cabinet": 94,
+   "date": "2010-09-17",
+   "effectiveDateText": "平成22年9月17日改造",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣 第1次改造内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
+  },
+  {
+   "cabinet": 94,
+   "date": "2010-06-08",
+   "effectiveDateText": "平成22年6月8日成立",
+   "estimated": false,
+   "kind": "cabinetRole",
+   "past": {
+    "cabinetName": "菅（直）内閣"
+   },
+   "role": "財務大臣",
+   "section": "閣僚等",
+   "sourceUrl": "https://www.kantei.go.jp/jp/rekidainaikaku/094.html"
   }
  ]
 }
