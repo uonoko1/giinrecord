@@ -2,9 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { LocalMember } from "@seiji-kiroku/shared";
-import { parseVotePdf } from "../src/sources/local/kochi/votes-pdf.ts";
+import { parseVotePdf, type VotePdf, type VotePdfRow } from "../src/sources/local/kochi/votes-pdf.ts";
 import { mapLegend, matchName, toLocalRollCalls } from "../src/sources/local/kochi/rollcalls.ts";
 import { parseRoster } from "../src/sources/local/kochi/roster.ts";
+import { parseHtmlResults } from "./kochi-html-results.ts";
 
 // 高知県議会の表決 PDF の行 → LocalRollCall（Issue #220）。
 const pdf = await parseVotePdf(readFileSync(new URL("./fixtures/kochi/0806.pdf", import.meta.url)));
@@ -117,4 +118,50 @@ test("toLocalRollCalls: 名簿に無い氏名は unmatched に候補つきで出
   const one = c.unmatched.find((u) => u.nameText === "塚地佐智");
   assert.ok(one);
   assert.ok(one.rollCallIds.length > 0);
+});
+
+/** 本物の PDF の行の欄だけを差し替える（列・凡例・票はそのまま） */
+const withRows = (rows: Partial<VotePdfRow>[]): VotePdf => ({ ...pdf, rows: rows.map((r, i) => ({ ...pdf.rows[i], ...r })) });
+const resultsOf = (p: VotePdf) => toLocalRollCalls([{ pdf: p, pdfUrl }], roster.members, session).rollCalls.map((r) => [r.result, r.resultRaw]);
+
+test("#1609 議決結果の「〃」は上の行の結果を継ぎ、原文を resultRaw に残す", () => {
+  // 種別の境（知事提出議案 → 議員提出議案）とページの境をまたいでも、上の行は PDF の並びの 1 つ上
+  assert.deepEqual(resultsOf(withRows([
+    { result: "原案可決" }, { result: "〃" }, { result: "否決" }, { result: "〃", kind: "議員提出議案" }, { result: "〃", page: 2 },
+  ])), [["原案可決", undefined], ["原案可決", "〃"], ["否決", undefined], ["否決", "〃"], ["否決", "〃"]]);
+});
+
+test("#1609 先頭の行の議決結果が「〃」なら例外（継ぐ元が無い。推測で埋めない）", () => {
+  assert.throws(() => resultsOf(withRows([{ result: "〃" }])), /議決結果が「〃」だが上の行が無い/);
+});
+
+test("#1609 上の行の結果が件名と合わない「〃」は継がない（令和6年12月の第41号・第42号の形）", () => {
+  // 県の PDF は「原案可決」の続きに書いているが、県の HTML（/docs/2024121900030/）の同じ行は「同意」
+  assert.deepEqual(resultsOf(withRows([
+    { result: "原案可決" },
+    { result: "〃", title: "高知県公安委員会の委員の任命についての同意議案" },
+    { result: "〃" },
+    { result: "同意", title: "高知県監査委員の選任についての同意議案" },
+    { result: "〃" },
+  ])), [["原案可決", undefined], ["〃", "〃"], ["原案可決", "〃"], ["同意", undefined], ["〃", "〃"]]);
+});
+
+test("#1609 継いだ結果は、県が別に出している HTML の議決結果一覧と全行で一致する（5 会期）", async () => {
+  const cases = [
+    { file: "0706.pdf", html: "decision-2025-06.html", tables: 1, label: "令和７年６月定例会" },
+    { file: "0709.pdf", html: "decision-2025-09.html", tables: 1, label: "令和７年９月定例会" },
+    { file: "0712.pdf", html: "decision-2025-12.html", tables: 2, label: "令和７年12月定例会" },
+    { file: "0802.pdf", html: "decision-2026-02.html", tables: 1, label: "令和８年２月定例会" },
+    { file: "080710.pdf", html: "decision-2026-06.html", tables: 1, label: "令和８年６月定例会" },
+  ];
+  let ditto = 0;
+  for (const c of cases) {
+    const url = (name: string) => new URL(`./fixtures/kochi/${name}`, import.meta.url);
+    let above = "";
+    const html = new Map(parseHtmlResults(readFileSync(url(c.html), "utf-8"), c.tables).map((r) => [r.number, (above = r.result === "〃" ? above : r.result)]));
+    const { rollCalls } = toLocalRollCalls([{ pdf: await parseVotePdf(readFileSync(url(c.file))), pdfUrl }], roster.members, { sessionId: "x", sessionLabel: c.label });
+    for (const rc of rollCalls) assert.equal(rc.result, html.get(rc.number), `${c.label} ${rc.number}`);
+    ditto += rollCalls.filter((rc) => rc.resultRaw === "〃").length;
+  }
+  assert.equal(ditto, 182, "「〃」を継いだ行（母数）");
 });

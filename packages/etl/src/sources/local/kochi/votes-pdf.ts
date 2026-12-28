@@ -21,7 +21,7 @@ import { legendKey } from "../glyph-variants.ts";
  * 方針（宮城・徳島・奈良・三重と同じ）: 文字の位置を推定で並べ替えない。罫線から列と行の境界を取り、
  * 各テキストの中心が入るセルにだけ置く。1 セルに 1 文字が入らなければ UNKNOWN_CELL。
  * 凡例に無い値が出たら例外（丸めない）。ページごとの議員の並びが違えば例外。
- * 「〃」（同上）は原文のまま残す（前の行の値で埋めない）。
+ * 「〃」（同上）はここでは原文のまま残す（上の行から継ぐのは rollcalls.ts）。
  */
 export const UNKNOWN_CELL = "不明";
 export const UNKNOWN_LEGEND = "抽出不能";
