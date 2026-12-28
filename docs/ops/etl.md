@@ -144,6 +144,18 @@ gh run watch                                   # 進捗
 ```
 ローカルでは `pnpm etl 221` → `git diff --stat data/` で同じものが再現できる。
 
+## 内閣が代わったとき・国政選挙のあと（#1141）
+
+終わった内閣の役職は `data/cabinets/history.json` から出す。日次の ETL はこのファイルを読むだけで、歴代のページは取りに行かない。
+内閣が代わる（改造を含む）と日次のログに `::warning::` が出るので、手元で流し直して PR にする。
+
+```
+pnpm etl:cabinet-history      # 官邸の歴代ページと、候補になった議員の公式プロフィールを読む（1 秒間隔）
+git diff --stat data/cabinets
+```
+
+代が増えたときは、先に `packages/etl/src/sources/kantei-cabinet.ts` の `CABINET` を上げる。総選挙のあとは、`packages/etl/src/sources/member-profiles.ts` の総選挙の日付の表にも 1 行足す。
+
 ## **取り込む項目を増やしたときの遡り**（#1190。**実装が正しくてもデータには出ない**）
 
 **日次 ETL が取得するのは既定回次（第217〜221回）だけで、他の回次は前回出力から引き継ぐ**（`carried`。#103）。
