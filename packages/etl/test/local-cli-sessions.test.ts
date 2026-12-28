@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -30,7 +30,7 @@ const repo = fileURLToPath(new URL("../../../", import.meta.url));
  *
  * **`node --import` のフックでモジュールを差し替える**ので、`local-cli.ts` 自身は 1 行も変えない。
  */
-async function sessionsPassedTo(target: string, extra: string[] = []): Promise<number> {
+async function runCli(target: string, extra: string[], fakeRun: string): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), "giinrecord-cli-"));
   const base = pathToFileURL(join(dir, "/")).href;
   // **`LOCAL_SOURCES` の `run` を「sessions を印字して終わる」ものに差し替えるローダ。**
@@ -43,7 +43,7 @@ async function sessionsPassedTo(target: string, extra: string[] = []): Promise<n
     '  const extra = [',
     '    "for (const k of Object.keys(LOCAL_SOURCES)) {",',
     '    "  const s = LOCAL_SOURCES[k];",',
-    '    "  LOCAL_SOURCES[k] = { assembly: s.assembly, run: async (o) => { console.log(\'SESSIONS=\' + o.sessions); process.exit(0); } };",',
+    `    ${JSON.stringify(`  LOCAL_SOURCES[k] = { assembly: s.assembly, run: ${fakeRun} };`)},`,
     '    "}",',
     '  ].join("\\n");',
     '  return { ...r, source: r.source.toString() + "\\n" + extra + "\\n" };',
@@ -60,6 +60,11 @@ async function sessionsPassedTo(target: string, extra: string[] = []): Promise<n
     ["--import", "tsx", "--import", pathToFileURL(hook).href, join(repo, "packages/etl/src/local-cli.ts"), target, ...extra],
     { cwd: join(repo, "packages/etl"), timeout: 120_000 },
   );
+  return stdout;
+}
+
+async function sessionsPassedTo(target: string, extra: string[] = []): Promise<number> {
+  const stdout = await runCli(target, extra, "async (o) => { console.log('SESSIONS=' + o.sessions); process.exit(0); }");
   const m = stdout.match(/SESSIONS=(\d+)/);
   assert.ok(m, `CLI が run を呼んでいない: ${stdout.slice(0, 300)}`);
   return Number(m[1]);
@@ -96,4 +101,20 @@ test("#901 `--sessions N` を渡したときは、既定ではなく N が使わ
   assert.equal(await sessionsPassedTo("mie", ["--sessions", "1"]), 1, "明示した 1 が勝つ");
   assert.equal(await sessionsPassedTo("mie", ["--sessions", "7"]), 7, "既定より大きい値も渡せる");
   assert.equal(await sessionsPassedTo("miyagi", ["--sessions", "3"]), 3);
+});
+
+/**
+ * `runKeepingPublished` 自身のテスト（local-published-sessions.test.ts）は関数を直に呼ぶので、CLI が呼ばなくなっても緑のまま。
+ * 1 回目は公開済みの会期を 1 つも返さず、2 回目で終わる。配線が無ければ 2 回目が来ない。
+ */
+test("#1494 CLI は公開済みの会期を data/ から読み、欠けていれば書かずに範囲を広げて取り直す", async () => {
+  const published = JSON.parse(await readFile(join(repo, "data/assemblies/pref-02/sessions.json"), "utf-8")) as unknown[];
+  assert.ok(published.length > 0, "公開済みの会期が無い（この検査が空回りする）");
+  const stdout = await runCli("aomori", [], `async (o) => {
+    globalThis.asked = [...(globalThis.asked ?? []), o.sessions];
+    if (globalThis.asked.length === 2) { console.log("ASKED=" + globalThis.asked.join(",")); process.exit(0); }
+    return { sessions: [] };
+  }`);
+  const n = defaultSessionsFor("aomori");
+  assert.match(stdout, new RegExp(`^ASKED=${n},${n + published.length}$`, "m"));
 });
