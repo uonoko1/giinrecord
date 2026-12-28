@@ -6370,6 +6370,1238 @@
   "committeeReport": "不採択",
   "counts": {
    "no": 1,
+   "yes": 34
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-請願-請願第18号",
+  "kind": "請願",
+  "number": "請願第18号",
+  "page": 4,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "不採択",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "そもそも韓国が「いわゆる従軍慰安婦」を問題にしはじめたのは、1992年1月、朝日新聞が取り上げて以降のことです。また河野談話が強制を認めたように読めるのは、韓国側が選定した元慰安婦とされる16人の女性の証言が信憑性のないものにも関わらず、日本側が「嫌だったのなら強制性があった」ことにしたからです。もし、強制連行が実際に行われていたとしたら必ず目撃証言があるはずですが、韓国では強制連行を見た、聞いたという人が一人もいないにも関わらず、その矛盾点についてはまったく触れられていません。ところが島根県議会が平成25年6月26日に採択した「日本軍「慰安婦」問題への誠実な対応を求める請願」には「日本軍「慰安婦」問題が性奴隷制の問題であり、」と河野談話から逸脱した嘘が書かれているのです。強制連行の有無が本来の論点であったものが、「性奴隷制度」という突拍子もない虚偽に飛躍しているのです。制度とすればそれは国家体制の問題となり、強制連行の有無とは別次元のイデオロギー性の強いものにすり替えた論理となり、対応を誤れば国益を毀損し、御皇室を貶め、将来の世代に禍根を残す重大な問題となります。平成25年6月26日に採択した「日本軍「慰安婦」問題への誠実な対応を求める請願」および、これを基にして作成され政府に提出された意見書の撤回もしくは無効とする決議を求めます。",
+  "voteSubject": "付託先委員会の報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-32",
+  "committeeReport": "趣旨採択",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-請願-請願第19号",
+  "kind": "請願",
+  "number": "請願第19号",
+  "page": 4,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "趣旨採択",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "安定ヨウ素剤の事前配布率を上げるために新潟方式の導入の検討を求める",
+  "voteSubject": "付託先委員会の報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第129号",
+  "kind": "議案",
+  "number": "第129号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "原案可決・認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度島根県電気事業会計の利益剰余金の処分及び決算の認定について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第146号",
+  "kind": "議案",
+  "number": "第146号",
+  "page": 1,
+  "referredCommittees": [
+   "総務委員会",
+   "防災地域建設委員会",
+   "環境厚生委員会",
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県一般会計補正予算（第７号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第147号",
+  "kind": "議案",
+  "number": "第147号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県臨港地域整備特別会計補正予算（第３号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第148号",
+  "kind": "議案",
+  "number": "第148号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県電気事業会計補正予算（第３号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第149号",
+  "kind": "議案",
+  "number": "第149号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県流域下水道事業会計補正予算（第３号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第155号",
+  "kind": "議案",
+  "number": "第155号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "刑法等の一部を改正する法律の施行に伴う関係条例の整理に関する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第156号",
+  "kind": "議案",
+  "number": "第156号",
+  "page": 2,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "島根県手数料条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第157号",
+  "kind": "議案",
+  "number": "第157号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "島根県水と緑の森づくり税条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第158号",
+  "kind": "議案",
+  "number": "第158号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "島根県核燃料税条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第159号",
+  "kind": "議案",
+  "number": "第159号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "県立学校の教育職員の給与に関する条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第160号",
+  "kind": "議案",
+  "number": "第160号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "警察に関する手数料条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第161号",
+  "kind": "議案",
+  "number": "第161号",
+  "page": 2,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "島根県救護施設、更生施設、授産施設及び宿所提供施設の設備及び運営に関する基準を定める条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第162号",
+  "kind": "議案",
+  "number": "第162号",
+  "page": 2,
+  "referredCommittees": [
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "知事の権限に属する事務の処理の特例に関する条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第163号",
+  "kind": "議案",
+  "number": "第163号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立男女共同参画センター》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第164号",
+  "kind": "議案",
+  "number": "第164号",
+  "page": 2,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立美術館》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第165号",
+  "kind": "議案",
+  "number": "第165号",
+  "page": 2,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立はつらつ体育館》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第166号",
+  "kind": "議案",
+  "number": "第166号",
+  "page": 2,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立東部総合福祉センター》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第167号",
+  "kind": "議案",
+  "number": "第167号",
+  "page": 2,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立西部総合福祉センター》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第168号",
+  "kind": "議案",
+  "number": "第168号",
+  "page": 2,
+  "referredCommittees": [
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立産業高度化支援センター》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第169号",
+  "kind": "議案",
+  "number": "第169号",
+  "page": 2,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立浜山公園》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第170号",
+  "kind": "議案",
+  "number": "第170号",
+  "page": 2,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立石見海浜公園》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第171号",
+  "kind": "議案",
+  "number": "第171号",
+  "page": 2,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立万葉公園》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第172号",
+  "kind": "議案",
+  "number": "第172号",
+  "page": 3,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立青少年の家》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第173号",
+  "kind": "議案",
+  "number": "第173号",
+  "page": 3,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "公の施設の指定管理者の指定について《島根県立古墳の丘古曽志公園》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第174号",
+  "kind": "議案",
+  "number": "第174号",
+  "page": 3,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "当せん金付証票の発売について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第175号",
+  "kind": "議案",
+  "number": "第175号",
+  "page": 3,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "隠岐広域連合規約の一部の変更について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第176号",
+  "kind": "議案",
+  "number": "第176号",
+  "page": 3,
+  "referredCommittees": [
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "権利の放棄について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第177号",
+  "kind": "議案",
+  "number": "第177号",
+  "page": 3,
+  "referredCommittees": [
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "訴えの提起について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第178号",
+  "kind": "議案",
+  "number": "第178号",
+  "page": 3,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "契約の締結について《防災行政無線ネットワーク衛星通信設備更新（端末局）工事》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第179号",
+  "kind": "議案",
+  "number": "第179号",
+  "page": 3,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "変更契約の締結について《主要地方道津和野田万川線（田二穂工区）総合交付金（改築）（仮称）田二穂トンネル工事（喜時雨）》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第180号",
+  "kind": "議案",
+  "number": "第180号",
+  "page": 3,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "変更契約の締結について《主要地方道津和野田万川線（田二穂工区）総合交付金（改築）（仮称）田二穂トンネル工事（山入）》"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-第181号",
+  "kind": "議案",
+  "number": "第181号",
+  "page": 3,
+  "referredCommittees": [
+   "総務委員会",
+   "防災地域建設委員会",
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県一般会計補正予算（第８号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-認定第１号",
+  "kind": "議案",
+  "number": "認定第１号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度決算の認定について（一般会計及び特別会計）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-認定第２号",
+  "kind": "議案",
+  "number": "認定第２号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度島根県病院事業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-認定第３号",
+  "kind": "議案",
+  "number": "認定第３号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度島根県工業用水道事業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 33
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-認定第４号",
+  "kind": "議案",
+  "number": "認定第４号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度島根県水道事業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-認定第５号",
+  "kind": "議案",
+  "number": "認定第５号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度島根県宅地造成事業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 35
+  },
+  "date": "2024-12-19",
+  "id": "pref-32-2024-11-20241219-議案-認定第６号",
+  "kind": "議案",
+  "number": "認定第６号",
+  "page": 3,
+  "referredCommittees": [
+   "決算特別委員会"
+  ],
+  "result": "認定",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和５年度島根県流域下水道事業会計決算の認定について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 34
+  },
+  "date": "2024-12-10",
+  "id": "pref-32-2024-11-20241210-議案-第182号",
+  "kind": "議案",
+  "number": "第182号",
+  "page": 3,
+  "referredCommittees": [
+   "ー"
+  ],
+  "result": "同意",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "島根県監査委員選任の同意について"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 31
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第132号",
+  "kind": "議案",
+  "number": "第132号",
+  "page": 1,
+  "referredCommittees": [
+   "総務委員会",
+   "防災地域建設委員会",
+   "環境厚生委員会",
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県一般会計補正予算（第６号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第133号",
+  "kind": "議案",
+  "number": "第133号",
+  "page": 1,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県総務事務集中処理特別会計補正予算（第１号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第134号",
+  "kind": "議案",
+  "number": "第134号",
+  "page": 1,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県立島根あさひ社会復帰促進センター診療所特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第135号",
+  "kind": "議案",
+  "number": "第135号",
+  "page": 1,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県国民健康保険特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第136号",
+  "kind": "議案",
+  "number": "第136号",
+  "page": 1,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県母子父子寡婦福祉資金特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第137号",
+  "kind": "議案",
+  "number": "第137号",
+  "page": 1,
+  "referredCommittees": [
+   "農林水産商工委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県中小企業近代化資金特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第138号",
+  "kind": "議案",
+  "number": "第138号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県臨港地域整備特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第139号",
+  "kind": "議案",
+  "number": "第139号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県営住宅特別会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第140号",
+  "kind": "議案",
+  "number": "第140号",
+  "page": 1,
+  "referredCommittees": [
+   "環境厚生委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県病院事業会計補正予算（第３号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第141号",
+  "kind": "議案",
+  "number": "第141号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県電気事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第142号",
+  "kind": "議案",
+  "number": "第142号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県工業用水道事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第143号",
+  "kind": "議案",
+  "number": "第143号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県水道事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第144号",
+  "kind": "議案",
+  "number": "第144号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県宅地造成事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第145号",
+  "kind": "議案",
+  "number": "第145号",
+  "page": 1,
+  "referredCommittees": [
+   "防災地域建設委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "令和６年度島根県流域下水道事業会計補正予算（第２号）"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第150号",
+  "kind": "議案",
+  "number": "第150号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "職員の給与に関する条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第151号",
+  "kind": "議案",
+  "number": "第151号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "県立学校の教育職員の給与に関する条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第152号",
+  "kind": "議案",
+  "number": "第152号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "市町村立学校の教職員の給与等に関する条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 31
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第153号",
+  "kind": "議案",
+  "number": "第153号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "特別職の職員に対する期末手当の支給に関する条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 0,
+   "yes": 33
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-第154号",
+  "kind": "議案",
+  "number": "第154号",
+  "page": 2,
+  "referredCommittees": [
+   "総務委員会"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "会計年度任用職員の報酬等及び費用弁償支給条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "counts": {
+   "no": 2,
+   "yes": 31
+  },
+  "date": "2024-11-25",
+  "id": "pref-32-2024-11-20241125-議案-議員提出第14号",
+  "kind": "議案",
+  "number": "議員提出第14号",
+  "page": 3,
+  "referredCommittees": [
+   "ー"
+  ],
+  "result": "原案可決",
+  "sessionId": "2024-11",
+  "sessionLabel": "令和6年11月定例会",
+  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+  "title": "議会の議員の議員報酬、費用弁償及び期末手当支給条例の一部を改正する条例"
+ },
+ {
+  "assemblyId": "pref-32",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 1,
    "yes": 33
   },
   "date": "2024-10-09",

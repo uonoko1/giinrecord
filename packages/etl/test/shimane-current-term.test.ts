@@ -9,8 +9,8 @@ import { MEASURED, publishedMeta, publishedRollCalls, publishedUnmatched } from 
 import { before, on, speakers, vices } from "./shimane-speakers.ts";
 
 /**
- * 島根は、いまの任期（2023-04 の一般選挙の後）に議員別の表決を公表した 16 会期のうち、読める 11 会期を出す（#1273）。
- * 読めない 5 会期は `unreadableSources` に残す。
+ * 島根は、いまの任期（2023-04 の一般選挙の後）に議員別の表決を公表した 16 会期のうち、読める 12 会期を出す（#1273）。
+ * 読めない 4 会期は `unreadableSources` に残す。
  */
 const fixture = (name: string): Buffer => readFileSync(new URL(`./fixtures/shimane/${name}`, import.meta.url));
 const isChair = (raw: string): boolean => /^議[長⾧]$/.test(raw);
@@ -40,6 +40,15 @@ test("#1273 2024-09: 原本が空欄のセルは、同じ列に 議長 があっ
   const pdf = await parseVotePdf(fixture("r0609_giinbetu_kekka.pdf"));
   const unknown = pdf.rows.flatMap((r) => r.cells.flatMap((c, i) => (c === "不明" ? [`${r.number} ${pdf.members[i]}`] : [])));
   assert.deepEqual(unknown, ["議員提出第12号 中島謙二", "議員提出第13号 中島謙二"]);
+});
+
+test("#1273 2024-11: 件名の途中で分かれた文字列を、件名の書き出しと取り違えない", async () => {
+  const pdf = await parseVotePdf(fixture("r0611_giinbetu_kekka.pdf"));
+  assert.deepEqual([pdf.rows.length, pdf.members.length, pdf.unknownCells], [61, 36, 0]);
+  assert.deepEqual(pdf.rows.filter((r) => !/^(第\d+号|議員提出第14号|認定第[１-６]号|請願第1[89]号)$/.test(r.number)).map((r) => r.number), []);
+  assert.deepEqual([pdf.rows[0].number, pdf.rows[0].title], ["第132号", "令和６年度島根県一般会計補正予算（第６号）"]);
+  // 文字列が分かれている行（「…津和野田万川線」の前の空白）も、件名は 1 つにつながる
+  assert.equal(pdf.rows.find((r) => r.number === "第180号")?.title, "変更契約の締結について《主要地方道津和野田万川線（田二穂工区）総合交付金（改築）（仮称）田二穂トンネル工事（山入）》");
 });
 
 /* ---------- 読めない会期の扱い ---------- */
@@ -90,10 +99,10 @@ test("#1273 runShimane: PDF の取得に失敗したら、読めない会期と�
 
 const added = publishedRollCalls("pref-32").filter((r) => r.date < MEASURED["pref-32"].from);
 
-test("#1273 本番 pref-32: 足した 4 会期は 191 採決・6,876 票。最古は令和5年6月定例会で、選挙の前に届いていない", () => {
-  const perSession = Object.fromEntries(["2023-06", "2024-02", "2024-06", "2024-09"].map((id) => [id, added.filter((r) => r.sessionId === id).length]));
-  assert.deepEqual(perSession, { "2023-06": 27, "2024-02": 93, "2024-06": 36, "2024-09": 35 });
-  assert.deepEqual([added.length, added.flatMap((r) => r.votes).length], [191, 6_876]);
+test("#1273 本番 pref-32: 足した 5 会期は 252 採決・9,072 票。最古は令和5年6月定例会で、選挙の前に届いていない", () => {
+  const perSession = Object.fromEntries(["2023-06", "2024-02", "2024-06", "2024-09", "2024-11"].map((id) => [id, added.filter((r) => r.sessionId === id).length]));
+  assert.deepEqual(perSession, { "2023-06": 27, "2024-02": 93, "2024-06": 36, "2024-09": 35, "2024-11": 61 });
+  assert.deepEqual([added.length, added.flatMap((r) => r.votes).length], [252, 9_072]);
   // いまの名簿の 35 人は全員、どの会期の表決にも出てくる。選挙をまたげば出てこない人が出る
   for (const c of publishedMeta("pref-32").sessionRosterCoverage.filter((c) => c.sessionId in perSession)) {
     assert.deepEqual([c.rosterSeen, c.rosterAbsent, c.unmatchedNames], [35, 0, 1], c.sessionId);
@@ -101,7 +110,7 @@ test("#1273 本番 pref-32: 足した 4 会期は 191 採決・6,876 票。最�
   assert.ok(added.every((r) => r.date > "2023-05-17"), "名簿の掲載日より後");
 });
 
-test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴代議長と一致する（空欄の 2 件を除く 189 件）", () => {
+test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴代議長と一致する（空欄の 2 件を除く 250 件）", () => {
   // 就任日は会期の初日。辞職の 4 行は、前の副議長と新しい議長が議長席に着く
   const expected = (r: LocalRollCall): string =>
     /^議長辞職/.test(r.title) ? before(vices, "2024-06-10") : on(speakers, r.date);
@@ -115,7 +124,7 @@ test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴�
 test("#1273 本番 pref-32: いまの名簿に居ない出川桃子の票は、誰にも寄せずに氏名のまま残す", () => {
   const votes = added.flatMap((r) => r.votes).filter((v) => v.memberId === "");
   assert.deepEqual([...new Set(votes.map((v) => v.nameText))], ["出川桃子"]);
-  assert.equal(votes.length, 191);
+  assert.equal(votes.length, 252);
   assert.deepEqual(publishedUnmatched("pref-32").map((u) => u.nameText), ["出川桃子"]);
 });
 
