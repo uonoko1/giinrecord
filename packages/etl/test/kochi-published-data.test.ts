@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { statSync } from "node:fs";
 import { join } from "node:path";
-import type { LocalAssemblyMeta, LocalMember, LocalRollCall, LocalUnmatchedName } from "@seiji-kiroku/shared";
+import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { KOCHI_HOST } from "../src/sources/local/kochi/site.ts";
+import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-39/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -51,36 +51,26 @@ import { KOCHI_HOST } from "../src/sources/local/kochi/site.ts";
  *    **これは #913（「2026-02 の x が `除` 1 セルに乗っている」）への実測の答えでもある:**
  *    **広げても錨B の母数は 1 のままである。**
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const DIR = join(DATA, "assemblies", "pref-39");
 
-const rollCalls = (): LocalRollCall[] => {
-  const out: LocalRollCall[] = [];
-  const walk = (d: string): void => {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (e.name !== "index.json" && e.name.endsWith(".json")) out.push(JSON.parse(readFileSync(p, "utf-8")) as LocalRollCall);
-    }
-  };
-  walk(join(DIR, "rollcalls"));
-  return out;
-};
+const PREF = "pref-39";
+/** 測った範囲の採決。全会期の検査は `published-invariants.test.ts` */
+const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
-const meta = (): LocalAssemblyMeta => JSON.parse(readFileSync(join(DIR, "meta.json"), "utf-8")) as LocalAssemblyMeta;
+const meta = (): LocalAssemblyMeta => measuredMeta(PREF);
 
 test("#901 本番 pref-39: 採決 221 / 7,881 セル / 5 会期、抽出不能 0.00%（#865 の 104 / 3,744 から広げた）", { skip: !hasData }, () => {
   const m = meta();
   const rcs = rollCalls();
   // **実測 2026-09-20**（`--sessions 5`。月次のワークフローは `defaultSessionsFor("kochi")` = 5 で回る）
   assert.equal(m.counts.rollcalls, 221);
-  assert.equal(m.counts.members, 36, "名簿の人数（**票に出る議員の数ではない**——下を見よ）");
+  assert.ok(rosterSizeIsPlausible(m.counts.members, 36), `名簿の人数が大きく動いた（測ったとき 36 人、今 ${m.counts.members} 人）`);
   assert.equal(m.counts.cells, 7_881);
   assert.equal(m.counts.unknownCells, 0, "**推定せず残した不明セルは 0**");
   assert.equal(m.counts.unmatchedNames, 3, "**名簿に寄らなかった氏名**（#865 の時点は 0。安全側に増えた）");
   // **meta の数が、書いた実物と一致する**（meta だけを書き換えても落ちる）
-  assert.equal(rcs.length, m.counts.rollcalls, "rollcalls/ の実ファイル数");
-  assert.equal(rcs.reduce((s, r) => s + r.votes.length, 0), m.counts.cells, "票の実数");
+  assert.equal(publishedRollCalls(PREF).length, publishedMeta(PREF).counts.rollcalls, "rollcalls/ の実ファイル数（全会期）");
+  assert.equal(publishedRollCalls(PREF).reduce((s, r) => s + r.votes.length, 0), publishedMeta(PREF).counts.cells, "票の実数（全会期）");
   // **セル数は会期ごとに違う**——**2025-12 だけ 35 人**（橋本敏男 が 2025-09 と 2025-12 のあいだに退いた）。
   // **「全行が同じセル数」を主張すると会期をまたげない**ので、**会期ごとに固定する**。
   // **1 つの会期の中で数が揺れたら落ちる**（#705 が滋賀で踏んだ「途中で 1 人静かに消える」形）。
@@ -254,12 +244,12 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
   assert.equal(votes.length, 7_881, "母数");
   // **寄らなかった 3 人**（**いずれも今の名簿 36 人に居ない、前に退いた議員**）。
   // **`candidates` が 3 人とも 0 件**——**名簿に同姓同名すら居ないので、別人に寄せる余地が無い**（#569）。
-  const unmatched = JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")) as LocalUnmatchedName[];
+  const unmatched = measuredUnmatched(PREF);
   assert.deepEqual(
     unmatched.map((u) => [u.nameText, u.group, u.rollCallIds.length, u.candidates?.length ?? 0]).sort(),
     [["武石利彦", "一燈立志の会", 117, 0], ["橋本敏男", "県民の会", 42, 0], ["田所裕介", "県民の会", 117, 0]].sort(),
   );
-  const empty = votes.filter((v) => v.memberId === "");
+  const empty = votes.filter((v) => wasUnmatched(PREF, v));
   assert.equal(empty.length, 276, "**memberId が空の票**（#865 の時点は 0。**安全側に増えた**）");
   const emptyNames = new Map<string, number>();
   for (const v of empty) emptyNames.set(`${v.nameText}|${v.group}`, (emptyNames.get(`${v.nameText}|${v.group}`) ?? 0) + 1);
@@ -268,9 +258,10 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
   const idToNames = new Map<string, Set<string>>();
   const nameToIds = new Map<string, Set<string>>();
   for (const v of votes) {
-    if (v.memberId === "") continue;
-    (idToNames.get(v.memberId) ?? idToNames.set(v.memberId, new Set()).get(v.memberId)!).add(v.nameText);
-    (nameToIds.get(v.nameText) ?? nameToIds.set(v.nameText, new Set()).get(v.nameText)!).add(v.memberId);
+    const id = personOf(PREF, v);
+    if (id === "") continue;
+    (idToNames.get(id) ?? idToNames.set(id, new Set()).get(id)!).add(v.nameText);
+    (nameToIds.get(v.nameText) ?? nameToIds.set(v.nameText, new Set()).get(v.nameText)!).add(id);
   }
   assert.equal(idToNames.size, 36, "**名簿に寄った議員**（寄らなかった 3 人は上で数えた）");
   assert.equal(nameToIds.size, 36, "寄った氏名");
@@ -282,11 +273,11 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
     [], "同じ採決に同じ議員が 2 回",
   );
   // **票の氏名（空白を除く）が、名簿の氏名（空白を除く）と完全一致する**
-  const index = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[];
-  const kochi = index.filter((m) => m.assemblyId === "pref-39");
-  assert.equal(kochi.length, 36, "名簿");
+  const kochi = publishedMembers(PREF);
+  const people = measuredPeople(PREF);
+  assert.equal(people.length, 36, "測ったときの名簿");
   const strip = (s: string) => s.replace(/[\s　]/g, "");
-  const rosterName = new Map(kochi.map((m) => [m.id, strip(m.name)]));
+  const rosterName = new Map(people.map((m) => [m.id, strip(m.name)]));
   const rosterGroup = new Map(kochi.map((m) => [m.id, m.group]));
   let matched = 0;
   for (const [id, names] of idToNames) {
@@ -294,9 +285,12 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
     matched++;
   }
   assert.equal(matched, 36, "**36 人すべてを名簿と突き合わせた**");
-  // **票 1 つ 1 つの `group` が名簿の会派と一致する**（3,744 票すべて）
-  const bad = votes.filter((v) => v.memberId !== "" && v.group !== rosterGroup.get(v.memberId));
-  assert.deepEqual(bad.map((v) => `${v.nameText}: ${v.group} ≠ ${rosterGroup.get(v.memberId)}`), [], "票の会派と名簿の会派（寄った 7,605 票）");
+  // **票の `group` が名簿の会派と一致する**（名簿は今の 1 枚なので最新の議決日で見る。会派の異動は 1 割まで）
+  const all = publishedRollCalls(PREF);
+  const last = all.map((r) => r.date).sort().at(-1);
+  const latest = all.find((r) => r.date === last)!.votes.filter((v) => v.memberId !== "");
+  const bad = latest.filter((v) => v.group !== rosterGroup.get(v.memberId));
+  assert.ok(latest.length > 0 && bad.length <= latest.length * 0.1, `票の会派と名簿の会派: ${bad.map((v) => `${v.nameText}: ${v.group} ≠ ${rosterGroup.get(v.memberId)}`).join(" / ")}`);
   // **会派ごとの票数**。**「人数 × 採決数」の形はもう書けない**——
   // **議員ごとに出る会期が違う**（**3 人は 2026-02 からの就任で 104 件、33 人は 221 件**）
   // **うえに、寄らなかった 3 人の 276 票にも会派が付いている**（PDF の原文）。
@@ -308,14 +302,11 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
   assert.equal([...voteGroups.values()].reduce((a, b) => a + b, 0), 7_881, "会派ごとの票数の合計");
   const memberGroups = new Map<string, number>();
   for (const m of kochi) memberGroups.set(m.group, (memberGroups.get(m.group) ?? 0) + 1);
-  assert.deepEqual(Object.fromEntries([...memberGroups].sort()), {
-    "一燈立志の会": 2, "公明党": 3, "県民の会": 4, "自由の風": 1, "自由民主党": 20, "日本共産党": 6,
-  });
-  assert.equal([...memberGroups.values()].reduce((a, b) => a + b, 0), 36, "会派の内訳の合計");
+  assert.ok(groupsArePlausible(kochi, ["一燈立志の会", "公明党", "県民の会", "自由の風", "自由民主党", "日本共産党"]), `会派欄が崩れている（${[...memberGroups.keys()].join(" / ")}）`);
   // **議員ごとの採決数は 2 通り**——**221（33 人）と 104（3 人）。**
   // **104 の 3 人は 2026-02 会期から出ている**（2025-09 と 2026-02 のあいだに入った。**実測**）。
   const perMember = new Map<number, string[]>();
-  for (const m of kochi) (perMember.get(m.counts?.rollcalls ?? -1) ?? perMember.set(m.counts?.rollcalls ?? -1, []).get(m.counts?.rollcalls ?? -1)!).push(m.name);
+  for (const m of people) (perMember.get(m.counts.rollcalls) ?? perMember.set(m.counts.rollcalls, []).get(m.counts.rollcalls)!).push(m.name);
   assert.deepEqual([...perMember.keys()].sort((a, b) => a - b), [104, 221], "議員ごとの採決数");
   assert.deepEqual(perMember.get(104)!.sort(), ["岡﨑 哲也", "水野 雪絵", "浜口 卓也"].sort(), "**2026-02 会期から出ている 3 人**");
   assert.equal(perMember.get(221)!.length, 33);
@@ -355,14 +346,14 @@ test("#901 本番 pref-39: sourceUrl は 7 本すべて https://gikai.pref.kochi
   // **全部の採決に件名がある。id が重複していない**
   assert.deepEqual(rcs.filter((r) => r.title === "").map((r) => r.id), [], "件名が空の採決");
   assert.equal(new Set(rcs.map((r) => r.id)).size, rcs.length, "id の重複");
-  assert.equal(m.rosterAsOf, "2026-07-30");
+  assert.ok(m.rosterAsOf >= "2026-07-30", `名簿の日付が測ったときより戻っている（${m.rosterAsOf}）`);
 });
 
 /** **名簿 36 人に kana / district / group が揃っている**（#632 の検算が効く議会）。 */
 test("#865 本番 pref-39: 36 人全員に kana・選挙区・会派がある", { skip: !hasData }, () => {
-  const index = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[];
-  const kochi = index.filter((m) => m.assemblyId === "pref-39");
-  assert.equal(kochi.length, 36, "母数");
+  const kochi = publishedMembers(PREF);
+  const people = measuredPeople(PREF);
+  assert.ok(rosterSizeIsPlausible(kochi.length, 36), `母数（${kochi.length}）`);
   assert.deepEqual(kochi.filter((m) => m.kana === "").map((m) => m.name), [], "かなの無い議員");
   assert.deepEqual(kochi.filter((m) => m.district === "").map((m) => m.name), [], "選挙区の無い議員");
   assert.deepEqual(kochi.filter((m) => m.group === "").map((m) => m.name), [], "会派の無い議員");
@@ -370,9 +361,9 @@ test("#865 本番 pref-39: 36 人全員に kana・選挙区・会派がある", 
   // 突き合わせのときだけ寄せる）。**`はた愛` のように氏名の一部がひらがなの議員も、そのまま。**
   // **名簿は姓と名の間に空白がある（`岡﨑 哲也`）が、PDF は空白が無い（`岡﨑哲也`）。**
   // **突き合わせのときだけ空白を落とす**（上の 1 対 1 のテスト）。**書き出す原文はどちらも寄せない。**
-  assert.deepEqual(kochi.filter((m) => m.name.includes("﨑")).map((m) => m.name), ["岡﨑 哲也"]);
+  assert.deepEqual(people.filter((m) => m.name.includes("﨑")).map((m) => m.name), ["岡﨑 哲也"]);
   assert.equal("﨑".codePointAt(0), 0xfa11);
-  assert.deepEqual(kochi.filter((m) => /^[ぁ-ん]/.test(m.name)).map((m) => m.name), ["はた 愛"]);
+  assert.deepEqual(people.filter((m) => /^[ぁ-ん]/.test(m.name)).map((m) => m.name), ["はた 愛"]);
   // **名簿は 36 人とも姓と名の間に空白がある**（PDF は 36 人とも無い。**どちらも寄せていない**）
   assert.deepEqual(kochi.filter((m) => !/[\s　]/.test(m.name)).map((m) => m.name), [], "空白の無い名簿の氏名");
 });

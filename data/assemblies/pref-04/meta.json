@@ -1,21 +1,32 @@
 {
  "assemblyId": "pref-04",
  "countChecked": {
-  "checked": 555,
+  "checked": 583,
   "noCounts": 0,
-  "rows": 584,
+  "rows": 612,
   "unreadableCells": 29
  },
  "counts": {
-  "cells": 33815,
+  "cells": 35383,
   "members": 56,
-  "rollcalls": 584,
+  "rollcalls": 612,
   "unknownCells": 29,
   "unmatchedNames": 5
  },
- "fetchedAt": "2026-09-20T23:59:53.330Z",
- "rosterAsOf": "2026-09-17",
+ "fetchedAt": "2026-12-28T00:11:05.355Z",
+ "rosterAsOf": "2026-11-01",
  "sessionRosterCoverage": [
+  {
+   "date": "2026-10-14",
+   "rollcalls": 28,
+   "rosterAbsent": 0,
+   "rosterSeen": 56,
+   "seatsChanged": 0,
+   "sessionId": "401",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 1568
+  },
   {
    "date": "2026-07-07",
    "rollcalls": 23,
@@ -140,6 +151,14 @@
  ],
  "sessions": [
   {
+   "pdfUrl": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf",
+   "rollcalls": 28,
+   "sessionId": "401",
+   "sessionLabel": "令和8年9月定例会（第401回）",
+   "sourceUrl": "https://www.pref.miyagi.jp/site/kengikai/hyoketu081014.html",
+   "unknownCells": 0
+  },
+  {
    "pdfUrl": "https://www.pref.miyagi.jp/documents/65634/hyoketu080707.pdf",
    "rollcalls": 23,
    "sessionId": "400",
@@ -230,77 +249,82 @@
  ],
  "sources": [
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 議員名簿（会派別）",
    "url": "https://www.pref.miyagi.jp/site/kengikai/18meibo-kaiha.html"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 議員名簿（選挙区別）",
    "url": "https://www.pref.miyagi.jp/site/kengikai/18meibo-kubetu.html"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 議員名簿（五十音順）",
    "url": "https://www.pref.miyagi.jp/site/kengikai/18meibo-gojuuon.html"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 過去の本会議情報",
    "url": "https://www.pref.miyagi.jp/site/kengikai/kakohonkaigi.html"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
+   "name": "宮城県議会 各議員の表決状況（令和8年9月定例会（第401回））",
+   "url": "https://www.pref.miyagi.jp/documents/67009/hyouketsu081014.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和8年6月定例会（第400回））",
    "url": "https://www.pref.miyagi.jp/documents/65634/hyoketu080707.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和8年2月定例会（第399回））",
    "url": "https://www.pref.miyagi.jp/documents/63622/syuusei_hyouketsu080318.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和7年11月定例会（第398回））",
    "url": "https://www.pref.miyagi.jp/documents/62682/hyouketsu071217.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和7年9月定例会（第397回））",
    "url": "https://www.pref.miyagi.jp/documents/61559/hyouketsu1002syuusei.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和7年6月定例会（第396回））",
    "url": "https://www.pref.miyagi.jp/documents/60482/hyouketsu070630.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和7年2月定例会（第395回））",
    "url": "https://www.pref.miyagi.jp/documents/56771/hyouketsu070314.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和6年11月定例会（第394回））",
    "url": "https://www.pref.miyagi.jp/documents/55094/hyouketsu061211.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和6年9月定例会（第393回））",
    "url": "https://www.pref.miyagi.jp/documents/54531/hyouketsu061017.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和6年6月定例会（第392回））",
    "url": "https://www.pref.miyagi.jp/documents/53087/hyouketsu060701.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和6年2月定例会（第391回））",
    "url": "https://www.pref.miyagi.jp/documents/50597/hyouketsu060313.pdf"
   },
   {
-   "fetchedAt": "2026-09-20T23:59:53.330Z",
+   "fetchedAt": "2026-12-28T00:11:05.355Z",
    "name": "宮城県議会 各議員の表決状況（令和5年11月定例会（第390回））",
    "url": "https://www.pref.miyagi.jp/documents/50057/hyouketsu051219.pdf"
   }

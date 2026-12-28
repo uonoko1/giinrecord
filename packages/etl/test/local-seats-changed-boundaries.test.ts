@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { LocalAssemblyMeta } from "@seiji-kiroku/shared";
 import { SEATS_CHANGED_FLAG, sessionRosterCoverageOf } from "../src/local-assemblies.ts";
+import { DATA, LOCAL_PREFS, MEASURED, measuredCoverage, publishedMeta } from "./published-data.ts";
+import type { LocalPref } from "./published-data.ts";
 
 /**
  * # **`seatsChanged` が一般選挙の境をどれだけ取りこぼすかを数える**（Issue #986）
@@ -37,10 +38,9 @@ import { SEATS_CHANGED_FLAG, sessionRosterCoverageOf } from "../src/local-assemb
  * **直したことを検算できるよう、docblock が書いている氏名の数もいっしょに持つ**
  * （`namesNewer` / `namesOlder` / `shared`。**引き算が合わなければ落ちる**）。
  */
-const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
-
-const metaOf = async (p: string): Promise<LocalAssemblyMeta> =>
-  JSON.parse(await readFile(join(DATA, "assemblies", p, "meta.json"), "utf-8")) as LocalAssemblyMeta;
+/** 測ったときの写り方と名簿の人数。境の IN / OUT は、この範囲の最古の会期との差として測られている */
+const metaOf = async (p: string): Promise<{ sessionRosterCoverage: LocalAssemblyMeta["sessionRosterCoverage"]; counts: { members: number } }> =>
+  ({ sessionRosterCoverage: measuredCoverage(p as LocalPref), counts: { members: MEASURED[p as LocalPref].members } });
 
 const localPrefs = async (): Promise<string[]> =>
   (await readdir(join(DATA, "assemblies"), { withFileTypes: true }))
@@ -146,6 +146,9 @@ test("#986 seatsChanged <= floor((rosterAbsent + unmatchedNames) / 2)（本番 1
     }
   }
   assert.equal(checked, 119, "見た会期の数（母数）");
+  // **いま公表している全会期でも成り立つ**
+  for (const p of LOCAL_PREFS) for (const r of publishedMeta(p).sessionRosterCoverage)
+    assert.ok(r.seatsChanged <= Math.floor((r.rosterAbsent + r.unmatchedNames) / 2), `${p} ${r.sessionId}`);
   // **総量が 0 でない 77 会期のうち、ちょうど半分が 29 会期**（**残りはそれより小さい**）
   assert.equal(equalToHalf + strictlyUnderHalf, 77, "総量が 0 でない会期の数（母数）");
   assert.equal(119 - 77, 42, "総量が 0 の会期の数（母数の残り。#757）");
