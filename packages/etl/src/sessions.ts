@@ -18,6 +18,15 @@ export function planSessions(requested: readonly number[], onDisk: readonly numb
   return { targets, carried, all: [...targets, ...carried].sort(byNumber) };
 }
 
+/**
+ * 衆院 議案の経過ページを読む回次（昇順）。指定した最小の回次から、`data/` に在る最新の回次まで（#1284）。
+ * 継続審議の議案は回次ごとに別のページを持ち、`Bill` は「どの回次のページの値か」を持たない。指定した回次だけを
+ * 前回出力に重ねると、古いページが新しいページに勝つ（第200〜216回の取り直しで 1,941 件中 18 件が古い値に戻った）。
+ */
+export function shugiinBillSessions({ targets, all }: SessionPlan): number[] {
+  return all.filter((s) => s >= Math.min(...targets));
+}
+
 /** 前回出力から引き継ぐもの。 */
 export interface Carried {
   /** carried の回次の採決。memberId は空に戻してある（cli が現行名簿で再突合する）。 */
