@@ -7,14 +7,14 @@ import { SessionTally } from "../session-tally.ts";
  *   saikin/      会期中〜直近の会期（ふつう 1 つ）。リンク文言に通算回次がある（「令和８年６月定例会（第４９９回）の概要」）。
  *   gikai_kako/  年見出し（h3「令和８年」）ごとに会期が並ぶ。リンク文言に回次は無い（「令和８年２月定例会」）。
  * どちらも会期ページへのリンクで、会期ページの「議決結果」の節に「議員別採決結果一覧」PDF がある。
- * 会期は終わると saikin から gikai_kako へ移り、両方に同時に出ることもあるので、呼ぶ側が url で重複を除く。
+ * 会期は終わると saikin から gikai_kako へ移り（URL も変わる）、両方に同時に出ることもあるので、呼ぶ側が sessionId で重複を除く。
  */
 export const SESSION_INDEX_URL = `${SHIMANE_ORIGIN}/gikai/ugoki/saikin/`;
 export const SESSION_ARCHIVE_URL = `${SHIMANE_ORIGIN}/gikai/ugoki/gikai_kako/`;
 
 export interface SessionLink {
   /**
-   * 回次が原文にあれば回次（「499」。宮城と同じ）、無ければ「{西暦}-{月2桁}」（臨時会は「-rinji」。鳥取・奈良と同じ）。
+   * 「{西暦}-{月2桁}」（臨時会は「-rinji」。鳥取・奈良と同じ）。回次は saikin にしか無く、使うと会期が移った日に id が変わる（#1273）。
    * 平成31年と令和元年はどちらも 2019 年だが、月が違うので西暦＋月で一意になる。
    */
   sessionId: string;
@@ -26,7 +26,10 @@ export interface SessionLink {
 }
 
 /** NFKC 後の形（括弧は半角）。「令和8年6月定例会(第499回)の概要」「令和元年5月臨時会」 */
-const LINK_TEXT = /^(令和|平成)(\d+|元)年(\d{1,2})月(定例会|臨時会)(?:\(第(\d+)回\))?(?:の概要)?$/;
+const LINK_TEXT = /^(令和|平成)(\d+|元)年(\d{1,2})月(定例会|臨時会)(?:\(第\d+回\))?(?:の概要)?$/;
+
+/** 回次を id にしていた頃に公開した会期。公開済みの URL を変えないために残す。新しい会期は足さない（#1273）。 */
+const PUBLISHED_IDS: Readonly<Record<string, string>> = { "2026-11": "501" };
 
 function pageContent(html: string, baseUrl: string): HTMLElement {
   const contents = parse(html).querySelector("#page-content");
@@ -51,7 +54,8 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     const year = warekiYear(m[1], m[2]);
     const month = Number(m[3]);
     if (month < 1 || month > 12) throw new Error(`${baseUrl} ${text}: bad month`);
-    const sessionId = m[5] ?? `${year}-${String(month).padStart(2, "0")}${m[4] === "臨時会" ? "-rinji" : ""}`;
+    const yearMonth = `${year}-${String(month).padStart(2, "0")}${m[4] === "臨時会" ? "-rinji" : ""}`;
+    const sessionId = PUBLISHED_IDS[yearMonth] ?? yearMonth;
     if (sessions.some((s) => s.sessionId === sessionId)) throw new Error(`${baseUrl}: duplicate session ${sessionId}`);
     sessions.push({
       sessionId,

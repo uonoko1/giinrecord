@@ -48,13 +48,13 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
   const roster = parseRoster(pages);
   log(`roster: ${roster.members.length} members in ${districts.length} districts (as of ${roster.asOf})`);
 
-  // 会期: 「最近の定例会の概要」＋「過去の定例会の概要」を合わせて新しい順（同じ会期ページは 1 つに）
+  // 会期: 「最近の定例会の概要」＋「過去の定例会の概要」を合わせて新しい順（両方にある会期は「最近」の側だけ）
   const indexTally = new SessionTally();
   const recent = parseSessionIndex(await f.text(SESSION_INDEX_URL), SESSION_INDEX_URL, indexTally);
   const archived = parseSessionIndex(await f.text(SESSION_ARCHIVE_URL), SESSION_ARCHIVE_URL, indexTally);
   log(`session index: ${indexTally.line()}`);
   const index = [...recent];
-  for (const s of archived) if (!index.some((x) => x.url === s.url)) index.push(s);
+  for (const s of archived) if (!index.some((x) => x.sessionId === s.sessionId)) index.push(s);
   index.sort((a, b) => b.year * 100 + b.month - (a.year * 100 + a.month));
 
   const rollCalls: LocalRollCall[] = [];

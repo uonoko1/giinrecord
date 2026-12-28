@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseSessionIndex, parseSessionPage, SESSION_ARCHIVE_URL, SESSION_INDEX_URL } from "../src/sources/local/shimane/sessions.ts";
+import { publishedMeta } from "./published-data.ts";
 
 // 島根県議会「最近の定例会の概要」（/gikai/ugoki/saikin/）・「過去の定例会の概要」（/gikai/ugoki/gikai_kako/）と
 // 会期ページ（/gikai/ugoki/saikin/r0806/。2026-08-24 取得）。
@@ -9,11 +10,11 @@ import { parseSessionIndex, parseSessionPage, SESSION_ARCHIVE_URL, SESSION_INDEX
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/shimane/${name}`, import.meta.url), "utf8");
 const origin = "https://www.pref.shimane.lg.jp";
 
-test("parseSessionIndex（最近の定例会の概要）: 通算回次つきのリンク文言から sessionId / sessionLabel を作る", () => {
+test("parseSessionIndex（最近の定例会の概要）: 通算回次つきのリンク文言でも sessionId は年月", () => {
   const index = parseSessionIndex(fixture("saikin.html"), SESSION_INDEX_URL);
-  // 「令和８年６月定例会（第４９９回）の概要」→ id は通算回次（宮城と同じく回次が原文にある議会は回次を使う）
+  // 「令和８年６月定例会（第４９９回）の概要」→ 回次は label にだけ残す
   assert.deepEqual(index, [
-    { sessionId: "499", sessionLabel: "令和8年6月定例会（第499回）", year: 2026, month: 6, url: `${origin}/gikai/ugoki/saikin/r0806/` },
+    { sessionId: "2026-06", sessionLabel: "令和8年6月定例会（第499回）", year: 2026, month: 6, url: `${origin}/gikai/ugoki/saikin/r0806/` },
   ]);
 });
 
@@ -67,4 +68,21 @@ test("parseSessionPage: 議員別採決結果一覧のリンク先が PDF でな
   const url = `${origin}/gikai/ugoki/saikin/r0806/`;
   const html = fixture("r0806.html").replace("index.data/r0806_giinbetu_kekka.pdf", "index.data/r0806_giinbetu_kekka.html");
   assert.throws(() => parseSessionPage(html, url, { sessionLabel: "令和8年6月定例会（第499回）" }), /not a PDF/);
+});
+
+const idOf = (text: string): string => parseSessionIndex(`<div id="page-content"><a href="r/">${text}</a></div>`, SESSION_ARCHIVE_URL)[0].sessionId;
+
+test("#1273 会期が「最近」から「過去」へ移ってリンク文言の回次が消えても、sessionId は変わらない", () => {
+  assert.deepEqual(["令和９年２月定例会（第５０２回）の概要", "令和９年２月定例会"].map(idOf), ["2027-02", "2027-02"]);
+  // 回次を id にしていた頃に公開した会期は、その id のまま
+  assert.deepEqual(["令和８年１１月定例会（第５０１回）の概要", "令和８年１１月定例会"].map(idOf), ["501", "501"]);
+});
+
+test("#1273 本番 pref-32: 公開済みの会期は、リンク文言の回次の有無によらず公開済みの sessionId になる", () => {
+  const { sessions } = publishedMeta("pref-32");
+  assert.ok(sessions.length >= 11, `会期 ${sessions.length}`);
+  for (const s of sessions) {
+    const bare = s.sessionLabel.replace(/（第\d+回）$/, "");
+    assert.deepEqual([bare, `${bare}（第999回）の概要`].map(idOf), [s.sessionId, s.sessionId], s.sessionLabel);
+  }
 });

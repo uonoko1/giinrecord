@@ -1,15 +1,15 @@
 {
  "assemblyId": "pref-32",
  "countChecked": {
-  "checked": 502,
+  "checked": 563,
   "noCounts": 0,
-  "rows": 505,
+  "rows": 566,
   "unreadableCells": 3
  },
  "counts": {
-  "cells": 17866,
+  "cells": 20062,
   "members": 35,
-  "rollcalls": 505,
+  "rollcalls": 566,
   "unknownCells": 2,
   "unmatchedNames": 1
  },
@@ -92,6 +92,17 @@
    "unmatchedNames": 0,
    "unmatchedVotes": 0,
    "votes": 1225
+  },
+  {
+   "date": "2024-12-19",
+   "rollcalls": 61,
+   "rosterAbsent": 0,
+   "rosterSeen": 35,
+   "seatsChanged": 0,
+   "sessionId": "2024-11",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 61,
+   "votes": 2196
   },
   {
    "date": "2024-10-09",
@@ -193,6 +204,14 @@
    "sessionId": "2025-06",
    "sessionLabel": "令和7年6月定例会",
    "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf",
+   "rollcalls": 61,
+   "sessionId": "2024-11",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/",
    "unknownCells": 0
   },
   {
@@ -351,6 +370,21 @@
   },
   {
    "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 令和6年11月定例会の概要",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議員別採決結果一覧（令和6年11月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議決結果一覧（令和6年11月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giketu_kekka_.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和6年9月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/"
   },
@@ -422,12 +456,7 @@
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0511/index.data/r0511_giinbetu_kekka.pdf"
   },
   {
-   "reason": "page 1 第132号令和６年度島根県一般会計補正予算（第６号）: 件名 is empty",
-   "sessionLabel": "令和6年11月定例会",
-   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf"
-  },
-  {
-   "reason": "page 1 第1号令和６年度島根県一般会計補正予算（第９号）: 件名 is empty",
+   "reason": "page 5 請願第21号: 件名 is -16.7pt off the row centre (max 15) — 隣の行の件名が混ざっている疑い: 昨年12月、前駐豪特命全権大使山上信吾氏と、オーストラリア在",
    "sessionLabel": "令和7年2月定例会",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0702/index.data/r0702_giinbetu_kekka.pdf"
   },
