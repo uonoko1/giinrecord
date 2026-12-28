@@ -95,7 +95,7 @@
   "session": 215
  },
  {
-  "count": 88,
+  "count": 94,
   "house": "shugiin",
   "session": 216
  },
@@ -110,7 +110,7 @@
   "session": 218
  },
  {
-  "count": 61,
+  "count": 67,
   "house": "shugiin",
   "session": 219
  },
@@ -120,8 +120,13 @@
   "session": 220
  },
  {
-  "count": 150,
+  "count": 153,
   "house": "shugiin",
   "session": 221
+ },
+ {
+  "count": 52,
+  "house": "shugiin",
+  "session": 222
  }
 ]

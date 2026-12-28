@@ -1,0 +1,23 @@
+{
+ "house": "shugiin",
+ "id": "222-参法-9",
+ "kind": "参法",
+ "number": 9,
+ "received": {
+  "sangiin": "2026-11-25"
+ },
+ "referral": {
+  "sangiin": {
+   "committee": "政治改革に関する特別",
+   "date": "2026-12-15"
+  }
+ },
+ "result": {
+  "sangiin": "閉会中審査"
+ },
+ "session": 222,
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3906.htm",
+ "status": "参議院で閉会中審査",
+ "submitterText": "石川 博崇君外二名",
+ "title": "政治資金規正法の一部を改正する法律案"
+}

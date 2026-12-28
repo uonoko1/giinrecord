@@ -1,6 +1,6 @@
 {
  "assemblyId": "diet-sangiin",
- "current": true,
+ "current": false,
  "house": "sangiin",
  "id": "m_992051",
  "kana": "やまざき まさあき",
@@ -18,6 +18,116 @@
   }
  ],
  "timeline": [
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 242・反対 1）",
+   "rollCallId": "222-1111-v007",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v007.htm",
+   "title": "国会議員の秘書の給与等に関する法律の一部を改正する法律案（衆議院提出）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 241・反対 1）",
+   "rollCallId": "222-1111-v006",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v006.htm",
+   "title": "日程第６　検察官の俸給等に関する法律の一部を改正する法律案（内閣提出、衆議院送付）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 241・反対 1）",
+   "rollCallId": "222-1111-v005",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v005.htm",
+   "title": "日程第５　裁判官の報酬等に関する法律の一部を改正する法律案（内閣提出、衆議院送付）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 230・反対 13）",
+   "rollCallId": "222-1111-v004",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v004.htm",
+   "title": "日程第３　特別職の職員の給与に関する法律及び二千二十七年国際園芸博覧会政府委員の設置に関する臨時措置法の一部を改正する法律案（内閣提出、衆議院送付）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 242・反対 1）",
+   "rollCallId": "222-1111-v003",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v003.htm",
+   "title": "日程第４　国家公務員災害補償法及び国家公務員共済組合法の一部を改正する法律案（内閣提出、衆議院送付）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 242・反対 1）",
+   "rollCallId": "222-1111-v002",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v002.htm",
+   "title": "日程第２　一般職の職員の給与に関する法律等の一部を改正する法律案（内閣提出、衆議院送付）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-11",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "可決（賛成 243・反対 0）",
+   "rollCallId": "222-1111-v001",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1111-v001.htm",
+   "title": "日程第１　地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律案（内閣提出、衆議院送付）",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-04",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "賛成 230・反対 11",
+   "rollCallId": "222-1104-v003",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1104-v003.htm",
+   "title": "日程第１　国家公務員等の任命に関する件「公安審査委員会委員（十時希代子君）」",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-04",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "同意（賛成 232・反対 9）",
+   "rollCallId": "222-1104-v002",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1104-v002.htm",
+   "title": "日程第１　国家公務員等の任命に関する件「公安審査委員会委員（島田耕一君）」",
+   "value": "投票なし"
+  },
+  {
+   "date": "2026-11-04",
+   "groupValue": "賛成",
+   "kind": "vote",
+   "result": "同意（賛成 225・反対 16）",
+   "rollCallId": "222-1104-v001",
+   "session": 222,
+   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1104-v001.htm",
+   "title": "日程第１　国家公務員等の任命に関する件「原子力委員会委員長（越塚誠一君）及び同委員（直井洋介君）」",
+   "value": "投票なし"
+  },
   {
    "date": "2026-07-24",
    "groupValue": "反対",

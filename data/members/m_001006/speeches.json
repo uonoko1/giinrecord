@@ -2,6 +2,1006 @@
  "id": "m_001006",
  "speeches": [
   {
+   "chars": 75,
+   "date": "2026-10-19",
+   "excerpt": "以上で奥田ふみよさんの質疑は終了いたしました。 これにて質疑通告者の発言は全て終了いたしました。 本日はこれにて散会をいたします。 午後四時十九分散会",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/474",
+   "speechId": "122215261X00220261019_474"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-19",
+   "excerpt": "事務方、補足はありますか。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/457",
+   "speechId": "122215261X00220261019_457"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-19",
+   "excerpt": "答弁者は挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/427",
+   "speechId": "122215261X00220261019_427"
+  },
+  {
+   "chars": 39,
+   "date": "2026-10-19",
+   "excerpt": "次に、奥田ふみよさんの質疑を行います。挙手をお願いいたします。奥田ふみよさん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/423",
+   "speechId": "122215261X00220261019_423"
+  },
+  {
+   "chars": 137,
+   "date": "2026-10-19",
+   "excerpt": "先ほどの山添さんの発言について、事実関係を確認したいとの御指摘が理事からなされました。 委員長といたしましては、後刻理事会において速記録を調査の上で、適切な処置をとることといたしたいと存じます。 以上で山添拓さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/422",
+   "speechId": "122215261X00220261019_422"
+  },
+  {
+   "chars": 21,
+   "date": "2026-10-19",
+   "excerpt": "委員長の指名を受けて質疑を続けてください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/402",
+   "speechId": "122215261X00220261019_402"
+  },
+  {
+   "chars": 27,
+   "date": "2026-10-19",
+   "excerpt": "ただいまの件については、後刻理事会で協議をいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/377",
+   "speechId": "122215261X00220261019_377"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-19",
+   "excerpt": "後刻理事会にて協議をいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/371",
+   "speechId": "122215261X00220261019_371"
+  },
+  {
+   "chars": 36,
+   "date": "2026-10-19",
+   "excerpt": "この時間は質疑時間は短縮されません。 いま一度質問の形でお進めください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/369",
+   "speechId": "122215261X00220261019_369"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-19",
+   "excerpt": "答弁者は挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/357",
+   "speechId": "122215261X00220261019_357"
+  },
+  {
+   "chars": 31,
+   "date": "2026-10-19",
+   "excerpt": "後刻理事会で協議をいたします。 引き続き質問を続けてください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/333",
+   "speechId": "122215261X00220261019_333"
+  },
+  {
+   "chars": 22,
+   "date": "2026-10-19",
+   "excerpt": "次に、山添拓さんの質疑を行います。山添さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/325",
+   "speechId": "122215261X00220261019_325"
+  },
+  {
+   "chars": 39,
+   "date": "2026-10-19",
+   "excerpt": "以上で安藤裕さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/324",
+   "speechId": "122215261X00220261019_324"
+  },
+  {
+   "chars": 11,
+   "date": "2026-10-19",
+   "excerpt": "いま一度御質問の形で。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/294",
+   "speechId": "122215261X00220261019_294"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-19",
+   "excerpt": "答弁者は挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/272",
+   "speechId": "122215261X00220261019_272"
+  },
+  {
+   "chars": 23,
+   "date": "2026-10-19",
+   "excerpt": "次に、安藤裕さんの質疑を行います。安藤裕さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/258",
+   "speechId": "122215261X00220261019_258"
+  },
+  {
+   "chars": 57,
+   "date": "2026-10-19",
+   "excerpt": "以上で神谷宗幣さんの質疑は終了いたしました。（拍手） 速やかに入退室をお進めください。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/257",
+   "speechId": "122215261X00220261019_257"
+  },
+  {
+   "chars": 36,
+   "date": "2026-10-19",
+   "excerpt": "申合せの時間が来ておりますので、最後に答弁を高市総理、お願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/254",
+   "speechId": "122215261X00220261019_254"
+  },
+  {
+   "chars": 30,
+   "date": "2026-10-19",
+   "excerpt": "次に、神谷宗幣さんの質疑を行いたいと存じます。神谷宗幣さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/232",
+   "speechId": "122215261X00220261019_232"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-19",
+   "excerpt": "以上で新実彰平さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/231",
+   "speechId": "122215261X00220261019_231"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-19",
+   "excerpt": "次に、新実彰平さんの質疑を行います。新実彰平さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/221",
+   "speechId": "122215261X00220261019_221"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-19",
+   "excerpt": "以上で猪瀬直樹さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/220",
+   "speechId": "122215261X00220261019_220"
+  },
+  {
+   "chars": 63,
+   "date": "2026-10-19",
+   "excerpt": "ただいまから予算委員会を再開いたします。 予算の執行状況に関する調査を議題とし、休憩前に引き続き質疑を行います。猪瀬直樹さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/188",
+   "speechId": "122215261X00220261019_188"
+  },
+  {
+   "chars": 82,
+   "date": "2026-10-19",
+   "excerpt": "以上で秋野公造さんの質疑は終了いたしました。（拍手） 午後一時に再開をすることとし、休憩をいたします。 午前十一時四十五分休憩 ─────・───── 午後一時開会",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/187",
+   "speechId": "122215261X00220261019_187"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-19",
+   "excerpt": "次に、秋野公造さんの質疑を行います。秋野公造さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/139",
+   "speechId": "122215261X00220261019_139"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-19",
+   "excerpt": "以上で平木大作さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/138",
+   "speechId": "122215261X00220261019_138"
+  },
+  {
+   "chars": 18,
+   "date": "2026-10-19",
+   "excerpt": "答弁者の方は挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/119",
+   "speechId": "122215261X00220261019_119"
+  },
+  {
+   "chars": 30,
+   "date": "2026-10-19",
+   "excerpt": "次に、平木大作さんの質疑を行いたいと存じます。平木大作さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/93",
+   "speechId": "122215261X00220261019_093"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-19",
+   "excerpt": "以上で浜野喜史さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/92",
+   "speechId": "122215261X00220261019_092"
+  },
+  {
+   "chars": 35,
+   "date": "2026-10-19",
+   "excerpt": "質疑時間が来ております。おまとめいただいて、高市総理、御答弁ください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/89",
+   "speechId": "122215261X00220261019_089"
+  },
+  {
+   "chars": 11,
+   "date": "2026-10-19",
+   "excerpt": "尊重したいと思います。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/82",
+   "speechId": "122215261X00220261019_082"
+  },
+  {
+   "chars": 35,
+   "date": "2026-10-19",
+   "excerpt": "日銀総裁及び理事は御退席いただいて結構でございます。 質疑を続けます。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/60",
+   "speechId": "122215261X00220261019_060"
+  },
+  {
+   "chars": 39,
+   "date": "2026-10-19",
+   "excerpt": "予算の執行状況に関する調査を議題とし、前回に続き質疑を行います。浜野喜史さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/4",
+   "speechId": "122215261X00220261019_004"
+  },
+  {
+   "chars": 34,
+   "date": "2026-10-19",
+   "excerpt": "御異議なしと認め、さよう決定いたします。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/3",
+   "speechId": "122215261X00220261019_003"
+  },
+  {
+   "chars": 118,
+   "date": "2026-10-19",
+   "excerpt": "御異議ないと認め、さよう決定いたします。 また、本日の委員会に日本銀行理事中村康治さん及び阿蘇市病院事業管理者兼阿蘇医療センター院長甲斐豊さんを参考人として出席を求めたいと存じますが、御異議ございませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/2",
+   "speechId": "122215261X00220261019_002"
+  },
+  {
+   "chars": 130,
+   "date": "2026-10-19",
+   "excerpt": "ただいまから予算委員会を開会いたします。 参考人の出席要求に関する件についてお諮りをいたします。 予算の執行状況に関する調査のため、必要に応じ日本銀行総裁植田和男さんを参考人として出席を求めたいと存じますが、御異議ございませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "予算委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00220261019/1",
+   "speechId": "122215261X00220261019_001"
+  },
+  {
+   "chars": 114,
+   "date": "2026-10-16",
+   "excerpt": "以上で浜口誠さんの質疑は終了いたしました。（拍手） 本日は、与野党筆頭理事、質疑者、皆々様の御協力で今日の予算委員会が実現できていることを、改めて敬意と感謝を申し上げます。 本日はこれにて散会をいたします。 午後四時四十一分散会",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/589",
+   "speechId": "122215261X00120261016_589"
+  },
+  {
+   "chars": 27,
+   "date": "2026-10-16",
+   "excerpt": "ただいまの件は、後刻理事会で協議することといたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/587",
+   "speechId": "122215261X00120261016_587"
+  },
+  {
+   "chars": 32,
+   "date": "2026-10-16",
+   "excerpt": "質問時間が来ておりますので、最後に、総理、御答弁をお願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/584",
+   "speechId": "122215261X00120261016_584"
+  },
+  {
+   "chars": 81,
+   "date": "2026-10-16",
+   "excerpt": "と、低い声で、ドスのある声でおっしゃいましたので、これでよろしいですか。 高市総理からでございますので、では、浜口委員からもリクエストで、片山大臣、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/579",
+   "speechId": "122215261X00120261016_579"
+  },
+  {
+   "chars": 44,
+   "date": "2026-10-16",
+   "excerpt": "平成から令和の訂正ということでございました。 それでは、引き続き質疑をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/568",
+   "speechId": "122215261X00120261016_568"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-16",
+   "excerpt": "正確な情報ならば、国土交通大臣、お願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/559",
+   "speechId": "122215261X00120261016_559"
+  },
+  {
+   "chars": 26,
+   "date": "2026-10-16",
+   "excerpt": "まずは担当大臣、赤澤亮正経済産業大臣、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/549",
+   "speechId": "122215261X00120261016_549"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-16",
+   "excerpt": "改めて、高市総理、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/544",
+   "speechId": "122215261X00120261016_544"
+  },
+  {
+   "chars": 17,
+   "date": "2026-10-16",
+   "excerpt": "総理御指名ということで、御希望で。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/535",
+   "speechId": "122215261X00120261016_535"
+  },
+  {
+   "chars": 45,
+   "date": "2026-10-16",
+   "excerpt": "今担当大臣が答弁をされましたけれども、質問者がいま一度総理にであれば、御質問お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/529",
+   "speechId": "122215261X00120261016_529"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-16",
+   "excerpt": "まずは担当大臣の答弁を求めます。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/527",
+   "speechId": "122215261X00120261016_527"
+  },
+  {
+   "chars": 19,
+   "date": "2026-10-16",
+   "excerpt": "この点に関して、高市早苗内閣総理大臣。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/506",
+   "speechId": "122215261X00120261016_506"
+  },
+  {
+   "chars": 58,
+   "date": "2026-10-16",
+   "excerpt": "恐縮ですが、挙手が挙がっているのが新農林水産大臣で……（発言する者あり）武部農林水産大臣、武部新さん、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/499",
+   "speechId": "122215261X00120261016_499"
+  },
+  {
+   "chars": 23,
+   "date": "2026-10-16",
+   "excerpt": "次に、浜口誠さんの質疑を行います。浜口誠さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/485",
+   "speechId": "122215261X00120261016_485"
+  },
+  {
+   "chars": 39,
+   "date": "2026-10-16",
+   "excerpt": "以上で鶴保庸介さんの質疑は終了いたします。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/484",
+   "speechId": "122215261X00120261016_484"
+  },
+  {
+   "chars": 32,
+   "date": "2026-10-16",
+   "excerpt": "葉梨国家公安委員長及び沖縄北方担当大臣に御答弁をいただきました。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/482",
+   "speechId": "122215261X00120261016_482"
+  },
+  {
+   "chars": 31,
+   "date": "2026-10-16",
+   "excerpt": "質疑時間の最後に、沖縄及び北方対策担当大臣、御答弁を願います。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/480",
+   "speechId": "122215261X00120261016_480"
+  },
+  {
+   "chars": 14,
+   "date": "2026-10-16",
+   "excerpt": "続き、高市早苗内閣総理大臣。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/475",
+   "speechId": "122215261X00120261016_475"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-16",
+   "excerpt": "まずもって、藤井比早之総務大臣。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/473",
+   "speechId": "122215261X00120261016_473"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-16",
+   "excerpt": "次に、鶴保庸介さんの質疑を行います。鶴保庸介さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/457",
+   "speechId": "122215261X00120261016_457"
+  },
+  {
+   "chars": 58,
+   "date": "2026-10-16",
+   "excerpt": "以上で熊谷裕人さんの質疑は終了いたしました。（拍手） 政府参考人の入退室をお願いします。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/456",
+   "speechId": "122215261X00120261016_456"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-16",
+   "excerpt": "挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/449",
+   "speechId": "122215261X00120261016_449"
+  },
+  {
+   "chars": 26,
+   "date": "2026-10-16",
+   "excerpt": "総理ですね。 いま一度、高市総理大臣、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/432",
+   "speechId": "122215261X00120261016_432"
+  },
+  {
+   "chars": 19,
+   "date": "2026-10-16",
+   "excerpt": "挙手の上、高市総理大臣、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/425",
+   "speechId": "122215261X00120261016_425"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-16",
+   "excerpt": "答弁者は、御希望は。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/423",
+   "speechId": "122215261X00120261016_423"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-16",
+   "excerpt": "挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/420",
+   "speechId": "122215261X00120261016_420"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-16",
+   "excerpt": "次に、熊谷裕人さんの質疑を行います。熊谷裕人さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/404",
+   "speechId": "122215261X00120261016_404"
+  },
+  {
+   "chars": 57,
+   "date": "2026-10-16",
+   "excerpt": "以上で山内佳菜子さんの質疑は終了いたしました。（拍手） 政府参考人の入退室を認めます。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/403",
+   "speechId": "122215261X00120261016_403"
+  },
+  {
+   "chars": 27,
+   "date": "2026-10-16",
+   "excerpt": "次に、山内佳菜子さんの質疑を行います。山内佳菜子さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/353",
+   "speechId": "122215261X00120261016_353"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-16",
+   "excerpt": "以上で高木真理さんの質疑は終了いたしました。（拍手） ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/352",
+   "speechId": "122215261X00120261016_352"
+  },
+  {
+   "chars": 42,
+   "date": "2026-10-16",
+   "excerpt": "予算の執行状況に関する調査を議題とし、休憩前に引き続き質疑を行います。高木真理さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/328",
+   "speechId": "122215261X00120261016_328"
+  },
+  {
+   "chars": 244,
+   "date": "2026-10-16",
+   "excerpt": "ただいまから予算委員会を再開いたしたいと存じます。 先ほど緊急地震速報が流れました。これに関しては、情報収集、分析のために木原官房長官が官邸にとどまられるということを予算委員会として了承いたしたいと存じます。 政府におかれましては、引き続き的確な情報収集、分析に当たっていただき、私たち国民に正確な情報をお伝えいただきたいと思います。 また、予算委員会におきましては、新しい情報が入り次第、的確に対応",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/327",
+   "speechId": "122215261X00120261016_327"
+  },
+  {
+   "chars": 92,
+   "date": "2026-10-16",
+   "excerpt": "以上で高木さんの残余の質疑というのは午後に譲らせていただきたいと存じます。 午後一時に再開することとし、休憩といたします。 午前十一時五十三分休憩 ─────・───── 午後一時開会",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/326",
+   "speechId": "122215261X00120261016_326"
+  },
+  {
+   "chars": 22,
+   "date": "2026-10-16",
+   "excerpt": "可能でありましたら、簡潔にお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/324",
+   "speechId": "122215261X00120261016_324"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-16",
+   "excerpt": "次に、高木真理さんの質疑を行います。高木真理さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/298",
+   "speechId": "122215261X00120261016_298"
+  },
+  {
+   "chars": 64,
+   "date": "2026-10-16",
+   "excerpt": "以上で吉川沙織さんの質疑は終了いたしました。（拍手） 政府参考人の出入室を進めていただいております。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/297",
+   "speechId": "122215261X00120261016_297"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-16",
+   "excerpt": "挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/278",
+   "speechId": "122215261X00120261016_278"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-16",
+   "excerpt": "挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/271",
+   "speechId": "122215261X00120261016_271"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-16",
+   "excerpt": "ただいまの吉川さん要求の件につきましては、後刻理事会で協議することといたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/267",
+   "speechId": "122215261X00120261016_267"
+  },
+  {
+   "chars": 25,
+   "date": "2026-10-16",
+   "excerpt": "次に、吉川沙織さんの質疑を行います。吉川沙織さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/159",
+   "speechId": "122215261X00120261016_159"
+  },
+  {
+   "chars": 54,
+   "date": "2026-10-16",
+   "excerpt": "以上で辻元清美さんの質疑は終了いたしました。（拍手） 速やかに入退室を願います。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/158",
+   "speechId": "122215261X00120261016_158"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-16",
+   "excerpt": "挙手をお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/145",
+   "speechId": "122215261X00120261016_145"
+  },
+  {
+   "chars": 15,
+   "date": "2026-10-16",
+   "excerpt": "本日の質疑は片道でございます。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/143",
+   "speechId": "122215261X00120261016_143"
+  },
+  {
+   "chars": 17,
+   "date": "2026-10-16",
+   "excerpt": "限られた三分でございます、簡潔に。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/141",
+   "speechId": "122215261X00120261016_141"
+  },
+  {
+   "chars": 11,
+   "date": "2026-10-16",
+   "excerpt": "質疑をお続けください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/112",
+   "speechId": "122215261X00120261016_112"
+  },
+  {
+   "chars": 47,
+   "date": "2026-10-16",
+   "excerpt": "質疑者は委員長の許可を得て御発言ください。いま一度御質問がある場合は、挙手の上、お願いします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/75",
+   "speechId": "122215261X00120261016_075"
+  },
+  {
+   "chars": 35,
+   "date": "2026-10-16",
+   "excerpt": "ただいまの辻元さんの御提案の件は、後刻理事会において協議をいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/60",
+   "speechId": "122215261X00120261016_060"
+  },
+  {
+   "chars": 15,
+   "date": "2026-10-16",
+   "excerpt": "明確に質問の形にしてください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/54",
+   "speechId": "122215261X00120261016_054"
+  },
+  {
+   "chars": 17,
+   "date": "2026-10-16",
+   "excerpt": "御質問という形にしていただきます。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/52",
+   "speechId": "122215261X00120261016_052"
+  },
+  {
+   "chars": 27,
+   "date": "2026-10-16",
+   "excerpt": "傍聴されている皆様にも、どうぞ静粛にお願いいたします。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/38",
+   "speechId": "122215261X00120261016_038"
+  },
+  {
+   "chars": 19,
+   "date": "2026-10-16",
+   "excerpt": "はい、もう一度。クリアにしてください。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/33",
+   "speechId": "122215261X00120261016_033"
+  },
+  {
+   "chars": 45,
+   "date": "2026-10-16",
+   "excerpt": "ただいまのは御質問。総理の資質ではないかという御質問というふうに受け止めてよろしいですね。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/31",
+   "speechId": "122215261X00120261016_031"
+  },
+  {
+   "chars": 19,
+   "date": "2026-10-16",
+   "excerpt": "これより質疑を行います。辻元清美さん。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/13",
+   "speechId": "122215261X00120261016_013"
+  },
+  {
+   "chars": 48,
+   "date": "2026-10-16",
+   "excerpt": "この際、高市内閣総理大臣から発言を求められておりますので、これを許します。高市早苗内閣総理大臣。",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/11",
+   "speechId": "122215261X00120261016_011"
+  },
+  {
+   "chars": 42,
+   "date": "2026-10-16",
+   "excerpt": "それでは、予算の執行状況に関する調査を議題といたします。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/10",
+   "speechId": "122215261X00120261016_010"
+  },
+  {
+   "chars": 235,
+   "date": "2026-10-16",
+   "excerpt": "予算の執行状況に関する調査についての委員長及び理事予定委員打合会における協議に基づく決定事項について御報告をいたします。 本日及び次回の質疑は総括質疑方式で三百三十一分行うこととし、各会派への割当て時間は、自由民主党・無所属の会十八分、立憲民主・無所属百四分、国民民主党・新緑風会六十五分、公明党五十二分、日本維新の会二十五分、参政党三十九分、日本共産党十四分、いのちの党十四分、質疑順位につきまして",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/9",
+   "speechId": "122215261X00120261016_009"
+  },
+  {
+   "chars": 34,
+   "date": "2026-10-16",
+   "excerpt": "御異議なしと認め、さよう取り計らいます。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/8",
+   "speechId": "122215261X00120261016_008"
+  },
+  {
+   "chars": 128,
+   "date": "2026-10-16",
+   "excerpt": "政府参考人の出席要求に関する件についてお諮りをいたします。 予算の執行状況に関する調査のため、必要に応じ政府参考人の出席を求めることとし、その手続につきましては、これを委員長に御一任願いたいと存じますが、御異議ございませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/7",
+   "speechId": "122215261X00120261016_007"
+  },
+  {
+   "chars": 35,
+   "date": "2026-10-16",
+   "excerpt": "御異議なしと認め、さよう決定をいたします。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/6",
+   "speechId": "122215261X00120261016_006"
+  },
+  {
+   "chars": 93,
+   "date": "2026-10-16",
+   "excerpt": "国政調査に関する件についてお諮りをいたします。 本委員会は、今期国会におきましても、予算の執行状況に関する調査を行いたいと存じますが、御異議ございませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/5",
+   "speechId": "122215261X00120261016_005"
+  },
+  {
+   "chars": 106,
+   "date": "2026-10-16",
+   "excerpt": "御異議なしと認めます。 それでは、理事に石田昌宏さん、清水真人さん、神谷政幸さん、友納理緒さん、辻元清美さん、熊谷裕人さん、堂込麻紀子さん、高橋光男さん、新実彰平さんを指名いたします。 ─────────────",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/4",
+   "speechId": "122215261X00120261016_004"
+  },
+  {
+   "chars": 164,
+   "date": "2026-10-16",
+   "excerpt": "御異議なしと認め、さよう決定いたします。 理事の補欠選任についてお諮りを申し上げます。 理事の辞任及び委員の異動に伴い現在理事が九名欠員となっておりますので、その補欠選任を行いたいと存じます。 理事の選任につきましては、先例によって、委員長の指名に御一任賜りたいと存じますが、御異議ございませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/3",
+   "speechId": "122215261X00120261016_003"
+  },
+  {
+   "chars": 103,
+   "date": "2026-10-16",
+   "excerpt": "それでは、理事の辞任についてお諮りを申し上げます。 浜野喜史さんから、文書をもって、都合により理事を辞任したい旨の申出がございました。これを許可することに御異議ございませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/2",
+   "speechId": "122215261X00120261016_002"
+  },
+  {
+   "chars": 301,
+   "date": "2026-10-16",
+   "excerpt": "ただいまから予算委員会を開会いたします。 この際、一言御挨拶を申し上げます。 去る十月五日の本会議におきまして、皆様方の御推挙を賜り、予算委員長の重責を担うことになりました有村治子でございます。 民意を背負った予算委員会の同志の皆様、また、閣僚始め政府の各位の皆様、互いに真摯に審議に臨み、国民の期待に応え、良識と品格と緊張感のある議論が展開できるよう、委員長といたしましても、公正中立に努めてまいり",
+   "kind": "speech",
+   "meeting": "予算委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215261X00120261016/1",
+   "speechId": "122215261X00120261016_001"
+  },
+  {
    "chars": 2417,
    "date": "2026-04-24",
    "excerpt": "自由民主党の有村治子です。 本日、参議院の院議をもって永年在職議員表彰を賜り、大変光栄に存じます。 関口昌一議長の下、先ほど温かい御祝辞をくださいました水岡俊一立憲民主・無所属議員会長を始め、皆様の温かい友情と御厚情に感謝を申し上げます。時を同じくして表彰されました、初当選同期の松山政司参議院自民党会長、宮沢洋一先生、小池晃先生、誠におめでとうございます。 有村君、自由民主党の議会人になった以上は",

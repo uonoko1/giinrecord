@@ -1,0 +1,23 @@
+{
+ "house": "shugiin",
+ "id": "222-決算-1DE3826",
+ "kind": "その他",
+ "kindText": "決算",
+ "received": {
+  "shugiin": "2026-11-20"
+ },
+ "referral": {
+  "shugiin": {
+   "committee": "決算行政監視",
+   "date": "2026-12-10"
+  }
+ },
+ "result": {
+  "shugiin": "閉会中審査"
+ },
+ "session": 222,
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3826.htm",
+ "status": "衆議院で閉会中審査",
+ "submitterText": "内閣",
+ "title": "令和七年度国税収納金整理資金受払計算書"
+}

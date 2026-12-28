@@ -45,7 +45,7 @@ export interface MatchedCabinetRole {
   resolvedBy: "name" | "kana";
   /** 名簿ページの URL（役職 1 件ごとの一次資料）。 */
   sourceUrl: string;
-  /** 終わった内閣の役職（#1141）だけに在る。 */
+  /** 終わった内閣の役職（#1141）と、いまの内閣を退任した人の役職だけに在る。 */
   past?: PastCabinetRole;
 }
 
@@ -144,6 +144,7 @@ export function matchCabinetPosts(
         effectiveDateText: post.effectiveDateText,
         resolvedBy: resolution.by,
         sourceUrl: post.sourceUrl,
+        ...(post.past ? { past: post.past } : {}),
       });
     }
   }
@@ -174,7 +175,8 @@ export function assertTallyConsistent(
   if (sum !== tally.total) throw new Error(`cabinet tally mismatch: ${sum} !== total ${tally.total} (byName=${tally.byName} byKana=${tally.byKana} unresolved=${tally.unresolved})`);
   if (tally.total !== inputRows) throw new Error(`cabinet tally mismatch: total ${tally.total} !== input rows ${inputRows}（行を読み飛ばしている）`);
   if (unresolved.length !== tally.unresolved) throw new Error(`cabinet tally mismatch: unresolved rows ${unresolved.length} !== tally.unresolved ${tally.unresolved}`);
-  const people = new Set(entries.map((e) => e.memberId)).size;
+  // 退任した役職と、いまの役職の両方を持つ人は、名簿でも 2 行になる。
+  const people = new Set(entries.map((e) => `${e.memberId} ${e.past?.periodText ?? ""}`)).size;
   if (people !== tally.byName + tally.byKana) throw new Error(`cabinet tally mismatch: resolved people ${people} !== byName+byKana ${tally.byName + tally.byKana}（同じ議員に 2 回紐づいた可能性）`);
 }
 

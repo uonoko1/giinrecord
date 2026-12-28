@@ -1,0 +1,23 @@
+{
+ "house": "shugiin",
+ "id": "222-参法-3",
+ "kind": "参法",
+ "number": 3,
+ "received": {
+  "sangiin": "2026-11-11"
+ },
+ "referral": {
+  "sangiin": {
+   "date": "2026-12-03",
+   "unknownText": "消費税・支援金法案に関する特別"
+  }
+ },
+ "result": {
+  "sangiin": "否決"
+ },
+ "session": 222,
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE377A.htm",
+ "status": "参議院議了",
+ "submitterText": "浜口 誠君外二名",
+ "title": "就業者の租税及び社会保険料による負担の軽減のために講ずべき措置に関する法律案"
+}

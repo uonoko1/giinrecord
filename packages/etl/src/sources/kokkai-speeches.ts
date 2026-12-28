@@ -36,13 +36,13 @@ const HOUSE_NAME: Record<House, string> = { sangiin: "参議院", shugiin: "衆�
  */
 export type SpeechScope = "plenary" | "all";
 
-export function speechPageUrl(session: number, startRecord = 1, house: House = "sangiin", scope: SpeechScope = "plenary"): string {
+export function speechPageUrl(session: number, startRecord = 1, house: House = "sangiin", scope: SpeechScope = "plenary", sessionTo = session): string {
   const u = new URL(API);
   u.searchParams.set("nameOfHouse", HOUSE_NAME[house]);
   // scope が "all" のときは nameOfMeeting を付けない（付けないことが「全会議」の指定になる）。
   if (scope === "plenary") u.searchParams.set("nameOfMeeting", "本会議");
   u.searchParams.set("sessionFrom", String(session));
-  u.searchParams.set("sessionTo", String(session));
+  u.searchParams.set("sessionTo", String(sessionTo));
   u.searchParams.set("recordPacking", "json");
   u.searchParams.set("maximumRecords", String(PAGE_SIZE));
   u.searchParams.set("startRecord", String(startRecord));
