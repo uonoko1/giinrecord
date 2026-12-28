@@ -13,8 +13,8 @@
   "unknownCells": 0,
   "unmatchedNames": 2
  },
- "fetchedAt": "2026-12-28T00:12:35.869Z",
- "rosterAsOf": "2026-12-28",
+ "fetchedAt": "2026-12-28T16:01:36.149Z",
+ "rosterAsOf": "2026-12-29",
  "sessionRosterCoverage": [
   {
    "date": "2026-10-07",
@@ -113,62 +113,62 @@
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 会派別 議員紹介",
    "url": "https://www.pref.tokushima.lg.jp/gikai/giin/kaihabetu/"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 選挙区別 議員紹介",
    "url": "https://www.pref.tokushima.lg.jp/gikai/giin/senkyoku/"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 定例会の概要",
    "url": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 定例会の概要",
    "url": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r07/"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（9月11日採決）（令和8年9月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1080385.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（10月7日採決）（令和8年9月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1080349.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（7月3日採決）（令和8年6月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1064407.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（2月13日採決）（令和8年2月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1036105.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（2月20日採決）（令和8年2月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1038136.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（3月11日採決）（令和8年2月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1042426.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（11月28日採決）（令和7年11月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1024978.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T00:12:35.869Z",
+   "fetchedAt": "2026-12-28T16:01:36.149Z",
    "name": "徳島県議会 各議員の表決態度（12月19日採決）（令和7年11月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1028727.pdf"
   }

@@ -13,8 +13,8 @@
   "unknownCells": 0,
   "unmatchedNames": 11
  },
- "fetchedAt": "2026-12-28T01:37:34.106Z",
- "rosterAsOf": "2026-12-28",
+ "fetchedAt": "2026-12-28T16:08:40.369Z",
+ "rosterAsOf": "2026-12-29",
  "sessionRosterCoverage": [
   {
    "date": "2026-12-21",
@@ -494,277 +494,277 @@
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 議員名簿（五十音順）",
    "url": "https://www.shigaken-gikai.jp/g07_giinlistP.asp"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 本会議の開催状況（年の一覧）",
    "url": "https://www.shigaken-gikai.jp/voices/g07_Congress.asp?YMSel=9999"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 11月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=260"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 11月定例会議議案等賛否一覧（11月27日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg920_sanpi-1127-2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 11月定例会議議案等賛否一覧（12月21日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg924_sanpi-081221-2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 9月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=257"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 9月定例会議議案等賛否一覧（９月25日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg914_sanpi2-080925.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 9月定例会議議案等賛否一覧（10月15日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg915_sanpi2-081015.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 7月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=256"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 7月定例会議議案等賛否一覧（７月22日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg900_sanpi-0722-2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 7月定例会議議案等賛否一覧（８月10日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg907_sanpi-080810-1.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 6月臨時会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=258"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 6月臨時会議議案等賛否一覧（６月30日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg898_sanpi2-080630%20.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 4月招集会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=255"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 4月招集会議議案等賛否一覧（４月28日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg889_0428sanpi2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 2月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=252"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 2月定例会議議案等賛否一覧（３月13日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg879_0313sanpi_mae.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 2月定例会議議案等賛否一覧（３月19日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg880_0319sanpi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 1月臨時会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=254"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和8年 1月臨時会議議案等賛否一覧（１月26日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg871_R80126sanpi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 11月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=250"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 11月定例会議議案等賛否一覧（11月27日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg862_1127sanpi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 11月定例会議議案等賛否一覧（12月19日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg864_1219sanpi_mae.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 9月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=249"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 9月定例会議議案等賛否一覧（９月５日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg853_0905sanpi_ato.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 9月定例会議議案等賛否一覧（10月17日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg857_1017sanpi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 6月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=248"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 6月定例会議議案等賛否一覧（７月２日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg847_0702sanpi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 4月招集会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=247"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 4月招集会議議案等賛否一覧（４月25日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg835_0425sanpi2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 2月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=243"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 2月定例会議議案等賛否一覧（３月13日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg829_0313sanpi-ato.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和7年 2月定例会議議案等賛否一覧（３月19日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg831_0319sanpi-go2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 11月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=242"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 11月定例会議議案等賛否一覧（11月28日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg815_1128sanpi-go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 11月定例会議議案等賛否一覧（12月20日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg821_sanpi-go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 9月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=241"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 9月定例会議議案等賛否一覧（10月11日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg809_sanpigo.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 6月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=240"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 6月定例会議議案等賛否一覧（6月28日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg798_0628go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 6月定例会議議案等賛否一覧（７月12日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg799_0712go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 4月招集会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=239"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年 4月招集会議議案等賛否一覧（４月26日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg792_0426sanpi-go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年2月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=237"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年2月定例会議議案等賛否一覧（３月12日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg782_0312sanpi-koukaigo.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和6年2月定例会議議案等賛否一覧（３月19日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg784_0319sanpi-go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年11月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=234"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年11月定例会議議案等賛否一覧（11月29日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg770_1129sanpi-go.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年11月定例会議議案等賛否一覧（12月21日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg773_1221sanpi-koukaigo.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年 9月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=233"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年 9月定例会議議案等賛否一覧（10月13日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg763_sanpikoukaigo.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年 6月定例会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=232"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年 6月定例会議議案等賛否一覧（７月14日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg757_050714sanpi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年 5月招集会議賛否状況",
    "url": "https://www.shigaken-gikai.jp/g07_gian_sanpi.asp?KaigiID=231"
   },
   {
-   "fetchedAt": "2026-12-28T01:37:34.106Z",
+   "fetchedAt": "2026-12-28T16:08:40.369Z",
    "name": "滋賀県議会 令和5年 5月招集会議議案等賛否一覧（５月９日議決分）",
    "url": "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg749_050509sannpi.pdf"
   }
