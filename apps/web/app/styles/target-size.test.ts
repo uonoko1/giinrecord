@@ -295,6 +295,8 @@ function declarationsFor(css: string, selector: string): string {
   const out: string[] = [];
   for (const r of [...sheet.cssRules]) {
     if (!(r instanceof CSSStyleRule)) continue;
+    // 入れ子の中の宣言はここでは拾えない。黙って読み飛ばさない（jsdom 27 は入れ子を解析する）
+    if (r.cssRules.length > 0) throw new Error(`CSS の入れ子は読めない: ${r.selectorText}`);
     // `.a, .b` の形も、その中に目的のセレクタがあれば拾う
     if (r.selectorText.split(",").map((t) => t.trim()).includes(selector)) out.push(r.style.cssText);
   }
