@@ -51,8 +51,8 @@ export interface Dataset extends Aggregated {
   meta: DatasetMeta;
 }
 
-/** ETL の既定回次（直近2年: 第217〜221回）。`.github/workflows/etl.yml` の既定と同じ。 */
-export const DEFAULT_SESSIONS: readonly number[] = [217, 218, 219, 220, 221];
+/** ETL の既定回次（直近 5 回次）。日次の `etl.yml` は回次を渡さずにここへ任せる（#1643）。 */
+export const DEFAULT_SESSIONS: readonly number[] = [218, 219, 220, 221, 222];
 
 /**
  * 今回処理する回次 = 指定された回次（空なら既定） ∪ data/ に既にある回次。

@@ -5,7 +5,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SCRIPT="$HERE/../etl-rebuild-prepare.sh"
-ALL_SESSIONS="200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221"
+ALL_SESSIONS="200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222"
 PASS=0; FAIL=0
 TMP=$(mktemp -d); cleanup() { local __rc=$?; rm -rf "$TMP" || echo "warn: cleanup left $TMP behind (not a test failure)" >&2; exit "$__rc"; }; trap cleanup EXIT
 
@@ -35,7 +35,7 @@ make_data() {
   echo '{}' > "$DATA/bills/217/b1.json"
   echo '[]' > "$DATA/unmatched/217.json"
   echo '[]' > "$DATA/unmatched.json"
-  echo '{}' > "$DATA/meta.json"
+  echo "{\"sessions\":[${ALL_SESSIONS// /,}]}" > "$DATA/meta.json"
   echo '[]' > "$DATA/assemblies/index.json"
   echo '[]' > "$DATA/assemblies/pref-04/members.json"
 }
@@ -144,6 +144,21 @@ t_rebuild_with_partial_sessions_fails() {
   assert_contains "$OUT" "200" "names a missing session"
 }
 
+# data/ に在る回次が 1 つでも抜けていれば消さない。一覧をスクリプトに書くと、増えた回次だけが黙って消える（#1643）
+t_rebuild_missing_newest_session_fails() {
+  make_data; run yes "${ALL_SESSIONS% 222}"
+  assert_eq 1 "$STATUS" "exit"
+  assert_data_intact "newest session missing"
+  assert_contains "$OUT" "足りない回次: 222" "names the newest session"
+}
+
+# data/ の回次が読めなければ、足りているか分からないので消さない
+t_rebuild_unreadable_meta_fails() {
+  make_data; echo '{}' > "$DATA/meta.json"; run yes "$ALL_SESSIONS"
+  assert_eq 1 "$STATUS" "exit"
+  assert_data_intact "unreadable meta"
+}
+
 # 部分文字列の一致で通してしまわない（"21" は "217" ではない）
 t_rebuild_substring_is_not_a_match() {
   make_data; run yes "20 21 22"
@@ -151,7 +166,7 @@ t_rebuild_substring_is_not_a_match() {
   assert_data_intact "substring"
 }
 
-# 22 回次を含んでいれば余分な回次（バックフィル）があっても通る
+# 全回次を含んでいれば余分な回次（バックフィル）があっても通る
 t_rebuild_with_extra_sessions_runs() {
   make_data; run yes "142 $ALL_SESSIONS"
   assert_eq 0 "$STATUS" "exit"
@@ -167,6 +182,8 @@ test_case "rebuild rewrites members/index.json"      t_rebuild_rewrites_member_i
 test_case "rebuild reports what it deleted"          t_rebuild_reports_counts
 test_case "rebuild without sessions fails"           t_rebuild_without_sessions_fails
 test_case "rebuild with partial sessions fails"      t_rebuild_with_partial_sessions_fails
+test_case "rebuild without the newest session fails" t_rebuild_missing_newest_session_fails
+test_case "rebuild with unreadable meta fails"      t_rebuild_unreadable_meta_fails
 test_case "substring is not a session match"         t_rebuild_substring_is_not_a_match
 test_case "extra sessions are allowed"               t_rebuild_with_extra_sessions_runs
 

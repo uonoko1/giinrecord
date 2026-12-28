@@ -4,7 +4,7 @@ import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
 import { assemblyPath, bundledSessions } from "../lib/assemblies";
 import { billsBySession as bundledBillsBySession } from "../lib/bills";
-import { buildCoverage, countedSpeechSessions, type Coverage, type DietCoverage, formatLocalSessionRange, formatSessionRange, hasSessionGaps, type LinkedRecordCounts, type LocalCoverage, rosterlessSessions, rosterScope, sangiinUnlinkedVotes, type SangiinVoteLinkStats, type SessionRange, shugiinBillNameCoverage, type ShugiinBillNameStats, shugiinQuestionCoverage, speechCoverage, type UnmatchedSpeechStats, unmatchedSpeechCoverage } from "../lib/coverage";
+import { buildCoverage, countedSpeechSessions, type Coverage, type DietCoverage, formatLocalSessionRange, formatSessionRange, hasSessionGaps, type LinkedRecordCounts, type LocalCoverage, rosterlessSessions, rosterScope, sangiinUnlinkedVotes, type SangiinVoteLinkStats, type SessionRange, sessionRange, shugiinBillNameCoverage, type ShugiinBillNameStats, shugiinQuestionCoverage, shugiinSpeechSessions, speechCoverage, type UnmatchedSpeechStats, unmatchedSpeechCoverage } from "../lib/coverage";
 import type { BillSessionCount, MemberAssemblyCount } from "@seiji-kiroku/shared";
 import type { AssemblySession, LocalAssemblyMeta } from "../lib/data-contract";
 import { countMismatchSummary } from "../lib/count-mismatch";
@@ -205,6 +205,7 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
   const questions = shugiinQuestionCoverage(data.meta);
   const questionsFetched = formatSessionRange(questions?.fetched ?? null);
   const sangiinRoster = formatSessionRange(scope.sangiin);
+  const shugiinSessions = sessionRange(shugiinSpeechSessions(data.meta));
   if (!scope.shugiin && !bills) return null;
   return (
     <section className="section" aria-labelledby="coverage-shugiin-roster-heading">
@@ -222,6 +223,13 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
               議員一覧
             </ExternalLink>
             の <span className="num">{formatDate(scope.shugiin.asOf)}</span> 現在の 1 枚です。
+            {shugiinSessions && shugiinSessions.count > 1 && (
+              <>
+                {" "}
+                過ぎた回次については、その回次が最新だった間に取得した名簿の記載を残していて、照合に使えるのは{" "}
+                <span className="num">{formatSessionRange(shugiinSessions)}</span>です。
+              </>
+            )}
           </>
         )}
         {sangiinRoster && scope.sangiin && (

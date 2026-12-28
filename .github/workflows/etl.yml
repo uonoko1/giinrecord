@@ -12,7 +12,7 @@ on:
         # 名寄せを厳格化したあとの作り直し（docs/ops/etl.md「#230」）。既定は空で、cron 実行にも
         # sessions だけの手動実行にも入らない。"yes" と打ったときだけ発火する（boolean や choice の
         # 既定値でうっかり入る形にしない）。中身は scripts/ci/etl-rebuild-prepare.sh。
-        description: 'Rebuild: 国会側の data/ を消してから流す。"yes" のときだけ。sessions に全22回次が必要'
+        description: 'Rebuild: 国会側の data/ を消してから流す。"yes" のときだけ。sessions に data/ の全回次が必要'
         required: false
         default: ""
 permissions:
@@ -75,7 +75,7 @@ jobs:
       # data/ と .cache は bind mount。runner の uid で動かすので、書かれたファイルはそのまま git add / cache save できる。
       # .cache は restore が空振りしたときに docker が root で作らないよう先に mkdir する。
       # rebuild を明示したときだけ国会側の data/ を消す（#284）。既定（cron / sessions だけの手動実行）は
-      # 何も消さずに exit 0 する。回次が全22回次に足りなければ、消す前に非0終了する
+      # 何も消さずに exit 0 する。data/meta.json の回次が 1 つでも足りなければ、消す前に非0終了する
       # （消してから既定の5回次だけ流すと残り17回次を引き継ぐ元が無くなる）。
       # 検証は scripts/ci/test/etl-rebuild-prepare.test.sh（CI の bash tests で毎回走る）。
       - name: Wipe Diet data (rebuild only)
@@ -93,7 +93,8 @@ jobs:
         timeout-minutes: 330
         shell: bash
         env:
-          SESSIONS: ${{ github.event.inputs.sessions || '217 218 219 220 221' }}
+          # 空（cron）なら回次を渡さず、ETL の既定（packages/etl/src/dataset.ts の DEFAULT_SESSIONS）に任せる（#1643）
+          SESSIONS: ${{ github.event.inputs.sessions }}
           # 作り直し（#294）のときだけ、**最新回次より古い回次**の取得を .cache から読む。
           # 日次 cron・sessions だけの手動実行では rebuild が空なので '' になり、無効のまま
           # （fetch.ts の cacheClosedSessionsEnabled は "1" のときだけ true）。
