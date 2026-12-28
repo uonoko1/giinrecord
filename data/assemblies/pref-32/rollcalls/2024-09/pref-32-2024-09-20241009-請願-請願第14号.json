@@ -1,0 +1,384 @@
+{
+ "assemblyId": "pref-32",
+ "committeeReport": "不採択",
+ "counts": {
+  "no": 1,
+  "yes": 33
+ },
+ "date": "2024-10-09",
+ "id": "pref-32-2024-09-20241009-請願-請願第14号",
+ "kind": "請願",
+ "number": "請願第14号",
+ "page": 3,
+ "referredCommittees": [
+  "総務委員会"
+ ],
+ "result": "不採択",
+ "sessionId": "2024-09",
+ "sessionLabel": "令和6年9月定例会",
+ "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/index.data/r0609_giinbetu_kekka.pdf",
+ "title": "本年7月10日、永田町の星陵会館で「第三回慰安婦問題を巡る国際シンポジウム2024」が開催されました。ハーバード大学のラムザイヤー教授をはじめ、韓国からは李栄薫氏、金柄憲氏ほか、日本からは西岡力氏、福井義高氏など多くの識者が参加されました。当日のプログラムと講演内容の概略を記した資料から見えてくる「慰安婦問題における論争」は、新たな段階に入ってきたことを充分に理解させるものでした。資料には河野談話について「重大な欠陥がある」との指摘がされているだけです。河野談話は強制連行説も性奴隷説も認めたものではなく、単なる政治的妥協の産物です。島根県議会の慰安婦問題の議論は、河野談話を唯一の拠り所とする「強制連行説・性奴隷説」の領域に囚われ、本質的な議論に向き合おうともしない、頑迷固陋というべきものであり、無責任であると指摘できるものです。令和3年3月9日の総務委員会では次のような発言がありました。(詳細は本文中に記しています)「河野談話の、旧日本軍のもんが、いわゆる従軍慰安婦という施設の設置に関与したことは否定はできないと」このような根拠の乏しい論理性で、平成25年6月26日付で採択された“日本軍「慰安婦」問題への誠実な対応を求める請願”とこれを基にして政府に出された意見書を、再検証をすることもなく「性奴隷制」を認め続けることは我が国の安全保障を脅かすことにもなるのです。撤回もしくは無効とされる決議を求めます。",
+ "voteSubject": "付託先委員会の報告に対する賛否",
+ "votes": [
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin01_nakamurajun",
+   "nameText": "中村絢",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin02_moriyama",
+   "nameText": "森山裕介",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin03_kawauchi",
+   "nameText": "河内大輔",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "",
+   "memberId": "",
+   "nameText": "出川桃子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党島根県議団",
+   "memberId": "p_32_giin05_okazaki",
+   "nameText": "岡崎綾子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin06_notsu",
+   "nameText": "野津直嗣",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin07_okamoto",
+   "nameText": "岡本淳",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "民主県民クラブ",
+   "memberId": "p_32_giin08_kishi",
+   "nameText": "岸道三",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin09_kushiro",
+   "nameText": "久城恵治",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin01_tsubouti",
+   "nameText": "坪内涼二",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin02_hara",
+   "nameText": "原拓也",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin03_fukui",
+   "nameText": "福井竜夫",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin04_tatano",
+   "nameText": "多々納剛人",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin06_naitou",
+   "nameText": "内藤芳秀",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党島根県議団",
+   "memberId": "p_32_giin02_ooguni",
+   "nameText": "大国陽介",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin09_tanaka-akemi",
+   "nameText": "田中明美",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin10_kamoto",
+   "nameText": "嘉本祐一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党島根県議団",
+   "memberId": "p_32_giin04_yoshino",
+   "nameText": "吉野和彦",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin12_yoshida",
+   "nameText": "吉田雅紀",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin08_takahashi",
+   "nameText": "高橋雅彦",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "民主県民クラブ",
+   "memberId": "p_32_giin01iwata",
+   "nameText": "岩田浩岳",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin03ogosi",
+   "nameText": "生越俊一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin05yamane",
+   "nameText": "山根成二",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "民主県民クラブ",
+   "memberId": "p_32_giin02_suyama",
+   "nameText": "須山隆",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin21_ikeda",
+   "nameText": "池田一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin04_nakajima",
+   "nameText": "中島謙二",
+   "value": {
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議長"
+   }
+  },
+  {
+   "group": "民主県民クラブ",
+   "memberId": "p_32_giin05_sumi",
+   "nameText": "角智子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "民主県民クラブ",
+   "memberId": "p_32_giin08_hakuishi",
+   "nameText": "白石恵子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党島根県議団",
+   "memberId": "p_32_giin10_omura",
+   "nameText": "尾村利成",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin11_sonoyama",
+   "nameText": "園山繁",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin15_nakamura",
+   "nameText": "中村芳信",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin16_oya",
+   "nameText": "大屋俊弘",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin20_itohara",
+   "nameText": "絲原德康",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党議員連盟",
+   "memberId": "p_32_giin28_iogawa",
+   "nameText": "五百川純寿",
+   "value": {
+    "legend": "欠席",
+    "mapped": "投票なし",
+    "raw": "−"
+   }
+  },
+  {
+   "group": "自民党ネクスト島根",
+   "memberId": "p_32_giin33_fukuda",
+   "nameText": "福田正明",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "会派に属しない",
+   "memberId": "p_32_giin34_nariai",
+   "nameText": "成相安信",
+   "value": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "●"
+   }
+  }
+ ]
+}

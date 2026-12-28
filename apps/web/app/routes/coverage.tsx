@@ -120,6 +120,7 @@ export function CoveragePage({
         <TotalsSection coverage={coverage} />
         <DietSection diet={coverage.diet} metaSessions={coverage.metaSessions} />
         <LocalSection local={coverage.local} />
+        <UnreadableSection local={coverage.local} metas={localMetas} />
         <LossyNameSection local={coverage.local} metas={localMetas} />
         <CountMismatchSection local={coverage.local} metas={localMetas} />
         <SessionRosterCoverageSection local={coverage.local} metas={localMetas} />
@@ -536,6 +537,58 @@ function DietRows({ coverage: d }: { coverage: DietCoverage }) {
         </tr>
       ))}
     </>
+  );
+}
+
+/**
+ * 公表されているのに機械で読めない表決結果（meta.unreadableSources）。書かないと「採決が無かった」と読める（#1273）。
+ * 理由の欄は取得処理の例外の文なので出さない。
+ */
+function UnreadableSection({ local, metas }: { local: LocalCoverage[]; metas: LocalAssemblyMeta[] | null }) {
+  if (!metas) return null;
+  const rows = summarizeLocal(local, metas, (m) => m.unreadableSources ?? []);
+  if (rows.length === 0) return null;
+  const hit = rows.filter((r) => r.summary.length > 0);
+  return (
+    <section className="section" aria-labelledby="coverage-unreadable-heading">
+      <h2 id="coverage-unreadable-heading" className="section__title">
+        公表されているが、まだ読み取れていない表決結果
+      </h2>
+      <p className="card__body">
+        議会が PDF で公表していても、表の形が違う、文字の情報が入っていないなどの理由で、機械で読み取れていないものがあります。
+        <strong>採決が無かったという意味ではありません。</strong>いま収録している{" "}
+        <span className="num">{n(rows.length)}</span> 議会のうち、取得のときに読めなかったと記録しているのは <span className="num">{n(hit.length)}</span> 議会・{" "}
+        <span className="num">{n(sum(hit, (r) => r.summary.length))}</span> 本です。
+      </p>
+      {hit.map((r) => (
+        <section key={r.meta.assemblyId} className="coverage-assembly" aria-label={r.name} data-testid={`coverage-unreadable-${r.meta.assemblyId}`}>
+          <AssemblyHeading assemblyId={r.meta.assemblyId} name={r.name} />
+          <p className="card__body num">
+            {n(r.summary.length)} 本（この議会で読み取れているのは {n(r.meta.sessions.length)} 会期）
+          </p>
+          <div className="assemblies-table-wrap">
+            <table className="assembly-sessions" aria-label={`${r.name}の読み取れていない表決結果`}>
+              <thead>
+                <tr>
+                  <th scope="col">会期</th>
+                  <th scope="col">取得元</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.summary.map((u) => (
+                  <tr key={u.url}>
+                    <td>{u.sessionLabel ?? u.url.split("/").pop()}</td>
+                    <td>
+                      <ExternalLink href={u.url}>表決結果（公式）</ExternalLink>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </section>
   );
 }
 

@@ -1,19 +1,19 @@
 {
  "assemblyId": "pref-32",
  "countChecked": {
-  "checked": 314,
+  "checked": 502,
   "noCounts": 0,
-  "rows": 314,
-  "unreadableCells": 0
+  "rows": 505,
+  "unreadableCells": 3
  },
  "counts": {
-  "cells": 10990,
+  "cells": 17866,
   "members": 35,
-  "rollcalls": 314,
-  "unknownCells": 0,
-  "unmatchedNames": 0
+  "rollcalls": 505,
+  "unknownCells": 2,
+  "unmatchedNames": 1
  },
- "fetchedAt": "2026-12-28T16:06:49.498Z",
+ "fetchedAt": "2026-12-28T18:24:06.151Z",
  "rosterAsOf": "2023-05-17",
  "sessionRosterCoverage": [
   {
@@ -92,6 +92,50 @@
    "unmatchedNames": 0,
    "unmatchedVotes": 0,
    "votes": 1225
+  },
+  {
+   "date": "2024-10-09",
+   "rollcalls": 35,
+   "rosterAbsent": 0,
+   "rosterSeen": 35,
+   "seatsChanged": 0,
+   "sessionId": "2024-09",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 35,
+   "votes": 1260
+  },
+  {
+   "date": "2024-07-03",
+   "rollcalls": 36,
+   "rosterAbsent": 0,
+   "rosterSeen": 35,
+   "seatsChanged": 0,
+   "sessionId": "2024-06",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 36,
+   "votes": 1296
+  },
+  {
+   "date": "2024-03-14",
+   "rollcalls": 93,
+   "rosterAbsent": 0,
+   "rosterSeen": 35,
+   "seatsChanged": 0,
+   "sessionId": "2024-02",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 93,
+   "votes": 3348
+  },
+  {
+   "date": "2023-07-06",
+   "rollcalls": 27,
+   "rosterAbsent": 0,
+   "rosterSeen": 35,
+   "seatsChanged": 0,
+   "sessionId": "2023-06",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 27,
+   "votes": 972
   }
  ],
  "sessions": [
@@ -150,128 +194,247 @@
    "sessionLabel": "令和7年6月定例会",
    "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/",
    "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/index.data/r0609_giinbetu_kekka.pdf",
+   "rollcalls": 35,
+   "sessionId": "2024-09",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/",
+   "unknownCells": 2
+  },
+  {
+   "pdfUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
+   "rollcalls": 36,
+   "sessionId": "2024-06",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0602/index.data/r0602_giinbetu_kekka.pdf",
+   "rollcalls": 93,
+   "sessionId": "2024-02",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0602/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0506/index.data/r0506_giinbetu_kekka.pdf",
+   "rollcalls": 27,
+   "sessionId": "2023-06",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0506/",
+   "unknownCells": 0
   }
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員名簿（選挙区別）",
    "url": "https://www.pref.shimane.lg.jp/gikai/gaido/meibo/tiku.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 最近の定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/saikin/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 過去の定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和8年11月定例会（第501回）の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/saikin/r0811/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和8年11月定例会（第501回））",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/saikin/r0811/index.data/r0811_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和8年11月定例会（第501回））",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/saikin/r0811/index.data/r0811_giketu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和8年9月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0809/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和8年9月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0809/index.data/r0809_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和8年9月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0809/index.data/r0809_giketu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和8年6月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和8年6月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和8年6月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giketu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和8年2月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0802/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和8年2月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0802/index.data/r0802_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和8年2月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0802/index.data/r0802_giketu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和7年11月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0711/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和7年11月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0711/index.data/r0711_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和7年11月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0711/index.data/r0711_giketu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和7年9月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0709/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和7年9月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0709/index.data/r0709_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和7年9月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0709/index.data/r0709_giketu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 令和7年6月定例会の概要",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議員別採決結果一覧（令和7年6月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:49.498Z",
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
    "name": "島根県議会 議決結果一覧（令和7年6月定例会）",
    "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giketu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 令和6年9月定例会の概要",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議員別採決結果一覧（令和6年9月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/index.data/r0609_giinbetu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議決結果一覧（令和6年9月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0609/index.data/r0609_giketu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 令和6年6月定例会の概要",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議員別採決結果一覧（令和6年6月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議決結果一覧（令和6年6月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giketu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 令和6年2月定例会の概要",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0602/"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議員別採決結果一覧（令和6年2月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0602/index.data/r0602_giinbetu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議決結果一覧（令和6年2月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0602/index.data/r0602_giketsu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 令和5年6月定例会の概要",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0506/"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議員別採決結果一覧（令和5年6月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0506/index.data/r0506_giinbetu_kekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T18:24:06.151Z",
+   "name": "島根県議会 議決結果一覧（令和5年6月定例会）",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0506/index.data/r0506_giketu_kekka.pdf"
+  }
+ ],
+ "unreadableSources": [
+  {
+   "reason": "page 1: 付託委員会 header not found",
+   "sessionLabel": "令和5年9月定例会",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0509/index.data/r0509_giketsu_kekka_giinnbetsu.pdf"
+  },
+  {
+   "reason": "page 4 所管事務の調査: 件名 is 28.8pt off the row centre (max 15) — 隣の行の件名が混ざっている疑い: めます。",
+   "sessionLabel": "令和5年11月定例会",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0511/index.data/r0511_giinbetu_kekka.pdf"
+  },
+  {
+   "reason": "page 1 第132号令和６年度島根県一般会計補正予算（第６号）: 件名 is empty",
+   "sessionLabel": "令和6年11月定例会",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0611/index.data/r0611_giinbetu_kekka.pdf"
+  },
+  {
+   "reason": "page 1 第1号令和６年度島根県一般会計補正予算（第９号）: 件名 is empty",
+   "sessionLabel": "令和7年2月定例会",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0702/index.data/r0702_giinbetu_kekka.pdf"
+  },
+  {
+   "reason": "page 1: two vote marks in one cell (col 0)",
+   "sessionLabel": "令和7年5月臨時会",
+   "url": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0705/index.data/r0705_giinbetu_kekka.pdf"
   }
  ]
 }

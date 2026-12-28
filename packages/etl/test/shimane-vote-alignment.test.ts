@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseResultsPdf, parseVotePdf, type VotePdf, type VoteRow } from "../src/sources/local/shimane/votes-pdf.ts";
 import { readPages } from "../src/sources/local/pdf-table.ts";
+import { before, on, speakers, vices } from "./shimane-speakers.ts";
 
 /**
  * 島根県議会の表決 PDF の **行と列の対応** を、**県が別に公表している一次資料**に結んで見張る（Issue #874）。
@@ -49,59 +50,6 @@ const BOOKS: { sessionId: string; vote: string; results: string; /** 会期の�
 
 const books = new Map<string, { pdf: VotePdf; results: Map<string, { date: string; result: string }> }>();
 for (const b of BOOKS) books.set(b.sessionId, { pdf: await parseVotePdf(fixture(b.vote)), results: await parseResultsPdf(fixture(b.results)) });
-
-/* ---------- 歴代議長・副議長（県公表 PDF を機械的に読む。逐語で写さない） ---------- */
-
-/**
- * 「歴代議長・副議長一覧」PDF → [就任日(ISO), 氏名] の列。
- * **左に議長・右に副議長の 2 つの表が横に並んでおり、代の番号も氏名も違う**
- * （例: 令和8年6月9日に **議長 83代 山根成二** と **副議長 93代 吉田雅紀** が同時に就任している）。
- * **取り違えると錨そのものが嘘になるので、x で左右を分ける。**
- * 行の形は `{代} {氏名} {和暦の日付}` が左右に 1 組ずつ（副議長だけの行・議長だけの行もある）。
- */
-export function parseSpeakers(bytes: Buffer, pages: Awaited<ReturnType<typeof readPages>>): { speakers: [string, string][]; vices: [string, string][] } {
-  const speakers: [string, string][] = [];
-  const vices: [string, string][] = [];
-  for (const page of pages) {
-    // 行にまとめる
-    const byY = new Map<number, typeof page.items>();
-    for (const it of page.items) {
-      const k = [...byY.keys()].find((v) => Math.abs(v - it.y) < 3) ?? it.y;
-      if (!byY.has(k)) byY.set(k, []);
-      byY.get(k)!.push(it);
-    }
-    // 「議長」「副議長」の見出しの x で左右を分ける
-    const headSpk = page.items.find((i) => i.str.trim() === "議長");
-    const headVic = page.items.find((i) => i.str.trim() === "副議長");
-    if (!headSpk || !headVic) continue;
-    const split = (headSpk.x + headSpk.w + headVic.x) / 2;
-    for (const [, items] of byY) {
-      for (const [side, list] of [["L", speakers], ["R", vices]] as const) {
-        const inSide = items.filter((i) => (side === "L" ? i.x < split : i.x >= split)).sort((a, b) => a.x - b.x);
-        const line = inSide.map((i) => i.str).join(" ").replace(/[\s　]+/g, " ").trim().normalize("NFKC");
-        // **氏名に空白が入る行がある**（`82 池田 一 令和7年6月9日`）ので `\S+?` では取りこぼす。
-        // 代の番号と和暦の日付に挟まれた部分を氏名とし、**中の空白は落とす**（表決 PDF の氏名も空白なしで繋ぐ）。
-        const m = line.match(/^(\d+)\s+(.+?)\s+(昭和|平成|令和)(\d+|元)年(\d{1,2})月(\d{1,2})日$/);
-        if (!m) continue;
-        const y = m[3] === "令和" ? 2018 + (m[4] === "元" ? 1 : Number(m[4])) : m[3] === "平成" ? 1988 + (m[4] === "元" ? 1 : Number(m[4])) : 1925 + (m[4] === "元" ? 1 : Number(m[4]));
-        const iso = `${y}-${String(Number(m[5])).padStart(2, "0")}-${String(Number(m[6])).padStart(2, "0")}`;
-        const name = m[2].replace(/[\s　]+/g, "");
-        if (name === "〃") continue; // 同じ人の再任（前の行と同じ氏名。錨に使わない）
-        list.push([iso, name]);
-      }
-    }
-  }
-  speakers.sort((a, b) => (a[0] < b[0] ? -1 : 1));
-  vices.sort((a, b) => (a[0] < b[0] ? -1 : 1));
-  return { speakers, vices };
-}
-
-const rekidaiBytes = fixture("rekidai-gicho.pdf");
-const { speakers, vices } = parseSpeakers(rekidaiBytes, await readPages(rekidaiBytes));
-/** その日に在職している人（就任日 <= iso の最後の行）。 */
-const on = (tbl: [string, string][], iso: string): string => { let s = ""; for (const [d, n] of tbl) if (d <= iso) s = n; return s; };
-/** その日の**直前**に在職していた人（就任日 < iso の最後の行）。辞職の行の除斥に使う。 */
-const before = (tbl: [string, string][], iso: string): string => { let s = ""; for (const [d, n] of tbl) if (d < iso) s = n; return s; };
 
 /** 配列を k だけ回す（**ずらしではなく回転**。端の要素は反対側へ回る）。 */
 const rot = <T>(a: readonly T[], k: number): T[] => a.map((_, i) => a[(i - (k % a.length) + a.length * 2) % a.length]);
@@ -378,19 +326,16 @@ test("#874 議長辞職の当日は、1 本の中に議長席が 2 人いる（�
   }
 });
 
-test("#874 2024-06 は既存の 2 本と作りが違う（Producer が DocuWorks・議員 36 人・除斥 が 2 つ繋がる）", () => {
+test("#874 2024-06 は既存の 2 本と作りが違う（Producer が DocuWorks・議員 36 人・除斥 が 2 つ縦に隣り合う）", () => {
   const jun = books.get("2024-06")!.pdf;
   // **議員は 36 人**（2026 年の 35 人と違う。令和5年改選後に 1 人減っている）
   assert.equal(jun.members.length, 36);
   assert.ok(jun.members.includes("出川桃子"), "2024-06 にだけ居る議員");
-  // **既存 2 本には無い欠陥がこの本にある**（#874 が見つけた。**この PBI では直さない**）:
-  //   1. 隣り合う 2 つの「除斥」セルが 1 つに繋がって「除斥除斥」になる（4 セル）
-  const joined = jun.rows.flatMap((r) => r.cells).filter((c) => c === "除斥除斥");
-  assert.equal(joined.length, 4, "「除斥除斥」（2 つのセルが繋がったもの）");
-  //   2. 置けなかったセルが 1 つある（既存 2 本は 0）
-  assert.equal(jun.unknownCells, 1);
-  // **凡例の値も末尾の「は」まで取り込まれている**（改行の位置が違うため）
-  assert.equal(jun.legend.get("除斥"), "議案と一定の利害関係を有する議員は");
+  // 縦に隣り合う 2 つの「除斥」のセルは、罫線で分けて 1 つずつ読む（#1273 の前は「除斥除斥」に繋がり、隣の議長が 不明 になっていた）
+  const excluded = jun.rows.flatMap((r) => r.cells).filter((c) => c.includes("除斥"));
+  assert.deepEqual(excluded, ["除斥", "除斥", "除斥", "除斥"]);
+  assert.equal(jun.unknownCells, 0);
+  assert.equal(jun.legend.get("除斥"), "議案と一定の利害関係を有する議員");
   // 凡例の「欠席」の記号は U+2212（既存 2 本は U+FF0D）——**同じ議会で字が違う**
   assert.ok(jun.legend.has("−"), "2024-06 の凡例の横棒は U+2212");
   assert.ok(books.get("2026-06")!.pdf.legend.has("－"), "2026-06 の凡例の横棒は U+FF0D");
@@ -447,10 +392,8 @@ test("#874 実際に現れた記号（267 行・9,381 セル。**棄権 は 1 �
   assert.equal(tally.get("棄権") ?? 0, 0);
   assert.equal(tally.get("○"), 8862);
   assert.equal(tally.get("●"), 124);
-  // **中身を全部並べる**（「5 種類」と書くと、下の 2 つを数えていないことになる）。
-  // **`不明` 1 と `除斥除斥` 4 はどちらも 2024-06 の本にだけ在る**——
-  // **2024-06 は既定の 5 会期の外なので、`data/` には出ていない**（本番の unknownCells は 0）。
+  // **中身を全部並べる**
   assert.deepEqual(Object.fromEntries([...tally].sort()), {
-    "−": 35, "○": 8862, "●": 124, "不明": 1, "議⾧": 167, "議長": 99, "除斥": 8, "除斥除斥": 4, "－": 81,
+    "−": 35, "○": 8862, "●": 124, "議⾧": 167, "議長": 100, "除斥": 12, "－": 81,
   });
 });
