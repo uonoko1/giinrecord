@@ -80,11 +80,11 @@ describe("/coverage: 記号の数と公表値の食い違い（#826）", () => {
     expect(section).toHaveTextContent("5");
   });
 
-  it("counts の欄が無くて突き合わせていない件数を出す（高知 104 件・徳島 105 件の形）", () => {
+  it("counts の欄が無くて突き合わせていない件数を出す（奈良・徳島の形）", () => {
     renderPage([metaOf({ countChecked: { rows: 104, checked: 0, noCounts: 104, unreadableCells: 0 } } as Partial<LocalAssemblyMeta>)]);
     const section = screen.getByRole("region", { name: SECTION });
     expect(section).toHaveTextContent("104");
-    expect(section).toHaveTextContent("賛成者数の欄が PDF に無い");
+    expect(section).toHaveTextContent("賛成者数・反対者数が PDF にそろって書かれていない");
   });
 
   it("凡例の読めないセルがあって突き合わせていない件数を出す（滋賀 4 件の形）", () => {

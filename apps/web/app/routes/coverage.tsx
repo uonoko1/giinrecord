@@ -709,7 +709,7 @@ function CountMismatchSection({ local, metas }: { local: LocalCoverage[]; metas:
         {noCounts > 0 && (
           <>
             {" "}
-            <span className="num">{n(noCounts)}</span> 件は<strong>賛成者数の欄が PDF に無い</strong>ため、
+            <span className="num">{n(noCounts)}</span> 件は<strong>賛成者数・反対者数が PDF にそろって書かれていない</strong>ため、
           </>
         )}
         {unreadable > 0 && (
