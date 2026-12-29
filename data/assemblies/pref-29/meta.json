@@ -2,23 +2,23 @@
  "assemblyId": "pref-29",
  "countChecked": {
   "checked": 0,
-  "noCounts": 213,
-  "rows": 213,
+  "noCounts": 638,
+  "rows": 638,
   "unreadableCells": 0
  },
  "counts": {
-  "cells": 8520,
+  "cells": 26251,
   "members": 40,
-  "rollcalls": 213,
+  "rollcalls": 638,
   "unknownCells": 0,
-  "unmatchedNames": 0
+  "unmatchedNames": 3
  },
- "fetchedAt": "2026-12-28T16:06:06.130Z",
+ "fetchedAt": "2026-12-28T22:33:54.200Z",
  "lossyNameMatches": [
   {
    "memberId": "p_29_52575",
    "nameText": "西川",
-   "rollCalls": 213,
+   "rollCalls": 638,
    "rosterName": "西川 均"
   },
   {
@@ -84,6 +84,105 @@
    "unmatchedNames": 0,
    "unmatchedVotes": 0,
    "votes": 840
+  },
+  {
+   "date": "2025-07-02",
+   "rollcalls": 37,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2025-06",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 1480
+  },
+  {
+   "date": "2025-03-25",
+   "rollcalls": 93,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2025-02",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 3720
+  },
+  {
+   "date": "2024-12-16",
+   "rollcalls": 36,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2024-12",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 36,
+   "votes": 1476
+  },
+  {
+   "date": "2024-10-23",
+   "rollcalls": 33,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2024-09",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 61,
+   "votes": 1381
+  },
+  {
+   "date": "2024-07-03",
+   "rollcalls": 44,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2024-06",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 88,
+   "votes": 1848
+  },
+  {
+   "date": "2024-03-25",
+   "rollcalls": 92,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2024-02",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 276,
+   "votes": 3956
+  },
+  {
+   "date": "2023-12-15",
+   "rollcalls": 24,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2023-12",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 72,
+   "votes": 1032
+  },
+  {
+   "date": "2023-10-20",
+   "rollcalls": 27,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2023-09",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 81,
+   "votes": 1161
+  },
+  {
+   "date": "2023-07-04",
+   "rollcalls": 39,
+   "rosterAbsent": 0,
+   "rosterSeen": 40,
+   "seatsChanged": 0,
+   "sessionId": "2023-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 117,
+   "votes": 1677
   }
  ],
  "sessions": [
@@ -143,78 +242,285 @@
    "sessionLabel": "令和7年9月定例会",
    "sourceUrl": "https://www.pref.nara.lg.jp/n161/70052.html",
    "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf"
+   ],
+   "rollcalls": 37,
+   "sessionId": "2025-06",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/69328.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf"
+   ],
+   "rollcalls": 93,
+   "sessionId": "2025-02",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/68414.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf"
+   ],
+   "rollcalls": 36,
+   "sessionId": "2024-12",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/67888.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+    "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf"
+   ],
+   "rollcalls": 33,
+   "sessionId": "2024-09",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/67352.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13381/20240626_giinbetsu_hyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13381/20240626_giinbetsu_hyoketsu.pdf",
+    "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf"
+   ],
+   "rollcalls": 44,
+   "sessionId": "2024-06",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/66575.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf"
+   ],
+   "rollcalls": 92,
+   "sessionId": "2024-02",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/65420.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf"
+   ],
+   "rollcalls": 24,
+   "sessionId": "2023-12",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/64844.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+    "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf"
+   ],
+   "rollcalls": 27,
+   "sessionId": "2023-09",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/64062.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "pdfUrls": [
+    "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf"
+   ],
+   "rollcalls": 39,
+   "sessionId": "2023-06",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/n161/63604.html",
+   "unknownCells": 0
   }
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員名簿（五十音順）",
    "url": "https://www.pref.nara.lg.jp/n161/52534.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 定例（臨時）県議会の概要",
    "url": "https://www.pref.nara.lg.jp/n161/18579.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 令和8年9月定例会の概要",
    "url": "https://www.pref.nara.lg.jp/n161/p114059.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和8年9月定例会 2026-10-08議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/26052/20261008_giinbetsu_hyoketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和8年9月定例会 2026-10-23議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/26052/20261023_giinbetsu_hyoketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 令和8年6月定例会の概要",
    "url": "https://www.pref.nara.lg.jp/n161/p114029.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和8年6月定例会 2026-07-02議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/24098/20260702_giinbetsu_hyoketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 令和8年2月定例会の概要",
    "url": "https://www.pref.nara.lg.jp/n161/p114001.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和8年2月定例会 2026-03-25議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/21459/20260325_giinbetsu_hyoketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 令和7年12月定例会の概要",
    "url": "https://www.pref.nara.lg.jp/n161/70511.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和7年12月定例会 2025-12-15議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/18768/20251215_giinbetsu_hyoketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 令和7年9月定例会の概要",
    "url": "https://www.pref.nara.lg.jp/n161/70052.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和7年9月定例会 2025-10-09議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/18767/20251009_giinbetsu_hyoketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:06:06.130Z",
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
    "name": "奈良県議会 議員別の議案等に対する表決結果（令和7年9月定例会 2025-10-24議決分）",
    "url": "https://www.pref.nara.lg.jp/documents/18767/20251024_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和7年6月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/69328.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和7年6月定例会 2025-07-02議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和7年2月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/68414.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和7年2月定例会 2025-03-25議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和6年12月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/67888.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和6年12月定例会 2024-12-16議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和6年9月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/67352.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和6年9月定例会 2024-10-08議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和6年9月定例会 2024-10-23議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和6年6月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/66575.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和6年6月定例会 2024-06-26議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13381/20240626_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和6年6月定例会 2024-07-03議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和6年2月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/65420.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和6年2月定例会 2024-03-25議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和5年12月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/64844.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和5年12月定例会 2023-12-15議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和5年9月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/64062.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和5年9月定例会 2023-10-06議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和5年9月定例会 2023-10-20議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 令和5年6月定例会の概要",
+   "url": "https://www.pref.nara.lg.jp/n161/63604.html"
+  },
+  {
+   "fetchedAt": "2026-12-28T22:33:54.200Z",
+   "name": "奈良県議会 議員別の議案等に対する表決結果（令和5年6月定例会 2023-07-04議決分）",
+   "url": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf"
   }
  ]
 }

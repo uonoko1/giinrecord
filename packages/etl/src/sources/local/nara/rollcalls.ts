@@ -1,11 +1,9 @@
 import type { LocalMember, LocalRollCall, LocalUnmatchedName, LocalVote, VoteValue } from "@seiji-kiroku/shared";
 import { NARA_ASSEMBLY } from "./site.ts";
-import { UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
+import { legendMeaning, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
 // 氏名の突き合わせは 7 県で共通（#636）。部分列一致にした理由は name-match.ts に書いてある。
 // 部分列一致が要るのは、文字層で字が欠ける列があるため（「芦髙清友」の外字「芦」は 6月定例会分、「西川均」の「均」は両方）。
 import { localNameKey as nameKey, matchBySubsequence as matchName, type NameMatch } from "../name-match.ts";
-// 字形の揺れ（〇 U+3007・✕ U+2715）は凡例を引くときだけ寄せる。raw は原文のまま（#674）。
-import { legendKey } from "../glyph-variants.ts";
 
 export type { NameMatch };
 export { nameKey, matchName };
@@ -34,10 +32,10 @@ export function mapLegend(raw: string, legend: string): LocalVote {
   return mapped ? { raw, legend, mapped } : { raw, legend };
 }
 
-/** 寄せても凡例に無いセルは例外（丸めない・推定しない。#569）。 */
+/** 字形の揺れは凡例を引くときだけ寄せ、raw は原文のまま（#674）。寄せても凡例に無いセルは例外（丸めない・推定しない。#569）。 */
 export function legendOf(raw: string, votes: Record<string, string>, label: string): string {
   if (raw === UNKNOWN_CELL) return UNKNOWN_LEGEND;
-  const meaning = votes[legendKey(raw)];
+  const meaning = legendMeaning(raw, votes);
   if (!meaning) throw new Error(`${label}: cell "${raw}" is not in the legend (${Object.keys(votes).join("")})`);
   return meaning;
 }
@@ -55,6 +53,11 @@ export interface PdfSource {
 
 const nameGroupKey = (nameText: string, group: string): string => `${nameText}\t${group}`;
 
+/** 種別の 2 列の縦書きを読み違えたまま公開した id。採決のページの URL なので、種別を正した後も変えない（#1273） */
+const PUBLISHED_IDS: Readonly<Record<string, string>> = {
+  "pref-29-2026-09-20261023-議員提出議案-議第87号": "pref-29-2026-09-20261023-議議案員提出-議第87号",
+};
+
 export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly LocalMember[], session: SessionInfo): { rollCalls: LocalRollCall[]; unmatched: LocalUnmatchedName[] } {
   const rollCalls: LocalRollCall[] = [];
   const baseIds = new Map<string, number>();
@@ -66,9 +69,17 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
       if (match.memberId === "" && match.candidates.length > 0) candidatesByName.set(nameGroupKey(pdf.members[i].nameText, pdf.members[i].group), match.candidates);
     });
     const ymd = pdf.date.replace(/-/g, "");
+    const unnumbered = new Map<string, number>();
     for (const row of pdf.rows) {
       if (/[\s/\\]/.test(row.kind + row.number)) throw new Error(`${pdfUrl}: kind/number "${row.kind} ${row.number}" cannot be used in an id`);
-      const base = `${NARA_ASSEMBLY.id}-${session.sessionId}-${ymd}-${row.kind}-${row.number}`;
+      let numberForId = row.number;
+      if (!/\d/.test(row.number)) {
+        const n = (unnumbered.get(row.kind) ?? 0) + 1;
+        unnumbered.set(row.kind, n);
+        numberForId = `無番号${n}`;
+      }
+      const id = `${NARA_ASSEMBLY.id}-${session.sessionId}-${ymd}-${row.kind}-${numberForId}`;
+      const base = PUBLISHED_IDS[id] ?? id;
       baseIds.set(base, (baseIds.get(base) ?? 0) + 1);
       const votes: LocalRollCall["votes"] = row.cells.map((raw, i) => {
         const value = mapLegend(raw, legendOf(raw, pdf.legend.votes, base));

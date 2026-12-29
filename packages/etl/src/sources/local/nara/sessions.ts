@@ -1,6 +1,7 @@
 import { parse } from "node-html-parser";
 import { cleanText, NARA_ORIGIN, resolveNaraUrl, warekiYear } from "./site.ts";
 import { SessionTally } from "../session-tally.ts";
+import type { MonthDay } from "./votes-pdf.ts";
 
 /**
  * 奈良県議会「定例（臨時）県議会の概要」（Issue #202）。
@@ -58,9 +59,15 @@ export interface SessionPage {
   sessionLabel: string;
   /** 「議員別の議案等に対する表決結果」PDF（ページの並び順）。無ければ []（会期中＝まだ議決していない） */
   pdfUrls: string[];
+  /** 表決 PDF の URL → リンク文言の議決日（「（10月8日議決分）」）。1 会期に 1 本のときは書かれないことがある */
+  linkDates: ReadonlyMap<string, MonthDay>;
+  /** 「提出議案と議決結果」PDF（議案ごとの議決月日が載る） */
+  resultsPdfUrl?: string;
 }
 
 const VOTE_PDF_TEXT = /^議員別の議案等に対する表決結果/;
+const LINK_DATE = /\((\d{1,2})月(\d{1,2})日議決分\)/;
+const RESULTS_PDF_TEXT = /^提出議案と議決結果/;
 
 /** 会期ページ → 会期の原文と表決 PDF の一覧。h1 が index のリンク文言と食い違えば例外。 */
 export function parseSessionPage(html: string, baseUrl: string, expected: { sessionLabel: string }): SessionPage {
@@ -70,13 +77,18 @@ export function parseSessionPage(html: string, baseUrl: string, expected: { sess
   const h1 = cleanText(contents.querySelector("h1")?.text ?? "").normalize("NFKC");
   if (h1 !== `${expected.sessionLabel}の概要`) throw new Error(`${baseUrl}: h1 "${h1}" does not match the index link "${expected.sessionLabel}の概要"`);
   const pdfUrls: string[] = [];
+  const linkDates = new Map<string, MonthDay>();
+  let resultsPdfUrl: string | undefined;
   for (const a of contents.querySelectorAll("a")) {
     const text = cleanText(a.text);
+    if (RESULTS_PDF_TEXT.test(text)) resultsPdfUrl ??= resolveNaraUrl(a.getAttribute("href") ?? "", baseUrl);
     if (!VOTE_PDF_TEXT.test(text)) continue;
     const href = (a.getAttribute("href") ?? "").trim();
     if (!/\.pdf$/i.test(href)) throw new Error(`${baseUrl}: 議員別の議案等に対する表決結果 link is not a PDF: ${href}`);
     const url = resolveNaraUrl(href, baseUrl);
     if (!pdfUrls.includes(url)) pdfUrls.push(url);
+    const date = text.normalize("NFKC").match(LINK_DATE);
+    if (date) linkDates.set(url, { month: Number(date[1]), day: Number(date[2]) });
   }
-  return { sessionLabel: h1.replace(/の概要$/, ""), pdfUrls };
+  return { sessionLabel: h1.replace(/の概要$/, ""), pdfUrls, linkDates, ...(resultsPdfUrl ? { resultsPdfUrl } : {}) };
 }

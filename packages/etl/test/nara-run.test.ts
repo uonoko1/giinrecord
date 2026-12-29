@@ -25,10 +25,22 @@ const files: Record<string, string> = {
   [`${origin}/documents/18767/20251009_giinbetsu_hyoketsu.pdf`]: "18767_20251009_giinbetsu_hyoketsu.pdf",
   [`${origin}/documents/18767/20251024_giinbetsu_hyoketsu.pdf`]: "18767_20251024_giinbetsu_hyoketsu.pdf",
 };
-function fakeFetcher(): Fetcher & { urls: string[] } {
+/** 2026-12-29 の県のページ（いまの任期の 14 会期すべて。#1273） */
+const termFiles: Record<string, string> = {
+  ...files,
+  [`${origin}/n161/18579.html`]: "../nara-term/18579_20261229.html",
+  ...Object.fromEntries(["p114080", "p114059", "69328", "68414", "67888", "67352", "66575", "65420", "64844", "64062", "63604"].map((p) => [`${origin}/n161/${p}.html`, `../nara-term/${p}.html`])),
+  ...Object.fromEntries([
+    "26052/20261008_giinbetsu_hyoketsu", "26052/20261023_giinbetsu_hyoketsu", "13377/20250702_giinbetsu_hyoketsu", "13378/20250325_giinbetsu_hyoketsu",
+    "13379/20241216_giinbetsu_hyoketsu", "13380/20241008_giinbetsu_hyoketsu", "13380/20241023_giinbetsu_hyoketsu", "13381/20240626_giinbetsu_hyoketsu",
+    "13381/20240703_giinbetsu_hyoketsu", "13382/r060325giinbetsuhyoketsu", "13383/r051215giinbetsuhyoketsu", "13383/20231215giketsukekka",
+    "13384/r051006giinbetsuhyoketsu", "13384/r051020giinbetsuhyoketsu", "13385/r050704giinbetsuhyoketsu", "13385/20230704giketsukekka",
+  ].map((p) => [`${origin}/documents/${p}.pdf`, `../nara-term/${p.replace("/", "_")}.pdf`])),
+};
+function fakeFetcher(files_ = files): Fetcher & { urls: string[] } {
   const urls: string[] = [];
   const read = (url: string) => {
-    const f = files[url];
+    const f = files_[url];
     if (!f) throw new Error(`unexpected fetch ${url}`);
     urls.push(url);
     return readFileSync(new URL(`./fixtures/nara/${f}`, import.meta.url));
@@ -90,17 +102,9 @@ test("runNara + buildLocalAssembly + writeLocalAssembly: 契約どおりに書�
   assert.ok(!("counts" in rc));
 });
 
-/**
- * **#901: 既定を 2 → 4 にしたので、既定のまま走らせた形を通しで固定する。**
- *
- * **`--sessions` を渡さない月次ワークフロー（`.github/workflows/local-assemblies.yml`）が実際に走る形。**
- * **`defaultSessionsFor("nara")` を直に渡している**ので、**既定を動かせばこのテストが動く**
- * （**数字を手で書き写した定数にすると、既定を変えても気づけない**）。
- */
-test("#901 runNara: 既定（`--sessions 4`）で 4 会期 5 本・180 採決。3・4 会期目が増えても未突合 0・不明 0", async () => {
+test("#901 runNara: `--sessions 4` で 4 会期 5 本・180 採決。3・4 会期目が増えても未突合 0・不明 0", async () => {
   const f = fakeFetcher();
-  const run = await runNara({ sessions: defaultSessionsFor("nara"), fetchedAt: "2026-09-21T00:00:00.000Z", fetcher: f });
-  assert.equal(defaultSessionsFor("nara"), 4, "既定（ここが動いたら下の数字も測り直すこと）");
+  const run = await runNara({ sessions: 4, fetchedAt: "2026-09-21T00:00:00.000Z", fetcher: f });
   assert.deepEqual(run.sessions.map((s) => [s.sessionId, s.rollcalls, s.unknownCells, (s.pdfUrls ?? []).length]), [
     ["2026-06", 37, 0, 1],
     ["2026-02", 88, 0, 1],
@@ -125,7 +129,7 @@ test("#901 runNara: 既定（`--sessions 4`）で 4 会期 5 本・180 採決。
 });
 
 test("#901 runNara(4) + buildLocalAssembly: 180 × 40 = 7,200 セル、契約違反 0", async () => {
-  const run = await runNara({ sessions: defaultSessionsFor("nara"), fetchedAt: "2026-09-21T00:00:00.000Z", fetcher: fakeFetcher() });
+  const run = await runNara({ sessions: 4, fetchedAt: "2026-09-21T00:00:00.000Z", fetcher: fakeFetcher() });
   const built = buildLocalAssembly({
     assembly: NARA_ASSEMBLY, members: run.roster.members, rollCalls: run.rollCalls, fetchedAt: "2026-09-21T00:00:00.000Z",
     rosterAsOf: run.roster.asOf, sources: run.sources, sessions: run.sessions, unmatched: run.unmatched,
@@ -152,4 +156,30 @@ test("#901 runNara(4) + buildLocalAssembly: 180 × 40 = 7,200 セル、契約違
   const dir = await mkdtemp(join(tmpdir(), "giinrecord-nara4-"));
   await writeLocalAssembly(dir, built);
   assert.deepEqual(await validateLocalAssemblies(dir), [], "**#928 の名簿の窓も含めて違反 0**");
+});
+
+/** `--sessions` を渡さない定期の取り込みと同じ形。既定を動かせばここが落ちる。 */
+test("#1273 runNara: 既定で、いまの任期の 14 会期・638 採決を読む", async () => {
+  const f = fakeFetcher(termFiles);
+  const run = await runNara({ sessions: defaultSessionsFor("nara"), fetchedAt: "2026-12-29T00:00:00.000Z", fetcher: f });
+  assert.deepEqual(run.sessions.map((s) => [s.sessionId, s.rollcalls, s.unknownCells]), [
+    ["2026-09", 33, 0], ["2026-06", 37, 0], ["2026-02", 88, 0], ["2025-12", 34, 0], ["2025-09", 21, 0], ["2025-06", 37, 0], ["2025-02", 93, 0],
+    ["2024-12", 36, 0], ["2024-09", 33, 0], ["2024-06", 44, 0], ["2024-02", 92, 0], ["2023-12", 24, 0], ["2023-09", 27, 0], ["2023-06", 39, 0],
+  ]);
+  assert.equal(run.rollCalls.length, 638);
+  assert.equal(new Set(run.rollCalls.map((r) => r.id)).size, 638, "id の重複");
+  // 辞めた 3 人は名簿に居ないので、誰にも寄せない
+  assert.deepEqual(run.unmatched.map((u) => [u.nameText, u.rollCallIds.length]).sort(), [["原山大亮", 254], ["清水勉", 295], ["福田倫也", 182]].sort());
+  // 見出しに議決日が無い PDF の日付は、リンク文言（2024-02、2023-09）か「提出議案と議決結果」（2023-12、2023-06）から取る
+  assert.deepEqual(["2024-02", "2023-12", "2023-09", "2023-06"].map((id) => [...new Set(run.rollCalls.filter((r) => r.sessionId === id).map((r) => r.date))]),
+    [["2024-03-25"], ["2023-12-15"], ["2023-10-06", "2023-10-20"], ["2023-07-04"]]);
+  // 日付の補完に使わない会期では「提出議案と議決結果」を取りに行かない
+  assert.equal(f.urls.filter((u) => /giketsukekka/.test(u)).length, 2);
+});
+
+test("#1273 runNara: リンク文言の議決日と PDF の見出しが食い違えば止まる", async () => {
+  const f = fakeFetcher(termFiles);
+  const text = f.text;
+  f.text = async (url) => (await text(url)).replace("（10月23日議決分）", "（10月22日議決分）");
+  await assert.rejects(() => runNara({ sessions: 1, fetchedAt: "2026-12-29T00:00:00.000Z", fetcher: f }), /PDF says 2026-10-23, the link says 10月22日/);
 });
