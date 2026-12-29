@@ -4,26 +4,24 @@ import { fetchText } from "../fetch.ts";
 import { warekiToIso } from "./sangiin-members.ts";
 
 /**
- * 衆議院 質問答弁情報（Issue #106）。
- *   一覧: https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/kaiji{回次}_l.htm（Shift_JIS）
- *   経過: .../shitsumon/{回次}{番号3桁}.htm（Shift_JIS）。提出年月日・会派名・答弁書受領年月日はここにしか無い。
- * 一覧は提出者氏名（空白なし「緒方林太郎君」）、経過ページは「緒方　林太郎君」。名寄せは空白を除くので同じ人に落ちる。
- * 提出者欄に載る氏名は1人。複数人で出した質問は「田村　智子君外三名」（第222回 質問第12号）で、残りの氏名はページに無い。
+ * 衆議院 質問答弁情報（Issue #106）。一覧・経過ページとも Shift_JIS。
+ * 経過ページ {BASE}/{回次}{番号3桁}.htm にしか無いもの: 提出年月日・会派名・答弁書受領年月日。
+ * 提出者は一覧が「緒方林太郎君」、経過ページが「緒方　林太郎君」。名寄せが空白を除くので同じ人に落ちる。
+ * 提出者欄の氏名は1人だけ。複数人の質問は「田村　智子君外三名」（第222回 質問第12号）で、残りの氏名はページに無い。
  */
 const BASE = "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon";
 
-/** 質問の一覧ページの URL（meta.sources 用）。 */
+/** meta.sources にも載せる。 */
 export const shugiinQuestionListUrl = (session: number) => `${BASE}/kaiji${session}_l.htm`;
 
-/** 一覧ページの1行。 */
 export interface ShugiinQuestionListItem {
   number: number;
   title: string;
-  /** 提出者氏名の原文（「緒方林太郎君」）。 */
+  /** 原文（「緒方林太郎君」）。 */
   submitterText: string;
-  /** 経過状況の原文（「答弁受理」）。 */
+  /** 原文（「答弁受理」）。 */
   status: string;
-  /** 経過ページ（絶対URL）。 */
+  /** 経過ページ。 */
   href: string;
   questionUrl?: string;
   answerUrl?: string;
@@ -37,26 +35,26 @@ export class ShugiinQuestionParseError extends Error {
 }
 
 /**
- * 一覧ページ kaiji{回次}_l.htm。構造（2026-08-23 確認）:
- *   table#shitsumontable > tr > td[headers=SHITSUMON.NUMBER / KENMEI / TEISHUTSUSHA / STATUS / KLINK(a 経過) / SLINK(a 質問HTML) / SLINKPDF / TLINK(a 答弁HTML) / TLINKPDF]
+ * 構造（2026-08-23 確認）: table#shitsumontable > tr > td[headers=SHITSUMON.{NUMBER / KENMEI / TEISHUTSUSHA / STATUS /
+ * KLINK(a 経過) / SLINK(a 質問HTML) / SLINKPDF / TLINK(a 答弁HTML) / TLINKPDF}]
  */
 export function parseShugiinQuestionList(html: string, sourceUrl: string): ShugiinQuestionListItem[] {
   const out: ShugiinQuestionListItem[] = [];
-  const table = parse(html).querySelector("#shitsumontable") ?? undefined;
-  for (const tr of table?.querySelectorAll("tr") ?? []) {
-    const cell = (header: string) => tr.querySelector(`td[headers="SHITSUMON.${header}"]`) ?? undefined;
-    const number = toInt(squash(cell("NUMBER")?.text ?? ""));
-    const href = cell("KLINK")?.querySelector("a[href]")?.getAttribute("href");
-    if (number === undefined || !href) continue;
+  for (const tr of parse(html).querySelector("#shitsumontable")?.querySelectorAll("tr") ?? []) {
+    const cell = (header: string) => tr.querySelector(`td[headers="SHITSUMON.${header}"]`);
+    const text = (header: string) => squash(cell(header)?.text ?? "");
+    const rawHref = (header: string) => cell(header)?.querySelector("a[href]")?.getAttribute("href");
     const link = (header: string) => {
-      const h = cell(header)?.querySelector("a[href]")?.getAttribute("href");
+      const h = rawHref(header);
       return h ? new URL(h, sourceUrl).href : undefined;
     };
+    const number = toInt(text("NUMBER"));
+    const href = rawHref("KLINK");
+    if (number === undefined || !href) continue;
     const questionUrl = link("SLINK");
     const answerUrl = link("TLINK");
     out.push({
-      number, title: squash(cell("KENMEI")?.text ?? ""), submitterText: squash(cell("TEISHUTSUSHA")?.text ?? ""),
-      status: squash(cell("STATUS")?.text ?? ""), href: new URL(href, sourceUrl).href,
+      number, title: text("KENMEI"), submitterText: text("TEISHUTSUSHA"), status: text("STATUS"), href: new URL(href, sourceUrl).href,
       ...(questionUrl ? { questionUrl } : {}), ...(answerUrl ? { answerUrl } : {}),
     });
   }
@@ -65,15 +63,19 @@ export function parseShugiinQuestionList(html: string, sourceUrl: string): Shugi
 }
 
 /**
- * 経過ページ {回次}{番号}.htm。構造（2026-08-23 確認）:
- *   table.table > tr > td[headers=KOMOKU]（項目）/ td[headers=NAIYO]（内容）
- *   項目: 国会回次 / 国会区別 / 質問番号 / 質問件名 / 提出者名 / 会派名 / 質問主意書提出年月日 / 内閣転送年月日 / 答弁延期通知受領年月日 /
- *         答弁延期期限年月日 / 答弁書受領年月日 / 撤回年月日 / 撤回通知年月日 / 経過状況
- * 空欄（<br>）は「未定または無し」なので省略する（推定しない）。答弁書受領年月日が空なら answerUrl も付けない（一覧のリンクは先に張られうる）。
+ * 構造（2026-08-23 確認）: table.table > tr > td[headers=KOMOKU]（項目）/ td[headers=NAIYO]（内容）。
+ * 項目: 国会回次 / 国会区別 / 質問番号 / 質問件名 / 提出者名 / 会派名 / 質問主意書提出年月日 / 内閣転送年月日 / 答弁延期通知受領年月日 /
+ *       答弁延期期限年月日 / 答弁書受領年月日 / 撤回年月日 / 撤回通知年月日 / 経過状況
+ * 空欄（<br>）は「未定または無し」なので省略する（推定しない）。
+ * 一覧の答弁リンクは受領より先に張られうるので、答弁書受領年月日が空なら answerUrl も付けない。
  */
-export function parseShugiinQuestion(html: string, sourceUrl: string, links: { questionUrl?: string; answerUrl?: string }): Question {
+export function parseShugiinQuestion(
+  html: string,
+  sourceUrl: string,
+  links: Pick<ShugiinQuestionListItem, "questionUrl" | "answerUrl">,
+): Question {
   const root = parse(html);
-  const value = (label: string) => squash(valueCell(root, label) ?? "");
+  const value = (label: string) => squash(valueNextTo(root, label) ?? "");
   const session = toInt(value("国会回次"));
   const number = toInt(value("質問番号"));
   if (session === undefined || number === undefined) throw new ShugiinQuestionParseError("国会回次・質問番号が読めません", sourceUrl);
@@ -96,7 +98,7 @@ export function parseShugiinQuestion(html: string, sourceUrl: string, links: { q
   };
 }
 
-/** 提出者欄の原文「緒方 林太郎君」→ ["緒方 林太郎"]。「外N名」は人数であって氏名ではないので含めない。 */
+/** 「緒方 林太郎君」→ ["緒方 林太郎"]。「外N名」は人数であって氏名ではないので含めない。 */
 export function parseSubmitterNames(text: string): string[] {
   return squash(text)
     .replace(/(?<=君)\s*外[\d一二三四五六七八九十]+名$/, "")
@@ -105,7 +107,7 @@ export function parseSubmitterNames(text: string): string[] {
     .filter(Boolean);
 }
 
-/** 一覧→各経過ページを順に取得して Question[] にする。経過ページは答弁の受領で内容が変わるのでキャッシュしない。 */
+/** 経過ページは答弁の受領で内容が変わるのでキャッシュしない。 */
 export async function fetchShugiinQuestions(session: number): Promise<Question[]> {
   const listUrl = shugiinQuestionListUrl(session);
   const items = parseShugiinQuestionList(await fetchText(listUrl, "shift_jis", { noCache: true, session }), listUrl);
@@ -116,8 +118,8 @@ export async function fetchShugiinQuestions(session: number): Promise<Question[]
   return out;
 }
 
-/** 項目名セル（td[headers=KOMOKU]）の右隣の内容セルのテキスト。無ければ undefined。 */
-function valueCell(root: HTMLElement, label: string): string | undefined {
+/** テキストが label の td の、次の td のテキスト。 */
+function valueNextTo(root: HTMLElement, label: string): string | undefined {
   for (const td of root.querySelectorAll("td")) {
     if (squash(td.text) !== label) continue;
     let next = td.nextElementSibling;
@@ -131,7 +133,7 @@ function toInt(s: string): number | undefined {
   return /^\d+$/.test(s) ? Number(s) : undefined;
 }
 
-/** NBSP・全角空白を含む空白の連続を1つにして trim。 */
+/** 空白の連続を1つにして trim。JS の \s は NBSP・全角空白（U+3000）も含む。 */
 export function squash(s: string): string {
-  return s.replace(/[\s 　]+/g, " ").trim();
+  return s.replace(/\s+/g, " ").trim();
 }
