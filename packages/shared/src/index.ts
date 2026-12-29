@@ -863,9 +863,9 @@ export interface LocalAssemblyMeta {
    * **上の突き合わせの母数**（#757。**「0 件」と「1 件も見ていない」は違う**ので、食い違いが 0 でも必ず出す）。
    *   - `rows`: その議会の採決の総数
    *   - `checked`: 実際に突き合わせた採決の数
-   *   - `noCounts`: **`counts` の欄が PDF に無い**ので突き合わせられなかった数（奈良・徳島・高知・秋田）
-   *   - `unreadableCells`: **凡例が引けなかったセルがある**ので突き合わせられなかった数（滋賀・鳥取）。
-   *     その行は `mapped` が無く、意味で数えると 0 になるため、母数に入れると偽の食い違いが出る
+   *   - `noCounts`: **賛成者数・反対者数が PDF にそろっていない**ので突き合わせられなかった数（奈良・徳島は欄が無く、秋田は反対者数が空の行がある）
+   *   - `unreadableCells`: **凡例が引けなかったセルがある**ので突き合わせられなかった数。そのセル次第で公表値に合いうる行だけで、
+   *     全部どちらに転んでも合わない行は食い違いに数える（#1120）
    */
   countChecked: { rows: number; checked: number; noCounts: number; unreadableCells: number };
   /**
@@ -940,5 +940,3 @@ export interface LocalUnmatchedName {
    */
   reason?: "brokenGlyph" | "sourceConflict";
 }
-
-export const zzRed: number = "red";
