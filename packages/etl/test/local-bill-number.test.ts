@@ -34,7 +34,7 @@ test("#1024 実際に公開していた壊れた番号を、どれも止める",
 test("#1024 座標の誤差で並びが崩れた番号を止める", () => {
   const scrambled = {
     "pref-02": "第号4", "pref-04": "の1390", "pref-05": "案議第4号", "pref-19": "第議4号", "pref-24": "4第号", "pref-29": "第議4号", "pref-31": "案第4号議",
-    "pref-32": "認承第6号", "pref-36": "号第4", "pref-39": "発議第4号", "pref-41": "第甲4号議案",
+    "pref-32": "認承第6号", "pref-36": "号第4", "pref-39": "発議第4号", "pref-41": "第甲4号議案", "pref-43": "第号4",
   };
   for (const [pref, n] of Object.entries(scrambled)) assert.ok(bill(pref, n), `${pref} ${n}`);
 });

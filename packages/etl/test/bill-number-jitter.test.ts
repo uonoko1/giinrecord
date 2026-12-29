@@ -13,13 +13,14 @@ import { byPoints, byUlp, withJitter, type Nudge } from "./pdf-jitter.ts";
  * 2026-12-29 に手元で同じずれを入れて、変わった行 0 / 6,249 行を確かめた。
  */
 interface Row { number: string; title: string }
-type Parse = (bytes: Buffer) => Promise<{ rows: Row[] } | { sections: { rows: Row[] }[] }>;
+type Parse = (bytes: Buffer) => Promise<{ rows: Row[] } | { sections: { rows: Row[] }[] } | { tables: { rows: Row[] }[] }>;
 
 /** 県ごとの母数。`unreadable` は、ずらさなくても例外になる PDF（様式が違う・文字が無い） */
 const FIXTURES: Record<string, { dirs: string[]; read: number; rows: number; unreadable: number }> = {
   akita: { dirs: ["akita", "akita-half-dash"], read: 10, rows: 270, unreadable: 0 },
   aomori: { dirs: ["aomori"], read: 7, rows: 243, unreadable: 0 },
   kochi: { dirs: ["kochi"], read: 7, rows: 327, unreadable: 0 },
+  kumamoto: { dirs: ["kumamoto"], read: 4, rows: 181, unreadable: 0 },
   mie: { dirs: ["mie", "mie-horizontal-heading"], read: 27, rows: 502, unreadable: 4 },
   miyagi: { dirs: ["miyagi"], read: 13, rows: 649, unreadable: 0 },
   nara: { dirs: ["nara", "nara-term"], read: 15, rows: 465, unreadable: 8 },
@@ -48,7 +49,7 @@ for (const [pref, want] of Object.entries(FIXTURES)) {
     const { parseVotePdf } = (await import(`../src/sources/local/${pref}/votes-pdf.ts`)) as { parseVotePdf: Parse };
     const bills = (file: URL, by?: Nudge) => withJitter(file, by, async (bytes) => {
       const pdf = await parseVotePdf(bytes);
-      return ("rows" in pdf ? pdf.rows : pdf.sections.flatMap((s) => s.rows)).map((r) => `${r.number}｜${r.title}`);
+      return ("rows" in pdf ? pdf.rows : ("sections" in pdf ? pdf.sections : pdf.tables).flatMap((t) => t.rows)).map((r) => `${r.number}｜${r.title}`);
     });
     const seen = { read: 0, rows: 0, unreadable: 0 };
     for (const [k, file] of fixtureUrls(want.dirs).entries()) {

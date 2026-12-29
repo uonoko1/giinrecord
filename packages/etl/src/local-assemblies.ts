@@ -33,8 +33,10 @@ import { YAMANASHI_ASSEMBLY } from "./sources/local/yamanashi/site.ts";
 import { runYamanashi } from "./sources/local/yamanashi/index.ts";
 import { OKINAWA_ASSEMBLY } from "./sources/local/okinawa/site.ts";
 import { runOkinawa } from "./sources/local/okinawa/index.ts";
+import { KUMAMOTO_ASSEMBLY } from "./sources/local/kumamoto/site.ts";
+import { runKumamoto } from "./sources/local/kumamoto/index.ts";
 
-export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NARA_ASSEMBLY, SHIMANE_ASSEMBLY, KOCHI_ASSEMBLY, SHIGA_ASSEMBLY, AOMORI_ASSEMBLY, AKITA_ASSEMBLY, SAGA_ASSEMBLY, YAMANASHI_ASSEMBLY, OKINAWA_ASSEMBLY };
+export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NARA_ASSEMBLY, SHIMANE_ASSEMBLY, KOCHI_ASSEMBLY, SHIGA_ASSEMBLY, AOMORI_ASSEMBLY, AKITA_ASSEMBLY, SAGA_ASSEMBLY, YAMANASHI_ASSEMBLY, OKINAWA_ASSEMBLY, KUMAMOTO_ASSEMBLY };
 
 /** 議会ごとの取得部が返す形（buildLocalAssembly の入力になる部分）。 */
 export interface LocalSourceRun {
@@ -66,6 +68,7 @@ export const LOCAL_SOURCES: Record<string, LocalSource> = {
   saga: { assembly: SAGA_ASSEMBLY, run: runSaga },
   yamanashi: { assembly: YAMANASHI_ASSEMBLY, run: runYamanashi },
   okinawa: { assembly: OKINAWA_ASSEMBLY, run: runOkinawa },
+  kumamoto: { assembly: KUMAMOTO_ASSEMBLY, run: runKumamoto },
 };
 
 /** `defaultSessionsFor` が議会ごとの値を持たない議会に返す `--sessions` の既定（#901）。 */
@@ -112,6 +115,8 @@ const LOCAL_SESSIONS_DEFAULT: Readonly<Record<string, number>> = {
   yamanashi: 18,
   // 14 会期目（令和6年第2回・6月定例会）が、2024年6月の選挙の後の最初の会期。14 会期すべて読める（#774）
   okinawa: 14,
+  // 18 会期目（令和5年5月臨時会）が任期で最初の会期（#781）。その前の令和5年2月は 2023-04 の選挙の前（IN 9 / OUT 7）。18 会期すべて読める
+  kumamoto: 18,
 };
 
 /** **その議会の `--sessions` の既定**。持っていない議会（と知らない名前）には `DEFAULT_LOCAL_SESSIONS`。 */
