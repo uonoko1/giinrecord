@@ -156,6 +156,8 @@ pnpm etl:cabinet-history      # 官邸の歴代ページと、候補になった
 git diff --stat data/cabinets
 ```
 
+議員でなくなった人は公式プロフィールへのリンクが消えるので、前の `history.json` で結びついていた行をそのまま残す（#1045）。
+
 代が増えたときは、先に `packages/etl/src/sources/kantei-cabinet.ts` の `CABINET` を上げる。総選挙のあとは、`packages/etl/src/sources/member-profiles.ts` の総選挙の日付の表にも 1 行足す。
 
 ## **取り込む項目を増やしたときの遡り**（#1190。**実装が正しくてもデータには出ない**）

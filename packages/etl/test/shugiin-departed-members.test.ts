@@ -84,6 +84,14 @@ test("#1045 戻ってきた人は 1 人のままで、元職の印が消え、�
   assert.deepEqual(m.terms.map((t) => [t.sessionFrom, t.sessionTo, t.timesElected]), [[224, 224, 4], [222, 222, 3]]);
 });
 
+test("#1045 次の国会までに外れた大臣の役職は消えない", async () => {
+  const posts: EtlRun["posts"] = [{ kind: "閣僚等", roles: ["総務大臣"], name: "議員20", kana: "ぎいん", house: "shugiin",
+    effectiveDate: "2026-09-17", effectiveDateText: "令和８年９月１７日発足", sourceUrl: "https://www.kantei.go.jp/jp/105/meibo/index.html" }];
+  const { members } = await runEtl([{ ...BEFORE, posts }, { ...NEXT_SESSION, posts }, { ...NEXT_SESSION, posts }]);
+  assert.equal(members["議員20"].current, false);
+  assert.deepEqual(members["議員20"].timeline.flatMap((e) => (e.kind === "cabinetRole" ? [e.role] : [])), ["総務大臣"]);
+});
+
 const PREVIOUS: PreviousShugiin = { session: 222, asOf: "2026-11-01", members: people(1, 40, 3).map((m) => ({ ...m, current: true, terms: [{ ...m.terms[0], sessionFrom: 222, sessionTo: 222 }] })) };
 const next = (members: Member[], session = 222, previous = PREVIOUS) => () => continueShugiinRoster(previous, { asOf: "2026-12-01", members }, session);
 

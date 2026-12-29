@@ -374,7 +374,7 @@ for (const [session, house, roster] of rosterTargets) {
 const cabinetRoles: MatchedCabinetRole[] = [];
 {
   const { pages, posts } = await fetchCabinetPosts(CABINET);
-  const matched = matchCabinetPosts(posts, [...members, ...shugiin.members], { session: memberSession, cabinet: CABINET });
+  const matched = matchCabinetPosts(posts, [...members, ...shugiin.members], { session: memberSession, cabinet: CABINET, previous: carried.members });
   const withoutHouse = pages.reduce((n, p) => n + p.withoutHouse, 0);
   const people = new Set(matched.entries.map((e) => e.memberId)).size;
   const t = matched.tally;

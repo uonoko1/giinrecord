@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import type { Bill, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, Speech } from "@seiji-kiroku/shared";
 import { stableJson } from "../src/json.ts";
+import type { CabinetPost } from "../src/sources/kantei-cabinet.ts";
 
 /**
  * `cli.ts` を子プロセスで続けて走らせ、最後の `members/` を見る（#1643 / #1045）。
@@ -15,7 +16,7 @@ const run = promisify(execFile);
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 
 /** 1 回の実行と、そのとき公開されているもの。 */
-export interface EtlRun { sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[] }
+export interface EtlRun { sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[]; posts?: CabinetPost[] }
 
 const SANGIIN: Member = {
   id: "m_fixture", name: "一 郎", kana: "いち ろう", house: "sangiin",
@@ -35,7 +36,7 @@ const STUBS: Record<string, string> = {
   "sources/sangiin-questions.ts": `export const fetchSangiinQuestions = async () => [];`,
   "sources/kokkai-attendance.ts": `export const fetchCommitteeAttendance = async () => [];`,
   "sources/kokkai-committee.ts": `export const fetchCommitteeRosters = async () => [];`,
-  "sources/kantei-cabinet.ts": `export const fetchCabinetPosts = async () => ({ pages: [], posts: [] });`,
+  "sources/kantei-cabinet.ts": `${RUN} export const fetchCabinetPosts = async () => ({ pages: [], posts: run.posts ?? [] });`,
 };
 
 async function writeHook(work: string): Promise<string> {
