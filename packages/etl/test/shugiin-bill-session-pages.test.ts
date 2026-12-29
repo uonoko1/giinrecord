@@ -212,6 +212,68 @@ describe("受理日と結果は院ごとに重ねる（#1284）", () => {
   });
 });
 
+describe("番号の無い議案は、提出回次・種類・件名が同じページを 1 件にまとめる（#1644）", () => {
+  /** 216-承諾「令和五年度一般会計予備費…」の第216回（閉会中審査）と第217回（両院承諾）のページ。 */
+  const P216 = "1DDD876";
+  const P217 = "1DDDDEA";
+  const FIRST = `216-承諾-${P216}`;
+  const SECOND = `216-承諾-${P217}`;
+  const add = (...lists: Bill[][]) => {
+    const bills = new Map<string, Bill>();
+    for (const list of lists) for (const page of list) addShugiinBillPage(bills, page, list);
+    return bills;
+  };
+
+  test("2 ページは提出回次・種類・件名が同じで id が違い、まとめると後の回次の結果になる", () => {
+    assert.deepEqual([bill(P216).id, bill(P217).id], [FIRST, SECOND]);
+    const bills = add([bill(P216)], [bill(P217)]);
+    assert.deepEqual([...bills.keys()], [FIRST]);
+    const merged = bills.get(FIRST)!;
+    assert.equal(merged.id, FIRST);
+    assert.deepEqual(merged.mergedIds, [SECOND]);
+    assert.deepEqual(merged.result, { shugiin: "承諾", sangiin: "承諾" });
+    assert.deepEqual(merged.received, { shugiin: "2024-11-29", sangiin: "2025-05-20" });
+  });
+
+  test("取り直しても増えず、値も変わらない（日次）", () => {
+    const once = add([bill(P216)], [bill(P217)]);
+    assert.deepEqual(add([...once.values()], [bill(P216)], [bill(P217)]), once);
+    assert.deepEqual(add([...once.values()], [bill(P217)]), once);
+  });
+
+  test("後のページから読み始めても、id は最も早いページのものになる", () => {
+    assert.deepEqual([...add([bill(P217)], [bill(P216)]).keys()], [FIRST]);
+  });
+
+  test("まとめたあとで衆院が件名を直しても、別の議案に戻らない", () => {
+    const fixed: Bill = { ...bill(P217), title: "直した件名" };
+    const bills = add([bill(P216)], [bill(P217)], [fixed]);
+    assert.deepEqual([...bills.keys()], [FIRST]);
+    assert.equal(bills.get(FIRST)!.title, "直した件名");
+    assert.deepEqual(add([...bills.values()], [bill(P216)], [fixed]), bills);
+  });
+
+  test("提出回次・種類・件名のどれかが違えばまとめない", () => {
+    const base = bill(P217);
+    for (const other of [
+      { ...base, session: 217 },
+      { ...base, kindText: "決算" },
+      { ...base, title: base.title.replace("令和五年度", "令和六年度") },
+      { ...base, title: `${base.title}（その２）` },
+    ]) assert.equal(add([bill(P216)], [other]).size, 2, JSON.stringify([other.session, other.kindText, other.title]));
+  });
+
+  test("同じ一覧に同じ件名が 2 行あれば別の議案なので、まとめない。取り直しても、次の回次でも混ざらない", () => {
+    const a = bill(P216);
+    const b: Bill = { ...a, id: "216-承諾-1DDD877" };
+    const next: Bill = { ...a, id: "216-承諾-1DDDDEB" };
+    const bills = add([a, b], [a, b]);
+    assert.deepEqual([...bills.values()], [a, b]);
+    // 次の回次の一覧に 1 行だけ在っても、どちらの続きか決められない
+    assert.equal(add([a, b], [next]).size, 3);
+  });
+});
+
 describe("cli.ts の取り込みループが後勝ちに戻っていないこと（#1218）", () => {
   /**
    * **`mergeShugiinBill` が在っても、`cli.ts` が呼ばなければ喪失は戻る。**
@@ -295,7 +357,7 @@ describe("取り込みの順序: 新しいページが古いページに負け�
 
   test("cli.ts は addShugiinBillPage を使い、自分で set していない", () => {
     const src = readFileSync(new URL("../src/cli.ts", import.meta.url), "utf8");
-    assert.match(src, /addShugiinBillPage\(shugiinBills, b\)/, "cli.ts が addShugiinBillPage を呼んでいない");
+    assert.match(src, /addShugiinBillPage\(shugiinBills, b, list\)/, "cli.ts が addShugiinBillPage を呼んでいない");
     // **引数順を自前で書ける形（直接 set / 直接 merge）が残っていないこと**
     assert.doesNotMatch(src, /shugiinBills\.set\(/, "cli.ts が自分で shugiinBills.set している（引数順を取り違えられる）");
     assert.doesNotMatch(src, /mergeShugiinBill\(/, "cli.ts が自分で mergeShugiinBill を呼んでいる（引数順を取り違えられる）");

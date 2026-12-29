@@ -3,21 +3,49 @@
  "id": "200-決算-1DCE41A",
  "kind": "その他",
  "kindText": "決算",
+ "mergedIds": [
+  "200-決算-1DCE616",
+  "200-決算-1DCF5EE",
+  "200-決算-1DD072E",
+  "200-決算-1DD0FDE",
+  "200-決算-1DD2952",
+  "200-決算-1DD3602",
+  "200-決算-1DD4B06",
+  "200-決算-1DD4E3A",
+  "200-決算-1DD5EEE",
+  "200-決算-1DD717A",
+  "200-決算-1DD7752"
+ ],
  "received": {
   "shugiin": "2019-11-19"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2019-12-09"
+   "date": "2023-01-23"
   }
  },
  "result": {
-  "shugiin": "閉会中審査"
+  "shugiin": "議決"
  },
  "session": 200,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE41A.htm",
- "status": "衆議院で閉会中審査",
+ "shugiinGroupStance": {
+  "no": [
+   "立憲民主党・無所属",
+   "日本維新の会",
+   "国民民主党・無所属クラブ",
+   "日本共産党",
+   "有志の会",
+   "れいわ新選組"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "公明党"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7752.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "平成三十年度政府関係機関決算書"
 }

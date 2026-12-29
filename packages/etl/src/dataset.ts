@@ -388,6 +388,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
   // bills/: index と各ファイルの整合、sourceUrl、会派態度（推定）の形（Issue #72）
   const billIndex = (await read<BillSummary[]>("bills/index.json")) ?? [];
   const billIds = new Set<string>();
+  const mergedBillIds: string[] = [];
   for (let i = 0; i < billIndex.length; i++) {
     const s = billIndex[i];
     if (billIds.has(s.id)) v.push(`bills/index.json: duplicate id ${s.id}`);
@@ -400,6 +401,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
     if (b.id !== s.id) v.push(`${rel}: id ${b.id} !== ${s.id}`);
     if (b.session !== s.session) v.push(`${rel}: session ${b.session} !== ${s.session}`);
     if (b.house !== s.house) v.push(`${rel}: house ${b.house} !== ${s.house}`);
+    mergedBillIds.push(...(b.mergedIds ?? []));
     checkSource(rel, b);
     const st = b.shugiinGroupStance;
     if (st !== undefined) {
@@ -418,6 +420,9 @@ export async function validateDataset(dir: string): Promise<string[]> {
   else if (stableJson(bySession) !== stableJson(billsBySession(billIndex))) {
     v.push("bills/by-session.json: does not match bills/index.json (recount by house and session)");
   }
+  // まとめた id（#1644）が別の議案の id でもあると、以前の id からどの議案か決まらない
+  const everyBillId = [...billIds, ...mergedBillIds];
+  v.push(...everyBillId.filter((id, i) => everyBillId.indexOf(id) !== i).map((id) => `bills/: mergedIds has ${id}, which already belongs to another bill`));
   const billFiles = new Set(billIndex.map((s) => `bills/${s.session}/${s.id}.json`));
   for (const rel of await listJsonFiles(dir, "bills")) {
     if (rel !== "bills/index.json" && rel !== "bills/by-session.json" && !billFiles.has(rel)) v.push(`${rel}: not in bills/index.json (stale file from a previous run?)`);

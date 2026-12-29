@@ -710,6 +710,13 @@ describe("writeDataset / validateDataset: docs/DATA_CONTRACT.md の不変条件"
     cleanup();
   });
 
+  test("まとめた id（mergedIds）が別の議案の id でもあれば違反。以前の id からどの議案か決まらない（#1644）", async () => {
+    patch<Bill>(dir, "bills/221/221-閣法-3.json", (b) => ({ ...b, mergedIds: ["221-決算-1DE0001"] }));
+    assert.deepEqual(await validateDataset(dir), []);
+    patch<Bill>(dir, "bills/221/221-閣法-3.json", (b) => ({ ...b, mergedIds: ["221-衆法-1"] }));
+    assert.match((await validateDataset(dir)).join("\n"), /mergedIds has 221-衆法-1,/);
+  });
+
   test("bills/index.json に載っていない bills/{session}/{id}.json（前回実行の残骸）は違反", async () => {
     const b = readJson<Bill>(dir, "bills/221/221-閣法-3.json");
     writeFileSync(join(dir, "bills/221/221-閣法-99.json"), stableJson({ ...b, id: "221-閣法-99" }));
