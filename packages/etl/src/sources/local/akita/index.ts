@@ -8,34 +8,22 @@ import { parseVotePdf } from "./votes-pdf.ts";
 import { sessionOf, toLocalRollCalls, type PdfSource } from "./rollcalls.ts";
 
 /**
- * 秋田県議会 ETL の取得部（Issue #759、地方議会 10 議会目）。
- *   名簿（1 ページ）→ 概要ハブ → 年度の一覧 → 年度ページ（20＋1）→ 賛否 PDF（154 本）。
- * 取得先は県議会の公式ホストだけ（PoliteFetcher。UA 明記・1 秒以上間隔・robots.txt 遵守）。
- * **HTML は UTF-8**（滋賀の `textShiftJis` は使わない）。PDF はキャッシュ、HTML は毎回取得。
+ * 秋田県議会の取得部（#759）。名簿 → 概要ハブ → 年度の一覧 → 年度ページ（20＋1）→ 賛否 PDF（154 本）。
+ * 取得先は県議会の公式ホストだけ。HTML は UTF-8（滋賀の `textShiftJis` は要らない）。
  *
- * ## **`sessions` は「本会議日」の単位である**（既存 9 県と違う）
- * **秋田の賛否 PDF は 1 本会議日に 1 本**（#615 / #753）で、**1 つの定例会に 7 本ある年もある**
- * （令和6年第1回定例会《2月議会》は 2月20日・2月28日・3月19日の 3 本）。
- * **`sessionId` を「定例会」の単位にすると、1 つの会期に PDF が 7 本入る形になり、
- * 年度ページの会期の名前が 154 本のうち 8 本で読めない**（`第１定例会` のように `回` が無い形。
- * `sessions.ts` の docblock）。
- * **だから `sessionId` は `{西暦}-{月2桁}-{日2桁}`（議決日）にする**——
- * **これは PDF 自身の中にある事実だけから決まり、HTML の文言の揺れに依らない。**
- * **同じ議決日に 2 本の PDF があることは無い**（実測: 154 本の議決日は 154 通り）。
+ * `sessions` の単位は本会議日。賛否 PDF は本会議日に 1 本（#615 / #753）で、1 つの定例会に 7 本ある年もある。
+ * 定例会を単位にすると、年度ページの会期名が 154 本のうち 8 本で読めない（`第１定例会` のように `回` が無い）。
+ * だから `sessionId` は PDF の中の議決日 `{西暦}-{月2桁}-{日2桁}` にする。154 本の議決日は 154 通りで、重ならない。
  *
- * ## **HTTP リクエストは 3 ＋ 年度ページ数 ＋ PDF の本数**
- * **`--sessions N` は「新しいほうから N 本の PDF」**（既存 9 県と同じ数え方だが、単位が本会議日）。
- * **既定の N = 2 なら、年度ページ 1〜2 本と PDF 2 本で済む**（新しい年度から順に見て、
- * **N 本ぶん集まったら残りの年度ページは取りに行かない**）。
- * **154 本すべてを取ると 154 リクエストになる**（4 秒間隔で 10 分強）。
+ * `--sessions N` は新しいほうから N 本の PDF。N 本集まったら残りの年度ページは取りに行かない
+ * （154 本すべてで 154 リクエスト、4 秒間隔で 10 分強）。
  *
- * ## **議員ごとのプロフィールページは取りに行かない**（青森 #750 と同じ判断）
- * **41 名ぶんで毎月 41 リクエスト増える。** **ふりがなは `roster.ts` の docblock のとおり空にする。**
+ * 議員ごとのプロフィールページは取りに行かない（青森 #750 と同じ。毎月 41 リクエスト増えるため）。
+ * ふりがなは `roster.ts` のとおり空のまま。
  *
- * ## **読めない PDF は落とさずに数える**（滋賀 #741 と同じ扱い）
- * **秋田は 154 本すべてに文字層があり、実測では 1 本も読めない本が無い**（2026-09-13）が、
- * **将来 1 本が画像 PDF に差し替わったときに、その日の採決が黙って消えないようにする。**
- * **`meta.unreadableSources` に URL と理由を残す**——書かないと「その日の採決は無かった」と読めてしまう。
+ * 読めない PDF は落とさず `unreadableSources` に URL と理由を残す（滋賀 #741 と同じ）。
+ * 2026-09-13 の実測では 154 本すべてに文字層があるが、画像 PDF に差し替わったとき
+ * 書かずにおくと「その日の採決は無かった」と読めてしまう。
  */
 export interface Fetcher {
   text(url: string): Promise<string>;
@@ -52,20 +40,30 @@ export interface AkitaRun {
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; skippedRows: number; pdfUrls: string[] }[];
 }
 
+const messageOf = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+
+/** 最初に読める議決月日の本会議日 `{西暦}-{月}-{日}`。年は会期の月から年またぎを見る。 */
+function plenaryDayOf(pdf: PdfSource["pdf"], pdfUrl: string, session: { year: number; month: number }): string {
+  const first = pdf.rows.map((r) => r.dateText).find((t) => t !== "") ?? "";
+  const md = first.normalize("NFKC").replace(/[\s　]/g, "").match(/^(\d{1,2})月(\d{1,2})日$/);
+  if (!md) throw new Error(`${pdfUrl}: 議決月日が 1 行も読めない`);
+  const month = Number(md[1]);
+  const year = session.month - month >= 6 ? session.year + 1 : session.year;
+  return `${year}-${md[1].padStart(2, "0")}-${md[2].padStart(2, "0")}`;
+}
+
 export async function runAkita(opts: { sessions: number; fetchedAt: string; fetcher?: Fetcher; log?: (line: string) => void }): Promise<AkitaRun> {
   const log = opts.log ?? (() => {});
   const f: Fetcher = opts.fetcher ?? new PoliteFetcher(AKITA_HOST);
   const roster = parseRoster(await f.text(AKITA_ROSTER_URL));
   log(`roster: ${roster.members.length} members (as of ${roster.asOf}, 議員紹介ページの公開日)`);
 
-  // **索引は 2 段**（`sessions.ts` の docblock）。**ハブに最新年度、一覧に過去 20 年度**
+  // 索引は 2 段: ハブに最新年度、一覧に過去 20 年度（`sessions.ts`）
   const hub = await f.text(AKITA_HUB_URL);
   const years = await f.text(AKITA_YEARS_URL);
   const yearPages = parseYearPages([{ html: hub, baseUrl: AKITA_HUB_URL }, { html: years, baseUrl: AKITA_YEARS_URL }]);
   log(`year pages: ${yearPages.length}`);
 
-  // **年度ページは新しいほうから順に見て、必要な本数が集まったらやめる**
-  // （既定の N = 2 なら 1〜2 ページで足りる。取りに行くリクエストを増やさない）
   const links: PdfLink[] = [];
   const indexTally = new SessionTally();
   for (const page of yearPages) {
@@ -93,24 +91,15 @@ export async function runAkita(opts: { sessions: number; fetchedAt: string; fetc
     try {
       pdf = { pdf: await parseVotePdf(await f.bytes(link.url)), pdfUrl: link.url };
     } catch (e) {
-      // **読めない PDF でその日ごと落とさない**（滋賀 #741 と同じ判断）
-      unreadableSources.push({ url: link.url, reason: e instanceof Error ? e.message : String(e) });
-      log(`  読めない PDF（${e instanceof Error ? e.message : String(e)}）: ${link.url}`);
+      unreadableSources.push({ url: link.url, reason: messageOf(e) });
+      log(`  読めない PDF（${messageOf(e)}）: ${link.url}`);
       continue;
     }
-    // **`sessionId` は議決日から**（HTML の文言に依らない。docblock）
     const s = sessionOf(pdf.pdf, link.url);
-    const first = pdf.pdf.rows.map((r) => r.dateText).find((t) => t !== "") ?? "";
-    const md = first.normalize("NFKC").replace(/[\s　]/g, "").match(/^(\d{1,2})月(\d{1,2})日$/);
-    if (!md) throw new Error(`${link.url}: 議決月日が 1 行も読めない`);
-    const day = Number(md[2]);
-    const month = Number(md[1]);
-    const year = s.month - month >= 6 ? s.year + 1 : s.year;
-    const sessionId = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const sessionId = plenaryDayOf(pdf.pdf, link.url, s);
     if (seenSessionIds.has(sessionId)) throw new Error(`sessionId ${sessionId} が 2 回出た（${link.url}）`);
     seenSessionIds.add(sessionId);
-    // **会期の名前は PDF の見出しの原文**（`平成２９年第２回定例会（１２月２２日）`）。
-    // **読めなければ年度ページのリンクの文言**（原文のまま。**推定はしない**）
+    // 会期名は PDF の見出しの原文。読めなければ年度ページのリンクの文言（推定しない）
     const sessionLabel = pdf.pdf.headingText !== "" ? pdf.pdf.headingText : link.linkText;
     const converted = toLocalRollCalls([pdf], roster.members, { sessionId, sessionLabel, year: s.year, month: s.month });
     rollCalls.push(...converted.rollCalls);
@@ -123,7 +112,6 @@ export async function runAkita(opts: { sessions: number; fetchedAt: string; fetc
     sessions.push({
       sessionId,
       sessionLabel,
-      // **会期の出典は年度ページ**（その PDF へのリンクが載っているページ）
       sourceUrl: link.sourceUrl,
       pdfUrl: link.url,
       pdfUrls: [link.url],
