@@ -671,8 +671,8 @@ test("#1036: 自前パースが deploy-data.yml の実体どおりに読めて�
   assert.deepEqual([...resolveJob.outputs], [["ref", "${{ steps.released.outputs.ref }}"]]);
   // steps: checkout（uses、id なし）と released（id あり）の 2 つ
   assert.deepEqual(
-    resolveJob.steps.map((s) => s.id ?? `uses:${s.uses}`),
-    ["uses:actions/checkout@v4", "released"],
+    resolveJob.steps.map((s) => s.id ?? `uses:${s.uses?.split("@")[0]}`),
+    ["uses:actions/checkout", "released"],
   );
   assert.deepEqual([...githubOutputNames(resolveJob.steps[1])], ["ref"]);
 
