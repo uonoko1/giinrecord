@@ -66,6 +66,24 @@ describe("MemberPage 時系列", () => {
   });
 });
 
+describe("MemberPage 採決から、その採決の全議員の票へ", () => {
+  const paths = { "関税定率法等の一部を改正する法律案": "/rollcalls/217/217-0328-v001", "所得税法等の一部を改正する法律案": "/rollcalls/217/217-0314-v002" };
+  const expectLinks = () => {
+    for (const [name, href] of Object.entries(paths)) {
+      expect(within(screen.getByRole("tabpanel")).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+  };
+  it("「すべて」の採決行の案件名が、採決のページへのリンクになっている", () => {
+    renderPage();
+    expectLinks();
+  });
+  it("採決タブの表の案件名も同じ", async () => {
+    renderPage();
+    await userEvent.click(screen.getByRole("tab", { name: /^採決/ }));
+    expectLinks();
+  });
+});
+
 describe("MemberPage 発言行の役職", () => {
   it("役職付きの発言は役職を原文のまま表示する", async () => {
     renderPage();

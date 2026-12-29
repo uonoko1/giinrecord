@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
-import type { MemberDetail } from "../lib/data-contract";
+import type { LocalVoteEntry, MemberDetail } from "../lib/data-contract";
 import assembliesFixture from "../test-fixtures/assemblies/index.json";
 import localMember from "../test-fixtures/assemblies/member-local.json";
 import meta from "../test-fixtures/meta";
@@ -74,6 +74,16 @@ describe("地方議員の議員ページ: 表決の行は凡例付きの原文",
     expect(a).toHaveAttribute("href", "https://www.pref.miyagi.jp/documents/63622/syuusei_hyouketsu080318.pdf");
     expect(a).toHaveAttribute("target", "_blank");
     expect(a.getAttribute("rel")).toMatch(/noopener/);
+  });
+
+  it("案件名が、その議会の表決 1 件のページへのリンクになっている（「すべて」と「表決」の両方）", async () => {
+    renderPage();
+    const hrefs = () => within(screen.getByRole("tabpanel")).getAllByRole("link").map((a) => a.getAttribute("href")!).filter((h) => h.startsWith("/"));
+    const expected = detail.timeline.map((e) => `/assemblies/pref-04/rollcalls/${(e as LocalVoteEntry).rollCallId}`);
+    expect(expected).toHaveLength(4);
+    expect(hrefs()).toEqual(expected);
+    await userEvent.setup().click(screen.getByRole("tab", { name: /^表決/ }));
+    expect(hrefs()).toEqual(expected);
   });
 
   it("「投票なし」に丸めた文言を出さない（欠席と棄権の区別を消さない）", () => {
