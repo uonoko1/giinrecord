@@ -1,11 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { measuredRollCalls, measuredUnmatched, publishedMembers, publishedMeta, publishedRollCalls } from "./published-data.ts";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { DATA, measuredRollCalls, measuredUnmatched, publishedMembers, publishedMeta, publishedRollCalls } from "./published-data.ts";
 
 /** 公表した data/ を読み直して数える。固定した数は測った範囲（2026-12-11 の議決まで）に当てる */
 const PREF = "pref-44";
+const DIR = join(DATA, "assemblies", "pref-44");
 
 test("大分: 16 会期・532 採決・22,795 票。読めないセルは無い", () => {
+  assert.ok(existsSync(join(DIR, "meta.json")), "data/ が在る");
   const rcs = measuredRollCalls(PREF);
   assert.equal(rcs.length, 532);
   assert.equal(new Set(rcs.map((r) => r.sessionId)).size, 16);
