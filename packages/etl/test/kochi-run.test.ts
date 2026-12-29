@@ -92,6 +92,8 @@ test("runKochi + buildLocalAssembly + writeLocalAssembly: 契約どおりに書�
   assert.equal(built.meta.counts.members, 36);
   assert.equal(built.meta.counts.rollcalls, 47);
   assert.equal(built.meta.counts.unknownCells, 0);
+  assert.deepEqual(built.meta.countChecked, { rows: 47, checked: 47, noCounts: 0, unreadableCells: 0 }, "PDF の賛成者数・反対者数を 47 行とも突き合わせた（#1120）");
+  assert.equal(built.meta.countMismatches, undefined);
   assert.deepEqual(built.sessions.map((s) => [s.id, s.label, s.date, s.rollcalls]), [
     ["2026-06", "令和８年６月定例会", "2026-07-10", 23],
     ["2025-06", "令和７年６月定例会", "2025-06-27", 24],
