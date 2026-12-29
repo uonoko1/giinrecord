@@ -17,7 +17,7 @@ export const SUBSET_FAMILY = "Shippori Mincho";
 export const SUBSET_WEIGHT = 700;
 /** `sliceFileName({family, weight, slice: "subset"})` と同じ名前。fonts.css と public/fonts/ の両方で使う。 */
 export const SUBSET_FILE = "shippori-mincho-700.subset.woff2";
-/** サブセットが収録する字の一覧（リポジトリにコミットする）。 */
+/** 収録する字の一覧。リポジトリにコミットする。 */
 export const SUBSET_CHARS_FILE = "shippori-mincho-700.subset.txt";
 
 function codePoints(chars: Iterable<string>): number[] {
@@ -30,28 +30,20 @@ function codePoints(chars: Iterable<string>): number[] {
 }
 
 /**
- * 収録する字を `unicode-range` にする。連続するコードポイントは範囲にまとめる。
  * 範囲を書くのは、**サブセットに無い字がこの face を落としてこない**ようにするため
  * （無い字は明朝を諦めてシステムの明朝に落ちる。#468 §4-1 の実測どおり**名前は消えない**）。
  */
 export function subsetUnicodeRange(chars: Iterable<string>): string {
-  const cps = codePoints(chars);
-  if (cps.length === 0) return "";
-  const hex = (n: number) => `U+${n.toString(16).toUpperCase()}`;
-  const parts: string[] = [];
-  let start = cps[0]!;
-  let prev = start;
-  for (const cp of cps.slice(1)) {
-    if (cp === prev + 1) {
-      prev = cp;
-      continue;
-    }
-    parts.push(start === prev ? hex(start) : `${hex(start)}-${prev.toString(16).toUpperCase()}`);
-    start = cp;
-    prev = cp;
+  const runs: [number, number][] = [];
+  for (const cp of codePoints(chars)) {
+    const last = runs.at(-1);
+    if (last && cp === last[1] + 1) last[1] = cp;
+    else runs.push([cp, cp]);
   }
-  parts.push(start === prev ? hex(start) : `${hex(start)}-${prev.toString(16).toUpperCase()}`);
-  return parts.join(", ");
+  const hex = (n: number) => n.toString(16).toUpperCase();
+  return runs
+    .map(([start, end]) => (start === end ? `U+${hex(start)}` : `U+${hex(start)}-${hex(end)}`))
+    .join(", ");
 }
 
 /**
