@@ -78,7 +78,7 @@ describe("#826 本番データ: 記号の数と公表値の突き合わせが画
     expect(section).toHaveTextContent(`突き合わせたのは ${total((m) => m.countChecked.checked)} 件`);
     expect(section).toHaveTextContent("食い違ったのは 0 件です");
     // **突き合わせなかった件数の内訳も出す**（黙って母数から外さない）
-    expect(section).toHaveTextContent(`${total((m) => m.countChecked.noCounts)} 件は賛成者数の欄が PDF に無い`);
+    expect(section).toHaveTextContent(`${total((m) => m.countChecked.noCounts)} 件は賛成者数・反対者数が PDF にそろって書かれていない`);
     expect(section).toHaveTextContent(`${total((m) => m.countChecked.unreadableCells)} 件は凡例が読み取れないセルがある`);
     // **今は食い違いが無い**、を母数つきで言う
     expect(within(section).getByTestId("coverage-count-mismatch-none")).toBeInTheDocument();
