@@ -96,6 +96,13 @@
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji00366725/index.html"
  },
  {
+  "id": "pref-44",
+  "kind": "prefectural",
+  "name": "大分県議会",
+  "prefCode": "44",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
   "id": "pref-47",
   "kind": "prefectural",
   "name": "沖縄県議会",

@@ -169,12 +169,12 @@ test("#778 同じ氏名は 1 行にまとめ、rollCalls に採決の数を数�
  * （「文字層に落ちて欠ける列がある。`芦髙清友` の外字 `芦`、`西川均` の `均`」）**が、**
  * **公表データのどこにも出ていなかった。** この PR で `meta.json` に出る。
  */
-test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件だけ（測定の固定）", async () => {
+test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件と大分の 2 件だけ（測定の固定）", async () => {
   const members = JSON.parse(await readFile(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
   const found: Record<string, string[]> = {};
   const everywhere: string[] = [];
   let votes = 0;
-  assert.equal(LOCAL_PREFS.length, 13, "13 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
+  assert.equal(LOCAL_PREFS.length, 14, "14 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
   for (const p of LOCAL_PREFS) {
     const rollCalls = measuredRollCalls(p);
     for (const rc of rollCalls) votes += rc.votes.length;
@@ -193,15 +193,15 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
   // **#901 で滋賀を 2 → 19 会期にして 159,590 → 165,872**（**+6,282 セル増えても、寄った件数は奈良の 2 件のまま**）。
   // **青森で字が落ちたまま寄る `引 ユキ子`（#749 の機序 ②）は第300・301回にあり、
   // `--sessions 14` はその手前（2023-05臨時 まで）で止まるので、この範囲には 1 件も入らない。**
-  // 山梨（#782）の 20,796 セルと沖縄（#774）の 33,599 セルで 252,616。字が落ちたまま寄った氏名は増えていない
-  assert.equal(votes, 252616, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
+  // 山梨（#782）の 20,796 セルと沖縄（#774）の 33,599 セルと大分（#780）の 22,795 セルで 275,411。大分は令和6年第3回までの PDF で `𠮷` が落ちる
+  assert.equal(votes, 275411, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
   // **徳島を広げても 1 件も増えない**——**徳島の名寄せは空白を除いた完全一致だけで、
   // 寄らなかった 2 人（北島 一人・古川 広志）は `memberId` 空のまま残る**（**字を落として寄せていない**。#569）。
   // **奈良を 2 → 4 会期にすると `西川` が 125 → 180 に増える**（**同じ欠落が続く本が増えただけ**——
   // **増えた 3 本では `芦高 清友` は `芦󠄀髙清友` と IVS 付きに書かれており、字は落ちていない**）。
-  assert.deepEqual(found, { "pref-29": ["西川→西川 均 (180)", "髙清友→芦高 清友 (37)"] });
-  // **全会期でも、寄った組はこの 2 つだけ**（新しい会期で別の字が落ちたら赤くなる）
-  assert.deepEqual(everywhere.sort(), ["pref-29 西川→西川 均", "pref-29 髙清友→芦高 清友"]);
+  assert.deepEqual(found, { "pref-29": ["西川→西川 均 (180)", "髙清友→芦高 清友 (37)"], "pref-44": ["元 俊 博→元吉 俊博 (196)", "村 哲 彦→𠮷村 哲彦 (196)"] });
+  // **全会期でも、寄った組はこの 4 つだけ**（新しい会期で別の字が落ちたら赤くなる）
+  assert.deepEqual(everywhere.sort(), ["pref-29 西川→西川 均", "pref-29 髙清友→芦高 清友", "pref-44 元 俊 博→元吉 俊博", "pref-44 村 哲 彦→𠮷村 哲彦"]);
 });
 
 /**
@@ -220,7 +220,7 @@ test("#778 公表した meta.json は、公表した票から計算し直した�
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".json") && e.name !== "index.json" ? [join(dir, e.name)] : []))).flat();
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true })).filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
-  assert.equal(prefs.length, 13, "13 県ぶんを見ていること");
+  assert.equal(prefs.length, 14, "14 県ぶんを見ていること");
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
     for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));

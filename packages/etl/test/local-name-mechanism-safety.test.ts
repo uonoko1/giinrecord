@@ -76,8 +76,8 @@ const measure = (mutate: (key: string[], i: number) => string | null) => {
   return { total, self, other, none, wrong };
 };
 
-/** 測ったときの名簿（13 議会・532 人）の字数。名簿は選挙・辞職で動くので、母数は 1 割の幅で見る */
-const MEASURED_TOTAL = 2110;
+/** 測ったときの名簿（14 議会・574 人）の字数。名簿は選挙・辞職で動くので、母数は 1 割の幅で見る */
+const MEASURED_TOTAL = 2419;
 const assertMeasuring = (total: number, label: string): void =>
   assert.ok(Math.abs(total - MEASURED_TOTAL) <= MEASURED_TOTAL * 0.1, `${label}: 母数が ${MEASURED_TOTAL} → ${total} に飛んだ（名簿が読めていない）`);
 
@@ -99,6 +99,7 @@ test("#722 機序 1/3（1 文字欠落）: 別人に決まる例は無い", () =
   // **県が `白井 幸則` と `九里 学` を名簿から外した**（#901 で広げたからではない）。
   // **母数が減っても `wrong` は空のままである。**
   // **2026-12-29 に山梨（pref-19、#782）の 35 名と沖縄（pref-47、#774）の 46 名が入って 2,110（13 議会・532 名）**になった。`wrong` は空のまま。
+  // **同じ日に大分（pref-44、#780）の 42 名が入って 2,419（14 議会・574 名）**になった。`wrong` は空のまま。
   // **佐賀は「一次資料どうしが 1 文字違いで食い違う」議会**（`猪村利恵子`/`猪村理恵子`、
   // `桃崎祐介`/`桃崎裕介`）**なので、1 文字欠落で別人に寄る経路が開いていないかが特に効く。**
   // **測り直した結果、佐賀を入れても `wrong` は空のままである**（other 0）。
