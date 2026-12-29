@@ -34,7 +34,8 @@ const PENDING = "［集計中］";
  */
 export default function Home({ data = bundled, membersByAssembly = bundledMembersByAssembly }: { data?: Dataset; membersByAssembly?: readonly MemberAssemblyCount[] }) {
   const recent = [...data.rollcalls].sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_LIMIT);
-  const latestSession = data.meta?.sessions.length ? Math.max(...data.meta.sessions) : undefined;
+  // 召集されたばかりの国会には採決が無く、採決一覧のページも無い（#1643）。だから meta.sessions ではなく採決から取る
+  const latestSession = recent[0]?.session;
   // 数えるのは**現職だけ**（#351）。元職を足すと参院が 307 名になり、**定数248を超える**。
   // 読者は「参議院議員が307人いる」と読むし、`/members` の既定（現職のみ247名）とも食い違う。
   // 元職を収録していること自体は /coverage が「議員 307 名」として別に書いている。
