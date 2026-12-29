@@ -98,8 +98,8 @@ const LOCAL_SESSIONS_DEFAULT: Readonly<Record<string, number>> = {
   shimane: 12,
   // 14 本目（令和5年2月定）は 2023-04 の選挙の前（IN 4 / OUT 5）。#928 は 753 日で鳴らない
   saga: 13,
-  // 12 会期目（令和5年9月）は会派の見出しの罫線が無く読めない。読める範囲はすべて選挙の後
-  tottori: 11,
+  // 17 会期目（令和5年5月臨時会）が任期で最初の会期。その前の令和5年2月は 2023-04 の選挙の前。17 会期すべて読める（#1273）
+  tottori: 17,
   // 20 会期目（2023-02）は選挙の前（IN 12 / OUT 11）。#928 は 1,315 日で鳴らない
   shiga: 19,
 };
@@ -801,6 +801,7 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if ("resultAbsent" in rc && rc.resultAbsent !== true) v.push(`${rel}: resultAbsent must be true when present`);
       // counts はその欄がある PDF（宮城・鳥取・島根）だけ。あれば yes / no は数値、present（宮城）・voting（宮城・鳥取）は公表する議会だけ
       if (rc.counts !== undefined && ([rc.counts.yes, rc.counts.no].some((n) => typeof n !== "number") || ("present" in rc.counts && typeof rc.counts.present !== "number") || ("voting" in rc.counts && typeof rc.counts.voting !== "number"))) v.push(`${rel}: counts.yes / no must be numbers (counts, present and voting optional)`);
+      if ("countsRaw" in rc && (typeof rc.countsRaw !== "string" || rc.countsRaw === "" || rc.counts !== undefined)) v.push(`${rel}: countsRaw must be a non-empty string and is only for a row without counts`);
       // referredCommittees は付託委員会の欄がある議会（島根）だけ。あれば空でない文字列の空でない配列
       if ("referredCommittees" in rc && (!Array.isArray(rc.referredCommittees) || rc.referredCommittees.length === 0 || rc.referredCommittees.some((c) => typeof c !== "string" || c === ""))) v.push(`${rel}: referredCommittees must be a non-empty array of non-empty strings when present`);
       if ("voteSubject" in rc && (typeof rc.voteSubject !== "string" || rc.voteSubject === "")) v.push(`${rel}: voteSubject must be a non-empty string when present`);

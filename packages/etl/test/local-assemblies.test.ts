@@ -84,6 +84,20 @@ test("writeLocalAssembly + validateLocalAssemblies: 契約どおりのパスに 
   assert.deepEqual(await validateLocalAssemblies(dir), []);
 });
 
+test("#1273 validateLocalAssemblies: countsRaw は空でなく、counts と一緒には持てない", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "giinrecord-local-"));
+  const id = "pref-04-398-20251217-発議案-8";
+  const { counts: _, ...worded } = rollCall(id, "2025-12-17", [{ memberId: "p_04_a", nameText: "柚木 貴光", group: "g", value: yes }]);
+  const violations = async (extra: Partial<LocalRollCall>): Promise<string[]> => {
+    const rc = { ...worded, ...extra };
+    await writeLocalAssembly(dir, buildLocalAssembly({ assembly: MIYAGI_ASSEMBLY, members: [member("p_04_a", "柚木 貴光")], rollCalls: [rc], fetchedAt: "2026-08-24T00:00:00.000Z", rosterAsOf: "2026-04-23", sources: [], sessions: [{ sessionId: "398", sessionLabel: "x", sourceUrl: "https://www.pref.miyagi.jp/x.html", pdfUrl: PDF }] }));
+    return (await validateLocalAssemblies(dir)).filter((v) => v.includes("countsRaw"));
+  };
+  assert.deepEqual(await violations({ countsRaw: "賛成者数「不採択24」" }), []);
+  assert.equal((await violations({ countsRaw: "" })).length, 1);
+  assert.equal((await violations({ countsRaw: "賛成者数「不採択24」", counts: { voting: 1, yes: 1, no: 0 } })).length, 1);
+});
+
 test("validateLocalAssemblies: sourceUrl のホストが議会の公式ホストでない・凡例の無い値・議員数×議案数≠セル数・index に無い memberId を違反にする", async () => {
   const dir = await mkdtemp(join(tmpdir(), "giinrecord-local-"));
   const members = [member("p_04_a", "柚木 貴光")];

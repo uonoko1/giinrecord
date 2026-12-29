@@ -1,19 +1,19 @@
 {
  "assemblyId": "pref-31",
  "countChecked": {
-  "checked": 626,
-  "noCounts": 0,
-  "rows": 631,
+  "checked": 720,
+  "noCounts": 2,
+  "rows": 727,
   "unreadableCells": 5
  },
  "counts": {
-  "cells": 21688,
+  "cells": 24997,
   "members": 35,
-  "rollcalls": 631,
+  "rollcalls": 727,
   "unknownCells": 0,
-  "unmatchedNames": 2
+  "unmatchedNames": 4
  },
- "fetchedAt": "2026-12-28T16:02:16.475Z",
+ "fetchedAt": "2026-12-29T01:45:35.646Z",
  "rosterAsOf": "2023-04-30",
  "sessionRosterCoverage": [
   {
@@ -158,6 +158,50 @@
    "unmatchedNames": 2,
    "unmatchedVotes": 100,
    "votes": 1700
+  },
+  {
+   "date": "2023-10-13",
+   "rollcalls": 51,
+   "rosterAbsent": 3,
+   "rosterSeen": 32,
+   "seatsChanged": 2,
+   "sessionId": "2023-09",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 102,
+   "votes": 1734
+  },
+  {
+   "date": "2023-08-30",
+   "rollcalls": 3,
+   "rosterAbsent": 3,
+   "rosterSeen": 32,
+   "seatsChanged": 3,
+   "sessionId": "2023-08-rinji",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 9,
+   "votes": 105
+  },
+  {
+   "date": "2023-06-30",
+   "rollcalls": 41,
+   "rosterAbsent": 3,
+   "rosterSeen": 32,
+   "seatsChanged": 3,
+   "sessionId": "2023-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 123,
+   "votes": 1435
+  },
+  {
+   "date": "2023-05-10",
+   "rollcalls": 1,
+   "rosterAbsent": 3,
+   "rosterSeen": 32,
+   "seatsChanged": 3,
+   "sessionId": "2023-05-rinji",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 3,
+   "votes": 35
   }
  ],
  "sessions": [
@@ -264,313 +308,410 @@
    "sessionLabel": "令和5年11月定例会",
    "sourceUrl": "https://www.pref.tottori.lg.jp/314478.htm",
    "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+   "rollcalls": 51,
+   "sessionId": "2023-09",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/311657.htm",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tottori.lg.jp/secure/1331661/R5.8giketsukekka.pdf",
+   "rollcalls": 3,
+   "sessionId": "2023-08-rinji",
+   "sessionLabel": "令和5年8月臨時会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/312428.htm",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka_sengir.pdf",
+   "rollcalls": 41,
+   "sessionId": "2023-06",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/310844.htm",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tottori.lg.jp/secure/1321310/R5.5giketsukekka.pdf",
+   "rollcalls": 1,
+   "sessionId": "2023-05-rinji",
+   "sessionLabel": "令和5年5月臨時会",
+   "sourceUrl": "https://www.pref.tottori.lg.jp/310746.htm",
+   "unknownCells": 0
   }
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議員名簿（五十音順）",
    "url": "https://www.pref.tottori.lg.jp/75928.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 定例会・臨時会の概要",
    "url": "https://www.pref.tottori.lg.jp/87621.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和8年11月定例会）",
    "url": "https://www.pref.tottori.lg.jp/330461.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年11月定例会、2026-12-21議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1438851/R8.12.21_giketsukekka_chigiteian.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年11月定例会、2026-12-21議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1438849/R8.12.21_giketsukekka_giinteian.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年11月定例会、2026-12-21議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和8年9月定例会）",
    "url": "https://www.pref.tottori.lg.jp/329499.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年9月定例会、2026-10-13議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1431502/R8.9giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年9月定例会、2026-10-13議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1431500/R8.10.13giinteishutsugiankaketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年9月定例会、2026-10-13議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1431501/R8.10.13seiganchinjokaketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和8年6月定例会）",
    "url": "https://www.pref.tottori.lg.jp/328150.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年6月定例会、2026-06-29議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1422217/R8.6giketsukekka0629.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年6月定例会、2026-06-29議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1422215/r8.6.29giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年6月定例会、2026-06-29議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1422215/R8.6.29%20giinteishutsugian_giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年6月定例会、2026-06-29議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1422216/R8.6.29_seiganchinjogiketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和8年2月定例会）",
    "url": "https://www.pref.tottori.lg.jp/326506.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年2月定例会、2026-03-09議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1412313/R0802sengikekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年2月定例会、2026-03-25議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1412311/R8.2giketsukekka0325.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年2月定例会、2026-03-25議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1412309/R8.2giketsukekka0325.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和8年2月定例会、2026-03-25議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1412310/R8.2giketsukekka0325.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和7年12月定例会）",
    "url": "https://www.pref.tottori.lg.jp/325250.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年12月定例会、2025-12-03議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1409605/R7.12.3giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年12月定例会、2025-12-22議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1404907/R7.12.22giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年12月定例会、2025-12-22議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1404906/R7.12.22giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年12月定例会、2025-12-22議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1404909/R7.12.22giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和7年9月定例会）",
    "url": "https://www.pref.tottori.lg.jp/323980.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年9月定例会、2025-10-08議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1396549/R7.9giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年9月定例会、2025-10-08議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1396548/R7.9giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和7年6月定例会）",
    "url": "https://www.pref.tottori.lg.jp/322232.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年6月定例会、2025-06-12議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1394859/R7_6_sengigiketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年6月定例会、2025-06-30議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1385959/R7.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年6月定例会、2025-06-30議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1385957/R7.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年6月定例会、2025-06-30議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1385958/R7.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和7年2月定例会）",
    "url": "https://www.pref.tottori.lg.jp/320610.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年2月定例会、2025-03-06議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1376361/R7_2_sengiketsu.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年2月定例会、2025-03-24議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1376359/R7.2giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年2月定例会、2025-03-24議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1376357/R7.2giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和7年2月定例会、2025-03-24議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1376358/R7.2giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和6年11月定例会）",
    "url": "https://www.pref.tottori.lg.jp/319525.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年11月定例会、2024-12-19議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1369845/R6.11giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年11月定例会、2024-12-19議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1369844/R6.11giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年11月定例会、2024-12-19議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1369849/R6.11giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和6年9月定例会）",
    "url": "https://www.pref.tottori.lg.jp/318408.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年9月定例会、2024-10-10議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1362545/R0609gikeysukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年9月定例会、2024-10-10議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1362543/R0609gikeysukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年9月定例会、2024-10-10議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1362544/R0609gikeysukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和6年6月定例会）",
    "url": "https://www.pref.tottori.lg.jp/316912.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年6月定例会、2024-07-03議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1353173/R6.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年6月定例会、2024-07-03議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1353171/R6.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年6月定例会、2024-07-03議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1353169/R6.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年6月定例会、2024-07-03議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1353170/R6.6giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和6年2月定例会）",
    "url": "https://www.pref.tottori.lg.jp/315291.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年2月定例会、2024-03-06議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1344176/R6-2_giketsukekka_0306sengi.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年2月定例会、2024-03-22議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1344174/giketsukekka_R6.2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年2月定例会、2024-03-22議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1344172/giketsukekka_R6.2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和6年2月定例会、2024-03-22議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1344173/giketsukekka_R6.2.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議案等の議決結果（令和5年11月定例会）",
    "url": "https://www.pref.tottori.lg.jp/314478.htm"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年11月定例会、2023-12-04議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1338979/R5_11_sengigiketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年11月定例会、2023-12-20議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1338977/R5-11_giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年11月定例会、2023-12-20議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1338976/R5-11_giketsukekka.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:02:16.475Z",
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
    "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年11月定例会、2023-12-20議決分）",
    "url": "https://www.pref.tottori.lg.jp/secure/1338981/R5-11_giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議案等の議決結果（令和5年9月定例会）",
+   "url": "https://www.pref.tottori.lg.jp/311657.htm"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年9月定例会、2023-10-13議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年9月定例会、2023-10-13議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1327065/R5_9_giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年9月定例会、2023-10-13議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1327066/R5_9_giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議案等の議決結果（令和5年8月臨時会）",
+   "url": "https://www.pref.tottori.lg.jp/312428.htm"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年8月臨時会、2023-08-30議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1331661/R5.8giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年8月臨時会、2023-08-30議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1332788/R5.8giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議案等の議決結果（令和5年6月定例会）",
+   "url": "https://www.pref.tottori.lg.jp/310844.htm"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年6月定例会、2023-06-14議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka_sengir.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年6月定例会、2023-06-30議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年6月定例会、2023-06-30議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1321867/R5.6giketsukekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議案等の議決結果（令和5年5月臨時会）",
+   "url": "https://www.pref.tottori.lg.jp/310746.htm"
+  },
+  {
+   "fetchedAt": "2026-12-29T01:45:35.646Z",
+   "name": "鳥取県議会 議決結果・議員別の賛否の状況（令和5年5月臨時会、2023-05-10議決分）",
+   "url": "https://www.pref.tottori.lg.jp/secure/1321310/R5.5giketsukekka.pdf"
   }
  ]
 }
