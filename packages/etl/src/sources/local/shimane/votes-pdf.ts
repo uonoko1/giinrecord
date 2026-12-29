@@ -1,12 +1,14 @@
 import { cluster, joinVertical, readPages, type Item, type PageGeometry } from "../pdf-table.ts";
 import { joinText, textLines } from "../cell-text.ts";
+import { readVotePages } from "./outlined-text.ts";
+import { ruledCell, ruledRows, rowsInCell } from "./ruled-rows.ts";
 
 /**
  * 島根県議会「議員別採決結果一覧」PDF の表復元（#221、会期ごとの差分は #232）。
  *
- * 罫線は用紙全体の格子で、1 議案 1 行の高さと一致しない。そこで文字の位置で表を復元する:
+ * 罫線を描く本（2025-09 まで）は、罫線のセルで行を決める（ruled-rows.ts）。罫線を取り出せない本は、文字の位置で決める。
  *   - 列: 議員の欄は 1 ページ目の縦書き氏名の x。左側の 6 欄の x はその PDF のヘッダと本文の書き出しから引く（Columns）。
- *   - 行: 議案番号の欄の y を行の中心にする。件名・付託委員会・票はその中心に揃っている。
+ *   - 行（罫線を取り出せない本）: 議案番号の欄の y を行の中心にする。件名・付託委員会・票はその中心に揃っている。
  * 会期ごとに PDF の作りが違うので、x も境目も決め打ちにしない。置けなかったセルは UNKNOWN_CELL にして数える（推定しない）。
  *
  * 議決日はこの PDF に無いので、同じ会期の「議決結果一覧」PDF（parseResultsPdf）から読む。
@@ -17,10 +19,10 @@ export const UNKNOWN_LEGEND = "抽出不能";
 export interface VoteRow {
   /** 節見出しの原文から「（）」を外したもの。節見出しの無い会期は kindOf が決める */
   kind: string;
-  /** 議案等番号の原文（番号の無い行は原文の「ー」） */
+  /** 議案等番号の原文（番号の無い行は原文の「ー」。欄が空なら ""） */
   number: string;
   title: string;
-  /** 付託委員会の原文（ページの並び順。付託省略は原文の「ー」） */
+  /** 付託委員会の原文（ページの並び順。付託省略は原文の「ー」。欄が空なら []） */
   referredCommittees: string[];
   result: string;
   /** PDF に書かれた賛成者数・反対者数（cells から数え直さない） */
@@ -192,12 +194,15 @@ function bodyTopOf(page: PageGeometry, head: Item): number {
 const NUMBER_HEADER_KIND: Record<string, string> = { "議案番号": "議案" };
 /** 番号の接頭辞が種別を名乗るもの（「請願第17号」）。 */
 const SELF_NAMED_KIND = ["請願", "陳情"] as const;
+/** 番号の欄に番号ではなく「所管事務の調査に関する常任委員長報告」と書く行（2023-11、2025-02）。 */
+export const CHAIR_REPORT_KIND = "委員長報告";
 
 /** 行の kind。節見出し → 番号の接頭辞 → 議案番号の欄のヘッダの順に引き、どれも無ければ落とす。 */
 function kindOf(section: string | undefined, numberHeader: string, number: string, pageNo: number): string {
   if (section !== undefined) return section;
   const self = SELF_NAMED_KIND.find((k) => number.startsWith(k));
   if (self) return self;
+  if (number.endsWith(CHAIR_REPORT_KIND)) return CHAIR_REPORT_KIND;
   const kind = NUMBER_HEADER_KIND[numberHeader];
   if (!kind) throw new Error(`page ${pageNo} ${number}: no 節見出し and 議案番号 header "${numberHeader}" does not say what the table is`);
   return kind;
@@ -211,17 +216,6 @@ const MAX_REFERRED_OFFSET = 2;
 const CELL_GAP = 13;
 
 const inX = (it: Item, [lo, hi]: readonly [number, number]): boolean => it.x >= lo && it.x < hi;
-
-/**
- * 文字を囲む上下の罫線。縦書きのラベルは結合セルなので、罫線があればどの行を覆うかがそのまま分かる。
- * 罫線を描かない本（2025-11 以降）では undefined。
- */
-function ruledCell(it: Item, hlines: PageGeometry["hlines"]): { lo: number; hi: number } | undefined {
-  const ys = hlines.filter((l) => l.x0 <= it.cx && it.cx <= l.x1).map((l) => l.y);
-  const lo = Math.max(...ys.filter((y) => y < it.cy));
-  const hi = Math.min(...ys.filter((y) => y > it.cy));
-  return Number.isFinite(lo) && Number.isFinite(hi) ? { lo, hi } : undefined;
-}
 
 /** 連合審査会の名前は欄に収まらず折り返される（2024-02 第1号）。「・」で始まる行と、「会」で終わっていない行の続きを前の行につなぐ。 */
 function joinWrappedCommittees(lines: string[]): string[] {
@@ -358,7 +352,7 @@ export interface DropTiedForTest {
 
 /** 議員別採決結果一覧 PDF を表に戻す。 */
 export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest): Promise<VotePdf> {
-  const pages = await readPages(bytes);
+  const pages = await readVotePages(bytes);
   if (pages.length === 0) throw new Error("empty PDF");
 
   const heads = pages.map((page, pi) => {
@@ -445,16 +439,26 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
       else if (inX(i, band.referred)) refItems.push(i);
     };
     for (const i of body) if (i.x < band.referred[1]) place(i);
-    const anchors = cluster(numItems.map((i) => i.y), 4).sort((a, b) => b - a);
+    const ruled = ruledRows(page.hlines, (band.yes[0] + band.yes[1]) / 2, top);
+    const anchors = ruled ?? cluster(numItems.map((i) => i.y), 4).sort((a, b) => b - a);
     if (anchors.length === 0) continue;
     const nearest = (y: number): number | undefined => nearestAnchor(anchors, y);
+    const rowsOf = (it: Item): number[] => {
+      if (ruled) return rowsInCell(page.hlines, it, ruled, pi + 1);
+      const a = nearest(it.y);
+      return a === undefined ? [] : [a];
+    };
     const own = (items: Item[]): Map<number, Item[]> => {
       const map = new Map<number, Item[]>(anchors.map((a) => [a, [] as Item[]]));
-      for (const it of items) { const a = nearest(it.y); if (a !== undefined) map.get(a)!.push(it); else tiedItems++; }
+      for (const it of items) {
+        const rows = rowsOf(it);
+        if (rows.length === 0) tiedItems++;
+        for (const a of rows) map.get(a)!.push(it);
+      }
       return map;
     };
     const numByRow = own(numItems);
-    const titleByRow = splitTitleCells(textLines(titleItems), anchors) ?? own(titleItems);
+    const titleByRow = (ruled ? undefined : splitTitleCells(textLines(titleItems), anchors)) ?? own(titleItems);
     const resultByRow = own(body.filter((i) => inX(i, band.result)));
     // 票数の欄で行を決められなかった文字があれば、どの行の数も切り詰められているかもしれない（#1055）
     let countDropped = false;
@@ -488,7 +492,7 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
           continue;
         }
         out.push({ ...it, str: cs[0], w });
-        if (mode === "tie") out.push({ ...it, str: cs[1], x: it.x + w, w, y: mid });
+        if (mode === "tie") out.push({ ...it, str: cs[1], x: it.x + w, w, y: mid, cy: mid });
       }
       return out;
     };
@@ -496,7 +500,7 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
     const noByRow = ownCount(splitForTest(body.filter((i) => inX(i, band.no)), "no"));
 
     const refLines = textLines(refItems);
-    const refCells = splitTitleCells(refLines, anchors);
+    const refCells = ruled ? own(refItems) : splitTitleCells(refLines, anchors);
     const refByRow = new Map<number, string[]>(anchors.map((a) => [a, [] as string[]]));
     const refYs = new Map<number, number[]>(anchors.map((a) => [a, [] as number[]]));
     if (refCells) {
@@ -527,8 +531,8 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
         markYs.push(it.y); // #1023: 検査が本物の座標に摂動を当てられるように記録する
         const tieHere = dropForTest?.pageCol === `${pi + 1}:${col}`
           || dropForTest?.tieColForTest === `${pi + 1}:${col}`;
-        const a = tieHere ? undefined : nearest(it.y);
-        if (a === undefined) { tiedMarks++; tiedItems++; tiedCols.add(col); continue; }
+        const [a, ...others] = tieHere ? [] : rowsOf(it);
+        if (a === undefined || others.length > 0) { tiedMarks++; tiedItems++; tiedCols.add(col); continue; }
         const row = markByRow.get(a)!;
         if (row.has(col)) throw new Error(`page ${pi + 1}: two vote marks in one cell (col ${col})`);
         row.set(col, it);
@@ -563,19 +567,21 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
 
     for (const a of anchors) {
       const number = joinText(numByRow.get(a)!);
-      const titleOffset = centreOffset(titleByRow.get(a)!.map((i) => i.y), a);
+      const rowCentre = a + centreOffset(numByRow.get(a)!.map((i) => i.y), a);
+      const titleOffset = centreOffset(titleByRow.get(a)!.map((i) => i.y), rowCentre);
       const title = joinText(titleByRow.get(a)!);
       const result = joinText(resultByRow.get(a)!);
       const yesText = joinText(yesByRow.get(a)!).normalize("NFKC");
       const noText = joinText(noByRow.get(a)!).normalize("NFKC");
       const referredCommittees = refByRow.get(a)!;
-      const referredOffset = centreOffset(refYs.get(a)!, a);
-      if (number === "") throw new Error(`page ${pi + 1} y=${a.toFixed(0)}: 議案番号 is empty`);
+      const referredOffset = centreOffset(refYs.get(a)!, rowCentre);
+      if (!ruled && number === "") throw new Error(`page ${pi + 1} y=${a.toFixed(0)}: 議案番号 is empty`);
       if (title === "") throw new Error(`page ${pi + 1} ${number}: 件名 is empty`);
-      checkTitleOffset(pi + 1, number, title, titleOffset);
+      // 罫線の中にある文字は、行の中心からずれていてもその行のもの
+      if (!ruled) checkTitleOffset(pi + 1, number, title, titleOffset);
       if (result === "") throw new Error(`page ${pi + 1} ${number}: 採決結果 is empty`);
-      if (referredCommittees.length === 0) throw new Error(`page ${pi + 1} ${number}: 付託委員会 is empty`);
-      checkReferredOffset(pi + 1, number, referredCommittees, referredOffset);
+      if (!ruled && referredCommittees.length === 0) throw new Error(`page ${pi + 1} ${number}: 付託委員会 is empty`);
+      if (!ruled) checkReferredOffset(pi + 1, number, referredCommittees, referredOffset);
       if (!/^\d+$/.test(yesText) || !/^\d+$/.test(noText)) throw new Error(`page ${pi + 1} ${number}: 賛成/反対 "${yesText}"/"${noText}" is not a number`);
       if (countDropped) throw new Error(`page ${pi + 1} ${number}: 賛成/反対 "${yesText}"/"${noText}" — 票数の欄に行が決まらなかった文字がある（切り詰められた数かもしれない。#1055）`);
       const marks = markByRow.get(a)!;

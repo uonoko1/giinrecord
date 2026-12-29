@@ -1,6 +1,6 @@
 import type { LocalMember, LocalRollCall, LocalUnmatchedName, LocalVote, VoteValue } from "@seiji-kiroku/shared";
 import { SHIMANE_ASSEMBLY } from "./site.ts";
-import { UNKNOWN_CELL, UNKNOWN_LEGEND, type ResultRow, type VotePdf } from "./votes-pdf.ts";
+import { CHAIR_REPORT_KIND, UNKNOWN_CELL, UNKNOWN_LEGEND, type ResultRow, type VotePdf } from "./votes-pdf.ts";
 // 7 県共通の突き合わせ（#636）のうち完全一致だけを使う。島根の PDF はフルネームで、文字層の欠落も無い。
 import { localNameKey as nameKey, matchByExact as matchName, type NameMatch } from "../name-match.ts";
 // 字形の揺れ（〇 U+3007・✕ U+2715）は凡例を引くときだけ寄せる。raw は原文のまま（#674）。
@@ -13,7 +13,7 @@ export { nameKey, matchName };
  * 島根県議会の表決 PDF の行 → LocalRollCall（Issue #221）。
  * - 名寄せはフルネームの完全一致なので、同姓が複数いても取り違えない。決まらなければ memberId "" のまま候補を列挙する（選ばない）。
  * - 議決日は議員別採決結果一覧 PDF に書かれていないので、同じ会期の「議決結果一覧」PDF から議案番号ごとに読む。
- *   そこに載らない請願・その他表決には、その会期の最終議決日を使う。
+ *   そこに載らない請願・その他表決には、その会期の最終議決日を使う。委員長報告は CHAIR_REPORT_DATES の日付を使う。
  * - 付託委員会は原文のまま全部 referredCommittees に入れる（予算案は 4 常任委員会すべてに付託される）。
  * - counts は PDF の賛成者数・反対者数の公表値で、votes から数え直さない。表決者数・出席者数は公表されていないので付けない。
  * - 請願の賛否は PDF の※注記のとおり付託先委員会の報告に対するもの。○ を請願そのものへの賛成と読ませないために
@@ -92,6 +92,22 @@ const withoutSeparator = (result: string): string => result.replaceAll("・", ""
 
 /** PDF の※注記が言っていることを、そのまま短く書いたもの。 */
 const PETITION_SUBJECT = "付託先委員会の報告に対する賛否";
+const CHAIR_REPORT_SUBJECT = "委員長報告に対する賛否";
+
+/**
+ * 委員長報告の採決の日（会期 id → ISO）。県のどちらの一覧にも日付が無く、最終議決日とも限らないので、会期ページの資料で確かめて書く。
+ * 2023-11: 「防災地域建設委員長報告」r0511_houkoku_bousai2.pdf の「令和５年１１月定例会（１１月２７日）」。最終議決日は 12月21日。
+ * 2025-02: 会議日程 r0702_nittei0305.pdf で、委員長報告と表決がある本会議は 3月13日だけ。
+ */
+const CHAIR_REPORT_DATES: Readonly<Record<string, string>> = { "2023-11": "2023-11-27", "2025-02": "2025-03-13" };
+
+/** 日付を確かめていない委員長報告のある会期は、誤った日付で出さずに読めない会期として残す。 */
+export function checkChairReportDates(pdf: VotePdf, sessionId: string): void {
+  const undated = pdf.rows.find((r) => r.kind === CHAIR_REPORT_KIND);
+  if (undated && !Object.hasOwn(CHAIR_REPORT_DATES, sessionId)) {
+    throw new Error(`page ${undated.page} ${undated.number}: 委員長報告の採決の日が分からない（会期ページの資料で確かめて CHAIR_REPORT_DATES に足す）`);
+  }
+}
 
 export function toLocalRollCalls(
   sources: readonly PdfSource[],
@@ -110,14 +126,16 @@ export function toLocalRollCalls(
       if (memberId === "" && candidates.length > 0) candidatesByName.set(nameText, candidates);
       return { memberId, nameText, group: roster.find((m) => m.id === memberId)?.group ?? "" };
     });
+    checkChairReportDates(pdf, session.sessionId);
+    let unnumbered = 0;
     for (const row of pdf.rows) {
       const hit = resultsByNumber.get(row.number.normalize("NFKC"));
       if (hit && withoutSeparator(hit.result) !== withoutSeparator(row.result)) {
         throw new Error(`${row.number}: 議決結果 differs: 議員別採決結果一覧 "${row.result}" vs 議決結果一覧 "${hit.result}"`);
       }
-      const date = hit?.date ?? dates.lastDate;
+      const date = hit?.date ?? (row.kind === CHAIR_REPORT_KIND ? CHAIR_REPORT_DATES[session.sessionId] : dates.lastDate);
       if (/[\s/\\]/.test(row.kind + row.number)) throw new Error(`${pdfUrl}: kind/number "${row.kind} ${row.number}" cannot be used in an id`);
-      const id = `${SHIMANE_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.kind}-${row.number}`;
+      const id = `${SHIMANE_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.kind}-${row.number || `無番号${++unnumbered}`}`;
       const votes = row.cells.map((raw, i) => {
         const value = mapLegend(raw, legendOf(raw, pdf.legend, id));
         const column = columns[i];
@@ -132,11 +150,12 @@ export function toLocalRollCalls(
         kind: row.kind,
         number: row.number,
         title: row.title,
-        referredCommittees: row.referredCommittees,
+        ...(row.referredCommittees.length > 0 ? { referredCommittees: row.referredCommittees } : {}),
         result: hit?.result ?? row.result,
         counts: { yes: row.counts.yes, no: row.counts.no },
         // 委員長報告の内容は採決結果の原文と同じ
         ...(row.kind === "請願" ? { voteSubject: PETITION_SUBJECT, committeeReport: row.result } : {}),
+        ...(row.kind === CHAIR_REPORT_KIND ? { voteSubject: CHAIR_REPORT_SUBJECT } : {}),
         votes,
         page: row.page,
         sourceUrl: pdfUrl,

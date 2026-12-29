@@ -29,7 +29,7 @@ const FIXTURES: Record<string, { dirs: string[]; read: number; rows: number; unr
   okinawa: { dirs: ["okinawa"], read: 7, rows: 185, unreadable: 0 },
   saga: { dirs: ["saga"], read: 7, rows: 203, unreadable: 2 },
   shiga: { dirs: ["shiga"], read: 8, rows: 56, unreadable: 1 },
-  shimane: { dirs: ["shimane"], read: 9, rows: 390, unreadable: 9 },
+  shimane: { dirs: ["shimane"], read: 13, rows: 558, unreadable: 11 },
   tokushima: { dirs: ["tokushima", "tokushima-term"], read: 24, rows: 674, unreadable: 1 },
   tottori: { dirs: ["tottori", "tottori-term"], read: 14, rows: 466, unreadable: 1 },
   yamanashi: { dirs: ["yamanashi"], read: 6, rows: 209, unreadable: 0 },
