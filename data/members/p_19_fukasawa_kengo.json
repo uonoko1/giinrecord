@@ -1,0 +1,836 @@
+{
+ "asOf": "2026-12-14",
+ "assemblyId": "pref-19",
+ "counts": {
+  "rollcalls": 58
+ },
+ "current": true,
+ "district": "甲府市",
+ "group": "未来やまなし",
+ "id": "p_19_fukasawa_kengo",
+ "kana": "ふかさわ けんご",
+ "name": "深澤 健吾",
+ "profileUrl": "https://www.pref.yamanashi.jp/gikaisom/fukasawa_kengo.html",
+ "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/kaihabetu_meibo.html",
+ "terms": [
+  {
+   "asOf": "2026-12-14",
+   "district": "甲府市",
+   "group": "未来やまなし"
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-19-2026-12-20261217-同第7号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県人事委員会委員の選任について同意を求めるの件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-19-2026-12-20261217-同第8号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県監査委員の選任について同意を求めるの件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第100号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県環境影響評価条例及び山梨県世界遺産富士山の保全に係る景観配慮の手続に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第101号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県道路法施行条例及び山梨県流水占用料等に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第102号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県都市公園条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第103号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県教科用図書選定審議会委員の定数に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第104号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和８年度山梨県一般会計補正予算（第１１号）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第105号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和８年度山梨県集中管理特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第106号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和８年度山梨県営電気事業会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第107号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和８年度山梨県流域下水道事業会計補正予算（第３号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第108号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "契約締結の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第109号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "契約締結の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第110号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "契約締結の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第111号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第112号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第113号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第114号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第115号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第116号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第117号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第118号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第119号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第120号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第121号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第122号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第123号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第124号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第125号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第126号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第127号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第128号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第129号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第130号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第131号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第132号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第133号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第134号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第135号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第136号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理者の指定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第137号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "当せん金付証票発売の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第138号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県非常勤職員の報酬等に関する条例等中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第139号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和８年度山梨県一般会計補正予算（第１２号）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-19-2026-12-20261217-第8-6号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "化学物質過敏症及び香害に関する対策の推進を求めることについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第93号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県青少年国際交流基金条例制定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第94号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県地域未来基金条例制定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第95号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県知事、副知事、公営企業の管理者、教育長及び常勤監査委員の通勤手当及び期末手当支給条例及び山梨県特別職の秘書の職の指定等に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第96号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県議会議員の議員報酬及び費用弁償等に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第97号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県職員給与条例及び山梨県一般職の任期付研究員及び任期付職員の採用等に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第98号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県学校職員給与条例及び山梨県一般職の任期付研究員及び任期付職員の採用等に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-第99号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県警察職員給与条例及び山梨県一般職の任期付研究員及び任期付職員の採用等に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-議第17号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "指定管理施設・出資法人調査特別委員会設置の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-議第18号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県議会の保有する個人情報の保護に関する条例中改正の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-議第19号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "山梨県拉致問題等の啓発の推進に関する条例制定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-議第20号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "新たな時代の国際交流の推進に関する政策提言",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-議第21号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "化学物質過敏症及び香害に関する対策の推進を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-19-2026-12-20261217-議第22号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "ロシアによるウクライナ侵略に改めて厳重に抗議し、国際法の遵守及び公正かつ永続的な平和の実現を求める決議",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-19-2026-12-20261202-認第1号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和７年度山梨県一般会計及び各特別会計歳入歳出決算認定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-19-2026-12-20261202-認第2号",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "title": "令和７年度山梨県公営企業会計決算認定の件",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  }
+ ]
+}

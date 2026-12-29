@@ -45,8 +45,10 @@ import { dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
  *     **「記号が 1 個の y」を行にしない**（列の数の半分以上を要求する）。
  *     **氏名の食い違いが 2 人ぶんある**（`猪村利恵子`/`猪村理恵子`、`桃崎祐介`/`桃崎裕介`）——
  *     **どちらにも寄せず `unmatched.json` に `sourceConflict` で落ちる**（#711）。
- * Usage: pnpm etl:local <miyagi|tokushima|tottori|mie|nara|shimane|kochi|shiga|aomori|akita|saga> [--sessions N]
- *   **N の既定は議会ごと**（`defaultSessionsFor`。#901）——**秋田 29 / 滋賀 19 / 鳥取 17 / 高知 16 / 徳島 16 / 青森 14 / 奈良 14 / 佐賀 13 / 島根 12 / 宮城 11 / 三重 4。**
+ *   山梨県議会（#782）: 会派別名簿（氏名・ふりがな・会派）× 選挙区別議員一覧（選挙区。住所と写真は読まない）
+ *     × 会期の一覧（日付の順に並んでいないので年月で並べ直す）→ 会期ページ → 賛否 PDF → pref-19。
+ * Usage: pnpm etl:local <miyagi|tokushima|tottori|mie|nara|shimane|kochi|shiga|aomori|akita|saga|yamanashi> [--sessions N]
+ *   **N の既定は議会ごと**（`defaultSessionsFor`。#901）——**秋田 29 / 滋賀 19 / 山梨 18 / 鳥取 17 / 高知 16 / 徳島 16 / 青森 14 / 奈良 14 / 佐賀 13 / 島根 12 / 宮城 11 / 三重 4。**
  *   **秋田の 29 だけ単位が違う**——**秋田の賛否 PDF は 1 本会議日に 1 本**なので、
  *   **N は「定例会」ではなく「本会議日」を数える**（`akita/index.ts` の docblock）。
  *   **一律の数にしないのは、名簿が「今の 1 枚」しか無く、一般選挙をまたぐと
@@ -56,7 +58,7 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const args = process.argv.slice(2);
 const target = args[0] ?? "";
 const sessionsArg = args.indexOf("--sessions");
-// **`--sessions` が無ければ議会ごとの既定**（#901。秋田 29、滋賀 19、鳥取 17、高知・徳島 16、青森・奈良 14、佐賀 13、島根 12、宮城 11、三重 4）
+// **`--sessions` が無ければ議会ごとの既定**（#901。秋田 29、滋賀 19、山梨 18、鳥取 17、高知・徳島 16、青森・奈良 14、佐賀 13、島根 12、宮城 11、三重 4）
 const sessions = sessionsArg >= 0 ? Number(args[sessionsArg + 1]) : defaultSessionsFor(target);
 const source = Object.hasOwn(LOCAL_SOURCES, target) ? LOCAL_SOURCES[target] : undefined;
 if (!source || !Number.isInteger(sessions) || sessions < 1) {

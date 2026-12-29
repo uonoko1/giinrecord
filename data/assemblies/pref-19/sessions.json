@@ -1,0 +1,146 @@
+[
+ {
+  "date": "2026-12-17",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2026-12",
+  "label": "令和8年12月定例会",
+  "rollcalls": 58,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0812.html"
+ },
+ {
+  "date": "2026-10-15",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2026-09",
+  "label": "令和8年9月定例会",
+  "rollcalls": 22,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0809.html"
+ },
+ {
+  "date": "2026-07-06",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2026-06",
+  "label": "令和8年6月定例会",
+  "rollcalls": 22,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0806.html"
+ },
+ {
+  "date": "2026-03-23",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2026-02",
+  "label": "令和8年2月定例会",
+  "rollcalls": 77,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0802.html"
+ },
+ {
+  "date": "2026-02-03",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2026-02-rinji",
+  "label": "令和8年2月臨時会",
+  "rollcalls": 1,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/teireikainaiyou_0802rinji.html"
+ },
+ {
+  "date": "2025-12-19",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2025-12",
+  "label": "令和7年12月定例会",
+  "rollcalls": 25,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/12gikainaiyou.html"
+ },
+ {
+  "date": "2025-10-09",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2025-09",
+  "label": "令和7年9月定例会",
+  "rollcalls": 18,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/gian_0709.html"
+ },
+ {
+  "date": "2025-06-27",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2025-06",
+  "label": "令和7年6月定例会",
+  "rollcalls": 23,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/teireikainaiyou_0706.html"
+ },
+ {
+  "date": "2025-03-21",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2025-02",
+  "label": "令和7年2月定例会",
+  "rollcalls": 84,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/teireikainaiyou_0702.html"
+ },
+ {
+  "date": "2024-12-18",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2024-12",
+  "label": "令和6年12月定例会",
+  "rollcalls": 28,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r6/teireikainaiyou_0612.html"
+ },
+ {
+  "date": "2024-10-11",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2024-09",
+  "label": "令和6年9月定例会",
+  "rollcalls": 25,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r6/teireikainaiyou_0609.html"
+ },
+ {
+  "date": "2024-07-10",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2024-06",
+  "label": "令和6年6月定例会",
+  "rollcalls": 31,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r6/teireikainaiyou_0606.html"
+ },
+ {
+  "date": "2024-03-21",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2024-02",
+  "label": "令和6年2月定例会",
+  "rollcalls": 74,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/teireikainaiyour602.html"
+ },
+ {
+  "date": "2024-02-01",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2024-02-rinji",
+  "label": "令和6年2月臨時会",
+  "rollcalls": 1,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/202402rinjikaigian.html"
+ },
+ {
+  "date": "2023-12-18",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2023-12",
+  "label": "令和5年12月定例会",
+  "rollcalls": 27,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/teireikainaiyou202312.html"
+ },
+ {
+  "date": "2023-10-12",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2023-09",
+  "label": "令和5年9月定例会",
+  "rollcalls": 27,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/r509teireikainaiyou.html"
+ },
+ {
+  "date": "2023-07-06",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2023-06",
+  "label": "令和5年6月定例会",
+  "rollcalls": 26,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/teisyutugiai_20230620.html"
+ },
+ {
+  "date": "2023-05-10",
+  "fetchedAt": "2026-12-29T08:23:16.999Z",
+  "id": "2023-05-rinji",
+  "label": "令和5年5月臨時会",
+  "rollcalls": 7,
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/giketsukekka_202305.html"
+ }
+]
