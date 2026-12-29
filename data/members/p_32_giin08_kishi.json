@@ -1185,62 +1185,6 @@
   {
    "date": "2026-07-02",
    "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2026-06-20260702-その他表決-ー-1",
-   "sessionLabel": "令和8年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
-   "title": "議長辞職の件（日程追加）",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2026-07-02",
-   "kind": "localVote",
-   "result": "許可",
-   "rollCallId": "pref-32-2026-06-20260702-その他表決-ー-2",
-   "sessionLabel": "令和8年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
-   "title": "議長辞職の許可",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2026-07-02",
-   "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2026-06-20260702-その他表決-ー-3",
-   "sessionLabel": "令和8年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
-   "title": "副議長辞職の件（日程追加）",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2026-07-02",
-   "kind": "localVote",
-   "result": "許可",
-   "rollCallId": "pref-32-2026-06-20260702-その他表決-ー-4",
-   "sessionLabel": "令和8年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
-   "title": "副議長辞職の許可",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2026-07-02",
-   "kind": "localVote",
    "result": "採択",
    "rollCallId": "pref-32-2026-06-20260702-請願-請願第17号",
    "sessionLabel": "令和8年6月定例会",
@@ -1596,6 +1540,62 @@
    "sessionLabel": "令和8年6月定例会",
    "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
    "title": "地方財政の充実・強化を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-06-09",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2026-06-20260609-その他表決-ー-1",
+   "sessionLabel": "令和8年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
+   "title": "議長辞職の件（日程追加）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-06-09",
+   "kind": "localVote",
+   "result": "許可",
+   "rollCallId": "pref-32-2026-06-20260609-その他表決-ー-2",
+   "sessionLabel": "令和8年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
+   "title": "議長辞職の許可",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-06-09",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2026-06-20260609-その他表決-ー-3",
+   "sessionLabel": "令和8年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
+   "title": "副議長辞職の件（日程追加）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2026-06-09",
+   "kind": "localVote",
+   "result": "許可",
+   "rollCallId": "pref-32-2026-06-20260609-その他表決-ー-4",
+   "sessionLabel": "令和8年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
+   "title": "副議長辞職の許可",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -3929,90 +3929,6 @@
   {
    "date": "2025-07-02",
    "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2025-06-20250702-その他表決-ー-1",
-   "sessionLabel": "令和7年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
-   "title": "議長辞職の件（日程追加）",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2025-07-02",
-   "kind": "localVote",
-   "result": "許可",
-   "rollCallId": "pref-32-2025-06-20250702-その他表決-ー-2",
-   "sessionLabel": "令和7年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
-   "title": "議長辞職の許可",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2025-07-02",
-   "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2025-06-20250702-その他表決-ー-3",
-   "sessionLabel": "令和7年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
-   "title": "副議長辞職の件（日程追加）",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2025-07-02",
-   "kind": "localVote",
-   "result": "許可",
-   "rollCallId": "pref-32-2025-06-20250702-その他表決-ー-4",
-   "sessionLabel": "令和7年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
-   "title": "副議長辞職の許可",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2025-07-02",
-   "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2025-06-20250702-その他表決-ー-5",
-   "sessionLabel": "令和7年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
-   "title": "特別委員会の設置",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2025-07-02",
-   "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2025-06-20250702-その他表決-ー-6",
-   "sessionLabel": "令和7年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
-   "title": "特別委員の選任",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2025-07-02",
-   "kind": "localVote",
    "result": "採択",
    "rollCallId": "pref-32-2025-06-20250702-請願-請願第22号",
    "sessionLabel": "令和7年6月定例会",
@@ -4410,6 +4326,90 @@
    "sessionLabel": "令和7年6月定例会",
    "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
    "title": "医療機関の事業と経営維持のための診療報酬再改定を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-06-24",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2025-06-20250624-その他表決-ー-1",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
+   "title": "特別委員会の設置",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-06-24",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2025-06-20250624-その他表決-ー-2",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
+   "title": "特別委員の選任",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-06-09",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2025-06-20250609-その他表決-ー-1",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
+   "title": "議長辞職の件（日程追加）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-06-09",
+   "kind": "localVote",
+   "result": "許可",
+   "rollCallId": "pref-32-2025-06-20250609-その他表決-ー-2",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
+   "title": "議長辞職の許可",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-06-09",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2025-06-20250609-その他表決-ー-3",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
+   "title": "副議長辞職の件（日程追加）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-06-09",
+   "kind": "localVote",
+   "result": "許可",
+   "rollCallId": "pref-32-2025-06-20250609-その他表決-ー-4",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
+   "title": "副議長辞職の許可",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -7064,62 +7064,6 @@
   {
    "date": "2024-07-03",
    "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2024-06-20240703-正副議長辞職にかかる表決-ー-1",
-   "sessionLabel": "令和6年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
-   "title": "議長辞職の件（日程追加）",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2024-07-03",
-   "kind": "localVote",
-   "result": "許可",
-   "rollCallId": "pref-32-2024-06-20240703-正副議長辞職にかかる表決-ー-2",
-   "sessionLabel": "令和6年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
-   "title": "議長辞職の許可",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2024-07-03",
-   "kind": "localVote",
-   "result": "決定",
-   "rollCallId": "pref-32-2024-06-20240703-正副議長辞職にかかる表決-ー-3",
-   "sessionLabel": "令和6年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
-   "title": "副議長辞職の件（日程追加）",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2024-07-03",
-   "kind": "localVote",
-   "result": "許可",
-   "rollCallId": "pref-32-2024-06-20240703-正副議長辞職にかかる表決-ー-4",
-   "sessionLabel": "令和6年6月定例会",
-   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
-   "title": "副議長辞職の許可",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2024-07-03",
-   "kind": "localVote",
    "result": "不採択",
    "rollCallId": "pref-32-2024-06-20240703-請願-請願第10号",
    "sessionLabel": "令和6年6月定例会",
@@ -7559,6 +7503,62 @@
    "sessionLabel": "令和6年6月定例会",
    "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
    "title": "半島振興法の延長及び充実に関する意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-06-10",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2024-06-20240610-正副議長辞職にかかる表決-ー-1",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
+   "title": "議長辞職の件（日程追加）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-06-10",
+   "kind": "localVote",
+   "result": "許可",
+   "rollCallId": "pref-32-2024-06-20240610-正副議長辞職にかかる表決-ー-2",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
+   "title": "議長辞職の許可",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-06-10",
+   "kind": "localVote",
+   "result": "決定",
+   "rollCallId": "pref-32-2024-06-20240610-正副議長辞職にかかる表決-ー-3",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
+   "title": "副議長辞職の件（日程追加）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-06-10",
+   "kind": "localVote",
+   "result": "許可",
+   "rollCallId": "pref-32-2024-06-20240610-正副議長辞職にかかる表決-ー-4",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
+   "title": "副議長辞職の許可",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",

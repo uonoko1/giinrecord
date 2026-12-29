@@ -2,10 +2,10 @@
  "assemblyId": "pref-32",
  "counts": {
   "no": 3,
-  "yes": 30
+  "yes": 29
  },
- "date": "2026-07-02",
- "id": "pref-32-2026-06-20260702-その他表決-ー-1",
+ "date": "2025-06-09",
+ "id": "pref-32-2025-06-20250609-その他表決-ー-1",
  "kind": "その他表決",
  "number": "ー",
  "page": 4,
@@ -13,9 +13,9 @@
   "ー"
  ],
  "result": "決定",
- "sessionId": "2026-06",
- "sessionLabel": "令和8年6月定例会",
- "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
+ "sessionId": "2025-06",
+ "sessionLabel": "令和7年6月定例会",
+ "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0706/index.data/r0706_giinbetu_kekka.pdf",
  "title": "議長辞職の件（日程追加）",
  "votes": [
   {
@@ -103,9 +103,9 @@
    "memberId": "p_32_giin01_tsubouti",
    "nameText": "坪内涼二",
    "value": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
+    "legend": "欠席等による不在",
+    "mapped": "投票なし",
+    "raw": "−"
    }
   },
   {
@@ -203,9 +203,9 @@
    "memberId": "p_32_giin08_takahashi",
    "nameText": "高橋雅彦",
    "value": {
-    "legend": "議長",
-    "mapped": "投票なし",
-    "raw": "議⾧"
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
    }
   },
   {
@@ -223,9 +223,9 @@
    "memberId": "p_32_giin03ogosi",
    "nameText": "生越俊一",
    "value": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議長"
    }
   },
   {
@@ -253,9 +253,9 @@
    "memberId": "p_32_giin21_ikeda",
    "nameText": "池田一",
    "value": {
-    "legend": "議案と一定の利害関係を有する議員",
-    "mapped": "投票なし",
-    "raw": "除斥"
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
    }
   },
   {
@@ -263,9 +263,9 @@
    "memberId": "p_32_giin04_nakajima",
    "nameText": "中島謙二",
    "value": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
+    "legend": "議案と一定の利害関係を有する議員",
+    "mapped": "投票なし",
+    "raw": "除斥"
    }
   },
   {

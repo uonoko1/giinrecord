@@ -5,6 +5,7 @@ import type { LocalRollCall } from "@seiji-kiroku/shared";
 import type { HLine, Item } from "../src/sources/local/pdf-table.ts";
 import { rowsInCell } from "../src/sources/local/shimane/ruled-rows.ts";
 import { parseResultsPdf, parseVotePdf, type VotePdf } from "../src/sources/local/shimane/votes-pdf.ts";
+import { parsePetitionResults } from "../src/sources/local/shimane/petitions.ts";
 import { toLocalRollCalls } from "../src/sources/local/shimane/rollcalls.ts";
 import { publishedMembers, publishedRollCalls } from "./published-data.ts";
 
@@ -120,21 +121,23 @@ test("本番 pref-32: 足した 4 会期は、同じ議決日なら欠席の議�
   assert.deepEqual(absentByDate("2025-05-rinji"), { "2025-05-20": [""] });
 });
 
+const petitions = await parsePetitionResults(fixture("seigan_r5-r8.pdf"));
+
 /** 公表した採決のうち、読み取りと変換が決める部分（会派と議員 id は、後の名簿の更新で変わりうる） */
 const converted = (rcs: readonly LocalRollCall[]) =>
   Object.fromEntries(rcs.map(({ votes, ...rest }) => [rest.id, { ...rest, votes: votes.map((v) => [v.nameText, v.value]) }]));
 
 test("本番 pref-32: 足した 4 会期 168 採決は、県の PDF を変換し直した結果と 1 件ずつ一致する", async () => {
   const books = [
-    { id: "2023-09", pdf: r0509, results: "r0509_giketsu_kekka.pdf", lastDate: "2023-10-05" },
-    { id: "2023-11", pdf: r0511, results: "r0511_giketsukekka.pdf", lastDate: "2023-12-21" },
-    { id: "2025-02", pdf: r0702, results: "r0702_giketu_kekka.pdf", lastDate: "2025-03-13" },
-    { id: "2025-05-rinji", pdf: r0705, results: undefined, lastDate: "2025-05-20" },
+    { id: "2023-09", pdf: r0509, results: "r0509_giketsu_kekka.pdf" },
+    { id: "2023-11", pdf: r0511, results: "r0511_giketsukekka.pdf" },
+    { id: "2025-02", pdf: r0702, results: "r0702_giketu_kekka.pdf" },
+    { id: "2025-05-rinji", pdf: r0705, results: "r0705_giketu_kekka.pdf" },
   ];
   let checked = 0;
-  for (const { id: sessionId, pdf, results, lastDate } of books) {
+  for (const { id: sessionId, pdf, results } of books) {
     const rows = inSession(sessionId);
-    const dates = { results: results ? await parseResultsPdf(fixture(results)) : new Map(), lastDate };
+    const dates = { results: await parseResultsPdf(fixture(results)), petitions };
     const { rollCalls } = toLocalRollCalls([{ pdf, pdfUrl: rows[0].sourceUrl }], publishedMembers("pref-32"), { sessionId, sessionLabel: rows[0].sessionLabel }, dates);
     assert.deepEqual(converted(rollCalls), converted(rows));
     checked += rollCalls.length;
