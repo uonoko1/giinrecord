@@ -1,19 +1,19 @@
 {
  "assemblyId": "pref-41",
  "countChecked": {
-  "checked": 411,
+  "checked": 546,
   "noCounts": 0,
-  "rows": 411,
+  "rows": 546,
   "unreadableCells": 0
  },
  "counts": {
-  "cells": 15207,
+  "cells": 20202,
   "members": 37,
-  "rollcalls": 411,
+  "rollcalls": 546,
   "unknownCells": 0,
   "unmatchedNames": 2
  },
- "fetchedAt": "2026-12-28T16:12:41.832Z",
+ "fetchedAt": "2026-12-29T13:25:41.762Z",
  "rosterAsOf": "2025-04-01",
  "sessionRosterCoverage": [
   {
@@ -72,6 +72,17 @@
    "votes": 2886
   },
   {
+   "date": "2025-12-16",
+   "rollcalls": 42,
+   "rosterAbsent": 1,
+   "rosterSeen": 36,
+   "seatsChanged": 1,
+   "sessionId": "2025-11-teirei-list06546",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 42,
+   "votes": 1554
+  },
+  {
    "date": "2025-10-02",
    "rollcalls": 27,
    "rosterAbsent": 1,
@@ -81,6 +92,17 @@
    "unmatchedNames": 1,
    "unmatchedVotes": 27,
    "votes": 999
+  },
+  {
+   "date": "2025-07-02",
+   "rollcalls": 21,
+   "rosterAbsent": 1,
+   "rosterSeen": 36,
+   "seatsChanged": 1,
+   "sessionId": "2025-06-teirei-list06485",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 21,
+   "votes": 777
   },
   {
    "date": "2025-04-24",
@@ -103,6 +125,39 @@
    "unmatchedNames": 0,
    "unmatchedVotes": 0,
    "votes": 2664
+  },
+  {
+   "date": "2024-12-17",
+   "rollcalls": 36,
+   "rosterAbsent": 0,
+   "rosterSeen": 37,
+   "seatsChanged": 0,
+   "sessionId": "2024-11-teirei-list06376",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 1332
+  },
+  {
+   "date": "2024-10-03",
+   "rollcalls": 20,
+   "rosterAbsent": 0,
+   "rosterSeen": 37,
+   "seatsChanged": 0,
+   "sessionId": "2024-09-teirei-list06357",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 740
+  },
+  {
+   "date": "2024-07-03",
+   "rollcalls": 16,
+   "rosterAbsent": 1,
+   "rosterSeen": 36,
+   "seatsChanged": 1,
+   "sessionId": "2024-06-teirei-list06322",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 16,
+   "votes": 592
   },
   {
    "date": "2024-04-18",
@@ -239,6 +294,17 @@
    "unknownCells": 0
   },
   {
+   "pdfUrl": "https://www.pref.saga.lg.jp/gikai/kiji003116193/3_116193_376118_up_7bc8glqj.pdf",
+   "pdfUrls": [
+    "https://www.pref.saga.lg.jp/gikai/kiji003116193/3_116193_376118_up_7bc8glqj.pdf"
+   ],
+   "rollcalls": 42,
+   "sessionId": "2025-11-teirei-list06546",
+   "sessionLabel": "令和7年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06546.html",
+   "unknownCells": 0
+  },
+  {
    "pdfUrl": "https://www.pref.saga.lg.jp/gikai/kiji003114754/3_114754_368974_up_845tlsur.pdf",
    "pdfUrls": [
     "https://www.pref.saga.lg.jp/gikai/kiji003114754/3_114754_368974_up_845tlsur.pdf"
@@ -247,6 +313,17 @@
    "sessionId": "2025-09-teirei-list06515",
    "sessionLabel": "令和7年9月定例会",
    "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06515.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.saga.lg.jp/gikai/kiji003114143/3_114143_360206_up_8onm36yv.pdf",
+   "pdfUrls": [
+    "https://www.pref.saga.lg.jp/gikai/kiji003114143/3_114143_360206_up_8onm36yv.pdf"
+   ],
+   "rollcalls": 21,
+   "sessionId": "2025-06-teirei-list06485",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06485.html",
    "unknownCells": 0
   },
   {
@@ -269,6 +346,39 @@
    "sessionId": "2025-02-teirei-list06440",
    "sessionLabel": "令和7年2月定例会",
    "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06440.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "pdfUrls": [
+    "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf"
+   ],
+   "rollcalls": 36,
+   "sessionId": "2024-11-teirei-list06376",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06376.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "pdfUrls": [
+    "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf"
+   ],
+   "rollcalls": 20,
+   "sessionId": "2024-09-teirei-list06357",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06357.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.saga.lg.jp/gikai/kiji003107704/3_107704_324364_up_hcx5c0zl.pdf",
+   "pdfUrls": [
+    "https://www.pref.saga.lg.jp/gikai/kiji003107704/3_107704_324364_up_hcx5c0zl.pdf"
+   ],
+   "rollcalls": 16,
+   "sessionId": "2024-06-teirei-list06322",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06322.html",
    "unknownCells": 0
   },
   {
@@ -351,211 +461,214 @@
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 議員一覧",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00366725/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 議案等の審議結果",
    "url": "https://www.pref.saga.lg.jp/gikai/list01707.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年11月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003121600/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年11月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003121600/3_121600_406554_up_exmiqi5u.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年9月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003120993/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年9月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003120993/3_120993_401749_up_nzkynnga.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年6月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003119791/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年6月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003119791/3_119791_394982_up_cda325jj.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年4月臨時会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003119136/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年4月臨時会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003119136/3_119136_389175_up_bkhi5h10.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年2月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003117512/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和8年2月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003117512/3_117512_384646_up_w21vhyt5.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年11月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003116193/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
+   "name": "佐賀県議会 令和7年11月定例会議案採決結果一覧表",
+   "url": "https://www.pref.saga.lg.jp/gikai/kiji003116193/3_116193_376118_up_7bc8glqj.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年9月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003114754/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年9月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003114754/3_114754_368974_up_845tlsur.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年6月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003114143/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
+   "name": "佐賀県議会 令和7年6月定例会議案採決結果一覧表",
+   "url": "https://www.pref.saga.lg.jp/gikai/kiji003114143/3_114143_360206_up_8onm36yv.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年4月臨時会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003112934/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年4月臨時会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003112934/3_112934_353517_up_h8tpjpnt.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年2月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003111805/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和7年2月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003111805/3_111805_349057_up_7elgmado.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年11月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003110680/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
+   "name": "佐賀県議会 令和6年11月定例会議案採決結果一覧表",
+   "url": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年9月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003109660/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
+   "name": "佐賀県議会 令和6年9月定例会議案採決結果一覧表",
+   "url": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年6月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003107704/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
+   "name": "佐賀県議会 令和6年6月定例会議案採決結果一覧表",
+   "url": "https://www.pref.saga.lg.jp/gikai/kiji003107704/3_107704_324364_up_hcx5c0zl.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年4月臨時会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003106186/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年4月臨時会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003106186/3_106186_317362_up_cc5irhtz.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年2月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003101121/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和6年2月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji003101121/3_101121_314179_up_bls0q48x.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年11月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00399990/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年11月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00399990/3_99990_303196_up_xhnpim76.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年9月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00398777/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年9月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00398777/3_98777_294607_up_hkpnr3a4.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年6月定例会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00397057/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年6月定例会議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00397057/3_97057_286304_up_kniy6mtb.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年5月臨時会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00396953/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年5月臨時会（5月29日）議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00396953/3_96953_281837_up_b40ejbja.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年5月臨時会 議案件名一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00396145/index.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:12:41.832Z",
+   "fetchedAt": "2026-12-29T13:25:41.762Z",
    "name": "佐賀県議会 令和5年5月臨時会（5月9日から11日まで）議案採決結果一覧表",
    "url": "https://www.pref.saga.lg.jp/gikai/kiji00396145/3_96145_279859_up_jsqwevkw.pdf"
-  }
- ],
- "unreadableSources": [
-  {
-   "reason": "PDF に文字層が無い（ToUnicode 無し。#689）",
-   "url": "https://www.pref.saga.lg.jp/gikai/kiji003107704/3_107704_324364_up_hcx5c0zl.pdf"
-  },
-  {
-   "reason": "PDF に文字層が無い（ToUnicode 無し。#689）",
-   "url": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf"
-  },
-  {
-   "reason": "PDF に文字層が無い（ToUnicode 無し。#689）",
-   "url": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf"
-  },
-  {
-   "reason": "PDF に文字層が無い（ToUnicode 無し。#689）",
-   "url": "https://www.pref.saga.lg.jp/gikai/kiji003114143/3_114143_360206_up_8onm36yv.pdf"
-  },
-  {
-   "reason": "PDF に文字層が無い（ToUnicode 無し。#689）",
-   "url": "https://www.pref.saga.lg.jp/gikai/kiji003116193/3_116193_376118_up_7bc8glqj.pdf"
   }
  ]
 }

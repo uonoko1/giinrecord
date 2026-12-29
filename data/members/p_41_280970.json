@@ -2,7 +2,7 @@
  "asOf": "2025-04-01",
  "assemblyId": "pref-41",
  "counts": {
-  "rollcalls": 240
+  "rollcalls": 296
  },
  "current": true,
  "district": "武雄市",
@@ -1064,6 +1064,790 @@
    "sessionLabel": "令和7年2月定例会",
    "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003111805/3_111805_349057_up_7elgmado.pdf",
    "title": "令和６年度佐賀県工業用水道事業会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第56号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和５年度佐賀県歳入歳出決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "認定",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第57号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和５年度佐賀県工業用水道事業決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第58号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "刑法等の一部を改正する法律の施行に伴う関係条例の整理に関する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第59号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県職員の給与条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第60号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県職員の退職手当に関する条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第61号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県手数料条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第62号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県産業廃棄物条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第63号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県公立学校職員給与条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第64号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県中小企業融資に係る事業再生等のための措置に関する条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第65号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "建築基準法施行条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第66号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "県事業に対する市町の負担について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第67号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "県営土地改良事業に対する市町の負担について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第68号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "当せん金付証票の発売について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第69号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "レイクサイド北山の管理について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第70号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県北山少年自然の家の管理について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第71号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県黒髪少年自然の家の管理について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第72号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県波戸岬少年自然の家の管理について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第73号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県立視覚障害者情報・交流センターの管理について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第74号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県射撃研修センターの管理について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第75号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "県有財産の取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第76号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "県有財産の処分について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第77号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "教育委員会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-乙第78号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "収用委員会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-意第11号意見書案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "福祉医療機構が行う社会福祉施設職員等の退職手当共済制度に係る公費助成の継続を求める意見書（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-意第12号意見書案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "医療・介護等を提供するための適切な財源確保を求める意見書（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-意第13号意見書案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "選択的夫婦別姓制度の導入を求める意見書（案）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-意第14号意見書案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "日本政府に核兵器禁止条約の参加・調印・批准を求める意見書（案）",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-甲第43号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和６年度佐賀県一般会計補正予算（第４号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-甲第44号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和６年度佐賀県育英資金特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-甲第45号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和６年度佐賀県港湾整備事業特別会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "承認",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-甲第46号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和６年度佐賀県一般会計補正予算（第３号）の専決処分について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-甲第47号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "令和６年度佐賀県一般会計補正予算（第５号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-請第５号請願",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "私学助成の大幅増額・教育費の保護者負担の軽減・教育条件の改善を求める請願",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-請第６号請願",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "重心医療の現物給付に関する請願",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "不採択",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-請第７号請願",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "小中高のすべてで35人以下学級の実現、正規・専任の教職員の増員、特別支援学級の編成基準の見直し、教育費の保護者負担軽減を求める請願",
+   "vote": {
+    "legend": "反対",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-12-17",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-11-teirei-list06376-20241217-議第１号議案",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003110680/3_110680_339492_up_4hrpc4lp.pdf",
+   "title": "佐賀県議会議員の議員報酬等の支給に関する条例の一部を改正する条例（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第44号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "県事業に対する市町の負担について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第45号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "国営土地改良事業に対する市町の負担について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第46号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "県営土地改良事業に対する市町の負担について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第47号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "小型船舶損傷事故に対する損害賠償について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第48号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "道路改良工事に係る請負工事費の不足に対する損害賠償について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第49号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "警察官の交通事故防止措置を起因とする車両損傷に対する損害賠償について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第50号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "県有財産の取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第51号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "県有財産の取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第52号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "請負契約について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第53号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "教育委員会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第54号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "公安委員会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "同意",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-乙第55号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "公害審査会委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-意第10号意見書案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "私学助成の充実強化等に関する意見書（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-甲第38号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "令和６年度佐賀県一般会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-甲第39号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "令和６年度佐賀県財政調整積立金特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-甲第40号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "令和６年度佐賀県土地取得特別会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-甲第41号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "令和６年度佐賀県港湾整備事業会計特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-甲第42号議案",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "令和６年度佐賀県国民健康保険事業特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-請第３号請願",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "佐賀県立鹿島高等学校の講堂を保存利活用するための調査を求める請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-03",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-41-2024-09-teirei-list06357-20241003-請第４号請願",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji003109660/3_109660_331924_up_qphcathw.pdf",
+   "title": "一般社団法人佐賀県歯科医師会立・佐賀歯科衛生専門学校の存続に関する請願",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
