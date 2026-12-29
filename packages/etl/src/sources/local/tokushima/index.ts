@@ -7,11 +7,6 @@ import { parseSessionIndex, parseSessionPage, sessionIndexUrl, type SessionLink 
 import { parseVotePdf } from "./votes-pdf.ts";
 import { toLocalRollCalls } from "./rollcalls.ts";
 
-/**
- * 徳島県議会 ETL の取得部（Issue #183）。議員紹介 2 ページ → 定例会の概要（今年。足りなければ前年の年ページ）→ 直近 N 会期の会期ページ → 採決日ごとの表決 PDF。
- * 取得先は県の公式ホストだけ。PDF はキャッシュ、HTML は毎回取得。
- * 名簿に掲載日が無いので as-of は取得日（JST）。
- */
 export interface TokushimaRun {
   roster: Roster;
   rollCalls: LocalRollCall[];
@@ -24,27 +19,18 @@ export interface TokushimaRun {
 /** 取得日時（ISO, UTC）→ 日本時間の日付（ISO date）。 */
 export const jstDate = (isoDateTime: string): string => new Date(new Date(isoDateTime).getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
+/**
+ * 議員紹介 2 ページ → 定例会の概要 → 直近 N 会期の会期ページ → 採決日ごとの表決 PDF。
+ * PoliteFetcher は PDF をキャッシュし、HTML は毎回取る。
+ * 名簿に掲載日が無いので as-of は取得日（JST）。
+ */
 export async function runTokushima(opts: { sessions: number; fetchedAt: string; log?: (line: string) => void }): Promise<TokushimaRun> {
   const log = opts.log ?? (() => {});
   const f = new PoliteFetcher(TOKUSHIMA_HOST);
   const roster = parseRoster({ kaihabetu: await f.text(ROSTER_URLS.kaihabetu), senkyoku: await f.text(ROSTER_URLS.senkyoku) }, { asOf: jstDate(opts.fetchedAt) });
   log(`roster: ${roster.members.length} members (定数 ${roster.seats}, as of ${roster.asOf} = fetch date; the page has no 掲載日)`);
 
-  // 会期 index: 今年のページから。N 会期に足りなければ前年の年ページへ（左ナビのリンク）
-  const indexUrls: string[] = [];
-  const targets: SessionLink[] = [];
-  let url: string | undefined = sessionIndexUrl;
-  const indexTally = new SessionTally();
-  while (url && targets.length < opts.sessions) {
-    indexUrls.push(url);
-    const index = parseSessionIndex(await f.text(url), url, indexTally);
-    targets.push(...index.sessions);
-    url = index.previousYearUrl;
-  }
-  log(`session index: ${indexTally.line()}`);
-  if (targets.length < opts.sessions) throw new Error(`only ${targets.length} sessions found (wanted ${opts.sessions})`);
-  targets.length = opts.sessions;
-  log(`sessions: ${targets.map((s) => s.sessionId).join(" / ")}`);
+  const { targets, indexUrls } = await latestSessions(f, opts.sessions, log);
 
   const rollCalls: LocalRollCall[] = [];
   const unmatched = new Map<string, LocalUnmatchedName>();
@@ -60,9 +46,9 @@ export async function runTokushima(opts: { sessions: number; fetchedAt: string; 
     let members = 0;
     for (const link of page.pdfs) {
       const pdf = await parseVotePdf(await f.bytes(link.url));
+      // 月日はリンク文言と、年は toLocalRollCalls が会期ページの h1 と突き合わせる（#695）
       const [, m, d] = pdf.date.split("-").map(Number);
       if (m !== link.month || d !== link.day) throw new Error(`${link.url}: PDF title says ${pdf.date} but the link says ${link.text}`);
-      // 年は toLocalRollCalls が会期ページの h1 の年と突き合わせる（#695。ここの m/d はリンク文言との突合で、年を見ていなかった）
       const converted = toLocalRollCalls(pdf, roster.members, { sessionId: s.sessionId, sessionLabel: page.sessionLabel, year: page.year, month: page.month, pdfUrl: link.url });
       rollCalls.push(...converted.rollCalls);
       for (const u of converted.unmatched) {
@@ -88,6 +74,24 @@ export async function runTokushima(opts: { sessions: number; fetchedAt: string; 
     ...pdfSources,
   ];
   return { roster, rollCalls, unmatched: [...unmatched.values()], sessions, sources, summary };
+}
+
+/** 今年の定例会の概要から新しい順に n 会期。足りなければ左ナビの前年ページへ辿る。 */
+async function latestSessions(f: PoliteFetcher, n: number, log: (line: string) => void): Promise<{ targets: SessionLink[]; indexUrls: string[] }> {
+  const indexUrls: string[] = [];
+  const targets: SessionLink[] = [];
+  const tally = new SessionTally();
+  for (let url: string | undefined = sessionIndexUrl; url && targets.length < n; ) {
+    indexUrls.push(url);
+    const index = parseSessionIndex(await f.text(url), url, tally);
+    targets.push(...index.sessions);
+    url = index.previousYearUrl;
+  }
+  log(`session index: ${tally.line()}`);
+  if (targets.length < n) throw new Error(`only ${targets.length} sessions found (wanted ${n})`);
+  targets.length = n;
+  log(`sessions: ${targets.map((s) => s.sessionId).join(" / ")}`);
+  return { targets, indexUrls };
 }
 
 export { TOKUSHIMA_ROSTER_INDEX_URL };

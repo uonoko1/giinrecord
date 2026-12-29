@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkPdfSession, mapLegend, matchName, nameKey, toLocalRollCalls } from "../src/sources/local/shimane/rollcalls.ts";
+import { parsePetitionResults } from "../src/sources/local/shimane/petitions.ts";
 import { DISTRICT_PAGES, parseRoster } from "../src/sources/local/shimane/roster.ts";
 import { parseResultsPdf, parseVotePdf, UNKNOWN_CELL, UNKNOWN_LEGEND } from "../src/sources/local/shimane/votes-pdf.ts";
 
@@ -13,8 +14,9 @@ const pdfUrl = `${origin}/gikai/ugoki/saikin/r0806/index.data/r0806_giinbetu_kek
 const roster = parseRoster(DISTRICT_PAGES.map((d) => ({ district: d.district, url: `${origin}${d.path}`, html: text(`meibo-${d.slug}.html`) })));
 const pdf = await parseVotePdf(fixture("r0806_giinbetu_kekka.pdf"));
 const results = await parseResultsPdf(fixture("r0806_giketu_kekka.pdf"));
-const session = { sessionId: "499", sessionLabel: "令和8年6月定例会（第499回）" };
-const { rollCalls, unmatched } = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results, lastDate: "2026-07-02" });
+const petitions = await parsePetitionResults(fixture("seigan_r5-r8.pdf"));
+const session = { sessionId: "2026-06", sessionLabel: "令和8年6月定例会（第499回）" };
+const { rollCalls, unmatched } = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results, petitions });
 
 test("nameKey: 空白と異体字セレクタを落とし、字形違い（德/徳・髙/高）を寄せる", () => {
   // PDF は「絲原德康」、名簿は「絲原徳康」（德/徳）
@@ -55,9 +57,9 @@ test("mapLegend: 凡例の原文から国会の値へ。棄権・不明には ma
 test("toLocalRollCalls: 30 件。id は {assemblyId}-{sessionId}-{議決日}-{種別}-{番号}", () => {
   assert.equal(rollCalls.length, 30);
   const first = rollCalls[0];
-  assert.equal(first.id, "pref-32-499-20260702-議案-第77号");
+  assert.equal(first.id, "pref-32-2026-06-20260702-議案-第77号");
   assert.equal(first.assemblyId, "pref-32");
-  assert.equal(first.sessionId, "499");
+  assert.equal(first.sessionId, "2026-06");
   assert.equal(first.sessionLabel, "令和8年6月定例会（第499回）");
   assert.equal(first.date, "2026-07-02");
   assert.equal(first.kind, "議案");
@@ -82,10 +84,10 @@ test("toLocalRollCalls: counts は PDF の公表値（賛成・反対）。表�
   assert.equal("present" in rollCalls[0].counts!, false);
 });
 
-test("toLocalRollCalls: 議決日は「議決結果一覧」PDF から。載らない請願・その他表決は会期の最終議決日", () => {
+test("toLocalRollCalls: 議決日は「議決結果一覧」と「請願の議決結果」から。どちらにも載らない議長の辞職は、確かめた日", () => {
   assert.equal(rollCalls.find((r) => r.number === "第77号")!.date, "2026-07-02");
   assert.equal(rollCalls.find((r) => r.number === "請願第17号")!.date, "2026-07-02");
-  assert.equal(rollCalls.find((r) => r.kind === "その他表決")!.date, "2026-07-02");
+  assert.equal(rollCalls.find((r) => r.kind === "その他表決")!.date, "2026-06-09");
 });
 
 test("toLocalRollCalls: 請願は「委員長報告に対する賛否」であることを voteSubject / committeeReport に残す", () => {
@@ -125,13 +127,13 @@ test("toLocalRollCalls: 除斥（その他表決）も原文のまま残る", ()
 
 test("toLocalRollCalls: 凡例に無いセルが出たら例外（黙って捨てない）", () => {
   const broken = { ...pdf, rows: pdf.rows.map((r, i) => (i === 0 ? { ...r, cells: r.cells.map((c, j) => (j === 0 ? "★" : c)) } : r)) };
-  assert.throws(() => toLocalRollCalls([{ pdf: broken, pdfUrl }], roster.members, session, { results, lastDate: "2026-07-02" }), /not in the legend/);
+  assert.throws(() => toLocalRollCalls([{ pdf: broken, pdfUrl }], roster.members, session, { results, petitions }), /not in the legend/);
 });
 
 test("toLocalRollCalls: 議決結果一覧の議決結果が議員別 PDF と食い違えば例外（別の会期の PDF を組み合わせない）", () => {
   const wrong = new Map(results);
   wrong.set("第77号", { date: "2026-07-02", result: "否決" });
-  assert.throws(() => toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results: wrong, lastDate: "2026-07-02" }), /議決結果/);
+  assert.throws(() => toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results: wrong, petitions }), /議決結果/);
 });
 
 // ── #695: 議員別採決結果一覧 PDF の表題と会期 index のリンク文言を突き合わせる ────────────────
@@ -147,20 +149,20 @@ const febResults = await parseResultsPdf(fixture("r0802_giketu_kekka.pdf"));
 test("#1494 toLocalRollCalls: 議決結果が中黒の有無だけ違うなら同じとみなし、議決結果一覧の表記を採る（第501回 第121号）", () => {
   const listed = new Map(results);
   listed.set("第77号", { date: "2026-07-02", result: "原案・可決" });
-  const { rollCalls: rcs } = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results: listed, lastDate: "2026-07-02" });
+  const { rollCalls: rcs } = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, session, { results: listed, petitions });
   assert.equal(rcs[0].result, "原案・可決");
 });
 
 test("#695 toLocalRollCalls: 別の会期の PDF を渡せば例外（令和8年2月の PDF を令和8年6月定例会として読ませない）", () => {
   // 実物どうしの取り違え: 第498回（令和8年2月定例会）の PDF を、第499回（令和8年6月定例会）として渡す
   assert.throws(
-    () => toLocalRollCalls([{ pdf: feb, pdfUrl }], roster.members, session, { results: febResults, lastDate: "2026-03-12" }),
+    () => toLocalRollCalls([{ pdf: feb, pdfUrl }], roster.members, session, { results: febResults, petitions }),
     /PDF says 令和8年2月定例会, session index says 令和8年6月定例会/,
   );
   // 逆向き（第499回の PDF を第498回として）も弾く
   const febSession = { sessionId: "498", sessionLabel: "令和8年2月定例会（第498回）" };
   assert.throws(
-    () => toLocalRollCalls([{ pdf, pdfUrl }], roster.members, febSession, { results, lastDate: "2026-07-02" }),
+    () => toLocalRollCalls([{ pdf, pdfUrl }], roster.members, febSession, { results, petitions }),
     /PDF says 令和8年6月定例会, session index says 令和8年2月定例会/,
   );
 });

@@ -5,14 +5,16 @@ import { SHIMANE_HOST, SHIMANE_ROSTER_URL } from "./site.ts";
 import { DISTRICT_PAGES, parseDistrictIndex, parseRoster, type Roster } from "./roster.ts";
 import { parseSessionIndex, parseSessionPage, SESSION_ARCHIVE_URL, SESSION_INDEX_URL } from "./sessions.ts";
 import { parseResultsPdf, parseVotePdf, type ResultRow, type VotePdf } from "./votes-pdf.ts";
-import { checkChairReportDates, toLocalRollCalls } from "./rollcalls.ts";
+import { checkDecisionDates, type DecisionDates } from "./decision-dates.ts";
+import { parsePetitionIndex, parsePetitionResults, PETITION_INDEX_URL, petitionPdfFor, type PetitionPdf } from "./petitions.ts";
+import { toLocalRollCalls } from "./rollcalls.ts";
 
 /**
  * 島根県議会 ETL の取得部（#221）。名簿 → 会期 index → 会期ページ →「議員別採決結果一覧」PDF と「議決結果一覧」PDF。
  * 表決 PDF がまだ無い会期（議決前）は飛ばし、読める会期が N そろうまで新しい順に読む。
  *
  * 読めない表決 PDF は `unreadableSources` に残して先へ進む（佐賀と同じ。#1273）。1 本で止めると、その先の
- * 読める会期が全部出なくなる。取得の失敗と会期の食い違いは記録せずに止める。
+ * 読める会期が全部出なくなる。議決日を確かめられない採決のある会期も同じ扱いにする（`decision-dates.ts`）。取得の失敗と会期の食い違いは記録せずに止める。
  */
 
 export interface Fetcher {
@@ -28,6 +30,20 @@ export interface ShimaneRun {
   sources: LocalAssemblyMeta["sources"];
   unreadableSources: NonNullable<LocalAssemblyMeta["unreadableSources"]>;
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; pdfUrls: string[] }[];
+}
+
+/** 会期 → その年度の「請願の議決結果」。同じ PDF は 1 回だけ取る。 */
+function petitionReader(f: Fetcher): (session: { year: number; month: number }) => Promise<{ url: string; results: Map<string, ResultRow> } | undefined> {
+  let index: PetitionPdf[] | undefined;
+  const read = new Map<string, Map<string, ResultRow>>();
+  return async (session) => {
+    index ??= parsePetitionIndex(await f.text(PETITION_INDEX_URL), PETITION_INDEX_URL);
+    const pdf = petitionPdfFor(index, session);
+    if (!pdf) return undefined;
+    const results = read.get(pdf.url) ?? await parsePetitionResults(await f.bytes(pdf.url));
+    read.set(pdf.url, results);
+    return { url: pdf.url, results };
+  };
 }
 
 export async function runShimane(opts: { sessions: number; fetchedAt: string; fetcher?: Fetcher; log?: (line: string) => void }): Promise<ShimaneRun> {
@@ -62,6 +78,12 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
   ];
   const unreadableSources: ShimaneRun["unreadableSources"] = [];
   const summary: ShimaneRun["summary"] = [];
+  const leaveUnread = (url: string, sessionLabel: string, e: unknown): void => {
+    const reason = e instanceof Error ? e.message : String(e);
+    unreadableSources.push({ url, reason, sessionLabel });
+    log(`  ${sessionLabel}: 読めない PDF（${reason}）: ${url}`);
+  };
+  const petitionsOf = petitionReader(f);
   for (const s of index) {
     if (sessions.length >= opts.sessions) break;
     const page = parseSessionPage(await f.text(s.url), s.url, { sessionLabel: s.sessionLabel });
@@ -77,11 +99,8 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
     let pdf: VotePdf;
     try {
       pdf = await parseVotePdf(bytes);
-      checkChairReportDates(pdf, s.sessionId);
     } catch (e) {
-      const reason = e instanceof Error ? e.message : String(e);
-      unreadableSources.push({ url: pdfUrl, reason, sessionLabel: s.sessionLabel });
-      log(`  ${s.sessionLabel}: 読めない PDF（${reason}）: ${pdfUrl}`);
+      leaveUnread(pdfUrl, s.sessionLabel, e);
       continue;
     }
     let results: Map<string, ResultRow>;
@@ -90,10 +109,15 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
     } catch (e) {
       throw new Error(`${resultsUrl}: cannot read 議決結果一覧 (議決日 comes from it): ${e instanceof Error ? e.message : String(e)}`);
     }
-    const dateList = [...results.values()].map((r) => r.date);
-    if (dateList.length === 0) throw new Error(`${resultsUrl}: no 議決日 found`);
-    const lastDate = dateList.reduce((a, b) => (a > b ? a : b));
-    const converted = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, { sessionId: s.sessionId, sessionLabel: s.sessionLabel }, { results, lastDate });
+    const petitions = pdf.rows.some((r) => r.kind === "請願") ? await petitionsOf(s) : undefined;
+    const dates: DecisionDates = { results, petitions: petitions?.results ?? new Map() };
+    try {
+      checkDecisionDates(pdf, s.sessionId, dates);
+    } catch (e) {
+      leaveUnread(pdfUrl, s.sessionLabel, e);
+      continue;
+    }
+    const converted = toLocalRollCalls([{ pdf, pdfUrl }], roster.members, { sessionId: s.sessionId, sessionLabel: s.sessionLabel }, dates);
     rollCalls.push(...converted.rollCalls);
     for (const u of converted.unmatched) {
       const key = `${u.nameText}\t${u.group}`;
@@ -105,6 +129,10 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
     sources.push({ name: `島根県議会 ${s.sessionLabel}の概要`, url: s.url, fetchedAt: opts.fetchedAt });
     sources.push({ name: `島根県議会 議員別採決結果一覧（${s.sessionLabel}）`, url: pdfUrl, fetchedAt: opts.fetchedAt });
     sources.push({ name: `島根県議会 議決結果一覧（${s.sessionLabel}）`, url: resultsUrl, fetchedAt: opts.fetchedAt });
+    if (petitions && !sources.some((x) => x.url === petitions.url)) {
+      sources.push({ name: "島根県議会 請願・陳情の審査状況", url: PETITION_INDEX_URL, fetchedAt: opts.fetchedAt });
+      sources.push({ name: "島根県議会 請願の議決結果", url: petitions.url, fetchedAt: opts.fetchedAt });
+    }
     summary.push({ sessionId: s.sessionId, sessionLabel: s.sessionLabel, members: pdf.members.length, rows: converted.rollCalls.length, unknownCells: pdf.unknownCells, pdfUrls: page.pdfUrls });
     log(`  ${s.sessionLabel}: ${converted.rollCalls.length} roll calls × ${pdf.members.length} members, unknown cells ${pdf.unknownCells}, unmatched names ${converted.unmatched.length} (${s.url})`);
   }
