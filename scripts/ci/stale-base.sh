@@ -13,7 +13,9 @@
 #     exit 2 — usage / a ref that does not resolve  (an unresolvable base is NOT reported as clean)
 #
 #   scripts/ci/stale-base.sh --data-freshness [<base-ref>] [<head-ref>]     Issue #1156
-#     exit 0 — data/**/meta.json の fetchedAt がどれも後退していない（見た件数を必ず出す）
+#     exit 0 — data/**/meta.json の fetchedAt がどれも後退していない（見た件数を必ず出す）。
+#              この枝が新しく足した meta.json（<base-ref> にも merge-base にも無い）は比べる相手が
+#              無いので通し、件数とファイル名を出す
 #     exit 1 — どれかの fetchedAt が <base-ref> より古い（data/ が丸ごと巻き戻る形）
 #            — OR fetchedAt を**測れなかった**（読めない／無い／日付として解釈できない）。
 #              「測れなかった」を「古くない」として通さない（#1158）
@@ -164,16 +166,25 @@ fi
 # `vs-main` と `own-data` で測った結果、#1156 のコメントに在る）。そして**どちらも
 # 「古い時刻をマージしようとしている」**ので、どちらも止めてよい。型 A は
 # `scripts/po/merge-when-green.sh` の `update-branch`（`:12`）で解消するので、
-# 落ちても答えは「rebase せよ」であり、誤報にならない。**`merge-base` を取る必要も無い。**
+# 落ちても答えは「rebase せよ」であり、誤報にならない。**時刻の比較に `merge-base` は要らない**
+# （使うのは、下の「新しく足したファイル」を見分けるときだけ）。
 #
 # ── 「測れなかった」を黙って通さない（#1158） ─────────────────────────────────────────
 # 対象の `meta.json` が片側に無い／`fetchedAt` が無い／日付として解釈できない
-# → **exit 1 で「測れません」と言う。**
+# → **exit 1 で「測れません」と言う。** 例外は次の節の「新しく足したファイル」だけ。
 # 「比較できなかった」を「古くない」と扱わない。理由は実測: **`gh` はレート制限時に `exit 0` で
 # エラー文字列を返し、`jq` は `null` を返して 0 件に見える。** 「0 件」と「取れなかった」の区別が要る。
 # head からファイルを消すだけでこの検査を黙らせられる、という抜け道も同じ扱いで塞がる。
 # **対象が 1 件も無いときだけ黙る**: 比較の対象がそもそも無いのは「測れなかった」ではない
 #   （この検査より前に作られたフィクスチャ・`data/` を持たないチェックアウトが該当する）。
+#
+# ── 新しく足したファイルだけは、片側に無くても通す（#1711） ──────────────────────────────
+# 県議会を初めて載せる PR は `data/assemblies/<県>/meta.json` を head にだけ持つ。これを赤にすると
+# 県を足すたびに必ず赤になり、本物の赤が埋もれる。**base にも merge-base にも無い**なら、
+# マージで上書きされる版がどこにも無いので、守るものが無い。
+# **merge-base も見る理由**: merge-base に在って base に無いのは「main が消した」であって、
+# 新しいファイルではない。base だけを見ると、この 2 つが同じ形に見える。
+# head 側の `fetchedAt` は読めなければならない（次に main と比べるときの基準になる）。
 #
 # ── 母数（#757） ─────────────────────────────────────────────────────────────────────
 # **見たファイル数を、成功時も失敗時も必ず出す。** 「13 件見た」と「1 件しか見ていない」が
@@ -234,25 +245,51 @@ if [[ ${1:-} == --data-freshness ]]; then
   # （部分 clone・promisor の取り逃がし・オブジェクトの破損で起こりうる）。
   # 実測: base と head 両方のルートツリーを消すと、飲み込む版は `対象外` で **rc=0（緑）**、
   # この版は **rc=1**。だから `ls-tree` の rc は必ず見る。
+  #
+  # `grep` も同じで、**通してよいのは rc=1（0 件）だけ**。rc=2（式が壊れている等）を飲むと、
+  # base 側の一覧が空に化けて、head のファイルが全部「新しく足した」に見える。
   df_paths() {
-    local tree=$1 out=$2
+    local tree=$1 out=$2 rc=0
     git ls-tree -r -z --name-only "$tree" > "$out.raw" 2>/dev/null || return 5
-    tr '\0' '\n' < "$out.raw" | LC_ALL=C grep -E "$DF_RE" | LC_ALL=C sort -u > "$out" || :
+    tr '\0' '\n' < "$out.raw" > "$out.names" || return 5
+    LC_ALL=C grep -E "$DF_RE" "$out.names" > "$out.hits" || rc=$?
+    [[ $rc -le 1 ]] || return 5
+    LC_ALL=C sort -u "$out.hits" > "$out" || return 5
   }
 
   # 両側の和集合が対象。**base にしか無いもの（head が消した）も head にしか無いものも見る**
-  # ——片側だけに在る形は「測れなかった」であり、黙って通してはいけない（下記）。
+  # ——片側だけに在る形は、新しく足したファイルを除いて「測れなかった」である。
   DFTMP=$(mktemp -d); trap 'rm -rf "$DFTMP"' EXIT
-  for dfside in "base:$DF_BASE_SHA" "head:$DF_HEAD_SHA"; do
-    df_paths "${dfside#*:}" "$DFTMP/${dfside%%:*}-paths" || {
-      echo "stale-base --data-freshness: ${dfside%%:*} 側（${dfside#*:}）のツリーを列挙できませんでした（git ls-tree が失敗）。**「列挙できなかった」を「対象 0 件」として通しません。**" >&2
+  df_list() { # <側の名前> <tree-ish> → $DFTMP/<側の名前>-paths。列挙できなければ exit 1
+    df_paths "$2" "$DFTMP/$1-paths" || {
+      echo "stale-base --data-freshness: $1 側（$2）のツリーを列挙できませんでした（git ls-tree か、名前の絞り込みが失敗）。**「列挙できなかった」を「対象 0 件」として通しません。**" >&2
       exit 1
     }
-  done
+  }
+  df_list base "$DF_BASE_SHA"
+  df_list head "$DF_HEAD_SHA"
   LC_ALL=C sort -u "$DFTMP/base-paths" "$DFTMP/head-paths" > "$DFTMP/paths"
 
+  # この枝が新しく足したファイル = head − base − merge-base。
+  # `--all`: 枝と main が互いを取り込んでいると merge-base は複数在りうる。どれか 1 つにでも
+  # 在ったファイルは、新しいファイルではない。
+  LC_ALL=C comm -13 "$DFTMP/base-paths" "$DFTMP/head-paths" > "$DFTMP/new-paths"
+  if [[ -s "$DFTMP/new-paths" ]]; then
+    DF_MERGE_BASES=$(git merge-base --all "$DF_BASE_SHA" "$DF_HEAD_SHA") || {
+      { echo "stale-base --data-freshness: $DF_BASE と $DF_HEAD の merge-base が求められないので、次のファイルが「新しく足したもの」か「$DF_BASE が消したもの」かを**測れません**。"
+        sed 's/^/  /' "$DFTMP/new-paths"
+      } >&2
+      exit 1
+    }
+    while IFS= read -r dfmb; do
+      df_list merge-base "$dfmb"
+      LC_ALL=C comm -23 "$DFTMP/new-paths" "$DFTMP/merge-base-paths" > "$DFTMP/new-rest"
+      mv "$DFTMP/new-rest" "$DFTMP/new-paths"
+    done <<< "$DF_MERGE_BASES"
+  fi
+
   # df_read <tree-ish> <path> → fetchedAt を stdout に、状態を終了コードで返す。
-  #   0 = 読めた（値を出す） / 3 = そのツリーに blob が無い / 4 = 読めたが値として使えない（理由を出す）
+  #   0 = 読めた（値を出す） / 3 = そのツリーに blob が無いか、オブジェクトを読めない / 4 = 読めたが値として使えない（理由を出す）
   # **「無い」（3）と「使えない」（4）を分ける**のがこの関数の要点で、上位がそれぞれ別の判断をする。
   df_read() {
     local tree=$1 path=$2 type raw val
@@ -343,16 +380,17 @@ if [[ ${1:-} == --data-freshness ]]; then
   df_state() { # <rc> <val> <path> → 出力に書く文字列
     case $1 in
       0) echo "$2" ;;
-      3) echo "(このツリーに $3 がありません)" ;;
+      3) echo "(このツリーに $3 が無いか、読めません)" ;;
       *) echo "(測れません: $2)" ;;
     esac
   }
 
   # 母数（#757）: **見たファイル数**を必ず出す。「13 件見た」と「1 件しか見ていない」を
   # 区別できないと、対象が静かに 1 件に縮んでも出力は同じ顔をする（#1156 の最初の版がそれだった）。
-  DF_SEEN=0; DF_STALE=0; DF_UNMEASURABLE=0
+  DF_SEEN=0; DF_STALE=0; DF_UNMEASURABLE=0; DF_NEW=0
   DF_STALE_REPORT="$DFTMP/stale"; DF_UNM_REPORT="$DFTMP/unmeasurable"
-  : > "$DF_STALE_REPORT"; : > "$DF_UNM_REPORT"
+  DF_NEW_REPORT="$DFTMP/new"
+  : > "$DF_STALE_REPORT"; : > "$DF_UNM_REPORT"; : > "$DF_NEW_REPORT"
 
   while IFS= read -r dfpath; do
     [[ -n "$dfpath" ]] || continue
@@ -361,10 +399,11 @@ if [[ ${1:-} == --data-freshness ]]; then
     dfbv=$(df_read "$DF_BASE_SHA" "$dfpath"); dfbrc=$?
     dfhv=$(df_read "$DF_HEAD_SHA" "$dfpath"); dfhrc=$?
     set -e
-    # 両側に無いのは対象外（和集合から来ているので通常起こらないが、pathspec が
-    # ディレクトリ等に当たった場合に備える）。比較するものが無いのは「測れなかった」ではない。
-    if [[ $dfbrc == 3 && $dfhrc == 3 ]]; then
-      DF_SEEN=$((DF_SEEN - 1))
+    # `$dfpath` は必ずどちらかの一覧に在る。だから**両側とも rc=3 は「無い」ではなく「読めない」**で、
+    # 対象外として飛ばすと、中身を読めない新しいファイルが緑になる。
+    if [[ $dfhrc == 0 ]] && LC_ALL=C grep -Fxq -- "$dfpath" "$DFTMP/new-paths"; then
+      DF_NEW=$((DF_NEW + 1))
+      echo "  $dfpath   $dfhv" >> "$DF_NEW_REPORT"
       continue
     fi
     if [[ $dfbrc != 0 || $dfhrc != 0 ]]; then
@@ -395,18 +434,25 @@ if [[ ${1:-} == --data-freshness ]]; then
     exit 0
   fi
 
+  if [[ $DF_NEW -gt 0 ]]; then
+    echo "stale-base --data-freshness: この枝が新しく足した meta.json が $DF_NEW 件（$DF_BASE にも merge-base にも無く、上書きされるものが無いので比べません）"
+    cat "$DF_NEW_REPORT"
+  fi
+
   if [[ $DF_UNMEASURABLE -gt 0 ]]; then
     cat >&2 <<DFUNMEASURABLE
 stale-base --data-freshness: $DF_SEEN 件のうち $DF_UNMEASURABLE 件の fetchedAt を**測れません**。
 
 $(cat "$DF_UNM_REPORT")
 
-**「測れなかった」を「古くない」として通しません。** 片側だけファイルが無い／
-fetchedAt が無い／日付として解釈できない、のいずれかです。
+**「測れなかった」を「古くない」として通しません。** 片側だけファイルが無い
+（この枝が新しく足したものは除く）／fetchedAt が無い／日付として解釈できない／
+中身を読めない、のいずれかです。
 
   · そのファイルを消したのなら、消してよい理由を PR 本文に書いてください
     （**消すとこの検査そのものが黙る**ので、黙らせる形での解決はしないこと）
-  · 土台が古いだけなら、base を進めてください:
+  · 土台が古いだけなら（$DF_BASE が足した・消したファイルがこの枝に反映されていない）、
+    base を進めてください:
 
       gh pr update-branch <PR番号>      # scripts/po/merge-when-green.sh が BEHIND のとき呼ぶのと同じもの
       # または
@@ -441,7 +487,7 @@ DFSTALE
     exit 1
   fi
 
-  echo "stale-base --data-freshness: ok — $DF_SEEN 件の meta.json の fetchedAt は、どれも後退していません（$DF_BASE: ${DF_BASE_SHA:0:8} ／ この枝: ${DF_HEAD_SHA:0:8}）"
+  echo "stale-base --data-freshness: ok — 比べた $((DF_SEEN - DF_NEW)) 件の meta.json の fetchedAt は、どれも後退していません（$DF_BASE: ${DF_BASE_SHA:0:8} ／ この枝: ${DF_HEAD_SHA:0:8}）"
   exit 0
 fi
 
