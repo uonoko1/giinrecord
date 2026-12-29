@@ -34,6 +34,15 @@ test("大分: 同じ番号の 2 行は、出た順に番号を足して別の採
   ]);
 });
 
+test("大分: 請願と継続請願に、何への賛否か書かれていないことを付ける", () => {
+  const as = (number: string) => {
+    const one = { ...pdf, rows: [{ ...pdf.rows[0], number }] };
+    return toLocalRollCalls(one, link(), roster, session())[0].voteSubject;
+  };
+  const subject = "請願への賛否か、委員会の報告への賛否かは PDF に記載なし";
+  assert.deepEqual(["請願18", "継続請願２", "第５２号議案"].map(as), [subject, subject, undefined]);
+});
+
 test("大分: 「欠」の意味は、凡例の「議場に不在」のまま", async () => {
   const june = await parseVotePdf(fixture("2271846.pdf"));
   const [rc] = toLocalRollCalls(june, link({ month: 6, day: 26 }), roster, session({ year: 2026, round: 2, kind: "定例会" }));

@@ -1,6 +1,6 @@
 import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { matchBySubsequence } from "../name-match.ts";
-import { toVote } from "../yamanashi/rollcalls.ts";
+import { PETITION_SUBJECT, toVote } from "../yamanashi/rollcalls.ts";
 import { isoDate, OITA_ASSEMBLY } from "./site.ts";
 import { sameSession, type SessionLink, type VotePdfLink } from "./sessions.ts";
 import type { VotePdf, VotePdfRow } from "./votes-pdf.ts";
@@ -21,7 +21,7 @@ const kindOf = (number: string): string => number.replace(/第?[0-9０-９]+号?
  * 会期ページは議決日ごとに PDF を並べるので、リンクの議決日と表の議決月日が違えば、リンクの取り違えとして例外にする。
  *
  * 字が落ちた氏名があるので部分列で突き合わせる（#780 の 84 本で、落ちた 146 列すべてが 1 人に決まった）。
- * 請願の賛否が何に対するものかは PDF に書かれていないので、`voteSubject` は付けない。
+ * 請願（継続請願を含む）の賛否が何に対するものかは PDF に書かれていないので、書かれていないことを `voteSubject` に出す（山梨・沖縄と同じ）。
  */
 export function toLocalRollCalls(pdf: VotePdf, link: VotePdfLink, roster: readonly LocalMember[], session: SessionLink): LocalRollCall[] {
   if (!sameSession(pdf, session)) throw new Error(`PDF の表題（${pdf.year}年第${pdf.round}回${pdf.kind}）が会期「${session.sessionLabel}」と違う`);
@@ -32,16 +32,18 @@ export function toLocalRollCalls(pdf: VotePdf, link: VotePdfLink, roster: readon
     if (row.dateText.normalize("NFKC") !== `${link.month}月${link.day}日`) throw new Error(`${label}: 議決月日「${row.dateText}」がリンクの「${link.month}月${link.day}日分」と違う`);
     const sameNumber = pdf.rows.flatMap((other, i) => (other.number === row.number ? [i] : []));
     const suffix = sameNumber.length > 1 ? `-${sameNumber.indexOf(r) + 1}` : "";
+    const kind = kindOf(row.number);
     return {
       id: `${OITA_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.number}${suffix}`,
       assemblyId: OITA_ASSEMBLY.id,
       sessionId: session.sessionId,
       sessionLabel: session.sessionLabel,
       date,
-      kind: kindOf(row.number),
+      kind,
       number: row.number,
       title: row.title,
       result: row.result,
+      ...(kind.endsWith("請願") ? { voteSubject: PETITION_SUBJECT } : {}),
       counts: countsOf(row.counts, label),
       votes: row.cells.map((raw, i) => ({ ...members[i], value: toVote(raw, pdf.legend) })),
       page: row.page,

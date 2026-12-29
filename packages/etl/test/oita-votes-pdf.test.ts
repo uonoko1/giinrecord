@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import type { Item } from "../src/sources/local/pdf-table.ts";
 import { missingGlyphs, parseLegend, parseVotePdf, readSeats, type Grid, type VotePdf } from "../src/sources/local/oita/votes-pdf.ts";
 
@@ -94,6 +95,32 @@ test("大分: 欠員の列（氏名も記号も無い）は飛ばし、記号だ
   const named = [item("会", 105, 90), item("甲", 95, 60), item("乙", 95, 50), item("丙", 115, 60), item("○", 95, 30), item("×", 115, 30)];
   assert.deepEqual(readSeats(named, grid, "page 1").map((s) => [s.nameText.replaceAll(" ", ""), s.group, s.column]), [["甲乙", "会", 9], ["丙", "会", 11]]);
   assert.throws(() => readSeats([...named, item("○", 105, 30)], grid, "page 1"), /記号があるのに氏名が無い/);
+});
+
+test("大分: 2 ページ目の議員の並びが 1 ページ目と違えば止める", async (t) => {
+  const bytes = readFileSync(new URL("./fixtures/oita/2283350.pdf", import.meta.url));
+  const task = getDocument({ data: new Uint8Array(bytes), verbosity: 0 });
+  interface Page { pageNumber: number; getTextContent(...args: unknown[]): Promise<{ items: { transform: number[] }[] }> }
+  const proto = Object.getPrototypeOf(await (await task.promise).getPage(1)) as Page;
+  await task.destroy();
+  const original = proto.getTextContent;
+  // 2 ページ目だけ、議席 1（志村 学）と議席 2（御手洗 吉生）の氏名の列を入れ替える
+  const [seat1X, seatWidth, namesBottom, namesTop] = [322.56, 11.76, 452, 501];
+  let swapped = 0;
+  t.mock.method(proto, "getTextContent", async function (this: Page, ...args: unknown[]) {
+    const content = await original.apply(this, args);
+    if (this.pageNumber !== 2) return content;
+    const items = content.items.map((it) => {
+      const [a, b, c, d, x, y] = it.transform;
+      const seat = Math.floor((x - seat1X) / seatWidth);
+      if (y < namesBottom || y > namesTop || (seat !== 0 && seat !== 1)) return it;
+      swapped++;
+      return { ...it, transform: [a, b, c, d, x + (seat === 0 ? seatWidth : -seatWidth), y] };
+    });
+    return { ...content, items };
+  });
+  await assert.rejects(parseVotePdf(bytes), /page 2: 議員の並びが 1 ページ目と違う/);
+  assert.equal(swapped, 8, "入れ替えた文字（志村学 3 ＋ 御手洗吉生 5）");
 });
 
 test("大分: 凡例に書かれた意味だけを読む", async () => {

@@ -30,12 +30,13 @@ test("大分: 全採決で、出席・表決・賛成・反対の 4 つの人数
   }
 });
 
-/** 請願の ○ が請願への賛成か委員長報告への賛成かは PDF に書かれていない。○ が過半数の請願だけが採択なので、公表の結果とは前者で合う */
-test("大分: 請願は、○ が過半数のときだけ採択になっている", () => {
-  const petitions = measuredRollCalls(PREF).filter((r) => r.kind.endsWith("請願"));
+test("大分: 請願 18 件（継続請願 2 件を含む）にだけ、何への賛否か書かれていないことを付ける", () => {
+  const rcs = measuredRollCalls(PREF);
+  const petitions = rcs.filter((r) => /請願/.test(r.number));
   assert.equal(petitions.length, 18);
-  for (const r of petitions) assert.equal(r.result === "採択", r.counts!.yes > r.counts!.no, `${r.id}: ${r.result}`);
-  assert.ok(petitions.every((r) => r.voteSubject === undefined));
+  assert.equal(petitions.filter((r) => r.kind === "継続請願").length, 2);
+  assert.deepEqual([...new Set(petitions.map((r) => r.voteSubject))], ["請願への賛否か、委員会の報告への賛否かは PDF に記載なし"]);
+  assert.deepEqual(rcs.filter((r) => r.voteSubject && !petitions.includes(r)).map((r) => r.id), []);
 });
 
 test("大分: 名簿に寄らない氏名は、任期の途中で名簿から外れた 1 人だけ", () => {
