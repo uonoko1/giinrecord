@@ -1349,6 +1349,170 @@ t_freshness_unlistable_tree_is_not_zero_targets() {
   assert_not_contains "$OUT" "後退していません" "成功の断定をしない"
 }
 
+# --- 新しく足した meta.json（県議会を初めて載せる PR。#1711 で必ず赤になっていた） ------------------
+# 「base にも merge-base にも無く、head にだけ在る」ときだけ通す。隣り合う形はどれも赤のまま。
+NEW_META=data/assemblies/pref-19/meta.json
+
+# new_assembly_branch → 入れ子つきの main から topic を切り、topic だけが $NEW_META を持つ。
+new_assembly_branch() {
+  new_repo_with_nested_data
+  branch_from main topic
+  write_meta_at "$NEW_META" '2026-10-06T00:00:00.000Z'
+  commit "山梨を足す"
+}
+# run_with_failing_ls_tree <sha> → そのツリーの列挙だけが失敗する git で走らせる。
+run_with_failing_ls_tree() {
+  local shim="$TMP/shim-ls-tree" real_git; real_git=$(command -v git)
+  mkdir -p "$shim"
+  # shellcheck disable=SC2016  # shim の中身なので、ここで展開してはいけない
+  printf '#!/usr/bin/env bash\n[[ ${1:-} == ls-tree && " $* " == *" %s "* ]] && exit 128\nexec %q "$@"\n' \
+    "$1" "$real_git" > "$shim/git"
+  chmod +x "$shim/git"
+  set +e
+  OUT=$(cd "$W" && PATH="$shim:$PATH" bash "$SCRIPT" --data-freshness origin/main topic 2>&1); STATUS=$?
+  set -e
+}
+
+t_freshness_new_file_only_in_head_passes_and_is_named() {
+  new_assembly_branch
+  # main も別の用事で進める（merge-base と base が別のコミットになる、実際の PR の形）。
+  g checkout -q main
+  write_meta '2026-09-30T00:00:00.000Z'; g add -A
+  g commit -qm "data: refresh"; g update-ref refs/remotes/origin/main main
+  g checkout -q topic
+  write_meta '2026-09-30T00:00:00.000Z'; commit "同じ時刻まで進める"
+  run --data-freshness origin/main topic
+  assert_eq 0 "$STATUS" "新しく足しただけの meta.json は通る: $OUT"
+  assert_contains "$OUT" "新しく足した meta.json が 1 件" "件数を出す"
+  assert_contains "$OUT" "$NEW_META" "ファイル名を出す"
+  assert_contains "$OUT" "比べた 4 件" "比べていない 1 件を、比べた件数に混ぜない"
+}
+
+t_freshness_new_file_does_not_excuse_a_stale_one() {
+  new_assembly_branch
+  g checkout -q main
+  write_meta_at data/districts/meta.json '2026-10-01T00:00:00.000Z'
+  commit "data: districts"; g update-ref refs/remotes/origin/main main
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "新しいファイルが在っても、他のファイルの後退は落とす: $OUT"
+  assert_contains "$OUT" "data/districts/meta.json" "後退したファイルを名指しする"
+}
+
+t_freshness_file_only_in_base_still_fails() {
+  # 枝を切ったあとに main が足した形（枝は一度も持っていない）。
+  new_repo_with_nested_data
+  branch_from main topic
+  g checkout -q main
+  write_meta_at "$NEW_META" '2026-10-06T00:00:00.000Z'
+  commit "main が山梨を足す"; g update-ref refs/remotes/origin/main main
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "base にだけ在るファイルは赤のまま: $OUT"
+  assert_contains "$OUT" "$NEW_META" "名指しする"
+}
+
+t_freshness_file_added_on_both_sides_is_still_compared() {
+  # 枝を切ったあとに main も同じ県を足した形。merge-base には無いが base には在るので、比べる。
+  new_assembly_branch
+  g checkout -q main
+  write_meta_at "$NEW_META" '2026-10-07T00:00:00.000Z'
+  commit "main も山梨を足す"; g update-ref refs/remotes/origin/main main
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "両側が足したファイルは「新しい」扱いにせず、後退を落とす: $OUT"
+  assert_contains "$OUT" "5 件のうち 1 件" "後退として数える"
+}
+
+t_freshness_file_main_deleted_is_not_a_new_file() {
+  # merge-base に在り、main が消し、枝がまだ持っている。通すと main の削除が巻き戻りうる。
+  new_repo_with_nested_data
+  branch_from main topic
+  g checkout -q main
+  g rm -q data/districts/meta.json; g commit -qm "main が消す"
+  g update-ref refs/remotes/origin/main main
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "main が消したファイルを「新しい」と言わない: $OUT"
+  assert_contains "$OUT" "測れません" "「測れなかった」と言う"
+  assert_contains "$OUT" "data/districts/meta.json" "名指しする"
+}
+
+t_freshness_file_in_any_merge_base_is_not_a_new_file() {
+  # 枝と main が互いを取り込むと merge-base が 2 つになる。片方ずつにしか無い 2 ファイルを main が消す。
+  # 1 つの merge-base しか見ないと、どちらを選んでも残りの 1 つが「新しい」に化ける。
+  new_repo_with_nested_data
+  branch_from main topic
+  write_meta_at "$NEW_META" '2026-10-06T00:00:00.000Z'; commit "枝が pref-19 を足す"
+  g checkout -q main
+  write_meta_at data/assemblies/pref-20/meta.json '2026-10-06T00:00:00.000Z'; commit "main が pref-20 を足す"
+  local a b; a=$(g rev-parse main); b=$(g rev-parse topic)
+  g merge -q --no-edit "$b"
+  g checkout -q topic; g merge -q --no-edit "$a"
+  g checkout -q main
+  g rm -q "$NEW_META" data/assemblies/pref-20/meta.json; g commit -qm "main が両方消す"
+  g update-ref refs/remotes/origin/main main
+  assert_eq 2 "$(g merge-base --all main topic | wc -l)" "前提: merge-base が 2 つ"
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "main が消したファイルは赤: $OUT"
+  assert_contains "$OUT" "6 件のうち 2 件" "2 件とも測れないと言う"
+  assert_not_contains "$OUT" "新しく足した meta.json が" "どちらも「新しい」と言わない"
+}
+
+t_freshness_new_file_must_have_a_readable_timestamp() {
+  local body
+  for body in '{ "sessions": [200] }' '{ これは JSON ではない' '{ "fetchedAt": "2026-10-06T09:00:00+09:00" }'; do
+    new_assembly_branch
+    printf '%s\n' "$body" > "$W/$NEW_META"; commit "壊れた meta.json"
+    run --data-freshness origin/main topic
+    assert_eq 1 "$STATUS" "新しいファイルでも fetchedAt が読めなければ赤（$body）: $OUT"
+    assert_contains "$OUT" "$NEW_META" "名指しする（$body）"
+  done
+}
+
+t_freshness_new_file_with_a_missing_object_fails() {
+  # ツリーには名前が在るのに中身を読めない。「どちらの側にも無い」と取り違えて黙らないこと。
+  new_assembly_branch
+  local blob; blob=$(g rev-parse "topic:$NEW_META")
+  rm -f "$W/.git/objects/${blob:0:2}/${blob:2}"
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "中身を読めない新しいファイルは赤: $OUT"
+  assert_contains "$OUT" "$NEW_META" "名指しする"
+}
+
+t_freshness_new_file_without_a_merge_base_fails() {
+  new_repo_with_nested_data
+  g checkout -q --orphan topic
+  write_meta_at "$NEW_META" '2026-10-06T00:00:00.000Z'
+  commit "履歴のつながらない枝"
+  run --data-freshness origin/main topic
+  assert_eq 1 "$STATUS" "merge-base が無ければ「新しい」と言えない: $OUT"
+  assert_contains "$OUT" "merge-base" "理由を言う"
+  assert_contains "$OUT" "$NEW_META" "判断できなかったファイルを名指しする"
+}
+
+t_freshness_new_file_needs_every_tree_listed() {
+  # base・merge-base・head を別のコミットにして、1 本ずつ列挙を失敗させる。
+  new_assembly_branch
+  g checkout -q main; echo x > "$W/src/other.ts"; commit "main が進む"
+  g update-ref refs/remotes/origin/main main
+  run --data-freshness origin/main topic
+  assert_eq 0 "$STATUS" "前提: 列挙できれば通る: $OUT"
+  local ref sha
+  for ref in main main~1 topic; do
+    sha=$(g rev-parse "$ref")
+    run_with_failing_ls_tree "$sha"
+    assert_eq 1 "$STATUS" "$ref のツリーを列挙できなければ赤: $OUT"
+    assert_contains "$OUT" "列挙できません" "$ref: 理由を言う"
+  done
+}
+
+t_freshness_broken_target_pattern_is_not_zero_targets() {
+  # 名前の絞り込み（grep）の失敗も「0 件」に化けてはいけない。base 側が空に化けると全部「新しい」になる。
+  new_assembly_branch
+  set +e
+  OUT=$(cd "$W" && STALE_BASE_META_RE='(' bash "$SCRIPT" --data-freshness origin/main topic 2>&1); STATUS=$?
+  set -e
+  assert_eq 1 "$STATUS" "対象の式が壊れていたら赤: $OUT"
+  assert_not_contains "$OUT" "対象外" "「対象外」と言って黙らない"
+}
+
 t_freshness_too_many_args_is_usage_not_a_pass() {
   # **レビューの X4**: 引数個数のガード。3 つ渡したら usage（exit 2）で、**ok と言わない**。
   new_repo_with_nested_data
@@ -1812,4 +1976,15 @@ test_case "正当な Z 付きの時刻は通る（厳しくしすぎていない
 test_case "辞書順 = 時刻順 の前提を機械が守る（コメントだけに在った関係式。#1191／#1189）" t_freshness_1191_lexicographic_order_equals_chronological_order
 test_case "1 秒未満の後退も検出する（小数部の有無で辞書順が逆転する。#1191）" t_freshness_1191_sub_second_rollback_is_detected
 test_case "対象の集合はリポジトリ直下の data/ に固定（^ が効いている。#1191 YE）" t_freshness_1191_target_set_is_anchored_at_the_repo_root
+test_case "新しく足した meta.json（base にも merge-base にも無い）は通し、件数と名前を出す（#1711）" t_freshness_new_file_only_in_head_passes_and_is_named
+test_case "新しいファイルが在っても、他のファイルの後退は落とす（#1711）" t_freshness_new_file_does_not_excuse_a_stale_one
+test_case "base にだけ在る meta.json は赤のまま（#1711）" t_freshness_file_only_in_base_still_fails
+test_case "両側が足した meta.json は比べ、枝が古ければ落とす（#1711）" t_freshness_file_added_on_both_sides_is_still_compared
+test_case "merge-base に在って main が消した meta.json は「新しい」ではない（#1711）" t_freshness_file_main_deleted_is_not_a_new_file
+test_case "merge-base が複数在るときは全部見る（#1711）" t_freshness_file_in_any_merge_base_is_not_a_new_file
+test_case "新しい meta.json も fetchedAt が読めなければ落ちる（#1711）" t_freshness_new_file_must_have_a_readable_timestamp
+test_case "新しい meta.json の中身（オブジェクト）を読めなければ落ちる（#1711）" t_freshness_new_file_with_a_missing_object_fails
+test_case "merge-base が求められなければ「新しい」と言わない（#1711）" t_freshness_new_file_without_a_merge_base_fails
+test_case "base・merge-base・head のどれを列挙できなくても落ちる（#1711）" t_freshness_new_file_needs_every_tree_listed
+test_case "対象の式が壊れているのを「対象 0 件」として通さない（#1711）" t_freshness_broken_target_pattern_is_not_zero_targets
 echo "passed $PASS, failed $FAIL"; [[ $FAIL == 0 ]]
