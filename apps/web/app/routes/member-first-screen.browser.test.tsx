@@ -1,0 +1,105 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { chromium } from "playwright";
+import type { Browser, Page } from "playwright";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { MemberDetail, RollCall } from "../lib/data-contract";
+import localMember from "../test-fixtures/assemblies/member-local-tottori.json";
+import sangiin from "../test-fixtures/member.json";
+import shugiin from "../test-fixtures/member-shugiin.json";
+import meta from "../test-fixtures/meta";
+import rollcall from "../test-fixtures/rollcall.json";
+import { MemberPage } from "./member";
+import { RollCallPage } from "./rollcall";
+
+/**
+ * jsdom は `@media` も幅も解かないので、本番の markup と CSS を Chromium に当てて測る。
+ * 本番の書体は `line-height: normal` が 1.0。ここには書体を当てないので、同じ値を根元に書く。
+ */
+const app = join(__dirname, "..");
+const css = readdirSync(app, { recursive: true, encoding: "utf8" })
+  .filter((f) => f.endsWith(".css"))
+  .sort()
+  .map((f) => readFileSync(join(app, f), "utf8"))
+  .join("\n");
+
+const member = (detail: unknown) => renderToStaticMarkup(<MemberPage detail={detail as MemberDetail} meta={meta} speechCount={19} />);
+const pages = {
+  衆院議員: member(shugiin),
+  参院議員: member(sangiin),
+  地方議員: member(localMember),
+  採決: renderToStaticMarkup(
+    <MemoryRouter>
+      <RollCallPage rollCall={rollcall as unknown as RollCall} meta={meta} />
+    </MemoryRouter>,
+  ),
+};
+
+let browser: Browser;
+beforeAll(async () => {
+  browser = await chromium.launch();
+}, 120_000);
+afterAll(async () => {
+  await browser?.close();
+});
+
+async function open<T>(markup: string, width: number, run: (page: Page) => Promise<T>): Promise<T> {
+  const page = await browser.newPage({ viewport: { width, height: 667 } });
+  try {
+    await page.setContent(`<!doctype html><style>html { line-height: 1; } ${css}</style>${markup}`);
+    return await run(page);
+  } finally {
+    await page.close();
+  }
+}
+
+/** 縦に並ぶ要素どうしの間隔（px） */
+const gaps = (page: Page, selectors: string[]) =>
+  page.evaluate((s) => {
+    const boxes = s.map((q) => document.querySelector(q)!.getBoundingClientRect());
+    return boxes.slice(1).map((b, i) => Math.round(b.top - boxes[i]!.bottom));
+  }, selectors);
+
+describe("表紙の文字が重ならない", () => {
+  for (const width of [375, 1280]) {
+    for (const name of ["衆院議員", "参院議員", "地方議員"] as const) {
+      it(`${width}px: ${name}の戻るリンク・ふりがな・氏名・所属の間が空いている`, async () => {
+        const [kana, , affil] = await open(pages[name], width, (page) => gaps(page, [".member-cover-top", ".member-kana", ".member-name", ".member-affil"]));
+        expect(kana).toBeGreaterThanOrEqual(10);
+        expect(affil).toBeGreaterThanOrEqual(8);
+      });
+    }
+
+    it(`${width}px: 採決の戻るリンクと日付、件名と票数の間が空いている`, async () => {
+      const [date, , tally] = await open(pages.採決, width, (page) => gaps(page, [".rollcall-cover-top", ".rollcall-date", ".rollcall-title", ".rollcall-tally"]));
+      expect(date).toBeGreaterThanOrEqual(10);
+      expect(tally).toBeGreaterThanOrEqual(10);
+    });
+  }
+});
+
+describe("スマホの最初の画面", () => {
+  for (const width of [320, 375]) {
+    for (const [name, markup] of Object.entries(pages)) {
+      it(`${width}px: ${name}のページが横にはみ出さない`, async () => {
+        expect(await open(markup, width, (page) => page.evaluate(() => document.documentElement.scrollWidth))).toBe(width);
+      });
+    }
+  }
+
+  it("衆院議員のページでも、最初の記録の件名が見える", async () => {
+    const bottom = await open(pages.衆院議員, 375, (page) => page.locator(".member-row-title").first().evaluate((e) => e.getBoundingClientRect().bottom));
+    expect(bottom).toBeLessThan(667);
+  });
+
+  it("「すべて」を同じ段に置いても、本人の記録の見出しは本人のタブの上だけに付く", async () => {
+    const [heading, all, own] = await open(pages.衆院議員, 375, (page) =>
+      page.evaluate(() => ["#tabcat-self", "#tab-all", "#tab-bill"].map((q) => document.querySelector(q)!.getBoundingClientRect().toJSON() as DOMRect)),
+    );
+    expect(Math.abs(all!.top - own!.top)).toBeLessThanOrEqual(1);
+    expect(heading!.bottom).toBeLessThanOrEqual(own!.top);
+    expect(heading!.left).toBeGreaterThanOrEqual(all!.right);
+  });
+});
