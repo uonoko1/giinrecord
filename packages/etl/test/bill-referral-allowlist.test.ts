@@ -17,7 +17,7 @@ import { billReferralViolations } from "../src/bill-referral-check.ts";
  * **実際に素通りした**（`審査省略要求` 2 件）。**allowlist なら「値の集合」については全部と言える。**
  *
  * ここが固定するのは 3 つ:
- *   1. 許可リストの **数**（2019年以降 26/28・1998年 25/18・異なり 64）——表が黙って増減したら落ちる
+ *   1. 許可リストの **数**（2019年以降 26/29・1998年 25/18・異なり 65）——表が黙って増減したら落ちる
  *   2. **知らない値が止まる**（委員会名として出ない・data/ に書けない）
  *   3. **いま在る名前は全部通る**（偽陽性が無い。これが無いと使えない）
  */
@@ -46,13 +46,13 @@ function withShugiinReferral(id: string, committee: string): string {
 }
 
 describe("許可リストの母数（#1133）", () => {
-  test("2019年以降は 衆 26・参 28、1998年は 衆 25・参 18、合わせて異なり 64", () => {
-    // 第195〜221回: data/ の 1,941 件 / 第142回: kaiji142.htm の 241 件（どちらも全数・失敗 0）
+  test("2019年以降は 衆 26・参 29、1998年は 衆 25・参 18、合わせて異なり 65", () => {
+    // 第195〜221回: data/ の 1,941 件 / 第142回: kaiji142.htm の 241 件／第222回: kaiji222.htm の 88 件（どれも全数・失敗 0）
     assert.equal(referralCommitteeAllowlist(MODERN, "shugiin").length, 26);
-    assert.equal(referralCommitteeAllowlist(MODERN, "sangiin").length, 28);
+    assert.equal(referralCommitteeAllowlist(MODERN, "sangiin").length, 29);
     assert.equal(referralCommitteeAllowlist(OLD, "shugiin").length, 25);
     assert.equal(referralCommitteeAllowlist(OLD, "sangiin").length, 18);
-    assert.equal(allReferralCommittees().length, 64);
+    assert.equal(allReferralCommittees().length, 65);
   });
 
   test("数えていない時期の許可リストは空（何も通さない）", () => {
@@ -71,13 +71,13 @@ describe("許可リストの母数（#1133）", () => {
     }
   });
 
-  test("2019年以降は 衆と参で名前が違う（両院に出るのは 15。26 + 28 - 15 = 39）", () => {
+  test("2019年以降は 衆と参で名前が違う（両院に出るのは 15。26 + 29 - 15 = 40）", () => {
     const sh = new Set(referralCommitteeAllowlist(MODERN, "shugiin"));
     const sa = new Set(referralCommitteeAllowlist(MODERN, "sangiin"));
     const both = [...sh].filter((c) => sa.has(c));
     assert.equal(both.length, 15);
     assert.equal([...sh].filter((c) => !sa.has(c)).length, 11);
-    assert.equal([...sa].filter((c) => !sh.has(c)).length, 13);
+    assert.equal([...sa].filter((c) => !sh.has(c)).length, 14);
   });
 
   test("空文字を許可していない（表の作り方を間違えると入りうる）", () => {
@@ -99,7 +99,7 @@ describe("許可リストの母数（#1133）", () => {
 });
 
 describe("許可リスト: いま在る名前は全部通る（偽陽性が無いこと。#1133）", () => {
-  test("表に在る 97 件（26+28+25+18）が、その時期・その院で 1 つ残らず通る", () => {
+  test("表に在る 98 件（26+29+25+18）が、その時期・その院で 1 つ残らず通る", () => {
     let n = 0;
     for (const date of [MODERN, OLD]) {
       for (const house of ["shugiin", "sangiin"] as const) {
@@ -109,7 +109,7 @@ describe("許可リスト: いま在る名前は全部通る（偽陽性が無�
         }
       }
     }
-    assert.equal(n, 97);
+    assert.equal(n, 98);
   });
 
   test("数えた窓の中ならどの日でも表がそのまま引ける（日付で穴が開いていない）", () => {
@@ -142,6 +142,14 @@ describe("許可リスト: いま在る名前は全部通る（偽陽性が無�
       }
     }
     assert.ok(checked >= 10, `付託先のある欄が少なすぎる: ${checked}`);
+  });
+
+  test("第222回にできた参議院の特別委員会が、実ページから委員会名として出る（参の欄でだけ通る）", () => {
+    const name = "消費税・支援金法案に関する特別";
+    const b = bill("1DE342E");
+    assert.deepEqual(b.referral?.sangiin, { date: "2026-11-11", committee: name });
+    assert.deepEqual(toBillSummary(b).referredCommittees, [{ house: "shugiin", committee: "財務金融" }, { house: "sangiin", committee: name }]);
+    assert.equal(isKnownReferralCommittee("2026-11-11", "shugiin", name), false);
   });
 
   test("院をまたいだ名前は、その院でだけ通る（衆の外務は参では通らない）", () => {
