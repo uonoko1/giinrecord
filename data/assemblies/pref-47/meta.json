@@ -1,0 +1,670 @@
+{
+ "assemblyId": "pref-47",
+ "countChecked": {
+  "checked": 716,
+  "noCounts": 0,
+  "rows": 716,
+  "unreadableCells": 0
+ },
+ "counts": {
+  "cells": 33599,
+  "members": 46,
+  "rollcalls": 716,
+  "unknownCells": 0,
+  "unmatchedNames": 4
+ },
+ "fetchedAt": "2026-12-29T09:12:00.302Z",
+ "rosterAsOf": "2026-03-26",
+ "sessionRosterCoverage": [
+  {
+   "date": "2026-12-21",
+   "rollcalls": 69,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-11-4",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 138,
+   "votes": 3312
+  },
+  {
+   "date": "2026-10-21",
+   "rollcalls": 31,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-10-3",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 62,
+   "votes": 1488
+  },
+  {
+   "date": "2026-07-13",
+   "rollcalls": 43,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-06-2",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 1978
+  },
+  {
+   "date": "2026-03-27",
+   "rollcalls": 120,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-02-1",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 5520
+  },
+  {
+   "date": "2025-12-22",
+   "rollcalls": 90,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-11-7",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 4140
+  },
+  {
+   "date": "2025-10-24",
+   "rollcalls": 2,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-10-6",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 2,
+   "votes": 94
+  },
+  {
+   "date": "2025-10-08",
+   "rollcalls": 45,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-09-5",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 45,
+   "votes": 2115
+  },
+  {
+   "date": "2025-07-14",
+   "rollcalls": 49,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-06-4",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 49,
+   "votes": 2303
+  },
+  {
+   "date": "2025-05-16",
+   "rollcalls": 2,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-05-3",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 2,
+   "votes": 94
+  },
+  {
+   "date": "2025-05-09",
+   "rollcalls": 4,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-05-2",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 4,
+   "votes": 188
+  },
+  {
+   "date": "2025-03-28",
+   "rollcalls": 113,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-02-1",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 113,
+   "votes": 5263
+  },
+  {
+   "date": "2024-12-20",
+   "rollcalls": 75,
+   "rosterAbsent": 1,
+   "rosterSeen": 45,
+   "seatsChanged": 1,
+   "sessionId": "2024-11-4",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 225,
+   "votes": 3600
+  },
+  {
+   "date": "2024-10-22",
+   "rollcalls": 30,
+   "rosterAbsent": 1,
+   "rosterSeen": 45,
+   "seatsChanged": 1,
+   "sessionId": "2024-09-3",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 90,
+   "votes": 1440
+  },
+  {
+   "date": "2024-07-30",
+   "rollcalls": 43,
+   "rosterAbsent": 1,
+   "rosterSeen": 45,
+   "seatsChanged": 1,
+   "sessionId": "2024-06-2",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 129,
+   "votes": 2064
+  }
+ ],
+ "sessions": [
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1125_sanpi02.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1125_sanpi02.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1202_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1216_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1221_sanpi_fix.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1221_giinsanpi.pdf"
+   ],
+   "rollcalls": 69,
+   "sessionId": "2026-11-4",
+   "sessionLabel": "令和8年第4回（11月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1041820.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1009_sanpi01.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1009_sanpi01.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1009_sanpi02.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1021_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1021_seitin.pdf"
+   ],
+   "rollcalls": 31,
+   "sessionId": "2026-10-3",
+   "sessionLabel": "令和8年第3回（10月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1041602.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0624_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0624_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0713_sanpi01.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0713_sanpi02.pdf"
+   ],
+   "rollcalls": 43,
+   "sessionId": "2026-06-2",
+   "sessionLabel": "令和8年第2回（6月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1039367.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0218_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0218_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0306_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi02.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi03.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi04.pdf"
+   ],
+   "rollcalls": 120,
+   "sessionId": "2026-02-1",
+   "sessionLabel": "令和8年第1回（2月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1037684.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251126_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251126_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251203_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251210_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251222_sanpi01.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251222_sanpi02.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251222_sanpi03.pdf"
+   ],
+   "rollcalls": 90,
+   "sessionId": "2025-11-7",
+   "sessionLabel": "令和7年第7回（11月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1036710.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/824/1024_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/824/1024_sanpi.pdf"
+   ],
+   "rollcalls": 2,
+   "sessionId": "2025-10-6",
+   "sessionLabel": "令和7年第6回（10月臨時会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1036824.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/0918_sanpi_.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/0918_sanpi_.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/1008_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/1008_giinsanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/1008_seitinsanpi.pdf"
+   ],
+   "rollcalls": 45,
+   "sessionId": "2025-09-5",
+   "sessionLabel": "令和7年第5回（9月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1035769.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/0625giansyori.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/0625giansyori.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/250714_tizisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/250714_seitinsanpi.pdf"
+   ],
+   "rollcalls": 49,
+   "sessionId": "2025-06-4",
+   "sessionLabel": "令和7年第4回(6月定例会)",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1034455.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/771/250516_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/771/250516_sanpi.pdf"
+   ],
+   "rollcalls": 2,
+   "sessionId": "2025-05-3",
+   "sessionLabel": "令和7年第3回（5月臨時会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1034771.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/668/250509giansanpikouhyou.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/668/250509giansanpikouhyou.pdf"
+   ],
+   "rollcalls": 4,
+   "sessionId": "2025-05-2",
+   "sessionLabel": "令和7年第2回（5月臨時会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1034668.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0212_tijisanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0212_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0212_dougisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0219_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0307_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328giinsanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328seitinsanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328washintonsanpi.pdf"
+   ],
+   "rollcalls": 113,
+   "sessionId": "2025-02-1",
+   "sessionLabel": "令和7年第1回（2月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1032272.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1126_sanpitiji.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1126_sanpitiji.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1126_sanpidougi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_giinsanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_tinjyousanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_dougisanpi.pdf"
+   ],
+   "rollcalls": 75,
+   "sessionId": "2024-11-4",
+   "sessionLabel": "令和6年第4回（11月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1029805/1031750.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1011_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1011_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1022_tijisanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1022_giinsanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1022_seitinnsanpi.pdf"
+   ],
+   "rollcalls": 30,
+   "sessionId": "2024-09-3",
+   "sessionLabel": "令和6年第3回（9月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1029805/1030537.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0710_tiji_sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0710_tiji_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0710_giinn_sanpi.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0730_sanpi_tiji.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0730_sanpi_giin.pdf",
+    "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0730_sanpi_seitin.pdf"
+   ],
+   "rollcalls": 43,
+   "sessionId": "2024-06-2",
+   "sessionLabel": "令和6年第2回（6月定例会）",
+   "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1029805/1029807.html",
+   "unknownCells": 0
+  }
+ ],
+ "sources": [
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 議員名一覧（五十音順）",
+   "url": "https://www.pref.okinawa.lg.jp/kensei/gikai/1017039/1029763/1029769.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 議会情報",
+   "url": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/index.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1125_sanpi02.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1202_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1216_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1221_sanpi_fix.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/820/1221_giinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第3回（10月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1009_sanpi01.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第3回（10月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1009_sanpi02.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第3回（10月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1021_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第3回（10月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/041/602/1021_seitin.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0624_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0713_sanpi01.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/039/367/0713_sanpi02.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0218_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0306_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi02.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi03.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和8年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi04.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第7回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251126_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第7回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251203_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第7回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251210_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第7回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251222_sanpi01.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第7回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251222_sanpi02.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第7回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/710/251222_sanpi03.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第6回（10月臨時会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/036/824/1024_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第5回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/0918_sanpi_.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第5回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/1008_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第5回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/1008_giinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第5回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/035/769/1008_seitinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第4回(6月定例会) 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/0625giansyori.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第4回(6月定例会) 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/250714_tizisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第4回(6月定例会) 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/455/250714_seitinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第3回（5月臨時会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/771/250516_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第2回（5月臨時会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/034/668/250509giansanpikouhyou.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0212_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0212_dougisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0219_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0307_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328giinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328seitinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和7年第1回（2月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/032/272/0328washintonsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1126_sanpitiji.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1126_sanpidougi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_giinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_tinjyousanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第4回（11月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/031/750/1220_dougisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第3回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1011_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第3回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1022_tijisanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第3回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1022_giinsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第3回（9月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/030/537/1022_seitinnsanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0710_tiji_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0710_giinn_sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0730_sanpi_tiji.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0730_sanpi_giin.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:12:00.302Z",
+   "name": "沖縄県議会 令和6年第2回（6月定例会） 議案等に対する議員の賛否の状況",
+   "url": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/029/807/0730_sanpi_seitin.pdf"
+  }
+ ]
+}

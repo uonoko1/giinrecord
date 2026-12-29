@@ -42,10 +42,10 @@ const walk = async (dir: string): Promise<string[]> => (await Promise.all((await
  * **本丸**: **公表した `index.json` は、公表した原本から作り直したものと一致する**。
  * **原本のほうを正とする**——票が一次資料に最も近い形だから。
  */
-test("#851 公表した rollcalls/index.json は、公表した採決の原本から作り直したものと一致する（13 県）", async () => {
+test("#851 公表した rollcalls/index.json は、公表した採決の原本から作り直したものと一致する（14 県）", async () => {
   const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true }))
     .filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
-  assert.equal(prefs.length, 13, "13 県ぶんを見ていること");
+  assert.equal(prefs.length, 14, "14 県ぶんを見ていること");
   let rows = 0;
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
@@ -63,7 +63,7 @@ test("#851 公表した rollcalls/index.json は、公表した採決の原本�
   // **#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584 にしたので 1,369 → 3,036**
   // （動いたのは pref-24 / pref-36 / pref-39 だけ）
   assert.equal(rows, LOCAL_PREFS.reduce((n, p) => n + publishedRollCalls(p).length, 0), "公表した採決を全部突き合わせた");
-  assert.equal(LOCAL_PREFS.reduce((n, p) => n + measuredRollCalls(p).length, 0), 5_707, "**測った範囲は 13 県で 5,707 行**（2026-12-29 実測。過去の採決が消えたら減る）");
+  assert.equal(LOCAL_PREFS.reduce((n, p) => n + measuredRollCalls(p).length, 0), 6_423, "**測った範囲は 14 県で 6,423 行**（2026-12-29 実測。過去の採決が消えたら減る）");
 });
 
 /**
@@ -72,7 +72,7 @@ test("#851 公表した rollcalls/index.json は、公表した採決の原本�
  * **秋田は 157 / 157 本に `counts` がある**（#840 が 7 件を埋めた後の値）。
  * **`index.json` だけが 150 / 157 だった。**
  */
-test("#851 counts を持つ採決の数は index と原本で一致する（13 県。秋田は 554/785、山梨は 128/576）", async () => {
+test("#851 counts を持つ採決の数は index と原本で一致する（14 県。秋田は 554/785、山梨は 128/576）", async () => {
   const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true }))
     .filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
   const got: Record<string, number> = {};
@@ -95,7 +95,7 @@ test("#851 counts を持つ採決の数は index と原本で一致する（13 �
   // **`counts` が読めることと、記号の意味が引けることは別である**）
   assert.deepEqual(got, {
     "pref-02": 611, "pref-04": 584, "pref-05": 554, "pref-19": 128, "pref-24": 733, "pref-25": 163,
-    "pref-29": 0, "pref-31": 572, "pref-32": 231, "pref-36": 0, "pref-39": 221, "pref-41": 366, "pref-44": 532,
+    "pref-29": 0, "pref-31": 572, "pref-32": 231, "pref-36": 0, "pref-39": 221, "pref-41": 366, "pref-44": 532, "pref-47": 716,
   });
 });
 

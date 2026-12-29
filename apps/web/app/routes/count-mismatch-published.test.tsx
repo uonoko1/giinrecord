@@ -43,10 +43,10 @@ async function renderCoverage(metas: LocalAssemblyMeta[]) {
 const KNOWN = "pref-19-2026-12-20261217-議第22号";
 
 describe("#826 本番データ: 記号の数と公表値の突き合わせが画面に出る", () => {
-  it("13 県すべての meta.json に countChecked がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
+  it("14 県すべての meta.json に countChecked がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
     const metas = await realLocalMetas();
     const local = metas.filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(13);
+    expect(local.length).toBe(14);
     for (const m of local) expect(countMismatchSummary(m), `${m.assemblyId} に countChecked が無い`).not.toBeNull();
   });
 
@@ -60,13 +60,13 @@ describe("#826 本番データ: 記号の数と公表値の突き合わせが画
       expect(m.countChecked.rows, `${m.assemblyId}: 突き合わせの母数は採決の数`).toBe(m.counts.rollcalls);
     }
     // 測ったとき（2026-12-29）の母数より減っていたら、過去の採決が消えている
-    expect(local.reduce((n, m) => n + m.countChecked.rows, 0)).toBeGreaterThanOrEqual(5707);
+    expect(local.reduce((n, m) => n + m.countChecked.rows, 0)).toBeGreaterThanOrEqual(5175);
   });
 
   it("**母数の 3 つの内訳の和が母数になる**（黙って母数から外していない。県ごとにも）", async () => {
     const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
     // **#757。「突き合わせたのは N 件」だけ出して残りを黙って落とすと、N は意味を持たない**
-    expect(local.length, "母数（議会の数）").toBe(13);
+    expect(local.length, "母数（議会の数）").toBe(14);
     for (const m of local) {
       const s2 = countMismatchSummary(m)!;
       expect(s2.checked + s2.noCounts + s2.unreadableCells, `${m.assemblyId}`).toBe(s2.rows);

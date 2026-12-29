@@ -24,6 +24,7 @@ const FIXTURES: Record<string, { dirs: string[]; read: number; rows: number; unr
   miyagi: { dirs: ["miyagi"], read: 13, rows: 649, unreadable: 0 },
   nara: { dirs: ["nara", "nara-term"], read: 15, rows: 465, unreadable: 8 },
   oita: { dirs: ["oita"], read: 7, rows: 166, unreadable: 0 },
+  okinawa: { dirs: ["okinawa"], read: 7, rows: 185, unreadable: 0 },
   saga: { dirs: ["saga"], read: 7, rows: 203, unreadable: 2 },
   shiga: { dirs: ["shiga"], read: 8, rows: 56, unreadable: 1 },
   shimane: { dirs: ["shimane"], read: 9, rows: 390, unreadable: 9 },

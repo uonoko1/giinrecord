@@ -40,17 +40,17 @@ async function renderCoverage(metas: LocalAssemblyMeta[]) {
 }
 
 describe("#951 本番データ: 会期ごとの名簿の写り方が画面に出る", () => {
-  it("11 県すべての meta.json に sessionRosterCoverage がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
+  it("14 県すべての meta.json に sessionRosterCoverage がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
     const metas = await realLocalMetas();
     const local = metas.filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(13);
+    expect(local.length).toBe(14);
     for (const m of local) expect(sessionRosterCoverageSummary(m), `${m.assemblyId} に sessionRosterCoverage が無い`).not.toBeNull();
   });
 
   /**
    * **本番の母数と印の件数を固定する**（#757。**「数えていない」と区別する**）。
    *
-   * **実測 2026-12-29**: **13 議会 / 153 会期。`seatsChanged` の最大は 5（滋賀。#901 で 2 → 19 会期）で、
+   * **実測 2026-12-29**: **14 議会 / 167 会期。`seatsChanged` の最大は 5（滋賀。#901 で 2 → 19 会期）で、
    * 印（10 以上）は 0 件。** **#901 が会期を広げると、ここが動いて数え直しを強制する。**
    *
    * ## ⚠ **この docblock は `96 会期` のまま 23 会期ぶん腐っていた**（#1033 の 3 巡目レビューが見つけた）
@@ -64,7 +64,7 @@ describe("#951 本番データ: 会期ごとの名簿の写り方が画面に出
    */
   it("本番の印は 0 件で、画面の集計は meta.json の値そのまま", async () => {
     const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(13);
+    expect(local.length).toBe(14);
     for (const m of local) {
       const s = sessionRosterCoverageSummary(m)!;
       const seats = m.sessionRosterCoverage.map((r) => r.seatsChanged);
@@ -72,7 +72,7 @@ describe("#951 本番データ: 会期ごとの名簿の写り方が画面に出
         .toEqual({ sessions: m.sessions.length, max: Math.max(...seats), rosterSize: m.counts.members });
     }
     // 測ったとき（2026-12-29）の会期数より減っていたら、過去の会期が消えている
-    expect(local.reduce((n, m) => n + m.sessions.length, 0)).toBeGreaterThanOrEqual(153);
+    expect(local.reduce((n, m) => n + m.sessions.length, 0)).toBeGreaterThanOrEqual(167);
     // **本丸**: 印の付く会期は 0 件（増えたら、名簿か氏名の寄せを疑う）
     expect(local.flatMap((m) => sessionRosterCoverageSummary(m)!.flagged.map((r) => `${m.assemblyId} ${r.sessionId}: ${r.seatsChanged}`))).toEqual([]);
   });

@@ -101,5 +101,12 @@
   "name": "大分県議会",
   "prefCode": "44",
   "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "id": "pref-47",
+  "kind": "prefectural",
+  "name": "沖縄県議会",
+  "prefCode": "47",
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1017039/1029763/1029769.html"
  }
 ]

@@ -16,24 +16,24 @@ const localDir = fileURLToPath(new URL("../src/sources/local/", import.meta.url)
  * > **独立した 2 つの値による検算になる。**
  *
  * **#763 の担当者が地方について「名簿の氏名を PDF から取る議会は 0」と実測した**（PR #770）。
- * **この test は、その実測を「地方 11 県」と「国会 2 院」の両方に広げて固定する。**
+ * **この test は、その実測を「地方 14 県」と「国会 2 院」の両方に広げて固定する。**
  *
  * ## 測ったこと（2026-09-13、この worktree の実装を数えた）
  *
  * | | 値 |
  * |---|---|
- * | 名簿を作るモジュール | **13**（地方 11 県の `roster.ts` + 衆院 + 参院） |
+ * | 名簿を作るモジュール | **16**（地方 14 県の `roster.ts` + 衆院 + 参院） |
  * | **そのうち氏名を PDF から取るもの** | **0** |
- * | PDF を読むモジュール | **16**（うち地方の `votes-pdf.ts` が 11、選挙区の 2、共通の 2、字形の 1） |
+ * | PDF を読むモジュール | **19**（うち地方の `votes-pdf.ts` が 14、選挙区の 2、共通の 2、字形の 1） |
  * | **そのうち名簿を作るもの** | **0**（全部が採決の投票用紙か、選挙区の資料） |
  *
  * **つまり「氏名は PDF、かなは HTML」という組は、この repo のどこにも存在しない。**
  * **国会でも成り立っていない**ので、**#632 は最初から「独立した 2 つの値の検算」ではなかった。**
  */
-test("#771 名簿の氏名を PDF から取るモジュールは 1 つも無い（地方 13 県 + 衆参）", () => {
+test("#771 名簿の氏名を PDF から取るモジュールは 1 つも無い（地方 14 県 + 衆参）", () => {
   const prefs = readdirSync(localDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   // **県が増えたらここが落ちて、前提を測り直すことになる**（数を固定する。#753 の「母数は 1 つではない」）
-  assert.equal(prefs.length, 13, `地方は 13 県のはず: ${prefs.join(",")}`);
+  assert.equal(prefs.length, 14, `地方は 14 県のはず: ${prefs.join(",")}`);
 
   // **PDF を読む印**（pdfjs / pdf-table / getTextContent のいずれか）。
   // roster.ts が 1 つでも持っていたら、docblock の「氏名は名簿の PDF から」が成り立つ余地がある
@@ -41,14 +41,14 @@ test("#771 名簿の氏名を PDF から取るモジュールは 1 つも無い�
   const rosters = prefs.map((p) => ({ label: `local/${p}/roster.ts`, text: src(`sources/local/${p}/roster.ts`) }));
   rosters.push({ label: "shugiin-members.ts", text: src("sources/shugiin-members.ts") });
   rosters.push({ label: "sangiin-members.ts", text: src("sources/sangiin-members.ts") });
-  assert.equal(rosters.length, 15, "名簿を作るモジュールは 15");
+  assert.equal(rosters.length, 16, "名簿を作るモジュールは 16");
 
   const pdfRosters = rosters.filter((r) => readsPdf(r.text));
   assert.deepEqual(pdfRosters.map((r) => r.label), [], "名簿の氏名を PDF から取るモジュールは 0");
 
   // **全部が HTML パーサを使っている**（「PDF ではない」の否定形だけでなく、何を使っているかを固定する。#520）
   const noHtml = rosters.filter((r) => !/node-html-parser/.test(r.text));
-  assert.deepEqual(noHtml.map((r) => r.label), [], "15 モジュールすべてが HTML から名簿を作る");
+  assert.deepEqual(noHtml.map((r) => r.label), [], "16 モジュールすべてが HTML から名簿を作る");
 });
 
 /**
