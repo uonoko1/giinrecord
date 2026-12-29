@@ -1,5 +1,6 @@
-import { bandIndex, cluster, joinVertical, readPages, type Item, type PageGeometry } from "../pdf-table.ts";
+import { bandIndex, cluster, EPS, joinVertical, readPages, type Item, type PageGeometry } from "../pdf-table.ts";
 import { textLines } from "../cell-text.ts";
+import { loadGlyphTable, readOutlinedPages } from "../outlined-text.ts";
 
 /**
  * 佐賀県議会「議案採決結果一覧表」PDF の表復元（#768）。1 会期に 1 本。
@@ -20,9 +21,13 @@ import { textLines } from "../cell-text.ts";
  * - **列は縦罫線から採る**。議員の列は「右端から、幅が中央値 ±`MEMBER_COLUMN_TOLERANCE` に収まる run」。
  *   集計欄は議員の列より 13〜17% 広いのでそこで切れる。議員の数は 36 と 37 があるので本数は決め打ちしない。
  * - **氏名の列には列見出し `議員名` とページ番号が混ざる**。氏名の下からの連なり（`bottomRun`）だけを採る。
+ * - **字を輪郭の図形だけで描いた本がある**（いまの任期に 5 本）。形の対応表で文字に戻してから、同じ読み方をする（`outlined-text.ts`）。
  * - **`/Rotate ≠ 0` のページがある本は読まない**。平成27〜29年の 16 本で、表の作りも違う（集計 4 欄）。
  *   測っていない形は読まずに例外にし、呼び出し側が `unreadableSources` に理由つきで残す（#569）。
  */
+
+/** 字が輪郭だけで描かれた本（令和6年6月・9月・11月、令和7年6月・11月）の、輪郭の形と字の対応表（ＭＳ ゴシックと、表題のＭＳ 明朝） */
+const GLYPHS = loadGlyphTable(new URL("./outlined-glyphs.json", import.meta.url));
 
 /** 不明なセル。別人の票を作るより「不明」を出す（#569） */
 export const UNKNOWN_CELL = "不明";
@@ -164,11 +169,11 @@ export function bottomRun(items: readonly Item[]): Item[] {
 /* ---------- 本体 ---------- */
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
-  const pages = await readPages(bytes);
-  if (pages.length === 0) throw new Error("PDF has no pages");
-  if (pages.every((p) => p.items.length === 0)) throw new Error("PDF に文字層が無い（ToUnicode 無し。#689）");
-  const rotated = pages.filter((p) => p.rotate !== 0).length;
-  if (rotated > 0) throw new Error(`/Rotate ≠ 0 のページが ${rotated} / ${pages.length} ある（平成27〜29年の形。#768 では読まない）`);
+  const textPages = await readPages(bytes);
+  if (textPages.length === 0) throw new Error("PDF has no pages");
+  const rotated = textPages.filter((p) => p.rotate !== 0).length;
+  if (rotated > 0) throw new Error(`/Rotate ≠ 0 のページが ${rotated} / ${textPages.length} ある（平成27〜29年の形。#768 では読まない）`);
+  const pages: PageGeometry[] = textPages.every((p) => p.items.length === 0) ? await readOutlinedPages(bytes, GLYPHS, "upright") : textPages;
 
   const head = parseHeading(pages);
   const legend = parseLegend(pages);
@@ -282,20 +287,19 @@ export function readRowBands(page: PageGeometry, cols: readonly number[]): RowBa
   const n = cols.length - 1;
   const lo = cols[0];
   const hi = cols[n];
-  const byY = new Map<number, { y: number; items: Item[]; count: number }>();
+  const lines: { y: number; items: Item[]; count: number }[] = [];
   for (const it of page.items) {
     const cs = chars(it.str);
     if (cs.length === 0) continue;
     const isRowItem = cs.length >= 10 && cs.every(isVoteSymbol);
     const isCell = cs.length === 1 && isVoteSymbol(cs[0]) && it.cx > lo && it.cx < hi;
     if (!isRowItem && !isCell) continue;
-    const key = Math.round(it.cy);
-    const cur = byY.get(key) ?? { y: it.cy, items: [], count: 0 };
-    cur.items.push(it);
-    cur.count += cs.length;
-    byY.set(key, cur);
+    let line = lines.find((l) => Math.abs(l.y - it.cy) < EPS);
+    if (!line) lines.push(line = { y: it.cy, items: [], count: 0 });
+    line.items.push(it);
+    line.count += cs.length;
   }
-  const rows = [...byY.values()].filter((r) => r.count >= n / 2).sort((a, b) => b.y - a.y);
+  const rows = lines.filter((r) => r.count >= n / 2).sort((a, b) => b.y - a.y);
   const nameChars = page.items.filter((it) => {
     const cs = chars(it.str);
     return cs.length === 1 && !isVoteSymbol(cs[0]) && bandIndex(bounds, it.cx) !== undefined;

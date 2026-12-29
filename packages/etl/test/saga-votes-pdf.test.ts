@@ -10,7 +10,7 @@ import {
 import { countMismatchRows } from "./count-mismatch-rows.ts";
 
 /**
- * 佐賀県議会「議案採決結果一覧表」PDF（Issue #768）。フィクスチャは本物の PDF 7 本:
+ * 佐賀県議会「議案採決結果一覧表」PDF（Issue #768）。フィクスチャは本物の PDF 6 本（字が輪郭だけの本は `saga-outlined.test.ts`）:
  *
  * | ファイル | 会期 | 何のための本か |
  * |---|---|---|
@@ -19,7 +19,6 @@ import { countMismatchRows } from "./count-mismatch-rows.ts";
  * | `3_112934_353517_up_h8tpjpnt.pdf` | 令和7年4月臨 | **凡例に `除：除席`**。`桃崎裕介`（裕）が出る |
  * | `3_96145_279859_up_jsqwevkw.pdf` | 令和5年5月臨 | **凡例に `除：地方自治法第117条による除斥`**（**字が違う**） |
  * | `3_87962_253631_up_ita1q1dw.pdf` | 令和4年9月定 | **見出しの無い続きのページ**（2 ページ目）。`36 36` が 1 アイテム |
- * | `3_114143_360206_up_8onm36yv.pdf` | 令和7年6月定 | **否定的対照: 文字層が無い**（読めないのが正しい） |
  * | `3_48014_3948_up_zea78qos.pdf` | 平成28年6月定 | **否定的対照: `/Rotate 90`**（表の作りも違うので読まない） |
  */
 const FIX = {
@@ -28,7 +27,6 @@ const FIX = {
   r7_04: "3_112934_353517_up_h8tpjpnt.pdf",
   r5_05: "3_96145_279859_up_jsqwevkw.pdf",
   r4_09: "3_87962_253631_up_ita1q1dw.pdf",
-  noText: "3_114143_360206_up_8onm36yv.pdf",
   rotated: "3_48014_3948_up_zea78qos.pdf",
 } as const;
 const bytes = (name: string): Buffer => readFileSync(new URL(`./fixtures/saga/${name}`, import.meta.url));
@@ -104,12 +102,6 @@ test("#768 令和4年9月定例会: 見出しの無い 2 ページ目の 9 行�
 });
 
 /* ---------- 否定的対照（読めないのが正しい結果） ---------- */
-
-test("#768 文字層の無い PDF は読まない（黙って 0 行にしない）", async () => {
-  const pages = await readPages(bytes(FIX.noText));
-  assert.equal(pages.reduce((s, p) => s + p.items.length, 0), 0, "文字アイテムが 1 つも無い本であること");
-  await assert.rejects(() => parseVotePdf(bytes(FIX.noText)), /文字層が無い/);
-});
 
 test("#768 /Rotate 90 の PDF は読まない（平成27〜29年は表の作りも違う）", async () => {
   const pages = await readPages(bytes(FIX.rotated));
