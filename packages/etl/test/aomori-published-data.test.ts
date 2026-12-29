@@ -31,7 +31,7 @@ test("#750 本番 pref-02: 採決・セル・不明セルの数（meta.json と�
   assert.ok(rosterSizeIsPlausible(meta.counts.members, 46), `名簿の人数が大きく動いた（測ったとき 46 人、今 ${meta.counts.members} 人）`);
   assert.equal(meta.counts.cells, 29_015);
   assert.equal(meta.counts.unknownCells, 0, "**推定せず残した不明セルは 0**");
-  assert.equal(meta.counts.unmatchedNames, 10);
+  assert.equal(meta.counts.unmatchedNames, 6);
   // **meta の数が、書いた実物と一致する**（meta だけを書き換えても落ちる）
   assert.equal(publishedRollCalls(PREF).length, publishedMeta(PREF).counts.rollcalls, "rollcalls/ の実ファイル数（全会期）");
   assert.equal(publishedRollCalls(PREF).reduce((s, r) => s + r.votes.length, 0), publishedMeta(PREF).counts.cells, "票の実数（全会期）");
@@ -100,10 +100,12 @@ test("#750 本番 pref-02: 会期ごとに票数が一定（静かな欠落な�
 });
 
 /**
- * **`unmatched.json` の 10 行が、それぞれどの機序か。**
+ * **`unmatched.json` の 6 行が、それぞれどの機序か。**
  * **「名簿に無い議員」と混ぜない**——**運用者にとっては全く違う話で、確かめる先が違う**（#680／#711）。
  *
- * ## **#901 で 2 → 14 会期に広げて、行が 3 → 10 に増えた**（**人でいうと 2 → 6 人**）
+ * 6 人ぶんで 6 行。#1024 で全会期の会派が読めるようになり、会派が空の行と重なっていた 4 行が消えた。
+ *
+ * ## **#901 で 2 → 14 会期に広げて、2 → 6 人に増えた**
  *
  * **増えた 4 人（`阿部広悦` `谷川政人` `工藤貴弘` `関良`）は、機序が違う**——
  * **`sourceConflict`（名簿と 1 文字違い）ではなく、`reason` なし＝「名簿に無い議員」である。**
@@ -113,9 +115,9 @@ test("#750 本番 pref-02: 会期ごとに票数が一定（静かな欠落な�
  * **これは「広げたら別人の記録が出た」ではなく「広げたら寄らない票が増えた」である。**
  * **票は `memberId` を空にしたまま残す**（#529。**「記録が出ない」にしない**）。
  */
-test("#750 本番 pref-02: unmatched 10 行の内訳（どちらが正しいかは決めていない）", { skip: !hasData }, () => {
+test("#750 本番 pref-02: unmatched 6 行の内訳（どちらが正しいかは決めていない）", { skip: !hasData }, () => {
   const um = JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")) as { nameText: string; group: string; reason?: string; candidates?: unknown[] }[];
-  assert.equal(um.length, 10);
+  assert.equal(um.length, 6);
   // **(理由, 氏名) の組で数える**——**機序ごとに分けて固定する**（混ぜると片方が消えても気づかない）
   const byReason = new Map<string, Set<string>>();
   for (const u of um) {
@@ -131,13 +133,11 @@ test("#750 本番 pref-02: unmatched 10 行の内訳（どちらが正しいか�
       "(名簿に無い議員)": ["工 藤 貴 弘", "谷 川 政 人", "関 良", "阿 部 広 悦"].sort(),
     },
   );
-  // **`候補` が 1 人でも居たら「別人に寄りかけた」ということ**——**10 行とも 0 人**（#569）
+  // **`候補` が 1 人でも居たら「別人に寄りかけた」ということ**——**6 行とも 0 人**（#569）
   assert.deepEqual(um.filter((u) => (u.candidates?.length ?? 0) > 0), [], "候補が挙がった行（別人に寄りうる形）");
-  // **同じ氏名が 2 行あるのは会派が違うから**——**罫線の無い 4 本（第322〜325回）は会派が空**
-  for (const n of ["和 田 寛 司", "阿 部 広 悦", "谷 川 政 人", "工 藤 貴 弘"])
-    assert.deepEqual(um.filter((u) => u.nameText === n).map((u) => u.group).sort(), ["", "自由民主党"], n);
-  // **`噰 引 ユキ子` は 1 行だけ**——**化けるのは罫線の無い 4 本だけ**（会派が空の行しか無い）
-  assert.deepEqual(um.filter((u) => u.nameText === "噰 引 ユキ子").map((u) => u.group), [""]);
+  // どの会期でも会派が読めるので、1 人 1 行（#1024）
+  for (const n of ["和 田 寛 司", "阿 部 広 悦", "谷 川 政 人", "工 藤 貴 弘", "噰 引 ユキ子"])
+    assert.deepEqual(um.filter((u) => u.nameText === n).map((u) => u.group), ["自由民主党"], n);
   // **`関 良` も 1 行**（第96回臨時会にしか出ない。会派は読める）
   assert.deepEqual(um.filter((u) => u.nameText === "関 良").map((u) => u.group), ["青和会"]);
   // **機序が符号位置で分かる**（推定ではなく、文字そのものが違う）
@@ -153,7 +153,7 @@ test("#750 本番 pref-02: unmatched 10 行の内訳（どちらが正しいか�
   const orphan = votes.filter((v) => wasUnmatched(PREF, v));
   assert.equal(orphan.length, 2_306, "7.95% の票が名簿に寄っていない（6 名ぶん）");
   assert.deepEqual(orphan.filter((v) => v.value.mapped === undefined), [], "寄らなくても票は読めている");
-  // **寄らなかった票の氏名は、`unmatched.json` の 10 行に 1 つ残らず現れる**
+  // **寄らなかった票の氏名は、`unmatched.json` の 6 行に 1 つ残らず現れる**
   // （**片方だけ増えたら落ちる**。`unmatched.json` を書き忘れても、票を捨てても落ちる）
   assert.deepEqual(
     [...new Set(orphan.map((v) => `${v.nameText}\t${v.group}`))].sort(),
@@ -194,7 +194,7 @@ test("#750 本番 pref-02: 読めなかった一次資料は 0 本（出典は�
 /**
  * ## **広げて「別人に寄る余地」が増えていないこと**（#569 の重いほう。#901）
  *
- * **`--sessions` を 2 → 14 にすると `unmatched.json` が 3 → 10 行に増える。**
+ * **`--sessions` を 2 → 14 にすると `unmatched.json` が 2 → 6 人ぶんに増える。**
  * **だが「寄らなかった」は安全側である**（#901）——**本当に危ないのは
  * 「寄ってはいけないものが寄った」ほうで、`unmatched.json` には出ない。**
  *
@@ -202,7 +202,7 @@ test("#750 本番 pref-02: 読めなかった一次資料は 0 本（出典は�
  * **`candidates` が 2 人以上ある行は「名簿の 2 人のどちらかだったかもしれない」行で、
  * 名寄せの規則が 1 行変われば別人に寄りうる**（`matchBySubsequence` は 1 人に決まるときだけ寄せる）。
  *
- * **実測 2026-09-21: 10 行とも `candidates` が 0 件である。**
+ * **実測 2026-12-29: 6 行とも `candidates` が 0 件である。**
  * **この範囲に出る 51 通りの氏名のうち 45 は名簿と完全一致で寄り、
  * 部分列でしか寄らなかった組は 0 組、寄らなかった 6 人は名簿に同姓同名すら居ない。**
  *
@@ -213,9 +213,9 @@ test("#750 本番 pref-02: 読めなかった一次資料は 0 本（出典は�
  * （**この範囲では等価変異。だからこそ安全だと言える**）。
  * **このテストは、その状態が崩れたら知らせる。**
  */
-test("#901 本番 pref-02: unmatched 10 行とも候補 0 人（別人に寄る余地が無い）", { skip: !hasData }, () => {
+test("#901 本番 pref-02: unmatched 6 行とも候補 0 人（別人に寄る余地が無い）", { skip: !hasData }, () => {
   const um = JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")) as { nameText: string; candidates?: { id: string; name: string }[] }[];
-  assert.equal(um.length, 10, "母数（#757）");
+  assert.equal(um.length, 6, "母数（#757）");
   assert.deepEqual(
     um.filter((u) => (u.candidates?.length ?? 0) > 0).map((u) => `${u.nameText}: ${u.candidates!.map((c) => c.name).join("/")}`),
     [],

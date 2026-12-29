@@ -102,12 +102,11 @@ test("#750 buildLocalAssembly → validateLocalAssemblies が違反 0 で通る"
   // **この 2 会期には字の落ちた氏名が無い**（`lossyNameMatches` は省略される）
   assert.equal(built.meta.lossyNameMatches, undefined);
   // **`unmatched.json` の理由**: 名簿に無い議員（理由なし）と `sourceConflict`（和田寛司・噰引ユキ子）。
-  // **同じ氏名が 2 行あるのは会派が違うから**——**第322回は罫線が無いので会派が空**で、
-  // **第314回は会派が読める。** `unmatched.json` は (氏名, 会派) で数える
+  // `unmatched.json` は (氏名, 会派) で数える。第314回も第322回も会派が読めるので、1 人 1 行
   assert.deepEqual([...new Set(built.unmatched.map((u) => `${u.nameText}/${u.reason ?? "-"}`))].sort(), [
     "和 田 寛 司/sourceConflict", "噰 引 ユキ子/sourceConflict", "工 藤 貴 弘/-", "谷 川 政 人/-", "阿 部 広 悦/-",
   ].sort());
-  assert.equal(built.unmatched.length, 9, "(氏名, 会派) の組では 9 行");
+  assert.equal(built.unmatched.length, 5, "(氏名, 会派) の組では 5 行");
 
   const dir = await mkdtemp(join(tmpdir(), "gl750-"));
   await writeLocalAssembly(dir, built, { national: [] });

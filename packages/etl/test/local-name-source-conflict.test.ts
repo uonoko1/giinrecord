@@ -265,11 +265,12 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
   // **`candidates` は 7 人とも 0 件**（**名簿 42 人に同姓同名すら居ない**）。
   // **`sourceConflict` は 1 行も増えていない**（広げて新しく「名簿と 1 文字違い」になった氏名は無い）。
   // **#901 の鳥取（2 → 11 会期）と日次 refresh で 40 → 42 行になった**（滋賀ぶんではない）。
-  // **`sourceConflict` は 5 行のまま**（青森 3・佐賀 2）——**広げて新しく増えてはいない。**
-  // 行数は測った範囲で固定する。`sourceConflict` は名簿に 1 字違いの新人が入っても付くので、測った 5 行が残っていることを見る
+  // **`sourceConflict` は増えていない**（青森 2・佐賀 2）——**広げて新しく増えてはいない。**
+  // 行数は測った範囲で固定する。`sourceConflict` は名簿に 1 字違いの新人が入っても付くので、測った 4 行が残っていることを見る
   const then = LOCAL_PREFS.flatMap((p) => measuredUnmatched(p).map((u) => ({ p, ...u })));
-  assert.equal(then.length, 42, "測ったときの unmatched（過去の票が消えたか、別人に寄ったら減る）");
-  assert.equal(then.filter((u) => u.reason === "sourceConflict" && ["pref-02", "pref-41"].includes(u.p)).length, 5, "sourceConflict の 5 行（青森 3・佐賀 2）");
+  // #1024 で青森の会派が全会期で読めるようになり、会派が空の行と重なっていた 4 行が消えた（42 → 38）。
+  assert.equal(then.length, 38, "測ったときの unmatched（過去の票が消えたか、別人に寄ったら減る）");
+  assert.equal(then.filter((u) => u.reason === "sourceConflict" && ["pref-02", "pref-41"].includes(u.p)).length, 4, "sourceConflict の 4 行（青森 2・佐賀 2）");
   assert.ok(rows >= then.length, `全会期の行数（${rows}）`);
   // **真陽性が 1 件以上**（無ければ「全部 sourceConflict にしない実装」でも通ってしまう）
   assert.ok(conflicts >= 1, `本番に sourceConflict の真陽性が 1 件も無い（${conflicts} 件）。この対照は空回りしている`);

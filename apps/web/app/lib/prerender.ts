@@ -3,7 +3,7 @@
  * Called from react-router.config.ts; kept here so route PBIs can add their
  * paths without touching the (shared) config file. Node only.
  */
-import { assemblyPaths, localRollCallPaths, memberPaths, rollCallPaths } from "./data-files";
+import { assemblyPaths, localRollCallPaths, memberPaths, movedRollCallPaths, rollCallPaths } from "./data-files";
 
 export const STATIC_PATHS = ["/", "/about", "/coverage", "/terms", "/privacy"];
 
@@ -24,7 +24,7 @@ export async function prerenderPaths(dataDir: string): Promise<string[]> {
   return [...STATIC_PATHS, ...members, ...assemblies, ...rollcalls, ...localRollcalls];
 }
 
-/** react-router.config.ts が実際に prerender するパス一覧。sitemap には出さない `NOT_FOUND_PRERENDER_PATH` を足す。 */
+/** react-router.config.ts が実際に prerender するパス一覧。sitemap には出さない、採決の前の URL（#1024）と `NOT_FOUND_PRERENDER_PATH` を足す。 */
 export async function buildPrerenderPaths(dataDir: string): Promise<string[]> {
-  return [...(await prerenderPaths(dataDir)), NOT_FOUND_PRERENDER_PATH];
+  return [...(await prerenderPaths(dataDir)), ...(await movedRollCallPaths(dataDir)), NOT_FOUND_PRERENDER_PATH];
 }

@@ -362,7 +362,7 @@ test("#999 #1008 射程: 県ごとのファイルの比較関数が allowlist �
     `県のディレクトリ: ${prefs.join(" ")}`);
   // **下限**（#1008）。**「1 ファイルも読んでいない」「1 つも比較関数を見ていない」を 0 件と区別する**
   assert.ok(scanned > 60, `読んだファイル ${scanned}（実測 68。下限 60 で押さえる）`);
-  assert.ok(comparators > 90, `見た比較関数 ${comparators}（実測 103。下限 90 で押さえる）`);
+  assert.ok(comparators > 75, `見た比較関数 ${comparators}（実測 81。#1024 で 22 個を cell-text.ts に寄せた。下限 75 で押さえる）`);
   assert.deepEqual(bad, [], `allowlist から外れた比較関数:\n${bad.join("\n")}`);
 });
 

@@ -169,6 +169,13 @@ describe("LocalRollCallPage meta", () => {
  *
  * fixture は**本番の実データ**（滋賀 `Kg835_0425sanpi2.pdf`、`2025-04-rinji` の 4 行中 3 行。votes だけ 4 人に詰めた）。
  */
+describe("LocalRollCallPage 前の URL（#1024）", () => {
+  it("どの URL で開いても、canonical はいまの id の URL", () => {
+    const tags = routeMeta({ data: { rollCall: withCounts, assembly, meta: assemblyMeta }, location: { pathname: "/assemblies/pref-31/rollcalls/old" } } as never);
+    expect(tags).toContainEqual({ tagName: "link", rel: "canonical", href: `/assemblies/pref-31/rollcalls/${encodeURIComponent(withCounts.id)}` });
+  });
+});
+
 describe("LocalRollCallPage 議決結果が一次資料に無いとき（#1003）", () => {
   const absent = resultAbsentFixture as unknown as LocalRollCall;
   const present = resultPresentFixture as unknown as LocalRollCall;

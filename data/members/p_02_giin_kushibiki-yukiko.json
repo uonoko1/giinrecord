@@ -28,7 +28,7 @@
    "rollCallId": "pref-02-2026-11-20261209-受理番号第3号",
    "sessionLabel": "令和8年11月第328回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/328_giketukekka1.pdf",
-   "title": "委員長報告青森県私学助成に関する請願書採択",
+   "title": "青森県私学助成に関する請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -40,7 +40,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2026-11-20261209-第10号",
+   "rollCallId": "pref-02-2026-11-20261209-第10号-1",
    "sessionLabel": "令和8年11月第328回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/328_giketukekka1.pdf",
    "title": "青森県附属機関に関する条例の一部を改正する条例案",
@@ -55,7 +55,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2026-11-20261209-第10号請願・陳情",
+   "rollCallId": "pref-02-2026-11-20261209-第10号-2",
    "sessionLabel": "令和8年11月第328回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/328_giketukekka1.pdf",
    "title": "青森県議会の保有する個人情報の保護に関する条例の一部を改正する条例案",
@@ -973,7 +973,7 @@
    "rollCallId": "pref-02-2026-09-20261001-受理番号第1号",
    "sessionLabel": "令和8年9月第327回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/327_giketukekka.pdf",
-   "title": "青森県における副業・兼業推進条例または基本方針の制定についての提案に関す不採択る陳情書",
+   "title": "青森県における副業・兼業推進条例または基本方針の制定についての提案に関する陳情書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -988,7 +988,7 @@
    "rollCallId": "pref-02-2026-09-20261001-受理番号第2号",
    "sessionLabel": "令和8年9月第327回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/327_giketukekka.pdf",
-   "title": "青森県下北半島に核のゴミを増やさない不採択原子力政策の転換を求める請願書",
+   "title": "青森県下北半島に核のゴミを増やさない原子力政策の転換を求める請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -1315,7 +1315,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2026-09-20261001-第8号",
+   "rollCallId": "pref-02-2026-09-20261001-第8号-1",
    "sessionLabel": "令和8年9月第327回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/327_giketukekka.pdf",
    "title": "青森県立学校設置条例の一部を改正する条例案",
@@ -1330,10 +1330,10 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2026-09-20261001-第8号請願・陳情",
+   "rollCallId": "pref-02-2026-09-20261001-第8号-2",
    "sessionLabel": "令和8年9月第327回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/327_giketukekka.pdf",
-   "title": "松くい虫被害およびナラ枯れ被害に万全の対策を求める意見書(案）委員長報告",
+   "title": "松くい虫被害およびナラ枯れ被害に万全の対策を求める意見書(案）",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -1870,10 +1870,25 @@
    "kind": "localVote",
    "method": "起立",
    "result": "不採択",
-   "rollCallId": "pref-02-2025-02-20250324-受理番号第１号",
+   "rollCallId": "pref-02-2025-02-20250324-受理番号第１号-1",
    "sessionLabel": "令和7年2月第321回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/321teirei_sanpi.pdf",
-   "title": "議会本会議傍聴に際する住所・氏名記入不採択不要化の陳情書",
+   "title": "ゆきとどいた教育を求める請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-24",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
+   "rollCallId": "pref-02-2025-02-20250324-受理番号第１号-2",
+   "sessionLabel": "令和7年2月第321回定例会",
+   "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/321teirei_sanpi.pdf",
+   "title": "議会本会議傍聴に際する住所・氏名記入不要化の陳情書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -1888,7 +1903,7 @@
    "rollCallId": "pref-02-2025-02-20250324-受理番号第２号",
    "sessionLabel": "令和7年2月第321回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/321teirei_sanpi.pdf",
-   "title": "常任委員会の審議経過の中継・録画公開不採択の陳情書",
+   "title": "常任委員会の審議経過の中継・録画公開の陳情書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -1903,7 +1918,7 @@
    "rollCallId": "pref-02-2025-02-20250324-受理番号第３号",
    "sessionLabel": "令和7年2月第321回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/321teirei_sanpi.pdf",
-   "title": "請願（陳情）審議において請願（陳情）者が直不採択接参加できる仕組みについての陳情書",
+   "title": "請願（陳情）審議において請願（陳情）者が直接参加できる仕組みについての陳情書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -2901,21 +2916,6 @@
    }
   },
   {
-   "date": "2025-03-24",
-   "kind": "localVote",
-   "method": "起立",
-   "result": "不採択",
-   "rollCallId": "pref-02-2025-02-20250324-請願・陳情受理番号第１号",
-   "sessionLabel": "令和7年2月第321回定例会",
-   "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/321teirei_sanpi.pdf",
-   "title": "委員長報告ゆきとどいた教育を求める請願書不採択",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
    "date": "2025-03-12",
    "kind": "localVote",
    "method": "起立",
@@ -3355,10 +3355,25 @@
    "kind": "localVote",
    "method": "起立",
    "result": "不採択",
+   "rollCallId": "pref-02-2024-11-20241209-受理番号第２号",
+   "sessionLabel": "令和6年11月第320回定例会",
+   "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
+   "title": "日本政府に核兵器禁止条約の署名・批准を求める請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-09",
+   "kind": "localVote",
+   "method": "起立",
+   "result": "不採択",
    "rollCallId": "pref-02-2024-11-20241209-受理番号第３号",
    "sessionLabel": "令和6年11月第320回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
-   "title": "選択的夫婦別姓制度導入の国会審議を求不採択める意見書の提出についての請願書",
+   "title": "選択的夫婦別姓制度導入の国会審議を求める意見書の提出についての請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -3373,7 +3388,7 @@
    "rollCallId": "pref-02-2024-11-20241209-受理番号第４号",
    "sessionLabel": "令和6年11月第320回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
-   "title": "青森県私学助成についての請願書採択",
+   "title": "青森県私学助成についての請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -3388,7 +3403,7 @@
    "rollCallId": "pref-02-2024-11-20241209-受理番号第５号",
    "sessionLabel": "令和6年11月第320回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
-   "title": "新型コロナ感染後の後遺症及びワクチンによる健康不採択被害から県民を救済する施策を求める請願書",
+   "title": "新型コロナ感染後の後遺症及びワクチンによる健康被害から県民を救済する施策を求める請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -3944,21 +3959,6 @@
    "sessionLabel": "令和6年11月第320回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
    "title": "令和６年度青森県下水道事業会計補正予算（第２号）案",
-   "vote": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
-   }
-  },
-  {
-   "date": "2024-12-09",
-   "kind": "localVote",
-   "method": "起立",
-   "result": "不採択",
-   "rollCallId": "pref-02-2024-11-20241209-請願・陳情受理番号第２号",
-   "sessionLabel": "令和6年11月第320回定例会",
-   "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
-   "title": "委員長報告日本政府に核兵器禁止条約の署名・批准不採択を求める請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -4873,7 +4873,7 @@
    "rollCallId": "pref-02-2024-02-20240322-受理番号第1号",
    "sessionLabel": "令和6年2月第317回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/317teirei_sanpi.pdf",
-   "title": "委員長報告ゆきとどいた教育を求める請願書不採択",
+   "title": "ゆきとどいた教育を求める請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -5695,7 +5695,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2024-02-20240322-第5号",
+   "rollCallId": "pref-02-2024-02-20240322-第5号-1",
    "sessionLabel": "令和6年2月第317回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/317teirei_sanpi.pdf",
    "title": "令和６年度青森県証紙特別会計予算案",
@@ -5710,7 +5710,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2024-02-20240322-第5号請願・陳情",
+   "rollCallId": "pref-02-2024-02-20240322-第5号-2",
    "sessionLabel": "令和6年2月第317回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/317teirei_sanpi.pdf",
    "title": "物流における２０２４年問題の早期解決を求める意見書（案）",
@@ -6253,7 +6253,7 @@
    "rollCallId": "pref-02-2023-11-20231208-受理番号第2号",
    "sessionLabel": "令和5年11月第316回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/316teirei_sanpi.pdf",
-   "title": "日本政府に核兵器禁止条約の調印・批准不採択を求める意見書採択の陳情",
+   "title": "日本政府に核兵器禁止条約の調印・批准を求める意見書採択の陳情",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -6268,7 +6268,7 @@
    "rollCallId": "pref-02-2023-11-20231208-受理番号第4号",
    "sessionLabel": "令和5年11月第316回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/316teirei_sanpi.pdf",
-   "title": "委員長報告青森県私学助成についての請願書採択",
+   "title": "青森県私学助成についての請願書",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -6715,7 +6715,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2023-11-20231208-第5号",
+   "rollCallId": "pref-02-2023-11-20231208-第5号-1",
    "sessionLabel": "令和5年11月第316回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/316teirei_sanpi.pdf",
    "title": "令和５年度青森県駐車場事業特別会計補正予算（第１号）案",
@@ -6730,7 +6730,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "原案可決",
-   "rollCallId": "pref-02-2023-11-20231208-第5号請願・陳情",
+   "rollCallId": "pref-02-2023-11-20231208-第5号-2",
    "sessionLabel": "令和5年11月第316回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/316teirei_sanpi.pdf",
    "title": "陸奥湾高水温被害に対する支援強化を求める意見書（案）",
@@ -7000,7 +7000,7 @@
    "kind": "localVote",
    "method": "起立",
    "result": "同意",
-   "rollCallId": "pref-02-2023-09-20231006-第14号諮問",
+   "rollCallId": "pref-02-2023-09-20231006-第14号",
    "sessionLabel": "令和5年9月第315回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/315teirei_sanpi.pdf",
    "title": "青森県収用委員会予備委員の任命の件",
@@ -7033,7 +7033,7 @@
    "rollCallId": "pref-02-2023-09-20231006-第1号-2",
    "sessionLabel": "令和5年9月第315回定例会",
    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/315teirei_sanpi.pdf",
-   "title": "委員長報告棄却すべき審査請求の諮問の件",
+   "title": "審査請求の諮問の件",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",

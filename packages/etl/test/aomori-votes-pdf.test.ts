@@ -15,7 +15,7 @@ const pdf = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/aomor
  * **フィクスチャ 5 本で、青森の作りの違いを全部覆う**（#743 が 56 本で数えた種類）:
  *   `314teirei_sanpi`        1 文字 1 アイテム型・罫線あり・**`櫛`+IVS**（#749 の機序 ①）
  *   `279_26.9_giketsukekka`  行アイテム型・**`/Rotate 90`**・**`継続審査` の行**
- *   `322teirei_sanpi`        行アイテム型・**罫線が 1 本も無い**・**`噰` に化ける**（機序 ③）・**左端の stray な `議`**
+ *   `322teirei_sanpi`        行アイテム型・**罫線を 1 回の描画にまとめている**（#1024）・**`噰` に化ける**（機序 ③）・**左端の stray な `議`**
  *   `276_25.11_giketsukekka` **記号帯が 2 アイテムに割れる**（39/46 行）・**凡例に無い `-`**・`/Rotate 90`
  *   `300teirei_sanpi`        **`櫛` が文字層に無く、列が 1 つ欠ける**（機序 ②）
  */
@@ -26,11 +26,11 @@ const LEGEND = { "○": "賛成", "×": "反対", "議": "議長", "副": "副�
 
 test("#750 parseVotePdf: 5 本の形が違っても、議員の列・行・記号がそろう", async () => {
   const want = [
-    { f: "314teirei_sanpi", members: 48, rows: 21, pages: 1, rot: 0, ruleless: 0, year: 2023, month: 7, round: 314 },
-    { f: "279_26.9_giketsukekka", members: 46, rows: 24, pages: 2, rot: 2, ruleless: 0, year: 2014, month: 9, round: 279 },
-    { f: "322teirei_sanpi", members: 48, rows: 23, pages: 1, rot: 0, ruleless: 1, year: 2025, month: 6, round: 322 },
-    { f: "276_25.11_giketsukekka", members: 47, rows: 46, pages: 2, rot: 2, ruleless: 0, year: 2013, month: 11, round: 276 },
-    { f: "300teirei_sanpi", members: 47, rows: 46, pages: 2, rot: 0, ruleless: 0, year: 2019, month: 11, round: 300 },
+    { f: "314teirei_sanpi", members: 48, rows: 21, pages: 1, rot: 0, year: 2023, month: 7, round: 314 },
+    { f: "279_26.9_giketsukekka", members: 46, rows: 24, pages: 2, rot: 2, year: 2014, month: 9, round: 279 },
+    { f: "322teirei_sanpi", members: 48, rows: 23, pages: 1, rot: 0, year: 2025, month: 6, round: 322 },
+    { f: "276_25.11_giketsukekka", members: 47, rows: 46, pages: 2, rot: 2, year: 2013, month: 11, round: 276 },
+    { f: "300teirei_sanpi", members: 47, rows: 46, pages: 2, rot: 0, year: 2019, month: 11, round: 300 },
   ];
   for (const w of want) {
     const p = await parseVotePdf(pdf(w.f));
@@ -38,7 +38,6 @@ test("#750 parseVotePdf: 5 本の形が違っても、議員の列・行・記�
     assert.equal(p.rows.length, w.rows, `${w.f}: 議案の行`);
     assert.equal(p.pages, w.pages, `${w.f}: ページ`);
     assert.equal(p.rotatedPages, w.rot, `${w.f}: /Rotate 90 のページ`);
-    assert.equal(p.ruleless, w.ruleless, `${w.f}: 縦罫線の無いページ`);
     assert.equal(p.year, w.year, `${w.f}: 見出しの年`);
     assert.equal(p.month, w.month, `${w.f}: 見出しの月`);
     assert.equal(p.round, w.round, `${w.f}: 見出しの回次`);
@@ -372,19 +371,17 @@ test("#750 unrotate: /Rotate 90 のページだけ座標を直す（0 のペー�
 });
 
 /**
- * **最新 4 会期（第322〜325回）には罫線が 1 本も無い**（#743 の実測: 322 は縦 0 / 横 0）。
- * **罫線でセルを作る既存 8 県のやり方は、この 4 本に当たらない。**
+ * 第322〜325回は罫線を 1 回の描画にまとめている（#1024）。割らずに読むと 1 本も無いように見え、
+ * 欄の境が決まらずに隣の欄の文字が番号へ入っていた。
  */
-test("#750 罫線が 1 本も無い本でも読める（第322回）", async () => {
-  const raw = await readPages(pdf("322teirei_sanpi"));
-  assert.equal(raw[0].vlines.length, 0, "縦罫線 0 本");
-  assert.equal(raw[0].hlines.length, 0, "横罫線 0 本");
+test("#1024 罫線をまとめて描いている本（第322回）でも、欄と会派が罫線で切れる", async () => {
+  const [whole] = await readPages(pdf("322teirei_sanpi"));
+  assert.equal(whole.vlines.length + whole.hlines.length, 0, "割らずに読むと 0 本に見える");
   const p = await parseVotePdf(pdf("322teirei_sanpi"));
   assert.equal(p.members.length, 48);
   assert.equal(p.rows.length, 23);
   assert.equal(p.unknownCells, 0);
-  // **会派は罫線が無いので空**（推定しない。中央のラベルから「いちばん近い会派」を当てない）
-  assert.deepEqual([...new Set(p.members.map((m) => m.group))], [""]);
+  assert.deepEqual([...new Set(p.members.map((m) => m.group))], ["自由民主党", "新政未来", "オール青森", "日本共産党", "公明党", "参政党", "無所属"]);
 });
 
 /**
@@ -620,102 +617,64 @@ test("#829 provenance.cellItems の中に、置いたセルの数だけ表決記
   assert.deepEqual(bad, [], "cellItems の中の記号の数と、置けたセルの数が合わない行");
 });
 
-/* ==================== #901 `--sessions` を 2 → 14 に広げた範囲 ==================== */
+/* ==================== #901 で広げた範囲（第323・324回） ==================== */
 
-/**
- * ## **広げた範囲に固有の形を 1 本足す**——**`324teirei_sanpi.pdf`（令和7年11月第324回定例会）**
- *
- * **#901 で `--sessions` の既定を 2 → 14 にした。** **増えた 12 会期に、今の既定では
- * 出なかった壊れ方が無いかを 56 本すべてで数えた**（2026-09-21）。
- *
- * ### **構造そのものは増えていない**（**実測**）
- * **14 会期の PDF は 2 種類しかない**——
- * **罫線の無い本 4 本（第322〜325回）と、1 文字 1 アイテム・罫線ありの本 10 本。**
- * **どちらも既存のフィクスチャ（`322teirei_sanpi` / `314teirei_sanpi`）が覆っている。**
- * **記号帯が割れる形（`276`）も `/Rotate 90`（`279`）も凡例に無い `-` も、
- * この 14 会期には 1 件も無い**（**それぞれ 0 行 / 0 ページ / 0 個**。実測）。
- *
- * ### **だが 1 つだけ、広げて初めて出る形がある**——**縦書きの見出しが行の欄に入る**
- *
- * **`324` の 3 ページ目には、左端に縦書きの `議員派遣` という「表の中の見出し」が立つ。**
- * **`readRows` は「議員の帯より左のアイテムを、いちばん近い錨に配る」ので、
- * この 4 文字が 2 つの行に 2 文字ずつ分かれて `議案等番号` の欄に入る**（実測: `議員` と `派遣`）。
- * **同じ形が `323`（2025-09）では 3 行に `議` `員派` `遣` と分かれる。**
- *
- * **`--sessions 2` の範囲（`326` / `325`）にはこの形が 1 件も無い。**
- * **56 本のうち 14 会期で `第N号` / `№N` にならない番号の欄は 28 行（611 行中 4.58%）で、
- * `--sessions 2` の 113 行では 2 行（1.77%）だった。**
- *
- * ### **これを直していない。理由を書く**（#901 は「広げられない理由も結論」と言っている）
- *
- * **1. 票は 1 つも動かない。** **番号と件名は左の欄の話で、`cells` は記号帯から別に読んでいる。**
- * **下のテストで、この 2 行も x と y の錨に当たっていることを確かめる**
- * （**`議員派遣` の行の票は、他の行と同じく k 番目の記号が k 番目の議員に付いている**）。
- *
- * **2. `id` が別の議案と衝突しない。** **`toLocalRollCalls` は同じ `{日付}-{番号}` が複数あれば
- * 全部に `-1` `-2` … を足す**（`rollcalls.ts`）。**黙って上書きされる行は無い。**
- *
- * **3. 直すには「どれが見出しでどれが番号か」を決める必要があり、それは推定である**（#569）。
- * **`議員` を番号から外して `№1` を番号に昇格させると、`title` の `№1国内派遣` から
- * `№1` を取り出すことになる**——**原文のどの欄にも「この行の番号は №1 だ」とは書いていない。**
- * **原文をそのまま出して、決めない側に倒す。**
- *
- * **4. 出力には原文がそのまま残る。** **`number` は PDF のその欄にあった文字であり、
- * 我々が作った文字ではない。** **利用者は `title` と `sourceUrl` から原本に辿れる。**
- */
 const N324 = "324teirei_sanpi";
 
-test("#901 324teirei_sanpi（広げて入った罫線の無い本）: 議員の列・行・記号がそろう", async () => {
+test("#901 324teirei_sanpi: 議員の列・行・記号がそろう", async () => {
   const p = await parseVotePdf(pdf(N324));
   assert.equal(p.members.length, 48, "議員の列");
   assert.equal(p.rows.length, 51, "議案の行");
   assert.equal(p.pages, 3);
   assert.equal(p.rotatedPages, 0);
-  assert.equal(p.ruleless, 3, "**3 ページとも縦罫線が 1 本も無い**（第322〜325回の形）");
   assert.equal(p.year, 2025);
   assert.equal(p.month, 11);
   assert.equal(p.round, 324);
   assert.equal(p.unknownCells, 0, "**推定せず残した不明セルは 0**");
   assert.deepEqual(p.legend.votes, LEGEND, "**凡例は 56 本で 1 字も変わらない**");
   assert.deepEqual(p.members.filter((m) => m.nameText === ""), [], "氏名の空の列");
-  // **罫線が無いので会派帯が読めない**（#743 が第322〜325回で測った形。**推定で埋めない**）
-  assert.deepEqual([...new Set(p.members.map((m) => m.group))], [""], "会派は空（罫線が無い）");
+  assert.deepEqual(p.members.filter((m) => m.group === ""), [], "会派の空の列");
   // **`議` は 51 行すべてでちょうど 1 人**（左端の stray を拾っていない）
   for (const r of p.rows) assert.equal(r.cells.filter((c) => c === "議").length, 1, `${r.number}: 議 が 1 人でない`);
 });
 
+/** 県が使う番号の形。左の見出しや小見出しの文字が混ざるとどれにも当たらない */
+const AOMORI_NUMBER = /^((受理番号)?第[0-9０-９]+号|(№|No\.)[0-9０-９]+|)$/;
+
 /**
- * **縦書きの見出し `議員派遣` が、2 行の `議案等番号` の欄に 2 文字ずつ入っている。**
- * **これを「直していない」という事実そのものを固定する**——
- * **黙って直ると、次に同じ形が出たときに「前からこうだった」と言えなくなる。**
+ * 請願・陳情の節は、件名の欄の右側に委員長報告の欄があり、節の頭に小見出しの行が立つ。
+ * どちらも番号や件名に混ぜない。○ は請願への賛成ではなく委員長報告への賛成なので、賛否の対象も残す。
+ * 期待値は PDF を画像にして読んだもの（324 の p2・p3、323 の p2、276 の p2）。
  */
-test("#901 324: 縦書きの見出し `議員派遣` が番号の欄に入る（直していない。原文のまま出す）", async () => {
-  const p = await parseVotePdf(pdf(N324));
-  const odd = p.rows.filter((r) => r.number !== "" && !/^(第[0-9０-９]+号|№[0-9０-９]+)$/.test(r.number.replace(/[\s　]/g, "")));
-  assert.equal(odd.length, 5, "**51 行中 5 行**（実測 2026-09-21）");
-  // **そのうち 2 行が `議員派遣` の断片**（**3 ページ目。縦書き 4 文字が 2 行に分かれる**）
-  const haken = p.rows.filter((r) => r.number === "議員" || r.number === "派遣");
-  assert.deepEqual(haken.map((r) => [r.number, r.title, r.page]), [
-    ["議員", "№1国内派遣", 3],
-    ["派遣", "№2国内派遣", 3],
-  ], "**原文のまま。`№1` を番号に昇格させていない**（どの欄にもそう書いていない。#569）");
-  // **残り 3 行は請願・陳情の見出しが混ざった形**（同じ機序。**これも原文のまま**）
-  assert.deepEqual(odd.filter((r) => !haken.includes(r)).map((r) => r.number).sort(), [
-    "受理番号第4号", "受理番号第5号", "第8号請願・陳情",
-  ].sort());
-  // ## **票は 1 つも動いていない**——**これがいちばん大事な確認**
-  // **`cells` は記号帯から別に読んでいるので、左の欄が混ざっても 1 セルも変わらない**
-  for (const r of haken) {
-    assert.equal(r.cells.length, p.members.length, "記号の数が議員の列の数と一致する");
-    assert.equal(r.cells.filter((c) => c === UNKNOWN_CELL).length, 0, "不明セルが無い");
-    assert.equal(r.cells.filter((c) => c === "議").length, 1, "`議` が 1 人");
-  }
-  // **`counts` も読めている**（**記号帯と同じ y から読むので、左の欄の混ざりに影響されない**）
-  for (const r of haken) {
-    assert.ok(r.counts, `${r.number}: counts が無い`);
-    assert.equal(r.cells.filter((c) => c === "○").length, r.counts!.yes, "○ の数と賛成者数");
-    assert.equal(r.cells.filter((c) => c === "×").length, r.counts!.no, "× の数と反対者数");
-  }
+test("#1024 左の見出し・小見出しの行・委員長報告の欄が、番号と件名に混ざらない", async () => {
+  const pick = async (name: string, page: number, last: number) => {
+    const p = await parseVotePdf(pdf(name));
+    for (const r of p.rows) assert.match(r.number, AOMORI_NUMBER, `${name} p${r.page} ${r.title}`);
+    return p.rows.filter((r) => r.page === page).slice(-last).map((r) => [r.number, r.title, r.committeeReport, r.voteSubject]);
+  };
+  const about = "委員長報告に対する賛否";
+  assert.deepEqual(await pick(N324, 2, 3), [
+    ["第8号", "青森県議会会議規則の一部を改正する規則案", undefined, undefined],
+    ["受理番号第5号", "青森県私学助成についての請願書", "採択", about],
+    ["受理番号第4号", "2027年度介護保険制度改定に関する陳情書", "不採択", about],
+  ]);
+  assert.deepEqual(await pick(N324, 3, 2), [["№1", "国内派遣", undefined, undefined], ["№2", "国内派遣", undefined, undefined]]);
+  assert.deepEqual(await pick(N323, 2, 6), [
+    ["受理番号第2号", "「再審法改正（刑事訴訟法の一部改正）をもとめる意見書」を国へ提出することを求める請願書", "不採択", about],
+    ["受理番号第3号", "地域の医師不足解消に関する請願書", "不採択", about],
+    ["受理番号第4号", "地域医療を守るための社会保障制度の拡充を求める請願書", "不採択", about],
+    ["№1", "国内派遣", undefined, undefined],
+    ["№2", "国内派遣", undefined, undefined],
+    ["№3", "国内派遣", undefined, undefined],
+  ]);
+  assert.deepEqual(await pick("276_25.11_giketsukekka", 2, 6), [
+    ["第６号", "積雪寒冷地域対策の推進を求める意見書（案）", undefined, undefined],
+    ["受理番号第３号", "青森県私学助成についての請願書", "採択", about],
+    ["受理番号第４号", "私学助成などの拡充を求める請願書", "不採択", about],
+    ["受理番号第５号", "ゆきとどいた教育をすすめるための請願書", "不採択", about],
+    ["", "臨時の協議又は調整を行うための場の設置の採決（改正公職選挙法検討委員会の設置）", undefined, undefined],
+    ["No.１", "海外派遣", undefined, undefined],
+  ]);
 });
 
 /**
@@ -901,38 +860,16 @@ test("#829/#901 324: title を読んだ y と cells を読んだ y が同じ行�
   assert.ok(maxDrift < 1, `無改造の最大は 1pt 未満（今 ${maxDrift.toFixed(2)}）`);
 });
 
-/**
- * ## **`leftColumnBounds` の「3 分の 2 以上の行」は、`324` でも `322` でも空回りしている**
- *
- * **#901 で変異を当てて分かった**（2026-09-21）。
- * **`rowItems.length * 2 / 3` を `rowItems.length / 2` に緩める変異を当てても、
- * `322`（既存）でも `324`（#901 で追加）でも出力は 1 バイトも変わらなかった。**
- * **どちらの本でも、縦書きのラベルは行の半分に届かないからである。**
- *
- * **この閾値の docblock が挙げている実例は `323 p2` で、それはフィクスチャに無かった。**
- * **`--sessions 2` の範囲（`326` / `325`）にも無い**——**#901 で広げて初めて本番に入った本である。**
- *
- * **実測（56 本すべてを取得して当てた）: 閾値を 1/2 に緩めると、
- * `323` の 32 行のうち 8 行で `表決方法` の欄が空になる。** **他の 55 本は 1 バイトも変わらない。**
- * **`議決結果` の欄が 1 つ右にずれて `表決方法` の位置に入り、`起立` が読めなくなる**
- * （**欄を右から数えているので、左に 1 本増えると全部ずれる**）。
- *
- * **「値が消える」は安全側だが、黙って消えるのは駄目である**——
- * **`method` が空の行は `LocalRollCall` から `method` ごと落ちるので、
- * 利用者には「表決方法が公表されていない」ように見える**（公表されているのに）。
- * **だから `323` をフィクスチャに足して、この閾値に効き目があることを固定する。**
- */
 const N323 = "323teirei_sanpi";
 
-test("#901 323teirei_sanpi: 縦書きのラベルを欄に数えない（32 行すべてで表決方法が読める）", async () => {
+test("#901 323teirei_sanpi: 32 行すべてで左の 5 欄が読める", async () => {
   const p = await parseVotePdf(pdf(N323));
   assert.equal(p.members.length, 48, "議員の列");
   assert.equal(p.rows.length, 32, "議案の行（母数。#757）");
   assert.equal(p.pages, 2);
-  assert.equal(p.ruleless, 2, "**2 ページとも縦罫線が 1 本も無い**");
   assert.equal(p.unknownCells, 0);
   assert.deepEqual(p.legend.votes, LEGEND);
-  // **本丸**: **32 行すべてで左の 5 欄が読める**（**閾値を 1/2 に緩めると 8 行で `method` が空になる**）
+  // **本丸**: **32 行すべてで左の 5 欄が読める**
   assert.deepEqual(p.rows.filter((r) => r.method === "").map((r) => `p${r.page} ${r.number}`), [], "表決方法が空の行");
   assert.deepEqual(p.rows.filter((r) => r.result === "").map((r) => `p${r.page} ${r.number}`), [], "議決結果が空の行");
   assert.deepEqual(p.rows.filter((r) => r.dateText === "").map((r) => `p${r.page} ${r.number}`), [], "議決月日が空の行");
@@ -941,11 +878,6 @@ test("#901 323teirei_sanpi: 縦書きのラベルを欄に数えない（32 行�
     Object.fromEntries([...new Set(p.rows.map((r) => r.method))].sort().map((m) => [m, p.rows.filter((r) => r.method === m).length])),
     { "簡易": 3, "起立": 29 },
   );
-  // **この本にも縦書きのラベルが実在する**（**閾値が守っている相手**）——
-  // **`議` `員派` `遣` が 3 行の番号の欄に分かれる**（`324` は 2 行に分かれた）
-  assert.deepEqual(p.rows.filter((r) => ["議", "員派", "遣"].includes(r.number)).map((r) => [r.number, r.title]), [
-    ["議", "№1国内派遣"], ["員派", "№2国内派遣"], ["遣", "№3国内派遣"],
-  ], "**原文のまま**（`№1` を番号に昇格させていない。#569）");
   // **票は動いていない**
   for (const r of p.rows) assert.equal(r.cells.filter((c) => c === "議").length, 1, `${r.number}: 議 が 1 人でない`);
 });

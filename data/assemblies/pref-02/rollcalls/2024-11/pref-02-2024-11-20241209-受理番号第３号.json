@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 10,
   "voting": 47,
@@ -18,7 +19,8 @@
  "sessionId": "2024-11",
  "sessionLabel": "令和6年11月第320回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
- "title": "選択的夫婦別姓制度導入の国会審議を求不採択める意見書の提出についての請願書",
+ "title": "選択的夫婦別姓制度導入の国会審議を求める意見書の提出についての請願書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

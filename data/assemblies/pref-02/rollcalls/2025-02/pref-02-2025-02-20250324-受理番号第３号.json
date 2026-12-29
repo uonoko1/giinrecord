@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 4,
   "voting": 47,
@@ -18,7 +19,8 @@
  "sessionId": "2025-02",
  "sessionLabel": "令和7年2月第321回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/321teirei_sanpi.pdf",
- "title": "請願（陳情）審議において請願（陳情）者が直不採択接参加できる仕組みについての陳情書",
+ "title": "請願（陳情）審議において請願（陳情）者が直接参加できる仕組みについての陳情書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

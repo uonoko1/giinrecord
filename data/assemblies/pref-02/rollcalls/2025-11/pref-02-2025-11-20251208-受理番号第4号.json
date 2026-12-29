@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 11,
   "voting": 47,
@@ -18,10 +19,11 @@
  "sessionId": "2025-11",
  "sessionLabel": "令和7年11月第324回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/324teirei_sanpi.pdf",
- "title": "2027年度介護保険制度改定に関する陳情不採択書",
+ "title": "2027年度介護保険制度改定に関する陳情書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_tanaka-junzo",
    "nameText": "田 中 順 造",
    "value": {
@@ -31,7 +33,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "",
    "nameText": "阿 部 広 悦",
    "value": {
@@ -41,7 +43,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_shimizu-etsuro",
    "nameText": "清 水 悦 郎",
    "value": {
@@ -51,7 +53,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_moriuchi-noboru",
    "nameText": "森 内 之保留",
    "value": {
@@ -61,7 +63,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_kudo-kanemitsu",
    "nameText": "工 藤 兼 光",
    "value": {
@@ -71,7 +73,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_mitsuhashi-kazumi",
    "nameText": "三 橋 一 三",
    "value": {
@@ -81,7 +83,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_yamada-satoru",
    "nameText": "山 田 知",
    "value": {
@@ -91,7 +93,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_marui-yutaka",
    "nameText": "丸 井 裕",
    "value": {
@@ -101,7 +103,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_yamaya-kiyofumi",
    "nameText": "山 谷 清 文",
    "value": {
@@ -111,7 +113,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "",
    "nameText": "噰 引 ユキ子",
    "value": {
@@ -121,7 +123,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_natsubori-koichi",
    "nameText": "夏 堀 浩 一",
    "value": {
@@ -131,7 +133,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_kudo-noriyasu",
    "nameText": "工 藤 慎 康",
    "value": {
@@ -141,7 +143,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_takahashi-shuichi",
    "nameText": "高 橋 修 一",
    "value": {
@@ -151,7 +153,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_ebisawa-masakatu",
    "nameText": "蛯 沢 正 勝",
    "value": {
@@ -161,7 +163,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_terada-tatuya",
    "nameText": "寺 田 達 也",
    "value": {
@@ -171,7 +173,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_saitou-tikasi",
    "nameText": "齊 藤 爾",
    "value": {
@@ -181,7 +183,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_hanada-eisuke",
    "nameText": "花 田 栄 介",
    "value": {
@@ -191,7 +193,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "",
    "nameText": "谷 川 政 人",
    "value": {
@@ -201,7 +203,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_kikuchi-isao",
    "nameText": "菊 池 勲",
    "value": {
@@ -211,7 +213,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_kohiruimaki-masanori",
    "nameText": "小比類巻 正規",
    "value": {
@@ -221,7 +223,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "",
    "nameText": "和 田 寛 司",
    "value": {
@@ -231,7 +233,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_kimyou-kazuhito",
    "nameText": "木 明 和 人",
    "value": {
@@ -241,7 +243,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_oosaki-mitsuaki",
    "nameText": "大 崎 光 明",
    "value": {
@@ -251,7 +253,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_fukushi-naoharu",
    "nameText": "福 士 直 治",
    "value": {
@@ -261,7 +263,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_narita-youkou",
    "nameText": "成 田 陽 光",
    "value": {
@@ -271,7 +273,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_oosawa-tosihiko",
    "nameText": "大 澤 敏 彦",
    "value": {
@@ -281,7 +283,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_kudou-youhei",
    "nameText": "工 藤 悠 平",
    "value": {
@@ -291,7 +293,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "p_02_giin_imoto-takayuki",
    "nameText": "井 本 貴 之",
    "value": {
@@ -301,7 +303,7 @@
    }
   },
   {
-   "group": "",
+   "group": "自由民主党",
    "memberId": "",
    "nameText": "工 藤 貴 弘",
    "value": {
@@ -311,7 +313,7 @@
    }
   },
   {
-   "group": "",
+   "group": "新政未来",
    "memberId": "p_02_giin_tanabu-sadao",
    "nameText": "田名部 定 男",
    "value": {
@@ -321,7 +323,7 @@
    }
   },
   {
-   "group": "",
+   "group": "新政未来",
    "memberId": "p_02_giin_kon-hiroshi",
    "nameText": "今 博",
    "value": {
@@ -331,7 +333,7 @@
    }
   },
   {
-   "group": "",
+   "group": "新政未来",
    "memberId": "p_02_giin_tsurugaya-takashi",
    "nameText": "鶴賀谷 貴",
    "value": {
@@ -341,7 +343,7 @@
    }
   },
   {
-   "group": "",
+   "group": "新政未来",
    "memberId": "p_02_giin_takahata-noriko",
    "nameText": "高 畑 紀 子",
    "value": {
@@ -351,7 +353,7 @@
    }
   },
   {
-   "group": "",
+   "group": "新政未来",
    "memberId": "p_02_giin_natsubori_kaichirou",
    "nameText": "夏 堀 嘉一郎",
    "value": {
@@ -361,7 +363,7 @@
    }
   },
   {
-   "group": "",
+   "group": "新政未来",
    "memberId": "p_02_giin_ogasawara-daisuke",
    "nameText": "小笠原 大 佑",
    "value": {
@@ -371,7 +373,7 @@
    }
   },
   {
-   "group": "",
+   "group": "オール青森",
    "memberId": "p_02_giin_kawamura-satoru",
    "nameText": "川 村 悟",
    "value": {
@@ -381,7 +383,7 @@
    }
   },
   {
-   "group": "",
+   "group": "オール青森",
    "memberId": "p_02_giin_saitou-takaaki",
    "nameText": "斉 藤 孝 昭",
    "value": {
@@ -391,7 +393,7 @@
    }
   },
   {
-   "group": "",
+   "group": "オール青森",
    "memberId": "p_02_giin_oodaira-youko",
    "nameText": "大 平 陽 子",
    "value": {
@@ -401,7 +403,7 @@
    }
   },
   {
-   "group": "",
+   "group": "オール青森",
    "memberId": "p_02_giin_kitamuki-youki",
    "nameText": "北 向 由 樹",
    "value": {
@@ -411,7 +413,7 @@
    }
   },
   {
-   "group": "",
+   "group": "オール青森",
    "memberId": "p_02_oosawap-tadahiro",
    "nameText": "大 澤 祥 宏",
    "value": {
@@ -421,7 +423,7 @@
    }
   },
   {
-   "group": "",
+   "group": "日本共産党",
    "memberId": "p_02_giin_ando-harumi",
    "nameText": "安 藤 晴 美",
    "value": {
@@ -431,7 +433,7 @@
    }
   },
   {
-   "group": "",
+   "group": "日本共産党",
    "memberId": "p_02_giin_yoshimata-you",
    "nameText": "吉 俣 洋",
    "value": {
@@ -441,7 +443,7 @@
    }
   },
   {
-   "group": "",
+   "group": "日本共産党",
    "memberId": "p_02_giin_tabata-miyuki",
    "nameText": "田 端 深 雪",
    "value": {
@@ -451,7 +453,7 @@
    }
   },
   {
-   "group": "",
+   "group": "公明党",
    "memberId": "p_02_giin_ibuki-shinichi",
    "nameText": "伊 吹 信 一",
    "value": {
@@ -461,7 +463,7 @@
    }
   },
   {
-   "group": "",
+   "group": "公明党",
    "memberId": "p_02_giin_natsusaka-osamu",
    "nameText": "夏 坂 修",
    "value": {
@@ -471,7 +473,7 @@
    }
   },
   {
-   "group": "",
+   "group": "参政党",
    "memberId": "p_02_giin_gotou-seian",
    "nameText": "後 藤 清 安",
    "value": {
@@ -481,7 +483,7 @@
    }
   },
   {
-   "group": "",
+   "group": "無所属",
    "memberId": "p_02_giin_shikanai-hiroshi",
    "nameText": "鹿 内 博",
    "value": {
@@ -491,7 +493,7 @@
    }
   },
   {
-   "group": "",
+   "group": "無所属",
    "memberId": "p_02_giin_yosida-yukari",
    "nameText": "吉 田 ゆかり",
    "value": {

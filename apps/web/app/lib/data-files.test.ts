@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { dynamicImports, metaGlobs, valueImports } from "../test-tools/value-imports";
-import { assemblyPaths, memberPaths, readAssemblies, readLocalAssemblyMeta, readLocalAssemblyMetas, readAssemblySessions, readLocalRollCall, readLocalRollCallIndex, readLocalRollCallSummaries, localRollCallPaths, readLinkedRecordCounts, readMemberDetail, readMeta, readRollCall, readSangiinVoteLinkStats, readShugiinBillNameStats, readUnmatchedSpeechStats, rollCallPaths } from "./data-files";
+import { assemblyPaths, memberPaths, readAssemblies, readLocalAssemblyMeta, readLocalAssemblyMetas, readAssemblySessions, readLocalRollCall, readLocalRollCallIndex, readLocalRollCallSummaries, localRollCallPaths, movedRollCallPaths, readLinkedRecordCounts, readMemberDetail, readMeta, readRollCall, readSangiinVoteLinkStats, readShugiinBillNameStats, readUnmatchedSpeechStats, rollCallPaths } from "./data-files";
+import { MOVED_ROLL_CALLS } from "./moved-roll-calls";
 
 const fixtures = fileURLToPath(new URL("../test-fixtures/data", import.meta.url));
 const missing = fileURLToPath(new URL("../test-fixtures/does-not-exist", import.meta.url));
@@ -209,6 +210,22 @@ describe("readLocalRollCall / localRollCallPaths（#791）", () => {
   });
   it("data/ が無ければ空（地方のルートは足さない）", async () => {
     expect(await localRollCallPaths(missing)).toEqual([]);
+  });
+  it("id が変わった採決は、前の id でも読める。前の URL は、いまの採決があるときだけ prerender する（#1024）", async () => {
+    const data = fileURLToPath(new URL("../../../../data", import.meta.url));
+    const read = (id: string) => readLocalRollCall(data, id.split("-", 2).join("-"), id);
+    const index = new Set(await localRollCallPaths(data));
+    const urlOf = (id: string) => `/assemblies/${id.split("-", 2).join("-")}/rollcalls/${id}`;
+    const former = await movedRollCallPaths(data);
+    expect(Object.keys(MOVED_ROLL_CALLS)).toHaveLength(40);
+    for (const [from, to] of Object.entries(MOVED_ROLL_CALLS)) {
+      const moved = index.has(urlOf(to));
+      expect((await read(from))?.id, from).toBe(moved ? to : from);
+      expect(former.includes(urlOf(from)), from).toBe(moved);
+      expect(index.has(urlOf(from)), from).toBe(!moved);
+    }
+    expect(former.length).toBeGreaterThanOrEqual(30);
+    expect(new Set(Object.values(MOVED_ROLL_CALLS)).size, "2 つの前の URL が同じ採決を指していない").toBe(40);
   });
   it("readLocalRollCallSummaries は votes を持たない一覧をそのまま返す", async () => {
     const list = await readLocalRollCallSummaries(assemblyFixtures, "pref-31");

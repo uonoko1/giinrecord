@@ -1,4 +1,5 @@
 import { bandIndex, cluster, EDGE, EPS, readPages, within, type Item, type PageGeometry, type RotatedPageGeometry, type VLine } from "../pdf-table.ts";
+import { joinText, textLines } from "../cell-text.ts";
 import { unrotate } from "../aomori/votes-pdf.ts";
 import { toIsoDate } from "./site.ts";
 import { legendKey } from "../glyph-variants.ts";
@@ -170,18 +171,13 @@ function wordMeaning([word, , mark]: RegExpMatchArray, footnotes: Record<string,
   return note;
 }
 
-/** 文字を上から下・左から右に並べて結合（空白は除く）。 */
-function joinText(chars: readonly Item[]): string {
-  return [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "");
-}
-
 /* ---------- header & legend ---------- */
 
 /**
  * 同じ y に並ぶ文字アイテムを x 順につないだ行（#901）。見出しが 1 アイテムの本も、
  * `令和` / `7` / `年` / `2` / `月定例会` のように割れている本（令和7年2月定例会）もあるので、行にしてから探す。
  */
-function textLines(source: readonly Item[]): string[] {
+function pageLines(source: readonly Item[]): string[] {
   const rows = new Map<number, Item[]>();
   for (const it of source) {
     const key = [...rows.keys()].find((y) => Math.abs(y - it.y) <= EPS) ?? it.y;
@@ -199,7 +195,7 @@ const SESSION_LABEL_IN_LINE = /(令和|平成)(\d+|元)年\d{1,2}月(定例会|�
 const DATE_HEADING_IN_LINE = /議決結果\((.+?)議決分\)/;
 
 function parseHeader(page: PageGeometry): { sessionLabel: string; date: string } {
-  const lines = textLines(page.items).map((l) => l.normalize("NFKC").replace(/\s+/g, ""));
+  const lines = pageLines(page.items).map((l) => l.normalize("NFKC").replace(/\s+/g, ""));
   const label = lines.map((l) => l.match(SESSION_LABEL_IN_LINE)?.[0]).find((v) => v !== undefined);
   if (!label) throw new Error("session label (令和N年M月定例会) not found in page 1 header");
   const dated = lines.map((l) => l.match(DATE_HEADING_IN_LINE)?.[1]).find((v) => v !== undefined);
@@ -211,7 +207,7 @@ function parseHeader(page: PageGeometry): { sessionLabel: string; date: string }
 
 /** 表の下の番号付きの注記（「※１　…」）。同じ行の左に番号の無い「※議案等の詳細については…」が並ぶ。 */
 function readFootnotes(page: PageGeometry, bottom: number): Record<string, string> {
-  const notes = textLines(page.items.filter((i) => i.cy < bottom)).flatMap((l) => l.match(/※[0-9０-９]+\s*[^※]+/g) ?? []);
+  const notes = pageLines(page.items.filter((i) => i.cy < bottom)).flatMap((l) => l.match(/※[0-9０-９]+\s*[^※]+/g) ?? []);
   return Object.fromEntries(notes.map((n) => {
     const [, mark, text] = n.match(/^(※[0-9０-９]+)\s*(.+)$/)!;
     return [mark.normalize("NFKC"), text.trim()];
@@ -453,7 +449,7 @@ function splitAtRule(item: Item, rules: readonly number[]): Item[] {
 
 /** 上から読み、引用の本文（QUOTE_INDENT 以上の字下げか、件名の 1 行目より QUOTE_STEP 以上の字下げ）に当たったらそこで打ち切る。引用の折り返しは件名と同じくらいまで戻るので x だけでは切れない。 */
 function readTitle(items: readonly Item[], titleLeft: number): string {
-  const lines = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
+  const lines = textLines(items).flat();
   const quoteX = Math.min(titleLeft + QUOTE_INDENT, (lines[0]?.x ?? titleLeft) + QUOTE_STEP);
   const quoteAt = lines.findIndex((i) => i.x >= quoteX);
   return (quoteAt < 0 ? lines : lines.slice(0, quoteAt)).map((i) => i.str.trim()).join("");

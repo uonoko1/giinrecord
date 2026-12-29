@@ -128,6 +128,9 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
         number: row.number,
         title: row.title,
         result: row.result,
+        // 請願・陳情・諮問の ○ は委員長報告への賛成（鳥取 #204 と同じ項目に残す）
+        ...(row.voteSubject ? { voteSubject: row.voteSubject } : {}),
+        ...(row.committeeReport ? { committeeReport: row.committeeReport } : {}),
         // 表決方法は原文のまま（56 本で `起立` 2,333 / `簡易` 111 / `記名投票` 1）。表決方法の凡例は PDF に
         // 無いので `legend` も原文（鳥取と同じ）。青森は簡易でも全員ぶんの記号が入る（#529 が第326回で実測、
         // #743 が 46 本で確認）。簡易に個人票が無い島根と同じ扱いにすると、実在する 111 行の個人票を捨てる

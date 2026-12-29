@@ -1,4 +1,5 @@
 import type { LocalRollCall } from "@seiji-kiroku/shared";
+import { billNumberProblem } from "./local-bill-number.ts";
 import { DITTO } from "./sources/local/kochi/rollcalls.ts";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -8,6 +9,8 @@ const VOTE_VALUES = new Set(["賛成", "反対", "投票なし"]);
 export function checkRollCallFields(v: string[], rel: string, rc: LocalRollCall): void {
   if (!ISO_DATE.test(rc.date)) v.push(`${rel}: date must be ISO`);
   if (typeof rc.kind !== "string" || rc.kind === "" || typeof rc.title !== "string" || rc.title === "") v.push(`${rel}: kind / title required`);
+  const numberProblem = billNumberProblem(rc);
+  if (numberProblem) v.push(`${rel}: ${numberProblem}`);
   // method は PDF に表決方法の欄がある議会（宮城）だけ。あれば raw と legend（空でない）を持つ
   if (rc.method !== undefined && (typeof rc.method.raw !== "string" || typeof rc.method.legend !== "string" || rc.method.legend === "")) v.push(`${rel}: method.raw / method.legend required when method is present`);
   if (rc.committeeResult !== undefined && typeof rc.committeeResult !== "string") v.push(`${rel}: committeeResult must be a string`);

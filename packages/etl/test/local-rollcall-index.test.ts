@@ -106,7 +106,7 @@ const member = (id: string, name: string): LocalMember => ({
 });
 const rollCall = (id: string, date: string, counts?: LocalRollCall["counts"]): LocalRollCall => ({
   id, assemblyId: "pref-04" as LocalRollCall["assemblyId"], sessionId: "398",
-  sessionLabel: "令和7年11月定例会（第398回）", date, kind: "発議案", number: id.slice(-1),
+  sessionLabel: "令和7年11月定例会（第398回）", date, kind: "発議案", number: String(id.charCodeAt(id.length - 1)),
   title: "条例", result: "可決", page: 1,
   sourceUrl: PDF,
   ...(counts ? { counts } : {}),

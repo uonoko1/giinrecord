@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 2,
   "voting": 47,
@@ -18,7 +19,8 @@
  "sessionId": "2024-11",
  "sessionLabel": "令和6年11月第320回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/320teirei_sanpi.pdf",
- "title": "新型コロナ感染後の後遺症及びワクチンによる健康不採択被害から県民を救済する施策を求める請願書",
+ "title": "新型コロナ感染後の後遺症及びワクチンによる健康被害から県民を救済する施策を求める請願書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

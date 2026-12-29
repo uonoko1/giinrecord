@@ -1,4 +1,5 @@
 import { cluster, joinVertical, readPages, type Item, type PageGeometry, type RotatedPageGeometry } from "../pdf-table.ts";
+import { joinText } from "../cell-text.ts";
 import { legendKey } from "../glyph-variants.ts";
 
 /**
@@ -12,7 +13,7 @@ import { legendKey } from "../glyph-variants.ts";
  *
  * #743 が 56 本 / 118 ページ / 113,911 対で測ったことをそのまま設計にしている:
  *   1. `/Rotate 90` のページ（11 本）はここで打ち消す。共通層は直さない（既存 8 県の出力が変わる）
- *   2. 議員の列は罫線ではなく氏名の 1 文字アイテムの x で決める（第322〜325回には縦罫線が無い）
+ *   2. 議員の列は罫線ではなく氏名の 1 文字アイテムの x で決める
  *   3. 議員の帯の外（左端の単独の `議`）の記号は拾わない。拾うと全員が 1 列ずれ、しかも数は合う
  *   4. 行アイテム型（`"○ ○ … ○ 45"`）は等分せず、半角を全角の半分の送り幅として割る
  *   5. `議` が同じ 1 人であることは前提にしない（会期の途中で議長が替わる本がある）
@@ -63,6 +64,10 @@ export interface VotePdfRow {
   number: string;
   /** 件名の欄の原文（折り返しを繋いだもの） */
   title: string;
+  /** 委員長報告の欄の原文（「不採択」「棄却すべき」）。この欄がある請願・陳情・諮問の行だけ */
+  committeeReport?: string;
+  /** その節の小見出しに書かれた賛否の対象の原文（「委員長報告に対する賛否」） */
+  voteSubject?: string;
   /** 議決月日の欄の原文（「6/29」「継続審査」）。ISO には直さない（年は見出しから補う） */
   dateText: string;
   /** 表決方法の欄の原文（「起立」「簡易」「－」） */
@@ -100,8 +105,6 @@ export interface VotePdf {
   pages: number;
   /** `/Rotate 90` を打ち消したページ数 */
   rotatedPages: number;
-  /** 縦罫線が 1 本も無かったページ数（第322〜325回） */
-  ruleless: number;
 }
 
 /** 凡例の行（`賛否欄：「○」は賛成、…「退」は退席`） */
@@ -139,7 +142,8 @@ export function unrotate(page: RotatedPageGeometry): PageGeometry {
 /* ---------- 本体 ---------- */
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
-  const raw = await readPages(bytes);
+  // 第322〜325回は罫線を 1 回の描画にまとめている。割らずに読むと 1 本も無いように見える（#1024）
+  const raw = await readPages(bytes, { splitBatchedPaths: true });
   if (raw.length === 0) throw new Error("PDF has no pages");
   if (raw.every((p) => p.items.length === 0)) throw new Error("PDF has no text layer (image PDF)");
   const pages = raw.map(unrotate);
@@ -148,6 +152,7 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
   let members: VotePdfMember[] | undefined;
   let firstBand: NameBand | undefined;
   const rows: VotePdfRow[] = [];
+  let report: ReportColumn | undefined;
   for (let p = 0; p < pages.length; p++) {
     const band = findNameBand(pages[p]);
     if (band) {
@@ -158,7 +163,10 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
     }
     if (!firstBand) continue;
     // 列の境界はページごとに取り直す（ページで x が少しずれる本がある）。取れなければ 1 ページ目のもの
-    rows.push(...readRows(pages[p], band ?? firstBand, p + 1));
+    // 委員長報告の欄の小見出しは節の頭に 1 度だけ立つので、次のページへ引き継ぐ
+    const heading = findReportHeading(pages[p], band ?? firstBand);
+    rows.push(...readRows(pages[p], band ?? firstBand, p + 1, { heading, carried: report }));
+    report = heading ?? report;
   }
   if (!members || members.length === 0) throw new Error("no member columns found");
   if (rows.length === 0) throw new Error("no rows found");
@@ -170,7 +178,6 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
     unknownCells: rows.reduce((n, row) => n + row.cells.filter((c) => c === UNKNOWN_CELL).length, 0),
     pages: pages.length,
     rotatedPages: raw.filter((p) => p.rotate !== 0).length,
-    ruleless: pages.filter((p) => p.vlines.length === 0).length,
   };
 }
 
@@ -299,7 +306,7 @@ export function trimUnevenEnds(centers: readonly number[]): number[] {
 }
 
 /**
- * 氏名帯と議員の列。罫線も票の行も使わない——罫線が無い本が 4 本あり、
+ * 氏名帯と議員の列。罫線も票の行も使わない——罫線は本ごとに引き方が違い、
  * 票の行は 2 アイテムに割れる本（`276_25.11_giketsukekka.pdf`）で帯が右にずれて先頭 7 人が落ちる。
  *   1. 氏名の 1 文字アイテムを y でまとめて帯にする
  *   2. 両端の外れた列を落とし、1 列ぶん空いた所を戻す
@@ -381,7 +388,7 @@ export function readMembers(page: PageGeometry, band: NameBand): VotePdfMember[]
 /**
  * 会派のセル（x の範囲と原文）。会派のラベルは覆う列の上に中央揃えで 1 つ置かれるだけで、
  * 幅は覆う列の幅ではない。境はラベルの上まで届く縦罫線で決める（議員の列の境は氏名帯の上までしか
- * 届かない）。罫線が無い本（第322〜325回）では空配列。会派名は突き合わせに使わない。
+ * 届かない）。取れなければ空配列。会派名は突き合わせに使わない。
  */
 export function readGroupCells(page: PageGeometry, band: NameBand): { x0: number; x1: number; name: string }[] {
   const left = band.cols[0];
@@ -408,9 +415,31 @@ export function readGroupCells(page: PageGeometry, band: NameBand): { x0: number
 
 /* ---------- 議案の行 ---------- */
 
-/** 文字を上の行から順に、行の中は左から結合（空白は除く） */
-const joinText = (chars: readonly Item[]): string =>
-  [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "");
+/** 委員長報告の欄。請願・陳情・諮問の節だけ、件名の欄の右側が縦線で仕切られている */
+export interface ReportColumn {
+  /** 小見出しの行の y（文字の中心） */
+  cy: number;
+  /** 小見出しの文字の高さ */
+  h: number;
+  /** 件名との間の縦線の x */
+  left: number;
+  /** 賛否欄の側に書かれた賛否の対象の原文 */
+  voteSubject: string;
+}
+
+/** 節の小見出しの行（`請願・陳情｜委員長報告｜委員長報告に対する賛否`）。議案ではないので、どの行にも配らない */
+export function findReportHeading(page: PageGeometry, band: NameBand): ReportColumn | undefined {
+  const label = page.items.find((i) => i.x < band.left && joinText([i]) === "委員長報告");
+  if (!label) return undefined;
+  const left = Math.max(...page.vlines.filter((l) => l.x < label.cx && l.y0 < label.cy && l.y1 > label.cy).map((l) => l.x));
+  const heading = { cy: label.cy, h: label.h, left };
+  return { ...heading, voteSubject: joinText(page.items.filter((i) => i.x > band.left && inHeading(heading, i))) };
+}
+
+const inHeading = (heading: Pick<ReportColumn, "cy" | "h">, it: Item): boolean => Math.abs(it.cy - heading.cy) < heading.h / 2;
+
+/** 同じ縦線とみなす x の差。件名の欄の右に 1.8pt 離れた二重線が立つ本がある（313） */
+const SAME_RULE = 3;
 
 /**
  * 議案の行。行は罫線ではなく票の行（記号の帯）で決める。左の欄は議決月日の y を錨にして配る——
@@ -418,19 +447,14 @@ const joinText = (chars: readonly Item[]): string =>
  * 番号より上に出る件名（275 第12号）や、票の無い `継続審査` の行が隣の議案に付く。
  * 議案等番号は錨にならない（276・287 では番号と件名が 1 アイテムに繋がる）。
  */
-function readRows(page: PageGeometry, band: NameBand, pageNo: number): VotePdfRow[] {
+function readRows(page: PageGeometry, band: NameBand, pageNo: number, { heading, carried }: { heading?: ReportColumn; carried?: ReportColumn }): VotePdfRow[] {
   const voteRows = voteRowBands(withinXRange(page, band.left, band.right));
-  const isLeftCell = (i: Item): boolean => i.x + i.w <= band.left + 1;
-  // 欄の境を先に決める（罫線が無い本では全行のアイテムの左端から決めるので、票の行の中点で粗く切って渡す）
-  const coarse = voteRows.map((b, r) => {
-    const yTop = r === 0 ? band.bottom : (voteRows[r - 1].cy + b.cy) / 2;
-    const yBottom = r + 1 < voteRows.length ? (b.cy + voteRows[r + 1].cy) / 2 : -Infinity;
-    return page.items.filter((i) => i.cy < yTop && i.cy > yBottom && isLeftCell(i));
-  });
-  const bounds = leftColumnBounds(page, band, coarse);
-  const anchors = bounds.length >= 4
-    ? [...new Set(page.items.filter((i) => i.cx >= bounds[bounds.length - 4] && i.cx < bounds[bounds.length - 3] && i.cy < band.bottom).map((i) => i.cy))].sort((a, b) => b - a)
-    : [];
+  if (voteRows.length === 0) return [];
+  const isLeftCell = (i: Item): boolean => i.x + i.w <= band.left + 1 && !(heading && inHeading(heading, i));
+  const bounds = leftColumnBounds(page, band, voteRows.map((b) => b.cy));
+  if (!bounds) throw new Error(`page ${pageNo}: 左の欄（議案等番号〜議決結果）の罫線がそろわない`);
+  const [, , dateLeft, methodLeft] = bounds;
+  const anchors = [...new Set(page.items.filter((i) => i.cx >= dateLeft && i.cx < methodLeft && i.cy < band.bottom).map((i) => i.cy))].sort((a, b) => b - a);
   // 票の行ごとに、まだ使っていない錨のうちいちばん近いものを上から取る（1 つの錨を 2 行に付けない）。
   // 近くに錨が無い行は、その票の行の y を錨にする
   const used = new Set<number>();
@@ -455,46 +479,46 @@ function readRows(page: PageGeometry, band: NameBand, pageNo: number): VotePdfRo
   }
   return voteRows.map((b, r) => ({
     page: pageNo,
-    ...readLeftCells(rowItems[r], bounds),
+    ...readLeftCells(rowItems[r], bounds, reportAt(page, b.cy, heading && b.cy < heading.cy ? heading : carried)),
     ...readCounts(page, b, band.right),
     cells: readVoteCells(b.items, band),
     provenance: { cellItems: b.items, leftYs: rowItems[r].map((i) => i.cy) },
   }));
 }
 
+/** 左の欄の境: 議案等番号・件名・議決月日・表決方法・議決結果の左端と、議決結果の右端 */
+type LeftBounds = readonly [number: number, title: number, date: number, method: number, result: number, end: number];
+
 /**
- * 左の欄の境界（議案等番号｜件名｜議決月日｜表決方法｜議決結果）。罫線があればそれを使う（52 / 56 本）。
- * 罫線の無い 4 本では、全行のアイテムの左端を重ねて決める（1 行だけでは番号と件名の隙間 2.6pt が
- * 件名の中の隙間より狭く、欄が見えない）。
+ * 左の欄の境界。線は左から [外枠, 番号の左, 件名の左, (件名の中の分割線), 議決月日の左, 表決方法の左, 議決結果の左, 議員の帯の左]。
+ * 外枠は欄に数えず、左から 2・3 本目と右から 4 本を採る。
  */
-export function leftColumnBounds(page: PageGeometry, band: NameBand, rowItems: readonly (readonly Item[])[]): number[] {
-  const ys = rowItems.flatMap((r) => r.map((i) => i.cy));
-  const top = Math.max(...ys, -Infinity);
-  const bottom = Math.min(...ys, Infinity);
-  // eps=3: 件名の欄の右に 1.8pt 離れた二重線が立つ本がある（313）
-  const ruled = cluster(page.vlines.filter((l) => l.y0 < top && l.y1 > bottom).map((l) => l.x), 3).filter((x) => x <= band.left + 1);
-  // 線は左から [外枠, 番号の左, 件名の左, (件名の中の分割線), 議決月日の左, 表決方法の左, 議決結果の左, 議員の帯の左]。
-  // 外枠は欄に数えず、左から 2・3 本目と右から 4 本を採る（件名の中の分割線は件名として繋がる）
-  if (ruled.length >= 7) return [ruled[1], ruled[2], ...ruled.slice(ruled.length - 4)];
-  // eps=4: 議決結果は中央揃えで文言により左端が動く（323）
-  const starts = cluster(rowItems.flat().map((i) => i.x), 4);
-  // 3 分の 2 以上の行に出る左端だけを欄とする（半分では左端の縦書きラベルを拾う。323 p2）
-  const common = starts.filter((x) => rowItems.filter((r) => r.some((i) => Math.abs(i.x - x) <= 4)).length * 3 >= rowItems.length * 2);
-  if (common.length < 2) return [];
-  return [...common, band.left];
+export function leftColumnBounds(page: PageGeometry, band: NameBand, rowYs: readonly number[]): LeftBounds | undefined {
+  const top = Math.max(...rowYs);
+  const bottom = Math.min(...rowYs);
+  const xs = cluster(page.vlines.filter((l) => l.y0 < top && l.y1 > bottom).map((l) => l.x), SAME_RULE).filter((x) => x <= band.left + 1);
+  if (xs.length < 7) return undefined;
+  const [date, method, result, end] = xs.slice(-4);
+  return [xs[1], xs[2], date, method, result, end];
 }
 
-/** 左の欄を境界で切る。右から 3 つが議決月日・表決方法・議決結果、残りの左が番号と件名。欄が取れなければ空 */
-function readLeftCells(items: readonly Item[], bounds: readonly number[]): { number: string; title: string; dateText: string; method: string; result: string } {
-  if (bounds.length < 4) return { number: "", title: "", dateText: "", method: "", result: "" };
+/** この行に委員長報告の欄があれば返す。欄の縦線は請願・陳情・諮問の行にだけ引かれている */
+function reportAt(page: PageGeometry, cy: number, report: ReportColumn | undefined): ReportColumn | undefined {
+  return report && page.vlines.some((l) => Math.abs(l.x - report.left) <= SAME_RULE && l.y0 < cy && l.y1 > cy) ? report : undefined;
+}
+
+type LeftCells = Pick<VotePdfRow, "number" | "title" | "committeeReport" | "voteSubject" | "dateText" | "method" | "result">;
+
+/** 左の欄を境界で切る。委員長報告の欄がある行は、件名をその手前で切る */
+function readLeftCells(items: readonly Item[], [number, title, date, method, result, end]: LeftBounds, report: ReportColumn | undefined): LeftCells {
   const text = (a: number, b: number) => joinText(items.filter((i) => i.cx >= a && i.cx < b));
-  const n = bounds.length - 1;
   return {
-    number: text(bounds[0], bounds[1]),
-    title: text(bounds[1], bounds[n - 3]),
-    dateText: text(bounds[n - 3], bounds[n - 2]),
-    method: text(bounds[n - 2], bounds[n - 1]),
-    result: text(bounds[n - 1], bounds[n]),
+    number: text(number, title),
+    title: text(title, report?.left ?? date),
+    ...(report ? { committeeReport: text(report.left, date), voteSubject: report.voteSubject } : {}),
+    dateText: text(date, method),
+    method: text(method, result),
+    result: text(result, end),
   };
 }
 

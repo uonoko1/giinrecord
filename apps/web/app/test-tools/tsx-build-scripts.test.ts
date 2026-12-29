@@ -304,6 +304,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
       "app/lib/head-font-data-source.ts",
       "app/lib/icons.ts",
       "app/lib/linked-counts.ts",
+      "app/lib/moved-roll-calls.ts",
       "app/lib/nojs.ts",
       "app/lib/prerender.ts",
       "app/lib/self-hosted-fonts.ts",
