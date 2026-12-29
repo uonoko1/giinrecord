@@ -86,7 +86,7 @@ test("#851 counts を持つ採決の数は index と原本で一致する（11 �
     const ids = new Set(measuredRollCalls(p as LocalPref).map((r) => r.id));
     got[p] = index.filter((s) => s.counts !== undefined && ids.has(s.id)).length;
   }
-  // **2026-09-20 実測**（`counts` の欄が無い県は 0。奈良・高知・徳島は PDF に人数欄が無い）。
+  // **2026-09-20 実測**（`counts` の欄が無い県は 0。奈良・徳島は PDF に人数欄が無い。高知の 221 は #1120 で載せた）。
   // **#901 で三重が 365 → 733**（三重は全行に `counts` があるので採決の本数と同じ）、
   // **秋田が 157 → 554**（**785 行中 231 行は反対者数の欄が PDF で空**なので `counts` が付かない。
   // `akita/votes-pdf.ts` の docblock。**「空欄 = 0」と読むと 154 本で 180 行が嘘になる**）
@@ -95,7 +95,7 @@ test("#851 counts を持つ採決の数は index と原本で一致する（11 �
   // **`counts` が読めることと、記号の意味が引けることは別である**）
   assert.deepEqual(got, {
     "pref-02": 611, "pref-04": 584, "pref-05": 554, "pref-24": 733, "pref-25": 163,
-    "pref-29": 0, "pref-31": 572, "pref-32": 231, "pref-36": 0, "pref-39": 0, "pref-41": 366,
+    "pref-29": 0, "pref-31": 572, "pref-32": 231, "pref-36": 0, "pref-39": 221, "pref-41": 366,
   });
 });
 
