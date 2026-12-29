@@ -1,4 +1,5 @@
-import { bandIndex, cluster, EDGE, EPS, readPages, within, type Item, type PageGeometry, type VLine } from "../pdf-table.ts";
+import { bandIndex, cluster, EDGE, EPS, readPages, within, type Item, type PageGeometry, type RotatedPageGeometry, type VLine } from "../pdf-table.ts";
+import { unrotate } from "../aomori/votes-pdf.ts";
 import { toIsoDate } from "./site.ts";
 import { legendKey } from "../glyph-variants.ts";
 
@@ -21,12 +22,15 @@ import { legendKey } from "../glyph-variants.ts";
  * 長い陳情の行がページをまたぐと、次のページの先頭に本文の続きだけの行（番号・件名・賛否が無い）が入り、表の上端より上（罫線の外）に
  * 同じ番号の行が繰り返されることがある（陳情だけの PDF の 2 ページ目）。罫線の外の文字は置けないので読まず、本文だけの行は行として数えない。
  * 同じ番号の行が 2 回出た場合は、ここでは消さず呼び出し側（rollcalls.ts）が内容の一致を確かめて 1 件にする。
+ *
+ * 令和5年6月定例会の請願 05-19 と陳情 05-17 だけ、委員長報告が「審議未了」で、各議員の欄が「不採択」「採択」「趣旨採択」の語、
+ * 人数の欄が「不採択24」「採択・趣旨採択9」になっている（#1273）。賛成・反対に置き換えず、どちらも原文のまま残す。
  */
 export const UNKNOWN_CELL = "不明";
 export const UNKNOWN_LEGEND = "抽出不能";
 
 export interface VotePdfLegend {
-  /** セルの値 → 凡例の意味（「○」→「賛成」） */
+  /** セルの値 → 凡例の意味（「○」→「賛成」）。語で書かれたセルは、語そのもの（「不採択」→「不採択」）か、※ の注記の原文 */
   votes: Record<string, string>;
 }
 
@@ -45,11 +49,16 @@ export interface VotePdfRow {
   number: string;
   /** 件名の原文（列の左端に揃った行を上から結合）。繰り返しの行では空 */
   title: string;
-  /** 節見出しの行にある賛否の対象の原文（「議案に対する賛否」「委員長報告に対する賛否」）。節見出しの無い PDF（議員提出議案だけの版）では省略 */
+  /**
+   * 節見出しの行にある賛否の対象の原文（「議案に対する賛否」「委員長報告に対する賛否」）。節見出しの無い PDF（議員提出議案だけの版）では省略。
+   * 各議員の欄が賛否の記号でなく「不採択」などの語の行でも省略（県の議決結果ページも、その行の「委員長報告に対する賛否」を「－」にしている）
+   */
   voteSubject?: string;
   /** 委員長報告の列の原文（請願・陳情の節だけ） */
   committeeReport?: string;
-  counts: { yes: number; no: number; voting: number };
+  /** 人数の欄。数字だけでない行（「不採択24」）では省略し、countsRaw に列見出しごとの原文を残す */
+  counts?: { yes: number; no: number; voting: number };
+  countsRaw?: string;
   methodText: string;
   result: string;
   /** members と同じ順。置けなかったセルは UNKNOWN_CELL */
@@ -74,6 +83,11 @@ const LEFT_HEADERS = [/^議案等番号$/, /^件名/];
 const RIGHT_HEADERS = [/^賛成者数$/, /^反対者数$/, /^表決者数$/, /^議決結果$/, /^表決方法$/];
 /** 種別（縦書き）は議案等番号の列の左端に寄っている。 */
 const KIND_INDENT = 8;
+/** 太い罫線（会派や提出者の境）は 2pt を超える本がある（令和5年8月臨時会。拾わないと 2 件の採決が 1 行に潰れる）。奈良と同じ値 */
+const MAX_RULE_THICKNESS = 3;
+/** 記号の代わりに議員の欄に書かれる語（「採択※１」の ※ は表の下の注記を指す）と、そのときの人数の欄 */
+const WORD_CELL = /^(不採択|採択|趣旨採択)(※\d+)?$/;
+const WORD_COUNT = /^(不採択|採択|趣旨採択)(・(不採択|採択|趣旨採択))*\d+$/;
 /**
  * 件名のセルには件名そのものと、その下に引用された陳情・条文の本文が入る（#901）。
  * 読める 43 本・1,678 行で数えた字下げ（2026-09-21）:
@@ -87,14 +101,27 @@ const KIND_INDENT = 8;
  */
 const CONTINUATION_INDENT = 4;
 const QUOTE_INDENT = 10;
+/** 令和5年6月・9月定例会は引用の 1 行目が罫線から 6.5〜9.4pt しか下がらず、件名は 1.2〜1.7pt（#1273）。同じセルの件名の 1 行目と比べれば 5pt 以上離れている */
+const QUOTE_STEP = 4.5;
+
+/**
+ * `/Rotate 90` の本（令和5年5月臨時会・9月定例会。#1273）を表示どおりの向きに直す。
+ * 青森の `unrotate` は文字を字の高さ 1 つぶん下に置く。鳥取は会派の見出しの段が低く、そのままでは PDF の題名が会派の段に入るので戻す。
+ */
+function upright(page: RotatedPageGeometry): PageGeometry {
+  if (page.rotate === 0) return page;
+  const turned = unrotate(page);
+  return { ...turned, items: turned.items.map((i) => ({ ...i, y: i.y + i.h, cy: i.cy + i.h })) };
+}
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
-  const pages = await readPages(bytes);
+  const pages = (await readPages(bytes, { maxRuleThickness: MAX_RULE_THICKNESS })).map(upright);
   if (pages.length === 0) throw new Error("PDF has no pages");
   const head = parseHeader(pages[0]);
   let legend: VotePdfLegend | undefined;
   let members: VotePdfMember[] | undefined;
   const rows: VotePdfRow[] = [];
+  const footnotes: Record<string, string> = {};
   let subject: string | undefined;
   let trailingPages = 0;
   for (let p = 0; p < pages.length; p++) {
@@ -109,6 +136,7 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
     const read = readRows(page, grid, pageNo, members.length, subject);
     subject = read.subject;
     rows.push(...read.rows);
+    Object.assign(footnotes, readFootnotes(page, grid.bottom));
     legend = parseLegend(page, grid.bottom);
   }
   if (!members || members.length === 0) throw new Error("no member columns found");
@@ -116,6 +144,10 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
   if (!legend) throw new Error("legend (【凡例】 賛否欄) not found");
   let unknownCells = 0;
   for (const row of rows) {
+    for (const c of row.cells) {
+      const word = c.normalize("NFKC").match(WORD_CELL);
+      if (word) legend.votes[c] = wordMeaning(word, footnotes, `page ${row.page} ${row.kind} ${row.number}`);
+    }
     checkCellsAgainstLegend(row.cells, legend.votes, `page ${row.page} ${row.kind} ${row.number}`);
     unknownCells += row.cells.filter((c) => c === UNKNOWN_CELL).length;
   }
@@ -130,6 +162,14 @@ export function checkCellsAgainstLegend(cells: readonly string[], votes: Record<
   }
 }
 
+/** 語で書かれたセルの意味。語はそのまま出し、※ が付いていれば表の下の注記を出す。注記が見つからなければ例外。 */
+function wordMeaning([word, , mark]: RegExpMatchArray, footnotes: Record<string, string>, label: string): string {
+  if (!mark) return word;
+  const note = footnotes[mark];
+  if (!note) throw new Error(`${label}: footnote ${mark} for "${word}" not found`);
+  return note;
+}
+
 /** 文字を上から下・左から右に並べて結合（空白は除く）。 */
 function joinText(chars: readonly Item[]): string {
   return [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "");
@@ -141,9 +181,9 @@ function joinText(chars: readonly Item[]): string {
  * 同じ y に並ぶ文字アイテムを x 順につないだ行（#901）。見出しが 1 アイテムの本も、
  * `令和` / `7` / `年` / `2` / `月定例会` のように割れている本（令和7年2月定例会）もあるので、行にしてから探す。
  */
-function headerLines(page: PageGeometry): string[] {
+function textLines(source: readonly Item[]): string[] {
   const rows = new Map<number, Item[]>();
-  for (const it of page.items) {
+  for (const it of source) {
     const key = [...rows.keys()].find((y) => Math.abs(y - it.y) <= EPS) ?? it.y;
     if (!rows.has(key)) rows.set(key, []);
     rows.get(key)!.push(it);
@@ -159,7 +199,7 @@ const SESSION_LABEL_IN_LINE = /(令和|平成)(\d+|元)年\d{1,2}月(定例会|�
 const DATE_HEADING_IN_LINE = /議決結果\((.+?)議決分\)/;
 
 function parseHeader(page: PageGeometry): { sessionLabel: string; date: string } {
-  const lines = headerLines(page).map((l) => l.normalize("NFKC").replace(/\s+/g, ""));
+  const lines = textLines(page.items).map((l) => l.normalize("NFKC").replace(/\s+/g, ""));
   const label = lines.map((l) => l.match(SESSION_LABEL_IN_LINE)?.[0]).find((v) => v !== undefined);
   if (!label) throw new Error("session label (令和N年M月定例会) not found in page 1 header");
   const dated = lines.map((l) => l.match(DATE_HEADING_IN_LINE)?.[1]).find((v) => v !== undefined);
@@ -169,6 +209,17 @@ function parseHeader(page: PageGeometry): { sessionLabel: string; date: string }
   return { sessionLabel: label, date };
 }
 
+/** 表の下の番号付きの注記（「※１　…」）。同じ行の左に番号の無い「※議案等の詳細については…」が並ぶ。 */
+function readFootnotes(page: PageGeometry, bottom: number): Record<string, string> {
+  const notes = textLines(page.items.filter((i) => i.cy < bottom)).flatMap((l) => l.match(/※[0-9０-９]+\s*[^※]+/g) ?? []);
+  return Object.fromEntries(notes.map((n) => {
+    const [, mark, text] = n.match(/^(※[0-9０-９]+)\s*(.+)$/)!;
+    return [mark.normalize("NFKC"), text.trim()];
+  }));
+}
+
+const isLegendHeading = (i: Item): boolean => i.str.replace(/\s+/g, "") === "【凡例】";
+
 /**
  * 表の下の「【凡例】」ブロックから「「○」賛成」の形の項目を集める。このページに無ければ undefined。
  * 同じ凡例を同じページに何度も刷った本がある（令和6年9月・6月定例会。123 本で値が食い違うページは 0）。
@@ -176,7 +227,7 @@ function parseHeader(page: PageGeometry): { sessionLabel: string; date: string }
  */
 function parseLegend(page: PageGeometry, bottom: number): VotePdfLegend | undefined {
   const below = page.items.filter((i) => i.cy < bottom);
-  if (!below.some((i) => i.str.replace(/\s+/g, "") === "【凡例】")) return undefined;
+  if (!below.some(isLegendHeading)) return undefined;
   const votes: Record<string, string> = {};
   for (const it of below) {
     const m = it.str.trim().match(/^「(.)」(.+)$/);
@@ -224,7 +275,9 @@ function buildGrid(page: PageGeometry, pageNo: number): Grid {
       return Math.min(...segs.map((s) => s.x0)) <= left + 2 && Math.max(...segs.map((s) => s.x1)) >= right - 2;
     })
     .sort((a, b) => b - a);
-  if (wide.length < 3) throw new Error(`${label}: too few full-width rules (${wide.length})`);
+  // 最終ページが見出しの段と凡例だけの本がある（令和5年6月定例会）。凡例の無いページで行が無ければ罫線の読み落とし
+  const headingOnly = wide.length === 2 && page.items.some((i) => i.cy < wide[1] && isLegendHeading(i));
+  if (wide.length < 3 && !headingOnly) throw new Error(`${label}: too few full-width rules (${wide.length})`);
   const top = wide[0];
   const bodyTop = wide[1];
   const bottom = wide[wide.length - 1];
@@ -244,7 +297,7 @@ function buildGrid(page: PageGeometry, pageNo: number): Grid {
   if (voteCols.length < 3) throw new Error(`${label}: too few member columns (${voteCols.length - 1})`);
   // 行境界は本文の全幅の横罫線（節見出しの行も含む）
   const rowLines = wide.filter((y) => y <= bodyTop + EPS);
-  if (rowLines.length < 2) throw new Error(`${label}: row rules not found`);
+  if (rowLines.length < 2 && !headingOnly) throw new Error(`${label}: row rules not found`);
   const bodyVlines = page.vlines.filter((l) => l.y1 <= bodyTop + 2);
   // ページの下端で切れる行（次のページに続く長い陳情）: 列の縦線が最後の横罫線より下に伸びていれば、その下端までを 1 行とする
   const columnVlines = bodyVlines.filter((l) => l.y1 >= bottom - 2 && colXs.some((x) => Math.abs(x - l.x) <= EPS));
@@ -305,7 +358,7 @@ function checkColumnHeaders(page: PageGeometry, grid: Grid, pageNo: number): voi
 
 function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number, subjectIn: string | undefined): { rows: VotePdfRow[]; subject: string | undefined } {
   const label = `page ${pageNo}`;
-  const body = page.items.filter((i) => within(i.cy, grid.bottom, grid.bodyTop));
+  const body = page.items.filter((i) => within(i.cy, grid.bottom, grid.bodyTop)).flatMap((i) => splitAtRule(i, [...grid.leftCols, ...grid.rightCols]));
   const [kindLeft, titleLeft] = grid.leftCols;
   const voteStart = grid.voteCols[0];
   const voteEnd = grid.voteCols[grid.voteCols.length - 1];
@@ -340,7 +393,8 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     // 番号だけは空を許す（#901）: 令和7年12月定例会の「決算認定に係る指摘事項…」は番号のセルが空で、番号は件名に書いてある。
     // 件名から拾って埋めない（推定しない。#569）。種別が空なら表が決まらず、表決方法・議決結果が空なら採決として出せない
     if (kind === "" || methodText === "" || result === "") throw new Error(`${rowLabel}: incomplete row (kind/method/result)`);
-    if (nums.some((n) => !/^\d+$/.test(n))) throw new Error(`${rowLabel}: counts "${nums.join(",")}" are not numbers`);
+    const worded = /^\d+$/.test(voting) && [yes, no].every((n) => WORD_COUNT.test(n));
+    if (!worded && nums.some((n) => !/^\d+$/.test(n))) throw new Error(`${rowLabel}: counts "${nums.join(",")}" are not numbers`);
     if (splits.length === 1 && committeeReport === "") throw new Error(`${rowLabel}: 委員長報告 column is empty`);
     // 表決のセル: 各議員の列に、この行の文字がちょうど 1 つ（1 文字）入るときだけ採用
     const hits: Item[][] = Array.from({ length: memberCount }, () => []);
@@ -352,21 +406,29 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
       if (c === undefined) unplaced.push(it);
       else hits[c].push(it);
     }
-    const cells = hits.map((h) => (h.length === 1 && h[0].str.trim().length === 1 ? h[0].str.trim() : UNKNOWN_CELL));
+    const cells = hits.map((h) => {
+      const text = joinText(h);
+      const readable = (h.length === 1 && text.length === 1) || (worded && WORD_CELL.test(text.normalize("NFKC")));
+      return readable ? text : UNKNOWN_CELL;
+    });
     // 境界上の文字: 隣り合う列のどちらか分からないので両方を不明にする
     for (const it of unplaced) {
       for (let c = 0; c < memberCount; c++) {
         if (it.cx >= grid.voteCols[c] - EDGE && it.cx <= grid.voteCols[c + 1] + EDGE) cells[c] = UNKNOWN_CELL;
       }
     }
+    // 1 人も読めない行は、行の境の罫線を拾えず 2 件の採決を 1 行に潰した形（令和5年8月臨時会で実測）
+    if (cells.every((c) => c === UNKNOWN_CELL)) throw new Error(`${rowLabel}: no member cell is readable`);
     rows.push({
       page: pageNo,
       kind,
       number,
       title,
-      ...(subject !== undefined ? { voteSubject: subject } : {}),
+      ...(subject !== undefined && !worded ? { voteSubject: subject } : {}),
       ...(committeeReport !== undefined ? { committeeReport } : {}),
-      counts: { yes: Number(yes), no: Number(no), voting: Number(voting) },
+      ...(worded
+        ? { countsRaw: `賛成者数「${yes}」、反対者数「${no}」、表決者数「${voting}」` }
+        : { counts: { yes: Number(yes), no: Number(no), voting: Number(voting) } }),
       methodText,
       result,
       cells,
@@ -375,10 +437,25 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
   return { rows, subject };
 }
 
-/** 上から読み、引用の本文（QUOTE_INDENT 以上の字下げ）に当たったらそこで打ち切る。引用の折り返しは件名と同じくらいまで戻るので x だけでは切れない。 */
+/**
+ * 隣の列の文字と 1 つにまとめられた「32 継続審査」「議案第１０号 損害賠償に…」（令和5年9月定例会）を、間の罫線で 2 つに分ける。
+ * 罫線 1 本をまたぎ、空白で 2 つに分かれるときだけ。それ以外は触らず、読めなければ後の検査で止まる。
+ */
+function splitAtRule(item: Item, rules: readonly number[]): Item[] {
+  const end = item.x + item.w;
+  const crossed = rules.filter((x) => x > item.x + EPS && x < end - EPS);
+  const words = item.str.trim().split(/\s+/);
+  if (crossed.length !== 1 || words.length !== 2) return [item];
+  const [rule] = crossed;
+  const part = (str: string, x: number, right: number): Item => ({ ...item, str, x, w: right - x, cx: (x + right) / 2 });
+  return [part(words[0], item.x, rule), part(words[1], rule, end)];
+}
+
+/** 上から読み、引用の本文（QUOTE_INDENT 以上の字下げか、件名の 1 行目より QUOTE_STEP 以上の字下げ）に当たったらそこで打ち切る。引用の折り返しは件名と同じくらいまで戻るので x だけでは切れない。 */
 function readTitle(items: readonly Item[], titleLeft: number): string {
   const lines = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
-  const quoteAt = lines.findIndex((i) => i.x >= titleLeft + QUOTE_INDENT);
+  const quoteX = Math.min(titleLeft + QUOTE_INDENT, (lines[0]?.x ?? titleLeft) + QUOTE_STEP);
+  const quoteAt = lines.findIndex((i) => i.x >= quoteX);
   return (quoteAt < 0 ? lines : lines.slice(0, quoteAt)).map((i) => i.str.trim()).join("");
 }
 

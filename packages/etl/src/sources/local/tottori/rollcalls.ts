@@ -54,7 +54,7 @@ interface Seen {
 /** 件名と賛否の対象は片方の PDF にしか無いことがあるので含めない（mergeInto が別に突き合わせる）。 */
 function rowFingerprint(row: VotePdfRow, votes: Vote[]): string {
   const cells = votes.map((v) => `${v.nameText}=${v.value.raw}`).sort();
-  return JSON.stringify([row.kind, row.number, row.counts, row.methodText, row.result, row.committeeReport ?? null, cells]);
+  return JSON.stringify([row.kind, row.number, row.counts ?? row.countsRaw, row.methodText, row.result, row.committeeReport ?? null, cells]);
 }
 
 /** 同じ議案が別の PDF にも出たとき。食い違えば例外（どちらが正しいか推定しない）。片方にしか無い件名・賛否の対象は補う。 */
@@ -113,7 +113,8 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
         title: row.title,
         method: { raw: row.methodText, legend: row.methodText },
         result: row.result,
-        counts: { voting: row.counts.voting, yes: row.counts.yes, no: row.counts.no },
+        ...(row.counts !== undefined ? { counts: { voting: row.counts.voting, yes: row.counts.yes, no: row.counts.no } } : {}),
+        ...(row.countsRaw !== undefined ? { countsRaw: row.countsRaw } : {}),
         ...(row.voteSubject !== undefined ? { voteSubject: row.voteSubject } : {}),
         ...(row.committeeReport !== undefined ? { committeeReport: row.committeeReport } : {}),
         votes,
