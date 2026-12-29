@@ -90,7 +90,7 @@ test("#1273 validateLocalAssemblies: countsRaw は空でなく、counts と一�
   const { counts: _, ...worded } = rollCall(id, "2025-12-17", [{ memberId: "p_04_a", nameText: "柚木 貴光", group: "g", value: yes }]);
   const violations = async (extra: Partial<LocalRollCall>): Promise<string[]> => {
     const rc = { ...worded, ...extra };
-    await writeLocalAssembly(dir, buildLocalAssembly({ assembly: MIYAGI_ASSEMBLY, members: [member("p_04_a", "柚木 貴光")], rollCalls: [rc], fetchedAt: "2026-08-24T00:00:00.000Z", rosterAsOf: "2026-04-23", sources: [], sessions: [{ sessionId: "398", sessionLabel: "x", sourceUrl: "https://www.pref.miyagi.jp/x.html", pdfUrl: PDF }] }));
+    await writeLocalAssembly(dir, buildLocalAssembly({ assembly: MIYAGI_ASSEMBLY, members: [member("p_04_a", "柚木 貴光")], rollCalls: [rc], fetchedAt: "2026-08-24T00:00:00.000Z", rosterAsOf: "2026-04-23", sources: [], sessions: [{ sessionId: "398", sessionLabel: "x", sourceUrl: "https://www.pref.miyagi.jp/x.html", pdfUrl: PDF, rollcalls: 1, unknownCells: 0 }] }));
     return (await validateLocalAssemblies(dir)).filter((v) => v.includes("countsRaw"));
   };
   assert.deepEqual(await violations({ countsRaw: "賛成者数「不採択24」" }), []);

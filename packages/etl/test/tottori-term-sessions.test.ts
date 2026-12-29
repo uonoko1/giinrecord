@@ -75,7 +75,7 @@ const WORDED = [["請願", "05-19"], ["陳情", "05-17"]] as const;
 const JUNE = "R5.6giketsukekka.pdf";
 
 test("#1273 「不採択」「採択」の語で書かれた 2 件は、賛成・反対に読み替えず、語と人数の欄の原文を残す", () => {
-  const { rollCalls } = toLocalRollCalls([{ url: "https://www.pref.tottori.lg.jp/secure/1/x.pdf", pdf: book(JUNE) }], [], { sessionId: "2023-06", sessionLabel: "令和5年6月定例会" });
+  const { rollCalls } = toLocalRollCalls([{ pdfUrl: "https://www.pref.tottori.lg.jp/secure/1/x.pdf", pdf: book(JUNE) }], [], { sessionId: "2023-06", sessionLabel: "令和5年6月定例会" });
   const worded = rollCalls.filter((r) => r.countsRaw !== undefined);
   assert.deepEqual(worded.map((r) => [r.kind, r.number]).sort(), WORDED.map((w) => [...w]).sort());
   for (const r of worded) {
