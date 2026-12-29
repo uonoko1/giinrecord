@@ -14,8 +14,12 @@ import * as aomori from "../src/sources/local/aomori/sessions.ts";
 import * as shiga from "../src/sources/local/shiga/sessions.ts";
 import * as saga from "../src/sources/local/saga/sessions.ts";
 import * as akita from "../src/sources/local/akita/sessions.ts";
+import * as kumamoto from "../src/sources/local/kumamoto/sessions.ts";
+import * as oita from "../src/sources/local/oita/sessions.ts";
+import * as okinawa from "../src/sources/local/okinawa/sessions.ts";
 import * as yamanashi from "../src/sources/local/yamanashi/sessions.ts";
 import { YAMANASHI_INDEX_URL } from "../src/sources/local/yamanashi/site.ts";
+import { OKINAWA_INDEX_URL } from "../src/sources/local/okinawa/site.ts";
 import { AOMORI_INDEX_URL } from "../src/sources/local/aomori/site.ts";
 import { KOCHI_DECISION_URL } from "../src/sources/local/kochi/site.ts";
 import { TOKUSHIMA_ORIGIN } from "../src/sources/local/tokushima/site.ts";
@@ -24,7 +28,7 @@ import { SAGA_ORIGIN } from "../src/sources/local/saga/site.ts";
 import { AKITA_HOST } from "../src/sources/local/akita/site.ts";
 
 /**
- * **12 県の会期一覧の母数**（Issue #895）。
+ * **15 県の会期一覧の母数**（Issue #895）。
  *
  * ## このテストが守るもの
  * **会期の一覧を読む実装は、条件に合わない行を例外ではなく `continue` で飛ばす。**
@@ -130,6 +134,23 @@ const MEASURE: Record<string, () => Measured> = {
     }
     return { seen: t.seen, taken: t.taken, reasons: t.reasons(), returned };
   },
+  熊本: () => {
+    const t = new SessionTally();
+    const s = kumamoto.parseIndex(fx("kumamoto/index.html"), t);
+    return { seen: t.seen, taken: t.taken, reasons: t.reasons(), returned: s.length };
+  },
+  大分: () => {
+    const t = new SessionTally();
+    const s = oita.parseIndex(fx("oita/index.html"), fx("oita/past-index.html"), t);
+    return { seen: t.seen, taken: t.taken, reasons: t.reasons(), returned: s.length };
+  },
+  沖縄: () => {
+    // 年ごとにページが分かれる（令和8年 ＋ 令和7年）
+    const t = new SessionTally();
+    let returned = 0;
+    for (const f of ["okinawa/year-r8.html", "okinawa/year-r7.html"]) returned += okinawa.parseYearPage(fx(f), OKINAWA_INDEX_URL, t).length;
+    return { seen: t.seen, taken: t.taken, reasons: t.reasons(), returned };
+  },
   山梨: () => {
     const t = new SessionTally();
     const s = yamanashi.parseIndex(fx("yamanashi/index.html"), YAMANASHI_INDEX_URL, t);
@@ -151,6 +172,9 @@ const EXPECTED: Record<string, Measured> = {
   // **ページ全体の `<a>` を候補にしている**ので、ヘッダ・サイドメニュー・フッタが母数に入る
   // （「ホーム」「サイトマップ」「Twitter」など。**会期の文言に似たものは 1 本も無い**——中身を見て確かめた）
   高知: { seen: 105, taken: 65, reasons: { "not-a-session": 40 }, returned: 65 },
+  // 直近の一覧と過去の表に 4 会期が重なる。会期でない 2 件は「過去の情報」へのリンク（2026-12-29）
+  熊本: { seen: 65, taken: 60, reasons: { "not-a-session": 5 }, returned: 60 },
+  大分: { seen: 61, taken: 55, reasons: { "not-a-candidate": 4, "not-a-session": 2 }, returned: 55 },
   // `#tmp_contents` の中は会期のリンクしか無い
   奈良: { seen: 31, taken: 31, reasons: {}, returned: 31 },
   // `#page-content` の中は会期のリンクしか無い（saikin 1 本 ＋ gikai_kako 106 本）
@@ -168,13 +192,15 @@ const EXPECTED: Record<string, Measured> = {
   佐賀: { seen: 33, taken: 4, reasons: { "not-a-session": 29 }, returned: 4 },
   // サイドバーの SNS 運用方針 PDF が 1 本（賛否 PDF ではない）
   秋田: { seen: 14, taken: 13, reasons: { "not-a-candidate": 1 }, returned: 13 },
+  // 年のページの本文の一覧は会期のリンクしか無い（2026-12-29）
+  沖縄: { seen: 11, taken: 11, reasons: {}, returned: 11 },
   // `#tmp_contents` の中は会期のリンクしか無い（2026-12-29）
   山梨: { seen: 38, taken: 38, reasons: {}, returned: 38 },
 };
 
-test("#895 12 県すべてで母数が測れる（測れない県が 1 つも無い）", () => {
+test("#895 15 県すべてで母数が測れる（測れない県が 1 つも無い）", () => {
   assert.deepEqual(Object.keys(MEASURE).sort(), Object.keys(EXPECTED).sort());
-  assert.equal(Object.keys(MEASURE).length, 12, "12 県ある");
+  assert.equal(Object.keys(MEASURE).length, 15, "15 県ある");
 });
 
 for (const [pref, measure] of Object.entries(MEASURE)) {
@@ -189,7 +215,7 @@ for (const [pref, measure] of Object.entries(MEASURE)) {
   });
 }
 
-test("#895 12 県の合計（この PR が見ている母数の全体）", () => {
+test("#895 15 県の合計（この PR が見ている母数の全体）", () => {
   let seen = 0, taken = 0, dropped = 0;
   for (const m of Object.values(MEASURE)) {
     const g = m();
@@ -197,7 +223,7 @@ test("#895 12 県の合計（この PR が見ている母数の全体）", () =>
     taken += g.taken;
     dropped += Object.values(g.reasons).reduce((a, b) => a + b, 0);
   }
-  assert.deepEqual({ seen, taken, dropped }, { seen: 683, taken: 504, dropped: 179 });
+  assert.deepEqual({ seen, taken, dropped }, { seen: 820, taken: 630, dropped: 190 });
   assert.equal(seen, taken + dropped);
 });
 

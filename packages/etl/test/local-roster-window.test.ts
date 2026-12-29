@@ -95,11 +95,11 @@ const publishedWindowOf = (p: string): ReturnType<typeof rosterWindowOf> =>
  * **いま公表している全会期が 1 任期の内側にいることは、次のテストが見る。**
  *
  * **母数を一緒に持つ**（#757）——**`rollcalls` の合計が 3,036 であることを下で検算する。**
- * **「8 議会がはみ出している」は、13 議会を全部見た上での 8 でなければ意味が無い。**
+ * **「9 議会がはみ出している」は、15 議会を全部見た上での 9 でなければ意味が無い。**
  */
-test("#928 本番 data/: 13 議会の rosterAsOf と採決日の窓（8 議会が後ろにはみ出し、最大は鳥取 1,156 日）", async () => {
+test("#928 本番 data/: 15 議会の rosterAsOf と採決日の窓（9 議会が後ろにはみ出し、最大は鳥取 1,156 日）", async () => {
   const prefs = await localPrefs();
-  assert.equal(prefs.length, 13, "13 議会ぶんを見ていること（母数。#757）");
+  assert.equal(prefs.length, 15, "15 議会ぶんを見ていること（母数。#757）");
   const got: Record<string, { daysAfter: number; daysBefore: number; votesAfter: number; rollcalls: number }> = {};
   for (const p of prefs) {
     const w = windowOfPref(p);
@@ -138,14 +138,16 @@ test("#928 本番 data/: 13 議会の rosterAsOf と採決日の窓（8 議会�
     "pref-36": { daysAfter: -9, daysBefore: 296, votesAfter: 0, rollcalls: 153 },
     "pref-39": { daysAfter: -20, daysBefore: 398, votesAfter: 0, rollcalls: 221 },
     "pref-41": { daysAfter: 456, daysBefore: 691, votesAfter: 129, rollcalls: 366 },
+    "pref-43": { daysAfter: -9, daysBefore: 1325, votesAfter: 0, rollcalls: 1079 },
+    "pref-44": { daysAfter: 248, daysBefore: 1054, votesAfter: 81, rollcalls: 532 },
     // **沖縄（#774）**: 名簿は 2026-03-26 のもの。前後どちらにも採決があるが、余裕は 1,461 − 624 = 837 日
     "pref-47": { daysAfter: 270, daysBefore: 624, votesAfter: 233, rollcalls: 716 },
   });
   // **母数の検算**（#757）: **採決の本数の合計が、#855 が数えている 1,369 本と一致する。**
   // **これが無いと、痩せたディレクトリを見て「はみ出し 0」を言える。**
-  assert.equal(Object.values(got).reduce((s, x) => s + x.rollcalls, 0), 5_891, "13 議会の採決の合計（#855 の母数と同じ）");
+  assert.equal(Object.values(got).reduce((s, x) => s + x.rollcalls, 0), 7_502, "15 議会の採決の合計（#855 の母数と同じ）");
   // **後ろにはみ出している議会は 7 → 6**（**#901 の宮城で名簿の掲載日が採決より後になったため。広げたからではない**）
-  assert.equal(Object.values(got).filter((x) => x.daysAfter > 0).length, 8, "rosterAsOf より後の採決を持つ議会");
+  assert.equal(Object.values(got).filter((x) => x.daysAfter > 0).length, 9, "rosterAsOf より後の採決を持つ議会");
   // **`rosterAsOf` が採決の範囲を「またいでいる」議会**（#928 が三重の形として挙げたもの）。
   // **実測すると三重だけではない**——**青森・宮城・三重・奈良の 4 議会が両側にはみ出している**
   // （#928 の表は三重だけを名指ししているが、`daysBefore` を全議会で測ると 4 議会ある）。
@@ -156,16 +158,16 @@ test("#928 本番 data/: 13 議会の rosterAsOf と採決日の窓（8 議会�
   // 後ろだった（`daysBefore` が負）が、広げて 691 日前まで遡ったので跨ぐようになった。**
   // **これは「名簿より前の採決に後の名簿を当てている」状態**で、**#928 が数として見えるようにした形である。**
   // **佐賀の余裕は 1,461 − 691 = 770 日**（`seatsChanged` の印も付いていない）。
-  assert.deepEqual(straddling, ["pref-02", "pref-19", "pref-24", "pref-29", "pref-41", "pref-47"], "rosterAsOf が採決の範囲の内側にある議会");
+  assert.deepEqual(straddling, ["pref-02", "pref-19", "pref-24", "pref-29", "pref-41", "pref-44", "pref-47"], "rosterAsOf が採決の範囲の内側にある議会");
 });
 
 /**
- * **本丸**: **13 議会とも 1 任期（1,461 日）の内側にいる**——**だから今この検査は 1 件も鳴らない。**
+ * **本丸**: **15 議会とも 1 任期（1,461 日）の内側にいる**——**だから今この検査は 1 件も鳴らない。**
  *
  * **#928 の完了条件「今の議会が全部緑であること」を、違反の一覧ではなく
  * 余裕の日数で言う**（**「0 件でした」では、見ていなくても同じ顔をする**）。
  */
-test("#928 本番 data/: 13 議会とも rosterAsOf から 1 任期（1,461 日）の内側（山梨の残りが最小で 147 日）", async () => {
+test("#928 本番 data/: 15 議会とも rosterAsOf から 1 任期（1,461 日）の内側（熊本の残りが最小で 136 日）", async () => {
   const prefs = await localPrefs();
   const slack: Record<string, number> = {};
   for (const p of prefs) {
@@ -173,7 +175,7 @@ test("#928 本番 data/: 13 議会とも rosterAsOf から 1 任期（1,461 日�
     // **両側の余裕のうち小さいほう**（前にはみ出す三重も同じ線で見る）
     slack[p] = LOCAL_TERM_DAYS - Math.max(w.daysAfter, w.daysBefore);
   }
-  assert.equal(Object.keys(slack).length, 13, "13 議会ぶん（母数）");
+  assert.equal(Object.keys(slack).length, 15, "15 議会ぶん（母数）");
   for (const [p, s] of Object.entries(slack)) assert.ok(s > 0, `${p}: 1 任期を ${-s} 日超えている`);
   // **いま公表している全会期でも内側**
   for (const p of prefs) {
@@ -184,7 +186,9 @@ test("#928 本番 data/: 13 議会とも rosterAsOf から 1 任期（1,461 日�
   // **#901 で滋賀を 2 → 19 会期にしたので、いちばん余裕が無いのは秋田（296）から滋賀（228）に変わった。**
   // **滋賀の 19 会期は 11 議会でいちばん広い窓**（3 年 4 か月ぶん）。**実測 2026-09-23**
   // 山梨（#782）が入って最小は 147 になった。名簿の日付が新しいほど、任期の最初の会期からは遠くなる
-  assert.equal(Math.min(...Object.values(slack)), 147, "最小の余裕（山梨）");
+  // 熊本（#781）で 136 になった
+  assert.equal(Math.min(...Object.values(slack)), 136, "最小の余裕（熊本）");
+  assert.equal(slack["pref-43"], 136, "熊本（1,461 − 1,325。18 会期）");
   assert.equal(slack["pref-19"], 147, "山梨（1,461 − 1,314。18 会期）");
   assert.equal(slack["pref-25"], 228, "滋賀（1,461 − 1,233。`--sessions 19`）");
   assert.equal(slack["pref-05"], 296, "秋田（1,461 − 1,165。`--sessions 29`）");

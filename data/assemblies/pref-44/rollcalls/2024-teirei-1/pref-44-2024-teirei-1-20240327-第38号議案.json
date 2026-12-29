@@ -1,0 +1,451 @@
+{
+ "assemblyId": "pref-44",
+ "counts": {
+  "no": 0,
+  "present": 43,
+  "voting": 42,
+  "yes": 42
+ },
+ "date": "2024-03-27",
+ "id": "pref-44-2024-teirei-1-20240327-第38号議案",
+ "kind": "議案",
+ "number": "第38号議案",
+ "page": 3,
+ "result": "可決",
+ "sessionId": "2024-teirei-1",
+ "sessionLabel": "令和6年第1回定例会",
+ "sourceUrl": "https://www.pref.oita.jp/uploaded/attachment/2211357.pdf",
+ "title": "大分県漁港管理条例等の一部改正について",
+ "votes": [
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_usuki_shimura",
+   "nameText": "志 村 学",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_saiki_mitarai",
+   "nameText": "御 手 洗 吉 生",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_beppusi_masuda",
+   "nameText": "桝 田 貢",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_ooita_anami",
+   "nameText": "穴 見 憲 昭",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_hida_okano",
+   "nameText": "岡 野 涼 子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_hida_nakano",
+   "nameText": "中 野 哲 朗",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_takeda_miyanari",
+   "nameText": "宮 成 公 一 郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_ooita_syutou",
+   "nameText": "首 藤 健 二 郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_saiki_kiyota",
+   "nameText": "清 田 哲 也",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_nakatsu_imayoshi",
+   "nameText": "今 吉 次 郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_kitsuki_abe",
+   "nameText": "阿 部 長 夫",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_kusu_ogawa",
+   "nameText": "小 川 克 己",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_yuhu_oota",
+   "nameText": "太 田 正 美",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_ooita_goto",
+   "nameText": "後 藤 慎 太 郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_oono_mori",
+   "nameText": "森 誠 一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_nakatsu_otomo",
+   "nameText": "大 友 栄 二",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "",
+   "nameText": "井 上 明 夫",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_kunisaki_kiduki",
+   "nameText": "木 付 親 次",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_hayami_miura",
+   "nameText": "三 浦 正 臣",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_tsukumi_kotegawa",
+   "nameText": "古 手 川 正 治",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_beppusi_shima",
+   "nameText": "嶋 幸 一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_usa_motoyoshi",
+   "nameText": "元 俊 博",
+   "value": {
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_ooita_aso",
+   "nameText": "麻 生 栄 作",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_44_ooita_abe",
+   "nameText": "阿 部 英 仁",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_ooita_mitarai",
+   "nameText": "御 手 洗 朋 宏",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_ooita_hukuzaki",
+   "nameText": "福 崎 智 幸",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_nakatsu_yoshimura",
+   "nameText": "吉 村 尚 久",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_usa_wakayama",
+   "nameText": "若 山 雅 敏",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_saiki_narisako",
+   "nameText": "成 迫 健 児",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_usuki_takahashi",
+   "nameText": "高 橋 肇",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_ooita_kida",
+   "nameText": "木 田 昇",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_yuhu_ninomiya",
+   "nameText": "二 ノ 宮 健 治",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_ooita_morinaga",
+   "nameText": "守 永 信 幸",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_beppusi_harada",
+   "nameText": "原 田 孝 司",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "県民クラブ",
+   "memberId": "p_44_oono_tamada",
+   "nameText": "玉 田 輝 義",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_44_ooita_sawada",
+   "nameText": "澤 田 友 広",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_44_ooita_yoshimura",
+   "nameText": "村 哲 彦",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_44_beppusi_todaka",
+   "nameText": "戸 高 賢 史",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党",
+   "memberId": "p_44_beppusi_endo",
+   "nameText": "猿 渡 久 子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党",
+   "memberId": "p_44_ooita_tutumi",
+   "nameText": "堤 栄 三",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "志士の会",
+   "memberId": "p_44_usa_suemune",
+   "nameText": "末 宗 秀 雄",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "無所属の会",
+   "memberId": "p_44_takada_sato",
+   "nameText": "佐 藤 之 則",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本維新の会",
+   "memberId": "p_44_ooita_miura",
+   "nameText": "三 浦 由 紀",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  }
+ ]
+}

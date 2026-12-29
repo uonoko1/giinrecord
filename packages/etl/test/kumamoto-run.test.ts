@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Fetcher } from "../src/sources/local/okinawa/index.ts";
 import { runKumamoto } from "../src/sources/local/kumamoto/index.ts";
-import { countsOf, PETITION_SUBJECT } from "../src/sources/local/kumamoto/rollcalls.ts";
+import { countsOf, toLocalRollCalls } from "../src/sources/local/kumamoto/rollcalls.ts";
 import { parseRoster } from "../src/sources/local/kumamoto/roster.ts";
 import { parseIndex, parseSessionPage } from "../src/sources/local/kumamoto/sessions.ts";
+import { parseVotePdf } from "../src/sources/local/kumamoto/votes-pdf.ts";
 import { KUMAMOTO_INDEX_URL, KUMAMOTO_ROSTER_URL } from "../src/sources/local/kumamoto/site.ts";
 import { matchByExact } from "../src/sources/local/name-match.ts";
 import { SessionTally } from "../src/sources/local/session-tally.ts";
@@ -91,6 +92,10 @@ test("#781 人数: 継続審査は 0 でない行だけに出す。原本で両�
   assert.throws(() => countsOf({ ...texts, no: "" }, pdf(1)), /人数の欄が数字でない/);
 });
 
-test("#781 請願の賛否は、凡例の「採択」「不採択」のとおり請願への賛否", () => {
-  assert.match(PETITION_SUBJECT, /^請願への賛否（.*「採択」.*「不採択」/);
+test("#781 請願だけに、何への賛否かを付ける。凡例は ○ を「採択」、× を「不採択」と書く", async () => {
+  const session = { sessionId: "2023-06", sessionLabel: "令和5年6月定例会", sessionUrl: "", year: 2023, month: 6, kind: "定例会" as const };
+  const rcs = toLocalRollCalls([{ url: pdf(223458), pdf: await parseVotePdf(bytes("223458.pdf")) }], [], session);
+  const petitions = rcs.filter((r) => r.voteSubject !== undefined);
+  assert.deepEqual(petitions.map((r) => r.number), rcs.filter((r) => r.kind === "請願").map((r) => r.number));
+  assert.deepEqual([petitions[0].id, petitions[0].voteSubject], ["pref-43-2023-06-20230626-請第１号", "請願への賛否（凡例は ○ を「採択」、× を「不採択」と書く）"]);
 });

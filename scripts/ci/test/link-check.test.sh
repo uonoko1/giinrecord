@@ -274,6 +274,8 @@ t_list_collects_real_primary_source_urls() {
   assert_contains "$list" "https://www.pref.saga.lg.jp/" "佐賀の URL が入っている（#768）"
   assert_contains "$list" "https://www.pref.okinawa.lg.jp/" "沖縄の URL が入っている（#774）"
   assert_contains "$list" "https://www.pref.yamanashi.jp/" "山梨の URL が入っている（#782）"
+  assert_contains "$list" "https://www.pref.kumamoto.jp/" "熊本の URL が入っている（#781）"
+  assert_contains "$list" "https://www.pref.oita.jp/" "大分の URL が入っている（#780）"
   # 重複していない（同じ PDF が数百の rollcall から参照される。全部叩いたら相手に失礼）
   assert_eq "$n" "$(printf '%s\n' "$list" | sed '/^$/d' | sort -u | wc -l | tr -d ' ')" "重複を除いてある"
   # 集めるのは公式ドメインだけ（data/ に外部ドメインが紛れ込んだら気づく）

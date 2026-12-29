@@ -179,7 +179,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 
 | どこ | 何を出すか |
 |---|---|
-| `meta.countChecked` | **母数**（#757）。`rows`（採決の総数）・`checked`（突き合わせた数）・`noCounts`（賛成者数・反対者数が PDF にそろっていない）・`unreadableCells`（凡例の引けないセルがある）。**食い違いが 0 でも必ず出す** |
+| `meta.countChecked` | **母数**（#757）。`rows`（採決の総数）・`checked`（突き合わせた数）・`noCounts`（賛成者数・反対者数が PDF にそろっていない）・`unreadableCells`（賛成・反対・投票なしのどれにも写せないセルがある。凡例が引けないセルのほか、熊本の継続審査・棄権）。**食い違いが 0 でも必ず出す** |
 | `meta.countMismatches` | 食い違った採決の `rollCallId`・**数えた数**・**公表された数**。食い違いが無ければ省略 |
 | `/coverage` の「記号の数と公表された賛成者数・反対者数の突き合わせ」節 | 母数・食い違いの件数・未突合の内訳、議会ごとの表（採決へのリンク付き） |
 
@@ -230,7 +230,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 
 **書くのは事実だけ**（絶対原則）: **数だけ。** **誰と誰が入れ替わったかは書かない**（推定であり #569 が禁じる側）。**「選挙があった」とも書かない**——**選挙かまとまった辞職かは、表決 PDF と名簿からは区別できない。** **選挙の日付を外から持ち込まない。**
 
-**`SEATS_CHANGED_FLAG`（10）は「ここから先は選挙だ」という線ではない**——**今までに実際に起きた幅の外、という線だけ。** **実測 2026-12-29（本番 `data/` の 13 議会 / 151 会期 / 5,891 採決 / 252,616 票）: `seatsChanged` の最大は 5（滋賀 2023-05臨時 〜 2024-09 の 8 会期。母数 42 人）で、10 以上は 0 件。** **線を実測の内側に引けば今すぐ赤くなり、直せない赤はやがて誰も見なくなる**（#785）。 **⚠ この最大は #901 の進み方で動く**——**2026-09-21 の時点では 79 会期 / 最大 4（三重）だった。** **数は `packages/etl/test/local-session-roster-coverage.test.ts` が本番 `data/` から数え直しており、ここの数字がそれとずれると `packages/etl/test/seats-changed-line-numbers.test.ts` が落ちる**（#1007）。
+**`SEATS_CHANGED_FLAG`（10）は「ここから先は選挙だ」という線ではない**——**今までに実際に起きた幅の外、という線だけ。** **実測 2026-12-29（本番 `data/` の 15 議会 / 185 会期 / 7,502 採決 / 327,152 票）: `seatsChanged` の最大は 5（滋賀 2023-05臨時 〜 2024-09 の 8 会期。母数 42 人）で、10 以上は 0 件。** **線を実測の内側に引けば今すぐ赤くなり、直せない赤はやがて誰も見なくなる**（#785）。 **⚠ この最大は #901 の進み方で動く**——**2026-09-21 の時点では 79 会期 / 最大 4（三重）だった。** **数は `packages/etl/test/local-session-roster-coverage.test.ts` が本番 `data/` から数え直しており、ここの数字がそれとずれると `packages/etl/test/seats-changed-line-numbers.test.ts` が落ちる**（#1007）。
 
 **境をまたいだ形は 3 県で測った**（**1 県だけで線を引いていない**。#961）:
 
@@ -320,7 +320,15 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
   - **表決 PDF**: 罫線で区切られた表。左から 種別・番号・件名・議決月日・出席者数・表決者数・賛成者数・反対者数・議決結果、その右に議員が 1 人 1 列。見出しの並びが違う、議員の並びがページで違う、表題の会期が違う、のどれでもその PDF を読まずに `meta.unreadableSources` に残す
   - **凡例**: 「○」賛成 「×」反対 「議」議長 「欠」欠席 「除」除斥 「ー」議場に不在。凡例は長音 `ー`、セルは全角ハイフン `－` で書かれているので、凡例を引くときだけ同じ字とみなす。`〇`（U+3007）は `○` と同じ意味に読む（#811）。`raw` はどちらもセルの原文のまま
   - **人数**: 反対者が居ない行は反対者数の欄が空。0 とは書かれていないので `counts` を付けず、欄の原文を `countsRaw` に出す（「出席者数「35」、表決者数「34」、賛成者数「34」、反対者数は空欄」。2026-12-29 の 576 件のうち 448 件）。この 448 件は `meta.countChecked` の `noCounts` に入るので、`packages/etl/test/yamanashi-published-data.test.ts` が賛成者数・表決者数・出席者数を記号の数と突き合わせる
-  - **請願の賛否の対象**: 請願への賛否か、委員会の報告への賛否かを、県は PDF にもページにも書いていない。令和8年2月定例会の請願第6-4号は賛成 32・反対 2 で「不採択」なので、○ を請願への賛成とは読めない。`voteSubject` に「請願への賛否か、委員会の報告への賛否かは PDF に記載なし」と書く（原文ではない。`voteSubject` に原文でない文を入れるのはこの議会だけ）
+  - **請願の賛否の対象**: 請願への賛否か、委員会の報告への賛否かを、県は PDF にもページにも書いていない。令和8年2月定例会の請願第6-4号は賛成 32・反対 2 で「不採択」なので、○ を請願への賛成とは読めない。`voteSubject` に「請願への賛否か、委員会の報告への賛否かは PDF に記載なし」と書く（原文ではない。`voteSubject` に原文でない文を入れるのは山梨・沖縄・大分）
+
+- **大分県議会の取得先**（Issue #780。すべて `https://www.pref.oita.jp`。assembly id `pref-44`、`pnpm etl:local oita`）: 名簿は選挙区別名簿（`/site/gikai/giin-senkyokubetsu.html`。氏名・ふりがな・会派・選挙区）だけで足りる。選挙区ごとに書いてある定数と行の数（欠員の行「―」を含む）が合わなければ止める。議員 id は `p_44_{選挙区}_{紹介ページの中の位置}`（`giin-ooita.html#yoshimura` → `ooita_yoshimura`）。`#yoshimura` は大分市と中津市の両方に在るので、選挙区を外すと 2 人が 1 人になる。会期は一覧 2 ページ（直近の `/site/gikai/list10000-10040.html` と、前の年までの `/site/gikai/giantokekka-kako.html`）から拾う。会期ページの URL に規則は無い。`sessionId` は `2026-teirei-4`、臨時会は `2023-rinji-1`
+  - **表決 PDF**: 議決日ごとに分かれ、1 会期に 1〜3 本ある。全部読む。左から 議案等番号・件名・議決月日・議決結果・出席者数・表決者数・賛成者数・反対者数、その右に議員が 1 人 1 列。見出し・表題の会期・議員の並びのどれかが違うか、表の議決月日が会期ページのリンクの日付と違えば、その PDF を読まずに `meta.unreadableSources` に残す
+  - **凡例**: 「○」賛成 「×」反対 「除」除斥 「欠」議場に不在 「議」議長。`欠` の意味は「欠席」ではなく、凡例の「議場に不在」のまま出す
+  - **同じ番号の 2 行**: 監査委員の選任は、同じ議案番号で 1 人 1 行に分かれている。採決の id の末尾に、出た順の `-1` `-2` を付ける
+  - **`𠮷`（U+20BB7）**: 令和6年第3回までの PDF では文字として取り出せない（線画として描かれている）。氏名は原文のまま `村 哲 彦` `元 俊 博` で残し、残った字の並びで名簿の 1 人に決まるときだけ寄せて、寄せた記録を `meta.lossyNameMatches` に残す。件名では、字の幅だけ空いているところに `〓` を入れる（`監査委員の選任について（〓村哲彦氏）`。2026-12-29 の 532 件のうち 1 件）。詰めると「村哲彦氏」という別の名前になる
+  - **会派**: 令和5年第1回臨時会は 11 人の会派名の欄が空で、空のまま出す
+  - **請願の賛否の対象**: 請願への賛否か、委員会の報告への賛否かは PDF に書かれていない。「継続請願」も含めて `voteSubject` に「請願への賛否か、委員会の報告への賛否かは PDF に記載なし」と出す（山梨と同じ文）
 
 - **不変条件（`validateLocalAssemblies`、`validateDataset` から呼ぶ）**: `assemblies/index.json` の地方議会の行ごとに `assemblies/{id}/` があれば検査する（無くて `members/index.json` にその議会の行があれば違反）。全ファイルが stableJson。全レコードの `sourceUrl`（と `profileUrl`）のホストはその議会の `Assembly.sourceUrl` のホストに一致し https。`members/index.json` のその議会の行は id が一意で `p_{prefCode}_…`、`house` を持たず、`assemblyId` は index の id、`asOf` は ISO 日付。`members/{id}.json` は `terms[{group, district, asOf}]` を持ち、timeline は `localVote` だけ・新しい順・`counts.rollcalls` と一致。`sessions.json` は新しい順・id 一意で、各行の `rollcalls` と `date` は `rollcalls/index.json` のその会期の件数・最終議決日に一致（会期の集合も一致）。`rollcalls/index.json` は新しい順で votes を持たない。各 `LocalRollCall` の `votes[].value` は `raw`・`legend` が空でなく `mapped` は 3 値だけ（不明には付けない）。`method` はあれば `raw` と空でない `legend` を持つ（無い議会＝徳島は省略）。`referredCommittees` はあれば空でない文字列の空でない配列（付託委員会の欄がある議会＝島根だけ）。`counts` はあれば `yes` / `no` が数値で、`present`（宮城）・`voting`（宮城・鳥取）は公表する議会だけ。`memberId` は index にあるか、空なら `unmatched.json` に載っている。議員ごとの timeline の件数＝rollcalls/ にあるその人の票の数。`meta.counts` の members / rollcalls / cells（議員数×議案数、不明を含む）/ unknownCells / unmatchedNames が実ファイルと一致。
 - `assemblies/index.json` と `members/index.json` は国会の日次 ETL と共有する: 日次 ETL は国会の行を書き、既にある地方議会の行（`assemblies/index.json` の `pref-…` / `city-…`、`members/index.json` の `assemblyId` が `diet-` 以外の行とその `members/{id}.json`）を残す（地方の行が無ければ従来どおり＝byte-identical）。地方 ETL は自分の議会の行だけ入れ替え（名簿から消えた人の `members/{id}.json` も消す）、国会の 2 行がまだ無ければ補う。並びは国会の行 → 地方の行（`assemblies/index.json` は id 順、`members/index.json` は assemblyId 順 → id 順）。
