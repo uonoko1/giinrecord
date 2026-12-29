@@ -8,7 +8,7 @@ import {
   allReferralCommittees, countedReferralPeriods, isKnownReferralCommittee,
   referralAllowlistCoversDate, referralCommitteeAllowlist,
 } from "../src/sources/bill-referral-committees.ts";
-import { billReferralViolations } from "../src/dataset.ts";
+import { billReferralViolations } from "../src/bill-referral-check.ts";
 
 /**
  * 付託先の許可リスト（#1133 / 利用者の判断 2026-09-30「推測で入れたくないので強制力を持たせて」）。
