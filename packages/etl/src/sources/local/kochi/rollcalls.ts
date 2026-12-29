@@ -12,7 +12,7 @@ export { nameKey, matchName };
 /**
  * 高知県議会の表決 PDF の行 → LocalRollCall（Issue #220）。
  * - 議決年月日・議決結果の「〃」は「上の行と同じ」なので上の行から継ぐ。議決結果は原文の「〃」を resultRaw に残す（#1609）。
- * - 表決方法・人数の欄は LocalRollCall に無いので method は書かない（推定しない）。
+ * - counts は賛成者数・反対者数の公表値で、votes から数え直さない。表決方法・表決者数・出席者数の欄は PDF に無いので付けない。
  * - mapped は凡例の文言が MAPPED と完全一致するときだけ（docs/DATA_CONTRACT.md）。
  */
 
@@ -111,6 +111,7 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
         title: row.title,
         result: fitsTitle(above, row.title) ? above : row.result,
         ...(ditto ? { resultRaw: row.result } : {}),
+        ...(row.counts ? { counts: row.counts } : {}),
         votes,
         page: row.page,
         sourceUrl: pdfUrl,
