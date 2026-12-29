@@ -8,7 +8,7 @@ import { billReferralView } from "../lib/bill-referral";
 import type { BillEntry, LocalVoteEntry, MemberDetail, QuestionEntry, VoteEntry } from "../lib/data-contract";
 import localMember from "../test-fixtures/assemblies/member-local-tottori.json";
 import member from "../test-fixtures/member.json";
-import { BillTable, LocalVoteTable, QuestionTable, VoteTable } from "./member";
+import { BillTable, LocalVoteTable, MemberPage, QuestionTable, VoteTable } from "./member";
 
 /**
  * スマホ幅（375px）で議員ページの提出法案・採決・質問主意書・地方議会の表決の表が読める（#1381 / 仕様 S-13）。
@@ -231,4 +231,31 @@ describe("スマホ幅（375px）で議員ページの表の列を畳む（#1381
     for (const kind of ["question", "localVote"] as const) expect(of(pc, kind).map((t) => t.visibleHeaders)).toEqual([HEADERS[kind].all]);
     for (const t of pc) expect(t.foldVisible.some(Boolean)).toBe(false);
   });
+});
+
+describe("採決のページへ送る案件名のリンクは、1 行の件名でも高さ 24px 以上（WCAG 2.5.8）", () => {
+  const short = <T extends { title: string }>(entries: T[]) => entries.map((e) => ({ ...e, title: "会期の件" }));
+  const links = renderToStaticMarkup(
+    <>
+      <MemberPage detail={{ ...fixture, timeline: short(votes) }} meta={null} />
+      <MemberPage detail={{ ...(localMember as unknown as MemberDetail), timeline: short(localVotes) }} meta={null} />
+      <main className="member">
+        <VoteTable votes={short(votes)} />
+        <LocalVoteTable votes={short(localVotes)} />
+      </main>
+    </>,
+  );
+  for (const width of [375, 1280]) {
+    it(`${width}px`, async () => {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      try {
+        await page.setContent(`<style>\n${css}\n</style>\n${links}`, { waitUntil: "load" });
+        const heights = await page.locator('a[href*="/rollcalls/"]').evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height));
+        expect(heights).toHaveLength(2 * (votes.length + localVotes.length));
+        expect(heights.filter((h) => h < 24)).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    }, 60_000);
+  }
 });
