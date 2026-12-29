@@ -126,15 +126,15 @@ test("#768 runSaga: 読める PDF の無い会期（令和8年9月定例会）�
 
 /**
  * **読めない PDF で会期ごと落とさない**（`unreadableSources` に理由を残して先へ進む）。
- * **6月定例会の PDF を、文字層の無い本に差し替える。**
+ * **6月定例会の PDF を、表の作りが違う平成28年の本に差し替える。**
  * **6月は 0 行になるが、次の会期（4月臨時会）は読める**——**run は成功し、理由が残る。**
  */
 test("#768 runSaga: 読めない PDF は unreadableSources に理由を残し、次の会期へ進む", async () => {
   const bad = u("kiji003119791/3_119791_394982_up_cda325jj.pdf");
-  const f = stub({ pdf: { [bad]: fx("3_114143_360206_up_8onm36yv.pdf") } });
+  const f = stub({ pdf: { [bad]: fx("3_48014_3948_up_zea78qos.pdf") } });
   const run = await runSaga({ sessions: 1, fetchedAt: "2026-09-13T00:00:00.000Z", fetcher: f });
   assert.deepEqual(run.unreadableSources.map((x) => ({ url: x.url, reason: x.reason })), [
-    { url: bad, reason: "PDF に文字層が無い（ToUnicode 無し。#689）" },
+    { url: bad, reason: "/Rotate ≠ 0 のページが 2 / 2 ある（平成27〜29年の形。#768 では読まない）" },
   ]);
   // **6月定例会は出ていない。代わりに 4月臨時会が出ている**（枠を使い切っていない）
   assert.deepEqual(run.sessions.map((s) => s.sessionLabel), ["令和8年4月臨時会"]);

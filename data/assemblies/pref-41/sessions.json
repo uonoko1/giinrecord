@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-11-26",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2026-11-teirei-list06743",
   "label": "令和8年11月定例会",
   "rollcalls": 28,
@@ -9,7 +9,7 @@
  },
  {
   "date": "2026-09-25",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2026-09-teirei-list06701",
   "label": "令和8年9月定例会",
   "rollcalls": 17,
@@ -17,7 +17,7 @@
  },
  {
   "date": "2026-07-01",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2026-06-teirei-list06680",
   "label": "令和8年6月定例会",
   "rollcalls": 21,
@@ -25,7 +25,7 @@
  },
  {
   "date": "2026-04-23",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2026-04-rinji-list06671",
   "label": "令和8年4月臨時会",
   "rollcalls": 2,
@@ -33,23 +33,39 @@
  },
  {
   "date": "2026-03-16",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2026-02-teirei-list06637",
   "label": "令和8年2月定例会",
   "rollcalls": 78,
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06637.html"
  },
  {
+  "date": "2025-12-16",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
+  "id": "2025-11-teirei-list06546",
+  "label": "令和7年11月定例会",
+  "rollcalls": 42,
+  "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06546.html"
+ },
+ {
   "date": "2025-10-02",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2025-09-teirei-list06515",
   "label": "令和7年9月定例会",
   "rollcalls": 27,
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06515.html"
  },
  {
+  "date": "2025-07-02",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
+  "id": "2025-06-teirei-list06485",
+  "label": "令和7年6月定例会",
+  "rollcalls": 21,
+  "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06485.html"
+ },
+ {
   "date": "2025-04-24",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2025-04-rinji-list06476",
   "label": "令和7年4月臨時会",
   "rollcalls": 1,
@@ -57,15 +73,39 @@
  },
  {
   "date": "2025-03-17",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2025-02-teirei-list06440",
   "label": "令和7年2月定例会",
   "rollcalls": 72,
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06440.html"
  },
  {
+  "date": "2024-12-17",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
+  "id": "2024-11-teirei-list06376",
+  "label": "令和6年11月定例会",
+  "rollcalls": 36,
+  "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06376.html"
+ },
+ {
+  "date": "2024-10-03",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
+  "id": "2024-09-teirei-list06357",
+  "label": "令和6年9月定例会",
+  "rollcalls": 20,
+  "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06357.html"
+ },
+ {
+  "date": "2024-07-03",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
+  "id": "2024-06-teirei-list06322",
+  "label": "令和6年6月定例会",
+  "rollcalls": 16,
+  "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list06322.html"
+ },
+ {
   "date": "2024-04-18",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2024-04-rinji-list06316",
   "label": "令和6年4月臨時会",
   "rollcalls": 2,
@@ -73,7 +113,7 @@
  },
  {
   "date": "2024-03-25",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2024-02-teirei-list06074",
   "label": "令和6年2月定例会",
   "rollcalls": 74,
@@ -81,7 +121,7 @@
  },
  {
   "date": "2023-12-21",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2023-11-teirei-list05990",
   "label": "令和5年11月定例会",
   "rollcalls": 31,
@@ -89,7 +129,7 @@
  },
  {
   "date": "2023-10-04",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2023-09-teirei-list05968",
   "label": "令和5年9月定例会",
   "rollcalls": 24,
@@ -97,7 +137,7 @@
  },
  {
   "date": "2023-07-05",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2023-06-teirei-list05949",
   "label": "令和5年6月定例会",
   "rollcalls": 30,
@@ -105,7 +145,7 @@
  },
  {
   "date": "2023-05-29",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2023-05-rinji-list05941",
   "label": "令和5年5月臨時会（5月29日）",
   "rollcalls": 2,
@@ -113,7 +153,7 @@
  },
  {
   "date": "2023-05-11",
-  "fetchedAt": "2026-12-28T16:12:41.832Z",
+  "fetchedAt": "2026-12-29T13:25:41.762Z",
   "id": "2023-05-rinji-list05938",
   "label": "令和5年5月臨時会（5月9日から11日まで）",
   "rollcalls": 2,
