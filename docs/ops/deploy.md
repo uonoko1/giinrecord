@@ -293,11 +293,17 @@ bot のマージ（`GITHUB_TOKEN`）は push イベントを起こさないの�
   同じ push で `deploy-staging.yml` が同じ SHA から同じものを配るので、走らせると 2 回ビルドして 2 回 rsync することになる。
   両者は `deploy-site.yml` の concurrency group `deploy-vps` で直列化されるので害は無いが、待ち行列が 1 本ぶん伸びるだけ無駄である（deploy ジョブの実測 73〜106s）。
 - **production** は「最後にリリースしたコード + `main` の `data/`」をビルドする（#134）。`main` にマージ済みで未リリースのコードは日次データと一緒に本番へ出ない。
-  1. `resolve` ジョブが `scripts/ci/released-ref.sh resolve` で `refs/tags/released` の SHA を取る（タグが無ければ `main`。初回 Release 前のフォールバック）。
+  1. `resolve` ジョブが `scripts/ci/released-ref.sh resolve` で `refs/tags/released` に書かれた SHA を取る（タグが無ければ `main`。初回 Release 前のフォールバック）。
   2. `deploy-site.yml` が `build-site.yml` を呼び、そこがその SHA を checkout し、`data_ref: main` で `released-ref.sh overlay main`（`data/` を丸ごと main のものに置き換える。追加も削除も反映、`data/` 以外は触らない）→ `pnpm build` → artifact。`deploy-site.yml` の `deploy` job がそれを受け取って rsync（#1137）。
-- タグ `released` は **Release が成功したときだけ** `release.yml` の `released-tag` ジョブが REST API（`GITHUB_TOKEN`、`contents: write`）で動かす（`production` environment の外で走るので deploy secrets を持たない）。ロールバックで古い SHA を Release すればタグもそこへ戻る。手で打ち直すなら `git push -f origin <sha>:refs/tags/released`（次の deploy-data から効く）。
-- 確認：Actions → Deploy data の Summary に `production code ref: <sha>` と `deployed ref <sha> + data/ from main` が出る。`gh api repos/uonoko1/giinrecord/git/ref/tags/released` で現在のタグ。
-- 注意：`released` が指す SHA には `scripts/ci/released-ref.sh` が含まれている必要がある（#134 以前の SHA を Release するとタグは動くが次の deploy-data が overlay ステップで失敗する。その場合は新しい SHA を Release し直す）。
+- タグ `released` は **Release が成功したときだけ** `release.yml` の `released-tag` ジョブが REST API（`GITHUB_TOKEN`、`contents: write`）で動かす（`production` environment の外で走るので deploy secrets を持たない）。ロールバックで古い SHA を Release すればタグもそこへ戻る。
+- タグが指すのは commit ではなく、**SHA（40 桁）を中身に書いた blob**。GitHub は、`.github/workflows/` が main の先頭と違う commit を `GITHUB_TOKEN` が指すのを 403 で拒む。commit を直に指すと、ワークフローの変更をまたぐロールバックでタグだけが新しい版に残り、次の deploy-data がその版を本番に戻してしまう（[2026-12-29 の実例](https://github.com/uonoko1/giinrecord/actions/runs/52504669177)）。
+- 手で打ち直すなら次のとおり（次の deploy-data から効く）。`<sha>` は 40 桁で書く。短い SHA や枝の名前だと deploy-data の `resolve` が止まる。
+
+  ```sh
+  git push -f origin "$(printf %s <sha> | git hash-object -w --stdin):refs/tags/released"
+  ```
+- 確認：Actions → Deploy data の Summary に `production code ref: <sha>` と `deployed ref <sha> + data/ from main` が出る。いまのタグの SHA は `git fetch -q origin refs/tags/released && git cat-file -p FETCH_HEAD`。
+- 注意：`released` が示す SHA には `scripts/ci/released-ref.sh` が含まれている必要がある（#134 以前の SHA を Release するとタグは動くが次の deploy-data が overlay ステップで失敗する。その場合は新しい SHA を Release し直す）。
 
 ### 一次資料リンクの死活（`link-check.yml`、#646）
 
