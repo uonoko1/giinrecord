@@ -1,7 +1,6 @@
 /**
- * 議会（Assembly、#156 / #158）の読み側ヘルパ。ブラウザでも安全（Node API 無し）。
- * - 国会／地方の区別は `assemblyId` の接頭辞（`diet-`）だけで決める。`house` は国会の院の意味のまま触らない。
- * - 個人別表決の公開状況は `app/data/vote-disclosure.json`（#128 の調査表を機械的に起こしたもの）。事実として表示し、評価しない。
+ * 議会の読み側ヘルパ。ブラウザでも読み込む（Node API を使わない）。
+ * 国会／地方の区別は `assemblyId` の接頭辞 `diet-` だけで決める。`house` は国会の院の意味のまま使わない。
  */
 import type { Assembly, AssemblyId, LocalVote } from "@seiji-kiroku/shared";
 import disclosure from "../data/vote-disclosure.json";
@@ -11,7 +10,7 @@ export function isDietAssemblyId(id: string): boolean {
   return id.startsWith("diet-");
 }
 
-/** assemblyId が無い（#156 より前の）データは国会議員。`diet-` 以外の assemblyId を持つ人だけが地方議員 */
+/** assemblyId を持たない古いデータ（#156 より前）は国会議員 */
 export function isLocalMember(m: Pick<MemberSummary, "house" | "assemblyId">): boolean {
   return m.assemblyId !== undefined && !isDietAssemblyId(m.assemblyId);
 }
@@ -30,9 +29,7 @@ export function assemblyPath(id: AssemblyId | string): string {
   return `/assemblies/${id}`;
 }
 
-/* ---------- 公開状況（vote-disclosure.json） ---------- */
-
-/** 調査の 4 値（docs/research/local-assemblies.md）。並びは表示順 */
+/** 個人別表決の公開状況の 4 値（docs/research/local-assemblies.md）。並びは表示順 */
 export const DISCLOSURE_STATUSES = ["公開", "会派別", "総数のみ", "不明"] as const;
 export type DisclosureStatus = (typeof DISCLOSURE_STATUSES)[number];
 
@@ -60,29 +57,23 @@ export interface VoteDisclosure {
   rows: VoteDisclosureRow[];
 }
 
+/** #128 の調査表を機械的に起こしたもの。事実として表示し、評価しない */
 export const VOTE_DISCLOSURE: VoteDisclosure = disclosure as VoteDisclosure;
 
 export function disclosureFor(assemblyId: string): VoteDisclosureRow | undefined {
   return VOTE_DISCLOSURE.rows.find((r) => r.assemblyId === assemblyId);
 }
 
-/* ---------- 表決値（LocalVote） ---------- */
-
 export type LocalVoteTone = "yes" | "no" | "none" | "raw";
 
 const MAPPED_TONE = { 賛成: "yes", 反対: "no", 投票なし: "none" } as const;
 
-/** 判の色。凡例から国会の値に対応づけられた（mapped がある）行だけ色を使い、それ以外は中立（raw）。raw の記号から推定しない */
+/** 判の色。凡例から国会の値に対応づけられた（mapped がある）票だけ色を付ける。raw の記号から推定しない */
 export function localVoteTone(vote: LocalVote): LocalVoteTone {
   return vote.mapped ? MAPPED_TONE[vote.mapped] : "raw";
 }
 
-/* ---------- 賛否の対象（voteSubject / committeeReport、#204） ---------- */
-
-/**
- * `rollcalls/index.json` の `voteSubject`（表の節見出しの原文）/ `committeeReport`（委員長報告の原文）を
- * rollCallId で timeline（localVote の行）に写す。一致しない行・localVote 以外の行は触らない。
- */
+/** `rollcalls/index.json` の voteSubject（表の節見出しの原文）と committeeReport（委員長報告の原文）を localVote の行に写す */
 export function joinVoteSubjects(timeline: TimelineEntry[], index: readonly LocalRollCallSubject[] | null): TimelineEntry[] {
   if (!index || index.length === 0) return timeline;
   const byId = new Map(index.map((r) => [r.id, r]));
@@ -99,14 +90,14 @@ export function joinVoteSubjects(timeline: TimelineEntry[], index: readonly Loca
 }
 
 /**
- * 採決行の注記（#204）。鳥取の請願・陳情の ○ は「委員長報告（例：不採択）への賛成」であって
- * 請願・陳情そのものへの賛成ではないので、「賛否の対象：委員長報告（不採択）」を事実として添える。
- * - 「議案に対する賛否」（議案そのものへの賛否＝既定の読み方）は注記しない。
- * - 知らない原文は言い換えずそのまま出す（推定しない）。committeeReport だけの行も落とさない。
+ * 鳥取の請願・陳情の ○ は「委員長報告（例：不採択）への賛成」であって請願・陳情そのものへの賛成ではない。
+ * 「議案に対する賛否」は既定の読み方なので注記しない。知らない原文は言い換えずそのまま出す。
  */
 export function voteSubjectNote(e: { voteSubject?: string; committeeReport?: string }): string | null {
   const { voteSubject, committeeReport } = e;
-  if (voteSubject === "委員長報告に対する賛否") return committeeReport === undefined ? "賛否の対象：委員長報告" : `賛否の対象：委員長報告（${committeeReport}）`;
+  if (voteSubject === "委員長報告に対する賛否") {
+    return committeeReport === undefined ? "賛否の対象：委員長報告" : `賛否の対象：委員長報告（${committeeReport}）`;
+  }
   const parts = [
     voteSubject !== undefined && voteSubject !== "議案に対する賛否" ? `賛否の対象：${voteSubject}` : null,
     committeeReport !== undefined ? `委員長報告：${committeeReport}` : null,
@@ -114,8 +105,7 @@ export function voteSubjectNote(e: { voteSubject?: string; committeeReport?: str
   return parts.length > 0 ? parts.join(" ・ ") : null;
 }
 
-/* ---------- 会期一覧（assemblies/{id}/sessions.json、ビルド時にバンドル） ---------- */
-
+/** data/assemblies/{id}/sessions.json をビルド時にバンドルする */
 const sessionFiles = import.meta.glob<AssemblySession[]>("../../../../data/assemblies/*/sessions.json", { eager: true, import: "default" });
 
 /** 議会 id → 会期一覧。ファイルが無い議会は載らない */
