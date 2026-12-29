@@ -940,3 +940,5 @@ export interface LocalUnmatchedName {
    */
   reason?: "brokenGlyph" | "sourceConflict";
 }
+
+export const zzRed: number = "red";
