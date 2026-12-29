@@ -2,7 +2,7 @@
  "asOf": "2026-04-24",
  "assemblyId": "pref-29",
  "counts": {
-  "rollcalls": 213
+  "rollcalls": 638
  },
  "current": true,
  "district": "奈良市・山辺郡",
@@ -3000,6 +3000,5954 @@
     "legend": "賛成",
     "mapped": "賛成",
     "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-意見書-第2号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "医療・介護・福祉の現場を守るための意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-意見書-第3号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "北朝鮮によって拉致されているすべての日本人の速やかな救出を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-意見書-第4号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "薬価中間年改定の廃止を含む薬価制度の抜本的改正を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-意見書-第5号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "二馬力選挙を規制する公職選挙法改正を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-意見書-第6号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "地方消費者行政に対する恒久的な財源確保等を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第10号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良市場冷蔵株式会社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第11号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県食肉公社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第12号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人なら担い手・農地サポートセンターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第13号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県土地開発公社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第14号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良生駒高速鉄道株式会社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第15号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県暴力団追放県民センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第16号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県新型インフルエンザ等対策行動計画の変更の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第17号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県障害者計画に基づく手話の普及等に必要な施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第18号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "なら歯と口腔の健康づくり計画に基づく施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第19号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県公共交通基本計画に基づく施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第1号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第20号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について奈良県税条例の一部を改正する条例半島振興対策実施地域における県税の不均一課税に関する条例の一部を改正する条例地域経済牽引事業の促進のための県税の課税免除に関する条例の一部を改正する条例損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第21号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について奈良県防災会議等の組織及び運営に関する条例等の一部を改正する条例奈良県税条例等の一部を改正する条例奈良県青少年の健全育成に関する条例の一部を改正する条例奈良県移動等円滑化のために必要な特定公園施設の設置の基準に関する条例の一部を改正する条例県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第2号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県中央卸売市場事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第3号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県流域下水道事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第4号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県人権センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第5号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "一般財団法人かがやきホームの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第6号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "一般財団法人奈良県健康づくり財団の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第7号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県生活衛生営業指導センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第8号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県地域産業振興センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-報第9号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "一般財団法人奈良県ビジターズビューローの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第62号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県一般会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第63号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会議員及び奈良県知事の選挙における選挙運動の公費負担に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第64号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "職員の育児休業等に関する条例及び職員の勤務時間、休暇等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第65号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県税条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第66号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公衆に著しく迷惑をかける暴力的不良行為等の防止に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第67号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "市町村負担金の徴収について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第68号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学が徴収する料金の上限の変更の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第69号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構中期計画の変更の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第70号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "収用委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2025-06-20250702-知事提出議案-議第71号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "監査委員の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-07-02",
+   "kind": "localVote",
+   "result": "取下承認",
+   "rollCallId": "pref-29-2025-06-20250702-請願-第3号",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13377/20250702_giinbetsu_hyoketsu.pdf",
+   "title": "公道上における建設機械の運転免許に関する請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-意見書-第1号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "公立小中学校における学校給食の無償化を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-報第33号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-報第34号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について職員の育児休業等に関する条例の一部を改正する条例県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第10号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県中央卸売市場事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第11号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県公債管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第12号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県育成奨学金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第131号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第６号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第132号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度地方独立行政法人奈良県立病院機構関係経費特別会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第133号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県住民基本台帳法施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第134号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "知事及び副知事の給与及び旅費に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第135号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県幼保連携型認定こども園の学級の編制、職員、設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第136号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県立医科大学及び医療センター並びに南和地域公立病院等整備基金条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第137号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "建築基準法施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第138号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県文化芸術振興奨学金基金条例を廃止する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第139号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "市町村負担金の徴収について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第13号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度地方独立行政法人奈良県立病院機構関係経費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第141号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第７号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第142号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県証紙収入特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第143号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県中央卸売市場事業費特別会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第144号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県防災行政通信ネットワーク衛星回線等再整備事業にかかる請負契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第145号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "重要文化財等修理受託事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第146号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "道路整備事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第147号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "住宅建設事業にかかる請負契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第148号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第149号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第14号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県国民健康保険事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第150号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第151号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第152号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第153号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "関西広域連合規約の一部変更に関する協議について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第154号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "監査委員の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第155号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "公害審査会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第15号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県流域下水道事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第16号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県事務処理の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第17号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県附属機関に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第18号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県職員定数条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第19号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "職員の勤務時間、休暇等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第1号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県一般会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第20号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県部設置条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第21号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "知事等の給与の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第22号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "県職員及び県費支弁職員等の旅費に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第23号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "一般職の職員の給与に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第24号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県手数料条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第25号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第26号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県認定こども園の認定の要件に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第27号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県児童福祉施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第28号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県女性自立支援施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第29号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県一時保護施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第2号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度公立大学法人奈良県立医科大学関係経費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第30号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県救護施設、更生施設、授産施設及び宿所提供施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第31号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定通所支援の事業等の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第32号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定障害児入所施設等の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第33号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定障害福祉サービスの事業等の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第34号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定障害者支援施設の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第35号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県障害福祉サービス事業の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第36号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県障害者支援施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第37号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県軽費老人ホームの設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第38号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県養護老人ホームの設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第39号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県特別養護老人ホームの設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第3号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県営競輪事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第40号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定居宅サービス等の事業の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第41号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定介護老人福祉施設の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第42号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県指定介護予防サービス等の事業の人員、設備及び運営並びに指定介護予防サービス等に係る介護予防のための効果的な支援の方法の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第43号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県食品衛生検査所設置条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第44号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "畜舎等の建築等及び利用の特例に関する法律施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第45号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "大和川流域における総合治水の推進に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第46号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県准看護師試験委員条例を廃止する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第47号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "刑法等の一部を改正する法律の施行に伴う関係条例の整備に関する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第48号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県未来へつなぐスポーツ・文化振興基金条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第49号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "宇陀市の森林法に基づく事務を県が受託することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第4号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県自動車駐車場及び奈良県自動車乗降場費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第50号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "曽爾村の森林法に基づく事務を県が受託することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第51号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "大淀町の森林法に基づく事務を県が受託することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第52号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "上北山村の森林法に基づく事務を県が受託することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第53号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "包括外部監査契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第54号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学が徴収する料金の上限の変更の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第55号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "第３期奈良県地方創生総合戦略の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第56号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県災害応急対策（防災拠点）基本構想の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第57号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県社会的養育推進計画の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第58号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県自転車活用推進計画の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第5号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県母子父子寡婦福祉資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第6号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県農業改良資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第7号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県中小企業振興資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第8号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県証紙収入特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-知事提出議案-議第9号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県林業改善資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "継続審査",
+   "rollCallId": "pref-29-2025-02-20250325-請願-第3号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "公道上における建設機械の運転免許に関する請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-無番号1",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "令和７年度奈良県一般会計予算に対する修正案",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-議第140号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会議員の議員報酬額、費用弁償額及び期末手当の額並びにその支給条例の一部を改正する条例",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-議第156号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会個人情報保護条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-議第157号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会会議規則の一部を改正する規則",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-議第59号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会議員の議員報酬額、費用弁償額及び期末手当の額並びにその支給条例の一部を改正する条例",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-議第60号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会議員の議員報酬額、費用弁償額及び期末手当の額並びにその支給条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2025-02-20250325-議員提出議案-議第61号",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13378/20250325_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会委員会条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-報第30号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県国民保護計画の変更の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-報第31号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-報第32号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について奈良県事務処理の特例に関する条例及び奈良県附属機関に関する条例の一部を改正する条例奈良県手数料条例の一部を改正する条例奈良県国民健康保険運営協議会委員定数条例の一部を改正する条例自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第101号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第４号）",
+   "vote": {
+    "legend": "表決を棄権",
+    "raw": "退"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第102号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度地方独立行政法人奈良県立病院機構関係経費特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第103号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県国民健康保険事業費特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第104号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "ふるさと奈良県応援基金条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第105号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県事務処理の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第106号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県公告式条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第107号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "一般職の職員の給与に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第108号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県職員に対する退職手当に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第109号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県手数料条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第110号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県児童福祉施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第111号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県救護施設、更生施設、授産施設及び宿所提供施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第112号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県介護従事者確保のための外国人留学生修学支援資金貸与条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第113号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県太陽光発電施設の設置及び維持管理等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第114号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県警察手数料条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第115号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県水道用水供給事業の廃止に伴う関係条例の整備に関する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第116号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県一時保護施設の設備及び運営の基準に関する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第117号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "流域下水道維持管理費等市町村負担金の徴収について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第118号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "文化会館整備事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第119号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "なら食と農の魅力創造国際大学校実践オーベルジュ棟の指定管理者の指定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第120号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "大渕池公園の指定管理者の指定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第121号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "紀寺県営住宅ほか18団地及びそれらの共同施設並びに西小泉県営住宅ほか3団地の駐車場の指定管理者の指定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第122号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第123号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県広域水道企業団設立準備協議会の廃止に関する協議について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第124号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学中期目標の制定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第125号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "当せん金付証票の発売について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第126号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県の建築物における県産材利用促進方針の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第127号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県土砂災害対策施設整備計画の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第128号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第５号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第129号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "教育委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-12-20241216-知事提出議案-議第130号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "収用委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "継続審査",
+   "rollCallId": "pref-29-2024-12-20241216-請願-第3号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "公道上における建設機械の運転免許に関する請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-29-2024-12-20241216-請願-第4号",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "警察法第79条の規定に基づく処理に関する請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-12-16",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-29-2024-12-20241216-議員提出議案-無番号1",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13379/20241216_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第４号）に対する修正案",
+   "vote": {
+    "legend": "表決を棄権",
+    "raw": "退"
+   }
+  },
+  {
+   "date": "2024-10-23",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241023-知事提出議案-報第28号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県内部統制評価の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-23",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241023-知事提出議案-報第29号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf",
+   "title": "健全化判断比率及び資金不足比率の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-23",
+   "kind": "localVote",
+   "result": "原案認定",
+   "rollCallId": "pref-29-2024-09-20241023-知事提出議案-議第87号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県水道用水供給事業費特別会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-23",
+   "kind": "localVote",
+   "result": "原案認定",
+   "rollCallId": "pref-29-2024-09-20241023-知事提出議案-議第88号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県流域下水道事業費特別会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-23",
+   "kind": "localVote",
+   "result": "不認定",
+   "rollCallId": "pref-29-2024-09-20241023-知事提出議案-議第98号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241023_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県歳入歳出決算の認定について",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-意見書-第10号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "選挙公報及び選挙ポスターのＤＸ導入の検討を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-意見書-第11号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "自動運転移動サービス等の社会実装に向けた環境整備を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-意見書-第12号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "訪問介護事業の基本報酬引き下げを見直し、介護報酬引き上げの再改定を早急に行うことを求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-報第22号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "公立大学法人奈良県立大学の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-報第23号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-報第24号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-報第25号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構の令和５年度及び中期目標期間の業務の実績に関する評価結果の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-報第26号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-報第27号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について奈良県中小企業者等の事業の再生を支援するための中小企業者等向け融資の損失補償に係る回収納付金を受け取る権利の放棄に関する条例の一部を改正する条例県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第100号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第３号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第80号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第81号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "令和６年度奈良県中央卸売市場事業費特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第82号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県税条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第83号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県認定こども園の認定の要件に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第84号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県幼保連携型認定こども園の学級の編制、職員、設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第85号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県児童福祉施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第86号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県スタートアップ支援基金条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第89号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第90号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第91号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第92号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第93号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県広域水道企業団の設立に関する協議について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第94号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構中期計画の変更の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第95号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県こどもまんなか未来戦略の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第96号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県道路整備基本計画の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第97号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県無電柱化推進計画の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-09-20241008-知事提出議案-議第99号",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "公安委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-10-08",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-09-20241008-議員提出議案-無番号1",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13380/20241008_giinbetsu_hyoketsu.pdf",
+   "title": "議第80号令和６年度奈良県一般会計補正予算（第２号）に対する附帯決議（案）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-意見書-第4号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "防災・減災、国土強靱化対策の継続と拡充を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-意見書-第5号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "刑事再審制度の改正を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-意見書-第6号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "地域における「こども誰でも通園制度」の制度拡充等を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-意見書-第7号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "聴覚補助機器等の積極的な活用への支援を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-意見書-第8号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "加齢性難聴者の補聴器購入に対する公的補助制度の創設を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-意見書-第9号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "女性差別撤廃条約選択議定書の速やかな批准を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第10号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "一般財団法人奈良県ビジターズビューローの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第11号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良市場冷蔵株式会社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第12号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県食肉公社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第13号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人なら担い手・農地サポートセンターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第14号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県土地開発公社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第15号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良生駒高速鉄道株式会社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第16号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県暴力団追放県民センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第17号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県障害者計画に基づく手話の普及等に必要な施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第18号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "なら歯と口腔の健康づくり計画に基づく施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第19号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県公共交通基本計画に基づく施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第1号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第20号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について令和６年度奈良県一般会計補正予算（第１号）奈良県税条例等の一部を改正する条例合衆国軍隊及び合衆国軍隊の構成員等の所有する自動車に対する自動車税の賦課徴収の特例に関する条例の一部を改正する条例過疎地域における県税の課税免除に関する条例の一部を改正する条例地方活力向上地域における県税の課税免除及び不均一課税に関する条例の一部を改正する条例新型コロナウイルス検査促進事業補助金返還請求事件について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第21号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について奈良県住民基本台帳法施行条例の一部を改正する条例奈良県防災会議等の組織及び運営に関する条例等の一部を改正する条例知事等の損害賠償責任の一部免責に関する条例等の一部を改正する条例奈良県手数料条例の一部を改正する条例県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第2号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県中央卸売市場事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第37号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について令和５年度奈良県一般会計補正予算（第９号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第3号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県水道用水供給事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第4号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "令和５年度奈良県流域下水道事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第5号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県人権センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第6号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "一般財団法人かがやきホームの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第7号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "一般財団法人奈良県健康づくり財団の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第8号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県生活衛生営業指導センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-報第9号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公益財団法人奈良県地域産業振興センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "本件審査請求については、棄却すべきである。",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-諮第1号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "退職手当支給制限処分に対する審査請求について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第65号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県手数料条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第66号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "地方活力向上地域における県税の課税免除及び不均一課税に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第67号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "なら食と農の魅力創造国際大学校条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第68号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "市町村負担金の徴収について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第69号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "重要文化財等修理受託事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第70号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "道路整備事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第71号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "公共土木施設災害復旧事業にかかる委託契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第72号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "生駒警察署新庁舎整備事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第73号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "県立高等学校及び特別支援学校の教育用機器の取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第74号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "損害賠償請求事件について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第77号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "収用委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第78号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "副知事の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-06-20240703-知事提出議案-議第79号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "監査委員の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-07-03",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-29-2024-06-20240703-議員提出議案-議第76号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240703_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県議会議員の議員報酬額、費用弁償額及び期末手当の額並びにその支給条例の一部を改正する条例",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2024-06-26",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-06-20240626-知事提出議案-議第75号",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13381/20240626_giinbetsu_hyoketsu.pdf",
+   "title": "奈良県副知事定数条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-意見書-第1号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "日常生活用具給付事業であるストーマ装具の給付事業の改善についての意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-意見書-第2号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "若者のオーバードーズ（薬物の過剰摂取）防止対策の強化を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-意見書-第3号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "公立高等学校の教育環境の充実等に関する意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-報第34号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第１７９条第１項の規定による専決処分の報告について令和５年度奈良県一般会計補正予算（第６号）道路整備事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-報第35号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第１７９条第１項の規定による専決処分の報告について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-報第36号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第１８０条第１項の規定による専決処分の報告について県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第104号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第７号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第105号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県安心こども基金条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第106号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県無料低額宿泊所の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第107号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "警察署の名称、位置及び管轄区域に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第108号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県新型コロナウイルス感染症対策基金条例を廃止する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第109号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県公立学校情報機器等整備基金条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第10号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県中央卸売市場事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第110号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第８号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第111号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県中央卸売市場事業費特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第112号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県公債管理特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第113号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県国民健康保険事業費特別会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第114号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "県有施設省エネ推進事業にかかる請負契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第115号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "文化会館整備事業にかかる請負契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第116号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "公共土木施設災害復旧事業にかかる委託契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第117号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第118号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "権利の放棄について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第119号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "教育長の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第11号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県公債管理特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第122号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "副知事の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第12号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県育成奨学金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第13号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度地方独立行政法人奈良県立病院機構関係経費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第14号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県国民健康保険事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第15号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県水道用水供給事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第16号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県流域下水道事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第17号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県住民基本台帳法施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第18号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県附属機関に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第19号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "県費負担教職員定数条例及び奈良県立高等学校等職員定数条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "修正可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第1号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第20号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "職員の育児休業等に関する条例及び職員の勤務時間、休暇等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第21号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県部設置条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第22号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "知事等の給与の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第23号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県手数料条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第24号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県産業廃棄物税条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第25号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第26号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県こども・子育て支援推進会議条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第27号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県こども家庭相談センター設置条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第28号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県児童福祉施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第29号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県障害者総合支援センター条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第2号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度公立大学法人奈良県立医科大学関係経費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第30号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定通所支援の事業等の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第31号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定障害児入所施設等の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第32号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定障害福祉サービスの事業等の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第33号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定障害者支援施設の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第34号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県障害福祉サービス事業の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第35号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県障害者支援施設の設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第36号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県後期高齢者医療財政安定化基金条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第37号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県軽費老人ホームの設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第38号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県養護老人ホームの設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第39号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県特別養護老人ホームの設備及び運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第3号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県営競輪事業費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第40号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定居宅サービス等の事業の人員、設備及び運営の基準等に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第41号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定介護老人福祉施設の人員、設備及び運営の基準等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第42号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県介護老人保健施設の人員、施設及び設備並びに運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第43号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定介護予防サービス等の事業の人員、設備及び運営並びに指定介護予防サービス等に係る介護予防のための効果的な支援の方法の基準等に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第44号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県介護医療院の人員、施設及び設備並びに運営の基準に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第45号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県病院の人員の基準等及び病床の有効利用に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第46号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県屋外広告物条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第47号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "建築基準法施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第48号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県金属くず営業条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第49号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県指定介護療養型医療施設の人員、設備及び運営の基準に関する条例を廃止する等の条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第4号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県自動車駐車場及び奈良県自動車乗降場費特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第50号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県女性自立支援施設の設備及び運営の基準に関する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第51号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県土木技術職員修学資金貸与条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第52号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "御所市の森林法に基づく事務を県が受託することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第53号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "山添村の森林法に基づく事務を県が受託することについて",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第54号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "包括外部監査契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第55号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "公立大学法人奈良県立大学が徴収する料金の上限の変更の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第56号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学が徴収する料金の上限の変更の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第57号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構中期計画の認可について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第58号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "国営五条吉野土地改良事業にかかる市町村の負担について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第59号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "第４期奈良県食育推進計画の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第5号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県母子父子寡婦福祉資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第60号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "なら歯と口腔の健康づくり計画（第２期）の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第61号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "なら健康長寿基本計画（第２期）の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第62号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県アルコール健康障害対策推進計画（第２期）の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第63号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "第３期奈良県農業研究開発中期運営方針の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第6号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県農業改良資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第7号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県中小企業振興資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第8号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県証紙収入特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-知事提出議案-議第9号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県林業改善資金貸付金特別会計予算",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-29-2024-02-20240325-請願-第1号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "大規模広域防災拠点等の整備に関する請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "採択",
+   "rollCallId": "pref-29-2024-02-20240325-請願-第2号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "大規模広域防災拠点等の整備に関する請願書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-29-2024-02-20240325-議員提出議案-無番号1",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "令和６年度奈良県一般会計予算に対する修正案",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "否決(廃案)※",
+   "rollCallId": "pref-29-2024-02-20240325-議員提出議案-議第120号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県の県行政に関する基本的な計画等を議会の議決すべき事件として定める条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "否決(廃案)※",
+   "rollCallId": "pref-29-2024-02-20240325-議員提出議案-議第121号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県太陽光発電施設の設置及び維持管理等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2024-03-25",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2024-02-20240325-議員提出議案-議第64号",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf",
+   "title": "奈良県議会委員会条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-意見書-第8号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "診療報酬・介護報酬・障害福祉サービス等報酬の改定にかかる意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-報第32号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-報第33号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第100号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第５号）",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第101号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "教育委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第102号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "公安委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第103号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "収用委員会の委員の任命について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第83号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第４号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第84号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県証紙収入特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第85号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県国民健康保険事業費特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第86号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "奈良県事務処理の特例に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第87号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "奈良県附属機関に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第88号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "知事及び副知事の給与及び旅費に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第89号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "一般職の職員の給与に関する条例等の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第90号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "奈良県手数料条例及び奈良県建設業者許可等証明手数料条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第91号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "国営土地改良事業負担金徴収条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第92号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "関西広域連合規約の一部変更に関する協議について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第93号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "財産の出資について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第94号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "公立大学法人奈良県立大学定款の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第95号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構定款の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第96号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構中期目標の制定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第97号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "当せん金付証票の発売について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-知事提出議案-議第98号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "奈良県住生活ビジョン（奈良県住生活基本計画）の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-12-15",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-12-20231215-議員提出議案-議第99号",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13383/r051215giinbetsuhyoketsu.pdf",
+   "title": "奈良県議会議員の議員報酬額、費用弁償額及び期末手当の額並びにその支給条例の一部を改正する条例",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231020-意見書-第5号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "生涯を通じた国民皆歯科健診の実現を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231020-意見書-第6号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "ブラッドパッチ療法（硬膜外自家血注入療法）に対する適正な診療上の評価等を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231020-意見書-第7号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "こども医療費助成に全国一律の医療費助成制度の実現を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231020-知事提出議案-報第30号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県内部統制評価の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231020-知事提出議案-報第31号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "健全化判断比率及び資金不足比率の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案認定",
+   "rollCallId": "pref-29-2023-09-20231020-知事提出議案-議第74号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県水道用水供給事業費特別会計剰余金の処分及び決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案認定",
+   "rollCallId": "pref-29-2023-09-20231020-知事提出議案-議第75号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県流域下水道事業費特別会計決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案認定",
+   "rollCallId": "pref-29-2023-09-20231020-知事提出議案-議第81号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県歳入歳出決算の認定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-20",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231020-議員提出議案-議第82号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051020giinbetsuhyoketsu.pdf",
+   "title": "奈良県議会委員会条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第22号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "公立大学法人奈良県立大学の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第23号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第24号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第25号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "令和４年度公立大学法人奈良県立大学の業務の実績に関する評価結果の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第26号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "公立大学法人奈良県立医科大学令和４年度及び中期目標期間の終了時に見込まれる中期目標期間の業務の実績に関する評価結果の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第27号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "地方独立行政法人奈良県立病院機構令和４年度及び中期目標期間の終了時に見込まれる中期目標期間の業務の実績に関する評価結果の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第28号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について損害賠償額の決定について損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-報第29号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について奈良県児童福祉施設の設備及び運営の基準に関する条例等の一部を改正する条例県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第69号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第２号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第70号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "令和５年度地方独立行政法人奈良県立病院機構関係経費特別会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第71号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "奈良県手数料条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第72号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "興行場法施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第73号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "奈良県旅館業の業務の適正な運営の確保等に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第76号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "消防防災ヘリコプターの取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第77号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "河川改修事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第78号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "砂防事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第79号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "和解及び損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-10-06",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-09-20231006-知事提出議案-議第80号",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13384/r051006giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第３号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-意見書-第3号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "森林環境譲与税の譲与基準の見直しを求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-意見書-第4号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "特別支援学校・学級等への教員等の適切な配置を求める意見書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第10号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "一般財団法人奈良県ビジターズビューローの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第11号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良市場冷蔵株式会社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第12号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "公益財団法人奈良県食肉公社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第13号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "公益財団法人なら担い手・農地サポートセンターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第14号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県土地開発公社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第15号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良生駒高速鉄道株式会社の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第16号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "公益財団法人奈良県暴力団追放県民センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第17号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県障害者計画に基づく手話の普及等に必要な施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第18号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "なら歯と口腔の健康づくり計画に基づく施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第19号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県公共交通基本計画に基づく施策の実施状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第1号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県一般会計予算繰越計算書の報告について令和４年度奈良県一般会計予算繰越明許費繰越計算書令和４年度奈良県一般会計予算事故繰越し繰越計算書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第20号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について奈良県税条例の一部を改正する条例半島振興対策実施地域における県税の不均一課税に関する条例の一部を改正する条例地域経済牽引事業の促進のための県税の課税免除に関する条例の一部を改正する条例損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第21号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第180条第１項の規定による専決処分の報告について奈良県事務処理の特例に関する条例等の一部を改正する条例奈良県こども・子育て支援推進会議条例等の一部を改正する条例奈良県旅館業の業務の適正な運営の確保等に関する条例等の一部を改正する条例県営住宅家賃の滞納者等に対する住宅明渡等請求申立てに関する訴訟事件について自動車事故にかかる損害賠償額の決定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第2号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県中央卸売市場事業費特別会計予算繰越計算書の報告について令和４年度奈良県中央卸売市場事業費特別会計予算繰越明許費繰越計算書令和４年度奈良県中央卸売市場事業費特別会計予算事故繰越し繰越計算書",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案承認",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第36号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "地方自治法第179条第１項の規定による専決処分の報告について令和４年度奈良県一般会計補正予算（第９号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第3号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県水道用水供給事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第4号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "令和４年度奈良県流域下水道事業費特別会計予算繰越計算書の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第5号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "公益財団法人奈良県人権センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第6号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "公益財団法人奈良県生活衛生営業指導センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第7号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "一般財団法人かがやきホームの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第8号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "一般財団法人奈良県健康づくり財団の経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "報告受理",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-報第9号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "公益財団法人奈良県地域産業振興センターの経営状況の報告について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第54号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "令和５年度奈良県一般会計補正予算（第１号）",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第55号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "職員の特殊勤務手当に関する条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第56号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県税条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第57号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "畜舎等の建築等及び利用の特例に関する法律施行条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第58号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県警察手数料条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第59号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県高齢者、障害者等の移動等の円滑化の促進に係る信号機等に関する基準を定める条例の一部を改正する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第60号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "知事の退職手当の特例に関する条例",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第61号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "市町村負担金の徴収について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第62号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "重要文化財等修理受託事業にかかる請負契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第63号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "道路整備事業にかかる請負契約の変更について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第64号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "生駒警察署新庁舎整備事業にかかる請負契約の締結について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案可決",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第65号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "県立高等学校及び特別支援学校の教育用機器の取得について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第67号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "人事委員会の委員の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "原案同意",
+   "rollCallId": "pref-29-2023-06-20230704-知事提出議案-議第68号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "副知事の選任について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2023-07-04",
+   "kind": "localVote",
+   "result": "否決",
+   "rollCallId": "pref-29-2023-06-20230704-議員提出議案-議第66号",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.nara.lg.jp/documents/13385/r050704giinbetsuhyoketsu.pdf",
+   "title": "奈良県議会議員の議員報酬額、費用弁償額及び期末手当の額並びにその支給条例の一部を改正する条例",
+   "vote": {
+    "legend": "反対（起立採決において、起立しなかった議員）",
+    "mapped": "反対",
+    "raw": "×"
    }
   }
  ]
