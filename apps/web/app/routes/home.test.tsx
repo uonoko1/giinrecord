@@ -111,6 +111,11 @@ describe("Home", () => {
     expect(section.textContent).not.toContain("一番古い案件");
   });
 
+  it("採決がまだ無い国会が始まった日は、採決の在る最新の国会の一覧へリンクする（#1643）", () => {
+    renderHome({ ...dataset, meta: { ...dataset.meta!, sessions: [...dataset.meta!.sessions, 222] } });
+    expect(screen.getByRole("link", { name: /国会の採決 \d+件すべて/ })).toHaveAttribute("href", "/rollcalls/221");
+  });
+
   it("採決が無ければ「最近の本会議採決」を出さない", () => {
     renderHome({ ...dataset, rollcalls: [] });
     expect(screen.queryByRole("region", { name: "最近の本会議採決" })).not.toBeInTheDocument();
