@@ -11,6 +11,7 @@ import {
   membersHeading,
   membersQueryString,
   membersScopeFromQuery,
+  otherFieldMatches,
 } from "./member-search";
 import { members } from "../test-fixtures/members-index";
 
@@ -112,6 +113,63 @@ describe("filterMembers", () => {
 
   it("一致なしは空配列", () => {
     expect(filterMembers(members, { query: "存在しない" })).toEqual([]);
+  });
+});
+
+describe("filterMembers の字体", () => {
+  const named = (name: string) => ({ ...members[0], name, kana: "" });
+
+  it.each([
+    ["桜井", "櫻井 充"],
+    ["櫻井", "桜井 充"],
+    ["高橋", "髙橋 豪"],
+    ["渡邊", "渡辺 猛之"],
+    ["渡邉", "渡辺 猛之"],
+    ["斎藤", "齋藤 健"],
+    ["吉村", "𠮷村 哲彦"],
+    ["岡崎", "岡﨑 哲也"],
+  ])("「%s」で「%s」を拾う", (query, name) => {
+    expect(filterMembers([named(name)], { query }).map((m) => m.name)).toEqual([name]);
+  });
+
+  it("別の字は寄せない（斉藤と斎藤、伊東と伊藤）", () => {
+    expect(filterMembers([named("斉藤 鉄夫"), named("伊東 良孝")], { query: "斎藤" })).toEqual([]);
+    expect(filterMembers([named("伊東 良孝")], { query: "伊藤" })).toEqual([]);
+  });
+
+  it("名簿の異体字セレクタ（目に見えない）は照合に影響しない", () => {
+    expect(filterMembers([named("櫛\u{E0101}引 ユキ子")], { query: "櫛引" })).toHaveLength(1);
+  });
+});
+
+describe("otherFieldMatches", () => {
+  const names = new Map([
+    ["diet-sangiin", "参議院"],
+    ["pref-24", "三重県議会"],
+  ]);
+  const mie = { ...members[0], id: "p_24", assemblyId: "pref-24" as const, group: "自由民主党", district: "津市" };
+  const list = [{ ...members[0], district: "三重", group: "自民党県議団" }, { ...members[1], district: "三重1", group: "立憲" }, mie];
+  const labels = (query: string) => otherFieldMatches(list, query, names).map((m) => `${m.field} ${m.term} ${m.count}`);
+
+  it("議会名・選挙区名・会派名ごとに、含む語と人数を返す。0 名の欄は返さない", () => {
+    expect(labels("三重")).toEqual(["assembly 三重 1", "district 三重 2"]);
+    expect(labels("立憲")).toEqual(["group 立憲 1"]);
+    expect(labels("存在しない")).toEqual([]);
+  });
+
+  it("「三重県」「東京1区」のように名簿の選挙区名に付かない末尾は、外した語でも照合する", () => {
+    expect(labels("三重県")).toEqual(["assembly 三重県 1", "district 三重 2"]);
+    expect(labels("三重1区")).toEqual(["district 三重1 1"]);
+    expect(otherFieldMatches([{ ...members[0], district: "京都" }], "京都", names).map((m) => m.term)).toEqual(["京都"]);
+  });
+
+  it("党の略称は、会派名に使われる語でも照合し、どの語で探したかを分けて返す", () => {
+    expect(labels("自民")).toEqual(["group 自民 1", "group 自由民主 1"]);
+    expect(otherFieldMatches([{ ...members[0], group: "立憲民主・無所属" }], "立憲民主党", names).map((m) => m.term)).toEqual(["立憲民主"]);
+  });
+
+  it("1 文字では返さない（氏名の打ちはじめに毎回出さない）", () => {
+    expect(labels("三")).toEqual([]);
   });
 });
 

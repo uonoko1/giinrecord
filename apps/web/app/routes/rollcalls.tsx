@@ -7,6 +7,7 @@ import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
+import { matchesTitle, TitleSearch } from "../components/TitleSearch";
 import { useState } from "react";
 
 /* ---------- data (build time only; ssr:false + prerender) ----------
@@ -77,8 +78,10 @@ export function RollCallsPage({
   // 回次で絞っている間は折りたたまない——最大の回次でも 120 件で、絞った上でさらに
   // ボタンを押させるのは煩わしい（#340 の議員一覧と同じ考え方）。
   const [expanded, setExpanded] = useState(false);
-  const folded = session === undefined && !expanded && all.length > ROLLCALLS_FOLD;
-  const rows = folded ? all.slice(0, ROLLCALLS_FOLD) : all;
+  const [query, setQuery] = useState("");
+  const hits = all.filter((r) => matchesTitle(r.title, query));
+  const folded = session === undefined && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
+  const rows = folded ? all.slice(0, ROLLCALLS_FOLD) : hits;
 
   return (
     <>
@@ -112,7 +115,19 @@ export function RollCallsPage({
           <span className="rollcalls-count num">{all.length}件</span>
         </div>
 
-        {rows.length === 0 ? (
+        {all.length > 0 && (
+          <TitleSearch
+            label="案件名"
+            placeholder="例：予算"
+            scope={session === undefined ? "参議院本会議の記名投票" : `第${session}回国会の採決`}
+            query={query}
+            onQuery={setQuery}
+            shown={hits.length}
+            total={all.length}
+          />
+        )}
+
+        {all.length === 0 ? (
           <p className="rollcall-empty">採決はありません。</p>
         ) : (
           <ul className="rollcalls-list">
