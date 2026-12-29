@@ -48,3 +48,9 @@ export function billReferralViolations(rel: string, indexRel: string, b: Bill, s
   }
   return v;
 }
+
+/** 許可リストに無く、委員会名として出せなかった付託先（議案 id・欄・原文）。運営側が名前を数えて足すための一覧。 */
+export function unknownReferrals(b: Bill): string[] {
+  return Object.entries(b.referral ?? {}).flatMap(([field, e]: [string, BillReferralEntry]) =>
+    e.unknownText === undefined ? [] : [`${b.id} ${field} ${JSON.stringify(e.unknownText)}`]);
+}

@@ -13,7 +13,8 @@
   5. Job summary            結果 / データ PR 番号 / 変更ファイル数 / unmatched・unmatched-bills 件数 / ログの警告行
   6. マージ待ち → Deploy    最大 15 分 PR の state を 20 秒ごとに見る。MERGED で `gh workflow run deploy-data.yml --ref main`（staging + production の両方、#939）
   7. 会期一覧と照合         召集から 7 日たっても data/ に無い国会が在れば赤（`session-check-cli.ts`。公開のあとなので、データは止めない。#1643）
-  8. failure()              「ETL 日次実行が失敗した（etl.yml）」という Issue を作る（同タイトルの open Issue があればコメントだけ）
+  8. 付託先の確認           許可リストに無い委員会名（`unknownText`）が 1 件でも在れば、議案 id と原文を出して赤（`bill-referral-check-cli.ts`。7 が赤でも走る）
+  9. failure()              「ETL 日次実行が失敗した（etl.yml）」という Issue を作る（同タイトルの open Issue があればコメントだけ）
 ```
 
 - `.cache/` のうち回次一覧 `vote_ind.htm`・議員名簿・議案ページ（参院 meisai・衆院 kaiji/keika）・会議録 API は ETL 側が `noCache` で毎回取得する。衆院 議案情報は Shift_JIS で、回次あたり一覧 1 ページ＋経過ページ約 160 枚（1 秒間隔で約 3 分。#231 以前は 0.5 秒で約 1.5 分）。質問主意書（#106）も毎回取得する: 衆院 `itdb_shitsumon.nsf/html/shitsumon/kaiji{回次}_l.htm`（Shift_JIS）→ 経過ページ、参院 `joho1/kousei/syuisyo/{回次}/syuisyo.htm` → 詳細ページ。提出日・答弁書受領日は一覧に無く詳細ページにしかないので1件1ページ（第217回は衆 352＋参 247 枚、5 回次合計で約 1,100 枚 ≒ 20 分。#231 以前は約 10 分）。キャッシュが効くのは各採決の投票結果ページ（不変）だけ。
