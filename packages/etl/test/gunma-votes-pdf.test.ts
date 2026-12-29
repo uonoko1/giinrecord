@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readGlyphPages } from "../src/sources/local/kochi/glyphs.ts";
-import { parseVotePdf, readTable, type VotePdf } from "../src/sources/local/gunma/votes-pdf.ts";
+import { parseVotePdf, readRows, readTable, type VotePdf } from "../src/sources/local/gunma/votes-pdf.ts";
 
 /** 期待値は、PDF を画像にして議員名の列と記号の列を目で見て書いた（2026-12-29） */
 const FILES = ["600751", "621385", "631299", "657012", "680222", "684501", "718706", "722330"] as const;
@@ -51,6 +51,21 @@ test("群馬: 見出しの無い続きのページは、前のページの議員
   assert.equal(second.length, 12);
   assert.deepEqual([second[0].number, second[0].title, second[0].result, second[0].counts], ["178", "群馬県公立学校職員の給与に関する条例等の一部を改正する条例", "可決", { voting: "44", yes: "42", no: "2" }]);
   assert.equal(notYes(pdf, "178"), "井下泰伸=議 酒井宏明=× 大沢綾子=× 相沢崇文=－");
+});
+
+test("群馬: ページの下端で終わり、下の横線が無い行も落とさない", async () => {
+  const bytes = readFileSync(new URL("./fixtures/gunma/657002.pdf", import.meta.url));
+  const { rows } = await parseVotePdf(bytes);
+  assert.deepEqual(rows.map((r) => r.number), [...Array.from({ length: 64 }, (_, i) => String(i + 1)), "103"]);
+  const last = rows.filter((r) => r.page === 2).at(-1)!;
+  assert.deepEqual([last.number, last.title, last.result, last.counts], ["44", "ぐんまこどもビジョン2025の策定について", "可決", { voting: "45", yes: "45", no: "0" }]);
+});
+
+test("群馬: 表の行に入らない ○ × が残るなら止める", async () => {
+  const [page] = await readGlyphPages(readFileSync(new URL("./fixtures/gunma/684501.pdf", import.meta.url)));
+  const table = readTable(page, undefined, "page 1");
+  assert.ok(readRows(page, table, 1).length > 0);
+  assert.throws(() => readRows(page, { ...table, rowYs: table.rowYs.slice(0, -1) }, 1), /表の行に入らない記号/);
 });
 
 test("群馬: 続きのページの列か議員が前のページと違えば、氏名を当てずに止める", async () => {

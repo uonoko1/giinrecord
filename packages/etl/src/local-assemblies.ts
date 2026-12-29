@@ -319,7 +319,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * 我々の一次資料（表決 PDF と名簿）からは区別できない**（`sessionRosterCoverage` の docblock）。
  *
  * **引いているのは「今まで実際に起きた幅の外」という線だけである。**
- * **実測 2026-12-29（本番 `data/` の 16 議会 / 195 会期 / 8,219 採決 / 361,142 票）:**
+ * **実測 2026-12-29（本番 `data/` の 16 議会 / 195 会期 / 8,220 採決 / 361,189 票）:**
  *
  * | `seatsChanged` | 会期 |
  * |---:|---:|

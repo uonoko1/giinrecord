@@ -85,7 +85,9 @@ interface Table {
 export function readTable({ items, vlines, hlines }: PageGeometry, previous: Table | undefined, label: string): Table {
   const xs = cluster(vlines.map((l) => l.x));
   const seatX = (xs[xs.length - 2] + xs[xs.length - 1]) / 2;
-  const ys = cluster(hlines.filter((l) => l.x0 <= seatX && l.x1 >= seatX).map((l) => l.y)).reverse();
+  // 行がページの下端で終わるとき、その下の横線が無い本がある（657002.pdf の 2 ページ目）。右端の縦線の下端も境界に数える
+  const bottom = Math.min(...vlines.filter((l) => Math.abs(l.x - xs[xs.length - 1]) <= EPS).map((l) => l.y0));
+  const ys = cluster([bottom, ...hlines.filter((l) => l.x0 <= seatX && l.x1 >= seatX).map((l) => l.y)]).reverse();
   const [top, groupBottom, bodyTop] = ys;
   const headers = bodyTop === undefined ? [] : HEADERS.map((_, c) => joinText(inBox(items, xs[c], xs[c + 1], bodyTop, top)));
   if (headers.join("｜") === HEADERS.join("｜")) {
@@ -116,8 +118,10 @@ function readMembers({ items, vlines }: PageGeometry, xs: readonly number[], [to
   });
 }
 
-function readRows({ items, vlines }: PageGeometry, { xs, rowYs }: Table, page: number): VotePdfRow[] {
+export function readRows({ items, vlines }: PageGeometry, { xs, rowYs }: Table, page: number): VotePdfRow[] {
   const seats = xs.slice(HEADERS.length);
+  const outside = inBox(items, seats[0], seats[seats.length - 1], -Infinity, rowYs[rowYs.length - 1]).filter((t) => /[○×]/.test(t.str));
+  if (outside.length > 0) throw new Error(`page ${page}: 表の行に入らない記号が ${outside.length} 個ある`);
   return rowYs.slice(1).flatMap((y0, r) => {
     const y1 = rowYs[r];
     const middle = (y0 + y1) / 2;

@@ -8,17 +8,17 @@ import { DATA, measuredRollCalls, measuredUnmatched, publishedMembers, published
 const PREF = "pref-10";
 const DIR = join(DATA, "assemblies", "pref-10");
 
-test("群馬: 10 会期・717 採決・33,990 票。説明の無い横棒には意味を付けない", () => {
+test("群馬: 10 会期・718 採決・34,037 票。説明の無い横棒には意味を付けない", () => {
   assert.ok(existsSync(join(DIR, "meta.json")), "data/ が在る");
   const rcs = measuredRollCalls(PREF);
-  assert.equal(rcs.length, 717);
+  assert.equal(rcs.length, 718);
   assert.equal(new Set(rcs.map((r) => r.sessionId)).size, 10);
   const seen: Record<string, number> = {};
   for (const { value } of rcs.flatMap((r) => r.votes)) {
     const key = [value.raw, value.legend, value.mapped ?? "意味なし"].join(" ");
     seen[key] = (seen[key] ?? 0) + 1;
   }
-  assert.deepEqual(seen, { "○ 賛成 賛成": 32_638, "× 反対 反対": 320, "議 議長 投票なし": 717, "- 抽出不能 意味なし": 106, "－ 抽出不能 意味なし": 209 });
+  assert.deepEqual(seen, { "○ 賛成 賛成": 32_683, "× 反対 反対": 320, "議 議長 投票なし": 718, "- 抽出不能 意味なし": 107, "－ 抽出不能 意味なし": 209 });
   assert.ok(rcs.every((r) => r.date >= "2023-04-30"), "いまの任期の採決だけ");
 });
 

@@ -70,7 +70,7 @@ const metaOf = async (p: string): Promise<LocalAssemblyMeta> =>
  * **答えは 0 件である。** **「数えていない」と区別するため、母数と分布をそのまま固定する**（#757）。
  *
  * **実測 2026-12-29**（`data/` を直に読んだ）:
- * **16 議会 / 195 会期 / 8,219 採決 / 361,142 票**（#901 で 11 議会を広げ終え、#782 で山梨、#774 で沖縄、#780 で大分、#781 で熊本、#769 で群馬が入った）。
+ * **16 議会 / 195 会期 / 8,220 採決 / 361,189 票**（#901 で 11 議会を広げ終え、#782 で山梨、#774 で沖縄、#780 で大分、#781 で熊本、#769 で群馬が入った）。
  *
  * | `seatsChanged` | 会期 |
  * |---:|---:|
@@ -114,8 +114,8 @@ test("#951 本番 data/: 16 議会 195 会期の seatsChanged 分布（最大 5�
   }
   // **母数を 3 通りで持つ**（会期・採決・票）。**どれか 1 つが痩せても気づける**
   assert.equal(rows.length, 195, "会期の合計");
-  assert.equal(rows.reduce((s, r) => s + r.rollcalls, 0), 8_219, "採決の合計（#855 / #928 の母数と同じ）");
-  assert.equal(rows.reduce((s, r) => s + r.votes, 0), 361_142, "票の合計（#928 の母数と同じ）");
+  assert.equal(rows.reduce((s, r) => s + r.rollcalls, 0), 8_220, "採決の合計（#855 / #928 の母数と同じ）");
+  assert.equal(rows.reduce((s, r) => s + r.votes, 0), 361_189, "票の合計（#928 の母数と同じ）");
   // **分布**（**「0 件でした」では、見ていなくても同じ顔をする**）
   const hist = new Map<number, number>();
   for (const r of rows) hist.set(r.seatsChanged, (hist.get(r.seatsChanged) ?? 0) + 1);

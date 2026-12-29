@@ -138,7 +138,7 @@ test("#928 本番 data/: 16 議会の rosterAsOf と採決日の窓（9 議会�
     "pref-36": { daysAfter: -9, daysBefore: 296, votesAfter: 0, rollcalls: 153 },
     "pref-39": { daysAfter: -20, daysBefore: 398, votesAfter: 0, rollcalls: 221 },
     "pref-41": { daysAfter: 456, daysBefore: 691, votesAfter: 129, rollcalls: 366 },
-    "pref-10": { daysAfter: -12, daysBefore: 1190, votesAfter: 0, rollcalls: 717 },
+    "pref-10": { daysAfter: -12, daysBefore: 1190, votesAfter: 0, rollcalls: 718 },
     "pref-43": { daysAfter: -9, daysBefore: 1325, votesAfter: 0, rollcalls: 1079 },
     "pref-44": { daysAfter: 248, daysBefore: 1054, votesAfter: 81, rollcalls: 532 },
     // **沖縄（#774）**: 名簿は 2026-03-26 のもの。前後どちらにも採決があるが、余裕は 1,461 − 624 = 837 日
@@ -146,7 +146,7 @@ test("#928 本番 data/: 16 議会の rosterAsOf と採決日の窓（9 議会�
   });
   // **母数の検算**（#757）: **採決の本数の合計が、#855 が数えている 1,369 本と一致する。**
   // **これが無いと、痩せたディレクトリを見て「はみ出し 0」を言える。**
-  assert.equal(Object.values(got).reduce((s, x) => s + x.rollcalls, 0), 8_219, "16 議会の採決の合計（#855 の母数と同じ）");
+  assert.equal(Object.values(got).reduce((s, x) => s + x.rollcalls, 0), 8_220, "16 議会の採決の合計（#855 の母数と同じ）");
   // **後ろにはみ出している議会は 7 → 6**（**#901 の宮城で名簿の掲載日が採決より後になったため。広げたからではない**）
   assert.equal(Object.values(got).filter((x) => x.daysAfter > 0).length, 9, "rosterAsOf より後の採決を持つ議会");
   // **`rosterAsOf` が採決の範囲を「またいでいる」議会**（#928 が三重の形として挙げたもの）。

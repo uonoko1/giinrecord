@@ -19,7 +19,7 @@ type Parse = (bytes: Buffer) => Promise<{ rows: Row[] } | { sections: { rows: Ro
 const FIXTURES: Record<string, { dirs: string[]; read: number; rows: number; unreadable: number }> = {
   akita: { dirs: ["akita", "akita-half-dash"], read: 10, rows: 270, unreadable: 0 },
   aomori: { dirs: ["aomori"], read: 7, rows: 243, unreadable: 0 },
-  gunma: { dirs: ["gunma"], read: 8, rows: 72, unreadable: 0 },
+  gunma: { dirs: ["gunma"], read: 9, rows: 137, unreadable: 0 },
   kochi: { dirs: ["kochi"], read: 7, rows: 327, unreadable: 0 },
   kumamoto: { dirs: ["kumamoto"], read: 4, rows: 181, unreadable: 0 },
   mie: { dirs: ["mie", "mie-horizontal-heading"], read: 27, rows: 502, unreadable: 4 },

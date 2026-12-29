@@ -272,7 +272,7 @@ test("#826 本番 data/: 母数 2,714 件のうち、記号の数と公表値が
   // （**増えた 397 件も、公表値と ○/× の数が 1 件残らず合っている**）。
   // **奈良を 2 → 4 会期にしても `checked` は 1 件も動かない**——**奈良の PDF に集計の欄が無く、
   // 125 → 180 がまるごと `noCounts` に行くため**（#865。**730 → 785**）。
-  assert.deepEqual(total, { rows: 8219, checked: 6564, noCounts: 1029, unreadableCells: 626 }, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
+  assert.deepEqual(total, { rows: 8220, checked: 6564, noCounts: 1029, unreadableCells: 627 }, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
   // **内訳の和が母数**（#757。黙って母数から外していない）
   assert.equal(total.checked + total.noCounts + total.unreadableCells, total.rows, "内訳の和 = 母数");
   // 564 件の内訳。高知の 221 件は PDF に欄があるのに出力へ載せていなかっただけなので、#1120 で `checked` に移った
