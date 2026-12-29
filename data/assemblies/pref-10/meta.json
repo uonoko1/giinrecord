@@ -1,0 +1,555 @@
+{
+ "assemblyId": "pref-10",
+ "countChecked": {
+  "checked": 402,
+  "noCounts": 0,
+  "rows": 718,
+  "unreadableCells": 316
+ },
+ "counts": {
+  "cells": 34037,
+  "members": 45,
+  "rollcalls": 718,
+  "unknownCells": 0,
+  "unmatchedNames": 7
+ },
+ "fetchedAt": "2026-12-29T11:20:30.289Z",
+ "rosterAsOf": "2026-12-23",
+ "sessionRosterCoverage": [
+  {
+   "date": "2026-12-11",
+   "rollcalls": 72,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-3",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 72,
+   "votes": 3312
+  },
+  {
+   "date": "2026-06-12",
+   "rollcalls": 21,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-2",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 21,
+   "votes": 966
+  },
+  {
+   "date": "2026-03-18",
+   "rollcalls": 97,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-1",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 97,
+   "votes": 4462
+  },
+  {
+   "date": "2025-12-12",
+   "rollcalls": 90,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-3",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 90,
+   "votes": 4140
+  },
+  {
+   "date": "2025-06-13",
+   "rollcalls": 29,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-2",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 58,
+   "votes": 1363
+  },
+  {
+   "date": "2025-03-19",
+   "rollcalls": 106,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-1",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 212,
+   "votes": 4982
+  },
+  {
+   "date": "2024-12-13",
+   "rollcalls": 91,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-3",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 273,
+   "votes": 4368
+  },
+  {
+   "date": "2024-06-17",
+   "rollcalls": 21,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-2",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 63,
+   "votes": 1008
+  },
+  {
+   "date": "2024-03-18",
+   "rollcalls": 114,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-1",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 456,
+   "votes": 5586
+  },
+  {
+   "date": "2023-12-14",
+   "rollcalls": 77,
+   "rosterAbsent": 0,
+   "rosterSeen": 45,
+   "seatsChanged": 0,
+   "sessionId": "2023-teirei-3",
+   "unmatchedNames": 5,
+   "unmatchedVotes": 385,
+   "votes": 3850
+  }
+ ],
+ "sessions": [
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/718597.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/718597.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/722330.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/722836.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/718588.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/718589.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/718590.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/718706.pdf"
+   ],
+   "rollcalls": 72,
+   "sessionId": "2026-teirei-3",
+   "sessionLabel": "令和8年第3回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/778216.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/705374.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/705374.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/705375.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/705381.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/705383.pdf"
+   ],
+   "rollcalls": 21,
+   "sessionId": "2026-teirei-2",
+   "sessionLabel": "令和8年第2回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/762793.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/694106.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/694106.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/692340.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/693553.pdf"
+   ],
+   "rollcalls": 97,
+   "sessionId": "2026-teirei-1",
+   "sessionLabel": "令和8年第1回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/748005.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/680221.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/680221.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/680222.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/684415.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/684417.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/684501.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/680217.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/680219.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/680220.pdf"
+   ],
+   "rollcalls": 90,
+   "sessionId": "2025-teirei-3",
+   "sessionLabel": "令和7年第3回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/722521.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/672584.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/672584.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/668183.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/672585.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/667084.pdf"
+   ],
+   "rollcalls": 29,
+   "sessionId": "2025-teirei-2",
+   "sessionLabel": "令和7年第2回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/703162.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/657286.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/657286.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/657288.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/657002.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/657012.pdf"
+   ],
+   "rollcalls": 106,
+   "sessionId": "2025-teirei-1",
+   "sessionLabel": "令和7年第1回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/685710.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/642709.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/642709.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/645583.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/645585.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/642713.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/642714.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/642715.pdf"
+   ],
+   "rollcalls": 91,
+   "sessionId": "2024-teirei-3",
+   "sessionLabel": "令和6年第3回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/670406.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/631190.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/631190.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/631299.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/631301.pdf"
+   ],
+   "rollcalls": 21,
+   "sessionId": "2024-teirei-2",
+   "sessionLabel": "令和6年第2回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/652545.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/621395.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/621395.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/621397.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/621385.pdf"
+   ],
+   "rollcalls": 114,
+   "sessionId": "2024-teirei-1",
+   "sessionLabel": "令和6年第1回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/628583.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.gunma.jp/uploaded/attachment/611729.pdf",
+   "pdfUrls": [
+    "https://www.pref.gunma.jp/uploaded/attachment/611729.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/608686.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/608687.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/611730.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/608683.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/608684.pdf",
+    "https://www.pref.gunma.jp/uploaded/attachment/608685.pdf"
+   ],
+   "rollcalls": 77,
+   "sessionId": "2023-teirei-3",
+   "sessionLabel": "令和5年第3回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/site/gikai/617272.html",
+   "unknownCells": 0
+  }
+ ],
+ "sources": [
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 議員一覧（選挙区別）",
+   "url": "https://www.pref.gunma.jp/site/gikai/25704.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 提出議案・賛否の状況",
+   "url": "https://www.pref.gunma.jp/site/gikai/list27.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（議員・委員会提出議案、2026-10-08 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/718597.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（議員・委員会提出議案、2026-12-11 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/722330.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（知事提出議案、2026-12-11 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/722836.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（知事提出議案、2026-09-18 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/718588.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（知事提出議案、2026-09-28 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/718589.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（知事提出議案、2026-10-08 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/718590.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第3回定例会 議決結果（知事提出議案、2026-10-27 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/718706.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第2回定例会 議決結果（議員・委員会提出議案、2026-05-21 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/705374.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第2回定例会 議決結果（議員・委員会提出議案、2026-06-12 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/705375.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第2回定例会 議決結果（知事提出議案、2026-05-21 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/705381.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第2回定例会 議決結果（知事提出議案、2026-06-12 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/705383.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第1回定例会 議決結果（議員・委員会提出議案、2026-03-18 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/694106.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第1回定例会 議決結果（知事提出議案、2026-03-06 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/692340.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和8年第1回定例会 議決結果（知事提出議案、2026-03-18 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/693553.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（議員・委員会提出議案、2025-09-18 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/680221.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（議員・委員会提出議案、2025-10-09 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/680222.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（議員・委員会提出議案、2025-12-12 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/684415.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（知事提出議案、2025-11-28 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/684417.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（知事提出議案、2025-12-12 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/684501.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（知事提出議案、2025-09-29 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/680217.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（知事提出議案、2025-10-09 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/680219.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第3回定例会 議決結果（知事提出議案、2025-10-28 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/680220.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第2回定例会 議決結果（知事提出議案、2025-05-22 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/672584.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第2回定例会 議決結果（知事提出議案、2025-06-13 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/668183.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第2回定例会 議決結果（議員・委員会提出議案、2025-05-22 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/672585.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第2回定例会 議決結果（議員・委員会提出議案、2025-06-13 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/667084.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第1回定例会 議決結果（知事提出議案、2025-02-17 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/657286.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第1回定例会 議決結果（知事提出議案、2025-03-07 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/657288.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第1回定例会 議決結果（知事提出議案、2025-03-19 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/657002.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和7年第1回定例会 議決結果（委員会提出議案、2025-03-19 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/657012.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第3回定例会 議決結果（委員会提出議案、2024-10-10 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/642709.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第3回定例会 議決結果（委員会提出議案、2024-12-13 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/645583.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第3回定例会 議決結果（知事提出議案、2024-12-13 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/645585.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第3回定例会 議決結果（知事提出議案、2024-09-30 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/642713.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第3回定例会 議決結果（知事提出議案、2024-10-10 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/642714.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第3回定例会 議決結果（知事提出議案、2024-10-30 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/642715.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第2回定例会 議決結果（委員会提出議案、2024-05-24 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/631190.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第2回定例会 議決結果（知事提出議案、2024-05-24 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/631299.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第2回定例会 議決結果（知事提出議案、2024-06-17 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/631301.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第1回定例会 議決結果（知事提出議案、2024-03-06 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/621395.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第1回定例会 議決結果（知事提出議案、2024-03-18 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/621397.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和6年第1回定例会 議決結果（委員会提出議案、2024-03-18 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/621385.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（知事提出議案、2023-12-14 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/611729.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（委員会提出議案、2023-09-20 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/608686.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（委員会提出議案、2023-10-11 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/608687.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（委員会提出議案、2023-12-14 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/611730.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（知事提出議案、2023-09-20 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/608683.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（知事提出議案、2023-10-11 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/608684.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T11:20:30.289Z",
+   "name": "群馬県議会 令和5年第3回定例会 議決結果（知事提出議案、2023-10-31 議決分）",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/608685.pdf"
+  }
+ ],
+ "unreadableSources": [
+  {
+   "reason": "議決日が PDF に書かれていない",
+   "sessionLabel": "令和5年第2回定例会",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/158885.pdf"
+  },
+  {
+   "reason": "議決日が PDF に書かれていない",
+   "sessionLabel": "令和5年第1回臨時会",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/600751.pdf"
+  },
+  {
+   "reason": "議決日が PDF に書かれていない",
+   "sessionLabel": "令和5年第2回定例会",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/608718.pdf"
+  }
+ ]
+}

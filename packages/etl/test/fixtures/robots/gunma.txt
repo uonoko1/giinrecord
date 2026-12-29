@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /koujisoutatsu/
+Disallow: /site/koujisoutatsu/
+
+User-agent: ndl-japan
+Disallow:
+
