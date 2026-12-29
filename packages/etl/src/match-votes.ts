@@ -10,10 +10,8 @@ export interface Unmatched {
 }
 
 /**
- * 氏名で1人に絞れたが、採決ページの会派がその議員のどの回次の名簿の会派とも一致しなかった票。
- * `data/group-mismatch.json` の1行（Issue #24。docs/DATA_CONTRACT.md）。
- * 正当な原因は名簿に現れない会派改称・移籍だが、名簿にいない旧議員が同名の現職に紐づく誤りも同じ形で現れる。
- * 観測された差異をそのまま記録するだけで、会派移動を推定するものではない。
+ * 1人に紐づいたが、採決ページの会派がその議員のどの回次の名簿の会派とも一致しなかった票。
+ * `data/group-mismatch.json` の1行（#24。docs/DATA_CONTRACT.md）。観測された差異の記録であって、会派移動の推定ではない。
  */
 export interface GroupMismatch {
   memberId: MemberId;
@@ -32,22 +30,21 @@ export interface GroupMismatch {
 const VARIANTS: Readonly<Record<string, string>> = {
   髙: "高", 﨑: "崎", 德: "徳", 濵: "浜", 邊: "辺", 邉: "辺",
 };
+const VARIANT_CHARS = new RegExp(`[${Object.keys(VARIANTS).join("")}]`, "g");
 
-/** 突合キー: 空白（全角含む）を除き、NFKC 正規化し、異体字を最小限吸収する。 */
+/** 突合キー: NFKC 正規化し、空白（全角含む）を除き、異体字を最小限吸収する。 */
 export function normalizeName(s: string): string {
-  return s.normalize("NFKC").replace(/[\s　]+/g, "").replace(/[髙﨑德濵邊邉]/g, (c) => VARIANTS[c] ?? c);
+  return s.normalize("NFKC").replace(/[\s　]+/g, "").replace(VARIANT_CHARS, (c) => VARIANTS[c] ?? c);
 }
 
 /**
- * 投票の氏名表記を Member に突合して memberId を埋める純粋関数（Issue #3, #24）。
- * 1. 正規化氏名（通称 name / 本名 legalName のどちらか）が一致する候補を集める
- * 2. 採決の時点の在職を名簿から確認できない候補を落とす（#230。`tenureVerified`）
- * 3. 残りが複数なら、採決ページの会派と「採決の回次に効いている名簿の会派」（groupAt）で絞る（同姓同名の分離）
- * 4. 1人に絞れなければ memberId は "" のまま unmatched に載せる（例外にしない）
- * 在職を確認できて候補が1人のときは会派が食い違っても採用するが、どの回次の名簿の会派とも一致しなければ groupMismatch に載せる:
- * 名簿は会期後のスナップショットで、採決後に会派が改称・移籍すると同一人物でも会派表記が食い違うため
- * （第221回: れいわ新選組 → いのちの党。第220回の名簿が「れ新」なら一致扱い）。名簿にいない旧議員が
- * 同名の現職に紐づく誤りもここに現れるので、運用者は data/group-mismatch.json を確認する。
+ * 投票の氏名表記を名簿に突合して memberId を埋める（#3, #24）。誰に紐づけるかは resolveMember が決め、
+ * 決まらなければ memberId は "" のまま unmatched に載せる（例外にしない）。
+ *
+ * 紐づいた議員の会派がどの回次の名簿とも食い違っても採用し、groupMismatch に載せる。名簿は会期後の
+ * スナップショットなので、採決後の改称・移籍で同一人物でも表記が食い違う（第221回: れいわ新選組 →
+ * いのちの党。第220回の名簿が「れ新」なら一致扱い）。名簿にいない旧議員が同名の現職に紐づく誤りも
+ * 同じ形で現れるので、運用者は data/group-mismatch.json を確認する。
  * 同じ memberId が1採決内に2回出るのはデータ異常なので例外。
  */
 export function matchVotes(
@@ -136,25 +133,18 @@ function tenureCarriedOver(member: Member, at: RecordAt): boolean {
  * 在職未確認の候補は「候補ですらない」ものとして扱う。落ちた氏名は呼び出し側が unmatched に載せる（記録は失わない）。
  */
 export function resolveMember(index: NameIndex, nameText: string, group: string | undefined, at?: RecordAt): Member | undefined {
-  const named = index.get(normalizeName(nameText)) ?? [];
-  const candidates = at === undefined ? [] : named.filter((m) => tenureVerified(m, at));
+  if (at === undefined) return undefined;
+  const candidates = (index.get(normalizeName(nameText)) ?? []).filter((m) => tenureVerified(m, at));
   if (candidates.length === 1) return candidates[0];
-  if (candidates.length === 0 || at === undefined) return undefined;
-  const voteGroup = group ?? "";
-  const byGroup = candidates.filter((m) => inGroupAt(m, voteGroup, at.session));
+  if (candidates.length === 0) return undefined;
+  const byGroup = candidates.filter((m) => inGroupAt(m, group ?? "", at.session));
   if (byGroup.length === 1) return byGroup[0];
-  // #320: ここまでで絞れないのは、会派まで同じ候補が複数あるとき。院を移った議員は、移る前の名簿の行が
-  // (b) で残るので（参院の `to` は選挙で決まる任期満了日で、途中で辞職しても消えない）、同一人物の
-  // 2 行が会派も同じまま並ぶ。(a) は「その回次の議員一覧に載っている」という**直接の記載**、
-  // (b) は「前の回次に載っていて任期が残る」という**推論**なので、(a) の行を採る。
-  //
-  // 会派で絞ったあとに置くのが要点。先に (a) で絞ると、**会派が違う別人**（(a) で立つ）が
-  // 正しい候補（(b) で立つ）を押しのける。会派は名簿に書いてある事実で、(a)/(b) の別より強い手がかり。
-  // 会派で 2 人以上に絞れたときだけ (a) を決め手にする。会派で絞れていない
-  // （`byGroup` が空 = 会派が渡ってこない経路、または会派が一致しない）ときに
-  // (a) を効かせると、**会派の違う別人**に確信を持って紐づいてしまう。
-  // 会派なしの経路（match-bills / match-committee / match-shugiin-bills / match-attendance）は
-  // 従来どおり「絞れないので紐づけない」に落とす（#230 の原則を緩めない）。
+  // #320: 会派まで同じ候補が複数残るのは、院を移った議員の 2 行。移る前の行は (b) で残る（参院の `to` は
+  // 選挙で決まる任期満了日で、途中で辞職しても消えない）。(a) は直接の記載、(b) は推論なので (a) を採る。
+  // (a) を会派より先に効かせると、(a) で立つ会派の違う別人が (b) で立つ正しい候補を押しのける。
+  // 会派は名簿の事実で (a)/(b) の別より強いので、会派で 2 人以上に絞れたときだけ (a) を決め手にする。
+  // byGroup が空（会派の渡らない match-bills / match-committee / match-shugiin-bills / match-attendance、
+  // または会派が一致しない）なら紐づけない。ここで (a) を効かせると会派の違う別人に確信を持って紐づく（#230 を緩めない）。
   if (byGroup.length < 2) return undefined;
   const direct = byGroup.filter((m) => rosterCovers(m, at));
   return direct.length === 1 ? direct[0] : undefined;
@@ -166,7 +156,11 @@ export function indexByName(members: readonly Member[]): NameIndex {
   const map = new Map<string, Member[]>();
   for (const m of members) {
     const keys = new Set([m.name, m.legalName].filter((n): n is string => !!n).map(normalizeName));
-    for (const key of keys) map.set(key, [...(map.get(key) ?? []), m]);
+    for (const key of keys) {
+      const list = map.get(key);
+      if (list) list.push(m);
+      else map.set(key, [m]);
+    }
   }
   return map;
 }
