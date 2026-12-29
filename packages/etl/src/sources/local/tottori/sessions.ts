@@ -82,18 +82,23 @@ export function parseSessionPage(html: string, baseUrl: string): string | undefi
 }
 
 const DATED_RESULT = /^\d{1,2}月\d{1,2}日/;
+/** 議決日がリンクではなく見出しにあるページ（令和5年5月臨時会「…の議決結果（5月10日議決分）」。#1273）では、リンクは「同意」だけになる */
+const DATED_PAGE = /議決結果\(\d{1,2}月\d{1,2}日議決分\)/;
+/** 賛否 PDF の凡例が挙げる議案の議決結果。陳情の文書へのリンク「不採択」「採択」は入らない */
+const BARE_RESULT = /^(可決|修正議決|同意|承認|認定|否決|継続審査|撤回承認)(\s*\(pdf|$)/;
 
 /** 議決結果ページ → 見出しと賛否 PDF の URL（文書順・重複なし）。 */
 export function parseResultsPage(html: string, baseUrl: string): { title: string; pdfUrls: string[] } {
   const root = parse(html);
   const contents = root.querySelector("#ContentPane") ?? root;
   const title = cleanText(root.querySelector("h1")?.text ?? "");
+  const datedPage = DATED_PAGE.test(cleanText(contents.text).normalize("NFKC"));
   const urls = new Set<string>();
   for (const a of contents.querySelectorAll("a")) {
     const text = cleanText(a.text).normalize("NFKC");
     const href = (a.getAttribute("href") ?? "").trim();
     if (!/\.pdf$/i.test(href)) continue;
-    if (!DATED_RESULT.test(text) && !text.startsWith("議員別の賛否の状況")) continue;
+    if (!DATED_RESULT.test(text) && !(datedPage && BARE_RESULT.test(text)) && !text.startsWith("議員別の賛否の状況")) continue;
     urls.add(resolveTottoriUrl(href, baseUrl));
   }
   return { title, pdfUrls: [...urls] };

@@ -81,7 +81,7 @@
 .member-row[data-position="議長"] .member-row-title { color: var(--muted); }
 
 /* 判 */
-.member-stamp { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 26px; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; border: 1.5px solid transparent; }
+.member-stamp { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 48px; white-space: nowrap; height: 26px; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; border: 1.5px solid transparent; } /* 鳥取の「趣旨採択」は 48px に収まらないので伸ばす（#1273） */
 .member-stamp[data-tone="yes"] { background: var(--yes-bg); color: var(--yes-fg); border-color: var(--yes-line); }
 .member-stamp[data-tone="no"] { background: var(--no-bg); color: var(--no-fg); border-color: var(--no-line); }
 .member-stamp[data-tone="none"] { background: var(--none-bg); color: var(--none-fg); border-color: var(--none-line); border-style: dashed; }
