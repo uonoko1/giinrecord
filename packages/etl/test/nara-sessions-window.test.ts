@@ -200,7 +200,7 @@ test("#901 否定的対照: `-` → `―` を共有表に足すと、滋賀の�
   assert.notEqual(shiga.legend.votes["-"], nara[wouldFold("-")], "**同じ字が議会ごとに違う意味**（字形の揺れではない）");
 });
 
-test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、本番に出ている 95 票が凡例から外れる", async () => {
+test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、本番に出ている 122 票が凡例から外れる", async () => {
   // **本番 `data/` を読み直して数える**（#865 と同じ層。**推測ではない**）
   // 数は測った範囲で固定する（記号の数は会期が増えれば増える）
   const foldFF0D = (raw: string): string => legendKey(raw).replace(/－/g, "―");
@@ -222,9 +222,10 @@ test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、�
   // （**`－` U+FF0D の票が 3 票ある。`--sessions 2` の範囲には 1 票も無かった**）。
   // **この対照が強くなっただけで、性質は変わっていない**——**共有表に `－` → `―` を足せば、
   // 今度は 95 票が凡例から引けなくなる**（92 + 鳥取の 3）。
-  assert.deepEqual(Object.fromEntries([...brokenPerAssembly].sort()), { "pref-04": 11, "pref-24": 6, "pref-31": 3, "pref-32": 81 });
-  assert.equal([...brokenPerAssembly.values()].reduce((a, b) => a + b, 0), 101, "合計（母数 " + total + " 票）");
-  // **奈良（pref-29）は 0**——**壊すのは奈良ではなく、他の 3 議会である**
+  // 山梨（pref-19、#782）の 21 票は、三重や島根と同じ「議場に不在」の `－`。
+  assert.deepEqual(Object.fromEntries([...brokenPerAssembly].sort()), { "pref-04": 11, "pref-19": 21, "pref-24": 6, "pref-31": 3, "pref-32": 81 });
+  assert.equal([...brokenPerAssembly.values()].reduce((a, b) => a + b, 0), 122, "合計（母数 " + total + " 票）");
+  // **奈良（pref-29）は 0**——**壊すのは奈良ではなく、他の 5 議会である**
   assert.equal(brokenPerAssembly.get("pref-29"), undefined);
 });
 

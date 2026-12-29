@@ -1,4 +1,4 @@
-# 11 県の `robots.txt`（`isAllowedByRobots` の検算用フィクスチャ）
+# 12 県の `robots.txt`（`isAllowedByRobots` の検算用フィクスチャ）
 
 **ネットワークを叩かずに `isAllowedByRobots` を測るために置いた**（#894）。
 
@@ -20,5 +20,6 @@
 | `tokushima.txt` | 徳島 | `www.pref.tokushima.lg.jp` | **実物を取り直した**（#875、2026-09-16。**HTTP 200・167 B・md5 `e47a08ed…`・全文 5 行で、このファイルは原本と 1 バイトも違わない**）。**`Disallow` は 4 行**（`/system`・`/kenseijoho/kenpou/koujisoutatsu`・その `/tb/` と `/sp/` 版）。**`*` は 0 件。** **`docs/ops/etl.md` の「`/system` などを Disallow」から起こした版は `Disallow` が 1 行しか無く、3 行足りなかった** |
 | `kochi.txt` | 高知 | `gikai.pref.kochi.lg.jp` | 「`Disallow: /search.html` `/reiki/` `/*.html.r` のみ」 |
 | `saga.txt` | 佐賀 | `www.pref.saga.lg.jp` | 「`*/Calendar.aspx` `*/Daily.aspx` `*/Weekly.aspx` `*/Yearly.aspx`（大小両方）のみ」＝8 行（219 B、md5 `844393c4…`） |
+| `yamanashi.txt` | 山梨 | `www.pref.yamanashi.jp` | SEO クローラ 11 種を名指しで `Disallow: /`。`User-agent: *` は無い（415 B、md5 `8b9997f0…`。原本そのまま、2026-12-29） |
 
 **ホスト名はいずれも既にリポジトリの `src/sources/local/*/site.ts` に在る公開ホストである。**
