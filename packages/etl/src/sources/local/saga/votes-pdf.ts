@@ -370,12 +370,16 @@ export function splitLeftItem(it: Item, bounds: readonly number[]): Item[] {
   return out.length > 0 ? out : [it];
 }
 
+/** 縦書きの「（可決）」の括弧は、紙面に見える所より 1 字ぶん上に置いたことになっている（令和5年11月。始めの括弧は欄の外に出る） */
+const settleBracket = (it: Item): Item => (/^[（）]$/.test(it.str) ? { ...it, y: it.y - it.h, cy: it.cy - it.h } : it);
+
 /**
  * 左側の 9 欄。議案番号が空の行（番号と件名が 1 アイテムの意見書案）は件名から番号を切り出さない。
  * `rollcalls.ts` が件名から id を作る。
  */
 export function readLeftCells(page: PageGeometry, bounds: readonly number[], y: number): Pick<VotePdfRow, "number" | "title" | "counts" | "result"> {
   const pieces = page.items
+    .map(settleBracket)
     .filter((it) => it.cx < bounds[bounds.length - 1] && Math.abs(it.cy - y) < 14)
     .flatMap((it) => splitLeftItem(it, bounds));
   const cell = (i: number): string => {

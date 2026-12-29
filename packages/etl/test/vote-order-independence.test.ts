@@ -390,7 +390,7 @@ function probeShiga(page: PageGeometry, pageNo: number): Probe {
  */
 const PROBES: { pref: string; run: (p: RotatedPageGeometry, n: number) => Probe; rows: number; cells: number }[] = [
   { pref: "aomori", run: (p) => probeAomori(p), rows: 243, cells: 11524 },
-  { pref: "saga", run: (p) => probeSaga(p), rows: 203, cells: 7432 },
+  { pref: "saga", run: (p) => probeSaga(p), rows: 234, cells: 8579 },
   { pref: "akita", run: (p) => probeAkita(p), rows: 223, cells: 9269 },
   { pref: "shiga", run: (p, n) => probeShiga(p, n), rows: 59, cells: 2467 },
 ];
