@@ -84,6 +84,28 @@ test("writeLocalAssembly + validateLocalAssemblies: 契約どおりのパスに 
   assert.deepEqual(await validateLocalAssemblies(dir), []);
 });
 
+test("#1120 validateLocalAssemblies: 桁が落ちた表決者数・出席者数は、数字として読めても違反にする", async () => {
+  const id = "pref-04-398-20251217-議案-1";
+  const nay = { ...yes, raw: "×", legend: "反対", mapped: "反対" as const };
+  const votes = Array.from({ length: 12 }, (_, i) => ({ memberId: "" as const, nameText: `議員${i}`, group: "g", value: i === 0 ? nay : yes }));
+  const violations = async (counts: LocalRollCall["counts"]) => {
+    const dir = await mkdtemp(join(tmpdir(), "local-"));
+    const rollCalls = [{ ...rollCall(id, "2025-12-17", votes), counts }];
+    await writeLocalAssembly(dir, buildLocalAssembly({ assembly: MIYAGI_ASSEMBLY, members: [], rollCalls, fetchedAt: "2026-08-24T00:00:00.000Z", rosterAsOf: "2026-04-23", sources: [], sessions: [] }));
+    return (await validateLocalAssemblies(dir)).filter((v) => v.includes("counts do not agree"));
+  };
+  assert.deepEqual(await violations({ present: 12, voting: 12, yes: 11, no: 1 }), []);
+  assert.deepEqual(await violations({ yes: 11, no: 1 }), [], "賛成・反対だけを公表する議会（島根・高知）");
+  assert.deepEqual(await violations({ present: 12, voting: 11, yes: 10, no: 0 }), [], "退席した人を表決者数に入れる行（佐賀）");
+  for (const broken of [
+    { present: 12, voting: 1, yes: 11, no: 1 },
+    { present: 1, voting: 12, yes: 11, no: 1 },
+    { present: 122, voting: 12, yes: 11, no: 1 },
+    { voting: 122, yes: 11, no: 1 },
+    { yes: 111, no: 1 },
+  ]) assert.equal((await violations(broken)).length, 1, JSON.stringify(broken));
+});
+
 test("#1273 validateLocalAssemblies: countsRaw は空でなく、counts と一緒には持てない", async () => {
   const dir = await mkdtemp(join(tmpdir(), "giinrecord-local-"));
   const id = "pref-04-398-20251217-発議案-8";
