@@ -159,6 +159,14 @@ t_real_failure_is_not_a_mirror_problem() {
   assert_not_contains "$OUT" "ミラーに届かなかった" "届かなかったとは言わない"
 }
 
+t_apt_gave_up_is_a_mirror_problem() {
+  printf '#!/usr/bin/env bash\nexit 7\n' > "$TMP/gave-up.sh"; chmod +x "$TMP/gave-up.sh"
+  run env PW_DEPS_CMD_OVERRIDE="$TMP/gave-up.sh" bash "$SCRIPT" --cache-hit true
+  assert_eq 7 "$STATUS" "apt が接続を諦めたのも 7"
+  assert_contains "$OUT" "ミラーに届かなかった" "ミラーだと言う"
+  assert_not_contains "$OUT" "ミラー障害ではない" "逆を言わない"
+}
+
 # ---- どちらのコマンドを選ぶか -----------------------------------------------------------------
 t_cache_hit_picks_install_deps() {
   # 偽のコマンドを差さず、`timeout` が引く実体を見る。`pnpm` は在るが `--filter web exec`
@@ -166,11 +174,11 @@ t_cache_hit_picks_install_deps() {
   mkdir -p "$TMP/bin"
   printf '#!/usr/bin/env bash\necho "ARGS: $*"\n' > "$TMP/bin/pnpm"
   chmod +x "$TMP/bin/pnpm"
-  run env PATH="$TMP/bin:$PATH" bash "$SCRIPT" --cache-hit true
+  run env HOME="$TMP" PW_DEPS_ARCHIVES="$TMP/archives" PATH="$TMP/bin:$PATH" bash "$SCRIPT" --cache-hit true
   assert_eq 0 "$STATUS" "cache-hit: 0"
   assert_contains "$OUT" "install-deps chromium" "cache-hit なら install-deps（ブラウザはキャッシュから）"
   assert_not_contains "$OUT" "--with-deps" "cache-hit で --with-deps は使わない"
-  run env PATH="$TMP/bin:$PATH" bash "$SCRIPT" --cache-hit false
+  run env HOME="$TMP" PW_DEPS_ARCHIVES="$TMP/archives" PATH="$TMP/bin:$PATH" bash "$SCRIPT" --cache-hit false
   assert_eq 0 "$STATUS" "cache-miss: 0"
   assert_contains "$OUT" "install --with-deps chromium" "cache-miss なら install --with-deps"
 }
@@ -219,6 +227,7 @@ test_case "#1257 1 回しか試さない（2 回目は dpkg のロックで「�
 test_case "#1257 本体の ATTEMPTS が 1（写しではなく実物の値を見る）" t_attempts_is_one_in_the_real_script
 test_case "#1257 --kill-after が予算の踏み越えを止める（TERM を無視する子でも 137 で返る）" t_kill_after_bounds_the_overrun
 test_case "#1254 時間切れでない失敗はミラーのせいにしない（受け入れ条件 4 の片側）" t_real_failure_is_not_a_mirror_problem
+test_case "上限の前に apt が接続を諦めたのも 7" t_apt_gave_up_is_a_mirror_problem
 test_case "cache-hit / cache-miss で引くコマンドが違う" t_cache_hit_picks_install_deps
 test_case "予算の出口は数だけを出す（ci.yml と表が読む）" t_budget_flags_print_one_number
 test_case "最悪（予算 × 試行）はいちばん短い job の timeout-minutes に収まる" t_worst_case_fits_inside_the_shortest_job_timeout
