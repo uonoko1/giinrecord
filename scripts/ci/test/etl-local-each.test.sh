@@ -106,11 +106,12 @@ t_hang_is_cut() {
 }
 
 t_total_limit() {
-  setup; run_each MODE_a=hang ETL_TOTAL_SEC=1
+  # 1 秒にすると、起動が秒の変わり目をまたいだときに 1 県目も流れず、たまに赤くなる
+  setup; run_each MODE_a=hang ETL_TOTAL_SEC=3
   assert_eq 1 "$RC" "どの県も成功していない"
   assert_eq "$BEFORE" "$(tree_of)" "data/ は変わらない"
   assert_eq 1 "$(wc -l < "$TMP/calls")" "時間を使い切ったら、残りの県は取りに行かない"
-  assert_contains "$(cat "$WORK/etl-failures.log")" "c (pref-03): 全体の上限 1 秒を使い切ったので流していない" "流していない県も名指しする"
+  assert_contains "$(cat "$WORK/etl-failures.log")" "c (pref-03): 全体の上限 3 秒を使い切ったので流していない" "流していない県も名指しする"
 }
 
 t_container_arguments() {
