@@ -1,0 +1,491 @@
+{
+ "assemblyId": "pref-43",
+ "counts": {
+  "no": 0,
+  "present": 46,
+  "voting": 44,
+  "yes": 44
+ },
+ "date": "2026-03-18",
+ "id": "pref-43-2026-02-20260318-知事提出議案第102号",
+ "kind": "知事提出議案",
+ "number": "第102号",
+ "page": 3,
+ "result": "同意",
+ "sessionId": "2026-02",
+ "sessionLabel": "令和8年2月定例会",
+ "sourceUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/304871.pdf",
+ "title": "監査委員の選任について",
+ "votes": [
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8039",
+   "nameText": "前川收",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8014",
+   "nameText": "岩下栄一",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8025",
+   "nameText": "藤川隆夫",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8048",
+   "nameText": "松田三郎",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8018",
+   "nameText": "吉永和世",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8012",
+   "nameText": "池田和貴",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8054",
+   "nameText": "溝口幸治",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8019",
+   "nameText": "坂田孝志",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8013",
+   "nameText": "渕上陽一",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8015",
+   "nameText": "山口裕",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8033",
+   "nameText": "内野幸喜",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8055",
+   "nameText": "髙野洋介",
+   "value": {
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8045",
+   "nameText": "髙木健次",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8030",
+   "nameText": "緒方勇二",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8052",
+   "nameText": "橋口海平",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8046",
+   "nameText": "楠本千秋",
+   "value": {
+    "legend": "除斥",
+    "mapped": "投票なし",
+    "raw": "除"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8050",
+   "nameText": "河津修司",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8056",
+   "nameText": "西山宗孝",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8053",
+   "nameText": "岩本浩治",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8017",
+   "nameText": "松村秀逸",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8022",
+   "nameText": "髙島和男",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8024",
+   "nameText": "中村亮彦",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8038",
+   "nameText": "吉田孝平",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8027",
+   "nameText": "竹﨑和虎",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8043",
+   "nameText": "池永幸生",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8028",
+   "nameText": "西村尚武",
+   "value": {
+    "legend": "欠席",
+    "mapped": "投票なし",
+    "raw": "欠"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8036",
+   "nameText": "城戸淳",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8023",
+   "nameText": "荒川知章",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8059",
+   "nameText": "坂梨剛昭",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8029",
+   "nameText": "前田敬介",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_8044",
+   "nameText": "南部隼平",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_138138",
+   "nameText": "堤泰之",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_172077",
+   "nameText": "斎藤陽子",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_172072",
+   "nameText": "立山大二朗",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_43_172060",
+   "nameText": "杉嶌ミカ",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲民主連合",
+   "memberId": "p_43_8020",
+   "nameText": "西聖一",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲民主連合",
+   "memberId": "p_43_8051",
+   "nameText": "岩田智子",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲民主連合",
+   "memberId": "p_43_172069",
+   "nameText": "幸村香代子",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_43_8047",
+   "nameText": "城下広作",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_43_8034",
+   "nameText": "前田憲秀",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_43_8058",
+   "nameText": "本田雄三",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "新社会",
+   "memberId": "p_43_172070",
+   "nameText": "岩中伸司",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "参政",
+   "memberId": "p_43_172062",
+   "nameText": "髙井千歳",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "維新",
+   "memberId": "",
+   "nameText": "星野愛斗",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "無所属",
+   "memberId": "p_43_8016",
+   "nameText": "増永慎一郎",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "無所属",
+   "memberId": "p_43_172068",
+   "nameText": "亀田英雄",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "無所属",
+   "memberId": "p_43_172081",
+   "nameText": "住永栄一郎",
+   "value": {
+    "legend": "賛成・認定・採択",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  }
+ ]
+}

@@ -96,6 +96,13 @@
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji00366725/index.html"
  },
  {
+  "id": "pref-43",
+  "kind": "prefectural",
+  "name": "熊本県議会",
+  "prefCode": "43",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
   "id": "pref-47",
   "kind": "prefectural",
   "name": "沖縄県議会",
