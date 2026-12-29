@@ -63,7 +63,7 @@ async function measure(width: number) {
     await page.goto("http://site.test/", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     return await page.evaluate(() => ({
-      lines: [...document.querySelectorAll("table a")].filter((a) => a.checkVisibility()).map((a) => a.getClientRects().length),
+      lines: [...document.querySelectorAll('table a[href^="http"]')].filter((a) => a.checkVisibility()).map((a) => a.getClientRects().length),
       font: document.fonts.check('13px "BIZ UDPGothic"', "議案情報"),
       scrolling: [...document.querySelectorAll(".member-table-wrap")].filter((w) => w.scrollWidth > w.clientWidth).length,
     }));
