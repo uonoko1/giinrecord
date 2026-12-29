@@ -150,6 +150,14 @@ export function RollCallsPage({
           onExpand={() => setExpanded(true)}
         />
 
+        <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
+          {sessions.map((s) => (
+            <Link key={s} to={`/rollcalls/${s}`}>
+              第{s}回
+            </Link>
+          ))}
+        </nav>
+
         <footer className="rollcall-source">
           <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>
           <p>評価・採点はしません。記録をそのまま並べています。</p>

@@ -69,7 +69,7 @@ export function AssemblyPage({ id, data = bundled, sessions = bundledSessions(),
             </a>
           </p>
         </header>
-        {isDietAssemblyId(assembly.id) ? <DietSections assembly={assembly} data={data} /> : <LocalSections assembly={assembly} members={members} sessions={sessions.get(assembly.id) ?? []} />}
+        {isDietAssemblyId(assembly.id) ? <DietSections assembly={assembly} members={members} data={data} /> : <LocalSections assembly={assembly} members={members} sessions={sessions.get(assembly.id) ?? []} />}
         <AssembliesLink />
       </main>
       <SiteFooter />
@@ -102,7 +102,9 @@ function AssembliesLink() {
   );
 }
 
-function DietSections({ assembly, data }: { assembly: Assembly; data: Dataset }) {
+const byKana = (members: readonly MemberSummary[]) => [...members].sort((a, b) => collator.compare(a.kana, b.kana));
+
+function DietSections({ assembly, members, data }: { assembly: Assembly; members: readonly MemberSummary[]; data: Dataset }) {
   const sangiin = assembly.id === "diet-sangiin";
   return (
     <section className="section entry" aria-label="さがす">
@@ -117,13 +119,24 @@ function DietSections({ assembly, data }: { assembly: Assembly; data: Dataset })
         </Link>
       )}
       {!sangiin && <p className="note">衆議院は本会議の個人別の投票記録を公表していません。所属会派の態度は「推定」として区別して示します。</p>}
+      {/* /members の一覧は 200 名で折りたたむので（#340）、JS 無しで全員のページへ着ける道はここだけ */}
+      <details>
+        <summary>氏名の一覧（元職を含む {members.length.toLocaleString("ja-JP")} 名）</summary>
+        <div className="links">
+          {byKana(members).map((m) => (
+            <Link key={m.id} to={`/members/${m.id}`}>
+              {m.name}
+            </Link>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
 
 function LocalSections({ assembly, members, sessions }: { assembly: Assembly; members: MemberSummary[]; sessions: readonly AssemblySession[] }) {
   const disclosure = disclosureFor(assembly.id);
-  const sorted = [...members].sort((a, b) => collator.compare(a.kana, b.kana));
+  const sorted = byKana(members);
   const rollcallCount = sessions.reduce((n, x) => n + x.rollcalls, 0);
   return (
     <>
