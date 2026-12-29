@@ -848,7 +848,7 @@
   "sessionId": "2026-11",
   "sessionLabel": "令和8年11月定例会",
   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf",
-  "title": "旧姓の通称使用の法制化を求める陳情夫婦同姓制度を維持するとともに、国民が求めている「婚姻に伴う改姓後の不便さや不利益を」完全に解消することができる「旧姓の通称使用」の法制化を速やかに実現することを求める意見書を国に対し提出すること。",
+  "title": "旧姓の通称使用の法制化を求める陳情",
   "voteSubject": "委員長報告に対する賛否"
  },
  {
@@ -872,7 +872,7 @@
   "sessionId": "2026-11",
   "sessionLabel": "令和8年11月定例会",
   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf",
-  "title": "私学助成に関する意見書の提出について私学助成に係る国庫補助制度をはじめとする様々な支援が一層拡充されるよう、鳥取県議会から政府及び国会に対し、意見書を提出すること。",
+  "title": "私学助成に関する意見書の提出について",
   "voteSubject": "委員長報告に対する賛否"
  },
  {
@@ -896,7 +896,7 @@
   "sessionId": "2026-11",
   "sessionLabel": "令和8年11月定例会",
   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1438850/R8.12.21_giketsukekka_seiganchinjo.pdf",
-  "title": "安定的な皇位継承に向けた継続的な国会議論を求める陳情皇族数確保に関する令和８年７月の皇室典範改正及びその付帯決議を踏まえ、安定的な皇位継承と、皇位継承資格及び皇族の範囲の在り方について、皇室の歴史と伝統を尊重しつつ、日本国憲法第１条、第２条及び第",
+  "title": "安定的な皇位継承に向けた継続的な国会議論を求める陳情",
   "voteSubject": "委員長報告に対する賛否"
  },
  {
@@ -14614,6 +14614,2223 @@
   "sessionLabel": "令和5年11月定例会",
   "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1338979/R5_11_sengigiketsukekka.pdf",
   "title": "令和５年度鳥取県一般会計補正予算（第５号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第10号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第10号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "損害賠償に係る和解及び損害賠償の額の決定について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第11号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第11号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立夢みなとタワー)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第12号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第12号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立県民文化会館（とりぎん文化会館))について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第13号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第13号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立童謡館)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第14号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第14号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立米子コンベンションセンター)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第15号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第15号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立倉吉未来中心)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第16号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第16号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立人権ひろば２１)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第17号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第17号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立武道館)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第18号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第18号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県営ライフル射撃場)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第19号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第19号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立倉吉体育文化会館)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第1号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第1号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "令和５年度鳥取県一般会計補正予算（第４号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第20号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第20号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立障害者体育センター)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第21号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第21号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立鳥取産業体育館及び鳥取県営鳥取屋内プール)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第22号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第22号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立むきばんだ史跡公園)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第23号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第23号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立福祉人材研修センター)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第24号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第24号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立鳥取砂丘こどもの国（チュウブ鳥取砂丘こどもの国）)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第25号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第25号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立氷ノ山自然ふれあい館)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第26号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第26号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(天神川流域下水道)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第27号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第27号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立布勢総合運動公園（ヤマタスポーツパーク))について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第28号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第28号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立大山青年の家)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第29号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第29号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立船上山少年自然の家)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第2号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第2号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "令和５年度鳥取県営電気事業会計補正予算（第１号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第30号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第30号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定(鳥取県立生涯学習センター)について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第31号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第31号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "公立大学法人公立鳥取環境大学第３期中期目標の制定について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第32号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第32号",
+  "page": 3,
+  "result": "継続審査",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "令和４年度鳥取県天神川流域下水道事業会計決算の認定について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第33号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第33号",
+  "page": 3,
+  "result": "継続審査",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "令和４年度鳥取県営企業決算の認定について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第34号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第34号",
+  "page": 3,
+  "result": "継続審査",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "令和４年度鳥取県営病院事業決算の認定について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第35号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第35号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "職員の勤務時間、休暇等に関する条例及び県費負担教職員の勤務時間、休暇等に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第36号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第36号",
+  "page": 3,
+  "result": "同意",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県公安委員会委員の任命について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第3号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第3号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "令和５年度鳥取県営病院事業会計補正予算（第２号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第4号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第4号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県特定個人情報の利用及び提供に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第5号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第5号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県旅館業法施行条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第6号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第6号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県市街化区域と一体的な地域等に係る開発許可等の基準に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第7号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第7号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県営住宅の設置及び管理に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第8号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第8号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県被災者住宅再建等支援条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-議案第9号",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第9号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "工事請負契約（県道若桜下三河線（岩屋堂工区）トンネル工事（不動院岩屋堂トンネル）（交付金改良））の締結について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-知事提案-附帯意見",
+  "kind": "知事提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "附帯意見",
+  "page": 3,
+  "result": "決定",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "（議案第１１号から第３０号まで関係）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第1号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第1号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県議会の綱紀粛正に関する決議",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第2号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第2号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "国民スポーツ大会・全国障害者スポーツ大会の開催に向けた気運醸成に係る決議",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第3号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第3号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "森林環境譲与税の譲与基準の見直しを求める意見書",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第4号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第4号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "地方財政の充実・強化を求める意見書",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第5号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第5号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "ブラッドパッチ療法（硬膜外自家血注入療法）に対する適正な診療上の評価等を求める意見書",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第6号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第6号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "私学助成の充実強化等に関する意見書",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 3,
+   "voting": 31,
+   "yes": 28
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-議員提案-議案第7号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第7号",
+  "page": 3,
+  "result": "可決",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "藤縄喜和議員に対する辞職勧告決議",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-20",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-20",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "鳥取県において頻発する個人情報漏えい事案の再発防止について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 9,
+   "voting": 32,
+   "yes": 23
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-21",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-21",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "ガソリン価格の高騰に係る意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "趣旨採択",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-22",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-22",
+  "page": 4,
+  "result": "趣旨採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "少人数学級を実現し、現在１学年３学級以下の県立高等学校の学級数を維持することについて",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 9,
+   "voting": 32,
+   "yes": 23
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-23",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-23",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "健康保険証の継続を求める陳情－「保険診療を受けられない人」を作り出す健康保険証廃止は撤回を－",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "採択",
+  "counts": {
+   "no": 0,
+   "voting": 32,
+   "yes": 32
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-24",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-24",
+  "page": 4,
+  "result": "採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "私学助成に関する意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-25",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-25",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "消費税増税に反対する意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "趣旨採択",
+  "counts": {
+   "no": 1,
+   "voting": 32,
+   "yes": 31
+  },
+  "date": "2023-10-13",
+  "id": "pref-31-2023-09-20231013-陳情-05年-26",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05年-26",
+  "page": 5,
+  "result": "趣旨採択",
+  "sessionId": "2023-09",
+  "sessionLabel": "令和5年9月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1327067/R5_9_giketsukekka.pdf",
+  "title": "地方財政の充実・強化を求める陳情",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-08-30",
+  "id": "pref-31-2023-08-rinji-20230830-知事提出-議案第1号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第1号",
+  "page": 1,
+  "result": "承認",
+  "sessionId": "2023-08-rinji",
+  "sessionLabel": "令和5年8月臨時会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1331661/R5.8giketsukekka.pdf",
+  "title": "専決処分の承認について（１）令和５年度鳥取県一般会計補正予算（第３号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-08-30",
+  "id": "pref-31-2023-08-rinji-20230830-議員提案-議案第1号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第1号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-08-rinji",
+  "sessionLabel": "令和5年8月臨時会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1331661/R5.8giketsukekka.pdf",
+  "title": "鳥取県議会議員の議員報酬、期末手当及び費用弁償に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-08-30",
+  "id": "pref-31-2023-08-rinji-20230830-議員提案-議案第2号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第2号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-08-rinji",
+  "sessionLabel": "令和5年8月臨時会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1331661/R5.8giketsukekka.pdf",
+  "title": "鳥取県政務活動費交付条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第10号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第10号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県営鳥取空港の設置及び管理に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第11号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第11号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "警察職員の特殊勤務手当に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第12号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第12号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県警察手数料条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第13号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第13号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県高齢者、障害者等の移動等の円滑化を図るための信号機等の基準を定める条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第14号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第14号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県営企業の設置等に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第15号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第15号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "工事請負契約（国道１８１号（江府道路）トンネル工事（久連トンネル）（補助改良））の締結についての議決の一部変更について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第16号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第16号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "財産を無償で貸し付けること（鳥取県西部総合事務所新棟・米子市役所糀町庁舎用地）について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第17号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第17号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "財産を無償で貸し付けること（鳥取県学生寮用地）について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第18号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第18号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "財産を無償で貸し付けること（（元）皆生温泉公園）についての議決の一部変更について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第19号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第19号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "財産を無償で貸し付けること（鳥取砂丘こどもの国キャンプ場用地及び施設）についての議決の一部変更について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第20号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第20号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "財産を無償で譲渡すること（（元）西部やまと園）について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第21号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第21号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "公の施設の指定管理者の指定（鳥取県立青谷かみじち史跡公園）について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第22号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第22号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県と米子市が共同で整備する体育館に係る事務の委託に関する規約を定める協議について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第23号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第23号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県産業未来共創条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第25号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第25号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県行政組織条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第26号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第26号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県特別医療費助成条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第27号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第27号",
+  "page": 2,
+  "result": "同意",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県監査委員の選任について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第28号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第28号",
+  "page": 2,
+  "result": "同意",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県人事委員会委員の選任について",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第2号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第2号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "令和５年度鳥取県一般会計補正予算（第２号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第3号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第3号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "令和５鳥取県天神川流域下水道事業会計補正予算（第１号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第4号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第4号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "令和５年度鳥取県営工業用水道事業会計補正予算（第１号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第5号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第5号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "令和５年度鳥取県営病院事業会計補正予算（第１号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第6号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第6号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "特定地域等の振興を促進するための県税の課税の特例に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第7号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第7号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県営社会体育施設の設置及び管理に関する条例及び鳥取県立産業体育館の設置及び管理に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第8号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第8号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県都市公園条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-知事提出-議案第9号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第9号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県盛土等に係る斜面の安全確保に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 2,
+   "voting": 33,
+   "yes": 31
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-請願-05-11",
+  "kind": "請願",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-11",
+  "page": 3,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "議会運営委員会委員の決定について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 3,
+   "voting": 33,
+   "yes": 30
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-請願-05-12",
+  "kind": "請願",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-12",
+  "page": 3,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "会運営委員会の動画公開について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "審議未了",
+  "countsRaw": "賛成者数「不採択24」、反対者数「採択・趣旨採択9」、表決者数「33」",
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-請願-05-19",
+  "kind": "請願",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-19",
+  "page": 3,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県議会議員の「統一協会」との関係の徹底調査、県民への説明、そして関係断絶と、政務活動費の是正を求める請願"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 2,
+   "voting": 33,
+   "yes": 31
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-議員提案-議案第1号",
+  "kind": "議員提案",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "議案第1号",
+  "page": 2,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "鳥取県議会委員会条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-08",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-08",
+  "page": 3,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "防衛費増額の中止と国民の生活と福祉を支える行政の構築を求める意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 1,
+   "voting": 33,
+   "yes": 32
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-09",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-09",
+  "page": 3,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "小学校付近における交通安全の確保について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 9,
+   "voting": 33,
+   "yes": 24
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-10",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-10",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "ゆたかな学びの実現・教職員定数改善をはかるための、2024年度政府予算に係る意見書採択について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 7,
+   "voting": 33,
+   "yes": 26
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-13",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-13",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "いわゆるトラベルルールに係る利用者保護について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 7,
+   "voting": 33,
+   "yes": 26
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-14",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-14",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "いわゆるトラベルルールの円滑な実施と、利用者保護に係る意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 7,
+   "voting": 33,
+   "yes": 26
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-15",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-15",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "入管法改正案の撤回を求める意見書の提出等について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 12,
+   "voting": 33,
+   "yes": 21
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-16",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-16",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "女性差別撤廃条約選択議定書のすみやかな批准を行うよう政府に求める意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "審議未了",
+  "countsRaw": "賛成者数「不採択21」、反対者数「採択・趣旨採択12」、表決者数「33」",
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-17",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-17",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "一日も早く選択的夫婦別姓の導入をするよう政府及び国会に求める意見書の提出について"
+ },
+ {
+  "assemblyId": "pref-31",
+  "committeeReport": "不採択",
+  "counts": {
+   "no": 8,
+   "voting": 33,
+   "yes": 25
+  },
+  "date": "2023-06-30",
+  "id": "pref-31-2023-06-20230630-陳情-05-18",
+  "kind": "陳情",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "05-18",
+  "page": 4,
+  "result": "不採択",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka.pdf",
+  "title": "マイナンバーカードに係る意見書の提出について",
+  "voteSubject": "委員長報告に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-14",
+  "id": "pref-31-2023-06-20230614-知事提出-第1号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "第1号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka_sengir.pdf",
+  "title": "令和５年度鳥取県一般会計補正予算（第１号）",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 0,
+   "voting": 33,
+   "yes": 33
+  },
+  "date": "2023-06-14",
+  "id": "pref-31-2023-06-20230614-知事提出-第24号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "第24号",
+  "page": 1,
+  "result": "可決",
+  "sessionId": "2023-06",
+  "sessionLabel": "令和5年6月定例会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321869/R5.6giketsukekka_sengir.pdf",
+  "title": "職員の特殊勤務手当に関する条例及び警察職員の特殊勤務手当に関する条例の一部を改正する条例",
+  "voteSubject": "議案に対する賛否"
+ },
+ {
+  "assemblyId": "pref-31",
+  "counts": {
+   "no": 2,
+   "voting": 34,
+   "yes": 32
+  },
+  "date": "2023-05-10",
+  "id": "pref-31-2023-05-rinji-20230510-知事提出-第1号",
+  "kind": "知事提出",
+  "method": {
+   "legend": "起立",
+   "raw": "起立"
+  },
+  "number": "第1号",
+  "page": 1,
+  "result": "同意",
+  "sessionId": "2023-05-rinji",
+  "sessionLabel": "令和5年5月臨時会",
+  "sourceUrl": "https://www.pref.tottori.lg.jp/secure/1321310/R5.5giketsukekka.pdf",
+  "title": "鳥取県監査委員の選任について",
   "voteSubject": "議案に対する賛否"
  }
 ]
