@@ -189,6 +189,7 @@ grep してから起票してください（**今日の 5 件はそこにあり�
 | 事故 | 防いでいるもの |
 |---|---|
 | 本番のフォントサブセットに議員名の字が無い | `apps/web/app/lib/font-subset-coverage.test.ts`（`woff2Chars` で woff2 の cmap を実際に読む。`.txt` の主張を信じない。#477/#520） |
+| 字形はあるのに、画面では空白に描かれる（「—」が 13px で消えていた） | `apps/web/app/styles/font-ink.browser.test.ts`（配信するフォントの全字を Chromium で描き、1 画素も出ない字があれば落ちる） |
 | サブセットを作る側と検査する側が同じ源を読み、源が痩せると両方黙る | `apps/web/app/lib/head-font-data-source.test.ts`（`readHeadFontDataSource` が痩せたら鳴る。自己参照の下限。#520） |
 | CSS が無いウェイトを要求して合成 face が描かれる | `apps/web/app/styles/font-weight-match.test.ts`（`FONT_FAMILIES` が持つウェイトだけを CSS が要求する。#452/#454） |
 | 生の色コードでダークテーマが壊れる | `apps/web/app/components/no-raw-colors.test.ts`（`tokens.css` の変数だけを使う） |
