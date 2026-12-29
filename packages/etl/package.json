@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "echo skip",
     "build": "echo skip",
-    "test": "node --test --import tsx test/*.test.ts"
+    "test": "node --test --import tsx ${ETL_TEST_SHARD:+--test-shard=$ETL_TEST_SHARD} test/*.test.ts"
   },
   "dependencies": {
     "@seiji-kiroku/shared": "workspace:*",

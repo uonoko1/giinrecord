@@ -56,7 +56,7 @@ DATA_BRANCH="data/refresh"
 # このうち **必須 5 件** / **必須でない 2 件（stale-base, docker-web）**。
 # **#1162 で `stale-base` job を 2 つに割ったので、いまは 1 PR につき **8 件**で
 # **必須 6 件** / **必須でない 2 件（stale-base-net-deletions, docker-web）**
-# （`check` を分けたぶん、必須はさらに 5 件増えた。一覧は下の配列。**この行の 7 件は #858 当時の実測であって、いまの値ではない**）。
+# （`check` を分けたぶん、必須はさらに 6 件増えた。一覧は下の配列。**この行の 7 件は #858 当時の実測であって、いまの値ではない**）。
 #
 # **なぜ `stale-base` が必須でない側なのか**——**これが #858 の本題である**。
 # `stale-base` の 2 つ目の step（`--net-deletions`、#836）は、#846 の担当者自身が
@@ -113,8 +113,8 @@ DATA_BRANCH="data/refresh"
 # fail-closed）。**実測**: どちらの配列にも載せずに赤くすると、`知らない検査があります` を
 # 出したうえで**必須として止まる**（`scripts/po/test/merge-when-green.test.sh` の
 # `t_1162_data_freshness_red_never_merges_even_with_flag` が、まさにその形を固定している）。
-# `check` がまとめる 5 job もここに置く: 赤なら `check` を待たずに止まる。
-REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base shell-tests lint test-etl test-web site-build)
+# `check` がまとめる 6 job もここに置く: 赤なら `check` を待たずに止まる。
+REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base shell-tests lint test-etl-1 test-etl-2 test-web site-build)
 NONREQUIRED_CHECKS=(stale-base-net-deletions docker-web)
 
 # PR_GATED_CHECKS — **「この PR で走る対象ではなかった」検査の名前**（#1180）。**第 3 の箱である。**
@@ -1381,7 +1381,7 @@ wait_for_green() {
     checks=$(fetch_checks || true)
     # fetch_checks は pending/pass/fail の3種類しか返さない（cancelled 等の失敗系は fail に含む）
     failed=$(awk -F'\t' '$1=="fail"{print $2}' <<<"$checks")
-    # `check` は 5 job が終わってから作られる。その隙間を「全部緑」と読まないよう、まだ無い `check` も待つ
+    # `check` は 6 job が終わってから作られる。その隙間を「全部緑」と読まないよう、まだ無い `check` も待つ
     pending=$(awk -F'\t' '$1=="pending"{print $2} $2=="shell-tests"{parts=1} $2=="check"{seen=1}
       END{printf "%s", (parts > seen) ? "check\n" : ""}' <<<"$checks")
     total=$(grep -c . <<<"$checks" || true)

@@ -310,11 +310,12 @@ const EXEMPT_FROM_REQUIRED: readonly string[] = [
   // REQUIRED_CHECKS も branch protection も変わらない。ここの鍵だけが変わる。
   "pr-body.yml:pr-closes",
   "ci.yml:docker-web",
-  // `check` がまとめる 5 job。`check` が全部 success を要求するので、必須に足りないのは名前だけである
+  // `check` がまとめる 6 job。`check` が全部 success を要求するので、必須に足りないのは名前だけである
   // （下の「check は分けた job の…」の検査が固定する）。
   "ci.yml:shell-tests",
   "ci.yml:lint",
-  "ci.yml:test-etl",
+  "ci.yml:test-etl-1",
+  "ci.yml:test-etl-2",
   "ci.yml:test-web",
   "ci.yml:site-build",
   "branch-protection.yml:guard",
@@ -359,7 +360,8 @@ test("数え上げそのものの検査: allJobs が全 workflow の job を拾�
     "ci.yml:check",
     "ci.yml:shell-tests",
     "ci.yml:lint",
-    "ci.yml:test-etl",
+    "ci.yml:test-etl-1",
+    "ci.yml:test-etl-2",
     "ci.yml:test-web",
     "ci.yml:site-build",
     "ci.yml:docker-web",
@@ -450,7 +452,8 @@ test("#541 許容リスト（意図的に必須外にしている job）は中�
       "ci.yml:docker-web",
       "ci.yml:shell-tests",
       "ci.yml:lint",
-      "ci.yml:test-etl",
+      "ci.yml:test-etl-1",
+      "ci.yml:test-etl-2",
       "ci.yml:test-web",
       "ci.yml:site-build",
       "ci.yml:stale-base",
@@ -923,7 +926,7 @@ test("#1180 PR_GATED_CHECKS は、必須外 allowlist のうち「PR で走ら�
     .sort();
   assert.deepEqual(
     alwaysRunsOnPR,
-    ["docker-web", "lint", "pr-closes", "shell-tests", "site-build", "stale-base", "stale-base-net-deletions", "test-etl", "test-web"],
+    ["docker-web", "lint", "pr-closes", "shell-tests", "site-build", "stale-base", "stale-base-net-deletions", "test-etl-1", "test-etl-2", "test-web"],
     "「PR で必ず走るが必須にしていない」job の顔ぶれが変わった（#1180）",
   );
 });

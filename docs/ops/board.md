@@ -318,7 +318,7 @@ scripts/po/merge-when-green.sh --no-review 'レビュアーを立てられない
 
 | | 名前 | 赤いとき |
 |---|---|---|
-| **必須** | `check` `gitleaks` `forbidden-patterns` `audit` `pr-closes` `stale-base` と、`check` がまとめる `shell-tests` `lint` `test-etl` `test-web` `site-build` | **絶対にマージしない**（`--allow-nonrequired-red` でも通らない） |
+| **必須** | `check` `gitleaks` `forbidden-patterns` `audit` `pr-closes` `stale-base` と、`check` がまとめる `shell-tests` `lint` `test-etl-1` `test-etl-2` `test-web` `site-build` | **絶対にマージしない**（`--allow-nonrequired-red` でも通らない） |
 | **必須でない 2 件** | `stale-base-net-deletions` `docker-web` | 何がどう赤いかと**その job のログの URL**を出して**既定では止まる**。`--allow-nonrequired-red` があるときだけ、読み上げてからマージする |
 | 一覧に無い名前 | （新しい job） | **必須として扱い**、「知らない検査がある」と言う |
 

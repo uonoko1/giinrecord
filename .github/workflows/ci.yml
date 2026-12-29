@@ -130,7 +130,7 @@ jobs:
           test -f scripts/ci/stale-base.sh || { echo "scripts/ci/stale-base.sh がありません（#836 の検査）"; exit 1; }
           git fetch --quiet origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" "$HEAD_SHA"
           bash scripts/ci/stale-base.sh --net-deletions "refs/remotes/origin/$BASE_REF" "$HEAD_SHA"
-  # `check` に入っていた検査を 5 つの job に分けて同時に流す。合否は最後の `check` がまとめる。
+  # `check` に入っていた検査を 6 つの job に分けて同時に流す。合否は最後の `check` がまとめる。
   # job を足したら `check` の `needs` と本数も直す（branch-protection-jobs.test.ts が落ちる）。
   shell-tests:
     runs-on: ubuntu-latest
@@ -245,6 +245,10 @@ jobs:
           fail=0
           [ "$web" -ge 95 ] || { echo "FAIL: apps/web test files dropped below floor"; fail=1; }
           [ "$etl" -ge 200 ] || { echo "FAIL: packages/etl test files dropped below floor"; fail=1; }
+          # 片方の job が消えたり番号がずれたりすると、残り半分のテストが無言で走らなくなる
+          shards=$(grep -oP '^ +env: \{ ETL_TEST_SHARD: \K\S+' .github/workflows/ci.yml | sort | xargs)
+          echo "etl shards: $shards"
+          [ "$shards" = "1/2 2/2" ] || { echo "FAIL: etl のテストを 1/2 と 2/2 の両方で流していない"; fail=1; }
           [ "$fail" = 0 ]
       # #855: `validateLocalAssemblies` / `validateDataset` は在ったのに、**コミット済みの `data/` には
       # 誰も走らせていなかった**（呼び出し元は ETL の CLI と県ごとの run テストだけで、どちらも
@@ -301,7 +305,7 @@ jobs:
           echo ".bats ファイル: $n（床 2）"
           [ "$n" -ge 2 ] || { echo "FAIL: .bats が床を割った。消したなら床も直す"; exit 1; }
           bats .claude/skills/verify/*.bats
-  test-etl:
+  test-etl-1:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -351,6 +355,31 @@ jobs:
           echo "merge-base: $(git merge-base refs/remotes/origin/main HEAD)"
       # web 以外を全部（package が増えても漏れない）。web は test-web が流す。
       - run: pnpm --filter '!web' test
+        env: { ETL_TEST_SHARD: 1/2 } # etl のテストファイルを 2 つの job で半分ずつ流す
+  test-etl-2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # 理由は test-etl-1 の同じ step に書いた。
+      - name: コミット trailer の検査に merge-base を届かせる (#1074)
+        if: github.event_name == 'pull_request'
+        run: |
+          set -uo pipefail
+          git fetch --quiet --depth=50 origin '+refs/heads/main:refs/remotes/origin/main' || echo "main の先端 fetch が失敗した（deepen で届くか見る）"
+          git fetch --quiet --deepen=50 origin || echo "deepen が失敗した（下の確認で落ちる）"
+          # **ここは落とす**（`|| true` を付けない）。取れていないなら、検査は走らない。
+          git rev-parse --verify --quiet refs/remotes/origin/main >/dev/null || {
+            echo "origin/main が取れなかった。#1074 の trailer 検査が skip になるので落とす"; exit 1; }
+          git merge-base refs/remotes/origin/main HEAD >/dev/null || {
+            echo "merge-base が取れなかった。#1074 の trailer 検査が skip になるので落とす"; exit 1; }
+          echo "merge-base: $(git merge-base refs/remotes/origin/main HEAD)"
+      - run: pnpm --filter '!web' test
+        env: { ETL_TEST_SHARD: 2/2 }
   test-web:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -408,7 +437,7 @@ jobs:
   # 必須の検査（branch protection）はこの名前だけを見る。
   # GitHub は skipped の必須検査を合格と数えるので、`always()` で必ず走らせ、success 以外は全部落とす。
   check:
-    needs: [shell-tests, lint, test-etl, test-web, site-build]
+    needs: [shell-tests, lint, test-etl-1, test-etl-2, test-web, site-build]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -419,8 +448,8 @@ jobs:
         run: |
           set -euo pipefail
           jq -r 'to_entries[] | "\(.value.result)\t\(.key)"' <<<"$NEEDS"
-          jq -e 'length == 5 and all(.[]; .result == "success")' <<<"$NEEDS" >/dev/null \
-            || { echo "FAIL: success でない job が在るか、needs が 5 本でない"; exit 1; }
+          jq -e 'length == 6 and all(.[]; .result == "success")' <<<"$NEEDS" >/dev/null \
+            || { echo "FAIL: success でない job が在るか、needs が 6 本でない"; exit 1; }
   docker-web:
     # Issue #85: the same compose file that serves production must bring up the built site locally and pass
     # the smoke test over HTTP (status, SPA fallback, security headers, Cache-Control).
