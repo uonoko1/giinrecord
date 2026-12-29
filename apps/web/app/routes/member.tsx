@@ -642,6 +642,16 @@ function DateHeading({ date }: { date: string }) {
   );
 }
 
+/** 案件名。その採決の全議員の票のページへ送る。地方の id は議会の id（`pref-31` など 2 語）で始まる（docs/DATA_CONTRACT.md）。 */
+function RollCallLink({ entry }: { entry: VoteEntry | LocalVoteEntry }) {
+  const list = entry.kind === "vote" ? `/rollcalls/${entry.session}` : `${assemblyPath(entry.rollCallId.split("-", 2).join("-"))}/rollcalls`;
+  return (
+    <a className="member-rollcall" href={`${list}/${entry.rollCallId}`}>
+      {entry.title}
+    </a>
+  );
+}
+
 /** 判・件名・事実の列・出典リンクの 1 行。kind ごとの違いは中身だけ。 */
 function RecordRow({ stamp, title, parts, estimated, position, children }: { stamp: React.ReactNode; title: React.ReactNode; parts: (string | null | undefined)[]; estimated?: boolean; position?: string; children: React.ReactNode }) {
   return (
@@ -664,7 +674,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
       return (
         <RecordRow
           stamp={<Stamp value={entry.value} />}
-          title={entry.title}
+          title={<RollCallLink entry={entry} />}
           parts={[
             entry.result,
             entry.value === "投票なし" ? "投票なし（理由は記録されない）" : null,
@@ -701,7 +711,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
     case "localVote":
       // 凡例は必ず添え、「投票なし」には丸めない。請願・陳情の ○ は委員長報告への賛成なので、賛否の対象を凡例の直後に添える
       return (
-        <RecordRow stamp={<LocalStamp vote={entry.vote} />} title={entry.title} parts={[legendText(entry.vote), voteSubjectNote(entry), entry.sessionLabel, entry.method, entry.result]}>
+        <RecordRow stamp={<LocalStamp vote={entry.vote} />} title={<RollCallLink entry={entry} />} parts={[legendText(entry.vote), voteSubjectNote(entry), entry.sessionLabel, entry.method, entry.result]}>
           <ExternalLink href={entry.sourceUrl}>表決結果</ExternalLink>
         </RecordRow>
       );
@@ -802,7 +812,7 @@ export function VoteTable({ votes }: { votes: VoteEntry[] }) {
                 <time dateTime={v.date}>{formatDate(v.date)}</time>
               </td>
               <td data-col="title">
-                {v.title}
+                <RollCallLink entry={v} />
                 <FoldLine parts={[formatDate(v.date), v.groupValue ? `会派は${v.groupValue}` : null, v.result]}>
                   <ExternalLink href={v.sourceUrl}>参院投票結果</ExternalLink>
                 </FoldLine>
@@ -857,7 +867,7 @@ export function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
                 <time dateTime={v.date}>{formatDate(v.date)}</time>
               </td>
               <td data-col="title">
-                {v.title}
+                <RollCallLink entry={v} />
                 <span className="member-note">{v.sessionLabel}</span>
                 <FoldLine parts={[formatDate(v.date), v.method, v.result]}>
                   <ExternalLink href={v.sourceUrl}>表決結果</ExternalLink>
