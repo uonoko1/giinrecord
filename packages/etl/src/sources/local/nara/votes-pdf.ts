@@ -37,7 +37,7 @@ export interface VotePdfRow {
   page: number;
   /** 種別の結合セルの原文（「知事提出議案」「議員提出議案」「決議」「意見書」） */
   kind: string;
-  /** 議案等番号の原文（NFKC。「議第56号」「報第1号」「第4号」） */
+  /** 議案等番号の原文（NFKC。「議第56号」「報第1号」「第4号」）。修正案は空、附帯決議は「－」のことがある */
   number: string;
   /** 件名の原文（空白を除いて結合。報告の行は専決処分の内訳もつながる） */
   title: string;
@@ -50,7 +50,7 @@ export interface VotePdfRow {
 export interface VotePdf {
   /** 見出しの会期の原文（「令和8年6月定例会」） */
   sessionLabel: string;
-  /** 議決日（ISO。見出しの「7月2日議決分」を会期の和暦年で読む） */
+  /** 議決日（ISO。月日は見出しの「7月2日議決分」、見出しに無ければ `decidedOn` から。年は会期の和暦年） */
   date: string;
   legend: VotePdfLegend;
   members: VotePdfMember[];
@@ -59,26 +59,42 @@ export interface VotePdf {
 }
 
 // NFKC 後に照合する（全角の括弧・数字は半角になる）
-const TITLE = /^議員別の議案等に対する表決結果\(((令和|平成)(\d+|元)年(\d{1,2})月(定例会|臨時会))\s*(\d{1,2})月(\d{1,2})日議決分\)$/;
+const TITLE = /^議員別の議案等に対する表決結果\(((令和|平成)(\d+|元)年(\d{1,2})月(定例会|臨時会))(?:\s*(\d{1,2})月(\d{1,2})日議決分)?\)$/;
 const MARKER = /^＜.+＞$/;
-const NUMBER = /^(議第|報第|第)([0-9０-９]+)号(.*)$/;
+const NUMBER = /^(議第|報第|諮第|第)([0-9０-９]+)号(.*)$/;
+/** 番号の無い議案（予算の修正案は空欄、附帯決議は横線） */
+const NO_NUMBER = /^－?$/;
+/** 太い罫線は 2.0pt 強。文字の枠（11pt 以上）とは離れている */
+const MAX_RULE_THICKNESS = 3;
 
-export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
-  const pages = await readPages(bytes);
+export interface MonthDay { month: number; day: number }
+
+/** 奈良の凡例にある横線は「―」U+2015 の 1 つだけで、セルには「－」U+FF0D と「-」U+002D でも書かれる。ほかの県では別の意味なので共有の表に足さない（#901） */
+const naraLegendKey = (raw: string): string => (raw === "－" || raw === "-" ? "―" : legendKey(raw));
+
+/** セルの記号 → その PDF の凡例の意味。凡例に無ければ undefined */
+export const legendMeaning = (raw: string, votes: Record<string, string>): string | undefined => votes[naraLegendKey(raw)];
+
+/** `decidedOn` は見出しに議決日が無い PDF（令和5年6月〜令和6年2月）のときだけ呼ばれる。 */
+export async function parseVotePdf(bytes: Buffer, decidedOn?: () => Promise<MonthDay>): Promise<VotePdf> {
+  const pages = await readPages(bytes, { maxRuleThickness: MAX_RULE_THICKNESS });
   if (pages.length === 0) throw new Error("PDF has no pages");
-  const head = parseHeader(pages[0], 1);
+  const heading = parseHeader(pages[0], 1);
+  const decided = heading.decided ?? (await decidedOn?.());
+  if (!decided) throw new Error("議決日 is neither in the heading nor given");
+  const head = { sessionLabel: heading.sessionLabel, date: decisionDate(heading, decided) };
   let legend: VotePdfLegend | undefined;
   let members: VotePdfMember[] | undefined;
   const rows: VotePdfRow[] = [];
   for (let p = 0; p < pages.length; p++) {
     const page = pages[p];
     const pageHead = parseHeader(page, p + 1);
-    if (pageHead.sessionLabel !== head.sessionLabel || pageHead.date !== head.date) throw new Error(`page ${p + 1}: heading ${pageHead.sessionLabel} ${pageHead.date} differs from page 1`);
+    if (JSON.stringify(pageHead) !== JSON.stringify(heading)) throw new Error(`page ${p + 1}: heading ${JSON.stringify(pageHead)} differs from page 1`);
     const grid = buildGrid(page, p + 1);
     const pageMembers = readMembers(page, grid, p + 1);
     if (!members) members = pageMembers;
     else if (JSON.stringify(members) !== JSON.stringify(pageMembers)) throw new Error(`page ${p + 1}: member columns differ from page 1`);
-    rows.push(...readRows(page, grid, p + 1, members.length));
+    rows.push(...readRows(page, grid, p + 1, members.length, rows.at(-1)?.kind));
     const pageLegend = parseLegend(page, grid.bottom);
     if (pageLegend) {
       if (legend) throw new Error(`page ${p + 1}: legend appears twice`);
@@ -100,7 +116,7 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
 export function checkCellsAgainstLegend(cells: readonly string[], votes: Record<string, string>, label: string): void {
   for (const c of cells) {
     if (c === UNKNOWN_CELL) continue;
-    if (!(legendKey(c) in votes)) throw new Error(`${label}: cell value "${c}" is not in the legend (${Object.keys(votes).join("")})`);
+    if (legendMeaning(c, votes) === undefined) throw new Error(`${label}: cell value "${c}" is not in the legend (${Object.keys(votes).join("")})`);
   }
 }
 
@@ -109,18 +125,32 @@ function joinText(chars: Item[]): string {
   return [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/\s+/g, "");
 }
 
-function parseHeader(page: PageGeometry, pageNo: number): { sessionLabel: string; date: string } {
+interface Heading { sessionLabel: string; year: number; month: number; decided?: MonthDay }
+
+function parseHeader(page: PageGeometry, pageNo: number): Heading {
   for (const it of page.items) {
     const m = it.str.normalize("NFKC").trim().match(TITLE);
     if (!m) continue;
-    const sessionYear = warekiYear(m[2], m[3]);
-    const sessionMonth = Number(m[4]);
-    const month = Number(m[6]);
-    // 議決月が会期の月より 6 か月以上前なら翌年（12月定例会の 1月議決）
-    const year = month < sessionMonth - 6 ? sessionYear + 1 : sessionYear;
-    return { sessionLabel: m[1], date: isoDate(year, month, Number(m[7])) };
+    const heading = { sessionLabel: m[1], year: warekiYear(m[2], m[3]), month: Number(m[4]) };
+    return m[6] === undefined ? heading : { ...heading, decided: { month: Number(m[6]), day: Number(m[7]) } };
   }
-  throw new Error(`page ${pageNo}: heading 議員別の議案等に対する表決結果（…M月D日議決分） not found`);
+  throw new Error(`page ${pageNo}: heading 議員別の議案等に対する表決結果（…） not found`);
+}
+
+/** 議決月が会期の月より 6 か月以上前なら翌年（12月定例会の 1月議決）。 */
+function decisionDate(session: { year: number; month: number }, decided: MonthDay): string {
+  return isoDate(decided.month < session.month - 6 ? session.year + 1 : session.year, decided.month, decided.day);
+}
+
+/** 種別の結合セル。低いセルでは縦書きが 2 列になり（「議員提出」「議案」）、右の列から読む。 */
+function kindText(chars: Item[]): string {
+  const columns: Item[][] = [];
+  for (const c of [...chars].sort((a, b) => b.cx - a.cx)) {
+    const column = columns.at(-1);
+    if (column && column[0].cx - c.cx < c.w / 2) column.push(c);
+    else columns.push([c]);
+  }
+  return columns.map(joinVertical).join("").replace(/\s+/g, "");
 }
 
 /** 表の下の「賛否等欄：…」の行。「「○」賛成、」の形の項目を集める。このページに無ければ undefined。 */
@@ -245,7 +275,8 @@ function readMembers(page: PageGeometry, grid: Grid, pageNo: number): VotePdfMem
   return members;
 }
 
-function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number): VotePdfRow[] {
+/** `continuedKind` は前のページの最後の種別。続きのページの先頭のセルが空なら、同じ種別の続き。 */
+function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: number, continuedKind: string | undefined): VotePdfRow[] {
   const label = `page ${pageNo}`;
   const body = page.items.filter((i) => within(i.cy, grid.bottom, grid.bodyTop));
   // 種別（結合セル）の文字列をセルごとに
@@ -254,7 +285,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const y1 = grid.kindLines[k];
     const y0 = grid.kindLines[k + 1];
     const chars = body.filter((i) => within(i.cx, grid.kindLeft, grid.kindRight) && within(i.cy, y0, y1));
-    kinds.push({ y0, y1, text: joinVertical(chars).replace(/\s+/g, "") });
+    kinds.push({ y0, y1, text: kindText(chars) || (k === 0 ? continuedKind ?? "" : "") });
   }
   const rows: VotePdfRow[] = [];
   for (let r = 0; r + 1 < grid.rowLines.length; r++) {
@@ -274,9 +305,9 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     if (numberRight === undefined) throw new Error(`${label} row ${r + 1}: 議案等番号/件名 rule not found`);
     const numberText = joinText(numberTitleItems.filter((i) => i.x < numberRight));
     const m = numberText.match(NUMBER);
-    if (!m) throw new Error(`${label} row ${r + 1}: "${numberText}" does not start with 議第/報第/第N号`);
-    const number = `${m[1]}${m[2]}号`.normalize("NFKC");
-    const title = m[3] + joinText(numberTitleItems.filter((i) => i.x >= numberRight));
+    if (!m && !NO_NUMBER.test(numberText)) throw new Error(`${label} row ${r + 1}: "${numberText}" does not start with 議第/報第/諮第/第N号`);
+    const number = m ? `${m[1]}${m[2]}号`.normalize("NFKC") : numberText;
+    const title = (m?.[3] ?? "") + joinText(numberTitleItems.filter((i) => i.x >= numberRight));
     const rowLabel = `${label} row ${r + 1} (${number})`;
     if (title === "") throw new Error(`${rowLabel}: title is empty`);
     const result = joinText(inRow.filter((i) => within(i.cx, grid.resultLeft, grid.voteCols[0])));
