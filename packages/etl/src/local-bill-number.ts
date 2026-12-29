@@ -42,6 +42,10 @@ const NUMBER_RULES: Partial<Record<AssemblyId, NumberRule>> = {
     ],
   },
   "pref-05": { shape: new RegExp(`^(${AKITA_KINDS})第${N}([-－]${N})?号$`), printed: [] },
+  "pref-10": {
+    shape: new RegExp(`^[議承]?${N}$`),
+    printed: [{ number: /^$/, where: /年度群馬県.+決算(の認定について)?$/, reason: "決算の認定は、番号と件名の欄が 1 つに結合されている" }],
+  },
   "pref-19": { shape: new RegExp(`^([議同承認諮]?第${N}号|第${N}-${N}号)$`), printed: [] },
   "pref-24": {
     shape: new RegExp(`^第${N}号$`),
