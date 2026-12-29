@@ -1,62 +1,46 @@
 /**
- * `data/` の中身のうち、見出し家族 700 で描かれる欄の字を集める（#477）。
- *
- * ビルド済み HTML を舐めるだけでは足りない。**折りたたみとタブの向こう側は HTML に入らない**。
- * 詳しい表は `head-font-data-chars.test.ts` の冒頭に書いた。
- *
- * ここは純粋関数。`data/` を読むのは `scripts/font-subset.ts`。
+ * `data/` のうち明朝 700 で描く欄の字を集める（#477）。
+ * ビルド済み HTML だけでは足りない。折りたたみとタブの向こう側は HTML に入らない
+ * （詳しい表は `head-font-data-chars.test.ts` の冒頭）。
  */
 
-/** 明朝 700 で描かれる欄だけを取り出した、`data/` の要約。 */
+/** 明朝 700 で描く欄だけを取り出した `data/` の要約。欄が無い（ETL 前・古いデータ）ときは読まない。 */
 export interface HeadFontDataSource {
-  /** `.members-item__name` / `.assembly-member__name`（氏名）と、`/members` の絞り込みが作る見出し（会派・選挙区） */
+  /** 氏名と、`/members` の絞り込みが見出しにする会派・選挙区 */
   members?: { name?: string; group?: string; district?: string }[];
-  /** `.member-position`：会議録の `speakerPosition` の原文（例「国土交通大臣」） */
+  /** `.member-position`：会議録の `speakerPosition` の原文 */
   speakerPositions?: string[];
   /**
-   * `.rollcall-group-name`：採決ページの会派名。
-   * **`groups[]` だけでなく `votes[].group` も入れる**（#520 のレビュー指摘）。
-   * `rollcall.tsx` の `unlistedGroups()` は **`votes` にしか無い会派名**を拾って同じクラスで描くので、
-   * `groups[]` だけ読むと「票にだけ現れた新しい会派」が**静かにシステム書体になる**。
+   * `.rollcall-group-name`：`groups[]` に加えて `votes[].group` も入れる（#520）。
+   * `unlistedGroups()` が票にしか無い会派名を同じクラスで描くので、`groups[]` だけでは
+   * その会派名が黙ってシステム書体になる。
    */
   rollCallGroups?: string[];
-  /**
-   * `.coverage-assembly__name`：`/coverage` が明朝700 で描く議会名（`data/assemblies/index.json` の `name`）。
-   * **ETL が新しい県議会を足す経路**なので、読まないと追加のたびに気づけない穴になる。
-   */
+  /** `.coverage-assembly__name`：ETL が県議会を足すたびに増える議会名 */
   assemblyNames?: string[];
-  /** `.member-stamp`：地方議会の表決の原文（○×議欠－棄白） */
+  /** `.member-stamp`：地方議会の表決の原文 */
   localVoteMarks?: string[];
 }
 
 /**
- * **異体字セレクタは字ではない**（SVS U+FE00–FE0F / IVS U+E0100–E01EF）。
- * **幅 0 で、それ自体は 1 つも描かれない**——直前の字の字形を選ぶだけの符号である。
- * **サブセットに入れろと言っても、フォントにその符号のグリフは無い**ので、
- * 「`.txt` が主張する字が woff2 に入っていない」という退行の検査に**偽陽性**で引っ掛かる。
- *
- * **2026-09-13、青森県議会（#750）を足して実際に引っ掛かった**——
- * 名簿の `櫛󠄁引 ユキ子` の `櫛` が `U+6ADB U+E0101` で、**U+E0101 が字として集まった。**
- * **`櫛` U+6ADB のほうは入っている**ので、**この議員の氏名は明朝で描ける**（欠けていない）。
- * **落とすのが正しい。**
+ * 異体字セレクタ（SVS / IVS）は幅 0 で直前の字の字形を選ぶだけで、フォントにグリフが無い。
+ * 集めると「`.txt` の字が woff2 に無い」検査が偽陽性で落ちる。青森（#750）の `櫛󠄁`
+ * （U+6ADB U+E0101）で実際に落ちた。`櫛` 本体は入るので氏名は明朝で描ける。
  */
-const VARIATION_SELECTOR = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/u;
+const VARIATION_SELECTOR = /[︀-️\u{E0100}-\u{E01EF}]/u;
 
-/** 与えた欄に出てくる**異なり字**。`undefined` の欄は無視する（ETL 前・古いデータでも落ちない）。 */
 export function dataHeadChars(source: HeadFontDataSource): Set<string> {
+  const texts = [
+    ...(source.members ?? []).flatMap((m) => [m.name, m.group, m.district]),
+    ...(source.speakerPositions ?? []),
+    ...(source.rollCallGroups ?? []),
+    ...(source.assemblyNames ?? []),
+    ...(source.localVoteMarks ?? []),
+  ];
   const out = new Set<string>();
-  const add = (text: string | undefined) => {
-    if (typeof text !== "string") return;
+  for (const text of texts) {
+    if (typeof text !== "string") continue;
     for (const ch of text) if (!VARIATION_SELECTOR.test(ch)) out.add(ch);
-  };
-  for (const m of source.members ?? []) {
-    add(m.name);
-    add(m.group);
-    add(m.district);
   }
-  for (const p of source.speakerPositions ?? []) add(p);
-  for (const g of source.rollCallGroups ?? []) add(g);
-  for (const a of source.assemblyNames ?? []) add(a);
-  for (const v of source.localVoteMarks ?? []) add(v);
   return out;
 }
