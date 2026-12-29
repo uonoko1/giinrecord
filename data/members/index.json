@@ -14804,6 +14804,681 @@
   "sourceUrl": "https://pref.akita.gsl-service.net/doc/2018042300017/"
  },
  {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "自由民主党",
+  "id": "p_10_202156",
+  "kana": "なかじま つよし",
+  "name": "中島 豪",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202156.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "太田市",
+  "group": "自由民主党",
+  "id": "p_10_202213",
+  "kana": "いまい としや",
+  "name": "今井 俊哉",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202213.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "吾妻郡",
+  "group": "自由民主党",
+  "id": "p_10_202690",
+  "kana": "みずの よしのり",
+  "name": "水野 喜徳",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202690.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "みどり市",
+  "group": "自由民主党",
+  "id": "p_10_202701",
+  "kana": "にわ あゆみ",
+  "name": "丹羽 あゆみ",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202701.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "公明党",
+  "id": "p_10_202737",
+  "kana": "しみず だいき",
+  "name": "清水 大樹",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202737.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "安中市",
+  "group": "つる舞う",
+  "id": "p_10_202785",
+  "kana": "あわの よしあき",
+  "name": "粟野 好映",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202785.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "館林市",
+  "group": "自由民主党",
+  "id": "p_10_202816",
+  "kana": "すとう かずおみ",
+  "name": "須藤 和臣",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/202816.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "無所属の会",
+  "id": "p_10_203330",
+  "kana": "みやざき たけし",
+  "name": "宮崎 岳志",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/203330.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "館林市",
+  "group": "自由民主党",
+  "id": "p_10_203337",
+  "kana": "まつもと たかし",
+  "name": "松本 隆志",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/203337.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "伊勢崎市",
+  "group": "自由民主党",
+  "id": "p_10_203347",
+  "kana": "すなが さとし",
+  "name": "須永 聡",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/203347.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "日本共産党",
+  "id": "p_10_203351",
+  "kana": "おおさわ あやこ",
+  "name": "大沢 綾子",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/203351.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "自由民主党",
+  "id": "p_10_203433",
+  "kana": "すずき かずなり",
+  "name": "鈴木 数成",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/203433.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "自由民主党",
+  "id": "p_10_206958",
+  "kana": "まつもと もとし",
+  "name": "松本 基志",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/206958.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "日本共産党",
+  "id": "p_10_23280",
+  "kana": "さかい ひろあき",
+  "name": "酒井 宏明",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23280.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "沼田市",
+  "group": "自由民主党",
+  "id": "p_10_23281",
+  "kana": "かない やすお",
+  "name": "金井 康夫",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23281.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "富岡市",
+  "group": "自由民主党",
+  "id": "p_10_23284",
+  "kana": "やの えいじ",
+  "name": "矢野 英司",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23284.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "太田市",
+  "group": "公明党",
+  "id": "p_10_23285",
+  "kana": "やくまる きよし",
+  "name": "藥丸 潔",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23285.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "渋川市",
+  "group": "赤榛会",
+  "id": "p_10_23286",
+  "kana": "かねこ わたる",
+  "name": "金子 渡",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23286.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "利根郡",
+  "group": "自由民主党",
+  "id": "p_10_23287",
+  "kana": "ほしの ひろし",
+  "name": "星野 寛",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23287.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "伊勢崎市",
+  "group": "自由民主党",
+  "id": "p_10_23288",
+  "kana": "いした やすのぶ",
+  "name": "井下 泰伸",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23288.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "自由民主党",
+  "id": "p_10_23290",
+  "kana": "あびこ てつ",
+  "name": "安孫子 哲",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23290.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "吾妻郡",
+  "group": "自由民主党",
+  "id": "p_10_23291",
+  "kana": "いりうちじま みちたか",
+  "name": "入内島 道隆",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/23291.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "自由民主党",
+  "id": "p_10_24042",
+  "kana": "たかい しゅんいちろう",
+  "name": "高井 俊一郎",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24042.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "伊勢崎市",
+  "group": "リベラル群馬",
+  "id": "p_10_24179",
+  "kana": "かがや ふじこ",
+  "name": "加賀谷 富士子",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24179.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "藤岡市・多野郡",
+  "group": "つる舞う",
+  "id": "p_10_24181",
+  "kana": "かなざわ みつたか",
+  "name": "金沢 充隆",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24181.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "伊勢崎市",
+  "group": "自由民主党",
+  "id": "p_10_24182",
+  "kana": "やまと いさお",
+  "name": "大和 勲",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24182.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "邑楽郡",
+  "group": "自由民主党",
+  "id": "p_10_24183",
+  "kana": "かわのべ たつや",
+  "name": "川野辺 達也",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24183.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "桐生市",
+  "group": "つる舞う",
+  "id": "p_10_24185",
+  "kana": "いだ やすひこ",
+  "name": "井田 泰彦",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24185.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "リベラル群馬",
+  "id": "p_10_24186",
+  "kana": "ほんごう たかあき",
+  "name": "本郷 高明",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24186.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "安中市",
+  "group": "自由民主党",
+  "id": "p_10_24187",
+  "kana": "いとう きよし",
+  "name": "伊藤 清",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/24187.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "太田市",
+  "group": "つる舞う",
+  "id": "p_10_25711",
+  "kana": "あべ ともよ",
+  "name": "あべ ともよ",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25711.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "伊勢崎市",
+  "group": "自由民主党",
+  "id": "p_10_25715",
+  "kana": "さいとう まさる",
+  "name": "斉藤 優",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25715.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "太田市",
+  "group": "自由民主党",
+  "id": "p_10_25716",
+  "kana": "あきやま けんたろう",
+  "name": "秋山 健太郎",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25716.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "甘楽郡",
+  "group": "自由民主党",
+  "id": "p_10_25717",
+  "kana": "うしき ただし",
+  "name": "牛木 義",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25717.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "自由民主党",
+  "id": "p_10_25718",
+  "kana": "おいかわ とくのぶ",
+  "name": "追川 徳信",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25718.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "リベラル群馬",
+  "id": "p_10_25719",
+  "kana": "すずき あつこ",
+  "name": "鈴木 敦子",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25719.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "邑楽郡",
+  "group": "自由民主党",
+  "id": "p_10_25720",
+  "kana": "くぼた じゅんいちろう",
+  "name": "久保田 順一郎",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25720.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "北群馬郡",
+  "group": "自由民主党",
+  "id": "p_10_25722",
+  "kana": "おおばやし ゆうこ",
+  "name": "大林 裕子",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25722.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "自由民主党",
+  "id": "p_10_25723",
+  "kana": "かのう ひろし",
+  "name": "狩野 浩志",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25723.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "桐生市",
+  "group": "自由民主党",
+  "id": "p_10_25724",
+  "kana": "かめやま たかし",
+  "name": "亀山 貴史",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25724.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "自由民主党",
+  "id": "p_10_25725",
+  "kana": "はしづめ ようすけ",
+  "name": "橋爪 洋介",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25725.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "邑楽郡",
+  "group": "自由民主党",
+  "id": "p_10_25726",
+  "kana": "もり まさひこ",
+  "name": "森 昌彦",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25726.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "佐波郡",
+  "group": "自由民主党",
+  "id": "p_10_25728",
+  "kana": "いだ いずみ",
+  "name": "井田 泉",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25728.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "前橋市",
+  "group": "公明党",
+  "id": "p_10_25729",
+  "kana": "みずの としお",
+  "name": "水野 俊雄",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25729.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
+  "asOf": "2026-12-23",
+  "assemblyId": "pref-10",
+  "counts": {
+   "rollcalls": 717
+  },
+  "current": true,
+  "district": "高崎市",
+  "group": "リベラル群馬",
+  "id": "p_10_25730",
+  "kana": "ごとう かつみ",
+  "name": "後藤 克己",
+  "profileUrl": "https://www.pref.gunma.jp/site/gikai/25730.html",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
   "asOf": "2026-12-14",
   "assemblyId": "pref-19",
   "counts": {
