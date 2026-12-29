@@ -43,10 +43,19 @@ test("etl.yml: 会期一覧との照合は、公開を待つ step のあと、�
   const steps = [...workflow.matchAll(/^      - name: (.+)$/gm)].map((m) => m[1]);
   const at = steps.findIndex((s) => s.startsWith("召集された国会が data/ に入っているか"));
   assert.equal(steps[at - 1], "Wait for data PR merge, then deploy");
-  assert.equal(steps[at + 1], "Open failure Issue (deduped by title)");
+  assert.equal(steps[at + 1], "付託先に未確認の委員会名が無いか");
+  assert.equal(steps[at + 2], "Open failure Issue (deduped by title)");
   const block = stepBlock(steps[at]);
   assert.match(block, /src\/session-check-cli\.ts/);
   assert.doesNotMatch(block, /^\s*(?:if|continue-on-error):/m);
+});
+
+test("etl.yml: 付託先の確認は、会期一覧との照合が赤でも走り、赤を隠さない", () => {
+  assert.match(stepBlock("召集された国会が data/ に入っているか"), /^\s*id: sessions$/m);
+  const block = stepBlock("付託先に未確認の委員会名が無いか");
+  assert.match(block, /src\/bill-referral-check-cli\.ts/);
+  assert.match(block, /^\s*if: \$\{\{ !cancelled\(\) && steps\.sessions\.outcome != 'skipped' \}\}$/m);
+  assert.doesNotMatch(block, /^\s*continue-on-error:/m);
 });
 
 /**
