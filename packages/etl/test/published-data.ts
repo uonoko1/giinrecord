@@ -17,6 +17,7 @@ export type LocalPref = keyof typeof MEASURED;
 /**
  * 実測値を固定したときの範囲と名簿。`from` は最初の議決日（測ったあとで古い会期を足した議会だけが持つ）。`through` は最終議決日（会期で切らないのは、同じ会期に採決が増える県があるため）。
  * `unmatched` はそのとき名簿に寄らなかった氏名（原文のまま）。**新しい `data/` に合わせて書き換えない。**
+ * `unreadThen` は、範囲の中にあるが測ったときは読めず、後から足した会期（佐賀の、字が輪郭だけの 5 会期）。
  */
 export const MEASURED = {
   "pref-02": { through: "2026-06-29", rosterAsOf: "2026-05-25", members: 46, unmatched: ["和 田 寛 司", "噰 引 ユキ子", "工 藤 貴 弘", "谷 川 政 人", "関 良", "阿 部 広 悦"] },
@@ -30,12 +31,12 @@ export const MEASURED = {
   "pref-32": { from: "2025-06-09", through: "2026-07-02", rosterAsOf: "2023-05-17", members: 35, unmatched: [] },
   "pref-36": { from: "2025-11-28", through: "2026-09-11", rosterAsOf: "2026-09-20", members: 36, unmatched: ["北島 一人", "古川 広志"] },
   "pref-39": { from: "2025-06-27", through: "2026-07-10", rosterAsOf: "2026-07-30", members: 36, unmatched: ["橋本敏男", "武石利彦", "田所裕介"] },
-  "pref-41": { through: "2026-07-01", rosterAsOf: "2025-04-01", members: 37, unmatched: ["桃崎裕介", "猪村理恵子"] },
+  "pref-41": { through: "2026-07-01", unreadThen: ["2024-06-teirei-list06322", "2024-09-teirei-list06357", "2024-11-teirei-list06376", "2025-06-teirei-list06485", "2025-11-teirei-list06546"], rosterAsOf: "2025-04-01", members: 37, unmatched: ["桃崎裕介", "猪村理恵子"] },
   "pref-10": { through: "2026-12-11", rosterAsOf: "2026-12-23", members: 45, unmatched: ["小川晶", "星名建市", "相沢崇文", "神田和生", "穂積昌信"] },
   "pref-43": { through: "2026-12-17", rosterAsOf: "2026-12-26", members: 46, unmatched: ["星野愛斗", "末松直洋", "鎌田聡"] },
   "pref-44": { through: "2026-12-11", rosterAsOf: "2026-04-07", members: 42, unmatched: ["井 上 明 夫"] },
   "pref-47": { through: "2026-12-21", rosterAsOf: "2026-03-26", members: 46, unmatched: ["座波一", "照屋大河", "花城大輔", "高屋優"] },
-} as const satisfies Record<string, { from?: string; through: string; rosterAsOf: string; members: number; unmatched: readonly string[] }>;
+} as const satisfies Record<string, { from?: string; through: string; unreadThen?: readonly string[]; rosterAsOf: string; members: number; unmatched: readonly string[] }>;
 
 export const LOCAL_PREFS = Object.keys(MEASURED).sort() as LocalPref[];
 
@@ -64,8 +65,8 @@ export const publishedMembers = (pref: LocalPref): LocalMember[] =>
 
 /** 測った範囲の採決（中身は公表したまま） */
 export const measuredRollCalls = (pref: LocalPref): LocalRollCall[] => {
-  const { from = "", through }: { from?: string; through: string } = MEASURED[pref];
-  return publishedRollCalls(pref).filter((rc) => from <= rc.date && rc.date <= through);
+  const { from = "", through, unreadThen = [] }: { from?: string; through: string; unreadThen?: readonly string[] } = MEASURED[pref];
+  return publishedRollCalls(pref).filter((rc) => from <= rc.date && rc.date <= through && !unreadThen.includes(rc.sessionId));
 };
 
 /**
