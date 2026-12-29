@@ -33,6 +33,13 @@
   "sourceUrl": "https://pref.akita.gsl-service.net/doc/2018042300017/"
  },
  {
+  "id": "pref-19",
+  "kind": "prefectural",
+  "name": "山梨県議会",
+  "prefCode": "19",
+  "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/kaihabetu_meibo.html"
+ },
+ {
   "id": "pref-24",
   "kind": "prefectural",
   "name": "三重県議会",
