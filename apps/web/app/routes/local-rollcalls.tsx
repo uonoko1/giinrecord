@@ -36,8 +36,6 @@ export default function LocalRollCallsRoute() {
   return <LocalRollCallsPage assembly={assembly} rollCalls={rollCalls} />;
 }
 
-/* ---------- page ---------- */
-
 /**
  * 地方議会の表決一覧（#791）。URL は `/assemblies/{assemblyId}/rollcalls`。
  *
@@ -50,7 +48,7 @@ export default function LocalRollCallsRoute() {
  */
 export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly | undefined; rollCalls: readonly LocalRollCallSummary[] }) {
   const name = assembly?.name ?? "議会";
-  const shown = rollCalls.filter((r) => hasSource(r));
+  const shown = rollCalls.filter(hasSource);
   const omitted = rollCalls.length - shown.length;
   return (
     <>
@@ -60,11 +58,11 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
           <h1 className="cover__title">{name}の本会議表決</h1>
           <p className="cover__lead" data-testid="local-rollcalls-total">
             {/* #757: 「0 件」と「1 件も読めていない」を同じ出力にしない */}
-            {shown.length === 0 ? "表決の記録は取得していません" : <span className="num">{shown.length.toLocaleString("ja-JP")} 件</span>}
+            {shown.length === 0 ? "表決の記録は取得していません" : <Count n={shown.length} />}
           </p>
           {omitted > 0 && (
             <p className="note" data-testid="local-rollcalls-omitted">
-              出典の記録が無いため表に出していない行が <span className="num">{omitted.toLocaleString("ja-JP")} 件</span> あります。
+              出典の記録が無いため表に出していない行が <Count n={omitted} /> あります。
             </p>
           )}
           {assembly && (
@@ -123,15 +121,15 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
 }
 
 /**
- * 「結果」列（#1003）。**原文があればそのまま出す。**
+ * 「結果」列（#1003）。原文をそのまま出す。
  *
- * **一次資料のその欄が空だった行（`resultAbsent: true`。ETL は #901）は、空セルにしない**——
- * 空セルは「県も書いていない」と「こちらの読み取りが壊れた」を同じ見た目にしてしまい、
- * 利用者には**サイトのバグ**にしか見えない。**「記載がありません」は事実なので書ける。**
- * **`counts` から可否を埋めない**（可否を多数決から推論しない。docs/DATA_CONTRACT.md）。
+ * 一次資料の欄が空だった行（`resultAbsent: true`。ETL は #901）は空セルにしない。空セルは
+ * 「県も書いていない」と「読み取りが壊れた」を同じ見た目にし、サイトのバグにしか見えない。
+ * 「記載がありません」は事実なので書ける。
+ * `counts` から可否を埋めない（多数決から推論しない。docs/DATA_CONTRACT.md）。
  *
- * **`resultAbsent` の無い空は、今までどおり空のまま**（ETL が違反として弾く形なので、
- * ここで「記載がありません」と書くと読み取り事故を県のせいにしてしまう）。
+ * `resultAbsent` の無い空は空のまま。ETL が違反として弾く形なので、「記載がありません」と
+ * 書くと読み取り事故を県のせいにしてしまう。
  */
 function ResultCell({ rollCall }: { rollCall: Pick<LocalRollCallSummary, "result" | "resultAbsent"> }) {
   if (rollCall.result !== "") return <>{rollCall.result}</>;
@@ -143,7 +141,11 @@ function ResultCell({ rollCall }: { rollCall: Pick<LocalRollCallSummary, "result
   );
 }
 
-/** 一次資料があるか。**無い行は出さない**（絶対原則。https 以外も出さない）。 */
+/** 一次資料があるか。https 以外も出さない。 */
 function hasSource(r: LocalRollCallSummary): boolean {
   return typeof r.sourceUrl === "string" && r.sourceUrl.startsWith("https://");
+}
+
+function Count({ n }: { n: number }) {
+  return <span className="num">{n.toLocaleString("ja-JP")} 件</span>;
 }
