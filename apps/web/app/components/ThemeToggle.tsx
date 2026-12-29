@@ -28,17 +28,13 @@ function applyTheme(theme: Theme) {
     if (theme === "system") localStorage.removeItem(THEME_STORAGE_KEY);
     else localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
-    /* storage unavailable (private mode etc.) — the attribute still applies for this page */
+    // プライベートモード等で storage が使えなくても、この画面には属性が効く
   }
 }
 
 export function ThemeToggle() {
-  // SSR/プリレンダー時は常に system。マウント後に保存値を読む。
   const [theme, setTheme] = useState<Theme>("system");
-  // プリレンダー HTML に <input> を出さない（Issue 365）。JS が無い環境では
-  // ラジオを押しても何も起きないので、**動かない操作子を置かない**。
-  // InstallLink（Issue 191）と同じく、マウント後にだけ描画する。
-  // home.test.tsx の「プリレンダーの HTML に <input> を含まない」がこれを検査している。
+  // JS が無いとラジオを押しても何も起きないので、プリレンダー HTML に <input> を出さない（InstallLink と同じ）。
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -66,7 +62,8 @@ export function ThemeToggle() {
           <label
             key={o.value}
             style={{
-              // Issue 413（WCAG 2.5.8）: 押せる範囲を 24px 以上に。12px の文字（行の高さ ≒14.4px）+ 上下 5px
+              // WCAG 2.5.8: 高さは 22px で 24px に足りず、隣のラベルとの中心間 24px 以上（Spacing 例外）で通る。
+              // 中心間は左右の padding・文字・fieldset の gap で決まるので、どれも痩せさせない
               padding: "5px 10px",
               borderRadius: 3,
               fontSize: 12,
