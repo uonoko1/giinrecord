@@ -6,6 +6,8 @@ export interface ReferralLine {
   label: string;
   /** 委員会名と「審査省略」だけがチップになる。未確認の記載はならない */
   chip: boolean;
+  /** 付託年月日（ISO）。「審査省略」の欄のように一次資料に日付が無ければ省略（#1181） */
+  date?: string;
 }
 
 export interface BillReferralView {
@@ -29,14 +31,14 @@ const HOUSE_PREFIX: Record<House, string> = { shugiin: "衆・", sangiin: "参�
  * `name` は committee か noteText。「審査省略」は委員会名ではないが一次資料の語なので、名前として出す。
  * `unknownText` は許可リストで数えていない値で、委員会名として出さない。
  */
-type Slot = { house: House; preliminary: boolean } & ({ name: string } | { unknownText: string });
+type Slot = { house: House; preliminary: boolean; date?: string } & ({ name: string } | { unknownText: string });
 
 function slotsOf(referral: BillReferral | undefined): Slot[] {
   return SLOTS.flatMap(([key, house, preliminary]): Slot[] => {
     const e = referral?.[key];
     const name = e?.committee ?? e?.noteText;
-    if (name !== undefined) return [{ house, preliminary, name }];
-    if (e?.unknownText !== undefined) return [{ house, preliminary, unknownText: e.unknownText }];
+    if (name !== undefined) return [{ house, preliminary, date: e?.date, name }];
+    if (e?.unknownText !== undefined) return [{ house, preliminary, date: e.date, unknownText: e.unknownText }];
     return [];
   });
 }
@@ -51,10 +53,10 @@ export function billReferralView(bills: readonly BillEntry[]): BillReferralView 
   const lineOf = (s: Slot): ReferralLine => {
     // 予備付託を本付託と混ぜると、2 回付託されたように見える（#1133）
     const suffix = s.preliminary ? "（予備審査）" : "";
-    if (!("name" in s)) return { label: `${HOUSE_PREFIX[s.house]}「${s.unknownText}」（委員会名として未確認の記載）${suffix}`, chip: false };
+    if (!("name" in s)) return { label: `${HOUSE_PREFIX[s.house]}「${s.unknownText}」（委員会名として未確認の記載）${suffix}`, chip: false, date: s.date };
     // 院名は、同じ名前がこの議員の提出法案の両院に出るときだけ付ける
     const prefix = (housesOf.get(s.name)?.size ?? 0) > 1 ? HOUSE_PREFIX[s.house] : "";
-    return { label: `${prefix}${s.name}${suffix}`, chip: true };
+    return { label: `${prefix}${s.name}${suffix}`, chip: true, date: s.date };
   };
   const linesOf = (b: BillEntry) => slotsOf(b.referral).map(lineOf);
   const chronological = [...bills].sort((a, b) => a.date.localeCompare(b.date));
