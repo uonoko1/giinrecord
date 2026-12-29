@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "react-router";
 import { SourceLine } from "../components";
 import { SiteFooter } from "../components/SiteFooter";
@@ -8,8 +7,6 @@ import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCal
 import { formatDate, formatDateTime } from "../lib/format";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
-
-/* ---------- data (build time only; ssr:false + prerender) ---------- */
 
 type Vote = LocalRollCall["votes"][number];
 
@@ -27,9 +24,7 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
   const { rollCall, assembly } = data;
   const name = assembly?.name ?? rollCall.assemblyId;
-  // 事実だけ（#791）。賛成率のような集計・評価は書かない。
-  // **空の欄は落とす**（#1003）。滋賀は 163 件すべて `number` が空で、素朴につなぐと
-  // `（令和8年 4月招集会議・・可決）` のように中黒が 2 つ続く文字列が検索結果に出ていた（PO が本番で確認）。
+  // 空の欄は落とす（#1003）。つなぐと `・・` が検索結果に出る（滋賀は 163 件すべて `number` が空）。
   const fields = [rollCall.sessionLabel, rollCall.number, resultTextForMeta(rollCall)].filter((s) => s !== "");
   return seoMeta({
     title: rollCall.title,
@@ -40,11 +35,8 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 }
 
 /**
- * description に書く議決結果（#1003）。**原文があればそのまま**、
- * **一次資料のその欄が空（`resultAbsent: true`）なら「議決結果の記載なし」**、
- * **`resultAbsent` の無い空**（本来 ETL が違反として弾く形）は**何も書かない**——
- * 「読めなかった」を「県が書いていない」と言い換えない（#569）。
- * **`counts` から「可決」を埋めない**（可否を多数決から推論しない。docs/DATA_CONTRACT.md）。
+ * `resultAbsent` の無い空は読み取り事故なので何も書かない。「読めなかった」を「県が書いていない」と言い換えない（#569）。
+ * `counts` から「可決」を埋めない（可否を多数決から推論しない。docs/DATA_CONTRACT.md）。推論した文字列は、県が書いたものと見分けがつかない。
  */
 export function resultTextForMeta(rollCall: Pick<LocalRollCall, "result" | "resultAbsent">): string {
   if (rollCall.result !== "") return rollCall.result;
@@ -56,15 +48,9 @@ export default function LocalRollCallRoute() {
   return <LocalRollCallPage rollCall={rollCall} assembly={assembly} meta={meta} />;
 }
 
-/* ---------- page ---------- */
-
 /**
- * 地方議会の表決 1 件（#791）。URL は `/assemblies/{assemblyId}/rollcalls/{id}`
- * （国会の `/rollcalls/{回次}/{id}` とは分ける。地方の会期 id は回次の数ではない。docs/DATA_CONTRACT.md）。
- *
- * **出すのは事実だけ**: 議案名・議決日・会期・議案番号・議決結果・各議員の表決（セルの原文と凡例）・一次資料。
- * **集計しない・順位をつけない・賛成率を出さない。** 人数は PDF の公表値（`counts`）だけを出し、
- * `votes` から数え直さない（公表値が無い議会では「公表記録にありません」と書く。#757）。
+ * URL を国会の `/rollcalls/{回次}/{id}` と分けるのは、地方の会期 id が回次の数ではないから（docs/DATA_CONTRACT.md）。
+ * 集計しない・順位をつけない・賛成率を出さない（#791）。
  */
 export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: LocalRollCall; assembly: Assembly | undefined; meta: LocalAssemblyMeta | null }) {
   const name = assembly?.name ?? rollCall.assemblyId;
@@ -104,9 +90,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           <p className="rollcall-empty">個人別の表決はありません。</p>
         ) : (
           groups.map((g, gi) => (
-            <GroupSection key={`${g.name}-${gi}`} id={`group-${gi}`} name={g.name} votes={g.votes}>
-              {g.votes.length}名
-            </GroupSection>
+            <GroupSection key={`${g.name}-${gi}`} id={`group-${gi}`} name={g.name} votes={g.votes} />
           ))
         )}
 
@@ -118,52 +102,15 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
 }
 
 /**
- * **一次資料の議決結果の欄が空だったこと**（#1003 / ETL 側は #901）。
+ * 一次資料の議決結果の欄が空だったこと（#1003）。空セルのままだとサイトのバグにしか見えない。
+ * `resultAbsent` の無い空（読み取り事故）には出さない。出すと事故を県のせいにする。
+ * 書くのは県の公表物で確かめられる事実だけ。我々が何をしなかったか（「人数から可否を補っていません」）は
+ * PO 判断で書かない（書き始めると際限がない）。`counts` があるのに結果が空である理由は `/about` か `/coverage` に一度だけ書く（別 PBI）。
  *
- * **「書かれていない」と「読めなかった」を画面で分ける。** 直すまでは議決結果が**空セル**で出ていて、
- * 利用者には**サイトのバグ**にしか見えず、一次資料に当たっても「県も書いていない」ことが分からなかった。
- *
- * **書くのは「県の公表物を見れば確かめられる事実」だけ**——「一次資料のその欄が空」。
- * **`counts` はあるが「賛成多数だから可決」とは書かない**
- * （可否を多数決から推論しない。docs/DATA_CONTRACT.md）。推論した文字列を出せば、
- * 利用者からは「県がそう書いた」と見分けがつかない（#569）。
- *
- * **我々が何をしなかったかは、ここに書かない**（#1003 の PO 判断）。
- * 「人数から可否を補っていません」は**実装の説明であって一次資料の事実ではない**——
- * 利用者が知りたいのは「県が何を書いたか」で、「我々が何をしなかったか」ではない。
- * 書き始めると際限がない（「推測していません」「他の資料も当たっていません」…）。
- * **`counts` が出ているのに結果が空である理由**は、**`・・` が出ていた 174 ページに毎回ではなく
- * `/about` か `/coverage` に一度だけ書く**（別 PBI）。
- *
- * **この 174 は `number` が空で `・・` が出ていたページの数**（#1011 の実測。議会ごとに
- * `pref-02: 2 / pref-04: 4 / pref-05: 2 / pref-25: 163 / pref-31: 3` で計 174）。
- * **`resultAbsent` を持つ採決の数（3 件、すべて滋賀）とは別の母数である。**
- * **`・・` は `number` が空なら `resultAbsent` と無関係に出る**ので、滋賀以外の 4 議会にも出ていた。
- *
- * **PO が 2026-09-24 に、この 2 つを取り違えて「174 は誤り」と撤回しかけた**
- * （レビューで止まった。#1025 / #1026）。**数を書くときは、どちらの母数かを必ず添えること。**
- *
- * **この 174 と 3 は検査が持っている**（#1038）——
- * `packages/etl/test/published-data-validate.test.ts` の `CORPUS.blankNumberByAssembly` /
- * `blankNumber` / `resultAbsentByAssembly` / `resultAbsent` / `resultAbsentWithNumber`。
- * **どちらも議会ごとの内訳まで固定してある。**
- * **ここを直すときは向こうも直すこと**（**コメントだけを直すと、向こうが落ちて「なぜ」が分からなくなる**）。
- * **それまでは誰も守っていなかった**——**実測 2026-09-25: `pref-02: 99` / `計 999` とでたらめに書き換えても
- * web の 1,379 件が全部緑だった。**
- *
- * **「すべて滋賀」が検査に載ったのは #1053 である。** **#1038 が固定したのは合計 3 だけで、
- * 内訳（`pref-25: 3`）は持っていなかった**——**実測 2026-09-27: 滋賀の `議長辞職の件` から
- * `resultAbsent` を外し、青森（pref-02）の `number` が空の 1 件に `result: "" + resultAbsent: true` を
- * 付ける変異（合計 3 のまま）を当てても、母数テストは緑で通った。**
- *
- * **その入れ替えは `shiga-published-data.test.ts` が検出していた**（正確に書く。**実測 2026-09-27**:
- * 同じ変異の下で `actual: 2 / expected: 3`。**滋賀が 1 件失ったことには反応する**）。
- * **横断の内訳をそれでも足したのは、あちらが `{ skip: !hasData }` で
- * `pref-25/meta.json` が無いと黙って skip するから**（**実測: `ℹ skipped 9`。母数テストは skip しない**）、
- * **そして「滋賀が 2 になった」ではなく「どの議会が動いたか」を名指しさせるためである。**
- *
- * **`resultAbsent` の無い空の `result`（読み取り事故）には出さない。** ETL が今までどおり違反として弾く形なので、
- * ここで「記載なし」と書くと事故を県のせいにしてしまう。
+ * 母数を取り違えないこと（#1025 / #1026 で一度取り違えた）。`number` が空で `・・` が出ていたページは 174
+ * （pref-02: 2 / pref-04: 4 / pref-05: 2 / pref-25: 163 / pref-31: 3）。`resultAbsent` を持つ採決は 3 件、すべて滋賀。
+ * `・・` は `number` が空なら `resultAbsent` と無関係に出るので、2 つは別の母数。
+ * この数は `packages/etl/test/published-data-validate.test.ts` の `CORPUS` が議会ごとに固定している。直すときは向こうも直す。
  */
 function ResultAbsentNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" | "resultAbsent"> }) {
   if (rollCall.result !== "" || rollCall.resultAbsent !== true) return null;
@@ -174,7 +121,7 @@ function ResultAbsentNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result"
   );
 }
 
-/** 一次資料の議決結果の欄が「〃」（上の行と同じ）だった採決に、そのことを書く（#1609）。`result` も「〃」なら継いでいない。 */
+/** #1609。`result` も「〃」なら、上の行の結果が件名と合わず継いでいない。 */
 function ResultDittoNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" | "resultRaw"> }) {
   const { result, resultRaw } = rollCall;
   if (resultRaw === undefined) return null;
@@ -187,9 +134,8 @@ function ResultDittoNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" 
 }
 
 /**
- * 公表された人数（#757）。**`votes` から数え直さない。**
- * 公表していない議会（徳島・奈良）では「公表記録にありません」と書く——
- * 自分で数えた値を出すと、公表値と数え直した値の区別がつかなくなる。
+ * `votes` から数え直さない（#757）。数え直した値を出すと公表値と区別がつかなくなる。
+ * 公表していない議会（徳島・奈良）では「公表記録にありません」と書く。
  * 人数の欄が「不採択24」のような語なら、賛成・反対と読み替えずに原文を出す（#1273）。
  */
 function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw">) {
@@ -215,7 +161,7 @@ function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw
   );
 }
 
-/** 会派ごとに、**表決結果の原文の並びのまま**まとめる（人数で並べ替えない＝公表記録の順を変えない）。 */
+/** 人数で並べ替えない。公表記録の順を変えない。 */
 export function groupVotes(votes: readonly Vote[]): { name: string; votes: Vote[] }[] {
   const out: { name: string; votes: Vote[] }[] = [];
   const byName = new Map<string, { name: string; votes: Vote[] }>();
@@ -232,13 +178,13 @@ export function groupVotes(votes: readonly Vote[]): { name: string; votes: Vote[
   return out;
 }
 
-function GroupSection({ id, name, votes, children }: { id: string; name: string; votes: Vote[]; children: ReactNode }) {
+function GroupSection({ id, name, votes }: { id: string; name: string; votes: Vote[] }) {
   return (
     <section className="rollcall-group" aria-labelledby={id}>
       <h2 id={id} className="rollcall-group-name">
         {name}
       </h2>
-      <p className="rollcall-group-tally num">{children}</p>
+      <p className="rollcall-group-tally num">{votes.length}名</p>
       <ul className="rollcall-votes">
         {votes.map((v, i) => (
           <li key={`${v.memberId || v.nameText}-${i}`} className="rollcall-vote">
@@ -251,7 +197,6 @@ function GroupSection({ id, name, votes, children }: { id: string; name: string;
   );
 }
 
-/** 地方議会の表決の判。文字はセルの原文、読み上げは「原文（凡例）」。色は mapped のある値だけ。 */
 function LocalStamp({ vote }: { vote: LocalVote }) {
   return (
     <span className="member-stamp" data-tone={localVoteTone(vote)} role="img" aria-label={`${vote.raw}（${vote.legend}）`}>
