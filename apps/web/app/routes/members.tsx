@@ -59,6 +59,8 @@ function useSingleHeadMeta(key: string) {
 }
 
 const count = (n: number) => n.toLocaleString("ja-JP");
+
+const PREFECTURES = 47;
 const otherLabel = (o: FieldMatch & { count: number }) => `${fieldMatchLabel(o)} ${count(o.count)} 名`;
 
 /**
@@ -80,6 +82,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
 
   // assemblies/index.json が無い古いデータは国会の 2 議会として扱う。
   const assemblies: readonly Assembly[] = data.assemblies ?? DIET_ASSEMBLIES;
+  const uncollected = PREFECTURES - assemblies.filter((a) => a.kind === "prefectural").length;
   const assemblyName = useMemo(() => new Map<string, string>(assemblies.map((a) => [a.id, a.name])), [assemblies]);
 
   // hydration はクエリ由来の値を最初から持っていても、プリレンダーの DOM の selected（「すべて」）を直さない。
@@ -203,6 +206,11 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                   </select>
                 </label>
               </div>
+              {uncollected > 0 && (
+                <Link className="members-uncollected" to="/assemblies#disclosure-heading">
+                  個人別の表決を確認できない {uncollected} 都道府県は未収録です
+                </Link>
+              )}
               {district && (
                 <p className="members-chips" aria-label="絞り込み中">
                   <span className="members-chip">

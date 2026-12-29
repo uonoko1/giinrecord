@@ -4,7 +4,9 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Link, MemoryRouter, useLocation, useNavigate } from "react-router";
 import { describe, expect, it } from "vitest";
+import { VOTE_DISCLOSURE } from "../lib/assemblies";
 import { type Assembly, DIET_ASSEMBLIES } from "../lib/data-contract";
+import { dataset as published } from "../lib/dataset";
 import { dataset } from "../test-fixtures/dataset";
 import { members } from "../test-fixtures/members-index";
 import Members, { meta as routeMeta } from "./members";
@@ -762,5 +764,33 @@ describe("/members の既定（bundled）で名簿の全件が出る（Issue 441
     expect(screen.getByText(`${rawMembers.length.toLocaleString("ja-JP")} 名`)).toBeInTheDocument();
     // 実データは元職が居る（現職だけなら 2 つの数が同じになり、この検査が意味を失う）
     expect(rawMembers.length).toBeGreaterThan(rawMembers.filter((m) => m.current !== false).length);
+  });
+});
+
+describe("収録していない都道府県議会", () => {
+  const notice = () => screen.queryByRole("link", { name: /都道府県は未収録です/ });
+  const show = (assemblies: readonly Assembly[] | undefined) =>
+    render(
+      <MemoryRouter>
+        <Members data={{ ...dataset, assemblies: assemblies as Assembly[] }} members={members} />
+      </MemoryRouter>,
+    );
+
+  it("絞り込みの欄の下に、件数と理由を出し、都道府県ごとの公開状況へ送る", () => {
+    show(published.assemblies);
+    const uncollected = VOTE_DISCLOSURE.rows.filter((r) => r.kind === "prefectural" && !published.assemblies!.some((a) => a.id === r.assemblyId));
+    expect(uncollected.length).toBeGreaterThan(0);
+    expect(notice()).toHaveTextContent(`個人別の表決を確認できない ${uncollected.length} 都道府県は未収録です`);
+    expect(notice()).toHaveAttribute("href", "/assemblies#disclosure-heading");
+  });
+
+  it("「確認できない」と書けるのは、公開を確かめた都道府県をすべて収録しているあいだだけ", () => {
+    const open = VOTE_DISCLOSURE.rows.filter((r) => r.kind === "prefectural" && r.status === "公開").map((r) => r.assemblyId);
+    expect(published.assemblies!.filter((a) => a.kind === "prefectural").map((a) => a.id).sort()).toEqual(open.sort());
+  });
+
+  it("47 都道府県をすべて収録したら出さない", () => {
+    show(VOTE_DISCLOSURE.rows.filter((r) => r.kind === "prefectural").map((r) => ({ id: r.assemblyId, kind: r.kind, name: r.label, sourceUrl: r.sourceUrl }) as Assembly));
+    expect(notice()).not.toBeInTheDocument();
   });
 });
