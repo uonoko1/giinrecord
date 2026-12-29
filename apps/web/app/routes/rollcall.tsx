@@ -28,8 +28,9 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
   const { rollCall } = data;
   return seoMeta({
-    title: rollCall.title,
-    description: `${formatDate(rollCall.date)} 参議院本会議の記名投票。${tallyText(rollCall)}。全議員の票を会派ごとに、出典付きで並べます。`,
+    // 議事日程の番号はその日の審議順で、案件を探す手がかりにならない。見出し（h1）は原文のまま
+    title: `${rollCall.title.replace(/^日程第[０-９]+　/, "")} ・ 参議院 ${formatDate(rollCall.date)} 採決の賛否`,
+    description: `${formatDate(rollCall.date)} 第${rollCall.session}回国会 参議院本会議の記名投票。${tallyText(rollCall)}。全議員の賛否を会派ごとに、出典付きで並べます。`,
     pathname: location.pathname,
     type: "article",
   });
