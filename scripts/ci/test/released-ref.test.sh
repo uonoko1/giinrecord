@@ -39,7 +39,7 @@ make_repo() {
   A=$(git -C "$TMP/src" rev-parse HEAD~1); B=$(git -C "$TMP/src" rev-parse HEAD)
 }
 tag_released() { git --git-dir="$TMP/remote" update-ref refs/tags/released "$1"; }   # <object>
-blob_of() { printf "$@" | git --git-dir="$TMP/remote" hash-object -w --stdin; }
+blob_of() { printf %s "$1" | git --git-dir="$TMP/remote" hash-object -w --stdin; }
 # release <sha> → runs the step of release.yml that writes the tag, the way Actions does (`bash -e`).
 # The stand-in `gh` keeps the refs in $TMP/remote and refuses a ref to a commit, as GitHub does (403) for a commit
 # whose .github/workflows/ differs from main's.
@@ -63,8 +63,9 @@ while (($#)); do
   esac
 done
 write() { [[ $(git cat-file -t "$sha") == blob ]] || { echo "gh: Resource not accessible by integration (HTTP 403)" >&2; exit 1; }; git update-ref "$1" "$sha"; }
+[[ "$method $path" != "${GH_FAILS:-}" ]] || { echo "gh: HTTP 500" >&2; exit 1; }
 case "$method $path" in
-  "POST repos/o/r/git/blobs") [[ -z ${BLOB_FAILS:-} ]] || exit 1; printf '%s' "$content" | git hash-object -w --stdin ;;
+  "POST repos/o/r/git/blobs") printf '%s' "$content" | git hash-object -w --stdin ;;
   "GET repos/o/r/git/ref/tags/"*) git rev-parse --verify --quiet "refs/tags/${path##*/}" ;;
   "PATCH repos/o/r/git/refs/tags/"*) git rev-parse --verify --quiet "refs/tags/${path##*/}" >/dev/null; write "refs/tags/${path##*/}" ;;
   "POST repos/o/r/git/refs") ! git rev-parse --verify --quiet "$ref" >/dev/null; write "$ref" ;;
@@ -89,9 +90,9 @@ t_resolve_main_without_tag() {
   assert_eq 0 "$STATUS" "exit"; assert_eq main "$OUT" "prints main"
 }
 t_resolve_blob() {
-  make_repo; tag_released "$(blob_of %s "$A")"; checkout main; run resolve
+  make_repo; tag_released "$(blob_of "$A")"; checkout main; run resolve
   assert_eq 0 "$STATUS" "exit"; assert_eq "$A" "$OUT" "prints the sha in the blob"
-  tag_released "$(blob_of '%s\n' "$A")"; run resolve
+  tag_released "$(blob_of "$A"$'\n')"; run resolve
   assert_eq "$A" "$OUT" "a trailing newline (tag written by hand) does not matter"
 }
 t_resolve_commit() {
@@ -102,7 +103,7 @@ t_resolve_rejects_non_sha() {
   local content
   make_repo; checkout main
   for content in "" main "${A:0:39}" "${A}0" "$A"$'\nmain'; do
-    tag_released "$(blob_of %s "$content")"; run resolve
+    tag_released "$(blob_of "$content")"; run resolve
     [[ $STATUS != 0 ]] || fail "must fail on [$content], printed: $OUT"
     assert_contains "$OUT" "does not name a commit sha" "says why"
   done
@@ -122,10 +123,15 @@ t_release_over_commit_tag() {
   assert_eq 0 "$STATUS" "exit: $OUT"; run resolve; assert_eq "$A" "$OUT" "the old form is replaced"
 }
 t_release_fails_red() {
+  local call
   make_repo; tag_released "$B"; checkout main
   release ""; [[ $STATUS != 0 ]] || fail "no sha must fail"
-  BLOB_FAILS=1 release "$A"; [[ $STATUS != 0 ]] || fail "a failed write must fail the job"
-  run resolve; assert_eq "$B" "$OUT" "tag untouched"
+  for call in "POST repos/o/r/git/blobs" "PATCH repos/o/r/git/refs/tags/released"; do
+    GH_FAILS=$call release "$A"; [[ $STATUS != 0 ]] || fail "a failed $call must fail the job"
+    run resolve; assert_eq "$B" "$OUT" "tag untouched"
+  done
+  git --git-dir="$TMP/remote" update-ref -d refs/tags/released
+  GH_FAILS="POST repos/o/r/git/refs" release "$A"; [[ $STATUS != 0 ]] || fail "a failed first write must fail the job"
 }
 t_overlay_replaces_data_only() {
   make_repo; tag_released "$A"; checkout "$A"; run overlay main
