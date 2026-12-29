@@ -1,57 +1,53 @@
 /**
- * Per-page SEO tags shared by every route's `meta()`: <title>, description,
- * <link rel=canonical> and OGP. Pure; safe in the browser.
+ * <title>, description, canonical and OGP for every route's `meta()`.
  *
- * The site origin comes from the SITE_ORIGIN env var at build time (Vite inlines
- * `import.meta.env.SITE_ORIGIN`, see vite.config.ts `envPrefix`). When it is unset
- * every URL is site-relative, so a build without a domain still works.
+ * Vite inlines `import.meta.env.SITE_ORIGIN` at build time (vite.config.ts `envPrefix`).
+ * Unset, every URL is site-relative, so a build without a domain still works.
  */
 
 export const SITE_NAME = "議員レコード";
+
+/** Rasterized at build time from brand/og-image.svg (scripts/brand-assets.ts, #129). */
+export const OG_IMAGE_PATH = "/og-image.png";
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 export function normalizeOrigin(raw: string | undefined): string {
   return (raw ?? "").trim().replace(/\/+$/, "");
 }
 
-/** Origin baked in at build time; "" when SITE_ORIGIN was not set. */
 export function siteOrigin(): string {
   return normalizeOrigin(import.meta.env.SITE_ORIGIN);
 }
 
 /**
- * Staging (Issue #939): a build whose SITE_ORIGIN host starts with `staging.` must never be indexed.
- * scripts/sitemap.ts writes a Disallow-all robots.txt and root.tsx adds the noindex meta from this.
+ * #939: a `staging.` host must never be indexed. scripts/sitemap.ts writes a Disallow-all
+ * robots.txt from this and root.tsx adds the noindex meta.
  */
 export function isStagingOrigin(raw: string | undefined): boolean {
-  const origin = normalizeOrigin(raw);
-  if (!origin) return false;
   try {
-    return new URL(origin).hostname.startsWith("staging.");
+    return new URL(normalizeOrigin(raw)).hostname.startsWith("staging.");
   } catch {
     return false;
   }
 }
 
-/** `<meta name="robots">` for the build's origin; null when the site may be indexed. */
 export function robotsMeta(raw: string | undefined): { name: "robots"; content: string } | null {
   return isStagingOrigin(raw) ? { name: "robots", content: "noindex, nofollow" } : null;
 }
 
-/** `/members/m_1/` → `{origin}/members/m_1`; `/` stays `/`. No query/hash. */
+/** `/members/m_1/?q=x` → `{origin}/members/m_1`; `/` stays `/`. */
 export function canonicalUrl(origin: string, pathname: string): string {
   const path = pathname.split(/[?#]/, 1)[0] ?? "/";
-  const trimmed = path.replace(/\/+$/, "") || "/";
-  return `${origin}${trimmed}`;
+  return `${origin}${path.replace(/\/+$/, "") || "/"}`;
 }
 
 export interface SeoInput {
-  /** Page title without the site name; omitted → site name only (home). */
+  /** Without the site name; omitted on the home page. */
   title?: string;
   description: string;
   pathname: string;
-  /** OGP type: "website" (default) or "article" (a single record page). */
+  /** "article" for a single record page. */
   type?: "website" | "article";
-  /** Injected for tests; defaults to the build-time SITE_ORIGIN. */
   origin?: string;
 }
 
@@ -74,18 +70,12 @@ export function seoMeta({ title, description, pathname, type = "website", origin
   ];
 }
 
-/** Rasterized at build time from brand/og-image.svg (scripts/brand-assets.ts, #129). */
-export const OG_IMAGE_PATH = "/og-image.png";
-export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
-
 /**
- * #239: the meta of a query-dependent page (`/members?assembly=…`) differs from the prerendered
- * HTML, which was written without a query. React hydrates `<head>` by appending its own `<meta>`
- * instead of rewriting the prerendered one, so the page ends up with two `description`s and two
- * `og:*`s — the stale prerendered one first, the correct one last. `<title>` is not affected.
- * Dropping every duplicate but the last leaves exactly the tags `meta()` returned.
- *
- * Pure and DOM-free so it can be tested: takes the tags in document order, returns the ones to remove.
+ * #239: on a query-dependent page (`/members?assembly=…`) the prerendered HTML has the
+ * query-less meta. React hydrates `<head>` by appending its own `<meta>` rather than rewriting
+ * the prerendered one, so `description` and `og:*` appear twice, stale first and correct last.
+ * `<title>` is not affected. Returns every duplicate but the last, in document order.
+ * Kept DOM-free so it can be tested.
  */
 export function staleHeadTags<T>(tags: readonly T[], identity: (tag: T) => string | null): T[] {
   const lastOf = new Map<string, T>();
@@ -97,7 +87,7 @@ export function staleHeadTags<T>(tags: readonly T[], identity: (tag: T) => strin
   return tags.filter((tag) => identity(tag) !== null && !keep.has(tag));
 }
 
-/** `<meta name=description>` → "name:description"; `<meta property=og:url>` → "property:og:url". Anything else is left alone. */
+/** `name:description` / `property:og:url`; null for tags without either attribute. */
 export function metaIdentity(el: { getAttribute(name: string): string | null }): string | null {
   const name = el.getAttribute("name");
   if (name) return `name:${name}`;
