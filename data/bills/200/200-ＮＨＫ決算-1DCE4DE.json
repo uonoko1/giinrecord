@@ -3,18 +3,48 @@
  "id": "200-ＮＨＫ決算-1DCE4DE",
  "kind": "その他",
  "kindText": "ＮＨＫ決算",
+ "mergedIds": [
+  "200-ＮＨＫ決算-1DCE53A",
+  "200-ＮＨＫ決算-1DCF656",
+  "200-ＮＨＫ決算-1DD061A",
+  "200-ＮＨＫ決算-1DD106A",
+  "200-ＮＨＫ決算-1DD2832",
+  "200-ＮＨＫ決算-1DD35EA",
+  "200-ＮＨＫ決算-1DD4B2E",
+  "200-ＮＨＫ決算-1DD4DFE",
+  "200-ＮＨＫ決算-1DD5E22",
+  "200-ＮＨＫ決算-1DD703A"
+ ],
  "received": {
   "shugiin": "2019-12-03"
  },
  "referral": {
   "shugiin": {
    "committee": "総務",
-   "date": "2019-12-09"
+   "date": "2022-10-03"
   }
  },
+ "result": {
+  "shugiin": "異議がない"
+ },
  "session": 200,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE4DE.htm",
- "status": "未了",
+ "shugiinGroupStance": {
+  "no": [
+   "日本共産党",
+   "れいわ新選組"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党",
+   "立憲民主党・無所属",
+   "日本維新の会",
+   "公明党",
+   "国民民主党・無所属クラブ",
+   "有志の会"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD703A.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
 }

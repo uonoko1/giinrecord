@@ -1210,7 +1210,7 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2062.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D5A.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和七年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
  },
@@ -1225,58 +1225,13 @@
    }
   ],
   "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE287A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和七年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "221-承諾-1DE288E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE288E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和七年度特別会計予算総則第二十二条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
- },
- {
-  "house": "shugiin",
-  "id": "221-承諾-1DE2D5A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 221,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D5A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和七年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "221-承諾-1DE2D5E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 221,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D5E.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和七年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
  },
  {
   "house": "shugiin",
-  "id": "221-承諾-1DE2D62",
+  "id": "221-承諾-1DE288E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -3449,103 +3404,13 @@
    }
   ],
   "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE071A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-国有財産-1DE072E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE072E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-国有財産-1DE0B9E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B9E.htm",
-  "status": "未了",
-  "title": "令和六年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-国有財産-1DE0BA2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0BA2.htm",
-  "status": "未了",
-  "title": "令和六年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-国有財産-1DE116E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE116E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-国有財産-1DE1172",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1172.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-国有財産-1DE2DA2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2DA2.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和六年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "219-国有財産-1DE2DA6",
+  "id": "219-国有財産-1DE072E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -3569,7 +3434,7 @@
    }
   ],
   "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE06AA.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D92.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和六年度一般会計歳入歳出決算"
  },
@@ -3584,7 +3449,7 @@
    }
   ],
   "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE06C2.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D96.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和六年度特別会計歳入歳出決算"
  },
@@ -3599,193 +3464,13 @@
    }
   ],
   "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE06DA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE06F2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE06F2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE0B8E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B8E.htm",
-  "status": "未了",
-  "title": "令和六年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE0B92",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B92.htm",
-  "status": "未了",
-  "title": "令和六年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE0B96",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B96.htm",
-  "status": "未了",
-  "title": "令和六年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE0B9A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B9A.htm",
-  "status": "未了",
-  "title": "令和六年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE115E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE115E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE1162",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1162.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE1166",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1166.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE116A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE116A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE2D92",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D92.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE2D96",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D96.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "219-決算-1DE2D9A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D9A.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和六年度国税収納金整理資金受払計算書"
  },
  {
   "house": "shugiin",
-  "id": "219-決算-1DE2D9E",
+  "id": "219-決算-1DE06F2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -4296,36 +3981,6 @@
    }
   ],
   "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0A9E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和六年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-ＮＨＫ決算-1DE1136",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1136.htm",
-  "status": "未了",
-  "title": "日本放送協会令和六年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "219-ＮＨＫ決算-1DE117A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 219,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE117A.htm",
   "status": "本院議了",
   "title": "日本放送協会令和六年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
@@ -4606,148 +4261,13 @@
    }
   ],
   "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDEDDE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DDEDF2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDEDF2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DDF092",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF092.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DDF5D2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF5D2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DDF5DA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF5DA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DDF5E2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF5E2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DE020E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE020E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DE0212",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0212.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DE0216",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0216.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和六年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "217-承諾-1DE0B6A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 217,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B6A.htm",
   "status": "未了",
   "title": "令和六年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書（その１）"
  },
  {
   "house": "shugiin",
-  "id": "217-承諾-1DE0B6E",
+  "id": "217-承諾-1DDEDF2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -4762,7 +4282,7 @@
  },
  {
   "house": "shugiin",
-  "id": "217-承諾-1DE0B72",
+  "id": "217-承諾-1DDF092",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -7300,193 +6820,13 @@
    }
   ],
   "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8AE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DDD8BE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8BE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DDDDF6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDDF6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DDDDFA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDDFA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DDF64A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF64A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DDF652",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF652.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE022A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE022A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE022E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE022E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE0B86",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B86.htm",
-  "status": "未了",
-  "title": "令和五年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE0B8A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B8A.htm",
-  "status": "未了",
-  "title": "令和五年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE1156",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1156.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE115A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE115A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-国有財産-1DE2D8A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D8A.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和五年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "216-国有財産-1DE2D8E",
+  "id": "216-国有財産-1DDD8BE",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -7507,66 +6847,6 @@
    {
     "committee": "決算行政監視",
     "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD862.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "216-承諾-1DDD876",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD876.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "216-承諾-1DDD88A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD88A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "216-承諾-1DDD89E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD89E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計予算総則第二十一条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
- },
- {
-  "house": "shugiin",
-  "id": "216-承諾-1DDDDE6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
    },
    {
     "committee": "決算",
@@ -7580,7 +6860,7 @@
  },
  {
   "house": "shugiin",
-  "id": "216-承諾-1DDDDEA",
+  "id": "216-承諾-1DDD876",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -7599,7 +6879,7 @@
  },
  {
   "house": "shugiin",
-  "id": "216-承諾-1DDDDEE",
+  "id": "216-承諾-1DDD88A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -7618,7 +6898,7 @@
  },
  {
   "house": "shugiin",
-  "id": "216-承諾-1DDDDF2",
+  "id": "216-承諾-1DDD89E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -7646,7 +6926,7 @@
    }
   ],
   "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8D2.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7A.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和五年度一般会計歳入歳出決算"
  },
@@ -7661,7 +6941,7 @@
    }
   ],
   "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8E6.htm",
+  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7E.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和五年度特別会計歳入歳出決算"
  },
@@ -7676,373 +6956,13 @@
    }
   ],
   "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8FA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDD90E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD90E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDDDFE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDDFE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDDE02",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE02.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDDE06",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE06.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDDE0A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE0A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDF5EA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF5EA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDF5F2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF5F2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDF602",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF602.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DDF616",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF616.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE021A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE021A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE021E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE021E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE0222",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0222.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE0226",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0226.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE0B76",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B76.htm",
-  "status": "未了",
-  "title": "令和五年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE0B7A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B7A.htm",
-  "status": "未了",
-  "title": "令和五年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE0B7E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B7E.htm",
-  "status": "未了",
-  "title": "令和五年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE0B82",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE0B82.htm",
-  "status": "未了",
-  "title": "令和五年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE1146",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1146.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE114A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE114A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE114E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE114E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE1152",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE1152.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE2D7A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE2D7E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "216-決算-1DE2D82",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D82.htm",
   "status": "衆議院で閉会中審査",
   "title": "令和五年度国税収納金整理資金受払計算書"
  },
  {
   "house": "shugiin",
-  "id": "216-決算-1DE2D86",
+  "id": "216-決算-1DDD90E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -8624,51 +7544,6 @@
    }
   ],
   "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD9F6.htm",
-  "status": "未了",
-  "title": "日本放送協会令和五年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-ＮＨＫ決算-1DDDE1E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE1E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和五年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-ＮＨＫ決算-1DDF3E6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF3E6.htm",
-  "status": "未了",
-  "title": "日本放送協会令和五年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "216-ＮＨＫ決算-1DE01CE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 216,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE01CE.htm",
   "status": "本院議了",
   "title": "日本放送協会令和五年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
@@ -9021,88 +7896,13 @@
    }
   ],
   "session": 213,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC012.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "213-承諾-1DDC022",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 213,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC022.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "213-承諾-1DDC032",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 213,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC032.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "213-承諾-1DDC1CE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 213,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC1CE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "213-承諾-1DDC1DE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 213,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC1DE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和五年度特別会計予算総則第二十一条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
- },
- {
-  "house": "shugiin",
-  "id": "213-承諾-1DDC416",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 213,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC416.htm",
   "status": "未了",
   "title": "令和五年度一般会計原油価格・物価高騰対策及び賃上げ促進環境整備対応予備費使用総調書及び各省各庁所管使用調書（その１）"
  },
  {
   "house": "shugiin",
-  "id": "213-承諾-1DDC41A",
+  "id": "213-承諾-1DDC022",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -9117,7 +7917,7 @@
  },
  {
   "house": "shugiin",
-  "id": "213-承諾-1DDC41E",
+  "id": "213-承諾-1DDC032",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -9132,7 +7932,7 @@
  },
  {
   "house": "shugiin",
-  "id": "213-承諾-1DDC422",
+  "id": "213-承諾-1DDC1CE",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -9147,7 +7947,7 @@
  },
  {
   "house": "shugiin",
-  "id": "213-承諾-1DDC426",
+  "id": "213-承諾-1DDC1DE",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -11229,43 +10029,13 @@
    }
   ],
   "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDA926.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-国有財産-1DDA932",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDA932.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-国有財産-1DDAE5E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE5E.htm",
   "status": "本院議了",
   "title": "令和四年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "212-国有財産-1DDAE62",
+  "id": "212-国有財産-1DDA932",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -11308,73 +10078,13 @@
    }
   ],
   "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDA93E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "212-決算-1DDA94E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDA94E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "212-決算-1DDA95E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDA95E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-決算-1DDA96E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDA96E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-決算-1DDAE66",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE66.htm",
   "status": "本院議了",
   "title": "令和四年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "212-決算-1DDAE6A",
+  "id": "212-決算-1DDA94E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -11389,7 +10099,7 @@
  },
  {
   "house": "shugiin",
-  "id": "212-決算-1DDAE6E",
+  "id": "212-決算-1DDA95E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -11404,7 +10114,7 @@
  },
  {
   "house": "shugiin",
-  "id": "212-決算-1DDAE72",
+  "id": "212-決算-1DDA96E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -11960,111 +10670,6 @@
    }
   ],
   "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAB12.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DDAD32",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAD32.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DDCE7E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDCE7E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DDD2FE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD2FE.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DDD7CE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD7CE.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DDDE1A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE1A.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DDF3E2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF3E2.htm",
-  "status": "未了",
-  "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "212-ＮＨＫ決算-1DE01CA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 212,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE01CA.htm",
   "status": "本院議了",
   "title": "日本放送協会令和四年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
@@ -12338,186 +10943,6 @@
    {
     "committee": "決算行政監視",
     "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD83B2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計新型コロナウイルス感染症及び原油価格・物価高騰対策予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD83C2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD83C2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD83D2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD83D2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8566",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8566.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計新型コロナウイルス感染症及び原油価格・物価高騰対策予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8576",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8576.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8586",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8586.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度特別会計予算総則第二十条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8BAA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BAA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計新型コロナウイルス感染症及び原油価格・物価高騰対策予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8BAE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BAE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8BB2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BB2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8BB6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BB6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計新型コロナウイルス感染症及び原油価格・物価高騰対策予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8BBA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BBA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DD8BBE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 211,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BBE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和四年度特別会計予算総則第二十条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
- },
- {
-  "house": "shugiin",
-  "id": "211-承諾-1DDAE46",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
    },
    {
     "committee": "決算",
@@ -12531,7 +10956,7 @@
  },
  {
   "house": "shugiin",
-  "id": "211-承諾-1DDAE4A",
+  "id": "211-承諾-1DD83C2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -12550,7 +10975,7 @@
  },
  {
   "house": "shugiin",
-  "id": "211-承諾-1DDAE4E",
+  "id": "211-承諾-1DD83D2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -12569,7 +10994,7 @@
  },
  {
   "house": "shugiin",
-  "id": "211-承諾-1DDAE52",
+  "id": "211-承諾-1DD8566",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -12588,7 +11013,7 @@
  },
  {
   "house": "shugiin",
-  "id": "211-承諾-1DDAE56",
+  "id": "211-承諾-1DD8576",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -12607,7 +11032,7 @@
  },
  {
   "house": "shugiin",
-  "id": "211-承諾-1DDAE5A",
+  "id": "211-承諾-1DD8586",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -14901,103 +13326,13 @@
    }
   ],
   "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7612.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-国有財産-1DD761E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD761E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-国有財産-1DD779E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD779E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-国有財産-1DD77A2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD77A2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-国有財産-1DD8BA2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BA2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-国有財産-1DD8BA6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8BA6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-国有財産-1DDAE3E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE3E.htm",
   "status": "本院議了",
   "title": "令和三年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "210-国有財産-1DDAE42",
+  "id": "210-国有財産-1DD761E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -15040,193 +13375,13 @@
    }
   ],
   "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD75D6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD75E6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD75E6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD75F6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD75F6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD7606",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7606.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD778E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD778E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD7792",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7792.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD7796",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7796.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD779A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD779A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD8B92",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B92.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD8B96",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B96.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD8B9A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B9A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DD8B9E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B9E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-決算-1DDAE2E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE2E.htm",
   "status": "本院議了",
   "title": "令和三年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "210-決算-1DDAE32",
+  "id": "210-決算-1DD75E6",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -15241,7 +13396,7 @@
  },
  {
   "house": "shugiin",
-  "id": "210-決算-1DDAE36",
+  "id": "210-決算-1DD75F6",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -15256,7 +13411,7 @@
  },
  {
   "house": "shugiin",
-  "id": "210-決算-1DDAE3A",
+  "id": "210-決算-1DD7606",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -15977,141 +14132,6 @@
    }
   ],
   "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD76A6.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DD771E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD771E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DD8B72",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B72.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DDAD0E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAD0E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DDCE7A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDCE7A.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DDD2F6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD2F6.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DDD7C6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD7C6.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DDDE16",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE16.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DDF3DE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF3DE.htm",
-  "status": "未了",
-  "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "210-ＮＨＫ決算-1DE01C6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 210,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE01C6.htm",
   "status": "本院議了",
   "title": "日本放送協会令和三年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
@@ -16580,366 +14600,6 @@
    {
     "committee": "決算行政監視",
     "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD578E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD579E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD579E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD57AE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD57AE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD57BE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD57BE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5A5A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5A5A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5A6A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5A6A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5A7A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5A7A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5A8A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5A8A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F2A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F2A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F2E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F2E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F32",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F32.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F36",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F36.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F3A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F3A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F3E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F3E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F42",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F42.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD5F46",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F46.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD714A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD714A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD714E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD714E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD7152",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7152.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD7156",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7156.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD715A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD715A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD715E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD715E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD7162",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7162.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD7166",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 208,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7166.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和三年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "208-承諾-1DD7726",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
    },
    {
     "committee": "決算",
@@ -16953,7 +14613,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD772A",
+  "id": "208-承諾-1DD579E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -16972,7 +14632,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD772E",
+  "id": "208-承諾-1DD57AE",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -16991,7 +14651,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD7732",
+  "id": "208-承諾-1DD57BE",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -17010,7 +14670,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD7736",
+  "id": "208-承諾-1DD5A5A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -17029,7 +14689,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD773A",
+  "id": "208-承諾-1DD5A6A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -17048,7 +14708,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD773E",
+  "id": "208-承諾-1DD5A7A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -17067,7 +14727,7 @@
  },
  {
   "house": "shugiin",
-  "id": "208-承諾-1DD7742",
+  "id": "208-承諾-1DD5A8A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -19470,193 +17130,13 @@
    }
   ],
   "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C16.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD4C22",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C22.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD4E6E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E6E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD4E72",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E72.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD5F22",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F22.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD5F26",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F26.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD71B2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD71B2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD71B6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD71B6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD7786",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7786.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD778A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD778A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD8B8A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B8A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DD8B8E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B8E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-国有財産-1DDAE26",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE26.htm",
   "status": "本院議了",
   "title": "令和二年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "207-国有財産-1DDAE2A",
+  "id": "207-国有財産-1DD4C22",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -19677,66 +17157,6 @@
    {
     "committee": "決算行政監視",
     "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C32.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "207-承諾-1DD4C42",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C42.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "207-承諾-1DD4C52",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C52.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "207-承諾-1DD4C62",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C62.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
- },
- {
-  "house": "shugiin",
-  "id": "207-承諾-1DD4E76",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
    },
    {
     "committee": "決算",
@@ -19750,7 +17170,7 @@
  },
  {
   "house": "shugiin",
-  "id": "207-承諾-1DD4E7A",
+  "id": "207-承諾-1DD4C42",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -19769,7 +17189,7 @@
  },
  {
   "house": "shugiin",
-  "id": "207-承諾-1DD4E7E",
+  "id": "207-承諾-1DD4C52",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -19788,7 +17208,7 @@
  },
  {
   "house": "shugiin",
-  "id": "207-承諾-1DD4E82",
+  "id": "207-承諾-1DD4C62",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -19816,373 +17236,13 @@
    }
   ],
   "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4BDA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4BEA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4BEA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4BFA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4BFA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4C0A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C0A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4E5E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E5E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4E62",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E62.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4E66",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E66.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD4E6A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E6A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD5F12",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F12.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD5F16",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F16.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD5F1A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F1A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD5F1E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F1E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD718E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD718E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD7192",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7192.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD7196",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7196.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD719A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD719A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD7766",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7766.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD776A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD776A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD776E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD776E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD7772",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7772.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD8B7A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B7A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD8B7E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B7E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD8B82",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B82.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DD8B86",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B86.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-決算-1DDAE16",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE16.htm",
   "status": "本院議了",
   "title": "令和二年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "207-決算-1DDAE1A",
+  "id": "207-決算-1DD4BEA",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -20197,7 +17257,7 @@
  },
  {
   "house": "shugiin",
-  "id": "207-決算-1DDAE1E",
+  "id": "207-決算-1DD4BFA",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -20212,7 +17272,7 @@
  },
  {
   "house": "shugiin",
-  "id": "207-決算-1DDAE22",
+  "id": "207-決算-1DD4C0A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -20431,186 +17491,6 @@
  {
   "house": "shugiin",
   "id": "207-ＮＨＫ決算-1DD4DE2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4DE2.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DD4E0A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E0A.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DD5E2A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5E2A.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DD7042",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7042.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DD771A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD771A.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DD8B6E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD8B6E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DDAD0A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAD0A.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DDCE76",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDCE76.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DDD2EE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD2EE.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DDD7BE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD7BE.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DDDE12",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDDE12.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DDF3DA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 207,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDF3DA.htm",
-  "status": "未了",
-  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "207-ＮＨＫ決算-1DE01C2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -21183,103 +18063,13 @@
    }
   ],
   "session": 204,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD21B2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "204-承諾-1DD21C2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 204,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD21C2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "204-承諾-1DD21D2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 204,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD21D2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "204-承諾-1DD21E2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 204,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD21E2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度特別会計予算総則第十九条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "204-承諾-1DD2416",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 204,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2416.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "204-承諾-1DD2426",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 204,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2426.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和二年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "204-承諾-1DD2976",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 204,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2976.htm",
   "status": "未了",
   "title": "令和二年度一般会計新型コロナウイルス感染症対策予備費使用総調書及び各省各庁所管使用調書（その１）"
  },
  {
   "house": "shugiin",
-  "id": "204-承諾-1DD297A",
+  "id": "204-承諾-1DD21C2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -21294,7 +18084,7 @@
  },
  {
   "house": "shugiin",
-  "id": "204-承諾-1DD297E",
+  "id": "204-承諾-1DD21D2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -21309,7 +18099,7 @@
  },
  {
   "house": "shugiin",
-  "id": "204-承諾-1DD2982",
+  "id": "204-承諾-1DD21E2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -21324,7 +18114,7 @@
  },
  {
   "house": "shugiin",
-  "id": "204-承諾-1DD2986",
+  "id": "204-承諾-1DD2416",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -21339,7 +18129,7 @@
  },
  {
   "house": "shugiin",
-  "id": "204-承諾-1DD298A",
+  "id": "204-承諾-1DD2426",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -23701,253 +20491,13 @@
    }
   ],
   "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0CB6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD0CC2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0CC2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD0FFA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FFA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD0FFE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FFE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD296E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD296E.htm",
-  "status": "未了",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD2972",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2972.htm",
-  "status": "未了",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD3622",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD3622.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD3626",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD3626.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD4B22",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B22.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD4B26",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B26.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD4E56",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E56.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD4E5A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E5A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD5F0A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F0A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD5F0E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F0E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD71AA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD71AA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD71AE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD71AE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-国有財産-1DD777E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD777E.htm",
   "status": "本院議了",
   "title": "令和元年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "203-国有財産-1DD7782",
+  "id": "203-国有財産-1DD0CC2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -23990,493 +20540,13 @@
    }
   ],
   "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0C7A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0C8A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0C8A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0C9A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0C9A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0CAA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0CAA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0FEA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FEA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0FEE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FEE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0FF2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FF2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD0FF6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FF6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD295E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD295E.htm",
-  "status": "未了",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD2962",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2962.htm",
-  "status": "未了",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD2966",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2966.htm",
-  "status": "未了",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD296A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD296A.htm",
-  "status": "未了",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD3606",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD3606.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD360A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD360A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD360E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD360E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD3612",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD3612.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4B0A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B0A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4B0E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B0E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4B12",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B12.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4B16",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B16.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4E3E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E3E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4E42",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E42.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4E46",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E46.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD4E4A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E4A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD5EF2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EF2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD5EF6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EF6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD5EFA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EFA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD5EFE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EFE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD717E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD717E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD7182",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7182.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD7186",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7186.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD718A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD718A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-決算-1DD7756",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7756.htm",
   "status": "本院議了",
   "title": "令和元年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "203-決算-1DD775A",
+  "id": "203-決算-1DD0C8A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -24491,7 +20561,7 @@
  },
  {
   "house": "shugiin",
-  "id": "203-決算-1DD775E",
+  "id": "203-決算-1DD0C9A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -24506,7 +20576,7 @@
  },
  {
   "house": "shugiin",
-  "id": "203-決算-1DD7762",
+  "id": "203-決算-1DD0CAA",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -24799,111 +20869,6 @@
  {
   "house": "shugiin",
   "id": "203-ＮＨＫ決算-1DD0E46",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0E46.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD106E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD106E.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD2836",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2836.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD35EE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD35EE.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD4B32",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B32.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD4E02",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E02.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD5E26",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 203,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5E26.htm",
-  "status": "未了",
-  "title": "日本放送協会令和元年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "203-ＮＨＫ決算-1DD703E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -25466,141 +21431,6 @@
    {
     "committee": "決算行政監視",
     "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF292.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DCF366",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF366.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DCF36E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF36E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DCF5FA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5FA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DCF5FE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5FE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DCF602",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF602.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DD06DA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06DA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DD06DE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06DE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DD06E2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 201,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06E2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "令和元年度特別会計予備費使用総調書及び各省各庁所管使用調書"
- },
- {
-  "house": "shugiin",
-  "id": "201-承諾-1DD0F96",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
    },
    {
     "committee": "決算",
@@ -25614,7 +21444,7 @@
  },
  {
   "house": "shugiin",
-  "id": "201-承諾-1DD0F9A",
+  "id": "201-承諾-1DCF366",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -25633,7 +21463,7 @@
  },
  {
   "house": "shugiin",
-  "id": "201-承諾-1DD0F9E",
+  "id": "201-承諾-1DCF36E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -27672,343 +23502,13 @@
    }
   ],
   "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE422.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DCE42A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE42A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DCE61A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE61A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DCE61E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE61E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DCF5F2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5F2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DCF5F6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5F6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD0732",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0732.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD0736",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0736.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD0FE2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FE2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD0FE6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FE6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD2956",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2956.htm",
-  "status": "未了",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD295A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD295A.htm",
-  "status": "未了",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD361A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD361A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD361E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD361E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD4B1A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B1A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD4B1E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B1E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD4E4E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E4E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD4E52",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E52.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD5F02",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F02.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD5F06",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5F06.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD71A2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD71A2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD71A6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD71A6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-国有財産-1DD7776",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7776.htm",
   "status": "本院議了",
   "title": "平成三十年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "200-国有財産-1DD777A",
+  "id": "200-国有財産-1DCE42A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -28070,673 +23570,13 @@
    }
   ],
   "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE3F6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE402",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE402.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE40E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE40E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE41A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE41A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE60A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE60A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE60E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE60E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE612",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE612.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCE616",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE616.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCF5E2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5E2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCF5E6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5E6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCF5EA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5EA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DCF5EE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5EE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD0722",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0722.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD0726",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0726.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD072A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD072A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD072E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD072E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD0FD2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FD2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD0FD6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FD6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD0FDA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FDA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD0FDE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FDE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD2946",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2946.htm",
-  "status": "未了",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD294A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD294A.htm",
-  "status": "未了",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD294E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD294E.htm",
-  "status": "未了",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD2952",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2952.htm",
-  "status": "未了",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD35F6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD35F6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD35FA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD35FA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD35FE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD35FE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD3602",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD3602.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4AFA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4AFA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4AFE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4AFE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4B02",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B02.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4B06",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B06.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4E2E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E2E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4E32",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E32.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4E36",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E36.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD4E3A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4E3A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD5EE2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EE2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD5EE6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EE6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD5EEA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EEA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD5EEE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5EEE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD716E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD716E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD7172",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7172.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD7176",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7176.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD717A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD717A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-決算-1DD7746",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7746.htm",
   "status": "本院議了",
   "title": "平成三十年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "200-決算-1DD774A",
+  "id": "200-決算-1DCE402",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -28751,7 +23591,7 @@
  },
  {
   "house": "shugiin",
-  "id": "200-決算-1DD774E",
+  "id": "200-決算-1DCE40E",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -28766,7 +23606,7 @@
  },
  {
   "house": "shugiin",
-  "id": "200-決算-1DD7752",
+  "id": "200-決算-1DCE41A",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -29225,156 +24065,6 @@
    }
   ],
   "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE4DE.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DCE53A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE53A.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DCF656",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF656.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD061A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD061A.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD106A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD106A.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD2832",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD2832.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD35EA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD35EA.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD4B2E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4B2E.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD4DFE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4DFE.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD5E22",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD5E22.htm",
-  "status": "未了",
-  "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "200-ＮＨＫ決算-1DD703A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 200,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD703A.htm",
   "status": "本院議了",
   "title": "日本放送協会平成三十年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
@@ -29406,36 +24096,6 @@
    {
     "committee": "決算行政監視",
     "house": "shugiin"
-   }
-  ],
-  "session": 198,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCA2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計予備費使用総調書及び各省各庁所管使用調書（その１）"
- },
- {
-  "house": "shugiin",
-  "id": "198-承諾-1DCDCAA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 198,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCAA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成三十年度一般会計予備費使用総調書及び各省各庁所管使用調書（その２）"
- },
- {
-  "house": "shugiin",
-  "id": "198-承諾-1DCE5CE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
    },
    {
     "committee": "決算",
@@ -29449,7 +24109,7 @@
  },
  {
   "house": "shugiin",
-  "id": "198-承諾-1DCE5D2",
+  "id": "198-承諾-1DCDCAA",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -29830,133 +24490,13 @@
    }
   ],
   "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCF6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DCDCFA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCFA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DCE602",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE602.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DCE606",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE606.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DCF5DA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5DA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DCF5DE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5DE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DD071A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD071A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DD071E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD071E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-国有財産-1DD0FCA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FCA.htm",
   "status": "本院議了",
   "title": "平成二十九年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "197-国有財産-1DD0FCE",
+  "id": "197-国有財産-1DCDCFA",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -29980,253 +24520,13 @@
    }
   ],
   "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCDA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCDCDE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCDE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCDCE2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCE2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCDCE6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCE6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCE5EA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5EA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCE5EE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5EE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCE5F2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5F2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCE5F6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5F6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCF5C2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5C2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCF5C6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5C6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCF5CA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5CA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DCF5CE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5CE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DD0702",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0702.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DD0706",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0706.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DD070A",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD070A.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DD070E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD070E.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十九年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-決算-1DD0FB2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FB2.htm",
   "status": "本院議了",
   "title": "平成二十九年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "197-決算-1DD0FB6",
+  "id": "197-決算-1DCDCDE",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -30241,7 +24541,7 @@
  },
  {
   "house": "shugiin",
-  "id": "197-決算-1DD0FBA",
+  "id": "197-決算-1DCDCE2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -30256,7 +24556,7 @@
  },
  {
   "house": "shugiin",
-  "id": "197-決算-1DD0FBE",
+  "id": "197-決算-1DCDCE6",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -30347,66 +24647,6 @@
  {
   "house": "shugiin",
   "id": "197-ＮＨＫ決算-1DCDBCA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDBCA.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十九年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-ＮＨＫ決算-1DCE536",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE536.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十九年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-ＮＨＫ決算-1DCF652",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF652.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十九年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-ＮＨＫ決算-1DD0616",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 197,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0616.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十九年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "197-ＮＨＫ決算-1DD1066",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -30764,133 +25004,13 @@
    }
   ],
   "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCEE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DCDCF2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCF2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DCE5FA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5FA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DCE5FE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5FE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DCF5D2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5D2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DCF5D6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5D6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DD0712",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0712.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産増減及び現在額総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DD0716",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0716.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国有財産無償貸付状況総計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-国有財産-1DD0FC2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FC2.htm",
   "status": "本院議了",
   "title": "平成二十八年度国有財産増減及び現在額総計算書"
  },
  {
   "house": "shugiin",
-  "id": "195-国有財産-1DD0FC6",
+  "id": "195-国有財産-1DCDCF2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -30914,253 +25034,13 @@
    }
   ],
   "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCBA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCDCC2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCC2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCDCCA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCCA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCDCD2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCD2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCE5DA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5DA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCE5DE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5DE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCE5E2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5E2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCE5E6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE5E6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCF5B2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5B2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCF5B6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5B6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCF5BA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5BA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DCF5BE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF5BE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DD06F2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06F2.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度一般会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DD06F6",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06F6.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度特別会計歳入歳出決算"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DD06FA",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06FA.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度国税収納金整理資金受払計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DD06FE",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD06FE.htm",
-  "status": "衆議院で閉会中審査",
-  "title": "平成二十八年度政府関係機関決算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-決算-1DD0FA2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "決算行政監視",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FA2.htm",
   "status": "本院議了",
   "title": "平成二十八年度一般会計歳入歳出決算"
  },
  {
   "house": "shugiin",
-  "id": "195-決算-1DD0FA6",
+  "id": "195-決算-1DCDCC2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -31175,7 +25055,7 @@
  },
  {
   "house": "shugiin",
-  "id": "195-決算-1DD0FAA",
+  "id": "195-決算-1DCDCCA",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -31190,7 +25070,7 @@
  },
  {
   "house": "shugiin",
-  "id": "195-決算-1DD0FAE",
+  "id": "195-決算-1DCDCD2",
   "kind": "その他",
   "referredCommittees": [
    {
@@ -31251,66 +25131,6 @@
  {
   "house": "shugiin",
   "id": "195-ＮＨＫ決算-1DCDBC2",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDBC2.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十八年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-ＮＨＫ決算-1DCE532",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE532.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十八年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-ＮＨＫ決算-1DCF64E",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCF64E.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十八年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-ＮＨＫ決算-1DD0612",
-  "kind": "その他",
-  "referredCommittees": [
-   {
-    "committee": "総務",
-    "house": "shugiin"
-   }
-  ],
-  "session": 195,
-  "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0612.htm",
-  "status": "未了",
-  "title": "日本放送協会平成二十八年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
- },
- {
-  "house": "shugiin",
-  "id": "195-ＮＨＫ決算-1DD1062",
   "kind": "その他",
   "referredCommittees": [
    {
