@@ -119,10 +119,29 @@ describe("MemberPage 提出法案の付託委員会（#1377）", () => {
     expect(within(rowOf("議案 221-衆法-9")).getByText(/数えていない値/)).toBeInTheDocument();
   });
 
-  it("「すべて」タブ（プリレンダーの既定）の行にも付託委員会が出る", () => {
+  it("付託日があれば院ごとに添え、「審査省略」のように無ければ何も足さない（#1181）", async () => {
+    await openBillTab(
+      withBills([
+        bill("221-衆法-8", "2026-06-01", { shugiin: { committee: "経済産業", date: "2026-06-02" }, sangiin: { committee: "経済産業", date: "2026-06-20" } }),
+        bill("221-衆法-7", "2026-05-01", { shugiin: { noteText: "審査省略" }, sangiin: { unknownText: "数えていない値", date: "2026-05-18" } }),
+      ]),
+    );
+    const cellLines = (title: string) => [...rowOf(title).querySelectorAll('[data-col="referral"] > *')].map((e) => e.textContent);
+    expect(cellLines("議案 221-衆法-8")).toEqual(["衆・経済産業最新の付託 2026.06.02", "参・経済産業最新の付託 2026.06.20"]);
+    expect(cellLines("議案 221-衆法-7")).toEqual(["審査省略", "参・「数えていない値」（委員会名として未確認の記載）最新の付託 2026.05.18"]);
+  });
+
+  it("付託日はチップに出さず、日付の違う同じ委員会は 1 つのチップのまま", async () => {
+    await openBillTab(withBills(bills));
+    expect(within(chipGroup()).getAllByRole("button", { name: "環境" })).toHaveLength(1);
+    expect(chipGroup().textContent).not.toMatch(/\d{4}\./);
+  });
+
+  it("「すべて」タブ（プリレンダーの既定）の行にも付託委員会と付託日が出る", () => {
     render(<MemberPage detail={withBills(bills)} meta={meta} />);
     const row = screen.getByText("議案 221-衆法-3").closest("li")!;
-    expect(row.textContent).toContain("付託委員会 経済産業");
+    expect(row.textContent).toContain("付託委員会 経済産業（最新の付託 2026.05.02）");
+    expect(screen.getByText("議案 221-衆法-2").closest("li")!.textContent).toMatch(/付託委員会 審査省略(?!（)/);
     expect(screen.getByText("議案 221-衆法-4").closest("li")!.textContent).toContain("付託の記録なし");
   });
 });
