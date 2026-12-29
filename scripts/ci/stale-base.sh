@@ -36,7 +36,7 @@
 #     H = head                     what the branch has
 #   `gained` = lines in B that are not in M — everything main added since the branch was cut. Nobody on
 #   this branch has decided anything about them. `lost` = those that are absent from H.
-#   Comparison is by exact line content as a multiset (`comm` over sorted, occurrence-numbered lines), so
+#   Comparison is by exact line content as a multiset (set operations on occurrence-numbered lines), so
 #   a line that legitimately appears N times keeps its N copies. Nothing here parses diff output.
 #
 #   By construction this stays quiet for: an up-to-date base; a deliberate deletion of lines that existed
@@ -82,6 +82,11 @@ usage() {
   echo "       $0 --data-freshness [<base-ref>] [<head-ref>]" >&2
   exit 2
 }
+
+# <a> の行のうち、<b> に在るもの / 無いもの。`comm` は使わない: ubuntu-26.04 の uutils 版は行末の改行まで比べるので、
+# 「空行の次に TAB 始まりの行」のような正しい並びを「not in sorted order」と断って落ちる。
+lines_in()     { LC_ALL=C awk 'FILENAME == ARGV[1] { b[$0]; next } $0 in b' "$2" "$1"; }
+lines_not_in() { LC_ALL=C awk 'FILENAME == ARGV[1] { b[$0]; next } !($0 in b)' "$2" "$1"; }
 
 # --verify <file> [<head-ref>] — every `<path>\t<line>` in <file> must still be in <head-ref>.
 # This is the mode the failure message points at, and it is the only one that means anything after a
@@ -273,7 +278,7 @@ if [[ ${1:-} == --data-freshness ]]; then
   # この枝が新しく足したファイル = head − base − merge-base。
   # `--all`: 枝と main が互いを取り込んでいると merge-base は複数在りうる。どれか 1 つにでも
   # 在ったファイルは、新しいファイルではない。
-  LC_ALL=C comm -13 "$DFTMP/base-paths" "$DFTMP/head-paths" > "$DFTMP/new-paths"
+  lines_not_in "$DFTMP/head-paths" "$DFTMP/base-paths" > "$DFTMP/new-paths"
   if [[ -s "$DFTMP/new-paths" ]]; then
     DF_MERGE_BASES=$(git merge-base --all "$DF_BASE_SHA" "$DF_HEAD_SHA") || {
       { echo "stale-base --data-freshness: $DF_BASE と $DF_HEAD の merge-base が求められないので、次のファイルが「新しく足したもの」か「$DF_BASE が消したもの」かを**測れません**。"
@@ -283,7 +288,7 @@ if [[ ${1:-} == --data-freshness ]]; then
     }
     while IFS= read -r dfmb; do
       df_list merge-base "$dfmb"
-      LC_ALL=C comm -23 "$DFTMP/new-paths" "$DFTMP/merge-base-paths" > "$DFTMP/new-rest"
+      lines_not_in "$DFTMP/new-paths" "$DFTMP/merge-base-paths" > "$DFTMP/new-rest"
       mv "$DFTMP/new-rest" "$DFTMP/new-paths"
     done <<< "$DF_MERGE_BASES"
   fi
@@ -565,7 +570,7 @@ if [[ ${1:-} == --net-deletions ]]; then
   }
   NTMP=$(mktemp -d); trap 'rm -rf "$NTMP"' EXIT
 
-  # Same multiset spelling as the default mode: sorted, occurrence-numbered lines, so `comm` subtracts
+  # Same multiset spelling as the default mode: sorted, occurrence-numbered lines, so this subtracts
   # multisets and a line that legitimately appears N times keeps its N copies. Nothing parses diff text
   # (`git diff | grep -c '^-[^-]'` counts 0 for a deleted line that itself starts with `-`, which is
   # every bullet in the document this is meant to protect).
@@ -601,12 +606,12 @@ if [[ ${1:-} == --net-deletions ]]; then
     nd_multiset "$ND_HEAD_SHA"   "$ndpath" > "$NTMP/h"
     nd_multiset "$ND_MERGE_BASE" "$ndpath" > "$NTMP/m"
     # Only lines that are BOTH on the base now AND were there when the branch was cut: those are the
-    # ones this branch definitely saw and then removed. `comm -12` is the intersection.
-    LC_ALL=C comm -12 "$NTMP/b" "$NTMP/m" > "$NTMP/had"
-    LC_ALL=C comm -23 "$NTMP/had" "$NTMP/h" > "$NTMP/lost"
+    # ones this branch definitely saw and then removed.
+    lines_in "$NTMP/b" "$NTMP/m" > "$NTMP/had"
+    lines_not_in "$NTMP/had" "$NTMP/h" > "$NTMP/lost"
     # Symmetrically, `added` must only count what the BRANCH added, not what main added since the fork —
     # otherwise main moving on inflates it and hides a real net deletion.
-    LC_ALL=C comm -13 "$NTMP/m" "$NTMP/h" > "$NTMP/added"
+    lines_not_in "$NTMP/h" "$NTMP/m" > "$NTMP/added"
     nlost=$(wc -l < "$NTMP/lost")
     nadded=$(wc -l < "$NTMP/added")
     [[ $nlost -gt 0 ]] || continue
@@ -755,7 +760,7 @@ done
 is_conflicted() { [[ -v CONFLICTED["$1"] ]]; }
 
 # multiset <tree-ish> <path> → the file's lines, sorted, each prefixed with its occurrence number, so
-# that `comm` on two of these subtracts multisets.
+# that `lines_not_in` on two of these subtracts multisets.
 # A path absent from that tree (or not a regular file) yields nothing, and that is a real answer, not an
 # error: it is how "main deleted this file" and "the branch never had it" are expressed. `git show` exits
 # 128 there, so the existence check is explicit — under `set -o pipefail` a bare `2>/dev/null` would
@@ -805,10 +810,10 @@ for path in "${CANDIDATES[@]}"; do
   [[ -n "$path" ]] || continue
   multiset "$BASE_SHA"   "$path" > "$TMP/b"
   multiset "$MERGE_BASE" "$path" > "$TMP/m"
-  LC_ALL=C comm -23 "$TMP/b" "$TMP/m" > "$TMP/gained"   # what main added to this file since we branched
+  lines_not_in "$TMP/b" "$TMP/m" > "$TMP/gained"   # what main added to this file since we branched
   [[ -s "$TMP/gained" ]] || continue
   multiset "$HEAD_SHA" "$path" > "$TMP/h"
-  LC_ALL=C comm -23 "$TMP/gained" "$TMP/h" > "$TMP/lost"
+  lines_not_in "$TMP/gained" "$TMP/h" > "$TMP/lost"
   n=$(wc -l < "$TMP/lost")
   [[ $n -gt 0 ]] || continue
   if is_conflicted "$path"; then
