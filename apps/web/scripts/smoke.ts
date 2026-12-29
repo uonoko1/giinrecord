@@ -106,8 +106,8 @@ const spaFallback = checkSpaFallback(files);
 // #610: nginx が 404 の本文として返す、catch-all のプリレンダー済みページ。JS 無しでも「見つかりません」が読めること
 const notFoundPage = checkNotFoundPage(files);
 
-/** Upper bound for the bulk zip. data/ is ~41 MB raw (5 sessions) and deflates to a few MB; raise deliberately when sessions grow. */
-const ARCHIVE_MAX_BYTES = Number(process.env.ARCHIVE_MAX_BYTES ?? 50 * 1024 * 1024);
+/** Catches a runaway zip, not normal growth: 47.7 MB on 2026-12-29, about +10 MB per ordinary Diet session. Exceeding it blocks the daily data PR, so raise it before it is reached. */
+const ARCHIVE_MAX_BYTES = Number(process.env.ARCHIVE_MAX_BYTES ?? 100 * 1024 * 1024);
 const archivePath = path.join(buildDir, "data", ARCHIVE_NAME);
 const archive = files.has(`data/${ARCHIVE_NAME}`) ? await readFile(archivePath) : undefined;
 const dataFileCount = (await collectDataFiles(dataDir)).length;
