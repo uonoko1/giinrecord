@@ -65,7 +65,7 @@
 # 終了コード:
 #   0  入った
 #   1  入らなかった（コマンドが落ちた）。**ミラーのせいではない**ので、そう言う
-#   7  **予算を使い切った**（= ミラーに届かなかった／遅すぎた）。**この 7 が「測れなかった」である**
+#   7  **予算を使い切った**（= ミラーに届かなかった／遅すぎた）か、その前に apt が接続を諦めた。**この 7 が「測れなかった」である**
 #      **1 と 7 の呼び分けがこのスクリプトの要点である**（#1254 の実害は「無言」だった）
 #
 # テスト: scripts/ci/test/playwright-deps.test.sh
@@ -105,6 +105,8 @@ if [[ $2 == true ]]; then
 else
   CMD=(pnpm --filter web exec playwright install --with-deps chromium)
 fi
+# apt を叩く前に、前の run が控えた deb で足りるかを見る。同じ上限の内側で走る。
+CMD=(bash "$(dirname "${BASH_SOURCE[0]}")/playwright-debs.sh" "$2" "${CMD[@]}")
 
 # `${PW_DEPS_CMD_OVERRIDE:-}` はテストが偽のコマンドを差すための口。
 # **CI では設定しない**（設定されていたら実物の代わりにそれを走らせる）。
@@ -159,9 +161,15 @@ while :; do
       exit 7
     fi
     # **いまは ATTEMPTS=1 なので、ここには来ない**（上の `-ge` が必ず成立する）。
-    # **経路は残す**——孫まで殺す実装が入れば ATTEMPTS を上げられる。その日まで到達不能である。
+    # 上のグループごとの KILL でも上げられない。sudo の下の apt は root なので、runner のユーザーの
+    # KILL が届かず、ロックを握ったまま残る（2026-12-30、26.04 の uutils と sudo と本物の apt で実測）。
     echo "playwright-deps: 入れ直す" >&2
     continue
+  fi
+
+  if [[ $rc -eq 7 ]]; then
+    echo "playwright-deps: ミラーに届かなかった（上限の前に apt が接続を諦めた）。Ubuntu のミラー障害が疑われる。コードの赤ではない。" >&2
+    exit 7
   fi
 
   # 時間切れ以外で落ちた＝ミラーのせいではない。**そう言う**（取り違えると #1254 の逆をやる）。
