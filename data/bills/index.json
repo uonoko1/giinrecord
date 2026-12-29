@@ -66,6 +66,12 @@
   "house": "shugiin",
   "id": "222-参法-2",
   "kind": "参法",
+  "referredCommittees": [
+   {
+    "committee": "消費税・支援金法案に関する特別",
+    "house": "sangiin"
+   }
+  ],
   "session": 222,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3762.htm",
   "status": "議決不要",
@@ -75,6 +81,12 @@
   "house": "shugiin",
   "id": "222-参法-3",
   "kind": "参法",
+  "referredCommittees": [
+   {
+    "committee": "消費税・支援金法案に関する特別",
+    "house": "sangiin"
+   }
+  ],
   "session": 222,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE377A.htm",
   "status": "参議院議了",
@@ -120,6 +132,12 @@
   "house": "shugiin",
   "id": "222-参法-8",
   "kind": "参法",
+  "referredCommittees": [
+   {
+    "committee": "消費税・支援金法案に関する特別",
+    "house": "sangiin"
+   }
+  ],
   "session": 222,
   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE38EA.htm",
   "status": "参議院議了",
@@ -381,6 +399,10 @@
    {
     "committee": "財務金融",
     "house": "shugiin"
+   },
+   {
+    "committee": "消費税・支援金法案に関する特別",
+    "house": "sangiin"
    }
   ],
   "session": 222,
