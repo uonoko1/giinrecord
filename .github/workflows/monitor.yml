@@ -107,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # #1185: `deploy` check は「main の `data/` の最新コミット時刻」を要るので、
           # **その 1 本が読める深さだけ**取る（既定の depth=1 では `git log -- data/` が空になる）。
@@ -152,7 +152,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: probe https://staging.giinrecord.jp through Cloudflare Access (twice on failure) → Issues
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
