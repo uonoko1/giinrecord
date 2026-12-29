@@ -19947,5 +19947,635 @@
   "name": "藤木 卓一郎",
   "profileUrl": "https://www.pref.saga.lg.jp/gikai/kiji00366725/index.html",
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji00366725/index.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "別府市",
+  "group": "日本共産党",
+  "id": "p_44_beppusi_endo",
+  "kana": "えんど ひさこ",
+  "name": "猿渡 久子",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-beppusi.html#endo",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "別府市",
+  "group": "県民クラブ",
+  "id": "p_44_beppusi_harada",
+  "kana": "はらだ たかし",
+  "name": "原田 孝司",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-beppusi.html#harada",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "別府市",
+  "group": "自由民主党",
+  "id": "p_44_beppusi_masuda",
+  "kana": "ますだ みつぐ",
+  "name": "桝田 貢",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-beppusi.html#masuda",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "別府市",
+  "group": "自由民主党",
+  "id": "p_44_beppusi_shima",
+  "kana": "しま こういち",
+  "name": "嶋 幸一",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-beppusi.html#shima",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "別府市",
+  "group": "公明党",
+  "id": "p_44_beppusi_todaka",
+  "kana": "とだか けんじ",
+  "name": "戸高 賢史",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-beppusi.html#todaka",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "日出町",
+  "group": "自由民主党",
+  "id": "p_44_hayami_miura",
+  "kana": "みうら まさおみ",
+  "name": "三浦 正臣",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-hayami.html#miura",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "日田市",
+  "group": "自由民主党",
+  "id": "p_44_hida_nakano",
+  "kana": "なかの てつろう",
+  "name": "中野 哲朗",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-hida.html#nakano",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "日田市",
+  "group": "自由民主党",
+  "id": "p_44_hida_okano",
+  "kana": "おかの りょうこ",
+  "name": "岡野 涼子",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-hida.html#okano",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "杵築市",
+  "group": "自由民主党",
+  "id": "p_44_kitsuki_abe",
+  "kana": "あべ ながお",
+  "name": "阿部 長夫",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-kitsuki.html#abe",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "国東市・姫島村",
+  "group": "自由民主党",
+  "id": "p_44_kunisaki_kiduki",
+  "kana": "きづき しんじ",
+  "name": "木付 親次",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-kunisaki.html#kiduki",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "九重町・玖珠町",
+  "group": "自由民主党",
+  "id": "p_44_kusu_ogawa",
+  "kana": "おがわ かつみ",
+  "name": "小川 克己",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-kusu.html#ogawa",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "中津市",
+  "group": "自由民主党",
+  "id": "p_44_nakatsu_imayoshi",
+  "kana": "いまよし じろう",
+  "name": "今吉 次郎",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-nakatsu.html#imayoshi",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "中津市",
+  "group": "自由民主党",
+  "id": "p_44_nakatsu_otomo",
+  "kana": "おおとも えいじ",
+  "name": "大友 栄二",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-nakatsu.html#otomo",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "中津市",
+  "group": "県民クラブ",
+  "id": "p_44_nakatsu_yoshimura",
+  "kana": "よしむら なおひさ",
+  "name": "吉村 尚久",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-nakatsu.html#yoshimura",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "自由民主党",
+  "id": "p_44_ooita_abe",
+  "kana": "あべ えいじん",
+  "name": "阿部 英仁",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#abe",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "自由民主党",
+  "id": "p_44_ooita_anami",
+  "kana": "あなみ のりあき",
+  "name": "穴見 憲昭",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#anami",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "自由民主党",
+  "id": "p_44_ooita_aso",
+  "kana": "あそう えいさく",
+  "name": "麻生 栄作",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#aso",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "自由民主党",
+  "id": "p_44_ooita_goto",
+  "kana": "ごとう しんたろう",
+  "name": "後藤 慎太郎",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#goto",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "県民クラブ",
+  "id": "p_44_ooita_hukuzaki",
+  "kana": "ふくざき ともゆき",
+  "name": "福崎 智幸",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#hukuzaki",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "県民クラブ",
+  "id": "p_44_ooita_kida",
+  "kana": "きだ のぼる",
+  "name": "木田 昇",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#kida",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "県民クラブ",
+  "id": "p_44_ooita_mitarai",
+  "kana": "みたらい ともひろ",
+  "name": "御手洗 朋宏",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#mitarai",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "日本維新の会",
+  "id": "p_44_ooita_miura",
+  "kana": "みうら よしのり",
+  "name": "三浦 由紀",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#miura",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "県民クラブ",
+  "id": "p_44_ooita_morinaga",
+  "kana": "もりなが のぶゆき",
+  "name": "守永 信幸",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#morinaga",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "公明党",
+  "id": "p_44_ooita_sawada",
+  "kana": "さわだ ともひろ",
+  "name": "澤田 友広",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#sawada",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "自由民主党",
+  "id": "p_44_ooita_syutou",
+  "kana": "しゅとう けんじろう",
+  "name": "首藤 健二郎",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#syutou",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "日本共産党",
+  "id": "p_44_ooita_tutumi",
+  "kana": "つつみ えいぞう",
+  "name": "堤 栄三",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#tutumi",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "大分市",
+  "group": "公明党",
+  "id": "p_44_ooita_yoshimura",
+  "kana": "よしむら あきひこ",
+  "name": "𠮷村 哲彦",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-ooita.html#yoshimura",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "豊後大野市",
+  "group": "自由民主党",
+  "id": "p_44_oono_mori",
+  "kana": "もり せいいち",
+  "name": "森 誠一",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-oono.html#mori",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "豊後大野市",
+  "group": "県民クラブ",
+  "id": "p_44_oono_tamada",
+  "kana": "たまだ てるよし",
+  "name": "玉田 輝義",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-oono.html#tamada",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "佐伯市",
+  "group": "自由民主党",
+  "id": "p_44_saiki_kiyota",
+  "kana": "きよた てつや",
+  "name": "清田 哲也",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-saiki.html#kiyota",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "佐伯市",
+  "group": "自由民主党",
+  "id": "p_44_saiki_mitarai",
+  "kana": "みたらい よしお",
+  "name": "御手洗 吉生",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-saiki.html#mitarai",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "佐伯市",
+  "group": "県民クラブ",
+  "id": "p_44_saiki_narisako",
+  "kana": "なりさこ けんじ",
+  "name": "成迫 健児",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-saiki.html#narisako",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "豊後高田市",
+  "group": "無所属の会",
+  "id": "p_44_takada_sato",
+  "kana": "さとう ゆきのり",
+  "name": "佐藤 之則",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-takada.html#sato",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "竹田市",
+  "group": "自由民主党",
+  "id": "p_44_takeda_miyanari",
+  "kana": "みやなり こういちろう",
+  "name": "宮成 公一郎",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-takeda.html#miyanari",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "津久見市",
+  "group": "自由民主党",
+  "id": "p_44_tsukumi_kotegawa",
+  "kana": "こてがわ まさはる",
+  "name": "古手川 正治",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-tsukumi.html#kotegawa",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "宇佐市",
+  "group": "自由民主党",
+  "id": "p_44_usa_motoyoshi",
+  "kana": "もとよし としひろ",
+  "name": "元吉 俊博",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-usa.html#motoyoshi",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "宇佐市",
+  "group": "志士の会",
+  "id": "p_44_usa_suemune",
+  "kana": "すえむね ひでお",
+  "name": "末宗 秀雄",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-usa.html#suemune",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "宇佐市",
+  "group": "県民クラブ",
+  "id": "p_44_usa_wakayama",
+  "kana": "わかやま まさとし",
+  "name": "若山 雅敏",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-usa.html#wakayama",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "臼杵市",
+  "group": "自由民主党",
+  "id": "p_44_usuki_shimura",
+  "kana": "しむら まなぶ",
+  "name": "志村 学",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-usuki.html#shimura",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "臼杵市",
+  "group": "県民クラブ",
+  "id": "p_44_usuki_takahashi",
+  "kana": "たかはし はじめ",
+  "name": "高橋 肇",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-usuki.html#takahashi",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "由布市",
+  "group": "県民クラブ",
+  "id": "p_44_yuhu_ninomiya",
+  "kana": "にのみや けんじ",
+  "name": "二ノ宮 健治",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-yuhu.html#ninomiya",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+ },
+ {
+  "asOf": "2026-04-07",
+  "assemblyId": "pref-44",
+  "counts": {
+   "rollcalls": 532
+  },
+  "current": true,
+  "district": "由布市",
+  "group": "自由民主党",
+  "id": "p_44_yuhu_oota",
+  "kana": "おおた まさみ",
+  "name": "太田 正美",
+  "profileUrl": "https://www.pref.oita.jp/site/gikai/giin-yuhu.html#oota",
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
  }
 ]

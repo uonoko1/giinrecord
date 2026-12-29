@@ -1,0 +1,539 @@
+{
+ "assemblyId": "pref-44",
+ "countChecked": {
+  "checked": 532,
+  "noCounts": 0,
+  "rows": 532,
+  "unreadableCells": 0
+ },
+ "counts": {
+  "cells": 22795,
+  "members": 42,
+  "rollcalls": 532,
+  "unknownCells": 0,
+  "unmatchedNames": 1
+ },
+ "fetchedAt": "2026-12-29T09:18:23.854Z",
+ "lossyNameMatches": [
+  {
+   "memberId": "p_44_usa_motoyoshi",
+   "nameText": "元 俊 博",
+   "rollCalls": 196,
+   "rosterName": "元吉 俊博"
+  },
+  {
+   "memberId": "p_44_ooita_yoshimura",
+   "nameText": "村 哲 彦",
+   "rollCalls": 196,
+   "rosterName": "𠮷村 哲彦"
+  }
+ ],
+ "rosterAsOf": "2026-04-07",
+ "sessionRosterCoverage": [
+  {
+   "date": "2026-12-11",
+   "rollcalls": 33,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-4",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 1386
+  },
+  {
+   "date": "2026-09-24",
+   "rollcalls": 22,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-3",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 924
+  },
+  {
+   "date": "2026-06-26",
+   "rollcalls": 26,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-2",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 1092
+  },
+  {
+   "date": "2026-03-26",
+   "rollcalls": 68,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2026-teirei-1",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 68,
+   "votes": 2924
+  },
+  {
+   "date": "2025-12-12",
+   "rollcalls": 40,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-4",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 40,
+   "votes": 1720
+  },
+  {
+   "date": "2025-09-24",
+   "rollcalls": 23,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-3",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 23,
+   "votes": 989
+  },
+  {
+   "date": "2025-06-27",
+   "rollcalls": 21,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-2",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 21,
+   "votes": 903
+  },
+  {
+   "date": "2025-03-27",
+   "rollcalls": 69,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2025-teirei-1",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 69,
+   "votes": 2967
+  },
+  {
+   "date": "2024-12-13",
+   "rollcalls": 34,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-4",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 34,
+   "votes": 1462
+  },
+  {
+   "date": "2024-09-24",
+   "rollcalls": 22,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-3",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 22,
+   "votes": 946
+  },
+  {
+   "date": "2024-06-28",
+   "rollcalls": 19,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-2",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 19,
+   "votes": 817
+  },
+  {
+   "date": "2024-03-27",
+   "rollcalls": 76,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2024-teirei-1",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 76,
+   "votes": 3268
+  },
+  {
+   "date": "2023-12-13",
+   "rollcalls": 39,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2023-teirei-4",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 39,
+   "votes": 1677
+  },
+  {
+   "date": "2023-10-04",
+   "rollcalls": 19,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2023-teirei-3",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 19,
+   "votes": 817
+  },
+  {
+   "date": "2023-08-02",
+   "rollcalls": 18,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2023-teirei-2",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 18,
+   "votes": 774
+  },
+  {
+   "date": "2023-05-19",
+   "rollcalls": 3,
+   "rosterAbsent": 0,
+   "rosterSeen": 42,
+   "seatsChanged": 0,
+   "sessionId": "2023-rinji-1",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 3,
+   "votes": 129
+  }
+ ],
+ "sessions": [
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2282540.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2282540.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2283350.pdf"
+   ],
+   "rollcalls": 33,
+   "sessionId": "2026-teirei-4",
+   "sessionLabel": "令和8年第4回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-4.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2276083.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2276083.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2277060.pdf"
+   ],
+   "rollcalls": 22,
+   "sessionId": "2026-teirei-3",
+   "sessionLabel": "令和8年第3回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-3.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2271846.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2271846.pdf"
+   ],
+   "rollcalls": 26,
+   "sessionId": "2026-teirei-2",
+   "sessionLabel": "令和8年第2回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-2.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2261813.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2261813.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2264206.pdf"
+   ],
+   "rollcalls": 68,
+   "sessionId": "2026-teirei-1",
+   "sessionLabel": "令和8年第1回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-1.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2256084.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2256084.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2256420.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2256895.pdf"
+   ],
+   "rollcalls": 40,
+   "sessionId": "2025-teirei-4",
+   "sessionLabel": "令和7年第4回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-4.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2251412.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2251412.pdf"
+   ],
+   "rollcalls": 23,
+   "sessionId": "2025-teirei-3",
+   "sessionLabel": "令和7年第3回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-3.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2246064.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2246064.pdf"
+   ],
+   "rollcalls": 21,
+   "sessionId": "2025-teirei-2",
+   "sessionLabel": "令和7年第2回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-2.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2240530.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2240530.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2237734.pdf"
+   ],
+   "rollcalls": 69,
+   "sessionId": "2025-teirei-1",
+   "sessionLabel": "令和7年第1回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-1.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2228890.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2228890.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2229720.pdf"
+   ],
+   "rollcalls": 34,
+   "sessionId": "2024-teirei-4",
+   "sessionLabel": "令和6年第4回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-4.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2223458.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2223458.pdf"
+   ],
+   "rollcalls": 22,
+   "sessionId": "2024-teirei-3",
+   "sessionLabel": "令和6年第3回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-3.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2218511.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2218511.pdf"
+   ],
+   "rollcalls": 19,
+   "sessionId": "2024-teirei-2",
+   "sessionLabel": "令和6年第2回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-2.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2208099.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2208099.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2211357.pdf"
+   ],
+   "rollcalls": 76,
+   "sessionId": "2024-teirei-1",
+   "sessionLabel": "令和6年第1回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-1.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2203028.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2203028.pdf",
+    "https://www.pref.oita.jp/uploaded/attachment/2202770.pdf"
+   ],
+   "rollcalls": 39,
+   "sessionId": "2023-teirei-4",
+   "sessionLabel": "令和5年第4回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka5-4.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2197332.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2197332.pdf"
+   ],
+   "rollcalls": 19,
+   "sessionId": "2023-teirei-3",
+   "sessionLabel": "令和5年第3回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka5-3.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2192940.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2192940.pdf"
+   ],
+   "rollcalls": 18,
+   "sessionId": "2023-teirei-2",
+   "sessionLabel": "令和5年第2回定例会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka5-2.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.oita.jp/uploaded/attachment/2187591.pdf",
+   "pdfUrls": [
+    "https://www.pref.oita.jp/uploaded/attachment/2187591.pdf"
+   ],
+   "rollcalls": 3,
+   "sessionId": "2023-rinji-1",
+   "sessionLabel": "令和5年第1回臨時会",
+   "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka.html",
+   "unknownCells": 0
+  }
+ ],
+ "sources": [
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 選挙区別名簿",
+   "url": "https://www.pref.oita.jp/site/gikai/giin-senkyokubetsu.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 提出議案と議決結果",
+   "url": "https://www.pref.oita.jp/site/gikai/list10000-10040.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 提出議案と議決結果（過去の情報）",
+   "url": "https://www.pref.oita.jp/site/gikai/giantokekka-kako.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第4回定例会 議案等賛否一覧表（12月2日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2282540.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第4回定例会 議案等賛否一覧表（12月11日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2283350.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第3回定例会 議案等賛否一覧表（9月3日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2276083.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第3回定例会 議案等賛否一覧表（9月24日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2277060.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第2回定例会 議案等賛否一覧表（6月26日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2271846.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第1回定例会 議案等賛否一覧表（3月4日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2261813.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和8年第1回定例会 議案等賛否一覧表（3月26日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2264206.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第4回定例会 議案等賛否一覧表（11月26日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2256084.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第4回定例会 議案等賛否一覧表（12月3日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2256420.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第4回定例会 議案等賛否一覧表（12月12日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2256895.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第3回定例会 議案等賛否一覧表（9月24日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2251412.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第2回定例会 議案等賛否一覧表（6月27日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2246064.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第1回定例会 議案等賛否一覧表（3月5日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2240530.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和7年第1回定例会 議案等賛否一覧表（3月27日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2237734.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和6年第4回定例会 議案等賛否一覧表（12月4日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2228890.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和6年第4回定例会 議案等賛否一覧表（12月13日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2229720.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和6年第3回定例会 議案等賛否一覧表（9月24日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2223458.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和6年第2回定例会 議案等賛否一覧表（6月28日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2218511.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和6年第1回定例会 議案等賛否一覧表（3月5日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2208099.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和6年第1回定例会 議案等賛否一覧表（3月27日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2211357.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和5年第4回定例会 議案等賛否一覧表（12月4日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2203028.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和5年第4回定例会 議案等賛否一覧表（12月13日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2202770.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和5年第3回定例会 議案等賛否一覧表（10月4日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2197332.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和5年第2回定例会 議案等賛否一覧表（8月2日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2192940.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:18:23.854Z",
+   "name": "大分県議会 令和5年第1回臨時会 議案等賛否一覧表（5月19日分）",
+   "url": "https://www.pref.oita.jp/uploaded/attachment/2187591.pdf"
+  }
+ ]
+}

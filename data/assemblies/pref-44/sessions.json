@@ -1,0 +1,130 @@
+[
+ {
+  "date": "2026-12-11",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2026-teirei-4",
+  "label": "令和8年第4回定例会",
+  "rollcalls": 33,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-4.html"
+ },
+ {
+  "date": "2026-09-24",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2026-teirei-3",
+  "label": "令和8年第3回定例会",
+  "rollcalls": 22,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-3.html"
+ },
+ {
+  "date": "2026-06-26",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2026-teirei-2",
+  "label": "令和8年第2回定例会",
+  "rollcalls": 26,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-2.html"
+ },
+ {
+  "date": "2026-03-26",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2026-teirei-1",
+  "label": "令和8年第1回定例会",
+  "rollcalls": 68,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka8-1.html"
+ },
+ {
+  "date": "2025-12-12",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2025-teirei-4",
+  "label": "令和7年第4回定例会",
+  "rollcalls": 40,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-4.html"
+ },
+ {
+  "date": "2025-09-24",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2025-teirei-3",
+  "label": "令和7年第3回定例会",
+  "rollcalls": 23,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-3.html"
+ },
+ {
+  "date": "2025-06-27",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2025-teirei-2",
+  "label": "令和7年第2回定例会",
+  "rollcalls": 21,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-2.html"
+ },
+ {
+  "date": "2025-03-27",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2025-teirei-1",
+  "label": "令和7年第1回定例会",
+  "rollcalls": 69,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka7-1.html"
+ },
+ {
+  "date": "2024-12-13",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2024-teirei-4",
+  "label": "令和6年第4回定例会",
+  "rollcalls": 34,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-4.html"
+ },
+ {
+  "date": "2024-09-24",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2024-teirei-3",
+  "label": "令和6年第3回定例会",
+  "rollcalls": 22,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-3.html"
+ },
+ {
+  "date": "2024-06-28",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2024-teirei-2",
+  "label": "令和6年第2回定例会",
+  "rollcalls": 19,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-2.html"
+ },
+ {
+  "date": "2024-03-27",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2024-teirei-1",
+  "label": "令和6年第1回定例会",
+  "rollcalls": 76,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka6-1.html"
+ },
+ {
+  "date": "2023-12-13",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2023-teirei-4",
+  "label": "令和5年第4回定例会",
+  "rollcalls": 39,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka5-4.html"
+ },
+ {
+  "date": "2023-10-04",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2023-teirei-3",
+  "label": "令和5年第3回定例会",
+  "rollcalls": 19,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka5-3.html"
+ },
+ {
+  "date": "2023-08-02",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2023-teirei-2",
+  "label": "令和5年第2回定例会",
+  "rollcalls": 18,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka5-2.html"
+ },
+ {
+  "date": "2023-05-19",
+  "fetchedAt": "2026-12-29T09:18:23.854Z",
+  "id": "2023-rinji-1",
+  "label": "令和5年第1回臨時会",
+  "rollcalls": 3,
+  "sourceUrl": "https://www.pref.oita.jp/site/gikai/teishutugiantokextuka.html"
+ }
+]
