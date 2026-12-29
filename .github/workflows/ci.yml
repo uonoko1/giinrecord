@@ -179,9 +179,9 @@ jobs:
           shellcheck --version | sed -n '2p'
       - name: shellcheck + bash tests (scripts/po, scripts/ci, scripts/dev, deploy)
         # 1 本 = 1 プロセスで同時に流す。--min は「流し終えた本数」の下限で、glob が痩せたら落ちる（#533）。
-        # 実数 − 3 に保つ（#720。いま 45 本 = shellcheck 1 + po 1 + 残り 43）。
+        # 実数 − 3 に保つ（#720。いま 46 本 = shellcheck 1 + po 1 + 残り 44）。
         run: >-
-          bash scripts/ci/run-parallel.sh --min 42
+          bash scripts/ci/run-parallel.sh --min 43
           scripts/ci/shellcheck.sh scripts/po/test/run.sh
           scripts/ci/test/*.test.sh scripts/dev/test/*.test.sh deploy/test/*.test.sh
   lint:
@@ -400,8 +400,11 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: playwright-cache
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          # playwright-debs は OS の依存の deb の控え（scripts/ci/playwright-debs.sh）
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/playwright-debs
+          key: playwright-chromium-debs-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       # #1254: apt のミラー障害で `install-deps` が無言のまま 20 分を使い切り、job が
       # **cancelled** になった（実測 2026-10-07: この step 単体で 1132s / 1152s）。
       # **cancelled は「コードが赤い」と見分けが付かない**ので、
@@ -494,10 +497,13 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: playwright-cache
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          # playwright-debs は OS の依存の deb の控え（scripts/ci/playwright-debs.sh）
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/playwright-debs
+          key: playwright-chromium-debs-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       # #1254: check の同名 step と同じスクリプト。理由はそちらのコメントに書いた。
-      # browsers come from the cache; the OS deps (fonts, libs) are cheap and always installed
+      # ブラウザも、runner の image に無い OS の依存（フォント）の deb も、上のキャッシュから来る
       - name: Install Chromium for Playwright
         run: bash scripts/ci/playwright-deps.sh --cache-hit "${{ steps.playwright-cache.outputs.cache-hit == 'true' }}"
       - name: Browser check (#194) — no console error / CSP violation on /, /members/, /rollcalls/, a member page; members search filters; and (#479) the records are readable with JavaScript disabled
