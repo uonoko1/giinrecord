@@ -68,6 +68,24 @@ describe("RollCallsPage 回次で絞り込み", () => {
   });
 });
 
+describe("RollCallsPage 案件名で絞り込み", () => {
+  const search = () => screen.getByRole("searchbox", { name: "案件名" });
+
+  it("案件名の一部で絞り、一致した件数を出す", async () => {
+    renderPage();
+    await userEvent.type(search(), "特別区");
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByRole("status")).toHaveTextContent("「特別区」に一致 1 件（参議院本会議の記名投票 4 件のうち）");
+  });
+
+  it("回次と組み合わせられ、0 件ならその回次に無いことを書く", async () => {
+    renderPage(220);
+    await userEvent.type(search(), "特別区");
+    expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("第220回国会の採決 1 件に、案件名が「特別区」に一致するものはありません。");
+  });
+});
+
 describe("meta()", () => {
   const args = (session: number | undefined, pathname: string) =>
     ({ data: { rollcalls, session, meta }, location: { pathname } }) as unknown as Parameters<typeof routeMeta>[0];
@@ -110,6 +128,13 @@ describe("RollCallsPage 折りたたみ（#363）", () => {
     renderMany(many(TOTAL));
     expect(rows()).toBe(ROLLCALLS_FOLD);
     expect(screen.getByRole("button", { name: `さらに表示（残り${TOTAL - ROLLCALLS_FOLD}件）` })).toBeInTheDocument();
+  });
+
+  it("折りたたまれた先の案件も検索で見つかり、検索中は折りたたまない", async () => {
+    renderMany(many(TOTAL));
+    fireEvent.change(screen.getByRole("searchbox", { name: "案件名" }), { target: { value: "議案" } });
+    expect(rows()).toBe(TOTAL);
+    expect(screen.queryByRole("button", { name: /さらに表示/ })).not.toBeInTheDocument();
   });
 
   it("件数の表示は折りたたんでも全件のまま", () => {
