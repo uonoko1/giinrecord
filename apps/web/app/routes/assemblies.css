@@ -26,14 +26,27 @@
 .assembly-facts dt { color: var(--muted); }
 .assembly-facts dd { margin: 0; }
 .assembly-members { list-style: none; margin: 0; padding: 0; }
-.assembly-member { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-.assembly-member__link { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); }
+.assembly-member { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.assembly-member__link { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; text-decoration: none; color: var(--ink); }
 .assembly-member__kana { font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
 .assembly-member__name { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
-.assembly-member__meta { font-size: 12px; color: var(--muted); text-align: right; flex-shrink: 0; }
+.assembly-member__meta { font-size: 12px; color: var(--muted); text-align: right; }
 .assembly-sessions { width: 100%; border-collapse: collapse; font-size: 13px; }
 .assembly-sessions th, .assembly-sessions td { padding: 8px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .assembly-sessions thead th { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); font-weight: 400; }
+
+/* スマホ幅では、列の多い表の 1 行を 1 かたまりに積む（区切りの幅は member.css の S-13 と同じ）。
+   display を変えると表の役割を読み上げに渡さないブラウザがあるので、使う表には role を書く */
+@media (max-width: 479px) {
+  .table-stack, .table-stack :is(caption, tbody) { display: block; }
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-stack tr:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  :root .table-stack :is(th, td) { display: block; padding: 0; border: 0; font-size: 12px; line-height: 1.5; }
+  :root .table-stack .table-stack__title { order: -1; flex: 0 0 100%; font-size: 13px; }
+  .table-stack__title a { margin-right: 8px; }
+  .table-stack__title .assemblies-status-note { display: inline-block; }
+  .table-stack .assemblies-note { flex: 0 0 100%; min-width: 0; }
+}
 
 /* 収録範囲 /coverage（#218）。議会ごとのまとまり */
 .coverage-assembly { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
