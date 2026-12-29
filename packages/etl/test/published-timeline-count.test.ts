@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import type { Bill, LocalRollCall, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
 import { groupAt } from "../src/group-history.ts";
 import { sessionField } from "../src/aggregate.ts";
+import { readSessionsOnDisk } from "../src/dataset.ts";
 import { readCabinetHistory } from "../src/match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "../src/sources/kantei-past-cabinets.ts";
 import { assertSameByMember } from "./same-by-member.ts";
@@ -211,8 +212,8 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
  *
  * **下限だけだと、増える側は無検査になる。** だから 2 つ足した:
  *
- * 1. **数えたキーの集合が、この表のキーの集合と完全一致すること**——
- *    **新しい（議会, 回次）が黙って現れたら落ちる。** 「0 件」と「数えていない」が区別できる
+ * 1. **表に無い（議会, 回次）が黙って現れたら落ちること**——「0 件」と「数えていない」が区別できる。
+ *    表より後の回次だけは通す。国会が始まるたびに表へ手で足す形は、日次のデータ PR を止めるため（#1643）
  * 2. **行の同一性 `(議員id, 回次, 委員会名, meetingId)` が重複しないこと**——
  *    **固定値を 1 つも使わない導出である。** **実測 2026-10-04: 7,370 行で重複 0 件。**
  *    下限だけなら「同じ行を 2 回書いて数を増やす」形が通るが、ここで落ちる
@@ -265,7 +266,7 @@ const UNDERIVABLE_FLOOR = {
  * **timeline が 1 件も無い議員の数**（#1061）。**「0 件」と「数えていない」を区別するための母数**（#757）。
  *
  * **実測 2026-09-28: 1,222 人中 3 人**。**ここが増えたら、誰かの記録が丸ごと消えている可能性がある**
- * ——**まず「その議員が名簿に載ったばかりで、まだ採決に加わっていない」を疑うこと。**
+ * 最新の回次で初めて名簿に載った国会議員は、まだ記録が無いのが普通なので数えない（#1643）。
  * **`--sessions` を広げると減る方向にしか動かない**ので、**増えたときだけが疑わしい。**
  */
 const EMPTY_TIMELINE_MEMBERS = 3;
@@ -328,13 +329,14 @@ const scanOnce = async () => {
   };
   const pastCabinetRows = new Map<string, number>();
   const details = new Map<string, MemberDetail>();
+  const latestSession = Math.max(...(await readSessionsOnDisk(DATA)));
   let empty = 0;
   for (const m of index) {
     const d = await readJson<MemberDetail>(join(DATA, `members/${m.id}.json`));
     details.set(m.id, d);
     const timeline = d.timeline ?? [];
     // 歴代内閣の役職（#1141）は国会の記録とは別の出典なので除いて数える。混ぜると、国会の記録が丸ごと消えた議員が隠れる。
-    if (timeline.every((e) => e.kind === "cabinetRole" && e.past)) empty++;
+    if (timeline.every((e) => e.kind === "cabinetRole" && e.past) && !(d.house && d.terms.every((t) => t.sessionFrom === latestSession))) empty++;
     const seen: Record<string, Set<string>> = {};
     for (const e of timeline) {
       (byKind[e.kind] ??= {})[m.id] = ((byKind[e.kind] ?? {})[m.id] ?? 0) + 1;
@@ -530,11 +532,11 @@ test("#1061/#1175 committeeRole / attendance: 導き元が data/ に無い種別
     assert.deepEqual(below, {}, `${kind} の件数が議会 × 回次の下限を割った（下限を割るのは「記録が消えた」側で、#855 / #1045 の形である。`
       + `**data/ を作り直しても戻らないなら、誰かが名簿から消えたかを確かめること**——`
       + `名簿から人が消えて行が落ちるのは事実なので、そのときだけ UNDERIVABLE_FLOOR を下げる。#1175）`);
-    // **増加側を無検査にしない**（#757）: **数えたキーの集合が、下限の表のキーの集合と完全一致すること。**
-    // **新しい（議会, 回次）が黙って現れたら落ちる**——「0 件」と「数えていない」が区別できる。
-    assert.deepEqual(Object.keys(actual).sort(), Object.keys(floor).sort(),
-      `${kind} の（議会, 回次）の集合が下限の表と違う（新しい回次／議会が現れた、または丸ごと消えた。`
-      + `増えたほうなら UNDERIVABLE_FLOOR にそのキーを足す。消えたほうなら data/ を作り直す。#1175）`);
+    // 表に無い（議会, 回次）が黙って現れたら落ちる（#757）。表より後の回次だけは、国会が始まれば現れるので通す（#1643）。
+    // 通した回次の喪失は、日次の `lostSessionEntries` が前回の出力と比べて止める。
+    const known = Math.max(...Object.keys(floor).map((key) => Number(key.split("|")[1])));
+    const unknown = Object.keys(actual).filter((key) => !(key in floor) && !(/^diet-(?:sangiin|shugiin)\|\d+$/.test(key) && Number(key.split("|")[1]) > known));
+    assert.deepEqual(unknown, [], `${kind} に、下限の表に無い（議会, 回次）が現れた。新しい国会ではない（#1175）`);
   }
 });
 

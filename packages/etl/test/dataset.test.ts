@@ -7,7 +7,7 @@ import iconv from "iconv-lite";
 import type { Assembly, Bill, BillSessionCount, BillSummary, MemberAssemblyCount, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
 import { buildDataset } from "../src/aggregate.ts";
 import type { DatasetMeta } from "@seiji-kiroku/shared";
-import { DIET_ASSEMBLY_IDS, billUnmatchedViolations, billsBySession, dietAssemblies, membersByAssembly, readSessionsOnDisk, resolveSessions, writeDataset, validateDataset, type Dataset } from "../src/dataset.ts";
+import { DIET_ASSEMBLY_IDS, billUnmatchedViolations, billsBySession, dietAssemblies, membersByAssembly, readSessionsOnDisk, writeDataset, validateDataset, type Dataset } from "../src/dataset.ts";
 import { stableJson } from "../src/json.ts";
 import { matchVotes } from "../src/match-votes.ts";
 import { parseRollCall } from "../src/sources/sangiin-votes.ts";
@@ -922,18 +922,6 @@ describe("writeDataset / validateDataset: docs/DATA_CONTRACT.md の不変条件"
     cleanup();
   });
 });
-
-describe("resolveSessions: 今回処理する回次 = 指定回次 ∪ data/ に既にある回次（他回次の出力を消さないため）", () => {
-  test("指定と既存の和集合を昇順・重複なしで返す", () => {
-    assert.deepEqual(resolveSessions([221], [217, 218, 219, 220, 221]), [217, 218, 219, 220, 221]);
-    assert.deepEqual(resolveSessions([220, 217], [221]), [217, 220, 221]);
-  });
-  test("指定が空なら既定の回次 ∪ 既存", () => {
-    assert.deepEqual(resolveSessions([], [216]), [216, 218, 219, 220, 221, 222]);
-    assert.deepEqual(resolveSessions([], []), [218, 219, 220, 221, 222]);
-  });
-});
-
 
 /**
  * 衆院 議案の提出者・賛成者の未突合（#1229）。

@@ -12,7 +12,8 @@
   4. data PR                git diff に変更があれば data/refresh に force push → open PR が無ければ作成 → `gh pr merge --auto`
   5. Job summary            結果 / データ PR 番号 / 変更ファイル数 / unmatched・unmatched-bills 件数 / ログの警告行
   6. マージ待ち → Deploy    最大 15 分 PR の state を 20 秒ごとに見る。MERGED で `gh workflow run deploy-data.yml --ref main`（staging + production の両方、#939）
-  7. failure()              「ETL 日次実行が失敗した（etl.yml）」という Issue を作る（同タイトルの open Issue があればコメントだけ）
+  7. 会期一覧と照合         召集から 7 日たっても data/ に無い国会が在れば赤（`session-check-cli.ts`。公開のあとなので、データは止めない。#1643）
+  8. failure()              「ETL 日次実行が失敗した（etl.yml）」という Issue を作る（同タイトルの open Issue があればコメントだけ）
 ```
 
 - `.cache/` のうち回次一覧 `vote_ind.htm`・議員名簿・議案ページ（参院 meisai・衆院 kaiji/keika）・会議録 API は ETL 側が `noCache` で毎回取得する。衆院 議案情報は Shift_JIS で、回次あたり一覧 1 ページ＋経過ページ約 160 枚（1 秒間隔で約 3 分。#231 以前は 0.5 秒で約 1.5 分）。質問主意書（#106）も毎回取得する: 衆院 `itdb_shitsumon.nsf/html/shitsumon/kaiji{回次}_l.htm`（Shift_JIS）→ 経過ページ、参院 `joho1/kousei/syuisyo/{回次}/syuisyo.htm` → 詳細ページ。提出日・答弁書受領日は一覧に無く詳細ページにしかないので1件1ページ（第217回は衆 352＋参 247 枚、5 回次合計で約 1,100 枚 ≒ 20 分。#231 以前は約 10 分）。キャッシュが効くのは各採決の投票結果ページ（不変）だけ。
@@ -67,6 +68,7 @@
 | 15 分待っても MERGED にならない | ブランチ保護の required check が走らない。`GITHUB_TOKEN` の push は `pull_request` イベントを起こさないため、CI を required にすると auto-merge が永遠に待つ | required check を外すか、push に PAT / GitHub App token を使う（`secrets.GITHUB_TOKEN` から差し替える）。手動で PR をマージすれば staging は `push: main` で走るが production は走らない点に注意 → `gh workflow run deploy-data.yml` |
 | `action_required` の run が出る | fork 由来ではないので通常は出ない。出た場合はワークフローが `actions/runs/{id}/approve` を試みる | 承認できない（権限）なら Actions UI で承認 |
 | Deploy が `waiting` のまま | environment に required reviewers が設定された（**いまは 3 つとも置いていない**ので通常は起きない。#659） | `gh api repos/uonoko1/giinrecord/environments` で `protection_rules` を見る。ETL 側からは承認しない（人が判断する） |
+| `召集された国会が data/ に入っているか` で赤 | 召集から 7 日たった国会が入っていない、または国会会期一覧が読めない（#1643）。その日のデータは公開済み | `Run ETL` のログの `::warning::第N回` が、揃っていない一覧の URL を名指しする。公開されているのに読めないならパーサーを直す |
 | 失敗 Issue が作られない | `issues: write` 権限・`etl`/`infra` label の欠落 | run ログの `Open failure Issue` ステップを見る。label は存在しないと API が 422 を返すので事前に作っておく |
 | 同じ失敗で Issue が増える | タイトルが変わった／前の Issue を close していた | タイトルは `FAILURE_ISSUE_TITLE` で固定。直したら close、直るまで open のままにする |
 
@@ -195,7 +197,7 @@ gh workflow run etl.yml -f sessions="200 201 202 203 204 205 206 207 208 209 210
   | 衆院 会議録（`memberSession` の 1 回次だけ。毎回取る。#236） | 約 334 | 2 秒 | — |
 
   **`Run ETL` のステップ timeout は 330 分。** **委員会出席・委員会名簿のページ数は数えていない。**
-- **`DEFAULT_SESSIONS` を広げて日次 cron を重くしないこと。** **遡りは手動実行で 1 回やる仕事である**
+- **既定の回次の数（`default-sessions.ts` の `RECENT`）を広げて日次 cron を重くしないこと。** **遡りは手動実行で 1 回やる仕事である**
   （日次が止まると製品価値が直接減る）。
 
 ### 機械が言う（**人が覚えていることを根拠にしない**）
@@ -208,7 +210,7 @@ gh workflow run etl.yml -f sessions="200 201 202 203 204 205 206 207 208 209 210
   継続審議の議案が既定回次の一覧に載るので、外側には必ず少量が混ざる）。**割合の差で見る。**
 - **新しい監視の入口は足していない**（#1110）。**`packages/etl/test/` から本番 `data/` を読む既存の形**
   （`published-data-validate.test.ts` など）に寄せた。
-- **項目を足した PR が、その表に実測値を書くことになる。** **書くときに「外側も取り直したか」を
+- **項目を足した PR が、その表に項目を書くことになる。** **書くときに「外側も取り直したか」を
   自分に問うのが、この検査の仕事である。**
 
 ### **遡りでだけ出る壊れ方**（#1190 で実際に踏んだ）
@@ -263,7 +265,7 @@ gh workflow run etl.yml -f sessions="200 201 202 203 204 205 206 207 208 209 210
 **遡りの前後は、件数ではなく集合と値で突き合わせること。**
 
 ## 過去回次（第200〜216回）を足す（#103）
-- 日次 ETL（schedule / 引数なし）が**取得する**のは既定の直近 5 回次だけ（`DEFAULT_SESSIONS`。`etl.yml` は回次を渡さない。#1643）。`data/` に既にある他の回次は前回出力から引き継ぐ（採決は今回の名簿で再突合、審議結果は `rollcalls/index.json` から、議案は `bills/` から、発言・質問主意書・委員会出席・参法の提出は `members/{id}.json` の `session` 付きの行から。`docs/DATA_CONTRACT.md`「回次」）。毎日全回次を取り直すことはない。
+- 日次 ETL（schedule / 引数なし）が**取得する**のは既定の直近 5 回次だけ（`etl.yml` は回次を渡さない。最新の回次は衆議院の「国会会期一覧」から決めるので、国会が始まっても人が数字を足さない。一覧が読めない日と、新しい回次の議員名簿・議案・質問主意書の一覧がまだ揃わない日は、警告を出して前の回次で続ける。#1643）。`data/` に既にある他の回次は前回出力から引き継ぐ（採決は今回の名簿で再突合、審議結果は `rollcalls/index.json` から、議案は `bills/` から、発言・質問主意書・委員会出席・参法の提出は `members/{id}.json` の `session` 付きの行から。`docs/DATA_CONTRACT.md`「回次」）。毎日全回次を取り直すことはない。
 - 過去回次は `workflow_dispatch` で 1 回だけ走らせ、データ PR として取り込む:
   ```
   gh workflow run etl.yml -f sessions="200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216"
@@ -467,7 +469,7 @@ ETL_CACHE_CLOSED_SESSIONS=1 pnpm etl 200 201 202 203 204 205 206 207 208 209 210
 第200〜215回に分布し、第216回以降は 0（会期中に名簿から消えた議員は任期満了日で在職を確認できるため）。影響を受けた議員は 772 人中 304 人で、timeline が空になった議員はいない。外れた行は消えるのではなく `unmatched/{回次}.json` に氏名と当時の会派つきで載り、採決ページ・議案ページ・会議録への一次資料リンクは残る。
 
 ## 第142〜199回を足す（#219、バックフィル）
-spike の結論は `docs/research/backfill-142-199.md`、契約は `docs/DATA_CONTRACT.md`「回次」。**日次 ETL には載せない**（`DEFAULT_SESSIONS` は変えない。変えると毎日 58 回次を取り直す）。`etl.yml` の `workflow_dispatch` で**回次を分けて複数回**流す。
+spike の結論は `docs/research/backfill-142-199.md`、契約は `docs/DATA_CONTRACT.md`「回次」。**日次 ETL には載せない**（既定の回次の数は変えない。変えると毎日 58 回次を取り直す）。`etl.yml` の `workflow_dispatch` で**回次を分けて複数回**流す。
 
 - **1 回の dispatch に全 58 回次を渡さない**。第200〜216回（17 回次）の実測が 77 分なので、58 回次はおおよそ 4〜5 時間で、`timeout-minutes: 360`（6 時間）に収まる保証が無い（政府サイトの応答は日によって遅い）。**10〜15 回次ずつ**に分けると 1 回あたり 1 時間前後で、失敗したときのやり直しもその chunk だけで済む。
   ```

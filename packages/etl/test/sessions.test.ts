@@ -5,22 +5,22 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Bill, Member, MemberDetail, RollCall, RollCallSummary, TimelineEntry } from "@seiji-kiroku/shared";
 import { planSessions, shugiinBillSessions, readCarried, decisionOfResult, lostBillFields, lostMemberFields, lostVoteMatches, lostTimelineEntries, lostSessionEntries, readSessionCounts, sessionCounts, sessionOfEntry, dropCarriedSpeeches, dropCarriedCommitteeRoles, carriedTenureVerified } from "../src/sessions.ts";
+import { recentSessions } from "../src/default-sessions.ts";
 import { sessionField, type CarriedEntry } from "../src/aggregate.ts";
 import { stableJson } from "../src/json.ts";
 
-// Issue #103: 日次 ETL は直近 5 回次（DEFAULT_SESSIONS）だけ取得し、data/ に既にある他の回次（第200〜216回など）は
+// Issue #103: 日次 ETL は直近 5 回次（defaultSessions）だけ取得し、data/ に既にある他の回次（第200〜216回など）は
 // 取得し直さず前回出力から引き継ぐ（carried）。手動実行（pnpm etl 200 … 216）も同じ仕組みで、そのとき直近回次が carried になる。
 
 describe("planSessions: 今回取得する回次（targets）と引き継ぐ回次（carried）", () => {
   test("指定なし: 既定の 5 回次を取得し、data/ にある他の回次は引き継ぐ", () => {
-    assert.deepEqual(planSessions([], [200, 201, 217, 218, 219, 220, 221]), { targets: [218, 219, 220, 221, 222], carried: [200, 201, 217], all: [200, 201, 217, 218, 219, 220, 221, 222] });
+    assert.deepEqual(planSessions(recentSessions(222), [200, 201, 217, 218, 219, 220, 221]), { targets: [218, 219, 220, 221, 222], carried: [200, 201, 217], all: [200, 201, 217, 218, 219, 220, 221, 222] });
   });
   test("指定あり: 指定回次だけ取得し、data/ にある指定外の回次（直近回次を含む）は引き継ぐ", () => {
     assert.deepEqual(planSessions([210, 200], [217, 218, 219, 220, 221]), { targets: [200, 210], carried: [217, 218, 219, 220, 221], all: [200, 210, 217, 218, 219, 220, 221] });
   });
   test("初回（data/ が空）は引き継ぎなし。重複指定は 1 つに", () => {
     assert.deepEqual(planSessions([221, 221], []), { targets: [221], carried: [], all: [221] });
-    assert.deepEqual(planSessions([], []).carried, []);
   });
 
   // #219: 第142〜199回のバックフィルは 1 回の dispatch（timeout 360m）に収まらないことがあるので、
@@ -45,7 +45,7 @@ describe("planSessions: 今回取得する回次（targets）と引き継ぐ回�
 
 describe("shugiinBillSessions: 衆院 議案の経過ページを読む回次（#1284）", () => {
   test("日次（最新回次を含む指定）は、指定した回次だけを読む", () => {
-    const plan = planSessions([], [200, 216, 217, 218, 219, 220, 221]);
+    const plan = planSessions(recentSessions(221), [200, 216, 217, 218, 219, 220, 221]);
     assert.deepEqual(shugiinBillSessions(plan), plan.targets);
   });
   test("過去の回次だけの指定では、指定した最小の回次から data/ に在る最新の回次までを昇順に読む", () => {
