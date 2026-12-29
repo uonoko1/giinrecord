@@ -3,18 +3,52 @@
  "id": "207-ＮＨＫ決算-1DD4DE2",
  "kind": "その他",
  "kindText": "ＮＨＫ決算",
+ "mergedIds": [
+  "207-ＮＨＫ決算-1DD4E0A",
+  "207-ＮＨＫ決算-1DD5E2A",
+  "207-ＮＨＫ決算-1DD7042",
+  "207-ＮＨＫ決算-1DD771A",
+  "207-ＮＨＫ決算-1DD8B6E",
+  "207-ＮＨＫ決算-1DDAD0A",
+  "207-ＮＨＫ決算-1DDCE76",
+  "207-ＮＨＫ決算-1DDD2EE",
+  "207-ＮＨＫ決算-1DDD7BE",
+  "207-ＮＨＫ決算-1DDDE12",
+  "207-ＮＨＫ決算-1DDF3DA",
+  "207-ＮＨＫ決算-1DE01C2"
+ ],
  "received": {
   "shugiin": "2021-12-21"
  },
  "referral": {
   "shugiin": {
    "committee": "総務",
-   "date": "2021-12-21"
+   "date": "2025-10-21"
   }
  },
+ "result": {
+  "shugiin": "異議がない"
+ },
  "session": 207,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4DE2.htm",
- "status": "未了",
+ "shugiinGroupStance": {
+  "no": [
+   "れいわ新選組",
+   "日本共産党"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "立憲民主党・無所属",
+   "日本維新の会",
+   "国民民主党・無所属クラブ",
+   "公明党",
+   "有志の会",
+   "参政党",
+   "減税保守こども"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE01C2.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "日本放送協会令和二年度財産目録、貸借対照表、損益計算書、資本等変動計算書及びキャッシュ・フロー計算書"
 }

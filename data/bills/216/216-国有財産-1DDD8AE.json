@@ -3,20 +3,28 @@
  "id": "216-国有財産-1DDD8AE",
  "kind": "その他",
  "kindText": "国有財産",
+ "mergedIds": [
+  "216-国有財産-1DDDDF6",
+  "216-国有財産-1DDF64A",
+  "216-国有財産-1DE022A",
+  "216-国有財産-1DE0B86",
+  "216-国有財産-1DE1156",
+  "216-国有財産-1DE2D8A"
+ ],
  "received": {
   "shugiin": "2024-11-29"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2024-12-23"
+   "date": "2026-10-05"
   }
  },
  "result": {
   "shugiin": "閉会中審査"
  },
  "session": 216,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8AE.htm",
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D8A.htm",
  "status": "衆議院で閉会中審査",
  "submitterText": "内閣",
  "title": "令和五年度国有財産増減及び現在額総計算書"

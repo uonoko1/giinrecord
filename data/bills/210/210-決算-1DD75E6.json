@@ -3,21 +3,41 @@
  "id": "210-決算-1DD75E6",
  "kind": "その他",
  "kindText": "決算",
+ "mergedIds": [
+  "210-決算-1DD7792",
+  "210-決算-1DD8B96",
+  "210-決算-1DDAE32"
+ ],
  "received": {
   "shugiin": "2022-11-18"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2022-12-09"
+   "date": "2024-01-26"
   }
  },
  "result": {
-  "shugiin": "閉会中審査"
+  "shugiin": "議決"
  },
  "session": 210,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD75E6.htm",
- "status": "衆議院で閉会中審査",
+ "shugiinGroupStance": {
+  "no": [
+   "立憲民主党・無所属",
+   "日本維新の会・教育無償化を実現する会",
+   "日本共産党",
+   "国民民主党・無所属クラブ",
+   "有志の会",
+   "れいわ新選組"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "公明党"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE32.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "令和三年度特別会計歳入歳出決算"
 }
