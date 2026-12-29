@@ -64,6 +64,12 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     expect(screen.queryByText(/賛成 1/)).not.toBeInTheDocument();
     expect(screen.queryByText(/賛成 2/)).not.toBeInTheDocument();
   });
+  /** 鳥取 令和5年6月の請願 05-19（#1273）。人数は公表されているので「公表記録にありません」は嘘になる。 */
+  it("人数の欄が数字だけでない採決は、賛成・反対に読み替えず原文を出す", () => {
+    const countsRaw = "賛成者数「不採択24」、反対者数「採択・趣旨採択9」、表決者数「33」";
+    renderPage({ ...withoutCounts, countsRaw });
+    expect(screen.getByTestId("local-rollcall-counts").textContent).toBe(countsRaw);
+  });
 
   /** #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。 */
   it("賛否の対象・委員長報告の原文があれば添える", () => {
