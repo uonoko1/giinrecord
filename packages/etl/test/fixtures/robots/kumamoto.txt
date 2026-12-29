@@ -1,0 +1,8 @@
+User-Agent: *
+
+Allow: /
+
+Sitemap: https://www.pref.kumamoto.jp/sitemap_index.xml
+Sitemap: https://www.pref.kumamoto.jp/sitemap01.xml
+Sitemap: https://www.pref.kumamoto.jp/sitemap.html
+

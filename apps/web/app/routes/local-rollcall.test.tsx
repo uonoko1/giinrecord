@@ -64,6 +64,11 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     expect(screen.queryByText(/賛成 1/)).not.toBeInTheDocument();
     expect(screen.queryByText(/賛成 2/)).not.toBeInTheDocument();
   });
+  /** 熊本（#781）。継続の人数を出さないと「賛成 0 ・ 反対 0」だけが並び、誰も賛否を示さなかったように読める。 */
+  it("継続審査の人数が公表されていれば、賛成・反対と並べて出す", () => {
+    renderPage({ ...withoutCounts, counts: { present: 47, voting: 46, yes: 0, no: 0, continued: 46 } });
+    expect(screen.getByTestId("local-rollcall-counts")).toHaveTextContent("出席者数 47 ・ 表決者数 46 ・ 賛成 0 ・ 反対 0 ・ 継続審査 46");
+  });
   /** 鳥取 令和5年6月の請願 05-19（#1273）。人数は公表されているので「公表記録にありません」は嘘になる。 */
   it("人数の欄が数字だけでない採決は、賛成・反対に読み替えず原文を出す", () => {
     const countsRaw = "賛成者数「不採択24」、反対者数「採択・趣旨採択9」、表決者数「33」";

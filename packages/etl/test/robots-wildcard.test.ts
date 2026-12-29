@@ -26,7 +26,7 @@ function rulesOf(text: string): RobotsRules {
   return parseRobots(text);
 }
 
-/** 14 県の公開ホスト（`src/sources/local/<県>/site.ts` に在るものに合わせた）。 */
+/** 15 県の公開ホスト（`src/sources/local/<県>/site.ts` に在るものに合わせた）。 */
 const HOSTS: Record<string, string> = {
   akita: "pref.akita.gsl-service.net",
   aomori: "www.pref.aomori.lg.jp",
@@ -36,6 +36,7 @@ const HOSTS: Record<string, string> = {
   nara: "www.pref.nara.lg.jp",
   saga: "www.pref.saga.lg.jp",
   shiga: "www.shigaken-gikai.jp",
+  kumamoto: "www.pref.kumamoto.jp",
   okinawa: "www.pref.okinawa.lg.jp",
   oita: "www.pref.oita.jp",
   shimane: "www.pref.shimane.lg.jp",
@@ -44,9 +45,9 @@ const HOSTS: Record<string, string> = {
   yamanashi: "www.pref.yamanashi.jp",
 };
 
-test("フィクスチャは 14 県ぶんある（母数。0 件では下の検算が空回りする）", () => {
+test("フィクスチャは 15 県ぶんある（母数。0 件では下の検算が空回りする）", () => {
   const fx = readFixtures();
-  assert.equal(fx.size, 14, `robots フィクスチャは 14 県: ${[...fx.keys()].join(",")}`);
+  assert.equal(fx.size, 15, `robots フィクスチャは 15 県: ${[...fx.keys()].join(",")}`);
   assert.deepEqual([...fx.keys()].sort(), Object.keys(HOSTS).sort());
 });
 
@@ -60,7 +61,7 @@ test("フィクスチャは 14 県ぶんある（母数。0 件では下の検�
  * その `/tb/`・`/sp/` 版がある。** **`*` を含む規則は 0 件**なので、
  * **途中・先頭 `*` の 13 件・末尾のみ `*` の 1 件は動かない**（徳島の寄与は 0）。
  */
-test("14 県の Disallow は 33 件、うち途中・先頭に * を持つのは 13 件、末尾のみ * が 1 件、$ 付きは 0 件", () => {
+test("15 県の Disallow は 33 件、うち途中・先頭に * を持つのは 13 件、末尾のみ * が 1 件、$ 付きは 0 件", () => {
   const all = [...readFixtures().values()].flatMap((t) => rulesOf(t).disallow);
   assert.equal(all.length, 33, "母数が動いたらこのテストの数字を測り直すこと");
   const star = all.filter((d) => d.includes("*"));
@@ -69,7 +70,7 @@ test("14 県の Disallow は 33 件、うち途中・先頭に * を持つのは
   const mid = star.filter((d) => d.slice(0, -1).includes("*"));
   assert.equal(mid.length, 13, `途中・先頭 *: ${mid.join(" ")}`);
   assert.equal(star.length - mid.length, 1, "末尾のみ * は奈良の /documents/22137/* の 1 件");
-  assert.equal(all.filter((d) => d.endsWith("$")).length, 0, "14 県の実物に $ 付きは無い（実装はするが、現物では効かない）");
+  assert.equal(all.filter((d) => d.endsWith("$")).length, 0, "15 県の実物に $ 付きは無い（実装はするが、現物では効かない）");
 });
 
 test("鳥取: 途中 * の Disallow で、拒否されるべき URL が拒否される（#894 の本体）", () => {
@@ -139,7 +140,7 @@ test("回帰: * を含まない Disallow（16 件）の判定は直す前と変�
   assert.equal(isAllowedByRobots(tokushima, `https://${HOSTS.tokushima}/file/attachment/1064407.pdf`), true);
   assert.equal(isAllowedByRobots(tokushima, `https://${HOSTS.tokushima}/gikai/giin/kaihabetu/`), true);
   // 秋田（GPTBot だけ）・宮城／島根／大分／沖縄（404）は Disallow が 0 件
-  for (const name of ["akita", "miyagi", "oita", "okinawa", "shimane"]) {
+  for (const name of ["akita", "kumamoto", "miyagi", "oita", "okinawa", "shimane"]) {
     const r = rulesOf(fx.get(name)!);
     assert.deepEqual(r.disallow, [], name);
     assert.equal(isAllowedByRobots(r, `https://${HOSTS[name]}/anything/x.pdf`), true);

@@ -97,7 +97,9 @@ test("#1120 validateLocalAssemblies: 桁が落ちた表決者数・出席者数�
   assert.deepEqual(await violations({ present: 12, voting: 12, yes: 11, no: 1 }), []);
   assert.deepEqual(await violations({ yes: 11, no: 1 }), [], "賛成・反対だけを公表する議会（島根・高知）");
   assert.deepEqual(await violations({ present: 12, voting: 11, yes: 10, no: 0 }), [], "退席した人を表決者数に入れる行（佐賀）");
+  assert.deepEqual(await violations({ present: 12, voting: 12, yes: 0, no: 0, continued: 12 }), [], "継続審査の人数の欄がある議会（熊本）");
   for (const broken of [
+    { present: 12, voting: 12, yes: 11, no: 1, continued: 1 },
     { present: 12, voting: 1, yes: 11, no: 1 },
     { present: 1, voting: 12, yes: 11, no: 1 },
     { present: 122, voting: 12, yes: 11, no: 1 },

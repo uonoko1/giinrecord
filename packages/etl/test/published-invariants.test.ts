@@ -31,7 +31,10 @@ const groupBy = <T>(xs: readonly T[], key: (x: T) => string): Map<string, T[]> =
 };
 
 /** 原本の賛成者数の欄と記号の数が合わない採決。PDF の画像を見て確かめたものだけを名指しする */
-const KNOWN_MISMATCH = new Set(["pref-19-2026-12-20261217-議第22号"]);
+const KNOWN_MISMATCH = new Set([
+  "pref-19-2026-12-20261217-議第22号",
+  ...["第21号", "第35号", "第36号", "第37号", "第38号", "第39号", "第40号"].map((n) => `pref-43-2024-09-20241004-知事提出議案${n}`),
+]);
 test("全会期: meta.json の件数は実ファイルを数え直した値と一致する", () => {
   for (const pref of LOCAL_PREFS) {
     const rcs = publishedRollCalls(pref);
@@ -200,6 +203,7 @@ const ORIGIN: Record<LocalPref, string> = {
   "pref-19": "https://www.pref.yamanashi.jp", "pref-24": "https://www.pref.mie.lg.jp", "pref-25": "https://www.shigaken-gikai.jp", "pref-29": "https://www.pref.nara.lg.jp",
   "pref-31": "https://www.pref.tottori.lg.jp", "pref-32": "https://www.pref.shimane.lg.jp", "pref-36": "https://www.pref.tokushima.lg.jp",
   "pref-39": "https://gikai.pref.kochi.lg.jp", "pref-41": "https://www.pref.saga.lg.jp",
+  "pref-43": "https://www.pref.kumamoto.jp",
   "pref-44": "https://www.pref.oita.jp",
   "pref-47": "https://www.pref.okinawa.lg.jp",
 };

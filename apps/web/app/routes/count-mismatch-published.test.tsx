@@ -41,20 +41,22 @@ async function renderCoverage(metas: LocalAssemblyMeta[]) {
 
 /** 原本の賛成者数の欄が 31、賛成の記号が 32（2026-12-29 に PDF の画像で確認） */
 const KNOWN = "pref-19-2026-12-20261217-議第22号";
+/** 原本の欄が記号と合わない（2026-12-29 に PDF の画像で確認）。第21号は除斥の 1 人を賛成に数え、第35〜40号は「承認」した人数を継続審査の欄に書いている */
+const KNOWN_KUMAMOTO = ["第21号", "第35号", "第36号", "第37号", "第38号", "第39号", "第40号"].map((n) => `pref-43-2024-09-20241004-知事提出議案${n}`);
 
 describe("#826 本番データ: 記号の数と公表値の突き合わせが画面に出る", () => {
-  it("14 県すべての meta.json に countChecked がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
+  it("15 県すべての meta.json に countChecked がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
     const metas = await realLocalMetas();
     const local = metas.filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(14);
+    expect(local.length).toBe(15);
     for (const m of local) expect(countMismatchSummary(m), `${m.assemblyId} に countChecked が無い`).not.toBeNull();
   });
 
-  it("本番の食い違いは山梨の 1 件だけで、画面の集計は meta.json の値そのまま", async () => {
+  it("本番の食い違いは山梨の 1 件と熊本の 7 件だけで、画面の集計は meta.json の値そのまま", async () => {
     const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
     // 件数は会期が増えれば動くので固定しない。測った範囲の件数は ETL の `local-count-mismatches.test.ts` が固定する
     for (const m of local) {
-      const known = m.assemblyId === "pref-19" ? [KNOWN] : [];
+      const known = m.assemblyId === "pref-19" ? [KNOWN] : m.assemblyId === "pref-43" ? KNOWN_KUMAMOTO : [];
       expect(countMismatchSummary(m), m.assemblyId).toMatchObject({ ...m.countChecked, mismatches: known.length });
       expect((m.countMismatches ?? []).map((x) => x.rollCallId), `${m.assemblyId}: 食い違った採決`).toEqual(known);
       expect(m.countChecked.rows, `${m.assemblyId}: 突き合わせの母数は採決の数`).toBe(m.counts.rollcalls);
@@ -66,7 +68,7 @@ describe("#826 本番データ: 記号の数と公表値の突き合わせが画
   it("**母数の 3 つの内訳の和が母数になる**（黙って母数から外していない。県ごとにも）", async () => {
     const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
     // **#757。「突き合わせたのは N 件」だけ出して残りを黙って落とすと、N は意味を持たない**
-    expect(local.length, "母数（議会の数）").toBe(14);
+    expect(local.length, "母数（議会の数）").toBe(15);
     for (const m of local) {
       const s2 = countMismatchSummary(m)!;
       expect(s2.checked + s2.noCounts + s2.unreadableCells, `${m.assemblyId}`).toBe(s2.rows);
@@ -74,16 +76,16 @@ describe("#826 本番データ: 記号の数と公表値の突き合わせが画
     }
   });
 
-  it("/coverage に、本番の母数と食い違い（1 件）と未突合の内訳が出る", async () => {
+  it("/coverage に、本番の母数と食い違い（8 件）と未突合の内訳が出る", async () => {
     const metas = await realLocalMetas();
     await renderCoverage(metas);
     const section = screen.getByRole("region", { name: SECTION });
     const total = (f: (m: LocalAssemblyMeta) => number) => metas.filter((m) => m.assemblyId.startsWith("pref-")).reduce((n, m) => n + f(m), 0).toLocaleString("ja-JP");
     expect(section).toHaveTextContent(`突き合わせたのは ${total((m) => m.countChecked.checked)} 件`);
-    expect(section).toHaveTextContent("食い違ったのは 1 件です");
+    expect(section).toHaveTextContent("食い違ったのは 8 件です");
     // **突き合わせなかった件数の内訳も出す**（黙って母数から外さない）
     expect(section).toHaveTextContent(`${total((m) => m.countChecked.noCounts)} 件は賛成者数・反対者数が PDF にそろって書かれていない`);
-    expect(section).toHaveTextContent(`${total((m) => m.countChecked.unreadableCells)} 件は凡例が読み取れないセルがある`);
+    expect(section).toHaveTextContent(`${total((m) => m.countChecked.unreadableCells)} 件は賛成・反対のどちらにも数えられない記号（継続審査・棄権・読み取れない欄など）がある`);
     const block = within(section).getByTestId("coverage-count-mismatch-pref-19");
     expect(within(block).getByRole("link", { name: KNOWN })).toHaveAttribute("href", `/assemblies/pref-19/rollcalls/${KNOWN}`);
   });
