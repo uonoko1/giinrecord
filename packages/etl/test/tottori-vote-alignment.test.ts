@@ -194,7 +194,7 @@ test("公表数（賛成者数・反対者数）は x 方向のずれを 1 件�
     for (const pdf of books) for (const row of pdf.rows) {
       const cells = shift === 0 ? row.cells : rotate(row.cells, shift);
       judged++;
-      if (cells.filter((c) => c === "○").length !== row.counts.yes || cells.filter((c) => c === "×").length !== row.counts.no) mismatched++;
+      if (cells.filter((c) => c === "○").length !== row.counts!.yes || cells.filter((c) => c === "×").length !== row.counts!.no) mismatched++;
     }
     return { judged, mismatched };
   };
@@ -222,7 +222,7 @@ function rotateSymbolBandByRow(shift: number): { checkChair: { judged: number; m
         if (!chairMatchesColumn(chair.name, pdf.members[at[0]].nameText)) bFail++;
       }
       cJudged++;
-      if (cells.filter((c) => c === "○").length !== pdf.rows[i].counts.yes || cells.filter((c) => c === "×").length !== pdf.rows[i].counts.no) cFail++;
+      if (cells.filter((c) => c === "○").length !== pdf.rows[i].counts!.yes || cells.filter((c) => c === "×").length !== pdf.rows[i].counts!.no) cFail++;
     }
   }
   return { checkChair: { judged: bJudged, mismatched: bFail }, checkCounts: { judged: cJudged, mismatched: cFail } };

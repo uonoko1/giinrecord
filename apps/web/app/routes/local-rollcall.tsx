@@ -96,7 +96,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
             <p className="rollcall-note">{[rollCall.voteSubject, rollCall.committeeReport && `委員長報告 ${rollCall.committeeReport}`].filter(Boolean).join(" ・ ")}</p>
           )}
           {rollCall.referredCommittees && rollCall.referredCommittees.length > 0 && <p className="rollcall-note">付託委員会 {rollCall.referredCommittees.join(" ・ ")}</p>}
-          <Counts counts={rollCall.counts} />
+          <Counts counts={rollCall.counts} countsRaw={rollCall.countsRaw} />
           <p className="rollcall-note">判の文字は表決結果の原文です。凡例で意味の読めない記号は、賛成・反対に置き換えません。</p>
         </header>
 
@@ -190,8 +190,16 @@ function ResultDittoNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" 
  * 公表された人数（#757）。**`votes` から数え直さない。**
  * 公表していない議会（徳島・奈良・島根）では「公表記録にありません」と書く——
  * 自分で数えた値を出すと、公表値と数え直した値の区別がつかなくなる。
+ * 人数の欄が「不採択24」のような語なら、賛成・反対と読み替えずに原文を出す（#1273）。
  */
-function Counts({ counts }: { counts: LocalRollCall["counts"] }) {
+function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw">) {
+  if (countsRaw !== undefined) {
+    return (
+      <p className="rollcall-tally num" data-testid="local-rollcall-counts">
+        {countsRaw}
+      </p>
+    );
+  }
   if (!counts) {
     return (
       <p className="rollcall-tally" data-testid="local-rollcall-counts">
