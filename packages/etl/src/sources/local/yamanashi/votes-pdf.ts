@@ -76,7 +76,7 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
  * `/Rotate 90` のページを表示どおりの向きにする。`unrotate` の返す文字は罫線に対して文字の高さ 1 つぶん低く、
  * 件名の最後の行が次の採決に混ざる（令和8年12月で実測）ので、その分を戻す。
  */
-function upright(page: RotatedPageGeometry): PageGeometry {
+export function upright(page: RotatedPageGeometry): PageGeometry {
   if (page.rotate === 0) return page;
   const turned = unrotate(page);
   return { ...turned, items: turned.items.map((i) => ({ ...i, y: i.y + i.h, cy: i.cy + i.h })) };
@@ -157,7 +157,7 @@ function buildGrid(page: PageGeometry, label: string): Grid {
   return grid;
 }
 
-const inBox = (items: readonly Item[], x0: number, x1: number, y0: number, y1: number): Item[] =>
+export const inBox = (items: readonly Item[], x0: number, x1: number, y0: number, y1: number): Item[] =>
   items.filter((i) => within(i.cx, x0, x1) && within(i.cy, y0, y1));
 
 /** 左の列の見出しが知っている並びか（列の増減に気づくため） */
@@ -170,7 +170,7 @@ export function checkHeaders(items: readonly Item[], { xs, top, bodyTop }: Pick<
 /* ---------- 議員の列 ---------- */
 
 /** 会派の見出しを空白で割る。隣り合う 2 つの会派が `公明 県民` と 1 つの文字列になっている本がある（令和8年12月） */
-const splitWords = (it: Item): { str: string; cx: number }[] =>
+export const splitWords = (it: Item): { str: string; cx: number }[] =>
   [...it.str.matchAll(/[^\s　]+/g)].map((m) => ({ str: m[0], cx: it.x + (it.w * (m.index + m[0].length / 2)) / it.str.length }));
 
 function readMembers(items: readonly Item[], grid: Grid, shortNames: ReadonlyMap<string, string>, label: string): VotePdfMember[] {
@@ -212,7 +212,7 @@ function readRows(items: readonly Item[], grid: Grid, page: number): VotePdfRow[
 }
 
 /** 議員ごとのセル。ちょうど 1 文字のときだけ採り、罫線に近くてどちらの列か決まらない文字が在れば両隣を不明にする */
-function readCells(items: readonly Item[], cols: number[], y0: number, y1: number): string[] {
+export function readCells(items: readonly Item[], cols: number[], y0: number, y1: number): string[] {
   const inRow = inBox(items, cols[0] - EPS, cols[cols.length - 1] + EPS, y0, y1);
   const unplaced = inRow.filter((i) => bandIndex(cols, i.cx) === undefined);
   return cols.slice(1).map((x1, c) => {

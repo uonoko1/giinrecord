@@ -90,7 +90,7 @@ describe("/coverage: 記号の数と公表値の食い違い（#826）", () => {
   it("凡例の読めないセルがあって突き合わせていない件数を出す（滋賀 4 件の形）", () => {
     renderPage([metaOf({ countChecked: { rows: 14, checked: 10, noCounts: 0, unreadableCells: 4 } } as Partial<LocalAssemblyMeta>)]);
     const section = screen.getByRole("region", { name: SECTION });
-    expect(section).toHaveTextContent("凡例が読み取れないセルがある");
+    expect(section).toHaveTextContent("賛成・反対のどちらにも数えられない記号");
   });
 
   it("否定的対照: meta を 1 件も読めていなければ節ごと出さない（0 件と混ぜない。#757）", () => {

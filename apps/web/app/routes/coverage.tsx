@@ -715,7 +715,7 @@ function CountMismatchSection({ local, metas }: { local: LocalCoverage[]; metas:
         {unreadable > 0 && (
           <>
             {" "}
-            <span className="num">{n(unreadable)}</span> 件は<strong>凡例が読み取れないセルがある</strong>ため、
+            <span className="num">{n(unreadable)}</span> 件は<strong>賛成・反対のどちらにも数えられない記号（継続審査・棄権・読み取れない欄など）がある</strong>ため、
           </>
         )}
         {(noCounts > 0 || unreadable > 0) && "突き合わせていません（合っているとも食い違っているとも言えません）。"}

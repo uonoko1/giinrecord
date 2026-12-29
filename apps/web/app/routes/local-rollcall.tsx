@@ -155,7 +155,7 @@ function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw
       </p>
     );
   }
-  const parts = [counts.present !== undefined ? `出席者数 ${counts.present}` : null, counts.voting !== undefined ? `表決者数 ${counts.voting}` : null, `賛成 ${counts.yes}`, `反対 ${counts.no}`].filter(Boolean);
+  const parts = [counts.present !== undefined ? `出席者数 ${counts.present}` : null, counts.voting !== undefined ? `表決者数 ${counts.voting}` : null, `賛成 ${counts.yes}`, `反対 ${counts.no}`, counts.continued !== undefined ? `継続審査 ${counts.continued}` : null].filter(Boolean);
   return (
     <p className="rollcall-tally num" data-testid="local-rollcall-counts">
       {parts.join(" ・ ")}

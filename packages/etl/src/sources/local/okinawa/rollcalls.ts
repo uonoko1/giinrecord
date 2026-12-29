@@ -82,7 +82,7 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
 }
 
 /** 同じ id が 2 件以上あれば、出た順に -1, -2 … を足す（ほかの県と同じ規則） */
-function numberRepeatedIds(rollCalls: readonly LocalRollCall[]): LocalRollCall[] {
+export function numberRepeatedIds(rollCalls: readonly LocalRollCall[]): LocalRollCall[] {
   return rollCalls.map((rc) => {
     const same = rollCalls.filter((other) => other.id === rc.id);
     return same.length === 1 ? rc : { ...rc, id: `${rc.id}-${same.indexOf(rc) + 1}` };

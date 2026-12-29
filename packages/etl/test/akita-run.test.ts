@@ -140,9 +140,9 @@ test("#759 LOCAL_SOURCES に `akita` が入っている", () => {
   assert.ok(Object.hasOwn(LOCAL_SOURCES, "akita"), "`pnpm etl:local akita` が引ける");
   assert.equal(LOCAL_SOURCES.akita.assembly.id, "pref-05");
   assert.equal(LOCAL_SOURCES.akita.assembly.name, "秋田県議会");
-  // **既存の議会を消していない**（#768 で佐賀、#782 で山梨、#774 で沖縄が入った）
-  assert.equal(Object.keys(LOCAL_SOURCES).length, 13, `議会の数（${Object.keys(LOCAL_SOURCES).join(" ")}）`);
-  assert.equal(new Set(Object.values(LOCAL_SOURCES).map((s) => s.assembly.id)).size, 13, "assemblyId が重複していない");
+  // **既存の議会を消していない**（#768 で佐賀、#782 で山梨、#774 で沖縄、#780 で大分、#781 で熊本が入った）
+  assert.equal(Object.keys(LOCAL_SOURCES).length, 15, `議会の数（${Object.keys(LOCAL_SOURCES).join(" ")}）`);
+  assert.equal(new Set(Object.values(LOCAL_SOURCES).map((s) => s.assembly.id)).size, 15, "assemblyId が重複していない");
 });
 
 /** **ワークフローと CLI にも足してある**（コードだけあっても月次で走らない。#720 の運用） */

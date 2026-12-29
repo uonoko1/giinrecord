@@ -79,9 +79,9 @@ const BOUNDARIES: Readonly<Record<string, {
 };
 
 /**
- * **境が記録されていない 5 県**（**「測っていない」を「0 件」と混ぜない**。#757）。
+ * **境が記録されていない 7 県**（**「測っていない」を「0 件」と混ぜない**。#757）。
  *
- * **山梨と沖縄を除く 3 県とも、止めているのは名簿ではなく「一次資料が読めるか」である**——
+ * **山梨・沖縄・大分・熊本を除く 3 県とも、止めているのは名簿ではなく「一次資料が読めるか」である**——
  * **境まで `--sessions` を伸ばしても `parseVotePdf` が先に落ちるので、
  * 境の氏名の集合そのものが取れていない。** **この PBI では測れない。**
  */
@@ -95,6 +95,11 @@ const UNMEASURED_BOUNDARIES: Readonly<Record<string, string>> = {
   // **鳥取**: 12 会期目で `group heading rule … not found`。**読めるほうが先に尽きる。**
   "pref-31": "12 会期目が読めない（会派の見出しの罫線が無い）。境まで届いていない",
   // **島根**: 議員別採決結果 PDF を持つ 14 会期がすべて 2023-04 の一般選挙より後。**境が索引に無い**
+  // **熊本**: 19 会期目（令和5年2月定例会）が境。公開の対象ではないので、その PDF は取り込んでいない。
+  // 手元で氏名だけを比べると、境から見て IN 7 / OUT 9（#781）。**上の表の式に当てると 9 で、秋田と同じく線の下になる**
+  "pref-43": "境は隣（令和5年2月定例会）だが、いまの任期より前の PDF は取り込んでいない",
+  // **大分**: 17 会期目（令和5年第1回定例会）が境。沖縄と同じ理由で読んでいない
+  "pref-44": "境は隣（令和5年第1回定例会）だが、いまの任期より前の PDF は取得していない",
   // **沖縄**: 前の任期の会期（令和6年第1回）の PDF を取っていない（#774。公開するのは今の任期だけ）。**読めないのではない。**
   "pref-47": "前の任期の会期を取っていないので、境の氏名の集合を測っていない",
   "pref-32": "議員別 PDF を持つ 14 会期がすべて選挙より後。境が一次資料に無い",
@@ -115,7 +120,7 @@ const UNMEASURED_BOUNDARIES: Readonly<Record<string, string>> = {
  * **つまり「対称なら縮まない」は成り立たない。** **青森が 11 のまま縮まなかったように見えたのは、
  * `seatsChanged` を IN + OUT と比べたのではなく OUT（15）と比べていたからである。**
  *
- * **本番の 151 会期で、`seatsChanged` が総量と一致した会期は 1 つも無い**（下のテスト）。
+ * **本番の 185 会期で、`seatsChanged` が総量と一致した会期は 1 つも無い**（下のテスト）。
  *
  * ## ⚠ **このテストは `data/` の中身を主張していて、実装を主張していない**（**変異で確かめた**）
  *
@@ -128,9 +133,9 @@ const UNMEASURED_BOUNDARIES: Readonly<Record<string, string>> = {
  * `meta.sessionRosterCoverage` が採決の原本と一致することも同じファイルが見ている。**
  * **ここで測りたいのは「出荷しているデータでこの性質が成り立っているか」なので、これでよい。**
  */
-test("#986 seatsChanged <= floor((rosterAbsent + unmatchedNames) / 2)（本番 151 会期すべて）", async () => {
+test("#986 seatsChanged <= floor((rosterAbsent + unmatchedNames) / 2)（本番 185 会期すべて）", async () => {
   const prefs = await localPrefs();
-  assert.equal(prefs.length, 13, "13 議会ぶんを見ていること（母数。#757）");
+  assert.equal(prefs.length, 15, "15 議会ぶんを見ていること（母数。#757）");
   let checked = 0;
   let equalToHalf = 0;
   let strictlyUnderHalf = 0;
@@ -149,17 +154,17 @@ test("#986 seatsChanged <= floor((rosterAbsent + unmatchedNames) / 2)（本番 1
       checked++;
     }
   }
-  assert.equal(checked, 151, "見た会期の数（母数）");
+  assert.equal(checked, 185, "見た会期の数（母数）");
   // **いま公表している全会期でも成り立つ**
   for (const p of LOCAL_PREFS) for (const r of publishedMeta(p).sessionRosterCoverage)
     assert.ok(r.seatsChanged <= Math.floor((r.rosterAbsent + r.unmatchedNames) / 2), `${p} ${r.sessionId}`);
-  // **総量が 0 でない 105 会期のうち、ちょうど半分が 29 会期**（**残りはそれより小さい**）
-  assert.equal(equalToHalf + strictlyUnderHalf, 105, "総量が 0 でない会期の数（母数）");
-  assert.equal(151 - 105, 46, "総量が 0 の会期の数（母数の残り。#757）");
+  // **総量が 0 でない 136 会期のうち、ちょうど半分が 29 会期**（**残りはそれより小さい**）
+  assert.equal(equalToHalf + strictlyUnderHalf, 136, "総量が 0 でない会期の数（母数）");
+  assert.equal(185 - 136, 49, "総量が 0 の会期の数（母数の残り。#757）");
   assert.equal(Math.max(...[...ratios.keys()]), 0.5, "**`seatsChanged / 総量` の最大は 0.5**（1.0 は 1 会期も無い）");
 });
 
-/* ==================== 2. 13 県の境（測れた 8 県 ＋ 測れない 5 県） ==================== */
+/* ==================== 2. 15 県の境（測れた 8 県 ＋ 測れない 7 県） ==================== */
 
 /**
  * **境の会期の `sessionRosterCoverage` を組み立てる。**
@@ -191,7 +196,7 @@ const boundaryCoverage = (pref: string, roster: number, oldest: LocalAssemblyMet
 };
 
 /**
- * ## **本丸**——**13 県のうち 2 県の境が線 10 を下回る**（**母数 13、測れた 8**）
+ * ## **本丸**——**15 県のうち 2 県の境が線 10 を下回る**（**母数 15、測れた 8**）
  *
  * **「1 県だけ」でも「半分」でもない。**
  *
@@ -211,11 +216,11 @@ const boundaryCoverage = (pref: string, roster: number, oldest: LocalAssemblyMet
  * **滋賀の 17 も、`local-session-roster-coverage.test.ts` の docblock が
  * 別の PBI（#973）で独立に書いた値と一致する。**
  */
-test("#986 13 県の境: 測れた 8 県のうち 2 県（秋田・佐賀）が線 10 を下回る", async () => {
+test("#986 15 県の境: 測れた 8 県のうち 2 県（秋田・佐賀）が線 10 を下回る", async () => {
   const prefs = await localPrefs();
-  assert.equal(prefs.length, 13, "母数（#757）");
-  assert.equal(Object.keys(BOUNDARIES).length + Object.keys(UNMEASURED_BOUNDARIES).length, 13,
-    "**測れた県と測れない県を足すと 13 になる**（**どちらにも入っていない県を作らない**）");
+  assert.equal(prefs.length, 15, "母数（#757）");
+  assert.equal(Object.keys(BOUNDARIES).length + Object.keys(UNMEASURED_BOUNDARIES).length, 15,
+    "**測れた県と測れない県を足すと 15 になる**（**どちらにも入っていない県を作らない**）");
   const table: Record<string, { rosterAbsent: number; unmatchedNames: number; churn: number; seatsChanged: number; flagged: boolean }> = {};
   for (const p of Object.keys(BOUNDARIES)) {
     const m = await metaOf(p);
@@ -243,7 +248,7 @@ test("#986 13 県の境: 測れた 8 県のうち 2 県（秋田・佐賀）が�
   assert.deepEqual(missed, ["pref-05", "pref-41"], "**線を下回る境**");
   assert.equal(missed.length, 2, "**2 県**");
   assert.equal(Object.keys(BOUNDARIES).length, 8, "**測れた境の数**（母数）");
-  assert.equal(Object.keys(UNMEASURED_BOUNDARIES).length, 5, "**測れなかった県の数**（「0 件」と混ぜない。#757）");
+  assert.equal(Object.keys(UNMEASURED_BOUNDARIES).length, 7, "**測れなかった県の数**（「0 件」と混ぜない。#757）");
 });
 
 /**
@@ -315,8 +320,8 @@ test("#986 線 10 に掛かるには入れ替わりの総量が 20 以上要る�
       if (churn > maxChurn) { maxChurn = churn; where = `${p} ${r.sessionId}`; }
     }
   }
-  assert.equal(sessions, 151, "母数（#757）");
-  assert.equal(maxChurn, 12, "**本番 13 県の最大の総量**");
+  assert.equal(sessions, 185, "母数（#757）");
+  assert.equal(maxChurn, 12, "**本番 15 県の最大の総量**");
   assert.equal(where, "pref-25 2023-11", "**どの会期か**（滋賀。母数 42 人）");
   // **その最大の総量ですら、線には届かない**——**本番が鳴らないのは境をまたいでいないからである**
   assert.ok(ceiling(maxChurn) < SEATS_CHANGED_FLAG, "本番の最大の総量でも線には届かない");
@@ -328,7 +333,7 @@ test("#986 線 10 に掛かるには入れ替わりの総量が 20 以上要る�
 /**
  * ## **今の `flagged: 0` は「境が無い」ではない**（#986 の 5 番目の測定項目）
  *
- * **13 県とも `seatsChanged` の印が付いていないが、それは
+ * **15 県とも `seatsChanged` の印が付いていないが、それは
  * **担当者が境の手前で `--sessions` を止めているから**であって、
  * **信号が境を検出して止めた実績は 1 件も無い。**
  *
@@ -346,12 +351,12 @@ test("#986 flagged 0 の意味: 8 県は境がすぐ隣にあり、越えてい�
       if (r.seatsChanged >= SEATS_CHANGED_FLAG) flagged++;
     }
   }
-  assert.equal(sessions, 151, "母数（#757）");
+  assert.equal(sessions, 185, "母数（#757）");
   assert.equal(flagged, 0, "印の付いた会期");
   // **その 0 の意味**: **8 県は境が隣にあり、そこを越えれば 6 県で鳴る**（上のテスト）
   assert.equal(Object.keys(BOUNDARIES).length, 8, "境が記録されている県");
-  // **5 県は境そのものが取れていない**——**「鳴らなかった」とも「鳴る」とも言えない**
-  assert.deepEqual(Object.keys(UNMEASURED_BOUNDARIES).sort(), ["pref-19", "pref-24", "pref-31", "pref-32", "pref-47"]);
+  // **7 県は境そのものが取れていない**——**「鳴らなかった」とも「鳴る」とも言えない**
+  assert.deepEqual(Object.keys(UNMEASURED_BOUNDARIES).sort(), ["pref-19", "pref-24", "pref-31", "pref-32", "pref-43", "pref-44", "pref-47"]);
 });
 
 /**
