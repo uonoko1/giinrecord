@@ -266,7 +266,7 @@ case_stale_base_sh_does_not_cover_this_shape() {
   head=$(git -C "$TMP/sb" rev-parse data/refresh)
   # 候補集合（両側が触ったファイル）が空であることを直接測る——これが ok の理由である
   mb=$(git -C "$TMP/sb" merge-base main data/refresh)
-  common=$(comm -12 \
+  common=$(LC_ALL=C comm -12 \
     <(git -C "$TMP/sb" diff --name-only "$mb" main | LC_ALL=C sort) \
     <(git -C "$TMP/sb" diff --name-only "$mb" data/refresh | LC_ALL=C sort) | wc -l)
   assert_eq 0 "$common" "stale-base の候補（両側が触ったファイル）は 0 件"
