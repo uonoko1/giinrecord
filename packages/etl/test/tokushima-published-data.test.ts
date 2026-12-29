@@ -275,14 +275,17 @@ test("#865/#901 本番 pref-36: 36 人が氏名と 1 対 1。寄らない 2 人�
  *
  * **`-` / `－` が 16 行にある**（委員会に付託しなかった議案。原文のまま。**空にも「なし」にもしない**）。
  */
-test("#865/#901 本番 pref-36: sourceUrl は 15 本すべて https://www.pref.tokushima.lg.jp、委員会審査結果が 153 行とも", { skip: !hasData }, () => {
+test("#865/#901 本番 pref-36: sourceUrl はすべて https://www.pref.tokushima.lg.jp、委員会審査結果が 153 行とも", { skip: !hasData }, () => {
   const m = meta();
   const rcs = rollCalls();
   const urls = new Set<string>();
   for (const rc of rcs) urls.add(rc.sourceUrl);
   for (const s of m.sources) urls.add(s.url);
   for (const s of m.sessions) { urls.add(s.sourceUrl); if (s.pdfUrl) urls.add(s.pdfUrl); for (const p of s.pdfUrls ?? []) urls.add(p); }
-  assert.equal(urls.size, 15, "**突き合わせた URL の本数**（0 本を見て緑にならないように）");
+  // 年ごとの会期一覧のページは、過去の会期を足すたびに増える（#1273 で令和5年と6年）ので、数えずホストだけ見る
+  const perYear = [...urls].filter((u) => /\/gaiyou\/(r\d+\/)?$/.test(u));
+  assert.ok(perYear.length >= 2, "会期一覧のページ");
+  assert.equal(urls.size - perYear.length, 13, "**突き合わせた URL の本数**（0 本を見て緑にならないように）");
   assert.deepEqual([...urls].filter((u) => new URL(u).host !== TOKUSHIMA_HOST || new URL(u).protocol !== "https:"), [], "公式ホストでない URL");
   // **採決の出典は 4 本の PDF**（1 会期に複数の採決日があり、日ごとに別の PDF）
   const pdfs = new Map<string, number>();

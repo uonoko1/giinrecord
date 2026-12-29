@@ -13,8 +13,7 @@ import { readPages } from "../src/sources/local/pdf-table.ts";
  * **だが一次資料を全数開いた測定は一度も行われていなかった。**
  * **これは「出ているものを確かめる」測定であって、「出ているから正しい」ではない。**
  *
- * **測った結果、87 本のうち `parseVotePdf` が読めるのは 7 本（8.0%）だった。**
- * **同じ形で測った 5 県（三重 10%・宮城 10.4%・奈良 22%・鳥取 20.3%・島根 21%）より低い。**
+ * **測った時点で `parseVotePdf` が読めたのは 87 本のうち 7 本だった。** いまの任期の本は #1273 ですべて読める（`tokushima-term-sessions.test.ts`）。
  *
  * ## このファイルが主張すること
  *
@@ -395,54 +394,6 @@ test("#875 検算G（x と y を同時に）: `除` は件名に名前がある�
   assert.equal(checkD(swapped).bad, 0, "**検算D は見逃す**（記号の内訳が同じなので）");
   assert.equal(checkE(swapped).bad, 0, "**検算E は見逃す**（記号を見ていないので）");
   assert.equal(checkG(swapped).bad, 2, "**検算G だけが捕まえる**");
-});
-
-/* ---------------- 87 本のうち 80 本が読めない機序 ---------------- */
-
-/**
- * **A（46 本）: 凡例の文字の高さが `readLegendLines` の窓（8 < h < 11）の外にある。**
- *
- * **読めた 7 本の凡例は h = 9.48 / 9.60 / 9.72。**
- * **読めない 68 本は h = 11.64 / 11.76 / 12.00。**
- * **「凡例が無い」のではなく「窓の外にある」。**
- */
-test("#875 A: 凡例の文字高さ。読める本は 9.48〜9.72、読めない 975943.pdf は 12.00", async () => {
-  const legendHeights = async (file: string): Promise<number[]> => {
-    const pages = await readPages(FX(file));
-    const hs = new Set<number>();
-    for (const p of pages) for (const it of p.items) if (it.str.startsWith("「○」") && it.str.includes("者")) hs.add(Number(it.h.toFixed(2)));
-    return [...hs];
-  };
-  assert.deepEqual(await legendHeights("1064407.pdf"), [9.72], "読めた本（2026-07-03）");
-  assert.deepEqual(await legendHeights("1024978.pdf"), [9.48], "読めた本（2025-11-28）");
-  assert.deepEqual(await legendHeights("975943.pdf"), [12.00], "**読めない本（2025-02-12）。窓 8 < h < 11 の外**");
-  // **この本には凡例が確かに在る**（無いのではなく、拾えていない）
-  const pages = await readPages(FX("975943.pdf"));
-  const found = pages.flatMap((p) => p.items).filter((i) => i.str.includes("「○」委員会審査結果又は議長宣告に起立（賛成）した者"));
-  assert.equal(found.length, 1, "**凡例の行は 1 本ちゃんと在る**");
-  await assert.rejects(parseVotePdf(FX("975943.pdf")), /legend .*not found below its table/, "それでも例外になる");
-});
-
-/**
- * **G（1 本）: 一次資料の凡例そのものが不完全。**
- *
- * **`1012533.pdf`（令和7年6月定例会 7月1日採決）の「請願」の節は、凡例に `○` `議` `●` しか書いていない。**
- * **だが表には `退` のセルが 5 つある**（請願第15号、y=423.9 の 5 列）。
- * **これは実装の欠陥ではなく、県の PDF の欠陥である。** **推定で `退席` を足さない**（#569）。
- */
-test("#875 G: 1012533.pdf の請願の節は凡例に `退` が無いのに `退` のセルが 5 つある（一次資料の欠陥）", async () => {
-  const pages = await readPages(FX("1012533.pdf"));
-  // **3 ページ目（請願）の凡例に `退` が無い**
-  const legend = pages[2].items.filter((i) => i.str.startsWith("「○」")).map((i) => i.str);
-  assert.equal(legend.length, 1, "凡例の行");
-  assert.equal(legend[0], "「○」委員会審査結果又は議長宣告に起立（賛成）した者、「議」議長", "**`退` も `欠` も書かれていない**");
-  // **だが `退` のセルは 5 つある**
-  const tai = pages[2].items.filter((i) => i.str.trim() === "退");
-  assert.equal(tai.length, 5, "**`退` のセル**");
-  assert.deepEqual([...new Set(tai.map((i) => Number(i.y.toFixed(1))))], [423.9], "**5 つとも同じ行（請願第15号）**");
-  // **1 ページ目と 2 ページ目の凡例には `欠` / `退` がある**——**節ごとに凡例が違う**
-  assert.ok(pages[0].items.some((i) => i.str.includes("「欠」欠席")), "知事提出議案の節には `欠` がある");
-  await assert.rejects(parseVotePdf(FX("1012533.pdf")), /cell value "退" is not in the legend/);
 });
 
 /* ---------------- index と会期ページの、書き方の揺れ ---------------- */
