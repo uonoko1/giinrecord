@@ -3,21 +3,49 @@
  "id": "200-国有財産-1DCE422",
  "kind": "その他",
  "kindText": "国有財産",
+ "mergedIds": [
+  "200-国有財産-1DCE61A",
+  "200-国有財産-1DCF5F2",
+  "200-国有財産-1DD0732",
+  "200-国有財産-1DD0FE2",
+  "200-国有財産-1DD2956",
+  "200-国有財産-1DD361A",
+  "200-国有財産-1DD4B1A",
+  "200-国有財産-1DD4E4E",
+  "200-国有財産-1DD5F02",
+  "200-国有財産-1DD71A2",
+  "200-国有財産-1DD7776"
+ ],
  "received": {
   "shugiin": "2019-11-19"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2019-12-09"
+   "date": "2023-01-23"
   }
  },
  "result": {
-  "shugiin": "閉会中審査"
+  "shugiin": "是認"
  },
  "session": 200,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCE422.htm",
- "status": "衆議院で閉会中審査",
+ "shugiinGroupStance": {
+  "no": [
+   "立憲民主党・無所属",
+   "日本維新の会",
+   "国民民主党・無所属クラブ",
+   "日本共産党",
+   "れいわ新選組"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "公明党",
+   "有志の会"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD7776.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "平成三十年度国有財産増減及び現在額総計算書"
 }
