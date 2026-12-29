@@ -1,0 +1,482 @@
+{
+ "assemblyId": "pref-47",
+ "counts": {
+  "no": 0,
+  "present": 46,
+  "voting": 45,
+  "yes": 45
+ },
+ "date": "2026-03-27",
+ "id": "pref-47-2026-02-1-20260327-請願令和７年第５号",
+ "kind": "請願・陳情",
+ "number": "請願令和７年第５号",
+ "page": 1,
+ "result": "採択",
+ "sessionId": "2026-02-1",
+ "sessionLabel": "令和8年第1回（2月定例会）",
+ "sourceUrl": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/037/684/0327_sanpi03.pdf",
+ "title": "養豚業の経営体質強化支援に関する請願",
+ "voteSubject": "請願・陳情への賛否か、委員会の報告への賛否かは PDF に記載なし",
+ "votes": [
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029830",
+   "nameText": "宮里洋史",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029858",
+   "nameText": "徳田将仁",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1033954",
+   "nameText": "新里治利",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029856",
+   "nameText": "新垣善之",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029861",
+   "nameText": "新里匠",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029823",
+   "nameText": "喜屋武力",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029820",
+   "nameText": "大屋政善",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029828",
+   "nameText": "小渡良太郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029844",
+   "nameText": "新垣淑豊",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029817",
+   "nameText": "比嘉忍",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029815",
+   "nameText": "仲里全孝",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029842",
+   "nameText": "仲村家治",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029860",
+   "nameText": "下地康教",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029855",
+   "nameText": "新垣新",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029837",
+   "nameText": "島尻忠明",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029797",
+   "nameText": "大浜一郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029847",
+   "nameText": "西銘啓史郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029835",
+   "nameText": "又吉清義",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029834",
+   "nameText": "呉屋宏",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029853",
+   "nameText": "島袋大",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "沖縄自民党・無所属の会",
+   "memberId": "p_47_1029831",
+   "nameText": "中川京貴",
+   "value": {
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1030546",
+   "nameText": "儀保唯",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1029829",
+   "nameText": "米須清一郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1029826",
+   "nameText": "幸喜愛",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1029850",
+   "nameText": "上原快佐",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1029836",
+   "nameText": "玉城健一郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1029816",
+   "nameText": "山里将雄",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "てぃーだ平和ネット",
+   "memberId": "p_47_1029822",
+   "nameText": "山内末子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029854",
+   "nameText": "大田守",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029798",
+   "nameText": "次呂久成崇",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029851",
+   "nameText": "喜友名智子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029825",
+   "nameText": "仲村未央",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029819",
+   "nameText": "新垣光栄",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029846",
+   "nameText": "當間盛夫",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "立憲・無所属の会",
+   "memberId": "p_47_1029818",
+   "nameText": "仲宗根悟",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_47_1029827",
+   "nameText": "高橋真",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_47_1029840",
+   "nameText": "松下美智子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_47_1029845",
+   "nameText": "糸数昌洋",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_47_1029841",
+   "nameText": "上原章",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党沖縄県議団",
+   "memberId": "p_47_1029852",
+   "nameText": "瀬長美佐雄",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党沖縄県議団",
+   "memberId": "p_47_1029849",
+   "nameText": "比嘉瑞己",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党沖縄県議団",
+   "memberId": "p_47_1029839",
+   "nameText": "西銘純恵",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党沖縄県議団",
+   "memberId": "p_47_1029843",
+   "nameText": "渡久地修",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "社大党",
+   "memberId": "p_47_1029857",
+   "nameText": "瑞慶覧長風",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "社大党",
+   "memberId": "p_47_1029848",
+   "nameText": "平良識子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "社大党",
+   "memberId": "p_47_1029838",
+   "nameText": "当山勝利",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  }
+ ]
+}
