@@ -310,6 +310,7 @@ jobs:
           [ "$n" -ge 2 ] || { echo "FAIL: .bats が床を割った。消したなら床も直す"; exit 1; }
           bats .claude/skills/verify/*.bats
   test-etl-1:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
