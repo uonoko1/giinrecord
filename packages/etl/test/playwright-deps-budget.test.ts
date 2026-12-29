@@ -11,7 +11,7 @@ import { dirname, resolve } from "node:path";
  *
  * ## なぜこの検査が ci.yml の外に居るか
  *
- * **同じ step が ci.yml の中に 2 か所ある**（`check` と `docker-web`）。
+ * **同じ step が ci.yml の中に 2 か所ある**（`test-web`（旧 `check`）と `docker-web`）。
  * **#1254 の 3 件は 2 か所の両方から出た**（#1248 docker-web / #1238 check / #1250 check）。
  * メモリの `fix-one-side-check-the-mirror`: **対称性は実装の性質で、検査の性質ではない。**
  * **片方だけ直すと、直した側の run だけ緑になって、もう片方は無言のまま cancelled を続ける。**
@@ -121,7 +121,7 @@ test("#1254 ci.yml の Install Chromium step は 2 つで、**両方**が script
   assert.equal(
     steps.length,
     2,
-    `"Install Chromium for Playwright" は check と docker-web の 2 か所にある想定。` +
+    `"Install Chromium for Playwright" は test-web と docker-web の 2 か所にある想定。` +
       `見つかったのは ${steps.length} 件（行: ${steps.map((s) => s.lineNo).join(", ")}）。` +
       `増えたなら、その step もスクリプト経由にしてこの数を上げること。`,
   );
@@ -156,8 +156,8 @@ test("#1254 最悪（1 回の予算 × 試行回数）は、いちばん短い j
   const attempts = ask("--attempts");
   const worst = per * attempts;
 
-  // **この step を実際に走らせる job の timeout-minutes だけを見る**（いまは check 30 / docker-web 20）。
-  // **その 20 / 30 という数はここに書かない**——ci.yml から読む（#1056: 数は 1 か所）。
+  // **この step を実際に走らせる job の timeout-minutes だけを見る**（いまは test-web と docker-web）。
+  // **その数はここに書かない**——ci.yml から読む（#1056: 数は 1 か所）。
   const steps = playwrightInstallSteps();
   for (const s of steps) {
     assert.ok(

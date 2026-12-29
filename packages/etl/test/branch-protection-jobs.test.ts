@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -309,6 +310,14 @@ const EXEMPT_FROM_REQUIRED: readonly string[] = [
   // REQUIRED_CHECKS も branch protection も変わらない。ここの鍵だけが変わる。
   "pr-body.yml:pr-closes",
   "ci.yml:docker-web",
+  // `check` がまとめる 6 job。`check` が全部 success を要求するので、必須に足りないのは名前だけである
+  // （下の「check は分けた job の…」の検査が固定する）。
+  "ci.yml:shell-tests",
+  "ci.yml:lint",
+  "ci.yml:test-etl-1",
+  "ci.yml:test-etl-2",
+  "ci.yml:test-web",
+  "ci.yml:site-build",
   "branch-protection.yml:guard",
   // #661: branch-protection.yml:guard と同じ理由。paths 限定の pull_request でしか走らないので、
   // 必須チェックにすると**その paths を触らない PR では永久に pending のまま**マージできなくなる。
@@ -349,6 +358,12 @@ test("数え上げそのものの検査: allJobs が全 workflow の job を拾�
   assert.deepEqual(found, [
     "branch-protection.yml:guard",
     "ci.yml:check",
+    "ci.yml:shell-tests",
+    "ci.yml:lint",
+    "ci.yml:test-etl-1",
+    "ci.yml:test-etl-2",
+    "ci.yml:test-web",
+    "ci.yml:site-build",
     "ci.yml:docker-web",
     "ci.yml:stale-base",
     // #1162: `--net-deletions` を `stale-base` から**別の job に割った**。check-run 名は job 名なので、
@@ -435,6 +450,12 @@ test("#541 許容リスト（意図的に必須外にしている job）は中�
     [
       "branch-protection.yml:guard",
       "ci.yml:docker-web",
+      "ci.yml:shell-tests",
+      "ci.yml:lint",
+      "ci.yml:test-etl-1",
+      "ci.yml:test-etl-2",
+      "ci.yml:test-web",
+      "ci.yml:site-build",
       "ci.yml:stale-base",
       "ci.yml:stale-base-net-deletions", // #1162: stale-base から割った --net-deletions の job
       "environment-protection.yml:guard",
@@ -513,7 +534,7 @@ test("#541 許容リストの各要素は実在する job を指している（�
  * ここで `GATED_BY_EVENT` にも足すことを強いられ、`GATED_BY_EVENT` に足すと
  * workflow の `if:` の実在を #940 の検査が確かめる。**
  *
- * **`docker-web` を入れてはいけない**（#1069 で測った）: `needs: check` だけで
+ * **`docker-web` を入れてはいけない**（#1069 で測った。当時は `needs: check`、いまは `needs: site-build`）: `needs` だけで
  * **job 直下の `if:` を持たない**ので、その `skipped` は「走る必要が無かった」ではなく
  * **「上流の `check` が赤くて巻き添えになった」**である（実測: docker-web が skipped の
  * PR {1084, 1092, 1103} と check が failure の PR {1084, 1092, 1103} が 3/3 で一致）。
@@ -905,7 +926,59 @@ test("#1180 PR_GATED_CHECKS は、必須外 allowlist のうち「PR で走ら�
     .sort();
   assert.deepEqual(
     alwaysRunsOnPR,
-    ["docker-web", "pr-closes", "stale-base", "stale-base-net-deletions"],
+    ["docker-web", "lint", "pr-closes", "shell-tests", "site-build", "stale-base", "stale-base-net-deletions", "test-etl-1", "test-etl-2", "test-web"],
     "「PR で必ず走るが必須にしていない」job の顔ぶれが変わった（#1180）",
   );
+});
+
+/**
+ * **`check` は分けた job のまとめ役である。** 必須の検査は `check` という名前しか見ないので、
+ * 分けた job が success 以外で終わったとき、または job を `needs` に入れ忘れたときに
+ * `check` が緑になると、検査が落ちたまま main に入る。
+ */
+const CI = readFileSync(resolve(wfDir, "ci.yml"), "utf8");
+/** `check` に入れない job。どれも自分の名前で合否を出す（上の EXEMPT_FROM_REQUIRED に理由が在る） */
+const NOT_UNDER_CHECK = ["check", "docker-web", "stale-base", "stale-base-net-deletions"];
+
+function checkNeeds(): string[] {
+  const m = /^ {4}needs: \[([^\]]+)\]$/m.exec(jobBodyOf(CI, "check") ?? "");
+  assert.ok(m, "ci.yml の check に needs: [...] が見つからない");
+  return m[1].split(",").map((s) => s.trim());
+}
+
+test("check は分けた job を 1 つ残らず needs に持つ", () => {
+  const split = allJobs.filter((j) => j.file === "ci.yml" && !NOT_UNDER_CHECK.includes(j.name)).map((j) => j.name);
+  assert.ok(split.length > 0, "分けた job が 1 つも見つからない（走査が縮退している）");
+  assert.deepEqual(checkNeeds().sort(), split.sort(), "check の needs と、ci.yml の job が食い違っている。needs に無い job は落ちても check が緑になる");
+});
+
+test("check は必ず走る（skipped の必須検査を GitHub は合格と数える）", () => {
+  assert.equal(jobIfOf(CI, "check"), "always()");
+  // 失敗を success に見せる書き方を ci.yml に持ち込ませない
+  assert.doesNotMatch(executableLinesOf(CI), /continue-on-error/);
+});
+
+test("check の判定は、全部 success のときだけ通る（failure / cancelled / skipped / 欠けは落ちる）", () => {
+  const body = jobBodyOf(CI, "check") ?? "";
+  const run = body.split(/^ {8}run: \|\n/m);
+  assert.equal(run.length, 2, "check の run: は 1 つの想定");
+  const names = checkNeeds();
+  const exitOf = (needs: Record<string, { result: string }>) => {
+    const r = spawnSync("bash", ["-e", "-c", run[1].replace(/^ {10}/gm, "")], {
+      encoding: "utf8",
+      env: { ...process.env, NEEDS: JSON.stringify(needs) },
+    });
+    assert.equal(r.error, undefined);
+    return r.status;
+  };
+  const all = Object.fromEntries(names.map((n) => [n, { result: "success" }]));
+  assert.equal(exitOf(all), 0, "全部 success なら通る");
+  for (const n of names) {
+    for (const result of ["failure", "cancelled", "skipped", ""]) {
+      assert.equal(exitOf({ ...all, [n]: { result } }), 1, `${n} が「${result}」なのに check が通る`);
+    }
+    const { [n]: _dropped, ...rest } = all;
+    assert.equal(exitOf(rest), 1, `needs から ${n} が欠けているのに check が通る`);
+  }
+  assert.equal(exitOf({}), 1, "needs が空なのに check が通る");
 });
