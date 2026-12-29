@@ -300,8 +300,8 @@ test("#1190 ci.yml が「項目の遡りを本番 data/ から検出するテス
   );
   // **既定回次の内外で分けていること。** 全件の割合だけを見ても、境界が回次と一致している形は見えない。
   assert.ok(
-    body.includes("DEFAULT_SESSIONS"),
-    "bills-optional-field-session-reach.test.ts が DEFAULT_SESSIONS の内外で数えていない（#1190）",
+    body.includes("recentSessions("),
+    "bills-optional-field-session-reach.test.ts が既定回次の内外で数えていない（#1190）",
   );
   // **ここまでは「綴りが在るか」しか見ていない。**
   // **レビュアーの変異 Y**: 上の 2 つの綴りだけ残した **9 行の no-op** に差し替えると、
