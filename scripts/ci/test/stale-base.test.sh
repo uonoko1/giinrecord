@@ -718,6 +718,30 @@ t_a_long_report_does_not_die_of_sigpipe_net_deletions() {
   assert_contains "$OUT" "$LOSTY 行が減り" "the count survives a report longer than 20 lines: $OUT"
 }
 
+# ubuntu-26.04 の comm（uutils）は、空行の次に TAB 始まりの行が在るだけで「並び順が違う」と落ちる（#1743 で実測）。
+# GNU の comm では落ちないので、このテストが赤くなれるのは ubuntu-26.04（CI）の上だけ。
+t_tab_indented_lines_are_compared() {
+  new_repo
+  printf '\n\tmain 1\n' > "$W/src/tab.txt"; commit "tab file"
+  BASE_SHA=$(g rev-parse HEAD)
+  g update-ref refs/remotes/origin/main main
+  branch_from main grows
+  printf '\n\tmain 1\n\tmine\n' > "$W/src/tab.txt"; commit "adds a line"
+  run --net-deletions
+  assert_eq 0 "$STATUS" "足しただけの枝は --net-deletions を通る: $OUT"
+  g checkout -q main
+  printf '\n\tmain 1\n\tmain 2\n' > "$W/src/tab.txt"; commit "main adds"
+  g update-ref refs/remotes/origin/main main
+  run origin/main grows
+  assert_eq 1 "$STATUS" "古い土台の枝は既定のモードで落ちる: $OUT"
+  assert_contains "$OUT" "src/tab.txt: 1 行" "main が足した 1 行だけを数える"
+  branch_from main drops
+  g checkout -q "$BASE_SHA" -- src/tab.txt; commit "main's line gone"
+  run --net-deletions
+  assert_eq 1 "$STATUS" "main の行を消した枝は --net-deletions で落ちる: $OUT"
+  assert_contains "$OUT" "src/tab.txt: 1 行が減り、0 行" "消えた 1 行だけを数える"
+}
+
 t_net_deletions_skips_binary_files() {
   # A binary blob has no "lines"; `sort` over it produces an artifact count and the message itself comes
   # out binary (measured on the real PR #761: the woff2 subset reported "769 行が減り、762 行しか
@@ -1944,6 +1968,7 @@ test_case "--net-deletions は数えた行数を出す（#836）" t_net_deletion
 test_case "--net-deletions も解決できない ref を通さない（#836）" t_net_deletions_rejects_an_unresolvable_ref
 test_case "20 行を超える報告で SIGPIPE で死なない（引数なし、#836）" t_a_long_report_does_not_die_of_sigpipe_default_mode
 test_case "20 行を超える報告で SIGPIPE で死なない（--net-deletions、#836）" t_a_long_report_does_not_die_of_sigpipe_net_deletions
+test_case "TAB で始まる行が在るファイルも比べられる（ubuntu-26.04 の comm）" t_tab_indented_lines_are_compared
 test_case "--net-deletions はバイナリを対象にしない（#836）" t_net_deletions_skips_binary_files
 test_case "wiring: ci.yml が --net-deletions を呼び、引数なしの検査も残っている（#836／#504）" t_net_deletions_is_wired_into_ci
 test_case "1162: 2 つのモードは別の job に在る（check-run 名を分けてある）" t_1162_two_modes_live_in_different_jobs
