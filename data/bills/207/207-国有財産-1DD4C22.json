@@ -3,21 +3,44 @@
  "id": "207-国有財産-1DD4C22",
  "kind": "その他",
  "kindText": "国有財産",
+ "mergedIds": [
+  "207-国有財産-1DD4E72",
+  "207-国有財産-1DD5F26",
+  "207-国有財産-1DD71B6",
+  "207-国有財産-1DD778A",
+  "207-国有財産-1DD8B8E",
+  "207-国有財産-1DDAE2A"
+ ],
  "received": {
   "shugiin": "2021-12-06"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2021-12-20"
+   "date": "2024-01-26"
   }
  },
  "result": {
-  "shugiin": "閉会中審査"
+  "shugiin": "是認"
  },
  "session": 207,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD4C22.htm",
- "status": "衆議院で閉会中審査",
+ "shugiinGroupStance": {
+  "no": [
+   "日本維新の会・教育無償化を実現する会",
+   "国民民主党・無所属クラブ"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "立憲民主党・無所属",
+   "公明党",
+   "日本共産党",
+   "有志の会",
+   "れいわ新選組"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDAE2A.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "令和二年度国有財産無償貸付状況総計算書"
 }

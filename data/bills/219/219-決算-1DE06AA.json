@@ -3,20 +3,25 @@
  "id": "219-決算-1DE06AA",
  "kind": "その他",
  "kindText": "決算",
+ "mergedIds": [
+  "219-決算-1DE0B8E",
+  "219-決算-1DE115E",
+  "219-決算-1DE2D92"
+ ],
  "received": {
   "shugiin": "2025-11-18"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2025-12-16"
+   "date": "2026-10-05"
   }
  },
  "result": {
   "shugiin": "閉会中審査"
  },
  "session": 219,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE06AA.htm",
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D92.htm",
  "status": "衆議院で閉会中審査",
  "submitterText": "内閣",
  "title": "令和六年度一般会計歳入歳出決算"

@@ -218,9 +218,10 @@ function referredCommittees(b: Bill): BillReferredCommittee[] {
  * - 付託: 回次ごとに付託し直され、日付が進む。中まで混ぜると、どのページにも無い付託の組み合わせを作る。
  * - 結果: 院ごとに後のページを採る。「閉会中審査」は次の回次に持ち越さない（settledResult）。
  * - 受理日: 院ごとに最も早い日。後のページは空か、他院から戻った日（217-予算-1 は提出 2025-01-24、回付 2025-03-31）を書く。
+ * - id: 番号の無い議案はページごとに id が違うので、最も早いページの id を残し、ほかは mergedIds に置く（#1644）。
  */
 export function mergeShugiinBill(previous: Bill, next: Bill): Bill {
-  if (previous.id !== next.id) throw new Error(`mergeShugiinBill: 違う議案を混ぜようとした（${previous.id} と ${next.id}）`);
+  if (!hasPage(previous, next.id) && !sameUnnumberedBill(previous, next)) throw new Error(`mergeShugiinBill: 違う議案を混ぜようとした（${previous.id} と ${next.id}）`);
   const { result: _result, received: _received, ...kept } = previous;
   const written = Object.entries(next).filter(([key, value]) => !keepsPrevious(key, value));
   const result = compact({ ...settledResult(previous.result), ...next.result });
@@ -228,7 +229,37 @@ export function mergeShugiinBill(previous: Bill, next: Bill): Bill {
     shugiin: earlier(previous.received?.shugiin, next.received?.shugiin),
     sangiin: earlier(previous.received?.sangiin, next.received?.sangiin),
   });
-  return { ...kept, ...Object.fromEntries(written), ...(result ? { result } : {}), ...(received ? { received } : {}) };
+  const [id, ...mergedIds] = [...new Set([previous, next].flatMap((b) => [b.id, ...(b.mergedIds ?? [])]))].sort((a, b) => pageNumber(a) - pageNumber(b));
+  return {
+    ...kept, ...Object.fromEntries(written), id, ...(mergedIds.length ? { mergedIds } : {}),
+    ...(result ? { result } : {}), ...(received ? { received } : {}),
+  };
+}
+
+/** 番号の無い議案の id の末尾（経過ページの id、16 進）。後の回次のページほど大きい（第195〜222回の一覧 612 行で例外 0）。 */
+const pageNumber = (id: string) => parseInt(id.slice(id.lastIndexOf("-") + 1), 16);
+
+const hasPage = (b: Bill, id: string): boolean => b.id === id || (b.mergedIds?.includes(id) ?? false);
+
+const sameUnnumberedBill = (a: Bill, b: Bill): boolean =>
+  a.number === undefined && b.number === undefined &&
+  a.session === b.session && a.kind === b.kind && a.kindText === b.kindText && a.title === b.title;
+
+/**
+ * 番号の無い議案（決算・国有財産・承諾など）のページが、既にあるどの議案のものか（#1644）。
+ * 衆院の一覧は、持ち越した議案の行に元の提出回次・種類・件名をそのまま書くので、この 3 つで照合する。
+ * 第195〜222回の一覧では、1 つの一覧に同じ組が 2 行載った例は無く、どの議案も載る回次に飛びが無い（2026-12-29 全数）。
+ * 同じ一覧に同じ組が 2 行あれば、衆院が別の議案として載せているので、まとめない。
+ * 一度まとめたページは id で引く。衆院が後から件名を直しても、別の議案に戻らない。
+ */
+function findUnnumberedBill(bills: ReadonlyMap<string, Bill>, page: Bill, list: readonly Bill[]): Bill | undefined {
+  const all = [...bills.values()];
+  const known = all.find((b) => hasPage(b, page.id));
+  if (known) return known;
+  const isSame = (b: Bill) => sameUnnumberedBill(b, page);
+  if (list.filter(isSame).length > 1) return undefined;
+  const candidates = all.filter(isSame);
+  return candidates.length === 1 ? candidates[0] : undefined;
 }
 
 const PENDING_RESULT = "閉会中審査";
@@ -241,14 +272,17 @@ export function settledResult(result: Bill["result"]): NonNullable<Bill["result"
 const earlier = (a?: string, b?: string) => (a && b ? (a < b ? a : b) : a ?? b);
 
 /**
- * 取得したページを bills に重ね、既にその id が在ったかを返す（#1218 レビュー指摘 1）。
+ * 取得したページを bills に重ね、既にその議案が在ったかを返す（#1218 レビュー指摘 1）。
  * 引数順を取り違えると古いページが新しいページを上書きする。レビューの実測では一次資料 79 件中 21 件の付託日が
  * 古い値に化けたのに referredCommittees の件数は 1 件しか動かず、件数でもソースの語でも気づけない。
  * だから順序をこの 1 か所に閉じ込め、呼び出し側に previous を触らせない。
+ * `list` は page が載っていた一覧の全議案。番号の無い議案を取り違えないために使う（findUnnumberedBill）。
  */
-export function addShugiinBillPage(bills: Map<string, Bill>, page: Bill): boolean {
-  const previous = bills.get(page.id);
-  bills.set(page.id, previous ? mergeShugiinBill(previous, page) : page);
+export function addShugiinBillPage(bills: Map<string, Bill>, page: Bill, list: readonly Bill[] = [page]): boolean {
+  const previous = page.number === undefined ? findUnnumberedBill(bills, page, list) : bills.get(page.id);
+  const bill = previous ? mergeShugiinBill(previous, page) : page;
+  if (previous && previous.id !== bill.id) bills.delete(previous.id);
+  bills.set(bill.id, bill);
   return previous !== undefined;
 }
 
