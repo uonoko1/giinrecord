@@ -2,19 +2,18 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Bill, BillSummary, Member, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary, TimelineEntry } from "@seiji-kiroku/shared";
 import { sessionField, type CarriedEntry } from "./aggregate.ts";
-import { DEFAULT_SESSIONS } from "./dataset.ts";
 import { isDietMemberRow, readMemberIndex } from "./local-assemblies.ts";
 import { normalizeName, tenureVerified } from "./match-votes.ts";
 import { settledResult } from "./sources/shugiin-bills.ts";
 
 /**
- * 回次の扱い（#103）。targets は今回取得する回次（指定が無ければ DEFAULT_SESSIONS）、
+ * 回次の扱い（#103）。targets は今回取得する回次（指定が無いときは defaultSessions が決める）、
  * carried は data/ に既にあって今回取得しない回次（前回出力から引き継ぐ）、all は meta.sessions に書く回次。
  */
 export interface SessionPlan { targets: number[]; carried: number[]; all: number[] }
 
-export function planSessions(requested: readonly number[], onDisk: readonly number[]): SessionPlan {
-  const targets = ascending(requested.length ? requested : DEFAULT_SESSIONS);
+export function planSessions(sessions: readonly number[], onDisk: readonly number[]): SessionPlan {
+  const targets = ascending(sessions);
   const carried = ascending(onDisk.filter((s) => !targets.includes(s)));
   return { targets, carried, all: [...targets, ...carried].sort(byNumber) };
 }
