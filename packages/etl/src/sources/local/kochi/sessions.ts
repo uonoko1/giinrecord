@@ -1,40 +1,32 @@
+/**
+ * 高知県議会「議員別賛否の状況」の会期 index（/activity/decision.html）。
+ * 1 ページに会期ごとの議決結果一覧 PDF が新しい順に並ぶ。奈良・三重と違って会期ごとの中間ページは無い。
+ * リンク文言は「令和８年６月定例会議決結果一覧表[PDF：146KB]」で、[PDF：…] は付かないこともある。
+ */
 import { parse } from "node-html-parser";
 import { cleanText, KOCHI_DECISION_URL, resolveKochiUrl, warekiYear } from "./site.ts";
 import { SessionTally } from "../session-tally.ts";
 
-/**
- * 高知県議会「議員別賛否の状況」（Issue #220）。
- *   /activity/decision.html  1 ページに会期ごとの PDF が新しい順に並ぶ。
- *   リンク文言は「令和８年６月定例会議決結果一覧表[PDF：146KB]」（[PDF：…] は付いたり付かなかったりする）。
- * 奈良・三重と違って会期ごとの中間ページは無く、この index から直接 PDF を取る。
- * 会期の id は「{西暦}-{月2桁}」（例 2026-06）、臨時会は「-rinji」を足す（鳥取・奈良と同じ）。
- */
 export const DECISION_URL = KOCHI_DECISION_URL;
 
 export interface SessionLink {
-  /** 議会内で一意: 西暦-月（「2026-06」。臨時会は「-rinji」付き） */
+  /** 「{西暦}-{月2桁}」、臨時会は「-rinji」を足す（鳥取・奈良と同じ） */
   sessionId: string;
-  /** リンク文言の会期部分の原文（「令和８年６月定例会」）。sessionLabel になる */
+  /** リンク文言の会期部分の原文（「令和８年６月定例会」） */
   sessionLabel: string;
   year: number;
   month: number;
-  /** 議決結果一覧 PDF */
   pdfUrl: string;
 }
 
-// 全角・半角どちらの数字も来る（「令和4年2月定例会」「令和８年６月定例会」）。表記は原文のまま残す。
-// index のリンク文言は「議決結果一覧」、PDF の中の表題は「議決結果一覧表」（末尾の「表」の有無が違う）
+// 数字は全角も半角も来る（「令和4年2月定例会」「令和８年６月定例会」）。
+// index のリンク文言は「議決結果一覧」、PDF の表題は「議決結果一覧表」なので、末尾の「表」は照合しない。
 const LINK_TEXT = /^((令和|平成)([０-９0-9]+|元)年([０-９0-9]+)月(定例会|臨時会))議決結果一覧/;
 
-/**
- * 会期 index → 会期ごとの PDF（ページの並び順＝新しい順）。
- * 並びが新しい順でなければ例外、同じ会期が 2 回出ても例外（別のページを黙って読まない）。
- * **`tally` を渡すと母数が入る**（#895）。
- */
+/** 並びが新しい順でない・同じ会期が 2 回出るなら例外（別のページを黙って読まない）。 */
 export function parseSessionIndex(html: string, baseUrl: string, tally?: SessionTally): SessionLink[] {
-  const root = parse(html);
   const sessions: SessionLink[] = [];
-  for (const a of root.querySelectorAll("a")) {
+  for (const a of parse(html).querySelectorAll("a")) {
     const text = cleanText(a.text);
     const m = text.match(LINK_TEXT);
     if (!m) { tally?.drop(text, "not-a-session"); continue; }
@@ -49,8 +41,9 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     tally?.take();
   }
   if (sessions.length === 0) throw new Error(`${baseUrl}: no sessions found`);
+  const key = (s: SessionLink) => s.year * 100 + s.month;
   for (let i = 1; i < sessions.length; i++) {
-    if (sessions[i - 1].year * 100 + sessions[i - 1].month < sessions[i].year * 100 + sessions[i].month) {
+    if (key(sessions[i - 1]) < key(sessions[i])) {
       throw new Error(`${baseUrl}: sessions not in descending order at ${sessions[i].sessionLabel}`);
     }
   }
