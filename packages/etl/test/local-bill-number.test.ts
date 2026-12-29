@@ -17,7 +17,7 @@ const bill = (assemblyId: string, number: string, kind = "議案等", title = "�
 
 test("#1024 公開データの議案番号は、どれも県の書き方に合う", () => {
   const prefs = readdirSync(DATA).filter((d) => d.startsWith("pref-"));
-  assert.equal(prefs.length, 12, "議会の数");
+  assert.equal(prefs.length, 13, "議会の数");
   const all = prefs.flatMap(rollCalls);
   assert.ok(all.length >= 6_955, `採決 ${all.length} 件（2026-12-29 は 6,955 件）`);
   assert.deepEqual(all.flatMap((rc) => billNumberProblem(rc) ?? []), []);
