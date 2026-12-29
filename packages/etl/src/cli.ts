@@ -25,9 +25,10 @@ import { CABINET, fetchCabinetPosts, meiboPageUrl } from "./sources/kantei-cabin
 import { matchCabinetPosts, type MatchedCabinetRole } from "./match-cabinet.ts";
 import { pastCabinetRoles, readCabinetHistory } from "./match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "./sources/kantei-past-cabinets.ts";
-import { buildDataset, mergeRosters, rostersBefore, rosterSessionsFor, type Roster } from "./aggregate.ts";
-import { dietAssemblies, readSessionsOnDisk, validateDataset, writeDataset } from "./dataset.ts";
-import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostMemberFields, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
+import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
+import { continueShugiinRoster } from "./shugiin-roster.ts";
+import { dietAssemblies, readSessionsOnDisk, readShugiinRosterAsOf, validateDataset, writeDataset } from "./dataset.ts";
+import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, formerStances, lostBillFields, lostDecisions, lostMemberFields, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
 import { readMemberIndex } from "./local-assemblies.ts";
 
 /**
@@ -108,16 +109,20 @@ warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
 // 戻さないと、新しい回次が始まった日に前の回次の衆院の記録（第221回の発言 34,261 件など）が在職未確認で全部落ちる。
 // 個人別投票が公開されていないので採決の突合は参院名簿（members）だけで行い、
 // 衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せに使う。公開する index には両院を並べる（house で区別）。
+// 会期の途中で外れた人も、総選挙で外れた人も、元職として残す（#1045）。
 const shugiinToday = await fetchShugiinMembers(memberSession);
-const shugiinPast = rostersBefore(carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => ({
+const shugiinPrevious = carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => ({
   ...m, terms: m.terms.map((t) => ({ ...t, group: resolveShugiinGroup(t.group) })),
-})), memberSession);
-const shugiin = { asOf: shugiinToday.asOf, members: mergeRosters([...shugiinPast, { session: memberSession, members: shugiinToday.members }]) };
+}));
+const shugiin = continueShugiinRoster({ asOf: await readShugiinRosterAsOf(DATA), session: Math.max(...onDisk), members: shugiinPrevious }, shugiinToday, memberSession);
 const shugiinCovered = rosterCoveredSessions(shugiin.members);
 // 衆院の発言と委員会を取る回次。targets のうち名簿が覆う回次と、常に memberSession（#236）。
 const shugiinTargets = shugiinCovered.filter((s) => s === memberSession || targets.includes(s));
 const shugiinCoverage = `roster covers sessions ${shugiinCovered.join(" ")} only`;
-console.log(`shugiin: ${shugiinToday.members.length} members in roster (as of ${shugiin.asOf ?? "unknown"}), ${shugiin.members.length} including sessions ${shugiinPast.map((r) => r.session).join(" ") || "(none)"} from the previous output`);
+console.log(`shugiin: ${shugiinToday.members.length} members in roster (as of ${shugiin.asOf ?? "unknown"}), ${shugiin.members.length} including former members from the previous output`);
+for (const m of shugiin.members) {
+  if (!m.current && shugiinPrevious.some((p) => p.id === m.id && p.current !== false)) console.warn(`shugiin: ${m.id} ${m.name} is no longer in the roster; kept as a former member (last listed as of ${m.lastListedAsOf ?? "unknown"})`);
+}
 const shugiinGroupsUnknown = unmatchedShugiinGroups(shugiin.members);
 warnUnknownGroups("shugiin ", "shugiin-groups.ts", shugiinGroupsUnknown);
 
@@ -410,12 +415,13 @@ const carriedOnRoster = carriedTenureVerified(carried.entries, [...members, ...s
 // 取得し直した衆院発言と同じ speechId の引き継ぎ行は落とす（#236）。memberSession が carried の実行でこれが効く。
 // 取得し直した委員会の役職と同じ行の引き継ぎも落とす（#1190）。衆院の委員会名簿も memberSession について毎回取得するので、
 // memberSession が carried になる遡りでは取得分と引き継ぎ分が二重になる（実測 2026-10-04: committeeRole 9,417 行のうち 2,047 行）。
-const carriedEntries = dropCarriedCommitteeRoles(dropCarriedSpeeches(carriedOnRoster, shugiinSpeeches), committeeRoles);
+const carriedRows = dropCarriedCommitteeRoles(dropCarriedSpeeches(carriedOnRoster, shugiinSpeeches), committeeRoles);
+const carriedEntries = [...carriedRows, ...formerStances(carried.members, shugiin.members)];
 if (carried.entries.length) {
   const offRoster = carried.entries.length - carriedOnRoster.length;
-  const refetched = carriedOnRoster.length - carriedEntries.length;
+  const refetched = carriedOnRoster.length - carriedRows.length;
   const why = [offRoster ? `${offRoster} dropped: memberId no longer in rosters, or tenure not verifiable for that session (#230)` : "", refetched ? `${refetched} dropped: re-fetched shugiin speeches` : ""].filter(Boolean).join("; ");
-  console.log(`carried: ${carriedEntries.length} timeline entries from sessions ${plan.carried.join(" ")}${why ? ` (${why})` : ""}`);
+  console.log(`carried: ${carriedRows.length} timeline entries from sessions ${plan.carried.join(" ")}${why ? ` (${why})` : ""}`);
 }
 // 未突合は ETL を止めず、運用者が確認するために列挙する（docs/DATA_CONTRACT.md）。
 if (unmatched.length) {

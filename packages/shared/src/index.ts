@@ -54,7 +54,19 @@ export interface Member {
   terms: MemberTerm[];
   /** 最新回次の名簿に載っているか（辞職・任期満了で名簿から消えた人は false）。回次をまたいで統合したときに付く。 */
   current?: boolean;
+  /** 衆院の元職だけ。最後に載っていた議員一覧の「…現在」の日付（ISO）。在職の終わりの日ではない（#1045） */
+  lastListedAsOf?: string;
+  /** 衆院の元職だけ。名簿から外れた理由と日を一次資料で確かめられた人にだけ付く（#1045） */
+  departure?: MemberDeparture;
   sourceUrl: string;   // 衆参の議員一覧・プロフィール
+}
+
+/** 名簿から外れた理由と日。`reasonText` は一次資料の語。 */
+export interface MemberDeparture {
+  date: string;        // ISO date
+  reasonText: string;
+  sourceName: string;
+  sourceUrl: string;
 }
 
 /** Lightweight row for `data/members/index.json` (search / list). See docs/DATA_CONTRACT.md. */

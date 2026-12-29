@@ -1,0 +1,102 @@
+import { execFile } from "node:child_process";
+import { copyFile, mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
+import type { Bill, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, Speech } from "@seiji-kiroku/shared";
+import { stableJson } from "../src/json.ts";
+
+/**
+ * `cli.ts` を子プロセスで続けて走らせ、最後の `members/` を見る（#1643 / #1045）。
+ * 差し替えるのは取得だけなので、前回出力からの引き継ぎと、公開を止める検査は本物が動く。
+ */
+const run = promisify(execFile);
+const repo = fileURLToPath(new URL("../../../", import.meta.url));
+
+/** 1 回の実行と、そのとき公開されているもの。 */
+export interface EtlRun { sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[] }
+
+const SANGIIN: Member = {
+  id: "m_fixture", name: "一 郎", kana: "いち ろう", house: "sangiin",
+  terms: [{ house: "sangiin", group: "自由民主党・無所属の会", district: "東京", from: "", sessionFrom: 221 }],
+  sourceUrl: "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giin.htm",
+};
+const RUN = `import { readFileSync } from "node:fs"; const run = JSON.parse(readFileSync(process.env.ETL_RUN_FIXTURE, "utf8"));`;
+
+const STUBS: Record<string, string> = {
+  "sources/sangiin-members.ts": `export const fetchMembers = async () => ${JSON.stringify([SANGIIN])};`,
+  "sources/shugiin-members.ts": `${RUN} export const fetchShugiinMembers = async () => ({ members: run.roster, asOf: run.asOf });`,
+  "sources/kokkai-speeches.ts": `${RUN} export const fetchSpeeches = async (s, house) => house === "shugiin" ? run.speeches.filter((x) => x.session === s) : [];`,
+  "sources/sangiin-votes.ts": `export const listRollCalls = async () => []; export const standingVoteNote = () => undefined;`,
+  "sources/sangiin-bills.ts": `export const fetchBills = async () => [];`,
+  "sources/shugiin-bills.ts": `${RUN} export const fetchShugiinBills = async (s) => (run.bills ?? []).filter((b) => b.session === s);`,
+  "sources/shugiin-questions.ts": `export const fetchShugiinQuestions = async () => [];`,
+  "sources/sangiin-questions.ts": `export const fetchSangiinQuestions = async () => [];`,
+  "sources/kokkai-attendance.ts": `export const fetchCommitteeAttendance = async () => [];`,
+  "sources/kokkai-committee.ts": `export const fetchCommitteeRosters = async () => [];`,
+  "sources/kantei-cabinet.ts": `export const fetchCabinetPosts = async () => ({ pages: [], posts: [] });`,
+};
+
+async function writeHook(work: string): Promise<string> {
+  const src = pathToFileURL(join(repo, "packages/etl/src/")).href;
+  const map: [string, string][] = [];
+  for (const [i, [rel, body]] of Object.entries(STUBS).entries()) {
+    const real = new URL(rel, src).href;
+    const file = join(work, `stub${i}.mjs`);
+    await writeFile(file, `export * from ${JSON.stringify(real)};\n${body}\n`);
+    map.push([real, pathToFileURL(file).href]);
+  }
+  const dataUrl = pathToFileURL(join(work, "data", "/")).href;
+  await writeFile(join(work, "loader.mjs"), `
+const MAP = new Map(${JSON.stringify(map)});
+const STUB_FILES = new Set(MAP.values());
+export async function resolve(spec, ctx, next) {
+  const r = await next(spec, ctx);
+  const to = STUB_FILES.has(ctx.parentURL) ? undefined : MAP.get(r.url);
+  return to ? { ...r, url: to, shortCircuit: true } : r;
+}
+export async function load(url, ctx, next) {
+  const r = await next(url, ctx);
+  if (url !== ${JSON.stringify(new URL("cli.ts", src).href)}) return r;
+  const before = r.source.toString();
+  const source = before.replace(/new URL\\(\\s*"\\.\\.\\/\\.\\.\\/\\.\\.\\/data\\/"\\s*,\\s*import\\.meta\\.url\\s*\\)/, ${JSON.stringify(JSON.stringify(dataUrl))});
+  if (source === before) throw new Error("cli.ts の DATA を差し替えられなかった");
+  return { ...r, source };
+}
+`);
+  const hook = join(work, "hook.mjs");
+  await writeFile(hook, `import { register } from "node:module";\nregister("./loader.mjs", import.meta.url);\n`);
+  return pathToFileURL(hook).href;
+}
+
+export interface EtlResult { members: Record<string, MemberDetail & { speeches: MemberSpeeches["speeches"] }>; index: MemberSummary[]; byAssembly: MemberAssemblyCount[]; log: string }
+
+/** 空の `data/` から順に走らせる。どれかの実行が止まれば、その出力を持つ例外になる。 */
+export async function runEtl(runs: readonly EtlRun[]): Promise<EtlResult> {
+  const work = await mkdtemp(join(tmpdir(), "giinrecord-etl-run-"));
+  const data = join(work, "data");
+  for (const rel of ["rollcalls/index.json", "members/index.json", "assemblies/index.json", "unmatched.json"]) {
+    await mkdir(join(data, rel, ".."), { recursive: true });
+    await writeFile(join(data, rel), stableJson([]));
+  }
+  await mkdir(join(data, "cabinets"));
+  await copyFile(join(repo, "data/cabinets/history.json"), join(data, "cabinets/history.json"));
+  const hook = await writeHook(work);
+  const fixture = join(work, "run.json");
+  let log = "";
+  for (const r of runs) {
+    await writeFile(fixture, JSON.stringify(r));
+    const { stdout, stderr } = await run(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/cli.ts"), ...r.sessions.map(String)],
+      { cwd: join(repo, "packages/etl"), env: { ...process.env, ETL_RUN_FIXTURE: fixture }, timeout: 180_000, maxBuffer: 32 * 1024 * 1024 });
+    log = stdout + stderr;
+  }
+  const read = async <T>(rel: string): Promise<T> => JSON.parse(await readFile(join(data, "members", rel), "utf8")) as T;
+  const index = await read<MemberSummary[]>("index.json");
+  const members: EtlResult["members"] = {};
+  for (const m of index) {
+    const speeches = m.counts.speeches ? (await read<MemberSpeeches>(`${m.id}/speeches.json`)).speeches : [];
+    members[m.name] = { ...(await read<MemberDetail>(`${m.id}.json`)), speeches };
+  }
+  return { members, index, byAssembly: await read("by-assembly.json"), log };
+}

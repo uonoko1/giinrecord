@@ -59,6 +59,14 @@ export async function readSessionsOnDisk(dir: string): Promise<number[]> {
   } catch { return []; }
 }
 
+/** 前回出力が使った衆院の名簿の日付。`meta.json` の出典名「衆議院 議員一覧（YYYY-MM-DD現在）」から読む。 */
+export async function readShugiinRosterAsOf(dir: string): Promise<string | undefined> {
+  try {
+    const meta = JSON.parse(await readFile(join(dir, "meta.json"), "utf-8")) as Partial<DatasetMeta>;
+    return meta.sources?.map((s) => /^衆議院 議員一覧（(\d{4}-\d{2}-\d{2})現在）$/.exec(s.name)?.[1]).find((d) => d !== undefined);
+  } catch { return undefined; }
+}
+
 /**
  * 契約どおりのパスに stableJson で書く。
  * 前回実行の残骸が残らないよう members/ と、今回対象（meta.sessions）の回次の rollcalls/{session}/ は先に消す。
@@ -333,6 +341,8 @@ export async function validateDataset(dir: string): Promise<string[]> {
     if (d.id !== m.id) v.push(`${rel}: id ${d.id} !== ${m.id}`);
     if (d.assemblyId !== m.assemblyId) v.push(`${rel}: assemblyId ${String(d.assemblyId)} !== index ${String(m.assemblyId)}`);
     checkSource(rel, d);
+    if (d.current !== false && (d.lastListedAsOf !== undefined || d.departure !== undefined)) v.push(`${rel}: a current member must not have lastListedAsOf / departure (#1045)`);
+    if (d.departure) checkSource(rel, d.departure, " departure");
     let votes = 0;
     let bills = 0;
     let questions = 0;
