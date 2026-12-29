@@ -64,6 +64,11 @@ export interface ReadLinesOptions {
    * 塗り方では三重の罫線と区別できないため、議会ごとに選ぶ（今 `true` なのは三重だけ）。
    */
   splitBatchedPaths?: boolean;
+  /**
+   * この太さ（pt）未満の矩形を罫線とみなす（既定 2）。
+   * 奈良の令和5年6月〜令和6年9月は外枠と会派の境の太線がちょうど 2pt 強で、既定では表の枠が消える（#1273）。
+   */
+  maxRuleThickness?: number;
 }
 
 /**
@@ -73,7 +78,7 @@ export interface ReadLinesOptions {
  * 配列 2 本で受けるのは、PDF を用意せずに入れ子の `q` / `Q` をテストするため。
  */
 export function readLines(fnArray: ArrayLike<number>, argsArray: ArrayLike<unknown>, options: ReadLinesOptions = {}): { vlines: VLine[]; hlines: HLine[] } {
-  const { splitBatchedPaths = false } = options;
+  const { splitBatchedPaths = false, maxRuleThickness = 2 } = options;
   const vlines: VLine[] = [];
   const hlines: HLine[] = [];
   let ctm: Matrix = IDENTITY;
@@ -91,8 +96,8 @@ export function readLines(fnArray: ArrayLike<number>, argsArray: ArrayLike<unkno
       const [x0, y0, x1, y1] = applyMatrix(ctm, rect);
       const w = x1 - x0;
       const h = y1 - y0;
-      if (w < 2 && h > 5) vlines.push({ x: (x0 + x1) / 2, y0, y1 });
-      else if (h < 2 && w > 5) hlines.push({ y: (y0 + y1) / 2, x0, x1 });
+      if (w < maxRuleThickness && h > 5) vlines.push({ x: (x0 + x1) / 2, y0, y1 });
+      else if (h < maxRuleThickness && w > 5) hlines.push({ y: (y0 + y1) / 2, x0, x1 });
     }
   }
   return { vlines, hlines };
@@ -145,7 +150,7 @@ function splitSubpaths(raw: unknown): number[][] | undefined {
  * PDF の各ページの文字と罫線を読む。CMap を渡さないと古いフォントの本で
  * getTextContent が例外なしに 1 文字も返さない（Issue #922、`./pdf-cmap.ts`）。
  */
-export async function readPages(bytes: Buffer): Promise<RotatedPageGeometry[]> {
+export async function readPages(bytes: Buffer, options: ReadLinesOptions = {}): Promise<RotatedPageGeometry[]> {
   const loadingTask = getDocument({ data: new Uint8Array(bytes), verbosity: 0, ...CMAP_OPTIONS });
   const doc = await loadingTask.promise;
   const out: RotatedPageGeometry[] = [];
@@ -164,7 +169,7 @@ export async function readPages(bytes: Buffer): Promise<RotatedPageGeometry[]> {
         items.push({ str, x, y, w: it.width, h: it.height, cx: x + it.width / 2, cy: y + it.height / 2 });
       }
       const ops = await page.getOperatorList();
-      const { vlines, hlines } = readLines(ops.fnArray, ops.argsArray);
+      const { vlines, hlines } = readLines(ops.fnArray, ops.argsArray, options);
       const view = page.view as number[];
       out.push({ items, vlines, hlines, rotate: page.rotate, view: [view[0], view[1], view[2], view[3]] });
     }
