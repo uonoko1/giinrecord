@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import type { Assembly, LocalRollCallSummary } from "../lib/data-contract";
@@ -77,6 +78,33 @@ describe("LocalRollCallsPage", () => {
   it("議会ページへ戻れる", () => {
     renderPage();
     expect(screen.getByRole("link", { name: /鳥取県議会のページ/ })).toHaveAttribute("href", "/assemblies/pref-31");
+  });
+});
+
+describe("LocalRollCallsPage 議案名で絞り込み", () => {
+  const search = () => screen.getByRole("searchbox", { name: "議案名・種別・番号" });
+  const rows = () => screen.queryAllByRole("row").slice(1).length;
+
+  it("議案名の一部・種別・番号のどれでも絞れ、消すと全件に戻る", async () => {
+    renderPage();
+    for (const [word, n] of [["損害賠償", 1], ["陳情", 2], ["第10号", 1]] as const) {
+      await userEvent.type(search(), word);
+      expect(rows(), word).toBe(n);
+      await userEvent.clear(search());
+    }
+    expect(rows()).toBe(3);
+  });
+
+  it("0 件なら表を消し、どの議会の何件に無いのかを書く", async () => {
+    renderPage();
+    await userEvent.type(search(), "存在しない");
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("鳥取県議会の表決 3 件に、議案名・種別・番号が「存在しない」に一致するものはありません。");
+  });
+
+  it("表決を取得していない議会には欄を出さない", () => {
+    renderPage([]);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
   });
 });
 
