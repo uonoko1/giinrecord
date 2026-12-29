@@ -708,13 +708,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
     case "question":
       return (
         <RecordRow stamp={<Stamp value="質問" />} title={entry.title} parts={[entry.submitterText, entry.status, answerLabel(entry)]}>
-          <ExternalLink href={entry.sourceUrl}>質問主意書</ExternalLink>
-          {entry.answerUrl && (
-            <>
-              {" ・ "}
-              <ExternalLink href={entry.answerUrl}>答弁本文</ExternalLink>
-            </>
-          )}
+          <QuestionLinks question={entry} />
         </RecordRow>
       );
     case "attendance":
@@ -845,35 +839,38 @@ function FoldLine({ parts, children }: { parts: (string | null | undefined)[]; c
 export function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
   return (
     <div className="member-table-wrap">
-      <table className="member-table">
+      <table className="member-table" data-sp-keep="title vote">
         <thead>
           <tr>
-            <th scope="col">日付</th>
-            <th scope="col">案件</th>
-            <th scope="col">表決</th>
-            <th scope="col">方法</th>
-            <th scope="col">結果</th>
-            <th scope="col">出典</th>
+            <th scope="col" data-col="date">日付</th>
+            <th scope="col" data-col="title">案件</th>
+            <th scope="col" data-col="vote">表決</th>
+            <th scope="col" data-col="method">方法</th>
+            <th scope="col" data-col="result">結果</th>
+            <th scope="col" data-col="source">出典</th>
           </tr>
         </thead>
         <tbody>
           {votes.map((v) => (
             <tr key={v.rollCallId}>
-              <td className="num">
+              <td className="num" data-col="date">
                 <time dateTime={v.date}>{formatDate(v.date)}</time>
               </td>
-              <td>
+              <td data-col="title">
                 {v.title}
                 <span className="member-note">{v.sessionLabel}</span>
+                <FoldLine parts={[formatDate(v.date), v.method, v.result]}>
+                  <ExternalLink href={v.sourceUrl}>表決結果</ExternalLink>
+                </FoldLine>
               </td>
-              <td>
+              <td data-col="vote">
                 <LocalStamp vote={v.vote} />
                 <span className="member-note">{v.vote.legend}</span>
                 {voteSubjectNote(v) && <span className="member-note">{voteSubjectNote(v)}</span>}
               </td>
-              <td>{v.method ?? "—"}</td>
-              <td>{v.result ?? "—"}</td>
-              <td>
+              <td data-col="method">{v.method ?? "—"}</td>
+              <td data-col="result">{v.result ?? "—"}</td>
+              <td data-col="source">
                 <ExternalLink href={v.sourceUrl}>表決結果</ExternalLink>
               </td>
             </tr>
@@ -975,30 +972,47 @@ function answerLabel(q: QuestionEntry): string | null {
   return q.answerDate ? `答弁書受領 ${formatDate(q.answerDate)}` : null;
 }
 
-function QuestionTable({ questions }: { questions: QuestionEntry[] }) {
+function QuestionLinks({ question }: { question: QuestionEntry }) {
+  return (
+    <>
+      <ExternalLink href={question.sourceUrl}>質問主意書</ExternalLink>
+      {question.answerUrl && (
+        <>
+          {" ・ "}
+          <ExternalLink href={question.answerUrl}>答弁本文</ExternalLink>
+        </>
+      )}
+    </>
+  );
+}
+
+export function QuestionTable({ questions }: { questions: QuestionEntry[] }) {
   return (
     <div className="member-table-wrap">
-      <table className="member-table">
+      <table className="member-table" data-sp-keep="title">
         <thead>
           <tr>
-            <th scope="col">日付</th>
-            <th scope="col">件名</th>
-            <th scope="col">答弁書</th>
-            <th scope="col">出典</th>
+            <th scope="col" data-col="date">日付</th>
+            <th scope="col" data-col="title">件名</th>
+            <th scope="col" data-col="answer">答弁書</th>
+            <th scope="col" data-col="source">出典</th>
           </tr>
         </thead>
         <tbody>
           {questions.map((q) => (
             <tr key={q.questionId}>
-              <td className="num">
+              <td className="num" data-col="date">
                 <time dateTime={q.date}>{formatDate(q.date)}</time>
               </td>
-              <td>
+              <td data-col="title">
                 {q.title}
                 {q.submitterText && <span className="member-note">{q.submitterText}</span>}
                 {q.status && <span className="member-note">{q.status}</span>}
+                <FoldLine parts={[formatDate(q.date), answerLabel(q)]}>
+                  <QuestionLinks question={q} />
+                </FoldLine>
               </td>
-              <td>
+              <td data-col="answer">
                 {q.answerDate ? (
                   <>
                     <time className="num" dateTime={q.answerDate}>{formatDate(q.answerDate)}</time>
@@ -1013,7 +1027,7 @@ function QuestionTable({ questions }: { questions: QuestionEntry[] }) {
                   "—"
                 )}
               </td>
-              <td>
+              <td data-col="source">
                 <ExternalLink href={q.sourceUrl}>質問主意書</ExternalLink>
               </td>
             </tr>

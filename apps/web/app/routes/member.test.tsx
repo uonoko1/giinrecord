@@ -339,8 +339,10 @@ describe("MemberPage 質問主意書（#106）", () => {
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(2);
     expect(within(rows[1]).getByText(/高額療養費制度/)).toBeInTheDocument();
-    expect(within(rows[1]).getByRole("link", { name: "答弁本文" })).toHaveAttribute("href", expect.stringMatching(/touh/));
-    expect(within(rows[1]).getByRole("link", { name: "質問主意書" })).toHaveAttribute("href", expect.stringMatching(/meisai/));
+    // 件名セルの畳んだ 1 行（スマホ幅用）にも同じリンクが入るので、答弁書と出典の列で見る
+    const cells = within(rows[1]).getAllByRole("cell");
+    expect(within(cells[2]).getByRole("link", { name: "答弁本文" })).toHaveAttribute("href", expect.stringMatching(/touh/));
+    expect(within(cells[3]).getByRole("link", { name: "質問主意書" })).toHaveAttribute("href", expect.stringMatching(/meisai/));
     expect(screen.queryByLabelText("発言")).not.toBeInTheDocument();
   });
 });
