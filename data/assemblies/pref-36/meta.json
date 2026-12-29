@@ -2,18 +2,18 @@
  "assemblyId": "pref-36",
  "countChecked": {
   "checked": 0,
-  "noCounts": 240,
-  "rows": 240,
+  "noCounts": 655,
+  "rows": 655,
   "unreadableCells": 0
  },
  "counts": {
-  "cells": 8732,
+  "cells": 24502,
   "members": 36,
-  "rollcalls": 240,
+  "rollcalls": 655,
   "unknownCells": 0,
-  "unmatchedNames": 2
+  "unmatchedNames": 3
  },
- "fetchedAt": "2026-12-28T17:16:29.213Z",
+ "fetchedAt": "2026-12-28T23:53:51.005Z",
  "rosterAsOf": "2026-12-29",
  "sessionRosterCoverage": [
   {
@@ -81,6 +81,116 @@
    "unmatchedNames": 2,
    "unmatchedVotes": 38,
    "votes": 722
+  },
+  {
+   "date": "2025-07-01",
+   "rollcalls": 22,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2025-06",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 44,
+   "votes": 836
+  },
+  {
+   "date": "2025-03-10",
+   "rollcalls": 99,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2025-02",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 198,
+   "votes": 3762
+  },
+  {
+   "date": "2024-12-20",
+   "rollcalls": 36,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2024-11",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 72,
+   "votes": 1368
+  },
+  {
+   "date": "2024-10-08",
+   "rollcalls": 26,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2024-09",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 52,
+   "votes": 988
+  },
+  {
+   "date": "2024-07-03",
+   "rollcalls": 32,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2024-06",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 64,
+   "votes": 1216
+  },
+  {
+   "date": "2024-03-11",
+   "rollcalls": 102,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2024-02",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 204,
+   "votes": 3876
+  },
+  {
+   "date": "2023-12-22",
+   "rollcalls": 44,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2023-11",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 88,
+   "votes": 1672
+  },
+  {
+   "date": "2023-10-10",
+   "rollcalls": 28,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2023-09",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 56,
+   "votes": 1064
+  },
+  {
+   "date": "2023-07-06",
+   "rollcalls": 24,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2023-06",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 48,
+   "votes": 912
+  },
+  {
+   "date": "2023-05-18",
+   "rollcalls": 2,
+   "rosterAbsent": 0,
+   "rosterSeen": 36,
+   "seatsChanged": 0,
+   "sessionId": "2023-05",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 4,
+   "votes": 76
   }
  ],
  "sessions": [
@@ -154,83 +264,283 @@
    "sessionLabel": "令和7年9月定例会",
    "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7307585/",
    "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1012533.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/1012533.pdf"
+   ],
+   "rollcalls": 22,
+   "sessionId": "2025-06",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7304920/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/975943.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/975943.pdf",
+    "https://www.pref.tokushima.lg.jp/file/attachment/981169.pdf"
+   ],
+   "rollcalls": 99,
+   "sessionId": "2025-02",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r07/7301493/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/951735.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/951735.pdf",
+    "https://www.pref.tokushima.lg.jp/file/attachment/955494.pdf"
+   ],
+   "rollcalls": 36,
+   "sessionId": "2024-11",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r06/7245732/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/945640.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/945640.pdf"
+   ],
+   "rollcalls": 26,
+   "sessionId": "2024-09",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r06/7244508/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/931952.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/931952.pdf"
+   ],
+   "rollcalls": 32,
+   "sessionId": "2024-06",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r06/7241912/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/907644.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/907644.pdf",
+    "https://www.pref.tokushima.lg.jp/file/attachment/912345.pdf"
+   ],
+   "rollcalls": 102,
+   "sessionId": "2024-02",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r06/7237600/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/895783.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/895783.pdf",
+    "https://www.pref.tokushima.lg.jp/file/attachment/899862.pdf"
+   ],
+   "rollcalls": 44,
+   "sessionId": "2023-11",
+   "sessionLabel": "令和5年11月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r05/7235529/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/858318.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/858318.pdf",
+    "https://www.pref.tokushima.lg.jp/file/attachment/861330.pdf"
+   ],
+   "rollcalls": 28,
+   "sessionId": "2023-09",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r05/7219833/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/849477.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/849477.pdf"
+   ],
+   "rollcalls": 24,
+   "sessionId": "2023-06",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r05/7218164/",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.tokushima.lg.jp/file/attachment/843415.pdf",
+   "pdfUrls": [
+    "https://www.pref.tokushima.lg.jp/file/attachment/843415.pdf"
+   ],
+   "rollcalls": 2,
+   "sessionId": "2023-05",
+   "sessionLabel": "令和5年5月臨時会",
+   "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r05/7216913/",
+   "unknownCells": 0
   }
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 会派別 議員紹介",
    "url": "https://www.pref.tokushima.lg.jp/gikai/giin/kaihabetu/"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 選挙区別 議員紹介",
    "url": "https://www.pref.tokushima.lg.jp/gikai/giin/senkyoku/"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 定例会の概要",
    "url": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 定例会の概要",
    "url": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r07/"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 定例会の概要",
+   "url": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r06/"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 定例会の概要",
+   "url": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r05/"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（11月27日採決）（令和8年11月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1095815.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（12月18日採決）（令和8年11月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1099165.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（9月11日採決）（令和8年9月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1080385.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（10月7日採決）（令和8年9月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1080349.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（7月3日採決）（令和8年6月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1064407.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（2月13日採決）（令和8年2月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1036105.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（2月20日採決）（令和8年2月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1038136.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（3月11日採決）（令和8年2月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1042426.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（11月28日採決）（令和7年11月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1024978.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度（12月19日採決）（令和7年11月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1028727.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T17:16:29.213Z",
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
    "name": "徳島県議会 各議員の表決態度(10月7日採決)（令和7年9月定例会）",
    "url": "https://www.pref.tokushima.lg.jp/file/attachment/1017725.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（7月1日採決）（令和7年6月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/1012533.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（2月12日採決）（令和7年2月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/975943.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（3月10日採決）（令和7年2月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/981169.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（11月29日採決）（令和6年11月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/951735.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（12月20日採決）（令和6年11月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/955494.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（10月8日採決）（令和6年9月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/945640.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（7月3日採決）（令和6年6月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/931952.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（2月15日採決）（令和6年2月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/907644.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（3月11日採決）（令和6年2月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/912345.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（11月30日採決）（令和5年11月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/895783.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（12月22日採決）（令和5年11月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/899862.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（9月14日採決）（令和5年9月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/858318.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（10月10日採決）（令和5年9月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/861330.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（7月6日採決）（令和5年6月定例会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/849477.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-28T23:53:51.005Z",
+   "name": "徳島県議会 各議員の表決態度（5月18日採決）（令和5年5月臨時会）",
+   "url": "https://www.pref.tokushima.lg.jp/file/attachment/843415.pdf"
   }
  ]
 }
