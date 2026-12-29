@@ -325,7 +325,7 @@ type LostMemberFields = { id: string; name: string; fields: string[] };
 /**
  * 前回出力の国会議員が持っていた項目が、同じ id の今回の出力で消えていないか（#1283。lostBillFields の議員版）。
  * 会派・選挙区・任期満了・当選回数は最新の term（`terms[0]`）で見る。移籍や改選で値が変わるのは正しい変化なので落とさない。
- * 議員ごと消えた分（衆院の名簿は「現在」だけなので辞職で消える）と timeline（lostTimelineEntries）は対象外。
+ * 議員ごと消えた分と timeline（lostTimelineEntries）は対象外。
  */
 export function lostMemberFields(
   previous: readonly Member[], next: readonly Member[], withdrawn: ReadonlySet<string> = CONFIRMED_WITHDRAWN,
@@ -337,6 +337,8 @@ export function lostMemberFields(
     const present = presentMemberFields(now);
     // 本名で活動するようになった人は [本名] の記載が無くなるのが正しい
     if (p.legalName && normalizeName(now.name) === normalizeName(p.legalName)) present.add("legalName");
+    // 元職だった人が名簿に戻ったら、元職の記載は無くなるのが正しい（#1045）
+    if (now.current) for (const f of ["lastListedAsOf", "departure"]) present.add(f);
     const fields = [...presentMemberFields(p)].filter((f) => !present.has(f) && !withdrawn.has(`${p.id} ${f}`)).sort();
     return fields.length ? [{ id: p.id, name: p.name, fields }] : [];
   }).sort((x, y) => cmp(x.id, y.id));
@@ -470,6 +472,13 @@ export function carriedTenureVerified(carried: readonly CarriedEntry[], members:
     const session = sessionField(c.entry);
     return member !== undefined && session !== undefined && tenureVerified(member, { session, date: c.entry.date });
   });
+}
+
+/** 衆院の元職の「会派の態度」。議員だった間に作った前回出力の行をそのまま使い、外れたあとの採決を足さない（#1045）。 */
+export function formerStances(previous: readonly MemberDetail[], members: readonly Member[]): CarriedEntry[] {
+  const former = new Set(members.filter((m) => m.current === false).map((m) => m.id));
+  return previous.filter((m) => former.has(m.id))
+    .flatMap((m) => m.timeline.filter((e) => e.kind === "stance").map((entry) => ({ memberId: m.id, entry })));
 }
 
 /**

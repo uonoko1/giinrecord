@@ -16,6 +16,7 @@ import { mentionsPost, wasSeated, type MemberProfile } from "./sources/member-pr
  *   1. 氏名が一致する（ふりがなが載っていれば、ふりがなも）
  *   2. その日に議員だったと、院のプロフィールの当選回から言える
  *   3. 院のプロフィールに同じ役職が書かれている
+ * 元職は院の一覧からプロフィールへのリンクが消えるので、在職中に確かめて `previous` に在る結びつきを使う（#1045）。
  * 1 つでも欠けたら `unresolved` に数え、どの議員にも結びつけない。氏名の候補が居ない人は `notOnRoster`。
  */
 export type RejectReason = "kana-mismatch" | "no-profile" | "not-seated" | "post-not-in-profile" | "also-confirmed";
@@ -59,12 +60,17 @@ export function matchPastCabinets(
   terms: readonly PastCabinetTerm[],
   members: readonly Member[],
   profiles: ReadonlyMap<MemberId, MemberProfile>,
+  previous: readonly ResolvedPastRole[] = [],
 ): Omit<CabinetHistory, "fetchedAt"> {
   const byName = indexByName(members);
   const tally: PastTally = { total: 0, resolved: 0, unresolved: 0, notOnRoster: 0, outOfScope: 0, current: 0 };
   const resolved: ResolvedPastRole[] = [];
   const unresolved: UnresolvedPastRole[] = [];
   const latest = terms.at(-1);
+  const confirmedBefore = new Map(previous.map((r) => [rowKey(r, r.memberId), r.profileUrl]));
+  const former = new Set(members.filter((m) => m.current === false).map((m) => m.id));
+  const profileUrlBefore = (row: PastRoleRow, id: MemberId): string | undefined =>
+    former.has(id) && !profiles.has(id) ? confirmedBefore.get(rowKey(row, id)) : undefined;
 
   for (const term of terms) {
     for (const { kind, posts } of term.lists) {
@@ -75,11 +81,11 @@ export function matchPastCabinets(
         const row = toRow(term, kind, post);
         const candidates = post.name === undefined ? [] : byName.get(normalizeName(post.name)) ?? [];
         if (post.name !== undefined && candidates.length === 0) { tally.notOnRoster++; continue; }
-        const judged = candidates.map((m) => ({ memberId: m.id, reason: reject(row, m, profiles.get(m.id)) }));
+        const judged = candidates.map((m) => ({ memberId: m.id, reason: profileUrlBefore(row, m.id) ? undefined : reject(row, m, profiles.get(m.id)) }));
         const confirmed = judged.filter((j) => j.reason === undefined);
         if (confirmed.length === 1) {
           const { memberId } = confirmed[0];
-          resolved.push({ ...row, memberId, profileUrl: profiles.get(memberId)!.sourceUrl });
+          resolved.push({ ...row, memberId, profileUrl: profileUrlBefore(row, memberId) ?? profiles.get(memberId)!.sourceUrl });
         } else {
           unresolved.push({ ...row, candidates: judged.map((j) => ({ memberId: j.memberId, reason: j.reason ?? "also-confirmed" })) });
         }
@@ -91,6 +97,8 @@ export function matchPastCabinets(
   assertPastTally(tally);
   return { tally, cabinets: terms.map(countOf), resolved, unresolved };
 }
+
+const rowKey = (r: PastRoleRow, id: MemberId): string => JSON.stringify([id, r.sourceUrl, r.startText, r.asOfText, r.periodText, r.section, r.roles]);
 
 export function assertPastTally(t: PastTally): void {
   const sum = t.resolved + t.unresolved + t.notOnRoster + t.outOfScope + t.current;

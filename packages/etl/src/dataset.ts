@@ -1,8 +1,9 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import type { Dirent } from "node:fs";
 import { join } from "node:path";
-import type { Assembly, Bill, BillReferralEntry, BillReferredCommittee, BillSessionCount, BillSummary, DatasetMeta, House, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
 import type { Aggregated } from "./aggregate.ts";
+import { billReferralViolations } from "./bill-referral-check.ts";
 import { DIET_ASSEMBLY_IDS } from "./assemblies.ts";
 import { isDietMemberRow, kanaNameRatioExceeds, membersByAssembly, mergeAssemblies, mergeMemberIndex, readMemberIndex, validateLocalAssemblies } from "./local-assemblies.ts";
 export { membersByAssembly } from "./local-assemblies.ts";
@@ -11,7 +12,6 @@ import { pastRoleViolations } from "./sources/kantei-past-cabinets.ts";
 import type { GroupMismatch } from "./match-votes.ts";
 import { readUnmatched, writeUnmatched, type UnmatchedRow } from "./unmatched.ts";
 import { toBillSummary } from "./sources/shugiin-bills.ts";
-import { isKnownReferralCommittee } from "./sources/bill-referral-committees.ts";
 import type { UnmatchedBill } from "./sources/sangiin-bills.ts";
 import { memberListUrl, type UnmatchedGroup } from "./sources/sangiin-members.ts";
 import { memberListUrl as shugiinMemberListUrl } from "./sources/shugiin-members.ts";
@@ -57,6 +57,14 @@ export async function readSessionsOnDisk(dir: string): Promise<number[]> {
     const meta = JSON.parse(await readFile(join(dir, "meta.json"), "utf-8")) as Partial<DatasetMeta>;
     return Array.isArray(meta.sessions) ? meta.sessions.filter((s): s is number => typeof s === "number") : [];
   } catch { return []; }
+}
+
+/** 前回出力が使った衆院の名簿の日付。`meta.json` の出典名「衆議院 議員一覧（YYYY-MM-DD現在）」から読む。 */
+export async function readShugiinRosterAsOf(dir: string): Promise<string | undefined> {
+  try {
+    const meta = JSON.parse(await readFile(join(dir, "meta.json"), "utf-8")) as Partial<DatasetMeta>;
+    return meta.sources?.map((s) => /^衆議院 議員一覧（(\d{4}-\d{2}-\d{2})現在）$/.exec(s.name)?.[1]).find((d) => d !== undefined);
+  } catch { return undefined; }
 }
 
 /**
@@ -155,53 +163,6 @@ const CABINET_FORBIDDEN_KEYS = ["endDate", "untilDate", "lastDate", "toDate"] as
 const SPEECH_SOURCE = ATTENDANCE_SOURCE;
 /** bills/ の id は `{提出回次}-{種別原文}-{番号 or 経過ページ id}`。 */
 const BILL_ID = /^(\d+)-[^-]+-[^-]+$/;
-
-/**
- * 議案の付託（#1133）に推測が混ざっていないかの検査。付託先は「分野」ではなく一次資料が書いた付託先なので、
- * 付託先でない文言（「審査省略」など）を出してはいけない。利用者には見分けのつかない虚偽になる。
- * 1. `committee` はその付託日・その院で数えた名前でなければ違反（`isKnownReferralCommittee`。日付の無い値も止める）
- * 2. 1 つの欄は committee / noteText / unknownText のどれか 1 つだけ
- * 3. `bills/index.json` の付託先は原本の本付託（衆 → 参）から導き直して一致しなければ違反
- * パーサも同じ許可リストで止めている。ここでも止めるのは、パーサを迂回して `data/` に書く経路のため。
- */
-export function billReferralViolations(rel: string, indexRel: string, b: Bill, s: BillSummary): string[] {
-  const v: string[] = [];
-  const entries: [string, House, BillReferralEntry | undefined][] = [
-    ["shugiinPreliminary", "shugiin", b.referral?.shugiinPreliminary],
-    ["shugiin", "shugiin", b.referral?.shugiin],
-    ["sangiinPreliminary", "sangiin", b.referral?.sangiinPreliminary],
-    ["sangiin", "sangiin", b.referral?.sangiin],
-  ];
-  for (const [key, house, e] of entries) {
-    if (e === undefined) continue;
-    if (e.committee === undefined && e.noteText === undefined && e.unknownText === undefined && e.date === undefined) {
-      v.push(`${rel}: referral.${key} is present but empty (omit the field instead)`);
-    }
-    // 引くのは付託日（議案の session は提出回次で、付託の時期とは限らない）。日付の無い committee も止める。
-    if (e.committee !== undefined && !(e.date !== undefined && isKnownReferralCommittee(e.date, house, e.committee))) {
-      v.push(`${rel}: referral.${key}.committee ${JSON.stringify(e.committee)} is not recorded in the source on ${e.date ?? "(no date)"} for ${house} (bill-referral-committees.ts). Count the period before adding it.`);
-    }
-    const kinds = [e.committee, e.noteText, e.unknownText].filter((x) => x !== undefined).length;
-    if (kinds > 1) {
-      v.push(`${rel}: referral.${key} has ${kinds} of committee/noteText/unknownText (the source records one value)`);
-    }
-  }
-  // 一覧の行も単独で検査する（下の突き合わせだけだと何が悪いのか言えない）。日付は原本の同じ院の本付託から引く
-  for (const [i, rc] of (s.referredCommittees ?? []).entries()) {
-    const date = rc.house === "shugiin" ? b.referral?.shugiin?.date : b.referral?.sangiin?.date;
-    if (date === undefined || !isKnownReferralCommittee(date, rc.house, rc.committee)) {
-      v.push(`${indexRel}: referredCommittees[${i}] ${JSON.stringify(rc.committee)} is not recorded in the source on ${date ?? "(no date in " + rel + ")"} for ${rc.house} (bill-referral-committees.ts)`);
-    }
-  }
-  // 一覧の付託先は原本から機械的に導ける。導き直して一致しなければ、どちらかが書き換えられている
-  const expected: BillReferredCommittee[] = [];
-  if (b.referral?.shugiin?.committee) expected.push({ house: "shugiin", committee: b.referral.shugiin.committee });
-  if (b.referral?.sangiin?.committee) expected.push({ house: "sangiin", committee: b.referral.sangiin.committee });
-  if (stableJson(s.referredCommittees ?? []) !== stableJson(expected)) {
-    v.push(`${indexRel}: referredCommittees does not match ${rel} (main referrals only, shugiin then sangiin)`);
-  }
-  return v;
-}
 
 /**
  * 衆院 議案の提出者・賛成者は、名簿に紐づくか unmatched に載るかのどちらかでなければならない（#1229）。
@@ -333,6 +294,8 @@ export async function validateDataset(dir: string): Promise<string[]> {
     if (d.id !== m.id) v.push(`${rel}: id ${d.id} !== ${m.id}`);
     if (d.assemblyId !== m.assemblyId) v.push(`${rel}: assemblyId ${String(d.assemblyId)} !== index ${String(m.assemblyId)}`);
     checkSource(rel, d);
+    if (d.current !== false && (d.lastListedAsOf !== undefined || d.departure !== undefined)) v.push(`${rel}: a current member must not have lastListedAsOf / departure (#1045)`);
+    if (d.departure) checkSource(rel, d.departure, " departure");
     let votes = 0;
     let bills = 0;
     let questions = 0;
