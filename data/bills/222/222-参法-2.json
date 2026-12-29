@@ -1,0 +1,23 @@
+{
+ "house": "shugiin",
+ "id": "222-参法-2",
+ "kind": "参法",
+ "number": 2,
+ "received": {
+  "sangiin": "2026-10-30"
+ },
+ "referral": {
+  "sangiin": {
+   "date": "2026-12-03",
+   "unknownText": "消費税・支援金法案に関する特別"
+  }
+ },
+ "result": {
+  "sangiin": "議決不要"
+ },
+ "session": 222,
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3762.htm",
+ "status": "議決不要",
+ "submitterText": "神谷 宗幣君外一名",
+ "title": "消費税の税率を当分の間の措置として引き下げる等のために講ずべき措置に関する法律案"
+}

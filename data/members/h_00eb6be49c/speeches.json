@@ -2,6 +2,656 @@
  "id": "h_00eb6be49c",
  "speeches": [
   {
+   "chars": 48,
+   "date": "2026-12-02",
+   "excerpt": "次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午後零時四十一分散会",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/136",
+   "speechId": "122203968X00420261202_136"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-02",
+   "excerpt": "次に、土橋章宏君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/117",
+   "speechId": "122203968X00420261202_117"
+  },
+  {
+   "chars": 34,
+   "date": "2026-12-02",
+   "excerpt": "休憩前に引き続き会議を開きます。 質疑を続行いたします。木下敏之君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/97",
+   "speechId": "122203968X00420261202_097"
+  },
+  {
+   "chars": 45,
+   "date": "2026-12-02",
+   "excerpt": "この際、暫時休憩いたします。 午前十一時十七分休憩 ――――◇――――― 午後零時五分開議",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/96",
+   "speechId": "122203968X00420261202_096"
+  },
+  {
+   "chars": 10,
+   "date": "2026-12-02",
+   "excerpt": "次に、深作ヘスス君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/66",
+   "speechId": "122203968X00420261202_066"
+  },
+  {
+   "chars": 33,
+   "date": "2026-12-02",
+   "excerpt": "横田君、間もなく申合せの時間が参りますので、御協力をお願いします。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/64",
+   "speechId": "122203968X00420261202_064"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-02",
+   "excerpt": "次に、横田光弘君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/55",
+   "speechId": "122203968X00420261202_055"
+  },
+  {
+   "chars": 32,
+   "date": "2026-12-02",
+   "excerpt": "近藤委員、申合せの時間が来ておりますので、御協力をお願いします。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/53",
+   "speechId": "122203968X00420261202_053"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-02",
+   "excerpt": "次に、近藤和也君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/37",
+   "speechId": "122203968X00420261202_037"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-02",
+   "excerpt": "次に、原田直樹君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/25",
+   "speechId": "122203968X00420261202_025"
+  },
+  {
+   "chars": 27,
+   "date": "2026-12-02",
+   "excerpt": "では、今井副大臣におかれては御退席いただいて結構です。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/21",
+   "speechId": "122203968X00420261202_021"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-02",
+   "excerpt": "次に、金城泰邦君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/13",
+   "speechId": "122203968X00420261202_013"
+  },
+  {
+   "chars": 29,
+   "date": "2026-12-02",
+   "excerpt": "質疑の申出がありますので、順次これを許します。山田基靖君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/3",
+   "speechId": "122203968X00420261202_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-12-02",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/2",
+   "speechId": "122203968X00420261202_002"
+  },
+  {
+   "chars": 146,
+   "date": "2026-12-02",
+   "excerpt": "これより会議を開きます。 国際情勢に関する件について調査を進めます。 この際、お諮りいたします。 本件調査のため、本日、政府参考人として、お手元に配付のとおり、外務省大臣官房長石瀬素行君外十八名の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00420261202/1",
+   "speechId": "122203968X00420261202_001"
+  },
+  {
+   "chars": 327,
+   "date": "2026-11-06",
+   "excerpt": "ただいま議題となりました協定の締結について承認を求めるの件につきまして、外務委員会における審査の経過及び結果を御報告申し上げます。 日・バングラデシュ経済連携協定は、本年二月六日に署名されたもので、我が国とバングラデシュとの間で、貿易の自由化及び円滑化、投資、電子商取引、政府調達、知的財産等の分野における経済連携を強化するための法的な枠組みについて定めるものであります。 本件は、去る十月二十八日外",
+   "kind": "speech",
+   "meeting": "本会議 第7号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122205254X00720261106/15",
+   "speechId": "122205254X00720261106_015"
+  },
+  {
+   "chars": 49,
+   "date": "2026-11-04",
+   "excerpt": "次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午前十一時三十一分散会",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/134",
+   "speechId": "122203968X00320261104_134"
+  },
+  {
+   "chars": 66,
+   "date": "2026-11-04",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ――――――――――――― 〔報告書は附録に掲載〕 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/133",
+   "speechId": "122203968X00320261104_133"
+  },
+  {
+   "chars": 115,
+   "date": "2026-11-04",
+   "excerpt": "起立総員。よって、本件は承認すべきものと決しました。 お諮りいたします。 ただいま議決いたしました本件に関する委員会報告書の作成につきましては、委員長に御一任願いたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/132",
+   "speechId": "122203968X00320261104_132"
+  },
+  {
+   "chars": 139,
+   "date": "2026-11-04",
+   "excerpt": "これより討論に入るのでありますが、その申出がありませんので、直ちに採決に入ります。 経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件について採決いたします。 本件は承認すべきものと決するに賛成の諸君の起立を求めます。 〔賛成者起立〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/131",
+   "speechId": "122203968X00320261104_131"
+  },
+  {
+   "chars": 36,
+   "date": "2026-11-04",
+   "excerpt": "これにて本件に対する質疑は終局いたしました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/130",
+   "speechId": "122203968X00320261104_130"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-04",
+   "excerpt": "次に、土橋章宏君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/122",
+   "speechId": "122203968X00320261104_122"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-04",
+   "excerpt": "次に、木下敏之君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/102",
+   "speechId": "122203968X00320261104_102"
+  },
+  {
+   "chars": 10,
+   "date": "2026-11-04",
+   "excerpt": "次に、佐々木真琴君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/74",
+   "speechId": "122203968X00320261104_074"
+  },
+  {
+   "chars": 18,
+   "date": "2026-11-04",
+   "excerpt": "横田君、既に持ち時間が終了しました。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/72",
+   "speechId": "122203968X00320261104_072"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-04",
+   "excerpt": "次に、横田光弘君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/67",
+   "speechId": "122203968X00320261104_067"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-04",
+   "excerpt": "次に、原田直樹君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/41",
+   "speechId": "122203968X00320261104_041"
+  },
+  {
+   "chars": 22,
+   "date": "2026-11-04",
+   "excerpt": "では、保岡政務官、御退席いただいて結構です。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/35",
+   "speechId": "122203968X00320261104_035"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-04",
+   "excerpt": "次に、近藤和也君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/11",
+   "speechId": "122203968X00320261104_011"
+  },
+  {
+   "chars": 42,
+   "date": "2026-11-04",
+   "excerpt": "これより質疑に入ります。 質疑の申出がありますので、順次これを許します。東田淳平君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/3",
+   "speechId": "122203968X00320261104_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-11-04",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/2",
+   "speechId": "122203968X00320261104_002"
+  },
+  {
+   "chars": 184,
+   "date": "2026-11-04",
+   "excerpt": "これより会議を開きます。 経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件を議題といたします。 この際、お諮りいたします。 本件審査のため、本日、政府参考人として、お手元に配付のとおり、外務省大臣官房審議官大塚建吾君外十二名の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00320261104/1",
+   "speechId": "122203968X00320261104_001"
+  },
+  {
+   "chars": 86,
+   "date": "2026-10-28",
+   "excerpt": "これにて趣旨の説明は終わりました。 次回は、来る十一月四日水曜日午前八時五十分理事会、午前九時委員会を開会することとし、本日は、これにて散会いたします。 午後二時十九分散会",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/202",
+   "speechId": "122203968X00220261028_202"
+  },
+  {
+   "chars": 185,
+   "date": "2026-10-28",
+   "excerpt": "次に、本日付託になりました経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件を議題といたします。 これより趣旨の説明を聴取いたします。外務大臣茂木敏充君。 ――――――――――――― 経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定の締結について承認を求めるの件 〔本号末尾に掲載〕 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/200",
+   "speechId": "122203968X00220261028_200"
+  },
+  {
+   "chars": 31,
+   "date": "2026-10-28",
+   "excerpt": "土橋委員に申し上げます。 既に持ち時間が経過しておりますので。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/198",
+   "speechId": "122203968X00220261028_198"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-28",
+   "excerpt": "次に、土橋章宏君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/178",
+   "speechId": "122203968X00220261028_178"
+  },
+  {
+   "chars": 34,
+   "date": "2026-10-28",
+   "excerpt": "休憩前に引き続き会議を開きます。 質疑を続行いたします。木下敏之君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/150",
+   "speechId": "122203968X00220261028_150"
+  },
+  {
+   "chars": 65,
+   "date": "2026-10-28",
+   "excerpt": "午後一時十五分から委員会を再開することとし、この際、休憩いたします。 午後零時十五分休憩 ――――◇――――― 午後一時十五分開議",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/149",
+   "speechId": "122203968X00220261028_149"
+  },
+  {
+   "chars": 23,
+   "date": "2026-10-28",
+   "excerpt": "生稲外務大臣政務官、御退席いただいて結構です。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/136",
+   "speechId": "122203968X00220261028_136"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-28",
+   "excerpt": "次に、佐々木真琴君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/132",
+   "speechId": "122203968X00220261028_132"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-28",
+   "excerpt": "次に、深作ヘスス君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/116",
+   "speechId": "122203968X00220261028_116"
+  },
+  {
+   "chars": 23,
+   "date": "2026-10-28",
+   "excerpt": "青柳君、時間が参りましたので、締めてください。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/114",
+   "speechId": "122203968X00220261028_114"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-28",
+   "excerpt": "次に、青柳仁士君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/107",
+   "speechId": "122203968X00220261028_107"
+  },
+  {
+   "chars": 24,
+   "date": "2026-10-28",
+   "excerpt": "では、尾崎官房副長官、御退席いただいて結構です。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/90",
+   "speechId": "122203968X00220261028_090"
+  },
+  {
+   "chars": 30,
+   "date": "2026-10-28",
+   "excerpt": "ただいまの件につきましては、理事会で協議させていただきます。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/74",
+   "speechId": "122203968X00220261028_074"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-28",
+   "excerpt": "次に、近藤和也君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/61",
+   "speechId": "122203968X00220261028_061"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-28",
+   "excerpt": "次に、金城泰邦君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/35",
+   "speechId": "122203968X00220261028_035"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-28",
+   "excerpt": "次に、原田直樹君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/10",
+   "speechId": "122203968X00220261028_010"
+  },
+  {
+   "chars": 30,
+   "date": "2026-10-28",
+   "excerpt": "既に持ち時間が経過しておりますので、質疑を終了してください。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/8",
+   "speechId": "122203968X00220261028_008"
+  },
+  {
+   "chars": 28,
+   "date": "2026-10-28",
+   "excerpt": "質疑の申出がありますので、順次これを許します。前川恵君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/3",
+   "speechId": "122203968X00220261028_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-28",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/2",
+   "speechId": "122203968X00220261028_002"
+  },
+  {
+   "chars": 154,
+   "date": "2026-10-28",
+   "excerpt": "これより会議を開きます。 国際情勢に関する件について調査を進めます。 この際、お諮りいたします。 本件調査のため、本日、政府参考人として、お手元に配付のとおり、外務省大臣官房国際文化交流審議官濱本幸也君外十八名の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00220261028/1",
+   "speechId": "122203968X00220261028_001"
+  },
+  {
+   "chars": 47,
+   "date": "2026-10-21",
+   "excerpt": "次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午前十時三十分散会",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/19",
+   "speechId": "122203968X00120261021_019"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-21",
+   "excerpt": "次に、外務大臣政務官大空幸星君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/17",
+   "speechId": "122203968X00120261021_017"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-21",
+   "excerpt": "次に、外務大臣政務官藤井一博君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/15",
+   "speechId": "122203968X00120261021_015"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-21",
+   "excerpt": "次に、外務大臣政務官生稲晃子君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/13",
+   "speechId": "122203968X00120261021_013"
+  },
+  {
+   "chars": 15,
+   "date": "2026-10-21",
+   "excerpt": "次に、外務副大臣中曽根康隆君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/11",
+   "speechId": "122203968X00120261021_011"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-21",
+   "excerpt": "次に、外務副大臣堀井巌君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/9",
+   "speechId": "122203968X00120261021_009"
+  },
+  {
+   "chars": 100,
+   "date": "2026-10-21",
+   "excerpt": "この際、茂木外務大臣、堀井外務副大臣、中曽根外務副大臣、生稲外務大臣政務官、藤井外務大臣政務官及び大空外務大臣政務官から、それぞれ発言を求められておりますので、順次これを許します。外務大臣茂木敏充君。",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/7",
+   "speechId": "122203968X00120261021_007"
+  },
+  {
+   "chars": 37,
+   "date": "2026-10-21",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/6",
+   "speechId": "122203968X00120261021_006"
+  },
+  {
+   "chars": 125,
+   "date": "2026-10-21",
+   "excerpt": "次に、国政調査承認要求に関する件についてお諮りいたします。 国際情勢に関する事項について、本会期中国政に関する調査を行うため、衆議院規則第九十四条の規定により、議長に対し、承認を求めたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/5",
+   "speechId": "122203968X00120261021_005"
+  },
+  {
+   "chars": 96,
+   "date": "2026-10-21",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 それでは、理事に 英利アルフィヤ君 黄川田仁志君 鈴木 隼人君 長島 昭久君 及び 中山 泰秀君 を指名いたします。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/4",
+   "speechId": "122203968X00120261021_004"
+  },
+  {
+   "chars": 148,
+   "date": "2026-10-21",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 引き続き、理事の補欠選任についてお諮りいたします。 ただいまの理事辞任及び委員の異動に伴い、現在理事が五名欠員となっております。その補欠選任につきましては、先例により、委員長において指名するに御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/3",
+   "speechId": "122203968X00120261021_003"
+  },
+  {
+   "chars": 83,
+   "date": "2026-10-21",
+   "excerpt": "理事の辞任についてお諮りいたします。 理事石橋林太郎君及び星野剛士君から、理事辞任の申出があります。これを許可するに御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/2",
+   "speechId": "122203968X00120261021_002"
+  },
+  {
+   "chars": 462,
+   "date": "2026-10-21",
+   "excerpt": "これより会議を開きます。 この際、一言御挨拶申し上げます。 この度、外務委員長に就任いたしました山田賢司でございます。 現在、我が国を取り巻く国際情勢はかつてなく厳しく、複雑かつ深刻になっております。 プーチン大統領による北方領土訪問は、北方領土が歴史的にも国際法上も我が国固有の領土であるとの我が国の立場と相入れず、断じて容認できません。 中国の外交姿勢や軍事動向、北朝鮮による核・ミサイル開発、ロ",
+   "kind": "speech",
+   "meeting": "外務委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203968X00120261021/1",
+   "speechId": "122203968X00120261021_001"
+  },
+  {
    "chars": 422,
    "date": "2026-07-30",
    "excerpt": "お答え申し上げます。 まず、五月二十六日から二十七日にかけて荒井通商政策局長が外務省石川欧州局審議官とともにロシアを訪問し、政府関係者及び関係経済団体と面会を行いました。 政府関係者との会合では、現地における日本企業の資産を守る観点から意思疎通を行い、これを継続することの重要性について確認をし、また、関係経済団体との間では、ロシア経済、産業動向や現地における日本企業を取り巻く状況について意見交換を",

@@ -391,3 +391,25 @@ test("#1140 並びは memberId → 区分 → 役職名（取得順に依存し�
   const b = matchCabinetPosts(shuffled, ROSTER, AT);
   assert.deepEqual(b.entries, a.entries, "取得順を変えると出力の並びが変わる");
 });
+
+test("#1643 退任した大臣は、在任期間を役職名にせず「過去の役職」として本人に付ける（2026-12-29 の名簿）", () => {
+  const url = meiboPageUrl(CABINET, "index.html");
+  const { posts } = parseMeiboPage(readFileSync(fx("kantei-meibo-105-20261229-index.html"), "utf-8"), url, "閣僚等");
+  const { entries, unresolved } = matchCabinetPosts(posts, ROSTER, AT);
+  assert.deepEqual(unresolved, []);
+  const cabinetName = "第２次高市改造内閣";
+  const retired = entries.filter((e) => e.past).map((e) => ({ name: byId.get(e.memberId)?.name, role: e.role, date: e.effectiveDate, past: e.past }));
+  assert.deepEqual(retired.sort((a, b) => a.role < b.role ? -1 : 1), [
+    { name: "関 芳弘", role: "文部科学大臣", date: "2026-09-17", past: { cabinetName, periodText: "令和８年９月１７日～令和８年１２月２８日" } },
+    { name: "簗 和生", role: "農林水産大臣", date: "2026-09-17", past: { cabinetName, periodText: "令和８年９月１７日～令和８年１０月１５日" } },
+  ]);
+  const now = entries.filter((e) => !e.past && ["文部科学大臣", "農林水産大臣"].includes(e.role)).map((e) => `${byId.get(e.memberId)?.name} ${e.role}`);
+  assert.deepEqual(now.sort(), ["武部 新 農林水産大臣", "高階 恵美子 文部科学大臣"]);
+});
+
+test("#1643 退任したあと別の役職に就いた人は、過去の役職といまの役職の両方を持つ", () => {
+  const post = POSTS.find((p) => p.name === "片山 さつき")!;
+  const left: CabinetPost = { ...post, roles: ["旧役職"], past: { cabinetName: "内閣", periodText: "令和８年９月１７日～令和８年１０月１日" } };
+  const { entries } = matchCabinetPosts([post, left], ROSTER, AT);
+  assert.deepEqual(entries.map((e) => [e.role, e.past !== undefined]).sort(), [...post.roles.map((r) => [r, false]), ["旧役職", true]].sort());
+});

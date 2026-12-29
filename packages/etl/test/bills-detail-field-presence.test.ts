@@ -128,13 +128,13 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
  * **どちらの数を書くかを間違えると、120 件の喪失が通る。**
  */
 const PRESENCE: Record<string, number> = {
-  house: 1941,
-  id: 1941,
-  kind: 1941,
-  session: 1941,
-  sourceUrl: 1941,
-  status: 1941,
-  title: 1941,
+  house: 2008,
+  id: 2008,
+  kind: 2008,
+  session: 2008,
+  sourceUrl: 2008,
+  status: 2008,
+  title: 2008,
   // 2026-12-27 に測り直した（**4 項目とも増えた。減った項目は 1 つも無い**）。
   // 2026-11-08 の値 → 今日の値: result 1299→1362 / received 1266→1329 / referral 1702→1713 /
   // submitterText 1939→1940。母数は 1,941 件で不動、項目の集合も同じ。
@@ -142,22 +142,24 @@ const PRESENCE: Record<string, number> = {
   // **このファイルの作法どおり「増えたので表を書き換えて内訳を残す」**。減った方向には合わせていない
   // 2026-12-29（#1284）: result 1362→1281。「未了」「撤回」になった 81 件に残っていた前の回次の「閉会中審査」を落とした
   // （81 件とも、sourceUrl のページの審議結果の欄が空であることを確認した）。received 1329→1331（215-衆法-1・2 の受理日）。
-  submitterText: 1940,
-  referral: 1713,
-  number: 1435,
-  result: 1281,
-  received: 1331,
-  shugiinGroupStance: 928,
-  submitterNames: 540,
-  kindText: 521,
-  submitterGroups: 420,
-  supporterNames: 420,   // 鍵が在るのは 540 件。うち 120 件は [] なので present() では数えない
-  submitters: 39,
-  supporters: 29,
+  // 2026-12-29（#1643）: 第222回を取り込み、母数が 1941→2008。増えた 67 件は第222回提出が 52、継続審議の決算など 15（216 が 6、219 が 6、221 が 3）。
+  // 既存の 1941 件で減ったのは result の 3 件だけ（221-衆法-28・30・31）。撤回され、sourceUrl のページの審議結果の欄が空になった。
+  submitterText: 2007,
+  referral: 1769,
+  number: 1480,
+  result: 1333,
+  received: 1383,
+  shugiinGroupStance: 957,
+  submitterNames: 548,
+  kindText: 543,
+  submitterGroups: 423,
+  supporterNames: 423,   // 鍵が在るのは 548 件。うち 125 件は [] なので present() では数えない
+  submitters: 47,
+  supporters: 32,
 };
 
 /** 母数（`bills/index.json` の件数）。**0 件を見て緑になる形を作らない**（#757）。 */
-const TOTAL = 1941;
+const TOTAL = 2008;
 
 /**
  * **「この項目が全部消えても気づかない」ことが在ってはならない項目**。

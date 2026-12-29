@@ -1,0 +1,46 @@
+{
+ "house": "shugiin",
+ "id": "222-閣法-17",
+ "kind": "閣法",
+ "number": 17,
+ "received": {
+  "sangiin": "2026-10-30",
+  "shugiin": "2026-10-16"
+ },
+ "referral": {
+  "sangiin": {
+   "committee": "国土交通",
+   "date": "2026-12-02"
+  },
+  "shugiin": {
+   "committee": "国土交通",
+   "date": "2026-10-22"
+  }
+ },
+ "result": {
+  "lawNumber": "100",
+  "promulgated": "2026-12-18",
+  "sangiin": "可決",
+  "shugiin": "可決"
+ },
+ "session": 222,
+ "shugiinGroupStance": {
+  "no": [],
+  "stanceText": "全会一致",
+  "unanimous": true,
+  "yes": [
+   "自由民主党・無所属の会",
+   "中道",
+   "日本維新の会",
+   "国民民主党・無所属クラブ",
+   "参政党",
+   "チームみらい",
+   "日本共産党",
+   "志士の会"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE364E.htm",
+ "status": "成立",
+ "submitterText": "内閣",
+ "title": "特定タンカーに係る特定賠償義務履行担保契約等に関する特別措置法の一部を改正する法律案"
+}

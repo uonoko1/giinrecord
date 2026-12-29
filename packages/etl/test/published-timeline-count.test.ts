@@ -249,6 +249,9 @@ const UNDERIVABLE_FLOOR = {
     "diet-sangiin|220": 608,
     "diet-sangiin|221": 1264,
     "diet-shugiin|221": 2047,
+    // 2026-12-29（#1643）に第222回を取り込んだときの実測
+    "diet-sangiin|222": 759,
+    "diet-shugiin|222": 1288,
   } as Record<string, number>,
   /** **参院の委員会の発議者だけに付く**（`dataset.ts`: `attendance row is allowed only for house=sangiin`）。合計 24 */
   attendance: {
@@ -350,6 +353,8 @@ const scanOnce = async () => {
       // 全件を `(no session)` に落とす**——そこでは「どの回次が消えた」が言えないので、
       // **人数・院・区分・内閣の代を別に数える**（下の 2 本のテストが読む）。
       // 終わった内閣の役職（#1141）。下の現職の検査（代は 1 つ・出典は 3 ページ・下限）に混ぜると、現職が全滅しても緑になる。
+      // いまの内閣を退任した人の行（出典が現職の名簿）は、どちらの母数にも入れない。
+      if (e.kind === "cabinetRole" && e.past && e.sourceUrl.includes("/meibo/")) continue;
       if (e.kind === "cabinetRole" && e.past) {
         const rowKey = `${m.id}|${e.past.cabinetName}|${e.section}|${e.role}|${e.past.periodText ?? ""}|${e.sourceUrl}`;
         pastCabinetRows.set(rowKey, (pastCabinetRows.get(rowKey) ?? 0) + 1);

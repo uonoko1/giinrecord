@@ -31,6 +31,12 @@ describe("実HTML: kaiji221_l.htm（第221回 質問の一覧、衆議院）", (
   });
 });
 
+test("実HTML 222012.htm: 「田村　智子君外三名」は、人数を氏名に混ぜず提出者 1 人として読む（#1643）", () => {
+  const q = parseShugiinQuestion(fixture("shugiin-shitsumon-222012"), `${BASE}/222012.htm`, {});
+  assert.equal(q.submitterText, "田村 智子君外三名");
+  assert.deepEqual(q.submitterNames, ["田村 智子"]);
+});
+
 describe("実HTML: 経過ページ 221001.htm", () => {
   const url = `${BASE}/221001.htm`;
   const q = parseShugiinQuestion(fixture("shugiin-shitsumon-221001"), url, { questionUrl: `${BASE}/a221001.htm`, answerUrl: `${BASE}/b221001.htm` });
