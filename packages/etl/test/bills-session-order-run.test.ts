@@ -25,25 +25,33 @@ const GIAN = "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian";
 /** 経過ページの実物（215-衆法-2 の第215・216・220回と、216-衆法-9 の第216・217・220回）。 */
 const realPage = (id: string) => iconv.decode(readFileSync(new URL(`./fixtures/shugiin-keika-${id}.htm`, import.meta.url)), "Shift_JIS");
 
-interface Listed { session: number; number: number; keika: string; status: string; html: string }
+/** `number` が無い議案は、番号の列が無い「決算その他」の表に載る（#1644）。 */
+interface Listed { session: number; number?: number; kindText?: string; title?: string; keika: string; status: string; html: string }
 const bill215 = (keika: string, status: string): Listed => ({ session: 215, number: 2, keika, status, html: realPage(keika) });
 const bill216 = (keika: string, status: string): Listed => ({ session: 216, number: 9, keika, status, html: realPage(keika) });
+const property216 = (keika: string, status: string): Listed =>
+  ({ session: 216, kindText: "国有財産", title: "令和五年度国有財産増減及び現在額総計算書", keika, status, html: realPage(keika) });
 
 /** 審議回次 → その回次の一覧に載る議案。 */
 const LISTS: Record<number, Listed[]> = {
   215: [bill215("1DDD786", "衆議院で閉会中審査")],
-  216: [bill215("1DDD7B6", "衆議院で閉会中審査"), bill216("1DDDBA6", "衆議院で閉会中審査")],
-  217: [bill216("1DDDD82", "衆議院で閉会中審査")],
+  216: [bill215("1DDD7B6", "衆議院で閉会中審査"), bill216("1DDDBA6", "衆議院で閉会中審査"), property216("1DDD8AE", "衆議院で閉会中審査")],
+  217: [bill216("1DDDD82", "衆議院で閉会中審査"), property216("1DDDDF6", "衆議院で閉会中審査")],
   220: [
     bill215("1DE0CA6", "未了"),
     bill216("1DE0AEE", "未了"),
+    property216("1DE0B86", "未了"),
   ],
 };
 const ALL = Object.keys(LISTS).map(Number);
 
 const listPage = (bills: Listed[]) =>
   `<table><caption>衆法の一覧</caption><tr><th>提出回次</th><th>番号</th><th>議案件名</th><th>審議状況</th><th>経過情報</th></tr>${bills
-    .map((b) => `<tr><td>${b.session}</td><td>${b.number}</td><td>件名</td><td>${b.status}</td><td><a href="./keika/${b.keika}.htm">経過</a></td></tr>`).join("")}</table>`;
+    .filter((b) => b.number !== undefined)
+    .map((b) => `<tr><td>${b.session}</td><td>${b.number}</td><td>件名</td><td>${b.status}</td><td><a href="./keika/${b.keika}.htm">経過</a></td></tr>`).join("")}</table>
+  <table><caption>決算その他</caption><tr><th>種類</th><th>提出回次</th><th>議案件名</th><th>審議状況</th><th>経過情報</th></tr>${bills
+    .filter((b) => b.number === undefined)
+    .map((b) => `<tr><td>${b.kindText}</td><td>${b.session}</td><td>${b.title}</td><td>${b.status}</td><td><a href="./keika/${b.keika}.htm">経過</a></td></tr>`).join("")}</table>`;
 
 const PAGES: Record<string, string> = Object.fromEntries(Object.entries(LISTS).flatMap(([s, bills]) => [
   [`${GIAN}/kaiji${s}.htm`, listPage(bills)],
@@ -138,7 +146,7 @@ const fullRun = etl(ALL);
 
 test("#1284 全回次を読んだとき、後の回次のページが書いた値が残り、書いていない欄だけ前の回次の値が残る", async () => {
   const { bills } = await fullRun;
-  assert.deepEqual(Object.keys(bills).sort(), ["215-衆法-2", "216-衆法-9"]);
+  assert.deepEqual(Object.keys(bills).sort(), ["215-衆法-2", "216-国有財産-1DDD8AE", "216-衆法-9"]);
   const b = bills["215-衆法-2"];
   assert.equal(b.status, "未了");
   assert.equal(b.submitterText, "階 猛君外五名");
@@ -153,6 +161,17 @@ test("#1284 全回次を読んだとき、後の回次のページが書いた�
   assert.equal(c.result, undefined, "「未了」の議案に、第216・217回の「閉会中審査」が残っている");
   assert.deepEqual(c.referral, { shugiin: { date: "2025-01-24", committee: "政治改革に関する特別" } });
   assert.equal(c.sourceUrl, `${GIAN}/keika/1DE0AEE.htm`);
+});
+
+test("#1644 番号の無い議案は、回次ごとに id の違うページを 1 件にまとめ、最新の回次の状態にする", async () => {
+  const { bills } = await fullRun;
+  const b = bills["216-国有財産-1DDD8AE"];
+  assert.deepEqual(b.mergedIds, ["216-国有財産-1DDDDF6", "216-国有財産-1DE0B86"]);
+  assert.equal(b.status, "未了");
+  assert.equal(b.result, undefined, "「未了」の議案に、前の回次の「閉会中審査」が残っている");
+  assert.deepEqual(b.received, { shugiin: "2024-11-29" });
+  assert.deepEqual(b.referral, { shugiin: { date: "2026-01-23", committee: "決算行政監視" } });
+  assert.equal(b.sourceUrl, `${GIAN}/keika/1DE0B86.htm`);
 });
 
 for (const [name, runs] of [

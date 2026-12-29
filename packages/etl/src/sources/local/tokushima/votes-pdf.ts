@@ -1,6 +1,7 @@
-import { bandIndex, cluster, EDGE, EPS, joinVertical, readPages, within, type HLine, type Item, type PageGeometry, type VLine } from "../pdf-table.ts";
+import { bandIndex, cluster, EDGE, EPS, joinVertical, within, type HLine, type Item, type PageGeometry, type VLine } from "../pdf-table.ts";
 import { isoDate, warekiYear } from "./site.ts";
 import { legendKey } from "../glyph-variants.ts";
+import { readGlyphPages } from "../kochi/glyphs.ts";
 
 /**
  * 徳島県議会「各議員の表決態度」PDF の表復元（Issue #183）。
@@ -10,10 +11,12 @@ import { legendKey } from "../glyph-variants.ts";
  *   節見出し「○ 知事提出議案」「○ 議員提出議案」「○ 請願」「○ 動議」… の下に表。表は 左 3 列（議案番号・案名・委員会審査結果）＋ 議員の列（1 人 1 列。上段に会派の結合セル、
  *   その下に縦書きの氏名 1 文字 1 テキスト）＋ 右 1 列（議決結果）。本文のセルは凡例の 1 文字（○／〇／●／議／退／欠／除）。
  *   節の表はページをまたぐ（続きのページには節見出しが無い）。節の最後の表の下に凡例（※「○」…した者、「議」議長、…／「●」〃 に起立しなかった者）。凡例は節ごとに違う。
+ *   凡例の無い節もある（899862.pdf の議員提出議案と動議、945640.pdf の知事提出議案。#1273）。
  *   議案番号は結合セルのことがある（第１号の原案と修正案で 2 行）。番号の無い行（動議）もある。
  *
  * 方針（宮城と同じ）: 文字の位置を推定で並べ替えない。罫線から列と行の境界を取り、各テキストの中心がどのセルに入るかだけで置く。
- * 1 セルに 1 文字が入らなければ UNKNOWN_CELL。凡例に無い値が出たら例外（丸めない）。表ごとの議員の並びが違えば例外。
+ * 1 セルに 1 文字が入らなければ UNKNOWN_CELL。凡例に無い値が出たら例外（丸めない。`UNEXPLAINED_CELLS` だけは原文のまま残す）。表ごとの議員の並びが違えば例外。
+ * 文字はオペレータ列から読む。getTextContent は令和6年12月以前の一部の本で、賛否 1 行ぶんの記号を 1 つの文字列にまとめる（#1273）。
  */
 export const UNKNOWN_CELL = "不明";
 export const UNKNOWN_LEGEND = "抽出不能";
@@ -64,12 +67,12 @@ export interface VotePdf {
   unknownCells: number;
 }
 
-/** NFKC 後に引く（全角括弧・全角数字は半角になる） */
-const TITLE = /^議案審査結果\((令和|平成)(\d+|元)年(\d+)月(\d+)日\)$/;
+/** NFKC 後に引く（全角括弧・全角数字は半角になる）。令和5年6月だけ「議案等審査結果」（#1273） */
+const TITLE = /^議案等?審査結果\((令和|平成)(\d+|元)年(\d+)月(\d+)日\)$/;
 const KIND_HEADING = /^○\s*(\S.*)$/;
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
-  const pages = await readPages(bytes);
+  const pages = await readGlyphPages(bytes);
   if (pages.length === 0) throw new Error("PDF has no pages");
   const head = parseTitle(pages[0].items);
   const pending: { section: VotePdfSection; legendLines?: string[] }[] = [];
@@ -78,15 +81,16 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
     const page = pages[p];
     const pageNo = p + 1;
     const tables = findTables(page, pageNo);
-    const headings = page.items.filter((i) => i.h > 8 && KIND_HEADING.test(i.str));
-    const legendLines = readLegendLines(page.items);
+    const lines = textLines(page.items);
+    const headings = lines.filter((l) => KIND_HEADING.test(l.text));
+    const legends = readLegendLines(lines);
     for (let t = 0; t < tables.length; t++) {
       const tb = tables[t];
       const above = t === 0 ? Number.POSITIVE_INFINITY : tables[t - 1].bottom;
       const below = t + 1 < tables.length ? tables[t + 1].top : Number.NEGATIVE_INFINITY;
       const heading = headings.filter((h) => h.y > tb.top && h.y < above);
       if (heading.length > 1) throw new Error(`page ${pageNo} table ${t + 1}: ${heading.length} section headings above the table`);
-      if (heading.length === 1) pending.push({ section: { kind: heading[0].str.match(KIND_HEADING)![1].trim(), legend: {}, rows: [] } });
+      if (heading.length === 1) pending.push({ section: { kind: heading[0].text.match(KIND_HEADING)![1].trim(), legend: {}, rows: [] } });
       else if (pending.length === 0) throw new Error(`page ${pageNo} table ${t + 1}: no section heading (○ …) above the first table`);
       const current = pending[pending.length - 1];
       if (current.legendLines) throw new Error(`page ${pageNo} table ${t + 1}: table after the legend of section ${current.section.kind}`);
@@ -95,15 +99,15 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
       if (!members) members = tableMembers;
       else checkSameMemberSet(members, tableMembers, `page ${pageNo} table ${t + 1}`);
       current.section.rows.push(...readRows(page, grid, pageNo, tableMembers));
-      const lines = legendLines.filter((l) => l.y < tb.bottom && l.y > below).map((l) => l.text);
-      if (lines.length) current.legendLines = lines;
+      const legend = legends.filter((l) => l.y < tb.bottom && l.y > below).map((l) => l.text);
+      if (legend.length) current.legendLines = legend;
     }
   }
   if (!members || members.length === 0) throw new Error("no member columns found");
+  const ownLegends = pending.map((p) => p.legendLines && parseLegendLines(p.legendLines));
   let unknownCells = 0;
-  for (const { section: s, legendLines } of pending) {
-    if (!legendLines) throw new Error(`section ${s.kind}: legend (※ 「○」…) not found below its table`);
-    s.legend = parseLegendLines(legendLines);
+  for (const [i, { section: s }] of pending.entries()) {
+    s.legend = ownLegends[i] ?? mergeLegends(ownLegends.filter((l) => l !== undefined));
     if (s.rows.length === 0) throw new Error(`section ${s.kind}: no rows`);
     for (const row of s.rows) {
       checkCellsAgainstLegend(row.cells, s.legend, `${s.kind} ${row.number || row.title}`);
@@ -128,33 +132,63 @@ export function checkSameMemberSet(first: readonly VotePdfMember[], other: reado
   }
 }
 
-/** 凡例に無い値が出たら例外（丸めない・推定しない）。UNKNOWN_CELL だけは通す。字形の揺れ（〇）は凡例の記号に寄せて引く。 */
+/**
+ * 凡例の無い節には、同じ PDF のほかの節の凡例を使う（#1273）。同じ記号に違う意味が書かれていたら、どちらか決められないので例外。
+ * 凡例が 1 つも無い PDF も例外。
+ */
+export function mergeLegends(legends: readonly Record<string, string>[]): Record<string, string> {
+  if (legends.length === 0) throw new Error("legend (※ 「○」…) not found below any table");
+  const merged: Record<string, string> = {};
+  for (const legend of legends) {
+    for (const [key, meaning] of Object.entries(legend)) {
+      if (key in merged && merged[key] !== meaning) throw new Error(`legend key ${key} has two meanings: "${merged[key]}" and "${meaning}"`);
+      merged[key] = meaning;
+    }
+  }
+  return merged;
+}
+
+/**
+ * 凡例の書き落としとして実在する記号（945640.pdf の「欠」「退」、981169.pdf の「除」、1012533.pdf の請願の「退」。#1273）。
+ * 原文は残し、意味は UNKNOWN_LEGEND にする。別の PDF の凡例から「退席」「除斥」と読むことはしない（#569）。
+ */
+const UNEXPLAINED_CELLS: ReadonlySet<string> = new Set(["退", "欠", "除"]);
+
+/** 凡例から意味を引く。書き落としとして知っている記号は UNKNOWN_LEGEND、それ以外で凡例に無ければ undefined。 */
+export function legendOf(raw: string, legend: Record<string, string>): string | undefined {
+  if (raw === UNKNOWN_CELL) return UNKNOWN_LEGEND;
+  return legend[legendKey(raw)] ?? (UNEXPLAINED_CELLS.has(raw) ? UNKNOWN_LEGEND : undefined);
+}
+
+/** 凡例に無い値が出たら例外（丸めない・推定しない）。UNKNOWN_CELL と書き落とし（`UNEXPLAINED_CELLS`）だけは通す。字形の揺れ（〇）は凡例の記号に寄せて引く。 */
 export function checkCellsAgainstLegend(cells: readonly string[], legend: Record<string, string>, label: string): void {
   for (const c of cells) {
-    if (c === UNKNOWN_CELL) continue;
-    if (!(legendKey(c) in legend)) throw new Error(`${label}: cell value "${c}" is not in the legend (${Object.keys(legend).join("")})`);
+    if (legendOf(c, legend) === undefined) throw new Error(`${label}: cell value "${c}" is not in the legend (${Object.keys(legend).join("")})`);
   }
 }
 
 function parseTitle(items: Item[]): { title: string; date: string } {
-  for (const i of items) {
-    const m = i.h > 11 ? i.str.normalize("NFKC").replace(/\s+/g, "").match(TITLE) : null;
-    if (m) return { title: i.str, date: isoDate(warekiYear(m[1], m[2]), Number(m[3]), Number(m[4])) };
+  for (const { text } of textLines(items)) {
+    const m = text.normalize("NFKC").match(TITLE);
+    if (m) return { title: text, date: isoDate(warekiYear(m[1], m[2]), Number(m[3]), Number(m[4])) };
   }
   throw new Error("title (議案審査結果（令和N年M月D日）) not found on page 1");
 }
 
-/** 凡例の行（※ で始まる行と、その続きの「●」行）。同じ y の大きめの字（h ≈ 9.7）を x 順に結合する。 */
-function readLegendLines(items: Item[]): { y: number; text: string }[] {
-  const big = items.filter((i) => i.h > 8 && i.h < 11 && !KIND_HEADING.test(i.str));
-  const ys = cluster(big.map((i) => i.y));
-  const out: { y: number; text: string }[] = [];
-  for (const y of ys) {
-    const line = big.filter((i) => Math.abs(i.y - y) <= EPS).sort((a, b) => a.x - b.x).map((i) => i.str).join("");
-    const text = line.replace(/^※\s*/, "").replace(/[\s　]+/g, "");
-    if (text.startsWith("「")) out.push({ y, text });
-  }
-  return out.sort((a, b) => b.y - a.y); // 上から下へ
+interface Line { y: number; text: string }
+
+/** 表題・節見出し・凡例に使われる大きめの字（h > 8）を、同じ y ごとに x 順で結合した行。上から下へ。空白は落とす。 */
+function textLines(items: Item[]): Line[] {
+  const big = items.filter((i) => i.h > 8);
+  return cluster(big.map((i) => i.y)).reverse().map((y) => ({
+    y,
+    text: big.filter((i) => Math.abs(i.y - y) <= EPS).sort((a, b) => a.x - b.x).map((i) => i.str).join("").replace(/[\s　]+/g, ""),
+  }));
+}
+
+/** 凡例の行（※ で始まる行と、その続きの「●」行）。 */
+function readLegendLines(lines: Line[]): Line[] {
+  return lines.map((l) => ({ y: l.y, text: l.text.replace(/^※/, "") })).filter((l) => l.text.startsWith("「"));
 }
 
 /**
