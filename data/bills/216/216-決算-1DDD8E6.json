@@ -3,20 +3,28 @@
  "id": "216-決算-1DDD8E6",
  "kind": "その他",
  "kindText": "決算",
+ "mergedIds": [
+  "216-決算-1DDDE02",
+  "216-決算-1DDF5F2",
+  "216-決算-1DE021E",
+  "216-決算-1DE0B7A",
+  "216-決算-1DE114A",
+  "216-決算-1DE2D7E"
+ ],
  "received": {
   "shugiin": "2024-11-29"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2024-12-23"
+   "date": "2026-10-05"
   }
  },
  "result": {
   "shugiin": "閉会中審査"
  },
  "session": 216,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDD8E6.htm",
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE2D7E.htm",
  "status": "衆議院で閉会中審査",
  "submitterText": "内閣",
  "title": "令和五年度特別会計歳入歳出決算"

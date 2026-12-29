@@ -3,18 +3,37 @@
  "id": "197-決算-1DCDCDE",
  "kind": "その他",
  "kindText": "決算",
+ "mergedIds": [
+  "197-決算-1DCE5EE",
+  "197-決算-1DCF5C6",
+  "197-決算-1DD0706",
+  "197-決算-1DD0FB6"
+ ],
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2019-10-04"
+   "date": "2021-01-18"
   }
  },
  "result": {
-  "shugiin": "閉会中審査"
+  "shugiin": "議決"
  },
  "session": 197,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DCDCDE.htm",
- "status": "衆議院で閉会中審査",
+ "shugiinGroupStance": {
+  "no": [
+   "立憲民主党・無所属",
+   "日本共産党",
+   "日本維新の会・無所属の会",
+   "国民民主党・無所属クラブ"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "公明党"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DD0FB6.htm",
+ "status": "本院議了",
  "submitterText": "内閣",
  "title": "平成二十九年度特別会計歳入歳出決算"
 }
