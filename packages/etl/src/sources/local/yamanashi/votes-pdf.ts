@@ -157,7 +157,7 @@ function buildGrid(page: PageGeometry, label: string): Grid {
   return grid;
 }
 
-const inBox = (items: readonly Item[], x0: number, x1: number, y0: number, y1: number): Item[] =>
+export const inBox = (items: readonly Item[], x0: number, x1: number, y0: number, y1: number): Item[] =>
   items.filter((i) => within(i.cx, x0, x1) && within(i.cy, y0, y1));
 
 /** 左の列の見出しが知っている並びか（列の増減に気づくため） */
@@ -212,7 +212,7 @@ function readRows(items: readonly Item[], grid: Grid, page: number): VotePdfRow[
 }
 
 /** 議員ごとのセル。ちょうど 1 文字のときだけ採り、罫線に近くてどちらの列か決まらない文字が在れば両隣を不明にする */
-function readCells(items: readonly Item[], cols: number[], y0: number, y1: number): string[] {
+export function readCells(items: readonly Item[], cols: number[], y0: number, y1: number): string[] {
   const inRow = inBox(items, cols[0] - EPS, cols[cols.length - 1] + EPS, y0, y1);
   const unplaced = inRow.filter((i) => bandIndex(cols, i.cx) === undefined);
   return cols.slice(1).map((x1, c) => {

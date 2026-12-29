@@ -197,16 +197,16 @@ import { LOCAL_SOURCES, defaultSessionsFor, DEFAULT_LOCAL_SESSIONS } from "../sr
  */
 
 test("#901 既定は議会ごとに持つ（全議会一律の 1 つの数にしない）", () => {
-  // **母数**: 13 議会すべてに既定がある（新しい議会を足して書き忘れたら落ちる）
+  // **母数**: 14 議会すべてに既定がある（新しい議会を足して書き忘れたら落ちる）
   const names = Object.keys(LOCAL_SOURCES).sort();
-  assert.equal(names.length, 13, `議会 ${names.length}`);
+  assert.equal(names.length, 14, `議会 ${names.length}`);
   for (const n of names) {
     const v = defaultSessionsFor(n);
     assert.ok(Number.isInteger(v) && v >= 1, `${n}: 既定 ${v} が 1 以上の整数でない`);
   }
 });
 
-test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・奈良・沖縄は 14、高知・徳島は 16、鳥取は 17、山梨は 18、滋賀は 19、秋田は 29（13 議会すべて測り終えた）", () => {
+test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・奈良・沖縄は 14、大分・高知・徳島は 16、鳥取は 17、山梨は 18、滋賀は 19、秋田は 29（14 議会すべて測り終えた）", () => {
   assert.equal(defaultSessionsFor("mie"), 4, "三重は令和5年第2回定例会まで（2023年4月の一般選挙の後）");
   assert.equal(defaultSessionsFor("tokushima"), 16, "徳島は令和5年5月臨時会まで（17 会期目の令和5年2月は 2023-04 の一般選挙の前。#1273）");
   assert.equal(defaultSessionsFor("kochi"), 16, "高知は令和5年5月臨時会まで（17 会期目の令和5年2月は 2023-04 の一般選挙の前。#1273）");
@@ -246,7 +246,8 @@ test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・�
   assert.equal(defaultSessionsFor("tottori"), 17, "鳥取は令和5年5月臨時会まで（18 会期目の令和5年2月は 2023-04 の一般選挙の前。#1273）");
   assert.equal(defaultSessionsFor("yamanashi"), 18, "山梨は令和5年5月臨時会まで（19 会期目の令和5年2月は 2023-04 の一般選挙の前。#782）");
   assert.equal(defaultSessionsFor("okinawa"), 14, "沖縄は令和6年第2回（6月定例会）まで（2024年6月の一般選挙の後の最初の会期）");
-  const measured = ["mie", "tokushima", "kochi", "akita", "nara", "miyagi", "aomori", "shimane", "saga", "tottori", "shiga", "yamanashi", "okinawa"];
+  assert.equal(defaultSessionsFor("oita"), 16, "大分は令和5年第1回臨時会まで（17 会期目の令和5年第1回定例会は 2023-04 の一般選挙の前。#780）");
+  const measured = ["mie", "tokushima", "kochi", "akita", "nara", "miyagi", "aomori", "shimane", "saga", "tottori", "shiga", "yamanashi", "okinawa", "oita"];
   // ## **#901 で 11 議会すべてを測り終えた**（滋賀が最後の 1 県）
   //
   // **`others` は空になったので、「測っていない議会を巻き込んでいない」という検査は
@@ -254,10 +255,10 @@ test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・�
   // **代わりに「`measured` が全議会を過不足なく指している」ことを見る**——
   // **議会を足したのに `measured` に入れ忘れたら、ここで落ちる。**
   const others = Object.keys(LOCAL_SOURCES).filter((n) => !measured.includes(n));
-  assert.deepEqual(others, [], "**測っていない議会**（#901 で 11 議会、#782 で山梨、#774 で沖縄を測った）");
+  assert.deepEqual(others, [], "**測っていない議会**（#901 で 11 議会、#782 で山梨、#774 で沖縄、#780 で大分を測った）");
   assert.equal(measured.length, Object.keys(LOCAL_SOURCES).length, "measured と LOCAL_SOURCES の数");
-  assert.equal(measured.length, 13, "母数（議会の数）");
-  assert.equal(new Set(measured).size, 13, "measured に重複がある（数だけ合っても中身が違う）");
+  assert.equal(measured.length, 14, "母数（議会の数）");
+  assert.equal(new Set(measured).size, 14, "measured に重複がある（数だけ合っても中身が違う）");
   assert.deepEqual(measured.filter((n) => !Object.hasOwn(LOCAL_SOURCES, n)), [], "LOCAL_SOURCES に無い名前が measured にある");
   // **どの議会も既定の 2 から動いている**（**「広げた」と書いてあるのに動いていない議会が無い**）
   assert.deepEqual(measured.filter((n) => defaultSessionsFor(n) === DEFAULT_LOCAL_SESSIONS), [],
