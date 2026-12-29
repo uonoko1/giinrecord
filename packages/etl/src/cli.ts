@@ -6,6 +6,7 @@ import { fetchShugiinMembers, memberListUrl as shugiinMemberListUrl, unmatchedSh
 import { cacheClosedSessionsEnabled, fetchText, setLatestSession } from "./fetch.ts";
 import { fetchSpeeches, speechPageUrl, type SpeechScope } from "./sources/kokkai-speeches.ts";
 import { matchVotes, type GroupMismatch } from "./match-votes.ts";
+import { defaultSessions } from "./default-sessions.ts";
 import { shardUnmatched, type UnmatchedRow } from "./unmatched.ts";
 import { billListUrl, committeeBills, fetchBills, matchBillResults, toBillDecisions, type Bill } from "./sources/sangiin-bills.ts";
 import { matchSpeeches, speechRosters } from "./match-speeches.ts";
@@ -38,7 +39,7 @@ import { readMemberIndex } from "./local-assemblies.ts";
  *   unmatched.json, unmatched-bills.json, unmatched-groups.json, group-mismatch.json, meta.json
  *   （timeline には委員会出席の attendance 行も入る。#109）
  * then runs validateDataset (docs/DATA_CONTRACT.md) and exits non-zero on any violation.
- * Usage: pnpm etl [session...]   (default: DEFAULT_SESSIONS)
+ * Usage: pnpm etl [session...]   (default: defaultSessions)
  * 回次の扱い（#103、sessions.ts）: ネットワークから取得するのは指定された回次（無ければ既定の直近 5 回次）だけ。
  * data/ に既にある他の回次（第200〜216回など、手動実行で足した分）は前回出力から引き継ぐ（採決は現行名簿で再突合）ので、
  * 部分実行で他回次の出力は消えず、日次実行が毎日全回次を取り直すこともない。
@@ -72,7 +73,8 @@ function speechTally(speeches: Speech[]): string {
   return `${matched.length} matched, ${matched.filter((s) => s.position).length} with position`;
 }
 const requested = process.argv.slice(2).map(Number).filter(Boolean);
-const plan = planSessions(requested, await readSessionsOnDisk(DATA));
+const onDisk = await readSessionsOnDisk(DATA);
+const plan = planSessions(requested.length ? requested : await defaultSessions(onDisk), onDisk);
 const targets = plan.targets;
 console.log(`sessions: ${targets.join(" ")}${plan.carried.length ? ` (carried from data/: ${plan.carried.join(" ")})` : ""}`);
 const fetchedAt = new Date().toISOString();

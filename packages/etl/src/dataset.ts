@@ -51,18 +51,6 @@ export interface Dataset extends Aggregated {
   meta: DatasetMeta;
 }
 
-/** ETL の既定回次（直近 5 回次）。日次の `etl.yml` は回次を渡さずにここへ任せる（#1643）。 */
-export const DEFAULT_SESSIONS: readonly number[] = [218, 219, 220, 221, 222];
-
-/**
- * 今回処理する回次 = 指定された回次（空なら既定） ∪ data/ に既にある回次。
- * `pnpm etl 221` のような部分実行でも、他回次の採決・票が data/ から消えないようにする（#4 レビュー指摘）。
- * 回次を減らしたいときは data/ を消してから実行する。
- */
-export function resolveSessions(requested: readonly number[], onDisk: readonly number[]): number[] {
-  return [...new Set([...(requested.length ? requested : DEFAULT_SESSIONS), ...onDisk])].sort((a, b) => a - b);
-}
-
 /** `dir/meta.json` の sessions。無ければ空（初回実行）。 */
 export async function readSessionsOnDisk(dir: string): Promise<number[]> {
   try {
@@ -76,7 +64,7 @@ export async function readSessionsOnDisk(dir: string): Promise<number[]> {
  * 前回実行の残骸が残らないよう members/ と、今回対象（meta.sessions）の回次の rollcalls/{session}/ は先に消す。
  * 対象外の回次の rollcalls/{session}/ は触らない。
  * bills/ は全部消す: 議案は「審議回次の一覧」から取り、継続審議の議案は提出回次（対象外のこともある）の下に置くので、回次単位では消せない。
- * ETL は常に「指定 ∪ data/ にある回次」を全部処理する（resolveSessions）ので、全消しでも他回次の議案は同じ実行で書き直される。
+ * ETL は常に「指定 ∪ data/ にある回次」を全部処理する（planSessions）ので、全消しでも他回次の議案は同じ実行で書き直される。
  */
 export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   // members/ は全消しするが、地方議会の ETL（local-assemblies.ts）が書いた地方議員の行と detail は残す（#157）。消す前に読んでおく
