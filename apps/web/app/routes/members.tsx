@@ -26,10 +26,9 @@ import "../styles/pages.css";
 import "./members.css";
 
 /**
- * #239: <title>・description・OGP も絞り込みを反映する。クエリはプリレンダーされないので、
- * ビルド時（クエリ無し）は「収録している議会の現職議員」、ブラウザで絞り込むと同じ meta が更新される。
- * 会派・選挙区は名簿と照合してから使う（存在しない名前を <title>・og:title に出さない）。
- * canonical は seoMeta が pathname だけから作る（クエリ違いを別ページにしない）。
+ * クエリはプリレンダーされないので、ビルド時はクエリ無しの meta になり、ブラウザで絞り込むと更新される。
+ * 会派・選挙区は名簿と照合してから使う（存在しない名前を <title> に出さない）。
+ * canonical は pathname だけから作る（クエリ違いを別ページにしない）。
  */
 export function meta({ location }: MetaArgs) {
   const scope = membersScopeFromQuery(new URLSearchParams(location.search), bundled.assemblies ?? DIET_ASSEMBLIES, bundledMembers);
@@ -38,36 +37,29 @@ export function meta({ location }: MetaArgs) {
 
 const collator = new Intl.Collator("ja");
 
-/** 値の重複を除き、五十音順（日本語 collation）に並べる */
 function distinctSorted(values: string[]): string[] {
   return [...new Set(values)].filter(Boolean).sort(collator.compare);
 }
 
 /**
- * #239: クエリ付きで直接開いた（＝ブックマーク・共有リンク・リロード）とき、プリレンダーの HTML が持つ
- * クエリ無しの description・og:* が head に残り、React が足した正しいものと二重になる（title は二重にならない）。
- * 同じ name/property が複数あるとき最後の1つ（＝React が今書いたもの）だけを残す。
+ * クエリ付きで直接開くと、プリレンダーの HTML が持つクエリ無しの description・og:* が head に残り、
+ * React が足したものと二重になる（title は二重にならない）。同じ name/property の最後の 1 つだけを残す。
+ * key は meta() の出力が変わったかの目印。
  */
-function useSingleHeadMeta(deps: unknown[]) {
-  // deps は「meta() の出力が変わったか」の目印。変わるたびに head を掃除する。
+function useSingleHeadMeta(key: string) {
   useEffect(() => {
     for (const el of staleHeadTags([...document.head.querySelectorAll("meta")], metaIdentity)) el.remove();
-  }, deps);
+  }, [key]);
 }
 
+const count = (n: number) => n.toLocaleString("ja-JP");
+
 /**
- * index.json はビルド時にバンドルされ、以降はブラウザ内だけで絞り込む（追加フェッチなし）。
- * データ取得前（0名）でも落ちない。
- */
-/**
- * Issue 441: 名簿の全件（`members/index.json`）は `Dataset` から出して **lib/members.ts** に分けた
- * （数えるだけの `/`・`/assemblies`・`/coverage` まで gzip 40KB を読んでいたため）。
- * **この画面は従来どおり全件を読む**——一覧に `name`・`kana`・`group`・`district`・`termEnd` を全部出すので。
+ * 名簿の全件は lib/members.ts に分けてある（数えるだけのページに gzip 40KB を読ませないため）。
+ * この画面は一覧に氏名・かな・会派・選挙区・任期を全部出すので全件を読む。
+ * 絞り込みは URL のクエリに持ち（戻る／進む・共有が効く）、バンドル済みの名簿に対してブラウザ内で行う。
  */
 export default function Members({ data = bundled, members = bundledMembers }: { data?: Dataset; members?: readonly MemberSummary[] }) {
-  // #112 / #158 / #239: 議会・会派・選挙区・元職の有無は URL のクエリに持つ（?assembly=&group=&district=&former=1）。
-  // ブックマーク・共有・戻る／進むが効き、見出しと表示内容が必ず一致する。絞り込み自体はここまでにバンドル
-  // 済みの index.json に対して行うので、URL が変わってもサーバーへの往復は増えない（fetch も loader も無い）。
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const searchId = useId();
@@ -77,41 +69,34 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const assemblyFieldId = useId();
   const districtId = useId();
 
-  // assemblies/index.json が無い（#156 より前の）データは国会の2議会として扱う。
+  // assemblies/index.json が無い古いデータは国会の 2 議会として扱う。
   const assemblies: readonly Assembly[] = data.assemblies ?? DIET_ASSEMBLIES;
   const assemblyName = useMemo(() => new Map<string, string>(assemblies.map((a) => [a.id, a.name])), [assemblies]);
 
-  // #120: プリレンダーの HTML は「すべて」が選ばれたままで、hydration はクエリ由来の値を最初から持っていても
-  // DOM の selected を直さない（再描画が起きない）。だから描画にはこの state を使い、マウント後・クエリ変更後
-  // （戻る／進むを含む）に URL から同期して再描画させる。
+  // hydration はクエリ由来の値を最初から持っていても、プリレンダーの DOM の selected（「すべて」）を直さない。
+  // だから描画には state を使い、マウント後・クエリ変更後に URL から同期して再描画させる。
   const queried = useMemo(() => membersScopeFromQuery(params, assemblies, members), [params, assemblies, members]);
   const [scope, setScope] = useState<MembersScope>({ assemblyId: "", assemblyName: undefined, group: "", district: "", includeFormer: false });
   useEffect(() => setScope(queried), [queried]);
   const { assemblyId, group, district, includeFormer } = scope;
 
-  /** 絞り込みを state と URL の両方に書く。履歴に積むのでブラウザの戻る／進むで前の絞り込みに戻る。 */
+  // 履歴に積むので、戻る／進むで前の絞り込みに戻る。
   function applyScope(next: Pick<MembersScope, "assemblyId" | "group" | "district" | "includeFormer">) {
     setScope({ ...next, assemblyName: assemblyName.get(next.assemblyId) });
     setParams(membersQueryString(next));
   }
 
-  // 議会を切り替えると会派・選挙区の選択肢が変わる（参院の会派や選挙区はほぼ衆院に存在しない）ので、
-  // 旧い選択を残すと select は「すべて」に見えるのに 0 名になる。議会の変更時はまとめてリセットする。
+  // 議会を替えると会派・選挙区の選択肢も替わる。旧い選択を残すと select は「すべて」に見えるのに 0 名になる。
   function changeAssembly(next: AssemblyId | "") {
     applyScope({ ...scope, assemblyId: next, group: "", district: "" });
   }
 
-  function clearDistrict() {
-    applyScope({ ...scope, district: "" });
-  }
-
-  // 元職を外すと、元職しかいない会派・選挙区は選択肢から消える。選んだままだと select は「すべて」に見えるのに
-  // 0 名になるので、議会を切り替えたときと同じ理由でその絞り込みは落とす。
+  // 元職を外すと元職しかいない会派・選挙区が選択肢から消えるので、同じ理由で落とす。
   function changeIncludeFormer(next: boolean) {
     applyScope(next ? { ...scope, includeFormer: true } : { ...scope, includeFormer: false, group: "", district: "" });
   }
 
-  // 既定はすべての議会・現職（最新回次の名簿に載っている人）のみ。元職は事実として残っているので、トグルで同じ一覧に出す。
+  // 既定は現職（最新回次の名簿に載っている人）だけ。元職も事実なのでトグルで同じ一覧に出す。current が無い古いデータは現職扱い。
   const all = useMemo(
     () => members.filter((m) => (!assemblyId || memberAssemblyId(m) === assemblyId) && (includeFormer || m.current !== false)),
     [members, assemblyId, includeFormer],
@@ -120,19 +105,17 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const districts = useMemo(() => distinctSorted(all.map((m) => m.district)), [all]);
   const hits = useMemo(() => filterMembers(all, { query, group, district }), [all, query, group, district]);
   const allSections = useMemo(() => groupByKanaRow(hits), [hits]);
-  // 絞り込んでいる間は折りたたまない（#340）。絞った結果が 200 名を超えることは稀で、
-  // 絞った上でさらに「さらに表示」を押させるのは煩わしい。全件を眺めるときだけ効かせる。
+  // 絞り込んでいる間は折りたたまない。絞った結果が 200 名を超えるのは稀で、さらに「さらに表示」を押させない。
   const filtering = query !== "" || group !== "" || district !== "";
   const [expanded, setExpanded] = useState(false);
   const fold = useMemo(
     () => (filtering || expanded ? { groups: allSections, hidden: 0 } : foldKanaGroups(allSections, MEMBERS_FOLD)),
     [allSections, filtering, expanded],
   );
-  const sections = fold.groups;
-  // 見出し・説明は「いま表示している一覧」そのもの。件数（hits.length）と同じ絞り込みから作る。
+  // 見出しは件数と同じ絞り込みから作る。
   const heading = membersHeading(scope);
   const description = membersDescription(scope);
-  useSingleHeadMeta([description]);
+  useSingleHeadMeta(description);
 
   return (
     <>
@@ -201,7 +184,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                 <p className="members-chips" aria-label="絞り込み中">
                   <span className="members-chip">
                     <span>選挙区：{district}</span>
-                    <button type="button" className="members-chip__clear" aria-label="選挙区の絞り込みを解除" onClick={clearDistrict}>
+                    <button type="button" className="members-chip__clear" aria-label="選挙区の絞り込みを解除" onClick={() => applyScope({ ...scope, district: "" })}>
                       ×
                     </button>
                   </span>
@@ -212,27 +195,24 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                 <span>元職も含める</span>
               </label>
               {/*
-                絞り込みを変えると <h1> とリード文が書き換わるが、見出しの差し替えは支援技術に通知されない。
-                件数だけでは「いま何の一覧を見ているか」が変わったことが伝わらないので、見出しと件数を
-                ひとつの文にして読み上げる。画面には出さない（見えている h1・件数と重複するため）。
+                見出しの差し替えは支援技術に通知されないので、見出しと件数を 1 文にして読み上げる（画面には出さない）。
+                折りたたみ中は表示中の人数も読む。該当数だけだと、直列に読む利用者は全員を辿れると思って読み進める。
               */}
-              {/* 折りたたみ中は「該当◯名／表示◯名」を読み上げる。実 DOM に無い人数だけを伝えると、
-                  直列に読む利用者は該当分を最後まで辿れると思って読み進めることになる（#340） */}
               <p className="members-status" role="status">
-                {heading}　{hits.length.toLocaleString("ja-JP")} 名
-                {fold.hidden > 0 && `（うち ${(hits.length - fold.hidden).toLocaleString("ja-JP")} 名を表示中）`}
+                {heading}　{count(hits.length)} 名
+                {fold.hidden > 0 && `（うち ${count(hits.length - fold.hidden)} 名を表示中）`}
               </p>
               <p className="members-count" aria-hidden="true">
-                <span className="num">{hits.length.toLocaleString("ja-JP")} 名</span>
-                {hits.length !== all.length && <span className="members-count__of">／ {all.length.toLocaleString("ja-JP")} 名</span>}
+                <span className="num">{count(hits.length)} 名</span>
+                {hits.length !== all.length && <span className="members-count__of">／ {count(all.length)} 名</span>}
               </p>
             </section>
 
             <section className="section" aria-label="議員一覧" id={listId}>
-              {sections.length === 0 ? (
+              {fold.groups.length === 0 ? (
                 <p className="note">該当する議員はいません。</p>
               ) : (
-                sections.map((s) => (
+                fold.groups.map((s) => (
                   <div key={s.row} className="members-row-group">
                     <h2 className="members-row-heading" id={`row-${s.row}`}>
                       {s.row}
@@ -264,7 +244,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   );
 }
 
-/** すべての議会を表示しているとき（assemblyName あり）は各行に議会名を添える。名称は assemblies/index.json の原文。 */
+/** assemblyName を渡す（すべての議会を表示している）ときだけ、各行に議会名（assemblies/index.json の原文）を添える。 */
 function MemberRow({ member, assemblyName }: { member: MemberSummary; assemblyName?: ReadonlyMap<string, string> }) {
   const term = formatTermEnd(member.termEnd);
   const assembly = assemblyName?.get(memberAssemblyId(member));
