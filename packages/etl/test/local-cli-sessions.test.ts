@@ -81,7 +81,7 @@ async function sessionsPassedTo(target: string, extra: string[] = []): Promise<n
 test("#901 `--sessions` を渡さないとき、CLI は議会ごとの既定を使う（11 議会すべて。2 のままの議会は 1 つも無い）", async () => {
   // **これが M9 を殺す検査**——**CLI の中の `defaultSessionsFor(target)` を `2` に書き換えると落ちる**
   const expected: Readonly<Record<string, number>> = {
-    mie: 4, tokushima: 6, nara: 4, kochi: 16, shimane: 12, miyagi: 11, tottori: 11,
+    mie: 4, tokushima: 6, nara: 14, kochi: 16, shimane: 12, miyagi: 11, tottori: 11,
     saga: 13, aomori: 14, shiga: 19, akita: 29,
   };
   // **母数**（#757）——**`LOCAL_SOURCES` の 11 議会を 1 つ残らず見ている**

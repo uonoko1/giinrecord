@@ -24,7 +24,7 @@ export const MEASURED = {
   "pref-05": { through: "2026-07-03", rosterAsOf: "2026-07-24", members: 41, unmatched: ["沼 谷 純", "鈴 木 健 太"] },
   "pref-24": { through: "2026-06-30", rosterAsOf: "2025-11-18", members: 47, unmatched: ["三谷 哲央", "下野 幸助", "下野 幸助 ※１", "小島 智子", "平畑 武", "稲森 稔尚"] },
   "pref-25": { through: "2026-08-10", rosterAsOf: "2026-09-23", members: 42, unmatched: ["□ 正 \u{F9DC}", "九 里 学", "大 野 和 三 郎", "大野和三郎", "岩 佐 弘 明", "河 井 昭 成", "白 井 幸 則", "角 田 航 也", "重 田 剛"] },
-  "pref-29": { through: "2026-07-02", rosterAsOf: "2026-04-24", members: 40, unmatched: [] },
+  "pref-29": { from: "2025-10-09", through: "2026-07-02", rosterAsOf: "2026-04-24", members: 40, unmatched: [] },
   "pref-31": { through: "2026-06-29", rosterAsOf: "2023-04-30", members: 35, unmatched: ["内田隆議員", "藤縄議員"] },
   "pref-32": { from: "2025-07-02", through: "2026-07-02", rosterAsOf: "2023-05-17", members: 35, unmatched: [] },
   "pref-36": { from: "2025-11-28", through: "2026-09-11", rosterAsOf: "2026-09-20", members: 36, unmatched: ["北島 一人", "古川 広志"] },
