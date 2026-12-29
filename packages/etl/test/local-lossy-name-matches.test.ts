@@ -174,7 +174,7 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
   const found: Record<string, string[]> = {};
   const everywhere: string[] = [];
   let votes = 0;
-  assert.equal(LOCAL_PREFS.length, 15, "15 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
+  assert.equal(LOCAL_PREFS.length, 16, "16 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
   for (const p of LOCAL_PREFS) {
     const rollCalls = measuredRollCalls(p);
     for (const rc of rollCalls) votes += rc.votes.length;
@@ -193,8 +193,8 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
   // **#901 で滋賀を 2 → 19 会期にして 159,590 → 165,872**（**+6,282 セル増えても、寄った件数は奈良の 2 件のまま**）。
   // **青森で字が落ちたまま寄る `引 ユキ子`（#749 の機序 ②）は第300・301回にあり、
   // `--sessions 14` はその手前（2023-05臨時 まで）で止まるので、この範囲には 1 件も入らない。**
-  // 山梨（#782）の 20,796 セルと沖縄（#774）の 33,599 セルと大分（#780）の 22,795 セルと熊本（#781）の 51,741 セルで 327,152。大分は令和6年第3回までの PDF で `𠮷` が落ちる
-  assert.equal(votes, 327152, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
+  // 山梨（#782）の 20,796 セルと沖縄（#774）の 33,599 セルと大分（#780）の 22,795 セルと熊本（#781）の 51,741 セルと群馬（#769）の 33,990 セルで 361,142。大分は令和6年第3回までの PDF で `𠮷` が落ちる
+  assert.equal(votes, 361142, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
   // **徳島を広げても 1 件も増えない**——**徳島の名寄せは空白を除いた完全一致だけで、
   // 寄らなかった 2 人（北島 一人・古川 広志）は `memberId` 空のまま残る**（**字を落として寄せていない**。#569）。
   // **奈良を 2 → 4 会期にすると `西川` が 125 → 180 に増える**（**同じ欠落が続く本が増えただけ**——
@@ -220,7 +220,7 @@ test("#778 公表した meta.json は、公表した票から計算し直した�
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".json") && e.name !== "index.json" ? [join(dir, e.name)] : []))).flat();
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true })).filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
-  assert.equal(prefs.length, 15, "15 県ぶんを見ていること");
+  assert.equal(prefs.length, 16, "16 県ぶんを見ていること");
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
     for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));
