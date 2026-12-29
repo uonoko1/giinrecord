@@ -547,9 +547,12 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <Count n={counts.speech} label="発言" />
         </dl>
       )}
-      <p className="member-profile">
-        <ExternalLink href={detail.sourceUrl}>議員プロフィール（公式）</ExternalLink>
-      </p>
+      {/* 衆院の元職の sourceUrl は、もう本人が載っていない「現在」の一覧を指す（#1045） */}
+      {!(detail.house === "shugiin" && detail.current === false) && (
+        <p className="member-profile">
+          <ExternalLink href={detail.sourceUrl}>議員プロフィール（公式）</ExternalLink>
+        </p>
+      )}
       <CompareAdd memberId={detail.id} />
     </header>
   );

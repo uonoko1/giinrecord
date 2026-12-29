@@ -50,6 +50,7 @@ describe("衆院の元職（#1045）", () => {
     expect(note).toHaveTextContent("最後に載っていたのは、2026.02.18 現在の一覧です");
     expect(note).toHaveTextContent("一覧から外れた理由と日は、一覧に書かれていないので出していません。");
     expect(within(note).queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /議員プロフィール/ })).not.toBeInTheDocument();
   });
   it("一次資料で確かめた人には、理由と日を出典つきで出す", () => {
     show({ ...former, departure: { date: "2026-09-17", reasonText: "逝去", sourceName: "会議録", sourceUrl: "https://kokkai.ndl.go.jp/txt/122205254X00520261027/2" } });
@@ -62,6 +63,7 @@ describe("衆院の元職（#1045）", () => {
     show({ ...detail, current: true });
     expect(screen.queryByTestId("member-former")).not.toBeInTheDocument();
     expect(screen.queryByText(/元職/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /議員プロフィール/ })).toBeInTheDocument();
   });
 });
 
