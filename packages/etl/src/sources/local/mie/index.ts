@@ -1,17 +1,18 @@
+/**
+ * 三重県議会 ETL の取得部（#203）。名簿（５０音順 → 選挙区 index → 選挙区ページ）→ 議案審議結果一覧（1 ページに全会期）
+ * → 直近 N 会期の月別の賛否 PDF。三重は通年議会で、1 会期はふつう 1 年。
+ */
 import type { LocalAssemblyMeta, LocalRollCall, LocalUnmatchedName } from "@seiji-kiroku/shared";
 import { PoliteFetcher } from "../polite-fetch.ts";
 import { SessionTally } from "../session-tally.ts";
-import { MIE_HOST, MIE_ROSTER_INDEX_URL } from "./site.ts";
+import { MIE_HOST } from "./site.ts";
 import { buildRoster, DISTRICT_INDEX_URL, GOJUON_URL, parseDistrictIndex, parseDistrictPage, parseGojuon, type Roster } from "./roster.ts";
 import { parseSessionIndex, SESSION_INDEX_URL } from "./sessions.ts";
 import { parseVotePdf } from "./votes-pdf.ts";
 import { toLocalRollCalls } from "./rollcalls.ts";
 
-/**
- * 三重県議会 ETL の取得部（Issue #203）。名簿（５０音順 → 選挙区 index → 15 選挙区ページ）→ 議案審議結果一覧（1 ページに全会期）
- * → 直近 N 会期（通年議会。年 1 会期が基本）の月別の賛否 PDF。
- * 取得先は県の公式ホストだけ（PoliteFetcher。UA 明記・1 秒以上間隔・robots.txt 遵守）。PDF はキャッシュ、HTML は毎回取得。
- */
+export { MIE_ROSTER_INDEX_URL } from "./site.ts";
+
 export interface Fetcher {
   text(url: string): Promise<string>;
   bytes(url: string): Promise<Buffer>;
@@ -23,13 +24,15 @@ export interface MieRun {
   unmatched: LocalUnmatchedName[];
   sessions: LocalAssemblyMeta["sessions"];
   sources: LocalAssemblyMeta["sources"];
-  /** 会期ごとの PDF 解析の要約（ログ用） */
+  /** ログ用 */
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; pdfUrls: string[] }[];
 }
 
 export async function runMie(opts: { sessions: number; fetchedAt: string; fetcher?: Fetcher; log?: (line: string) => void }): Promise<MieRun> {
   const log = opts.log ?? (() => {});
   const f: Fetcher = opts.fetcher ?? new PoliteFetcher(MIE_HOST);
+  const source = (name: string, url: string) => ({ name, url, fetchedAt: opts.fetchedAt });
+
   const gojuon = parseGojuon(await f.text(GOJUON_URL));
   const links = parseDistrictIndex(await f.text(DISTRICT_INDEX_URL), DISTRICT_INDEX_URL);
   const pages = [];
@@ -46,11 +49,11 @@ export async function runMie(opts: { sessions: number; fetchedAt: string; fetche
 
   const rollCalls: LocalRollCall[] = [];
   const unmatched = new Map<string, LocalUnmatchedName>();
-  const sessions: LocalAssemblyMeta["sessions"] = [];
+  const sessions: MieRun["sessions"] = [];
   const summary: MieRun["summary"] = [];
-  const pdfSources: LocalAssemblyMeta["sources"] = [];
+  const pdfSources: MieRun["sources"] = [];
   for (const s of targets) {
-    let rows = 0;
+    const firstRow = rollCalls.length;
     let unknownCells = 0;
     let members = 0;
     for (const link of s.pdfs) {
@@ -65,24 +68,22 @@ export async function runMie(opts: { sessions: number; fetchedAt: string; fetche
         cur.rollCallIds.push(...u.rollCallIds);
         unmatched.set(key, cur);
       }
-      rows += converted.rollCalls.length;
       unknownCells += pdf.unknownCells;
       members = pdf.members.length;
-      pdfSources.push({ name: `三重県議会 議員別の賛否等の状況（${s.sessionLabel}、${link.label}分）`, url: link.url, fetchedAt: opts.fetchedAt });
+      pdfSources.push(source(`三重県議会 議員別の賛否等の状況（${s.sessionLabel}、${link.label}分）`, link.url));
       log(`  ${s.sessionLabel} ${link.label}: ${converted.rollCalls.length} rows × ${pdf.members.length} members (${pdf.pages} pages), unknown cells ${pdf.unknownCells}, unmatched names ${converted.unmatched.length} (${link.url})`);
     }
+    const rows = rollCalls.length - firstRow;
     const pdfUrls = s.pdfs.map((p) => p.url);
     sessions.push({ sessionId: s.sessionId, sessionLabel: s.sessionLabel, sourceUrl: SESSION_INDEX_URL, pdfUrl: pdfUrls[0], pdfUrls, rollcalls: rows, unknownCells });
     summary.push({ sessionId: s.sessionId, sessionLabel: s.sessionLabel, members, rows, unknownCells, pdfUrls });
   }
-  const sources: LocalAssemblyMeta["sources"] = [
-    { name: "三重県議会 議員名簿（選挙区別５０音順）", url: GOJUON_URL, fetchedAt: opts.fetchedAt },
-    { name: "三重県議会 選挙区別名簿", url: DISTRICT_INDEX_URL, fetchedAt: opts.fetchedAt },
-    ...links.map((l) => ({ name: `三重県議会 議員の紹介（${l.district}選挙区）`, url: l.url, fetchedAt: opts.fetchedAt })),
-    { name: "三重県議会 議案審議結果一覧", url: SESSION_INDEX_URL, fetchedAt: opts.fetchedAt },
+  const sources: MieRun["sources"] = [
+    source("三重県議会 議員名簿（選挙区別５０音順）", GOJUON_URL),
+    source("三重県議会 選挙区別名簿", DISTRICT_INDEX_URL),
+    ...links.map((l) => source(`三重県議会 議員の紹介（${l.district}選挙区）`, l.url)),
+    source("三重県議会 議案審議結果一覧", SESSION_INDEX_URL),
     ...pdfSources,
   ];
   return { roster, rollCalls, unmatched: [...unmatched.values()], sessions, sources, summary };
 }
-
-export { MIE_ROSTER_INDEX_URL };
