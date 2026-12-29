@@ -62,4 +62,11 @@ describe("buildPrerenderPaths — react-router.config.ts が実際に prerender 
     // 中身は prerenderPaths と同じ（末尾に 1 件足すだけ）
     expect(paths.slice(0, -1)).toEqual(await prerenderPaths(fixtures));
   });
+
+  it("id が変わった採決は前の URL も prerender するが、sitemap の列挙（prerenderPaths）には入れない（#1024）", async () => {
+    const data = fileURLToPath(new URL("../../../../data", import.meta.url));
+    const former = "/assemblies/pref-02/rollcalls/pref-02-2025-09-20251006-員派";
+    expect(await buildPrerenderPaths(data)).toContain(former);
+    expect(await prerenderPaths(data)).not.toContain(former);
+  });
 });

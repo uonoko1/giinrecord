@@ -1,4 +1,5 @@
 import { bandIndex, cluster, EDGE, EPS, joinVertical, within, type HLine, type Item, type PageGeometry, type VLine } from "../pdf-table.ts";
+import { joinText } from "../cell-text.ts";
 import { isoDate, warekiYear } from "./site.ts";
 import { legendKey } from "../glyph-variants.ts";
 import { readGlyphPages } from "../kochi/glyphs.ts";
@@ -303,7 +304,7 @@ function buildGrid(tb: Table, label: string): Grid {
 }
 
 function cellText(items: Item[], x0: number, x1: number, y0: number, y1: number): string {
-  return items.filter((i) => within(i.cx, x0, x1) && within(i.cy, y0, y1)).sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("").replace(/[\s　]+/g, "");
+  return joinText(items.filter((i) => within(i.cx, x0, x1) && within(i.cy, y0, y1)));
 }
 
 function readMembers(page: PageGeometry, grid: Grid, label: string): VotePdfMember[] {

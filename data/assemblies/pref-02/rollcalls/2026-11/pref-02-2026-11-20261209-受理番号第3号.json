@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "採択",
  "counts": {
   "no": 0,
   "voting": 44,
@@ -18,7 +19,8 @@
  "sessionId": "2026-11",
  "sessionLabel": "令和8年11月第328回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/328_giketukekka1.pdf",
- "title": "委員長報告青森県私学助成に関する請願書採択",
+ "title": "青森県私学助成に関する請願書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

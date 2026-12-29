@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 4,
   "voting": 47,
@@ -18,7 +19,8 @@
  "sessionId": "2023-11",
  "sessionLabel": "令和5年11月第316回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/316teirei_sanpi.pdf",
- "title": "日本政府に核兵器禁止条約の調印・批准不採択を求める意見書採択の陳情",
+ "title": "日本政府に核兵器禁止条約の調印・批准を求める意見書採択の陳情",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

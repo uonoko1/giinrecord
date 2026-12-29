@@ -20,7 +20,7 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<LocalRollC
   return { rollCall, assembly: findAssembly(assemblies ?? [], assemblyId), meta };
 }
 
-export function meta({ data, location }: MetaArgs<typeof loader>) {
+export function meta({ data }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
   const { rollCall, assembly } = data;
   const name = assembly?.name ?? rollCall.assemblyId;
@@ -29,7 +29,8 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
   return seoMeta({
     title: rollCall.title,
     description: `${formatDate(rollCall.date)} ${name}本会議の表決（${fields.join("・")}）。各議員の表決を、表決結果の原文と凡例のまま、出典付きで並べます。`,
-    pathname: location.pathname,
+    // 前の URL（#1024）で開いたページも、正規の URL はいまの id にする
+    pathname: `/assemblies/${rollCall.assemblyId}/rollcalls/${encodeURIComponent(rollCall.id)}`,
     type: "article",
   });
 }
@@ -109,6 +110,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
  *
  * 母数を取り違えないこと（#1025 / #1026 で一度取り違えた）。`number` が空で `・・` が出ていたページは 174
  * （pref-02: 2 / pref-04: 4 / pref-05: 2 / pref-25: 163 / pref-31: 3）。`resultAbsent` を持つ採決は 3 件、すべて滋賀。
+ * いまは 172（#1024 で青森の 2 件に番号が入った）。秋田の 2 件も読み違いで、検査はこれを除いた 170 を数える。
  * `・・` は `number` が空なら `resultAbsent` と無関係に出るので、2 つは別の母数。
  * この数は `packages/etl/test/published-data-validate.test.ts` の `CORPUS` が議会ごとに固定している。直すときは向こうも直す。
  */

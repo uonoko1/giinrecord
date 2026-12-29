@@ -9,6 +9,7 @@ import type { Assembly, LocalRollCall, LocalRollCallSummary } from "@seiji-kirok
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
+import { MOVED_ROLL_CALLS } from "./moved-roll-calls";
 import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary } from "./data-contract";
 
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
@@ -161,13 +162,14 @@ export async function readLocalRollCallSummaries(dataDir: string, assemblyId: st
 /**
  * One local roll call (#791). The session directory comes from `rollcalls/index.json`, never from
  * splitting the id: some session ids contain `-` (Saga `2026-06-teirei-list06680`). An id missing
- * from the index is null.
+ * from the index is null, unless it is the former id of a listed one (#1024).
  */
 export async function readLocalRollCall(dataDir: string, assemblyId: string, id: string): Promise<LocalRollCall | null> {
   if (!SAFE_ID.test(assemblyId) || !isSafeFileName(id)) return null;
-  const summary = (await readLocalRollCallSummaries(dataDir, assemblyId))?.find((r) => r.id === id);
+  const index = await readLocalRollCallSummaries(dataDir, assemblyId);
+  const summary = index?.find((r) => r.id === id) ?? index?.find((r) => r.id === MOVED_ROLL_CALLS[id]);
   if (!summary || !isSafeFileName(summary.sessionId)) return null;
-  return readJson<LocalRollCall>(path.join(dataDir, "assemblies", assemblyId, "rollcalls", summary.sessionId, `${id}.json`));
+  return readJson<LocalRollCall>(path.join(dataDir, "assemblies", assemblyId, "rollcalls", summary.sessionId, `${summary.id}.json`));
 }
 
 /**
@@ -194,6 +196,15 @@ export async function localRollCallPaths(dataDir: string): Promise<string[]> {
     for (const r of index) paths.push(`/assemblies/${a.id}/rollcalls/${r.id}`);
   }
   return paths;
+}
+
+/** The former URLs of local roll calls whose id changed (#1024). Prerendered, but not in the sitemap. */
+export async function movedRollCallPaths(dataDir: string): Promise<string[]> {
+  const current = new Set(await localRollCallPaths(dataDir));
+  return Object.entries(MOVED_ROLL_CALLS).flatMap(([from, to]) => {
+    const list = `/assemblies/${from.split("-", 2).join("-")}/rollcalls`;
+    return current.has(`${list}/${to}`) ? [`${list}/${from}`] : [];
+  });
 }
 
 /**

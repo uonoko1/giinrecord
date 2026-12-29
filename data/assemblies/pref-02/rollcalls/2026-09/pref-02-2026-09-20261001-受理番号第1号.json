@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 2,
   "voting": 45,
@@ -18,7 +19,8 @@
  "sessionId": "2026-09",
  "sessionLabel": "令和8年9月第327回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/327_giketukekka.pdf",
- "title": "青森県における副業・兼業推進条例または基本方針の制定についての提案に関す不採択る陳情書",
+ "title": "青森県における副業・兼業推進条例または基本方針の制定についての提案に関する陳情書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

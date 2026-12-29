@@ -1,4 +1,5 @@
 import { bandIndex, cluster, joinVertical, readPages, type Item, type PageGeometry } from "../pdf-table.ts";
+import { textLines } from "../cell-text.ts";
 
 /**
  * 佐賀県議会「議案採決結果一覧表」PDF の表復元（#768）。1 会期に 1 本。
@@ -208,7 +209,7 @@ export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
  */
 export function parseHeading(pages: readonly PageGeometry[]): { headingText: string; year: number; month: number; kind: string } {
   for (const page of pages) {
-    const items = [...page.items].sort((a, b) => b.cy - a.cy || a.cx - b.cx);
+    const items = textLines(page.items).flat();
     for (let i = 0; i + 1 < items.length; i++) {
       const a = squash(items[i].str);
       const b = squash(items[i + 1].str);

@@ -1,4 +1,5 @@
 import { cluster, joinVertical, readPages, type Item, type PageGeometry } from "../pdf-table.ts";
+import { joinText, textLines } from "../cell-text.ts";
 
 /**
  * 島根県議会「議員別採決結果一覧」PDF の表復元（#221、会期ごとの差分は #232）。
@@ -202,8 +203,6 @@ function kindOf(section: string | undefined, numberHeader: string, number: strin
   return kind;
 }
 
-/** 同じ行の文字列とみなす y の差（#866）。行送りは実測 10.6〜11.4pt。 */
-const SAME_LINE = 2;
 /** 件名のずれの上限。正しい側の最大 12.36pt と壊れた側の最小 17.88pt の間（#896）。 */
 const MAX_TITLE_OFFSET = 15;
 /** 付託委員会のずれの上限。正しい側の最大 0.30pt と壊れた側の最小 4.44pt の間（#896）。 */
@@ -212,19 +211,6 @@ const MAX_REFERRED_OFFSET = 2;
 const CELL_GAP = 13;
 
 const inX = (it: Item, [lo, hi]: readonly [number, number]): boolean => it.x >= lo && it.x < hi;
-
-const joinText = (items: Item[]): string => [...items].sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("").replace(/\s+/g, "");
-
-/** 上から下・左から右に並べ、y の差が SAME_LINE 未満の文字を 1 行にまとめる。 */
-function groupLines(items: Item[]): Item[][] {
-  const lines: Item[][] = [];
-  for (const it of [...items].sort((a, b) => b.y - a.y || a.x - b.x)) {
-    const last = lines.at(-1);
-    if (last && Math.abs(last[0].y - it.y) < SAME_LINE) last.push(it);
-    else lines.push([it]);
-  }
-  return lines;
-}
 
 /**
  * 文字を囲む上下の罫線。縦書きのラベルは結合セルなので、罫線があればどの行を覆うかがそのまま分かる。
@@ -468,7 +454,7 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
       return map;
     };
     const numByRow = own(numItems);
-    const titleByRow = splitTitleCells(groupLines(titleItems), anchors) ?? own(titleItems);
+    const titleByRow = splitTitleCells(textLines(titleItems), anchors) ?? own(titleItems);
     const resultByRow = own(body.filter((i) => inX(i, band.result)));
     // 票数の欄で行を決められなかった文字があれば、どの行の数も切り詰められているかもしれない（#1055）
     let countDropped = false;
@@ -509,14 +495,14 @@ export async function parseVotePdf(bytes: Buffer, dropForTest?: DropTiedForTest)
     const yesByRow = ownCount(splitForTest(body.filter((i) => inX(i, band.yes)), "yes"));
     const noByRow = ownCount(splitForTest(body.filter((i) => inX(i, band.no)), "no"));
 
-    const refLines = groupLines(refItems);
+    const refLines = textLines(refItems);
     const refCells = splitTitleCells(refLines, anchors);
     const refByRow = new Map<number, string[]>(anchors.map((a) => [a, [] as string[]]));
     const refYs = new Map<number, number[]>(anchors.map((a) => [a, [] as number[]]));
     if (refCells) {
       for (const [a, items] of refCells) {
         refYs.set(a, items.map((i) => i.y));
-        refByRow.set(a, joinWrappedCommittees(groupLines(items).map((l) => l.map((i) => i.str.trim()).join("")).filter((t) => t !== "")));
+        refByRow.set(a, joinWrappedCommittees(textLines(items).map((l) => l.map((i) => i.str.trim()).join("")).filter((t) => t !== "")));
       }
     } else {
       for (const l of refLines) {

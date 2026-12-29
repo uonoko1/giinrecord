@@ -1,4 +1,5 @@
 import { bandIndex, cluster, EPS, EDGE, joinVertical, readPages, within, type Item, type PageGeometry } from "../pdf-table.ts";
+import { joinText } from "../cell-text.ts";
 import { legendKey } from "../glyph-variants.ts";
 
 /**
@@ -67,9 +68,6 @@ const LEGEND_HEADING = /^＜.+＞$/;
 
 /** 空白（全角を含む）を除く */
 const squash = (s: string): string => s.replace(/\s+/g, "");
-
-/** 上の行から、同じ行の中は左から読む */
-const readingOrder = (items: Item[]): string => items.sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join("");
 
 export async function parseVotePdf(bytes: Buffer): Promise<VotePdf> {
   const pages = await readPages(bytes);
@@ -226,7 +224,7 @@ function readMembers(page: PageGeometry, grid: Grid, legend: VotePdfLegend, page
     const x0 = grid.groupCols[g];
     const x1 = grid.groupCols[g + 1];
     const chars = page.items.filter((i) => within(i.cx, x0, x1) && within(i.cy, grid.groupBottom, grid.top));
-    const text = squash(readingOrder(chars)).normalize("NFKC");
+    const text = joinText(chars).normalize("NFKC");
     if (text === "") throw new Error(`${label}: group heading at [${x0.toFixed(1)},${x1.toFixed(1)}] has no text`);
     // 凡例の＜会派名＞は略称と正式名称が同じ会派を書かない本がある（第394〜397回の `無所属`。第388・389回は
     // `無所属：無所属` と書いている）。凡例に無ければ見出しの原文をそのまま会派名にする（文字を足さない。#901 / #569）。
@@ -250,7 +248,7 @@ function readMembers(page: PageGeometry, grid: Grid, legend: VotePdfLegend, page
 /** 左 10 列の見出しが期待どおりか（レイアウト変化の検出） */
 function checkLeftHeaders(page: PageGeometry, grid: Grid, pageNo: number): void {
   for (const [c, expected] of LEFT_HEADERS.entries()) {
-    const text = readingOrder(page.items.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]) && within(i.cy, grid.bodyTop, grid.top)));
+    const text = joinText(page.items.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]) && within(i.cy, grid.bodyTop, grid.top)));
     if (!expected.test(text)) throw new Error(`page ${pageNo}: column ${c} header "${text}" does not match ${expected}`);
   }
 }
@@ -278,7 +276,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const y0 = grid.rowLines[r + 1];
     const inRow = body.filter((i) => within(i.cy, y0, y1));
     if (inRow.length === 0) continue; // 空の行（余白）
-    const cellText = (c: number) => squash(readingOrder(inRow.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1]))));
+    const cellText = (c: number) => joinText(inRow.filter((i) => within(i.cx, grid.leftCols[c], grid.leftCols[c + 1])));
     const [number, title, dateText, present, voting, yes, no, methodText, result] = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(cellText);
     const nums = [present, voting, yes, no];
     const rowLabel = `page ${pageNo} row ${r + 1} (${number} ${title})`;

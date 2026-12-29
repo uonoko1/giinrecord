@@ -1,4 +1,5 @@
 import { bandIndex, cluster, EDGE, EPS, joinVertical, readPages, within, type Item, type PageGeometry } from "../pdf-table.ts";
+import { joinText, textLines } from "../cell-text.ts";
 import { legendKey } from "../glyph-variants.ts";
 
 /**
@@ -384,10 +385,6 @@ function readMembers(page: PageGeometry, grid: Grid, page1: readonly VotePdfMemb
 
 /* ---------- rows ---------- */
 
-/** 文字を上の行から順に、行の中は左から結合（空白は除く）。 */
-const joinText = (chars: readonly Item[]): string =>
-  squash([...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join(""));
-
 /**
  * 議決結果の欄。1 つの採決に 2 つの結果が 2 段で書かれた行（議案は `可決`、請願は `不採択`）は空白で区切る。
  * 空白を潰すと、原文に無い `可決不採択` という 1 語になる。
@@ -396,12 +393,7 @@ const joinText = (chars: readonly Item[]): string =>
  * 入る余地があれば改行、無ければ折り返しと見る。
  */
 export function readResultCell(chars: readonly Item[], x0: number, x1: number): string {
-  const lines: Item[][] = [];
-  for (const it of [...chars].sort((a, b) => b.y - a.y || a.x - b.x)) {
-    const line = lines[lines.length - 1];
-    if (line && Math.abs(line[0].y - it.y) < Math.max(line[0].h, 1) / 2) line.push(it);
-    else lines.push([it]);
-  }
+  const lines = textLines(chars);
   let out = "";
   lines.forEach((line, k) => {
     if (k > 0) {
@@ -442,7 +434,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const result = resultCell !== "" ? resultCell : resultFromSymbolItems(inRow, grid);
     // 集計の 4 欄は 1 アイテムにまとまることがある（`"44 43 43"` ＋ `"0"`）。空白を潰すと数が繋がるので区切りを残す。
     const numsText = dateIdx >= 0
-      ? inRow.filter((i) => within(i.cx, lc[dateIdx + 1], lc[nLeft - 1])).sort((a, b) => b.y - a.y || a.x - b.x).map((i) => i.str).join(" ").replace(/[^\d]/g, " ").trim()
+      ? textLines(inRow.filter((i) => within(i.cx, lc[dateIdx + 1], lc[nLeft - 1]))).flat().map((i) => i.str).join(" ").replace(/[^\d]/g, " ").trim()
       : "";
     const nums = numsText === "" ? [] : numsText.split(/\s+/).map(Number);
     const counts = nums.length === 4 && nums.every((v) => Number.isInteger(v)) ? { present: nums[0], voting: nums[1], yes: nums[2], no: nums[3] } : undefined;

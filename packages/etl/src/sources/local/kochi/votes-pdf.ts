@@ -1,4 +1,5 @@
 import { bandIndex, cluster, EDGE, EPS, joinVertical, within, type Item, type PageGeometry } from "../pdf-table.ts";
+import { joinText } from "../cell-text.ts";
 import { readGlyphPages } from "./glyphs.ts";
 import { warekiYear } from "./site.ts";
 import { legendKey } from "../glyph-variants.ts";
@@ -139,11 +140,6 @@ export function checkCellsAgainstLegend(cells: readonly string[], votes: Record<
 /** 半角・全角の空白をすべて除く */
 function compact(s: string): string {
   return s.replace(/[\s　]+/g, "");
-}
-
-/** 文字を上の行から順に、行の中は左から結合（空白は除く）。 */
-function joinText(chars: readonly Item[]): string {
-  return compact([...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join(""));
 }
 
 /** 同じ y にある文字を左から繋いで 1 行にする（上の行から順）。 */

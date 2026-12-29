@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "棄却すべき",
  "counts": {
   "no": 0,
   "voting": 47,
@@ -18,7 +19,8 @@
  "sessionId": "2023-09",
  "sessionLabel": "令和5年9月第315回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/315teirei_sanpi.pdf",
- "title": "委員長報告棄却すべき審査請求の諮問の件",
+ "title": "審査請求の諮問の件",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",

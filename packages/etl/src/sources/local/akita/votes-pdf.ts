@@ -1,4 +1,5 @@
 import { joinVertical, readPages, type Item, type PageGeometry } from "../pdf-table.ts";
+import { joinText, textColumns } from "../cell-text.ts";
 import { legendKey } from "../glyph-variants.ts";
 
 /**
@@ -113,10 +114,11 @@ const HEADING = /^(令和|平成|昭和)\s*([０-９0-9]+|元)年\s*(?:第\s*([�
 /** 議決月日。隣の欄と 1 アイテムに同居する本がある（`12月22日 簡易`）ので「含む」で探す。行に 1 つだけ */
 const DATE_IN = /([０-９0-9]{1,2})月([０-９0-9]{1,2})日/;
 /**
- * 議案等番号。種別の語は本ごとに揺れるので `第N号` の形を見る。前に付く漢字は 8 文字まで拾う
- * （`知事提出認定第２号`。最短一致ではないので 6 では足りない）。当たらなければ番号は空。
+ * 議案等番号。種別の語は本ごとに揺れるので `第N号` の形を見る。前に付く漢字は長さで切らない
+ * （8 文字までにすると `委員会提出意見書案第2号` の `委` が落ちる）。請願には枝番がある（`請願第16-1号`）。
+ * 当たらなければ番号は空。
  */
-const NUMBER_CELL = /(?:議案|認定|承認|報告|請願|陳情|発議|意見書案|決議案|同意|諮問|人事案件|[一-鿿]{0,8})第[０-９0-9]{1,4}号/;
+export const NUMBER_CELL = /[一-鿿]*第[０-９0-9]{1,4}(?:[-－][０-９0-9]{1,2})?号/;
 
 /** `/Rotate 90` のページを表示どおりの向きに直す。青森と同じ 1 つの実装を使う（180 / 270 は例外） */
 export { unrotate } from "../aomori/votes-pdf.ts";
@@ -426,10 +428,6 @@ export function readMembers(page: PageGeometry, mc: MemberColumns): VotePdfMembe
   return out;
 }
 
-/** 文字を上の行から順に、行の中は左から結合（空白は除く）。 */
-const joinText = (chars: readonly Item[]): string =>
-  [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/[\s　]+/g, "");
-
 /**
  * 左の欄のアイテムを錨に配るときの距離の上限（行の高さの倍数。#829）。
  * 上限が無いとページ下端のページ番号が行に入り、`counts` が捏造されるか落ちる。実測で本物の最大は 1.884
@@ -494,8 +492,9 @@ function readLeftCells(items: readonly Item[]): { number: string; title: string;
   const dateItem = sorted[dateIdx].str;
   const dm = dateItem.match(DATE_IN)!;
   const dateText = dm[0];
-  // 番号と件名は x で分ける。件名が 2 行に折り返すと番号の行がその間に来るので、y で繋いではいけない
-  const leftItems = sorted.slice(0, dateIdx);
+  // 番号と件名は x で分ける。件名が 2 行に折り返すと番号の行がその間に来るので、y で繋いではいけない。
+  // 縦書きの「知事提出」は 4 文字の x がほぼ同じなので、縦の並びとして上から読む（#1024）
+  const leftItems = textColumns(sorted.slice(0, dateIdx)).flat();
   // 日付と同じアイテムの中で日付より前の部分（`議案第 1 号 … 12月22日` が 1 アイテムの本）
   const inDateBefore = dateItem.slice(0, dm.index!).replace(/[\s　]+/g, "");
   // 左から繋いでいき、`第N号` の形になった所で切る（`議案第` `78` `号` に割れる本、通し番号が先に来る本がある）

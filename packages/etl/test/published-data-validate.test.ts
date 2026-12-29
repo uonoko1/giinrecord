@@ -1,3 +1,4 @@
+import { AWAITING_REFETCH } from "../src/local-bill-number.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -106,11 +107,11 @@ const CORPUS = {
   // **ETL が正しく県を増やしたときにも、様式の違う県が入ればここは動く。**
   // **直すのは実装ではなくこの数**——**`data/` を作り直し、どの議会が何件動いたかをコミットメッセージに書く。**
   // **「赤いから」と検査を緩めないこと**（#943）。**議会ごとの内訳を持っているのは、
-  // 合計だけだと内訳が入れ替わっても（171 + 3 が 172 + 2 になっても 174）気づかないからである。**
-  blankNumberByAssembly: { "pref-02": 2, "pref-04": 4, "pref-05": 2, "pref-25": 163, "pref-31": 3 } as Record<string, number>,
-  blankNumber: 174, // 上の内訳の合計（2 + 4 + 2 + 163 + 3）。**`・・` が出ていたページの数**（#1011 の実測）
+  // 合計だけだと内訳が入れ替わっても（167 + 3 が 168 + 2 になっても 170）気づかないからである。**
+  blankNumberByAssembly: { "pref-04": 4, "pref-25": 163, "pref-31": 3 } as Record<string, number>,
+  blankNumber: 170, // 上の内訳の合計（4 + 163 + 3）。青森の 2 件は読み違いで、#1024 で番号が入った。秋田の 2 件も読み違いで、取り直しを待っているので数えない（`AWAITING_REFETCH`）。**`・・` が出ていたページの数**（#1011 の実測）
   // **`resultAbsent: true` の採決**。**`blankNumber` の部分集合である**——
-  // **内訳は 171（`number` 空だけ）+ 3（`number` 空 かつ `resultAbsent`）= 174。**
+  // **内訳は 167（`number` 空だけ）+ 3（`number` 空 かつ `resultAbsent`）= 170。**
   // **これが崩れると docblock の「別の母数だが部分集合」という説明が嘘になる**ので、
   // 下で `resultAbsentWithNumber` を 0 に固定して「はみ出しが無い」ことを別に測っている。
   // **`shiga-published-data.test.ts` も `absent.length === 3` を持っているが、あちらは滋賀だけを見る**——
@@ -161,7 +162,7 @@ const CORPUS = {
  * **母数を先に測る。** **これが落ちたら、下の「違反 0 件」は意味を失っている**
  * （痩せたディレクトリを見て緑になっているのかもしれない。上の docblock の青森の実測）。
  */
-test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,221 セル・1,222 名簿行がある（#1038: `number` 空 174・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
+test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,221 セル・1,222 名簿行がある（#1038: `number` 空 170・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
   // 共有の入口が、コミット済みの data/ を指していること（差し替えは SEIJI_DATA_DIR を渡したときだけ）
   assert.equal(DATA, process.env.SEIJI_DATA_DIR ?? fileURLToPath(new URL("../../../data/", import.meta.url)));
   const assemblies = JSON.parse(await readFile(join(DATA, "assemblies/index.json"), "utf-8")) as Assembly[];
@@ -188,7 +189,7 @@ test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,2
     for (const rc of measuredRollCalls(pref)) {
       files++;
       cells += rc.votes.length;
-      if (rc.number === "") blankNumberByAssembly[a.id] = (blankNumberByAssembly[a.id] ?? 0) + 1;
+      if (rc.number === "" && !AWAITING_REFETCH.has(rc.id)) blankNumberByAssembly[a.id] = (blankNumberByAssembly[a.id] ?? 0) + 1;
       if (rc.resultAbsent === true) {
         resultAbsentByAssembly[a.id] = (resultAbsentByAssembly[a.id] ?? 0) + 1;
       }

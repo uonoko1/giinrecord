@@ -1,4 +1,5 @@
 import { bandIndex, cluster, EDGE, EPS, joinVertical, readPages, within, type Item, type PageGeometry } from "../pdf-table.ts";
+import { joinText } from "../cell-text.ts";
 import { isoDate, warekiYear } from "./site.ts";
 import { legendKey } from "../glyph-variants.ts";
 
@@ -118,11 +119,6 @@ export function checkCellsAgainstLegend(cells: readonly string[], votes: Record<
     if (c === UNKNOWN_CELL) continue;
     if (legendMeaning(c, votes) === undefined) throw new Error(`${label}: cell value "${c}" is not in the legend (${Object.keys(votes).join("")})`);
   }
-}
-
-/** 文字を上の行から順に、行の中は左から結合（空白は除く）。 */
-function joinText(chars: Item[]): string {
-  return [...chars].sort((a, b) => b.y - a.y || a.x - b.x).map((c) => c.str).join("").replace(/\s+/g, "");
 }
 
 interface Heading { sessionLabel: string; year: number; month: number; decided?: MonthDay }

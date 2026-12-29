@@ -1,5 +1,6 @@
 {
  "assemblyId": "pref-02",
+ "committeeReport": "不採択",
  "counts": {
   "no": 4,
   "voting": 47,
@@ -18,7 +19,8 @@
  "sessionId": "2024-02",
  "sessionLabel": "令和6年2月第317回定例会",
  "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/gikai/files/317teirei_sanpi.pdf",
- "title": "委員長報告ゆきとどいた教育を求める請願書不採択",
+ "title": "ゆきとどいた教育を求める請願書",
+ "voteSubject": "委員長報告に対する賛否",
  "votes": [
   {
    "group": "自由民主党",
