@@ -84,31 +84,31 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
             </h2>
             <TitleSearch label="議案名・種別・番号" placeholder="例：請願" scope={`${name}の表決`} query={query} onQuery={setQuery} shown={hits.size} total={shown.length} />
             <div className="assemblies-table-wrap" hidden={hits.size === 0}>
-              <table className="assembly-sessions" aria-label="表決">
-                <thead>
-                  <tr>
-                    <th scope="col">議決日</th>
-                    <th scope="col">議案</th>
-                    <th scope="col">会期</th>
-                    <th scope="col">結果</th>
-                    <th scope="col">出典</th>
+              <table role="table" className="table-stack assembly-sessions" aria-label="表決">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">議決日</th>
+                    <th role="columnheader" scope="col">議案</th>
+                    <th role="columnheader" scope="col">会期</th>
+                    <th role="columnheader" scope="col">結果</th>
+                    <th role="columnheader" scope="col">出典</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                   {shown.map((r) => (
-                    <tr key={r.id} hidden={!hits.has(r)}>
-                      <td className="num">
+                    <tr role="row" key={r.id} hidden={!hits.has(r)}>
+                      <td role="cell" className="num">
                         <time dateTime={r.date}>{formatDate(r.date)}</time>
                       </td>
-                      <td>
+                      <td role="cell" className="table-stack__title">
                         <Link to={`/assemblies/${r.assemblyId}/rollcalls/${r.id}`}>{r.title}</Link>
                         <span className="assemblies-status-note">{[r.kind, r.number].filter(Boolean).join(" ・ ")}</span>
                       </td>
-                      <td>{r.sessionLabel}</td>
-                      <td>
+                      <td role="cell">{r.sessionLabel}</td>
+                      <td role="cell">
                         <ResultCell rollCall={r} />
                       </td>
-                      <td>
+                      <td role="cell">
                         <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">
                           表決結果（公式）
                         </a>
