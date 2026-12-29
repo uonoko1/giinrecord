@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { LocalRollCall } from "@seiji-kiroku/shared";
 import { runShimane, type Fetcher } from "../src/sources/local/shimane/index.ts";
+import { PETITION_INDEX_URL } from "../src/sources/local/shimane/petitions.ts";
 import { DISTRICT_PAGES } from "../src/sources/local/shimane/roster.ts";
 import { parseVotePdf } from "../src/sources/local/shimane/votes-pdf.ts";
 import { MEASURED, publishedMeta, publishedRollCalls, publishedUnmatched } from "./published-data.ts";
@@ -56,6 +57,7 @@ test("#1273 2024-11: 件名の途中で分かれた文字列を、件名の書�
 const origin = "https://www.pref.shimane.lg.jp";
 const archive = `${origin}/gikai/ugoki/gikai_kako/`;
 const page = (body: string): string => `<div id="page-content">${body}</div>`;
+const petitionPdf = `${PETITION_INDEX_URL}index.data/seigan.pdf`;
 const sessionPage = (dir: string, label: string): string =>
   page(`<h1>${label}の概要</h1><a href="${archive}${dir}/vote.pdf">議員別採決結果一覧</a><a href="${archive}${dir}/results.pdf">議決結果一覧</a>`);
 
@@ -66,11 +68,14 @@ function fetcher(broken?: string): Fetcher {
     [archive]: page(`<a href="${archive}r0609/">令和6年9月定例会</a><a href="${archive}r0505/">令和5年5月臨時会</a>`),
     [`${archive}r0705/`]: sessionPage("r0705", "令和7年5月臨時会"),
     [`${archive}r0609/`]: sessionPage("r0609", "令和6年9月定例会"),
+    [PETITION_INDEX_URL]: page(`<a href="${petitionPdf}">令和５年度から令和８年度の請願の議決結果</a>`),
   };
   for (const d of DISTRICT_PAGES) html[`${origin}${d.path}`] = fixture(`meibo-${d.slug}.html`).toString("utf8");
   const pdf: Record<string, string> = {
     // 日付を確かめていない会期に、委員長報告の採決がある形
     [`${archive}r0705/vote.pdf`]: "r0511_giinbetu_kekka.pdf",
+    [`${archive}r0705/results.pdf`]: "r0511_giketsukekka.pdf",
+    [petitionPdf]: "seigan_r5-r8.pdf",
     [`${archive}r0609/vote.pdf`]: "r0609_giinbetu_kekka.pdf",
     [`${archive}r0609/results.pdf`]: "r0609_giketu_kekka.pdf",
   };
@@ -87,7 +92,7 @@ test("#1273 runShimane: 読めない会期は URL・会期・理由を残して�
   const run = await runShimane({ sessions: 1, fetchedAt: "2026-12-29T00:00:00.000Z", fetcher: fetcher() });
   assert.deepEqual(run.sessions.map((s) => [s.sessionLabel, s.rollcalls]), [["令和6年9月定例会", 35]]);
   assert.deepEqual(run.unreadableSources, [
-    { url: `${archive}r0705/vote.pdf`, sessionLabel: "令和7年5月臨時会", reason: "page 4 所管事務の調査に関する常任委員長報告: 委員長報告の採決の日が分からない（会期ページの資料で確かめて CHAIR_REPORT_DATES に足す）" },
+    { url: `${archive}r0705/vote.pdf`, sessionLabel: "令和7年5月臨時会", reason: "page 4 委員長報告 所管事務の調査に関する常任委員長報告 島根原子力発電所１号機廃止措置計画の変更に係る事前了解に関する事項の調査: 議決日が分からない（県の資料で確かめて CONFIRMED_DATES に足す）" },
   ]);
 });
 
@@ -114,7 +119,7 @@ test("#1273 本番 pref-32: 足した 9 会期は 420 採決・15,116 票。最�
 });
 
 test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴代議長と一致する（空欄の 3 件を除く 417 件）", () => {
-  // 就任日は会期の初日。辞職の 4 行は、前の副議長と新しい議長が議長席に着く
+  // 辞職の日は、議長の辞職の行だけ前の副議長が議長席に着く
   const expected = (r: LocalRollCall): string =>
     /^議長辞職/.test(r.title) ? before(vices, "2024-06-10") : on(speakers, r.date);
   const wrong = added.flatMap((r) => {

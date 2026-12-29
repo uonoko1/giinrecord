@@ -133,7 +133,7 @@ test("#928 本番 data/: 16 議会の rosterAsOf と採決日の窓（9 議会�
     // **#901 で会期を 2 → 4 にした**。**`daysBefore` 30 → 197（上限 1,461 の 13%）で、#928 の検査は鳴らない**
     "pref-29": { daysAfter: 69, daysBefore: 197, votesAfter: 37, rollcalls: 180 },
     "pref-31": { daysAfter: 1156, daysBefore: -218, votesAfter: 572, rollcalls: 572 },
-    "pref-32": { daysAfter: 1142, daysBefore: -777, votesAfter: 231, rollcalls: 231 },
+    "pref-32": { daysAfter: 1142, daysBefore: -754, votesAfter: 231, rollcalls: 231 },
     // **#901 で会期を 2 → 4 にした**。**`daysBefore` 204 → 296（上限 1,461 の 20%）で、#928 の検査は鳴らない**
     "pref-36": { daysAfter: -9, daysBefore: 296, votesAfter: 0, rollcalls: 153 },
     "pref-39": { daysAfter: -20, daysBefore: 398, votesAfter: 0, rollcalls: 221 },

@@ -244,7 +244,7 @@ test("#896 綴りが違う 3 会期でも、会期ページのリンクから正
  */
 test("#896 拾った議決結果一覧は parseResultsPdf で読める（議決日がそこから来る）", async () => {
   const sep = await parseResultsPdf(fixture("r0609_giketu_kekka.pdf"));
-  assert.equal(sep.size, 33);
+  assert.equal(sep.size, 39, "議案 33 件と認定 6 件");
   assert.deepEqual(sep.get("第103号"), { date: "2024-10-09", result: "原案可決" });
   const jun = await parseResultsPdf(fixture("r0706_giketu_kekka.pdf"));
   assert.equal(jun.size, 26);
