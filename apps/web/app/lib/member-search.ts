@@ -4,6 +4,7 @@
  */
 import type { Assembly, AssemblyId } from "@seiji-kiroku/shared";
 import { DIET_ASSEMBLY_IDS, type MemberSummary } from "./data-contract";
+import { foldGlyphs } from "./glyph-fold";
 
 /** 議員の所属議会。assemblyId が無い（#156 より前の）データは国会の院から `diet-{house}` を補う。 */
 export function memberAssemblyId(m: Pick<MemberSummary, "house" | "assemblyId">): AssemblyId {
@@ -87,22 +88,79 @@ export interface MemberFilter {
 }
 
 /**
- * 照合用の正規化。NFKC（半角カナ→全角、全角英数→半角）→ カタカナ→ひらがな → 空白除去。
+ * 照合用の正規化。NFKC（半角カナ→全角、全角英数→半角）→ カタカナ→ひらがな → 空白と異体字セレクタ（幅 0）の除去。
  * 入力側と氏名・かな側の両方に同じ関数をかける。
  */
 export function normalizeForSearch(s: string): string {
-  return katakanaToHiragana(s.normalize("NFKC")).replace(/[\s　]+/g, "");
+  return katakanaToHiragana(s.normalize("NFKC")).replace(/[\s\p{Variation_Selector}]+/gu, "");
 }
 
+const searchKey = (s: string): string => foldGlyphs(normalizeForSearch(s));
+
 export function filterMembers(members: MemberSummary[], filter: MemberFilter): MemberSummary[] {
-  const q = normalizeForSearch(filter.query ?? "");
+  const q = searchKey(filter.query ?? "");
   return members.filter(
     (m) =>
       inAssembly(m, filter.assemblyId) &&
       (!filter.group || m.group === filter.group) &&
       (!filter.district || m.district === filter.district) &&
-      (q === "" || normalizeForSearch(m.name).includes(q) || normalizeForSearch(m.kana).includes(q)),
+      (q === "" || searchKey(m.name).includes(q) || searchKey(m.kana).includes(q)),
   );
+}
+
+/** 氏名で見つかった人のうち、入力どおりの字では一致せず、字体を寄せて初めて一致した人数。 */
+export function countGlyphVariants(hits: readonly MemberSummary[], query: string): number {
+  const q = normalizeForSearch(query);
+  return hits.filter((m) => !normalizeForSearch(m.name).includes(q) && !normalizeForSearch(m.kana).includes(q)).length;
+}
+
+/** 氏名の欄に入れた語を、氏名でない欄で照合したもの。`term` は実際に照合した語（入力そのものとは限らない）。 */
+export interface FieldMatch {
+  field: "assembly" | "district" | "group";
+  term: string;
+}
+
+export const fieldMatchLabel = ({ field, term }: FieldMatch): string =>
+  `${{ assembly: "議会名", district: "選挙区名", group: "会派名" }[field]}に「${term}」を含む`;
+
+/** 名簿の会派名には使われない党の略称・正式名 → 会派名に使われる語。 */
+const GROUP_TERMS: Readonly<Record<string, string>> = {
+  自民: "自由民主",
+  自民党: "自由民主党",
+  立民: "立憲民主",
+  立憲民主党: "立憲民主",
+  社民: "社会民主",
+  社民党: "社会民主党",
+};
+
+export function filterByField(members: readonly MemberSummary[], { field, term }: FieldMatch, assemblyNames: ReadonlyMap<string, string>): MemberSummary[] {
+  const q = searchKey(term);
+  return members.filter((m) => searchKey(field === "assembly" ? (assemblyNames.get(memberAssemblyId(m)) ?? "") : m[field]).includes(q));
+}
+
+/**
+ * 入力が議会名・選挙区名・会派名に含まれる人数。氏名の結果とは混ぜず、欄ごとに分けて返す
+ * （「山口」は氏名が 4 名、選挙区が 5 名で、別の人たち）。
+ */
+export function otherFieldMatches(
+  members: readonly MemberSummary[],
+  query: string,
+  assemblyNames: ReadonlyMap<string, string>,
+): (FieldMatch & { count: number })[] {
+  const q = normalizeForSearch(query);
+  if ([...q].length < 2) return [];
+  // 名簿の選挙区名は「東京」「東京1」で、「東京都」「東京1区」とは書かない。
+  const candidates: FieldMatch[] = [
+    { field: "assembly", term: q },
+    { field: "district", term: q },
+    { field: "district", term: q.replace(/^(.{2,})[都府県区]$/, "$1") },
+    { field: "group", term: q },
+    { field: "group", term: GROUP_TERMS[q] ?? q },
+  ];
+  return candidates
+    .filter((c, i) => !candidates.slice(0, i).some((d) => d.field === c.field && d.term === c.term))
+    .map((c) => ({ ...c, count: filterByField(members, c, assemblyNames).length }))
+    .filter((c) => c.count > 0);
 }
 
 /** 2028-07-25 → 〜2028.07 */
