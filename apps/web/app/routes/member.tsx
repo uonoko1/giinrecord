@@ -842,7 +842,7 @@ function FoldLine({ parts, children }: { parts: (string | null | undefined)[]; c
 
 /* ---------- 表決（地方議会）table ---------- */
 
-function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
+export function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
   return (
     <div className="member-table-wrap">
       <table className="member-table">
