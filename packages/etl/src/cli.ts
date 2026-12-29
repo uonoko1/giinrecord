@@ -237,7 +237,7 @@ unmatched.push(...proposed.unmatched);
 
 // 衆院 議案情報（Issue #72）: 一覧（審議回次）→経過ページ。提出者一覧・賛成者は個人名（事実）、会派態度は会派単位（推定）で Bill.shugiinGroupStance にだけ入る。
 //
-// 継続審議の議案は審議回次ごとに別 URL の経過ページを持ち、id は同じで中身が違う（#1218）。各ページは「その回次に
+// 継続審議の議案は審議回次ごとに別 URL の経過ページを持ち、中身が違う（#1218）。番号の無い議案は id も違う（#1644）。各ページは「その回次に
 // 起きたこと」の部分的な記録なので、後勝ちで潰さず addShugiinBillPage で重ねる（書いていない欄は前の値を消さない）。
 // 重ねる順序は addShugiinBillPage の中に閉じてある。ここで merge を自分で呼ぶと、引数の取り違えで古いページが勝つ。
 //
@@ -250,7 +250,7 @@ let shugiinMergedPages = 0;
 for (const session of billSessions) {
   const list = await fetchShugiinBills(session, targets.includes(session) ? undefined : lastTarget);
   console.log(`session ${session}: ${list.length} shugiin bills (${list.filter((b) => b.shugiinGroupStance).length} with group stance)`);
-  for (const b of list) if (addShugiinBillPage(shugiinBills, b)) shugiinMergedPages++;
+  for (const b of list) if (addShugiinBillPage(shugiinBills, b, list)) shugiinMergedPages++;
 }
 if (shugiinMergedPages) console.log(`shugiin bills: merged ${shugiinMergedPages} additional session pages onto existing bills (#1218)`);
 // 提出者・賛成者は衆院の名簿に名寄せして timeline の bill 行にする（Issue #73）。名寄せされるのは

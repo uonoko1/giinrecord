@@ -3,21 +3,21 @@
  "id": "213-承諾-1DDC1DE",
  "kind": "その他",
  "kindText": "承諾",
+ "mergedIds": [
+  "213-承諾-1DDC426"
+ ],
  "received": {
   "shugiin": "2024-05-21"
  },
  "referral": {
   "shugiin": {
    "committee": "決算行政監視",
-   "date": "2024-06-20"
+   "date": "2024-10-01"
   }
  },
- "result": {
-  "shugiin": "閉会中審査"
- },
  "session": 213,
- "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC1DE.htm",
- "status": "衆議院で閉会中審査",
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DDC426.htm",
+ "status": "未了",
  "submitterText": "内閣",
  "title": "令和五年度特別会計予算総則第二十一条第一項の規定による経費増額総調書及び各省各庁所管経費増額調書"
 }
