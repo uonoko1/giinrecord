@@ -14,6 +14,7 @@ import * as aomori from "../src/sources/local/aomori/sessions.ts";
 import * as shiga from "../src/sources/local/shiga/sessions.ts";
 import * as saga from "../src/sources/local/saga/sessions.ts";
 import * as akita from "../src/sources/local/akita/sessions.ts";
+import * as kumamoto from "../src/sources/local/kumamoto/sessions.ts";
 import * as oita from "../src/sources/local/oita/sessions.ts";
 import * as okinawa from "../src/sources/local/okinawa/sessions.ts";
 import * as yamanashi from "../src/sources/local/yamanashi/sessions.ts";
@@ -27,7 +28,7 @@ import { SAGA_ORIGIN } from "../src/sources/local/saga/site.ts";
 import { AKITA_HOST } from "../src/sources/local/akita/site.ts";
 
 /**
- * **14 県の会期一覧の母数**（Issue #895）。
+ * **15 県の会期一覧の母数**（Issue #895）。
  *
  * ## このテストが守るもの
  * **会期の一覧を読む実装は、条件に合わない行を例外ではなく `continue` で飛ばす。**
@@ -133,6 +134,11 @@ const MEASURE: Record<string, () => Measured> = {
     }
     return { seen: t.seen, taken: t.taken, reasons: t.reasons(), returned };
   },
+  熊本: () => {
+    const t = new SessionTally();
+    const s = kumamoto.parseIndex(fx("kumamoto/index.html"), t);
+    return { seen: t.seen, taken: t.taken, reasons: t.reasons(), returned: s.length };
+  },
   大分: () => {
     const t = new SessionTally();
     const s = oita.parseIndex(fx("oita/index.html"), fx("oita/past-index.html"), t);
@@ -167,6 +173,7 @@ const EXPECTED: Record<string, Measured> = {
   // （「ホーム」「サイトマップ」「Twitter」など。**会期の文言に似たものは 1 本も無い**——中身を見て確かめた）
   高知: { seen: 105, taken: 65, reasons: { "not-a-session": 40 }, returned: 65 },
   // 直近の一覧と過去の表に 4 会期が重なる。会期でない 2 件は「過去の情報」へのリンク（2026-12-29）
+  熊本: { seen: 65, taken: 60, reasons: { "not-a-session": 5 }, returned: 60 },
   大分: { seen: 61, taken: 55, reasons: { "not-a-candidate": 4, "not-a-session": 2 }, returned: 55 },
   // `#tmp_contents` の中は会期のリンクしか無い
   奈良: { seen: 31, taken: 31, reasons: {}, returned: 31 },
@@ -191,9 +198,9 @@ const EXPECTED: Record<string, Measured> = {
   山梨: { seen: 38, taken: 38, reasons: {}, returned: 38 },
 };
 
-test("#895 14 県すべてで母数が測れる（測れない県が 1 つも無い）", () => {
+test("#895 15 県すべてで母数が測れる（測れない県が 1 つも無い）", () => {
   assert.deepEqual(Object.keys(MEASURE).sort(), Object.keys(EXPECTED).sort());
-  assert.equal(Object.keys(MEASURE).length, 14, "14 県ある");
+  assert.equal(Object.keys(MEASURE).length, 15, "15 県ある");
 });
 
 for (const [pref, measure] of Object.entries(MEASURE)) {
@@ -208,7 +215,7 @@ for (const [pref, measure] of Object.entries(MEASURE)) {
   });
 }
 
-test("#895 14 県の合計（この PR が見ている母数の全体）", () => {
+test("#895 15 県の合計（この PR が見ている母数の全体）", () => {
   let seen = 0, taken = 0, dropped = 0;
   for (const m of Object.values(MEASURE)) {
     const g = m();
@@ -216,7 +223,7 @@ test("#895 14 県の合計（この PR が見ている母数の全体）", () =>
     taken += g.taken;
     dropped += Object.values(g.reasons).reduce((a, b) => a + b, 0);
   }
-  assert.deepEqual({ seen, taken, dropped }, { seen: 755, taken: 570, dropped: 185 });
+  assert.deepEqual({ seen, taken, dropped }, { seen: 820, taken: 630, dropped: 190 });
   assert.equal(seen, taken + dropped);
 });
 

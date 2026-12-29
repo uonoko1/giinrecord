@@ -28,7 +28,7 @@ export interface CountMismatchSummary {
   checked: number;
   /** **`counts` の欄が PDF に無い**ので突き合わせられなかった件数 */
   noCounts: number;
-  /** **凡例の引けないセルがある**ので突き合わせられなかった件数 */
+  /** **賛成・反対・投票なしのどれにも写せないセルがある**ので突き合わせられなかった件数 */
   unreadableCells: number;
   /** その議会の採決の総数 */
   rows: number;

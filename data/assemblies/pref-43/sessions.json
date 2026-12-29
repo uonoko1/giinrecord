@@ -1,0 +1,146 @@
+[
+ {
+  "date": "2026-12-17",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2026-11",
+  "label": "令和8年11月定例会",
+  "rollcalls": 87,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/284769.html"
+ },
+ {
+  "date": "2026-09-08",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2026-08",
+  "label": "令和8年8月定例会",
+  "rollcalls": 66,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/278301.html"
+ },
+ {
+  "date": "2026-06-24",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2026-06",
+  "label": "令和8年6月定例会",
+  "rollcalls": 35,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/269212.html"
+ },
+ {
+  "date": "2026-03-18",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2026-02",
+  "label": "令和8年2月定例会",
+  "rollcalls": 103,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/257839.html"
+ },
+ {
+  "date": "2026-01-15",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2026-01-rinji",
+  "label": "令和8年1月臨時会",
+  "rollcalls": 3,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/255248.html"
+ },
+ {
+  "date": "2025-12-19",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2025-11",
+  "label": "令和7年11月定例会",
+  "rollcalls": 106,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/252760.html"
+ },
+ {
+  "date": "2025-10-07",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2025-09",
+  "label": "令和7年9月定例会",
+  "rollcalls": 64,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/248083.html"
+ },
+ {
+  "date": "2025-06-25",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2025-06",
+  "label": "令和7年6月定例会",
+  "rollcalls": 37,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/239022.html"
+ },
+ {
+  "date": "2025-03-19",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2025-02",
+  "label": "令和7年2月定例会",
+  "rollcalls": 128,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/225752.html"
+ },
+ {
+  "date": "2024-12-17",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2024-11",
+  "label": "令和6年11月定例会",
+  "rollcalls": 67,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/219706.html"
+ },
+ {
+  "date": "2024-10-04",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2024-09",
+  "label": "令和6年9月定例会",
+  "rollcalls": 70,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/212119.html"
+ },
+ {
+  "date": "2024-07-05",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2024-06",
+  "label": "令和6年6月定例会",
+  "rollcalls": 35,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/205816.html"
+ },
+ {
+  "date": "2024-04-23",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2024-04-rinji",
+  "label": "令和6年4月臨時会",
+  "rollcalls": 5,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/202079.html"
+ },
+ {
+  "date": "2024-03-04",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2024-02",
+  "label": "令和6年2月定例会",
+  "rollcalls": 84,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/195228.html"
+ },
+ {
+  "date": "2023-12-19",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2023-12",
+  "label": "令和5年12月定例会",
+  "rollcalls": 87,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/190294.html"
+ },
+ {
+  "date": "2023-10-06",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2023-09",
+  "label": "令和5年9月定例会",
+  "rollcalls": 59,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/184148.html"
+ },
+ {
+  "date": "2023-06-26",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2023-06",
+  "label": "令和5年6月定例会",
+  "rollcalls": 33,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/175050.html"
+ },
+ {
+  "date": "2023-05-11",
+  "fetchedAt": "2026-12-29T09:59:31.488Z",
+  "id": "2023-05-rinji",
+  "label": "令和5年5月臨時会",
+  "rollcalls": 10,
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/170782.html"
+ }
+]

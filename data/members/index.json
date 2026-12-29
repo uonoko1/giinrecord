@@ -19949,6 +19949,696 @@
   "sourceUrl": "https://www.pref.saga.lg.jp/gikai/kiji00366725/index.html"
  },
  {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_138138",
+  "kana": "つつみ やすゆき",
+  "name": "堤 泰之",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/138138.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_172060",
+  "kana": "すぎしま みか",
+  "name": "杉嶌ミカ",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172060.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "参政党",
+  "id": "p_43_172062",
+  "kana": "たかい ちとせ",
+  "name": "高井千歳",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172062.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "八代市・八代郡",
+  "group": "無所属",
+  "id": "p_43_172068",
+  "kana": "かめだ ひでお",
+  "name": "亀田英雄",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172068.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "八代市・八代郡",
+  "group": "立憲民主連合",
+  "id": "p_43_172069",
+  "kana": "ゆきむら かよこ",
+  "name": "幸村香代子",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172069.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "荒尾市",
+  "group": "新社会党",
+  "id": "p_43_172070",
+  "kana": "いわなか しんじ",
+  "name": "岩中伸司",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172070.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "山鹿市",
+  "group": "自由民主党",
+  "id": "p_43_172072",
+  "kana": "たてやま だいじろう",
+  "name": "立山大二朗",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172072.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "菊池郡",
+  "group": "自由民主党",
+  "id": "p_43_172077",
+  "kana": "さいとう ようこ",
+  "name": "斎藤陽子",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172077.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "上益城郡",
+  "group": "無所属",
+  "id": "p_43_172081",
+  "kana": "すみなが えいいちろう",
+  "name": "住永栄一郎",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/172081.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "天草市・天草郡",
+  "group": "自由民主党",
+  "id": "p_43_8012",
+  "kana": "いけだ かずき",
+  "name": "池田和貴",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8012.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "山鹿市",
+  "group": "自由民主党",
+  "id": "p_43_8013",
+  "kana": "ふちがみ よういち",
+  "name": "渕上陽一",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8013.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_8014",
+  "kana": "いわした えいいち",
+  "name": "岩下栄一",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8014.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "上天草市",
+  "group": "自由民主党",
+  "id": "p_43_8015",
+  "kana": "やまぐち ゆたか",
+  "name": "山口 裕",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8015.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "上益城郡",
+  "group": "無所属",
+  "id": "p_43_8016",
+  "kana": "ますなが しんいちろう",
+  "name": "増永慎一郎",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8016.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_8017",
+  "kana": "まつむら しゅういつ",
+  "name": "松村秀逸",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8017.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "水俣市",
+  "group": "自由民主党",
+  "id": "p_43_8018",
+  "kana": "よしなが かずよ",
+  "name": "吉永和世",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8018.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "八代市・八代郡",
+  "group": "自由民主党",
+  "id": "p_43_8019",
+  "kana": "さかた たかし",
+  "name": "坂田孝志",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8019.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "立憲民主連合",
+  "id": "p_43_8020",
+  "kana": "にし しょういち",
+  "name": "西 聖一",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8020.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第二",
+  "group": "自由民主党",
+  "id": "p_43_8022",
+  "kana": "たかしま かずお",
+  "name": "高島和男",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8022.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "葦北郡",
+  "group": "自由民主党",
+  "id": "p_43_8023",
+  "kana": "あらかわ ともあき",
+  "name": "荒川知章",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8023.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "菊池郡",
+  "group": "自由民主党",
+  "id": "p_43_8024",
+  "kana": "なかむら あきひこ",
+  "name": "中村亮彦",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8024.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_8025",
+  "kana": "ふじかわ たかお",
+  "name": "藤川隆夫",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8025.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第二",
+  "group": "自由民主党",
+  "id": "p_43_8027",
+  "kana": "たけざき かずとら",
+  "name": "竹崎和虎",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8027.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "天草市・天草郡",
+  "group": "自由民主党",
+  "id": "p_43_8028",
+  "kana": "にしむら なおたけ",
+  "name": "西村尚武",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8028.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "荒尾市",
+  "group": "自由民主党",
+  "id": "p_43_8029",
+  "kana": "まえだ けいすけ",
+  "name": "前田敬介",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8029.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "球磨郡",
+  "group": "自由民主党",
+  "id": "p_43_8030",
+  "kana": "おがた ゆうじ",
+  "name": "緒方勇二",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8030.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "玉名郡",
+  "group": "自由民主党",
+  "id": "p_43_8033",
+  "kana": "うちの こうき",
+  "name": "内野幸喜",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8033.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第二",
+  "group": "公明党",
+  "id": "p_43_8034",
+  "kana": "まえだ のりよし",
+  "name": "前田憲秀",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8034.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "玉名市",
+  "group": "自由民主党",
+  "id": "p_43_8036",
+  "kana": "きど あつし",
+  "name": "城戸 淳",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8036.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "宇城市・下益城郡",
+  "group": "自由民主党",
+  "id": "p_43_8038",
+  "kana": "よしだ こうへい",
+  "name": "吉田孝平",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8038.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "菊池市",
+  "group": "自由民主党",
+  "id": "p_43_8039",
+  "kana": "まえかわ おさむ",
+  "name": "前川 收",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8039.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "合志市",
+  "group": "自由民主党",
+  "id": "p_43_8043",
+  "kana": "いけなが ゆきお",
+  "name": "池永幸生",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8043.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_8044",
+  "kana": "なんぶ しゅんぺい",
+  "name": "南部隼平",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8044.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "合志市",
+  "group": "自由民主党",
+  "id": "p_43_8045",
+  "kana": "たかき けんじ",
+  "name": "高木健次",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8045.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "天草市・天草郡",
+  "group": "自由民主党",
+  "id": "p_43_8046",
+  "kana": "くすもと ちあき",
+  "name": "楠本千秋",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8046.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "公明党",
+  "id": "p_43_8047",
+  "kana": "しろした こうさく",
+  "name": "城下広作",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8047.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "球磨郡",
+  "group": "自由民主党",
+  "id": "p_43_8048",
+  "kana": "まつだ さぶろう",
+  "name": "松田三郎",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8048.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "阿蘇郡",
+  "group": "自由民主党",
+  "id": "p_43_8050",
+  "kana": "かわづ しゅうじ",
+  "name": "河津修司",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8050.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "立憲民主連合",
+  "id": "p_43_8051",
+  "kana": "いわた ともこ",
+  "name": "岩田智子",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8051.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "自由民主党",
+  "id": "p_43_8052",
+  "kana": "はしぐち かいへい",
+  "name": "橋口海平",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8052.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "阿蘇市",
+  "group": "自由民主党",
+  "id": "p_43_8053",
+  "kana": "いわもと こうじ",
+  "name": "岩本浩治",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8053.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "人吉市",
+  "group": "自由民主党",
+  "id": "p_43_8054",
+  "kana": "みぞぐち こうじ",
+  "name": "溝口幸治",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8054.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "八代市・八代郡",
+  "group": "自由民主党",
+  "id": "p_43_8055",
+  "kana": "たかの ようすけ",
+  "name": "高野洋介",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8055.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "宇土市",
+  "group": "自由民主党",
+  "id": "p_43_8056",
+  "kana": "にしやま むねたか",
+  "name": "西山宗孝",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8056.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "熊本市第一",
+  "group": "公明党",
+  "id": "p_43_8058",
+  "kana": "ほんだ ゆうぞう",
+  "name": "本田雄三",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8058.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
+  "asOf": "2026-12-26",
+  "assemblyId": "pref-43",
+  "counts": {
+   "rollcalls": 1079
+  },
+  "current": true,
+  "district": "玉名市",
+  "group": "自由民主党",
+  "id": "p_43_8059",
+  "kana": "さかなし よしあき",
+  "name": "坂梨剛昭",
+  "profileUrl": "https://www.pref.kumamoto.jp/site/gikai/8059.html",
+  "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+ },
+ {
   "asOf": "2026-04-07",
   "assemblyId": "pref-44",
   "counts": {

@@ -155,9 +155,9 @@ describe("明朝700 のサブセットが data/ を覆っている（#477）", (
   const isVariationSelector = (c: string): boolean => /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/u.test(c);
   const nameGlyphs = (name: string | undefined): string[] => [...(name ?? "")].filter((c) => !isVariationSelector(c));
 
-  it("`.txt` が主張する字は、実物の woff2 にも入っている（U+2FA7 だけが既知の例外）", () => {
+  it("`.txt` が主張する字は、実物の woff2 にも入っている（U+2715 と U+2FA7 だけが既知の例外）", () => {
     const claimedButMissing = [...committed].filter((c) => !fontChars.has(c));
-    expect(claimedButMissing, "`.txt` にあるのに woff2 に無い字（U+2FA7 以外は退行）").toEqual(["\u2FA7"]);
+    expect(claimedButMissing, "`.txt` にあるのに woff2 に無い字（U+2715 と U+2FA7 以外は退行）").toEqual(["\u2715", "\u2FA7"]);
     const inFontButUnclaimed = [...fontChars].filter((c) => !committed.has(c));
     expect(inFontButUnclaimed, "woff2 にあるのに `.txt` に無い字（一覧が古い）").toEqual([]);
   });
@@ -181,7 +181,7 @@ describe("明朝700 のサブセットが data/ を覆っている（#477）", (
   });
 
   /**
-   * **サブセットに「入れたのに収録されない字」が 1 つある。U+2FA7（⾧、康熙部首の『長』）。**
+   * **サブセットに「入れたのに収録されない字」が 2 つある。1 つは U+2FA7（⾧、康熙部首の『長』）。**
    *
    * 島根県議会の表決の判（`.member-stamp`、明朝700）に `議⾧` として入っている。
    * 通常の「長」U+9577 ではなく**部首の異体**で、一次資料の表記がそうなっている（丸めない）。
@@ -190,12 +190,15 @@ describe("明朝700 のサブセットが data/ を覆っている（#477）", (
    * （実測: 既存の 122 スライスのどれにも無く、上流 TTF にも無い。BIZ UDPGothic にも無い）。
    * **つまり差し替える前から、この 1 字はシステム書体で描かれていた。**
    *
+   * **熊本県議会の反対の記号 `✕`（U+2715）も同じ**（#781）。凡例は `×`（U+00D7）だが、本文に `✕` を使う本がある。
+   *
    * ここで固定しておくのは、**将来これを見た人が「サブセットが壊れている」と誤解しないため**である。
-   * 収録字数（`.txt`）と実際に font が持つ字数が 1 つずれるのは、この字のせい。
+   * 収録字数（`.txt`）と実際に font が持つ字数が 2 つずれるのは、この 2 字のせい。
    */
-  it("フォント自身が持たない字は、要求しても収録されない（U+2FA7 は差し替え前から明朝で描けていない）", () => {
+  it("フォント自身が持たない字は、要求しても収録されない（U+2FA7 は差し替え前から明朝で描けていない。U+2715 も同じ）", () => {
     expect(committed.has("\u2FA7")).toBe(true); // 要求はしている（明朝700 の要素に出る字なので）
     expect(fontChars.has("\u2FA7")).toBe(false); // Shippori Mincho がこの字を持っていない
+    expect([committed.has("\u2715"), fontChars.has("\u2715")]).toEqual([true, false]);
   });
 
   it.runIf(hasData)("目に見えない字（空白の類）が 1 つも落ちていない", () => {

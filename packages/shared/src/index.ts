@@ -779,7 +779,7 @@ export interface LocalRollCall {
    */
   resultAbsent?: true;
 /** PDF の出席者数・表決者数・賛成者数・反対者数（公表値。votes から数え直さない）。その欄が無い PDF（徳島）では省略。出席者数を公表しない議会（鳥取）・表決者数を公表しない議会（島根）ではその欄を省略 */
-  counts?: { present?: number; voting?: number; yes: number; no: number };
+  counts?: { present?: number; voting?: number; yes: number; no: number; /** 閉会中の継続審査とした人数。その欄がある議会（熊本。#781）の、0 でない行だけ */ continued?: number };
   /** 人数の欄がそろって数字ではない行の原文（鳥取の令和5年6月定例会の 2 件「不採択24」。#1273。山梨の反対者数が空欄の行。#782）。counts は付けない */
   countsRaw?: string;
   /**
@@ -904,7 +904,7 @@ export interface LocalAssemblyMeta {
    * **`seatsChanged` が大きい理由は、選挙かもしれないし、まとまった辞職かもしれない。**
    * **我々のデータからは区別できないので、区別したふりをしない。**
    *
-   * **実測（2026-12-29、本番 `data/` の 14 議会 / 167 会期 / 6,423 採決 / 275,411 票）:
+   * **実測（2026-12-29、本番 `data/` の 15 議会 / 185 会期 / 7,502 採決 / 327,152 票）:
    * `seatsChanged` の最大は 5（滋賀 2023-05臨時 〜 2024-09 の 8 会期。母数 42 人）で、**
    * **10 以上は 0 件である**（#951 の測定。**「数えていない」ではなく「数えて 0」**）。
    *

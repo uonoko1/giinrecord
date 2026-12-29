@@ -1,0 +1,611 @@
+{
+ "assemblyId": "pref-43",
+ "countChecked": {
+  "checked": 937,
+  "noCounts": 17,
+  "rows": 1079,
+  "unreadableCells": 125
+ },
+ "countMismatches": [
+  {
+   "counted": {
+    "no": 0,
+    "yes": 47
+   },
+   "published": {
+    "no": 0,
+    "yes": 48
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第21号"
+  },
+  {
+   "counted": {
+    "no": 0,
+    "yes": 48
+   },
+   "published": {
+    "no": 0,
+    "yes": 0
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第35号"
+  },
+  {
+   "counted": {
+    "no": 0,
+    "yes": 48
+   },
+   "published": {
+    "no": 0,
+    "yes": 0
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第36号"
+  },
+  {
+   "counted": {
+    "no": 0,
+    "yes": 48
+   },
+   "published": {
+    "no": 0,
+    "yes": 0
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第37号"
+  },
+  {
+   "counted": {
+    "no": 0,
+    "yes": 48
+   },
+   "published": {
+    "no": 0,
+    "yes": 0
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第38号"
+  },
+  {
+   "counted": {
+    "no": 0,
+    "yes": 48
+   },
+   "published": {
+    "no": 0,
+    "yes": 0
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第39号"
+  },
+  {
+   "counted": {
+    "no": 0,
+    "yes": 48
+   },
+   "published": {
+    "no": 0,
+    "yes": 0
+   },
+   "rollCallId": "pref-43-2024-09-20241004-知事提出議案第40号"
+  }
+ ],
+ "counts": {
+  "cells": 51741,
+  "members": 46,
+  "rollcalls": 1079,
+  "unknownCells": 0,
+  "unmatchedNames": 3
+ },
+ "fetchedAt": "2026-12-29T09:59:31.488Z",
+ "rosterAsOf": "2026-12-26",
+ "sessionRosterCoverage": [
+  {
+   "date": "2026-12-17",
+   "rollcalls": 87,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-11",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 87,
+   "votes": 4089
+  },
+  {
+   "date": "2026-09-08",
+   "rollcalls": 66,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-08",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 66,
+   "votes": 3102
+  },
+  {
+   "date": "2026-06-24",
+   "rollcalls": 35,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-06",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 35,
+   "votes": 1645
+  },
+  {
+   "date": "2026-03-18",
+   "rollcalls": 103,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-02",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 103,
+   "votes": 4841
+  },
+  {
+   "date": "2026-01-15",
+   "rollcalls": 3,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2026-01-rinji",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 3,
+   "votes": 141
+  },
+  {
+   "date": "2025-12-19",
+   "rollcalls": 106,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-11",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 106,
+   "votes": 4982
+  },
+  {
+   "date": "2025-10-07",
+   "rollcalls": 64,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-09",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 64,
+   "votes": 3008
+  },
+  {
+   "date": "2025-06-25",
+   "rollcalls": 37,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-06",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 37,
+   "votes": 1739
+  },
+  {
+   "date": "2025-03-19",
+   "rollcalls": 128,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2025-02",
+   "unmatchedNames": 2,
+   "unmatchedVotes": 256,
+   "votes": 6144
+  },
+  {
+   "date": "2024-12-17",
+   "rollcalls": 67,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2024-11",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 201,
+   "votes": 3283
+  },
+  {
+   "date": "2024-10-04",
+   "rollcalls": 70,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2024-09",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 210,
+   "votes": 3430
+  },
+  {
+   "date": "2024-07-05",
+   "rollcalls": 35,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2024-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 105,
+   "votes": 1715
+  },
+  {
+   "date": "2024-04-23",
+   "rollcalls": 5,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2024-04-rinji",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 15,
+   "votes": 245
+  },
+  {
+   "date": "2024-03-04",
+   "rollcalls": 84,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2024-02",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 252,
+   "votes": 4116
+  },
+  {
+   "date": "2023-12-19",
+   "rollcalls": 87,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2023-12",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 261,
+   "votes": 4263
+  },
+  {
+   "date": "2023-10-06",
+   "rollcalls": 59,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2023-09",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 177,
+   "votes": 2891
+  },
+  {
+   "date": "2023-06-26",
+   "rollcalls": 33,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2023-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 99,
+   "votes": 1617
+  },
+  {
+   "date": "2023-05-11",
+   "rollcalls": 10,
+   "rosterAbsent": 0,
+   "rosterSeen": 46,
+   "seatsChanged": 0,
+   "sessionId": "2023-05-rinji",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 30,
+   "votes": 490
+  }
+ ],
+ "sessions": [
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/324037.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/324037.pdf"
+   ],
+   "rollcalls": 87,
+   "sessionId": "2026-11",
+   "sessionLabel": "令和8年11月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/284769.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/318477.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/318477.pdf"
+   ],
+   "rollcalls": 66,
+   "sessionId": "2026-08",
+   "sessionLabel": "令和8年8月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/278301.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/313073.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/313073.pdf"
+   ],
+   "rollcalls": 35,
+   "sessionId": "2026-06",
+   "sessionLabel": "令和8年6月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/269212.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/302534.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/302534.pdf",
+    "https://www.pref.kumamoto.jp/uploaded/attachment/304871.pdf"
+   ],
+   "rollcalls": 103,
+   "sessionId": "2026-02",
+   "sessionLabel": "令和8年2月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/257839.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/298760.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/298760.pdf"
+   ],
+   "rollcalls": 3,
+   "sessionId": "2026-01-rinji",
+   "sessionLabel": "令和8年1月臨時会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/255248.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/297325.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/297325.pdf"
+   ],
+   "rollcalls": 106,
+   "sessionId": "2025-11",
+   "sessionLabel": "令和7年11月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/252760.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/292030.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/292030.pdf"
+   ],
+   "rollcalls": 64,
+   "sessionId": "2025-09",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/248083.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/283049.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/283049.pdf"
+   ],
+   "rollcalls": 37,
+   "sessionId": "2025-06",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/239022.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/271460.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/271460.pdf",
+    "https://www.pref.kumamoto.jp/uploaded/attachment/274846.pdf"
+   ],
+   "rollcalls": 128,
+   "sessionId": "2025-02",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/225752.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/266988.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/266988.pdf"
+   ],
+   "rollcalls": 67,
+   "sessionId": "2024-11",
+   "sessionLabel": "令和6年11月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/219706.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/260262.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/260262.pdf"
+   ],
+   "rollcalls": 70,
+   "sessionId": "2024-09",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/212119.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/253016.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/253016.pdf"
+   ],
+   "rollcalls": 35,
+   "sessionId": "2024-06",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/205816.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/247615.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/247615.pdf"
+   ],
+   "rollcalls": 5,
+   "sessionId": "2024-04-rinji",
+   "sessionLabel": "令和6年4月臨時会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/202079.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/241874.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/241874.pdf"
+   ],
+   "rollcalls": 84,
+   "sessionId": "2024-02",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/195228.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/237072.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/237072.pdf"
+   ],
+   "rollcalls": 87,
+   "sessionId": "2023-12",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/190294.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/232116.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/232116.pdf"
+   ],
+   "rollcalls": 59,
+   "sessionId": "2023-09",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/184148.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/223458.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/223458.pdf"
+   ],
+   "rollcalls": 33,
+   "sessionId": "2023-06",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/175050.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.kumamoto.jp/uploaded/attachment/219851.pdf",
+   "pdfUrls": [
+    "https://www.pref.kumamoto.jp/uploaded/attachment/219851.pdf"
+   ],
+   "rollcalls": 10,
+   "sessionId": "2023-05-rinji",
+   "sessionLabel": "令和5年5月臨時会",
+   "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/170782.html",
+   "unknownCells": 0
+  }
+ ],
+ "sources": [
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 全議員名簿（会派別）",
+   "url": "https://www.pref.kumamoto.jp/site/gikai/51859.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 採決結果等",
+   "url": "https://www.pref.kumamoto.jp/site/gikai/list4-16.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和8年11月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/324037.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和8年8月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/318477.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和8年6月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/313073.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和8年2月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/302534.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和8年2月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/304871.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和8年1月臨時会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/298760.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和7年11月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/297325.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和7年9月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/292030.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和7年6月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/283049.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和7年2月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/271460.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和7年2月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/274846.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和6年11月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/266988.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和6年9月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/260262.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和6年6月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/253016.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和6年4月臨時会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/247615.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和6年2月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/241874.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和5年12月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/237072.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和5年9月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/232116.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和5年6月定例会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/223458.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T09:59:31.488Z",
+   "name": "熊本県議会 令和5年5月臨時会 議案等の採決結果表",
+   "url": "https://www.pref.kumamoto.jp/uploaded/attachment/219851.pdf"
+  }
+ ]
+}
