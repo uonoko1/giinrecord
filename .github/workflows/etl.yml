@@ -303,10 +303,19 @@ jobs:
       # 第222回は、日次が毎日成功したまま 85 日間 1 件も入らなかった（#1643）。召集から 7 日たっても data/ に無い国会が在れば赤にする。
       # 公開のあとに置くのは、この赤で毎日のデータまで止めないため。
       - name: 召集された国会が data/ に入っているか（会期一覧と照合）
+        id: sessions
         run: |
           docker run --rm --user "$(id -u):$(id -g)" --entrypoint node \
             -v "$PWD/data:/app/data:ro" -v "$PWD/packages/etl/.cache:/app/packages/etl/.cache" \
             giinrecord-etl:ci --import tsx src/session-check-cli.ts
+
+      # 上の照合が赤でも走らせる（片方の赤がもう片方を隠さない）。上まで届かなかった実行では走らせない。
+      - name: 付託先に未確認の委員会名が無いか
+        if: ${{ !cancelled() && steps.sessions.outcome != 'skipped' }}
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --entrypoint node \
+            -v "$PWD/data:/app/data:ro" \
+            giinrecord-etl:ci --import tsx src/bill-referral-check-cli.ts
 
       - name: Open failure Issue (deduped by title)
         if: failure()

@@ -8,7 +8,7 @@ import {
   allReferralCommittees, countedReferralPeriods, isKnownReferralCommittee,
   referralAllowlistCoversDate, referralCommitteeAllowlist,
 } from "../src/sources/bill-referral-committees.ts";
-import { billReferralViolations } from "../src/bill-referral-check.ts";
+import { billReferralViolations, unknownReferrals } from "../src/bill-referral-check.ts";
 
 /**
  * 付託先の許可リスト（#1133 / 利用者の判断 2026-09-30「推測で入れたくないので強制力を持たせて」）。
@@ -411,5 +411,13 @@ describe("許可リスト: 数えていない時期は止まる（#1133）", () 
     // 参の欄は 1998 年のままなので、そちらは通る（**欄ごとに日付で判定している**ことの確認）
     assert.equal(b.referral?.sangiin?.committee, "労働・社会政策");
     assert.deepEqual(toBillSummary(b).referredCommittees, [{ house: "sangiin", committee: "労働・社会政策" }]);
+  });
+
+  test("運営側への知らせ: 未確認の付託先だけを、議案 id・欄・原文で挙げる", () => {
+    const unknown = parseShugiinBill(withShugiinReferral("1DE1582", "新しい特別"), keika("1DE1582"));
+    assert.deepEqual(unknownReferrals(unknown), [`${unknown.id} shugiin "新しい特別"`]);
+    const note = parseShugiinBill(withShugiinReferral("1DE1582", "審査省略"), keika("1DE1582"));
+    assert.deepEqual(unknownReferrals(note), [], "「審査省略」は数えて分かっている文言");
+    assert.deepEqual(unknownReferrals(bill("1DE1582")), []);
   });
 });
