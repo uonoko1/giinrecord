@@ -1381,7 +1381,9 @@ wait_for_green() {
     checks=$(fetch_checks || true)
     # fetch_checks は pending/pass/fail の3種類しか返さない（cancelled 等の失敗系は fail に含む）
     failed=$(awk -F'\t' '$1=="fail"{print $2}' <<<"$checks")
-    pending=$(awk -F'\t' '$1=="pending"{print $2}' <<<"$checks")
+    # `check` は 5 job が終わってから作られる。その隙間を「全部緑」と読まないよう、まだ無い `check` も待つ
+    pending=$(awk -F'\t' '$1=="pending"{print $2} $2=="shell-tests"{parts=1} $2=="check"{seen=1}
+      END{printf "%s", (parts > seen) ? "check\n" : ""}' <<<"$checks")
     total=$(grep -c . <<<"$checks" || true)
     required_total=0; unknown_checks=""
     # **毎 poll で捨てる**。前の poll で赤かったものが今は緑かもしれない
@@ -1444,10 +1446,6 @@ $NONREQUIRED_RED_LOGS"
       # `all N checks green` は嘘である。**ログは後から「何が起きたか」を読む唯一の記録**なので、
       # そこに嘘が混ざると、次に事故を調べる人が誤った前提から出発する。
       PROCEEDED_OVER_RED=$NONREQUIRED_RED_DETAIL
-    fi
-    # `check` は 5 job が終わってから作られる。その隙間の「全部緑」は、まだ `check` を見ていない。
-    if [[ -z "$pending" ]] && grep -q $'\tshell-tests\t' <<<"$checks" && ! grep -q $'\tcheck\t' <<<"$checks"; then
-      pending=check
     fi
     if [[ -z "$pending" && "$total" -gt 0 ]]; then
       if update_if_behind; then
