@@ -15,6 +15,8 @@ Issue #168。Google Fonts は訪問者の IP を Google に送るため、Shippo
 | ライセンス（SIL OFL 1.1、両ファミリー分） | `apps/web/public/fonts/OFL.txt` |
 | 生成スクリプト（122 面の取得） | `apps/web/scripts/fonts.ts`（`pnpm --filter web fonts`、手動実行。ビルドでは動かない） |
 | 生成スクリプト（明朝700 のサブセット） | `apps/web/scripts/font-subset.ts`（`pnpm --filter web font-subset`、手動実行。**`pyftsubset` が要る**） |
+| 横線だけの字（「—」など 7 字）が消えないようにする後処理 | `apps/web/scripts/font-min-stroke.py`（手順 A-2。**`fonttools` が要る**） |
+| **フォントが持つ字が空白に描かれないかの検査** | `apps/web/app/styles/font-ink.browser.test.ts`（`pnpm test` で毎回走る） |
 | 純粋関数（CSS の解析・生成）とテスト | `apps/web/app/lib/self-hosted-fonts.ts` |
 | 純粋関数（明朝700 が描く字を集める） | `apps/web/app/lib/head-font-chars.ts`（HTML から）/ `head-font-data-chars.ts`（`data/` から）/ `head-font-data-source.ts`（`data/` の読み取り） |
 | 純粋関数（サブセットの `unicode-range`・字一覧） | `apps/web/app/lib/font-subset.ts` |
@@ -274,7 +276,16 @@ python3 -m venv .venv && .venv/bin/pip install 'fonttools[woff]'
 
 1. `pnpm --filter web fonts`（`fonts.googleapis.com` / `fonts.gstatic.com` / `raw.githubusercontent.com` 以外には接続しない）
 2. 出力されたサイズを上の表に反映し、`public/fonts/` の差分をコミットする
-3. **B に進む**（`fonts.ts` は明朝700 の 122 面を書き戻すので、サブセットを作り直さないと元に戻ってしまう）
+3. **A-2 と B に進む**（`fonts.ts` は明朝700 の 122 面を書き戻すので、サブセットを作り直さないと元に戻ってしまう）
+
+**A-2. 横線だけの字を直す（A のあと、または `font-ink.browser.test.ts` が落ちたとき）**
+
+`.venv/bin/python apps/web/scripts/font-min-stroke.py apps/web/public/fonts`
+
+上流の BIZ UDPGothic は、`—` `–` `―` `−` `_` `¯` U+0304 の線の両端を別々に画素へ丸める。
+倍率 100% の画面では、10・11・13・16px などで両端が重なり、**幅だけ残って空白に見える**
+（Linux の Chromium で消え、Windows の描画でもごく薄くなる）。太さを 1 画素以上に保つ命令へ替える。
+別の字で落ちたら、輪郭が横線 1 本の字ならスクリプトの `CHARS` に足す。
 
 **B. 明朝700 のサブセットを作り直す（`font-subset-coverage.test.ts` が落ちたとき、または A のあと）**
 
