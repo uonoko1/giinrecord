@@ -290,7 +290,8 @@ test("#556 数え上げ: jobs: 直下の job を全部拾えている（拾え�
     "ci.yml:check",
     "ci.yml:shell-tests",
     "ci.yml:lint",
-    "ci.yml:test-etl",
+    "ci.yml:test-etl-1",
+    "ci.yml:test-etl-2",
     "ci.yml:test-web",
     "ci.yml:site-build",
     "ci.yml:docker-web",
@@ -559,10 +560,11 @@ test("#556 値が実測から外れていない（短すぎる = 偽陽性 / 長
   const expected: Record<string, number> = {
     // まとめ役。中身は jq 1 回。
     "ci.yml:check": 5,
-    // 旧 `check` を分けた 5 job。実測は上の表。
+    // 旧 `check` を分けた 6 job。実測は上の表。
     "ci.yml:shell-tests": 15,
     "ci.yml:lint": 15,
-    "ci.yml:test-etl": 15,
+    "ci.yml:test-etl-1": 15,
+    "ci.yml:test-etl-2": 15,
     // Playwright の取得が 1 回 600s まで待つので、ほかより長い（playwright-deps-budget.test.ts）。
     "ci.yml:test-web": 20,
     "ci.yml:site-build": 15,

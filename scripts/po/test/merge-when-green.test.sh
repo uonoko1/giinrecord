@@ -1393,7 +1393,7 @@ test_case "858: 必須の検査が赤ければ、--allow-nonrequired-red があ�
 # 必須の赤がどの種類でも止まること。1 つだけ測って「必須は守られている」と言わない（#757）。
 t_858_each_required_check_red_stops() {
   local name h
-  for name in check gitleaks forbidden-patterns audit pr-closes shell-tests lint test-etl test-web site-build; do
+  for name in check gitleaks forbidden-patterns audit pr-closes shell-tests lint test-etl-1 test-etl-2 test-web site-build; do
     h=$(NAME="$name" bash -c 'cat' <<EOF
 handle() {
   case "\$*" in
@@ -4783,8 +4783,8 @@ t_1162_split_denominator_is_pinned() {
   local req nonreq
   req=$(grep -E '^REQUIRED_CHECKS=' "$PO_DIR/merge-when-green.sh")
   nonreq=$(grep -E '^NONREQUIRED_CHECKS=' "$PO_DIR/merge-when-green.sh")
-  assert_eq 'REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base shell-tests lint test-etl test-web site-build)' "$req" \
-    "必須 11 件（従来の 5 件 + 割った stale-base + check がまとめる 5 件）"
+  assert_eq 'REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base shell-tests lint test-etl-1 test-etl-2 test-web site-build)' "$req" \
+    "必須 12 件（従来の 5 件 + 割った stale-base + check がまとめる 6 件）"
   assert_eq 'NONREQUIRED_CHECKS=(stale-base-net-deletions docker-web)' "$nonreq" \
     "必須でないのは 2 件。stale-base ではなく stale-base-net-deletions（抜け道の口を狭めた）"
   # **`stale-base` が必須でない側に残っていないこと**を、部分一致ではなく**値として**見る
@@ -4802,7 +4802,7 @@ t_1162_split_denominator_is_pinned() {
   done
   assert_eq 0 "$found" "stale-base が NONREQUIRED_CHECKS に在る＝#1162 の穴に戻っている"
 }
-test_case "1162: 割った母数を固定する（必須 11 件 / 必須でない 2 件・値として照合）" \
+test_case "1162: 割った母数を固定する（必須 12 件 / 必須でない 2 件・値として照合）" \
   t_1162_split_denominator_is_pinned
 
 # --- #1180: 毎回鳴る「知らない検査」を黙らせる ------------------------------------------------
