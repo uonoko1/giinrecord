@@ -262,6 +262,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
     <>
       <main className="member">
         <Cover detail={detail} counts={counts} assembly={assembly} />
+        {detail.house === "shugiin" && detail.current === false && <FormerShugiinNotice detail={detail} />}
         {local ? <LocalNotice detail={detail} assembly={assembly} /> : detail.house === "shugiin" && <ShugiinNotice />}
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
         <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
@@ -422,7 +423,7 @@ function currentTerm(detail: MemberDetail) {
 function affiliation(detail: MemberDetail, assembly: Assembly | null = null): string {
   const term = currentTerm(detail);
   const where = isLocalMember(detail) ? assemblyLabel(detail, assembly) : HOUSE_LABEL[detail.house];
-  return [where, term?.district, term?.group].filter(Boolean).join(" ・ ");
+  return [where, term?.district, term?.group, detail.current === false && "元職"].filter(Boolean).join(" ・ ");
 }
 
 /** 地方議員: どの議会の記録で、表決が何の原文かを冒頭で 1 文だけ示す（評価はしない）。 */
@@ -475,6 +476,33 @@ function LossyNameNotice({ match, total, sources }: { match: LossyNameMatch; tot
   );
 }
 
+/**
+ * 衆院の名簿から外れた人（#1045）。名簿に外れた理由と日は書かれていないので、書くのは最後に載っていた名簿の日付までにする。
+ * 理由と日を出すのは、別の一次資料で確かめられた人だけ。
+ */
+function FormerShugiinNotice({ detail }: { detail: MemberDetail }) {
+  const { lastListedAsOf, departure } = detail;
+  return (
+    <p className="member-notice" data-testid="member-former">
+      いまの衆議院の議員一覧には載っていません。
+      {lastListedAsOf && (
+        <>
+          このサイトが確かめたなかで最後に載っていたのは、<span className="num">{formatDate(lastListedAsOf)}</span> 現在の一覧です。
+        </>
+      )}
+      {departure ? (
+        <>
+          <span className="num">{formatDate(departure.date)}</span> {departure.reasonText}（
+          <ExternalLink href={departure.sourceUrl}>{departure.sourceName}</ExternalLink>）。
+        </>
+      ) : (
+        "一覧から外れた理由と日は、一覧に書かれていないので出していません。"
+      )}
+      議員だった間の記録を、そのまま残しています。
+    </p>
+  );
+}
+
 /** 衆院は個人の投票記録が公開されていない事実を、冒頭で 1 文だけ示す（評価はしない）。 */
 function ShugiinNotice() {
   return (
@@ -519,9 +547,12 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <Count n={counts.speech} label="発言" />
         </dl>
       )}
-      <p className="member-profile">
-        <ExternalLink href={detail.sourceUrl}>議員プロフィール（公式）</ExternalLink>
-      </p>
+      {/* 衆院の元職の sourceUrl は、もう本人が載っていない「現在」の一覧を指す（#1045） */}
+      {!(detail.house === "shugiin" && detail.current === false) && (
+        <p className="member-profile">
+          <ExternalLink href={detail.sourceUrl}>議員プロフィール（公式）</ExternalLink>
+        </p>
+      )}
       <CompareAdd memberId={detail.id} />
     </header>
   );

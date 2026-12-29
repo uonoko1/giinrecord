@@ -230,6 +230,9 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
                 <span className="num">{formatSessionRange(shugiinSessions)}</span>です。
               </>
             )}
+            {" "}
+            名簿から外れた人は「元職」として残し、議員だった間の記録を出します。外れた理由と日は名簿に書かれていないので、
+            ほかの一次資料で確かめられた人にだけ書きます。
           </>
         )}
         {sangiinRoster && scope.sangiin && (
