@@ -2,21 +2,21 @@
  "assemblyId": "pref-32",
  "counts": {
   "no": 3,
-  "yes": 30
+  "yes": 31
  },
- "date": "2026-07-02",
- "id": "pref-32-2026-06-20260702-その他表決-ー-2",
- "kind": "その他表決",
+ "date": "2024-06-10",
+ "id": "pref-32-2024-06-20240610-正副議長辞職にかかる表決-ー-1",
+ "kind": "正副議長辞職にかかる表決",
  "number": "ー",
  "page": 4,
  "referredCommittees": [
   "ー"
  ],
- "result": "許可",
- "sessionId": "2026-06",
- "sessionLabel": "令和8年6月定例会",
- "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
- "title": "議長辞職の許可",
+ "result": "決定",
+ "sessionId": "2024-06",
+ "sessionLabel": "令和6年6月定例会",
+ "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0606/index.data/r0606_giinbetu_kekka.pdf",
+ "title": "議長辞職の件（日程追加）",
  "votes": [
   {
    "group": "自民党ネクスト島根",
@@ -42,6 +42,16 @@
    "group": "自民党ネクスト島根",
    "memberId": "p_32_giin03_kawauchi",
    "nameText": "河内大輔",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "",
+   "memberId": "",
+   "nameText": "出川桃子",
    "value": {
     "legend": "賛成",
     "mapped": "賛成",
@@ -203,9 +213,9 @@
    "memberId": "p_32_giin08_takahashi",
    "nameText": "高橋雅彦",
    "value": {
-    "legend": "議長",
-    "mapped": "投票なし",
-    "raw": "議⾧"
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
    }
   },
   {
@@ -233,9 +243,9 @@
    "memberId": "p_32_giin05yamane",
    "nameText": "山根成二",
    "value": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議長"
    }
   },
   {
@@ -253,9 +263,9 @@
    "memberId": "p_32_giin21_ikeda",
    "nameText": "池田一",
    "value": {
-    "legend": "議案と一定の利害関係を有する議員",
-    "mapped": "投票なし",
-    "raw": "除斥"
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
    }
   },
   {
@@ -303,9 +313,9 @@
    "memberId": "p_32_giin11_sonoyama",
    "nameText": "園山繁",
    "value": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
+    "legend": "議案と一定の利害関係を有する議員",
+    "mapped": "投票なし",
+    "raw": "除斥"
    }
   },
   {

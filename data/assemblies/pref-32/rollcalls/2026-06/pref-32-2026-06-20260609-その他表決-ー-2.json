@@ -4,8 +4,8 @@
   "no": 3,
   "yes": 30
  },
- "date": "2026-07-02",
- "id": "pref-32-2026-06-20260702-その他表決-ー-4",
+ "date": "2026-06-09",
+ "id": "pref-32-2026-06-20260609-その他表決-ー-2",
  "kind": "その他表決",
  "number": "ー",
  "page": 4,
@@ -16,7 +16,7 @@
  "sessionId": "2026-06",
  "sessionLabel": "令和8年6月定例会",
  "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/gikai_kako/r0806/index.data/r0806_giinbetu_kekka.pdf",
- "title": "副議長辞職の許可",
+ "title": "議長辞職の許可",
  "votes": [
   {
    "group": "自民党ネクスト島根",
@@ -203,9 +203,9 @@
    "memberId": "p_32_giin08_takahashi",
    "nameText": "高橋雅彦",
    "value": {
-    "legend": "議案と一定の利害関係を有する議員",
+    "legend": "議長",
     "mapped": "投票なし",
-    "raw": "除斥"
+    "raw": "議⾧"
    }
   },
   {
@@ -233,9 +233,9 @@
    "memberId": "p_32_giin05yamane",
    "nameText": "山根成二",
    "value": {
-    "legend": "議長",
-    "mapped": "投票なし",
-    "raw": "議⾧"
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
    }
   },
   {
@@ -253,9 +253,9 @@
    "memberId": "p_32_giin21_ikeda",
    "nameText": "池田一",
    "value": {
-    "legend": "賛成",
-    "mapped": "賛成",
-    "raw": "○"
+    "legend": "議案と一定の利害関係を有する議員",
+    "mapped": "投票なし",
+    "raw": "除斥"
    }
   },
   {
