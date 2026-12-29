@@ -457,7 +457,9 @@ test("#1061 localVote: 議員ごとの件数が assemblies/*/rollcalls/ の memb
 test("#1061 stance: 議員ごとの件数が bills/ の shugiinGroupStance × terms から導ける値と一致する（#1059 で 103 件が黙って消えた種別）", async () => {
   const { byKind, details } = await countTimelines();
   const bills = await readBills();
-  const shugiin = [...details.values()].filter((d) => d.house === "shugiin");
+  // 元職は次の @test が見る。外れたあとの議案を足さないので、いまの bills/ からは導けない（#1045）
+  const former = new Set([...details.values()].filter((d) => d.house === "shugiin" && d.current === false).map((d) => d.id));
+  const shugiin = [...details.values()].filter((d) => d.house === "shugiin" && !former.has(d.id));
   const derived: Record<string, number> = {};
   let withStance = 0;
   for (const b of bills) {
@@ -476,7 +478,8 @@ test("#1061 stance: 議員ごとの件数が bills/ の shugiinGroupStance × te
   }
   assert.ok(withStance > 0, "shugiinGroupStance を持つ議案が 0 件。導出の入力が空になっている");
   assert.ok(shugiin.length > 0, "衆院の議員が 0 人。導出の入力が空になっている");
-  assertSameByMember(byKind.stance ?? {}, derived, "timeline の stance 行と、bills/ の会派賛否 × terms から導ける件数が議員ごとに食い違っている（会派が動いたなら data/ を作り直すこと。#1061）");
+  const seated = Object.fromEntries(Object.entries(byKind.stance ?? {}).filter(([id]) => !former.has(id)));
+  assertSameByMember(seated, derived, "timeline の stance 行と、bills/ の会派賛否 × terms から導ける件数が議員ごとに食い違っている（会派が動いたなら data/ を作り直すこと。#1061）");
 });
 
 /**
@@ -487,6 +490,21 @@ test("#1061 stance: 議員ごとの件数が bills/ の shugiinGroupStance × te
  * 両方が同じように間違っていれば気づかない**（`aggregate.ts` が両方を同じ計算から書くので、
  * 実際に同じように間違いうる）。**ここは `bills/` という別の成果物から導く。**
  */
+/** 名簿から外れた衆院議員が持っていた「会派の態度」の件数。外れたら増えも減りもしない（#1045）。 */
+const FORMER_STANCES: Record<string, number> = { h_42df80d20e: 105 };
+
+test("#1045 衆院の元職: 会派の態度は議員だった国会の議案だけで、外れた時点の件数のまま", async () => {
+  const { byKind, details } = await countTimelines();
+  const former = [...details.values()].filter((d) => d.house === "shugiin" && d.current === false);
+  assert.ok(former.length > 0, "衆院の元職が 0 人。渡辺 孝一（h_42df80d20e）が消えている");
+  const outside = former.flatMap((d) => d.timeline.filter((e) => e.kind === "stance"
+    && !d.terms.some((t) => t.sessionFrom <= e.session && e.session <= (t.sessionTo ?? t.sessionFrom))).map((e) => `${d.id} ${e.kind === "stance" ? e.billId : ""}`));
+  assert.deepEqual(outside, [], "議員でなかった国会の議案に、会派の態度が付いている");
+  for (const [id, n] of Object.entries(FORMER_STANCES)) {
+    if (details.get(id)?.current === false) assert.equal(byKind.stance?.[id] ?? 0, n, `${id} の会派の態度の件数が変わった`);
+  }
+});
+
 test("#1061 bill（衆院）: 議員ごとの件数が bills/ の submitters/supporters と一致する（counts.bills とは別の根拠から導く）", async () => {
   const { byKind, details } = await countTimelines();
   const bills = await readBills();
