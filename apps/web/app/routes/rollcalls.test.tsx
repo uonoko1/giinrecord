@@ -42,6 +42,14 @@ describe("RollCallsPage 一覧", () => {
 });
 
 describe("RollCallsPage 回次で絞り込み", () => {
+  it.each([undefined, 220])("回次 %s の画面から、どの回次の一覧へもリンクで着ける（select は JS が要る）", (session) => {
+    renderPage(session);
+    const links = within(screen.getByRole("navigation", { name: "回次ごとの採決" })).getAllByRole("link");
+    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["第221回", "/rollcalls/221"],
+      ["第220回", "/rollcalls/220"],
+    ]);
+  });
   it("session が指定されればその回次だけ", () => {
     renderPage(220);
     const links = within(screen.getByRole("list")).getAllByRole("link");
