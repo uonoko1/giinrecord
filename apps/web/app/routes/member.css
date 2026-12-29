@@ -1,7 +1,8 @@
 /* 議員ページ. Colours come only from tokens.css; no raw colour codes here. */
 .member { max-width: 720px; margin: 0 auto; padding-bottom: 40px; }
 .member .num { font-variant-numeric: tabular-nums; }
-.member p { margin: 0; }
+/* 詳細度を要素 1 つぶんに抑える。`.x p` だと、下の各クラスが決めた余白まで 0 に戻してしまう */
+:where(.member) p { margin: 0; }
 
 /* 表紙 */
 .member-cover { padding: 14px 20px 0; background: var(--cover); color: var(--cover-fg); }
@@ -9,7 +10,7 @@
 .member-cover-top { display: flex; justify-content: space-between; font-size: 12px; }
 .member-kana { margin-top: 20px; font-size: 12px; letter-spacing: 0.2em; color: var(--brass-on-cover); }
 .member-name { margin: 4px 0 0; font-family: var(--font-head); font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: 0.04em; }
-.member-affil { margin-top: 10px; font-size: 14px; }
+.member-affil { margin-top: 10px; font-size: 14px; line-height: 1.5; }
 .member-term { font-size: 13px; opacity: 0.8; }
 .member-counts { display: flex; margin: 18px 0 0; padding: 14px 0; border-top: 1.5px solid var(--brass-on-cover); }
 .member-count { flex: 1; display: flex; flex-direction: column-reverse; gap: 2px; }
@@ -96,7 +97,7 @@
 .member-est-label { display: inline-block; margin-right: 8px; padding: 0 6px; font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--est-fg); border: 1px dashed var(--est-line); vertical-align: 1px; }
 /* 衆院: 個人投票が無い旨の注記（表紙直下） */
 .member-notice { margin: 14px 20px 0; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--ink); border: 1px dashed var(--est-line); background: var(--est-bg); }
-.member-tab-note { padding: 12px 20px 0; font-size: 12px; color: var(--muted); }
+.member-tab-note { padding: 12px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 /* 会派の態度の折りたたみ（20 件ごえ）: 「さらに表示」は評価語を含まないただのボタン */
 .member-more { padding: 12px 20px 20px; text-align: center; }
 .member-more-button { padding: 8px 16px; background: none; border: 1px solid var(--rule); font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
@@ -123,13 +124,14 @@
   .member-table[data-sp-keep~="stance"] [data-col="stance"],
   .member-table[data-sp-keep~="vote"] [data-col="vote"] { display: table-cell; }
   .member-table[data-sp-keep] .member-fold { display: block; }
+  .member-table td { line-height: 1.5; }
   /* 付託委員会の列は幅を決める。決めないと件名の長さに押されて 3 字幅になり「国土交/通」と割れる。
      6em は院の前置きを含む「衆・経済産業」が 1 行に入る幅 */
   .member-table[data-sp-keep] [data-col="referral"] { width: 6em; }
 }
 
 /* 出典 */
-.member-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.member-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 
 /* 付託委員会のチップ（#1377 / S-01）。絞り込みの切り替え。地は敷かず（紙のまま）、押している間は brass の枠と文字。
    文字 13px に上下 6px で 25px（Issue 413、WCAG 2.5.8 の 24px）。件数は出さない（評価に読まれる） */
@@ -140,3 +142,19 @@
 .member-chip:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .member-referral { display: block; }
 .member-referral + .member-referral { margin-top: 6px; }
+
+/* スマホ幅では、最初の画面に記録が入るように表紙とタブの縦を詰める。情報と文字の大きさは変えない */
+@media (max-width: 479px) {
+  .member-kana { margin-top: 12px; }
+  .member-counts { margin-top: 12px; padding: 12px 0; }
+  .member-profile { display: inline-block; margin-right: 16px; }
+  .member-cover .compare-add { display: inline-flex; }
+  /* 「すべて」と本人の記録を同じ段に置く。見出しは本人の記録の上だけに付く */
+  .member-tabbar { display: flex; flex-wrap: wrap; align-items: flex-end; }
+  .member-tabgroup { min-width: 0; }
+  .member-tabgroup[data-category="self"] { flex: 1 1 0; margin-top: 0; }
+  .member-tabgroup[data-category="self"] :is(.member-tabcat, .member-tabs) { padding-left: 0; }
+  .member-tabgroup[data-category="group"] { flex: 0 0 100%; }
+  .member-tabgroup[data-category="group"] .member-tab { flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; }
+  .member-session-head, .member-date { margin-top: 12px; }
+}
