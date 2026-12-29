@@ -27,7 +27,7 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
   const name = data.assembly?.name ?? "議会";
   return seoMeta({
-    title: `${name}の本会議表決`,
+    title: `${name}の議案ごとの賛否（本会議表決）`,
     description: `${name}の本会議の表決を、議決日・議案名・議決結果と出典つきで並べます。`,
     pathname: location.pathname,
   });
