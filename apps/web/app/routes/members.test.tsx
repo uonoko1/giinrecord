@@ -86,8 +86,89 @@ describe("/members", () => {
     renderMembers();
     await user.type(screen.getByRole("searchbox", { name: /氏名/ }), "存在しない");
     expect(screen.getByText("0 名")).toBeInTheDocument();
-    expect(screen.getByText("該当する議員はいません。")).toBeInTheDocument();
+    expect(screen.getByText("収録している議会の現職議員に、氏名・ふりがなが「存在しない」に一致する人はいません。")).toBeInTheDocument();
     expect(screen.queryAllByRole("heading", { level: 2 })).toHaveLength(0);
+    expect(screen.queryByRole("group", { name: "ほかの一致" })).not.toBeInTheDocument();
+  });
+
+  describe("氏名の欄に、氏名でない語・元職・字体のちがう氏名を入れたとき", () => {
+    const search = () => screen.getByRole("searchbox", { name: /氏名/ });
+    const names = () => [...document.querySelectorAll(".members-item__name")].map((e) => e.textContent);
+
+    it("都道府県名は、選挙区名の一致を人数つきで示し、押すとその人たちが並ぶ。もう一度押すと戻る", async () => {
+      const user = userEvent.setup();
+      renderMembers();
+      await user.type(search(), "東京都");
+      expect(names()).toEqual([]);
+      const button = within(screen.getByRole("group", { name: "ほかの一致" })).getByRole("button", { name: "選挙区名に「東京」を含む 2 名" });
+      expect(button).toHaveAttribute("aria-pressed", "false");
+      expect(screen.getByRole("status")).toHaveTextContent("選挙区名に「東京」を含む 2 名");
+      await user.click(button);
+      expect(names()).toEqual(["佐藤 花子", "蓮舫"]);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+      expect(button).toHaveFocus();
+      expect(screen.getByRole("status")).toHaveTextContent("収録している議会の現職議員 選挙区名に「東京」を含む 2 名");
+      await user.click(button);
+      expect(names()).toEqual([]);
+    });
+
+    it("会派名の一致を示す。押したあとに入力を変えると、氏名の検索に戻る", async () => {
+      const user = userEvent.setup();
+      renderMembers();
+      await user.type(search(), "立憲");
+      await user.click(screen.getByRole("button", { name: "会派名に「立憲」を含む 3 名" }));
+      expect(names()).toEqual(["青木 愛", "佐藤 花子", "蓮舫"]);
+      await user.clear(search());
+      await user.type(search(), "田中");
+      expect(names()).toEqual(["田中 一郎"]);
+    });
+
+    it("氏名の一致と混ぜない（山口という議員だけが先に並び、選挙区の山口は押すまで出ない）", async () => {
+      const user = userEvent.setup();
+      renderMembers([
+        { ...members[0], id: "m_a", name: "山口 壯", kana: "やまぐち つよし", district: "兵庫" },
+        { ...members[0], id: "m_b", name: "北村 経夫", kana: "きたむら つねお", district: "山口" },
+      ]);
+      await user.type(search(), "山口");
+      expect(names()).toEqual(["山口 壯"]);
+      await user.click(screen.getByRole("button", { name: "選挙区名に「山口」を含む 1 名" }));
+      expect(names()).toEqual(["北村 経夫"]);
+    });
+
+    it("元職に一致があれば人数を示し、押すと元職も並ぶ。一致が無ければ出さない", async () => {
+      const user = userEvent.setup();
+      renderMembers([...members, { ...members[0], id: "m_f", name: "元 職太郎", kana: "もと しょくたろう", current: false }]);
+      await user.type(search(), "田中");
+      expect(screen.queryByRole("group", { name: "ほかの一致" })).not.toBeInTheDocument();
+      await user.clear(search());
+      await user.type(search(), "　");
+      expect(screen.queryByRole("group", { name: "ほかの一致" })).not.toBeInTheDocument();
+      await user.type(search(), "元職");
+      const button = screen.getByRole("button", { name: "元職 1 名も含める" });
+      expect(screen.getByRole("status")).toHaveTextContent("0 名 ほかの一致：元職 1 名も含める");
+      await user.click(button);
+      expect(screen.getByRole("status")).toHaveTextContent(/1 名$/);
+      expect(names()).toEqual(["元 職太郎"]);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+      expect(button).toHaveFocus();
+      expect(screen.getByRole("checkbox", { name: "元職も含める" })).toBeChecked();
+    });
+
+    it("字体のちがう氏名も拾い、公式の表記のまま出して、字体がちがうことを人数で示す", async () => {
+      const user = userEvent.setup();
+      renderMembers([
+        { ...members[0], id: "m_a", name: "高橋 克法", kana: "たかはし かつのり" },
+        { ...members[0], id: "p_b", name: "髙橋 豪", kana: "たかはし ごう" },
+      ]);
+      await user.type(search(), "高橋");
+      expect(names()).toEqual(["高橋 克法", "髙橋 豪"]);
+      expect(screen.getByText("うち 1 名は、入力と字体のちがう氏名です。")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("うち 1 名は、入力と字体のちがう氏名です。");
+      await user.clear(search());
+      await user.type(search(), "たかはし");
+      expect(names()).toHaveLength(2);
+      expect(screen.queryByText(/字体のちがう/)).not.toBeInTheDocument();
+    });
   });
 
   it("データ取得前（0名）でも落ちず、取得前と示す", () => {

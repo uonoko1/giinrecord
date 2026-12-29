@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { Link, type MetaArgs, useSearchParams } from "react-router";
 import type { Assembly, AssemblyId } from "@seiji-kiroku/shared";
 import { CoverBrand } from "../components/CoverBrand";
@@ -9,6 +9,10 @@ import { type Dataset, dataset as bundled, type MemberSummary } from "../lib/dat
 import { members as bundledMembers } from "../lib/members";
 import { formatDateTime } from "../lib/format";
 import {
+  countGlyphVariants,
+  type FieldMatch,
+  fieldMatchLabel,
+  filterByField,
   filterMembers,
   foldKanaGroups,
   MEMBERS_FOLD,
@@ -20,6 +24,8 @@ import {
   type MembersScope,
   membersQueryString,
   membersScopeFromQuery,
+  normalizeForSearch,
+  otherFieldMatches,
 } from "../lib/member-search";
 import { metaIdentity, seoMeta, staleHeadTags } from "../lib/seo";
 import "../styles/pages.css";
@@ -53,6 +59,7 @@ function useSingleHeadMeta(key: string) {
 }
 
 const count = (n: number) => n.toLocaleString("ja-JP");
+const otherLabel = (o: FieldMatch & { count: number }) => `${fieldMatchLabel(o)} ${count(o.count)} 名`;
 
 /**
  * 名簿の全件は lib/members.ts に分けてある（数えるだけのページに gzip 40KB を読ませないため）。
@@ -62,6 +69,8 @@ const count = (n: number) => n.toLocaleString("ja-JP");
 export default function Members({ data = bundled, members = bundledMembers }: { data?: Dataset; members?: readonly MemberSummary[] }) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
+  // 氏名の代わりに照合する欄。入力を変えたら氏名の検索に戻す。
+  const [fieldMatch, setFieldMatch] = useState<FieldMatch | null>(null);
   const searchId = useId();
   const formerId = useId();
   const listId = useId();
@@ -97,13 +106,24 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   }
 
   // 既定は現職（最新回次の名簿に載っている人）だけ。元職も事実なのでトグルで同じ一覧に出す。current が無い古いデータは現職扱い。
-  const all = useMemo(
-    () => members.filter((m) => (!assemblyId || memberAssemblyId(m) === assemblyId) && (includeFormer || m.current !== false)),
-    [members, assemblyId, includeFormer],
-  );
+  const inAssembly = useMemo(() => members.filter((m) => !assemblyId || memberAssemblyId(m) === assemblyId), [members, assemblyId]);
+  const all = useMemo(() => inAssembly.filter((m) => includeFormer || m.current !== false), [inAssembly, includeFormer]);
   const groups = useMemo(() => distinctSorted(all.map((m) => m.group)), [all]);
   const districts = useMemo(() => distinctSorted(all.map((m) => m.district)), [all]);
-  const hits = useMemo(() => filterMembers(all, { query, group, district }), [all, query, group, district]);
+  const inScope = useMemo(() => filterMembers(all, { group, district }), [all, group, district]);
+  const formerInScope = useMemo(() => filterMembers(inAssembly, { group, district }).filter((m) => m.current === false), [inAssembly, group, district]);
+  const search = useCallback(
+    (list: MemberSummary[]) => (fieldMatch ? filterByField(list, fieldMatch, assemblyName) : filterMembers(list, { query })),
+    [query, fieldMatch, assemblyName],
+  );
+  const hits = useMemo(() => search(inScope), [search, inScope]);
+  const others = useMemo(() => otherFieldMatches(inScope, query, assemblyName), [inScope, query, assemblyName]);
+  const formerHits = useMemo(() => (normalizeForSearch(query) === "" ? 0 : search(formerInScope).length), [query, search, formerInScope]);
+  const hasOthers = others.length > 0 || formerHits > 0;
+  const formerLabel = `元職 ${count(formerHits)} 名も含める`;
+  const unseen = [...(fieldMatch ? [] : others.map(otherLabel)), ...(formerHits > 0 && !includeFormer ? [formerLabel] : [])];
+  const variants = fieldMatch ? 0 : countGlyphVariants(hits, query);
+  const variantNote = variants > 0 ? `うち ${count(variants)} 名は、入力と字体のちがう氏名です。` : "";
   const allSections = useMemo(() => groupByKanaRow(hits), [hits]);
   // 絞り込んでいる間は折りたたまない。絞った結果が 200 名を超えるのは稀で、さらに「さらに表示」を押させない。
   const filtering = query !== "" || group !== "" || district !== "";
@@ -140,7 +160,10 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                   type="search"
                   className="members-input"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setFieldMatch(null);
+                  }}
                   placeholder="例：ふじかわ"
                   autoComplete="off"
                 />
@@ -199,18 +222,45 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                 折りたたみ中は表示中の人数も読む。該当数だけだと、直列に読む利用者は全員を辿れると思って読み進める。
               */}
               <p className="members-status" role="status">
-                {heading}　{count(hits.length)} 名
-                {fold.hidden > 0 && `（うち ${count(hits.length - fold.hidden)} 名を表示中）`}
+                {heading}　{fieldMatch && `${fieldMatchLabel(fieldMatch)} `}
+                {count(hits.length)} 名{fold.hidden > 0 && `（うち ${count(hits.length - fold.hidden)} 名を表示中）`}
+                {variantNote && `　${variantNote}`}
+                {unseen.length > 0 && `　ほかの一致：${unseen.join("、")}`}
               </p>
               <p className="members-count" aria-hidden="true">
                 <span className="num">{count(hits.length)} 名</span>
                 {hits.length !== all.length && <span className="members-count__of">／ {count(all.length)} 名</span>}
               </p>
+              {variantNote && (
+                <p className="note" aria-hidden="true">
+                  {variantNote}
+                </p>
+              )}
+              {hasOthers && (
+                <div className="members-others" role="group" aria-label="ほかの一致">
+                  <span className="members-field__label">ほかの一致</span>
+                  {others.map((o) => {
+                    const pressed = fieldMatch?.field === o.field && fieldMatch.term === o.term;
+                    return (
+                      <button key={fieldMatchLabel(o)} type="button" className="members-other" aria-pressed={pressed} onClick={() => setFieldMatch(pressed ? null : o)}>
+                        {otherLabel(o)}
+                      </button>
+                    );
+                  })}
+                  {formerHits > 0 && (
+                    <button type="button" className="members-other" aria-pressed={includeFormer} onClick={() => changeIncludeFormer(!includeFormer)}>
+                      {formerLabel}
+                    </button>
+                  )}
+                </div>
+              )}
             </section>
 
             <section className="section" aria-label="議員一覧" id={listId}>
               {fold.groups.length === 0 ? (
-                <p className="note">該当する議員はいません。</p>
+                <p className="note">
+                  {query === "" || fieldMatch ? "該当する議員はいません。" : `${heading}に、氏名・ふりがなが「${query}」に一致する人はいません。`}
+                </p>
               ) : (
                 fold.groups.map((s) => (
                   <div key={s.row} className="members-row-group">
