@@ -1,0 +1,20 @@
+# workflow の action はコミット SHA で固定してある（packages/etl/test/workflow-action-pins.test.ts）。
+# 固定すると更新が自動では届かないので、ここが届ける。npm は宣言しない（security update はこのファイルと無関係に動く）。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # 乗っ取られた版は公開から数日で見つかることが多い。出た直後の版には上げない。
+    cooldown:
+      default-days: 7
+    # PR は最大 2 本。壊れうる major を分け、minor / patch がそれに足止めされないようにする。
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+      actions-major:
+        update-types: [major]
