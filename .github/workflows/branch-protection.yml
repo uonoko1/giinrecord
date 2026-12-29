@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: unit tests (gh / report.sh are stubs, no network)
         run: |
           bash deploy/test/branch-protection.test.sh
@@ -63,7 +63,7 @@ jobs:
       - name: GitHub App の token（software-factory 決定 0013。無ければ飛んで PAT に落ちる）
         id: app
         if: github.event_name != 'pull_request' && vars.FACTORY_APP_ID != ''
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}

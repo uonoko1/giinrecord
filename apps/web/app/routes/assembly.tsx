@@ -8,10 +8,10 @@ import { type Dataset, dataset as bundled, type MemberSummary } from "../lib/dat
 import { members as bundledMembers } from "../lib/members";
 import { formatDate, formatDateTime } from "../lib/format";
 import { memberAssemblyId } from "../lib/member-search";
+import { isCurrentMember } from "../lib/members-count";
 import { seoMeta } from "../lib/seo";
 import "../styles/pages.css";
 import "./assemblies.css";
-import { isCurrentMember } from "../lib/members-count";
 
 const KIND_LABEL = { national: "国会", prefectural: "都道府県議会", municipal: "政令指定都市議会" } as const;
 
@@ -28,37 +28,29 @@ export function meta({ location, params }: MetaArgs) {
   });
 }
 
+type PageSources = { data?: Dataset; sessions?: ReadonlyMap<string, AssemblySession[]>; allMembers?: readonly MemberSummary[] };
+
 /**
- * /assemblies/{id}（#158）。データは index.json をビルド時にバンドルし、URL の id で引く（loader 無し）。
+ * 地方の採決は国会の `/rollcalls` に混ぜず `/assemblies/{id}/rollcalls` へ送る。`/rollcalls/{session}` は回次の数で切る作りで、
+ * 地方の会期 id は数ではない（宮城 `398`・佐賀 `2026-06-teirei-list06680`。docs/DATA_CONTRACT.md「地方議会の採決の URL」）。
  *
- * **国会**は既存の一覧（`/members?assembly=`）と採決（`/rollcalls`）へ送る（**この経路は変えない**）。
- * **地方議会**はここで議員と会期を並べ、表決のある議会は `/assemblies/{id}/rollcalls` へ送る（#791）。
- *
- * **地方の採決を国会の `/rollcalls` に混ぜない**理由は docs/DATA_CONTRACT.md「地方議会の採決の URL」に書いた:
- * `/rollcalls/{session}` は回次の**数**で切る作りで、地方の会期 id は数ではない
- * （宮城 `398`・佐賀 `2026-06-teirei-list06680`）。
- *
- * 採決の件数は `sessions.json` の `rollcalls` の合計（ETL の公表集計）を使い、**ここで数え直さない**。
- * `rollcalls/index.json`（地方 11 県で 1,369 行）をブラウザへバンドルしないため（#441 と同じ理由）。
+ * 表決の件数は `sessions.json` の `rollcalls` の合計（ETL の公表集計）で、ここで数え直さない。
+ * `rollcalls/index.json` をブラウザへバンドルしないため（#441）。
  */
-export default function AssemblyRoute({ data = bundled, sessions, allMembers }: { data?: Dataset; sessions?: ReadonlyMap<string, AssemblySession[]>; allMembers?: readonly MemberSummary[] }) {
+export default function AssemblyRoute({ data = bundled, sessions, allMembers }: PageSources) {
   const { id = "" } = useParams();
   return <AssemblyPage id={id} data={data} sessions={sessions} allMembers={allMembers} />;
 }
 
 const collator = new Intl.Collator("ja");
 
-/**
- * Issue 441: 名簿の全件（`members/index.json`）は `Dataset` から出して **lib/members.ts** に分けた。
- * **この画面は従来どおり全件を読む**——議員 1 人ずつの氏名・ふりがな・会派・選挙区を並べるので。
- */
-export function AssemblyPage({ id, data = bundled, sessions = bundledSessions(), allMembers = bundledMembers }: { id: string; data?: Dataset; sessions?: ReadonlyMap<string, AssemblySession[]>; allMembers?: readonly MemberSummary[] }) {
+/** 名簿の全件（lib/members.ts）を読む。議員 1 人ずつの氏名・ふりがな・会派・選挙区を並べるため（#441 で Dataset から分けた）。 */
+export function AssemblyPage({ id, data = bundled, sessions = bundledSessions(), allMembers = bundledMembers }: PageSources & { id: string }) {
   const assembly = findAssembly(data.assemblies ?? DIET_ASSEMBLIES, id);
   if (!assembly) return <NotFound />;
   const members = allMembers.filter((m) => memberAssemblyId(m) === assembly.id);
-  // 見出しの人数は**現職だけ**（#355）。議会名のすぐ下に出るので「その議会の議員数」として読まれ、
-  // 元職を足すと参院が 307 名 = 定数248超えになる。
-  // 一覧そのものは元職も「元職」の印つきで載せる（収録していることを示すため。設計どおり）。
+  // 見出しの人数は現職だけ（#355）。議会名の下で「その議会の議員数」と読まれ、元職を足すと参院が定数 248 を超える。
+  // 一覧には元職も「元職」の印つきで載せる（収録していることを示すため）。
   const currentCount = members.filter(isCurrentMember).length;
   return (
     <>
@@ -77,12 +69,8 @@ export function AssemblyPage({ id, data = bundled, sessions = bundledSessions(),
             </a>
           </p>
         </header>
-        {isDietAssemblyId(assembly.id) ? <DietSections assembly={assembly} data={data} /> : <LocalSections assembly={assembly} members={members} sessions={sessions.get(assembly.id)} />}
-        <section className="section">
-          <div className="links">
-            <Link to="/assemblies">議会一覧</Link>
-          </div>
-        </section>
+        {isDietAssemblyId(assembly.id) ? <DietSections assembly={assembly} data={data} /> : <LocalSections assembly={assembly} members={members} sessions={sessions.get(assembly.id) ?? []} />}
+        <AssembliesLink />
       </main>
       <SiteFooter />
     </>
@@ -97,18 +85,23 @@ function NotFound() {
           <CoverBrand to="/" />
           <h1 className="cover__title">この議会はありません</h1>
         </header>
-        <section className="section">
-          <div className="links">
-            <Link to="/assemblies">議会一覧</Link>
-          </div>
-        </section>
+        <AssembliesLink />
       </main>
       <SiteFooter />
     </>
   );
 }
 
-/** 国会: 議員は既存の一覧へ（議会の絞り込みつき）。参院は記名採決の一覧へ、衆院は個人票が無い事実を1文だけ */
+function AssembliesLink() {
+  return (
+    <section className="section">
+      <div className="links">
+        <Link to="/assemblies">議会一覧</Link>
+      </div>
+    </section>
+  );
+}
+
 function DietSections({ assembly, data }: { assembly: Assembly; data: Dataset }) {
   const sangiin = assembly.id === "diet-sangiin";
   return (
@@ -128,13 +121,13 @@ function DietSections({ assembly, data }: { assembly: Assembly; data: Dataset })
   );
 }
 
-function LocalSections({ assembly, members, sessions }: { assembly: Assembly; members: MemberSummary[]; sessions: AssemblySession[] | undefined }) {
+function LocalSections({ assembly, members, sessions }: { assembly: Assembly; members: MemberSummary[]; sessions: readonly AssemblySession[] }) {
   const disclosure = disclosureFor(assembly.id);
   const sorted = [...members].sort((a, b) => collator.compare(a.kana, b.kana));
-  const rollcallCount = (sessions ?? []).reduce((n, x) => n + x.rollcalls, 0);
+  const rollcallCount = sessions.reduce((n, x) => n + x.rollcalls, 0);
   return (
     <>
-      {/* #791: 表決のある議会だけ。0 件のときにリンクを出すと、空の一覧が「表決が無かった」と読める（#757） */}
+      {/* 0 件のときにリンクを出すと、空の一覧が「表決が無かった」と読める（#757） */}
       {rollcallCount > 0 && (
         <section className="section entry" aria-label="さがす">
           <Link className="entry__link" to={`/assemblies/${assembly.id}/rollcalls`}>
@@ -202,7 +195,7 @@ function LocalSections({ assembly, members, sessions }: { assembly: Assembly; me
         <h2 id="assembly-sessions-heading" className="section__title">
           会期
         </h2>
-        {!sessions || sessions.length === 0 ? (
+        {sessions.length === 0 ? (
           <p className="note">会期の一覧は未取得です。</p>
         ) : (
           <div className="assemblies-table-wrap">
