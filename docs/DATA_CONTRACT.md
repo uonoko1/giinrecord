@@ -308,6 +308,8 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - `Σ groups[].size === votes.length`（会派人数と個人票の件数は一致する）。
 - `MemberSummary.group` は会派の正式名称（投票結果ページと同じ表記。名簿の略称「自民」「い党」等は ETL が解決する）。解決できなかった略称は原文のまま入り `unmatched-groups.json` に載る。
 - `MemberSummary.current` は最新回次（`meta.sessions` の最大）の名簿に載っているか。辞職・任期満了・補選で入れ替わった議員も `false` のまま残り、票の事実は消えない。Web の `/members` は既定で現職のみを出し、トグルで元職も出す。
+- **衆院の元職（#1045）**: 衆院の名簿は「現在」の 1 枚だけなので、外れた人は前回出力から引き継いで `current: false` で残す（`packages/etl/src/shugiin-roster.ts`）。`lastListedAsOf` は最後に載っていた議員一覧の「…現在」の日付で、**在職の終わりの日ではない**（一覧は辞職や死去のあともしばらく直らない）。`departure`（日付・理由・出典）は一次資料で確かめた人にだけ付く。どちらも `current: false` の議員だけが持つ。「会派の態度」は在職中に作った行だけを残し、外れたあとは足さない（議案に採決の日が無いため）。
+  名簿から一度に 10 人を超えて消えたら、取り漏れとみなして ETL を止める。続けて載っている人の過半で当選回数が増えていれば総選挙とみなし、入れ替わりの数ではなく全体の人数の減り方で同じ上限を使う。総選挙のあとの名簿は、次の国会を取り込むまで使わない。衆院の id は氏名とふりがなから作るので、当選回数がつながらない同姓同名の人が現れたときも止める。
 - **`members/by-assembly.json`（#441）**: `members/index.json` を議会ごとに数えた行（`{ assemblyId, current, total }`）。`assemblyId` 昇順で、**0 人の議会の行は書かない**（行が無い＝0 人）。`assemblyId` の無い古い行は `diet-{house}` として数える。
   `current` は `current !== false` の行数（現職）、`total` はその議会の全行数（**元職を含む**）。**2 つある理由**は画面で数えるものが違うから: `/` と `/assemblies` は「今この議会にいる人数」なので `current`（元職を足すと参議院が 307 名になり**定数248を超える**。#351/#355）、`/coverage` は「何を収録しているか」なので `total`。この違いは意図的で、どちらも事実。
   `/`・`/assemblies`・`/coverage` は議員について「議会ごとに何人か」しか使わないのに `members/index.json` 全件（1,057 行 / raw 259KB / gzip 40KB）を読んでいたので、この集計（raw 602B / gzip 187B）だけを読むようにした。`members/index.json` は `/members` の一覧と `/assemblies/{id}` で使うので残る（**あちらは全件が要る**）。
