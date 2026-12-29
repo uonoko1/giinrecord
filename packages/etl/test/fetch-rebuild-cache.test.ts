@@ -179,14 +179,14 @@ describe("回次を渡し忘れない（#294 の回帰防止）", () => {
    * 静かに戻り、6 時間の run が前進しなくなる（症状が出るのは本番の作り直しのときだけで、
    * テストでは気づけない）。**回次を引数に持つ source は必ず session を渡す**ことを固定する。
    *
-   * 例外は衆院名簿（`shugiin-members.ts`）だけ。URL に回次が無く常に「現在」を返すので、
-   * 回次で古さを判定できない（下の allowlist）。
+   * 例外は衆院名簿（`shugiin-members.ts`）と国会会期一覧（`diet-sessions.ts`）。どちらも URL に回次が無く
+   * 常に「現在」を返すので、回次で古さを判定できない（下の allowlist）。
    */
   test("session を引数に持つ source の noCache 取得は session を渡している", async () => {
     const dirUrl = new URL("../src/sources/", import.meta.url);
     const offenders: string[] = [];
     // 回次で古さを判定できないファイル（理由はコード中のコメント）
-    const allowlist = new Set(["shugiin-members.ts"]);
+    const allowlist = new Set(["shugiin-members.ts", "diet-sessions.ts"]);
     for (const name of await readdir(dirUrl)) {
       if (!name.endsWith(".ts") || allowlist.has(name)) continue;
       const src = await readFile(new URL(name, dirUrl), "utf-8");

@@ -93,7 +93,7 @@ jobs:
         timeout-minutes: 330
         shell: bash
         env:
-          # 空（cron）なら回次を渡さず、ETL の既定（packages/etl/src/dataset.ts の DEFAULT_SESSIONS）に任せる（#1643）
+          # 空（cron）なら回次を渡さず、ETL の既定（国会会期一覧から決める。packages/etl/src/default-sessions.ts）に任せる（#1643）
           SESSIONS: ${{ github.event.inputs.sessions }}
           # 作り直し（#294）のときだけ、**最新回次より古い回次**の取得を .cache から読む。
           # 日次 cron・sessions だけの手動実行では rebuild が空なので '' になり、無効のまま
@@ -299,6 +299,14 @@ jobs:
           done
           echo "PR #$PR が 30 分以内にマージされなかった（required check が走っていない／失敗？）" >> "$GITHUB_STEP_SUMMARY"
           exit 1
+
+      # 第222回は、日次が毎日成功したまま 85 日間 1 件も入らなかった（#1643）。召集から 7 日たっても data/ に無い国会が在れば赤にする。
+      # 公開のあとに置くのは、この赤で毎日のデータまで止めないため。
+      - name: 召集された国会が data/ に入っているか（会期一覧と照合）
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --entrypoint node \
+            -v "$PWD/data:/app/data:ro" -v "$PWD/packages/etl/.cache:/app/packages/etl/.cache" \
+            giinrecord-etl:ci --import tsx src/session-check-cli.ts
 
       - name: Open failure Issue (deduped by title)
         if: failure()
