@@ -10,7 +10,7 @@ import { dirname, resolve } from "node:path";
 //
 //   apps/web の vitest（vitest.config.ts の include: ["app/**/*.test.{ts,tsx}"]） — 実測 85 本
 //   packages/etl/test/*.test.ts（etl 自身の package.json の test スクリプト）    — 実測 83 本（このファイルを置く前）
-//   scripts/ci/test/*.test.sh（ci.yml のインラインな for ループ）              — 実測 6 本
+//   scripts/ci/test/*.test.sh（ci.yml が run-parallel.sh に渡す glob）              — 実測 6 本
 //
 // 実測（このテストを入れる前、origin/main で再現）:
 //   apps/web/app/lib/font-subset-coverage.test.ts を削除
@@ -151,6 +151,11 @@ test("#533: ci.yml は scripts/ci/test/*.test.sh を今も走らせている（�
     ci.includes("scripts/ci/test/*.test.sh"),
     "ci.yml が scripts/ci/test/*.test.sh を走らせていない。下限を守っても、走らなければ意味がない。",
   );
+});
+
+test("ci.yml は web と web 以外の test を全部走らせている（job を分けても、どの package も漏れない）", () => {
+  const steps = read(".github/workflows/ci.yml").split("\n").filter((l) => /^ {6}- run: pnpm .*\btest$/.test(l)).map((l) => l.trim());
+  assert.deepEqual(steps.sort(), ["- run: pnpm --filter '!web' test", "- run: pnpm --filter web test"]);
 });
 
 test("#533: package.json は apps/web を pnpm -r test の対象に含めている（pnpm test が web を走らせなくなっても落ちる）", () => {

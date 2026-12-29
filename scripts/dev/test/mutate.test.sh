@@ -1064,13 +1064,13 @@ t_expect_is_per_file() {
 }
 
 # ---- CI が本当にこのテストを走らせること -------------------------------------------------------
-# 「共通の道具を作る」は、CI が走らせて初めて効く。ci.yml の for ループの glob を固定する。
+# 「共通の道具を作る」は、CI が走らせて初めて効く。ci.yml が run-parallel.sh に渡す glob を固定する。
 # （scripts/dev/test/ を glob から外すと、この道具の防御が黙って死ぬ）
 t_ci_runs_this_test_file() {
   local ci="$HERE/../../../.github/workflows/ci.yml"
   [[ -f $ci ]] || { fail "ci.yml が見つからない: $ci"; return 0; }
-  local line; line=$(grep -F 'deploy/test/*.test.sh; do' "$ci" || true)
-  assert_ne "" "$line" "ci.yml に bash テストの for ループがある"
+  local line; line=$(grep -A3 -F 'bash scripts/ci/run-parallel.sh --min' "$ci" | grep -v '^ *#' || true)
+  assert_ne "" "$line" "ci.yml が run-parallel.sh で bash テストを流している"
   assert_contains "$line" 'scripts/dev/test/*.test.sh' "ci.yml が scripts/dev/test/*.test.sh を走らせる"
 }
 

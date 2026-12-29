@@ -288,6 +288,11 @@ test("#556 数え上げ: jobs: 直下の job を全部拾えている（拾え�
   assert.deepEqual(found, [
     "branch-protection.yml:guard",
     "ci.yml:check",
+    "ci.yml:shell-tests",
+    "ci.yml:lint",
+    "ci.yml:test-etl",
+    "ci.yml:test-web",
+    "ci.yml:site-build",
     "ci.yml:docker-web",
     "ci.yml:stale-base",
     // #1162: `--net-deletions` を `stale-base` から割った job。**check-run 名は job 名**なので、
@@ -552,9 +557,15 @@ test("#556 uses: の job に timeout-minutes を書かない（GitHub が受け�
  */
 test("#556 値が実測から外れていない（短すぎる = 偽陽性 / 長すぎる = 止まらない）", () => {
   const expected: Record<string, number> = {
-    // #1056: 実測 min 414 / med 629 / p90 652 / max 658s（n=26、2026-09-27、ref 0f734507 以降）。
-    // max の 2.7 倍。**ci.yml 側からは数を消した**（2 か所にあると片方が腐る。上の表を見よ）。
-    "ci.yml:check": 30,
+    // まとめ役。中身は jq 1 回。
+    "ci.yml:check": 5,
+    // 旧 `check` を分けた 5 job。実測は上の表。
+    "ci.yml:shell-tests": 15,
+    "ci.yml:lint": 15,
+    "ci.yml:test-etl": 15,
+    // Playwright の取得が 1 回 600s まで待つので、ほかより長い（playwright-deps-budget.test.ts）。
+    "ci.yml:test-web": 20,
+    "ci.yml:site-build": 15,
     // #1056: 実測 min 82 / med 99 / p90 110 / max 114s（n=53、2026-09-27）。max の 10.5 倍。
     "ci.yml:docker-web": 20,
     "ci.yml:stale-base": 10,

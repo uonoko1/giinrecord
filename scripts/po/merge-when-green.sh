@@ -56,7 +56,7 @@ DATA_BRANCH="data/refresh"
 # このうち **必須 5 件** / **必須でない 2 件（stale-base, docker-web）**。
 # **#1162 で `stale-base` job を 2 つに割ったので、いまは 1 PR につき **8 件**で
 # **必須 6 件** / **必須でない 2 件（stale-base-net-deletions, docker-web）**
-# （下の #1162 の節に理由が在る。**この行の 7 件は #858 当時の実測であって、いまの値ではない**）。
+# （`check` を分けたぶん、必須はさらに 5 件増えた。一覧は下の配列。**この行の 7 件は #858 当時の実測であって、いまの値ではない**）。
 #
 # **なぜ `stale-base` が必須でない側なのか**——**これが #858 の本題である**。
 # `stale-base` の 2 つ目の step（`--net-deletions`、#836）は、#846 の担当者自身が
@@ -113,7 +113,8 @@ DATA_BRANCH="data/refresh"
 # fail-closed）。**実測**: どちらの配列にも載せずに赤くすると、`知らない検査があります` を
 # 出したうえで**必須として止まる**（`scripts/po/test/merge-when-green.test.sh` の
 # `t_1162_data_freshness_red_never_merges_even_with_flag` が、まさにその形を固定している）。
-REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base)
+# `check` がまとめる 5 job もここに置く: 赤なら `check` を待たずに止まる。
+REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base shell-tests lint test-etl test-web site-build)
 NONREQUIRED_CHECKS=(stale-base-net-deletions docker-web)
 
 # PR_GATED_CHECKS — **「この PR で走る対象ではなかった」検査の名前**（#1180）。**第 3 の箱である。**
@@ -201,7 +202,7 @@ PR_GATED_CHECKS=(issue-secrets guard)
 # `github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'`。
 # **PR では構造的に必ず skipped**（実測 60 PR / 60 PR）。載せないと**全 PR が永久に止まる。**
 #
-# **`docker-web` を載せない理由（測って決めた）**: `docker-web` は `needs: check` で、
+# **`docker-web` を載せない理由（測って決めた。当時は `needs: check`、いまは `needs: site-build` で同じ理屈）**:
 # **`if:` を持たない**。**skipped になったのは「`check` が赤くて上流で落ちた」ときだけ**である。
 #   **実測: `docker-web` が skipped の PR = {1084, 1092, 1103}**
 #          **`check` が failure の PR   = {1084, 1092, 1103}**  ——**3/3 で完全に一致。**
@@ -1443,6 +1444,10 @@ $NONREQUIRED_RED_LOGS"
       # `all N checks green` は嘘である。**ログは後から「何が起きたか」を読む唯一の記録**なので、
       # そこに嘘が混ざると、次に事故を調べる人が誤った前提から出発する。
       PROCEEDED_OVER_RED=$NONREQUIRED_RED_DETAIL
+    fi
+    # `check` は 5 job が終わってから作られる。その隙間の「全部緑」は、まだ `check` を見ていない。
+    if [[ -z "$pending" ]] && grep -q $'\tshell-tests\t' <<<"$checks" && ! grep -q $'\tcheck\t' <<<"$checks"; then
+      pending=check
     fi
     if [[ -z "$pending" && "$total" -gt 0 ]]; then
       if update_if_behind; then
