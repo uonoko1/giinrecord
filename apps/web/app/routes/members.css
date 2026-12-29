@@ -5,6 +5,8 @@
 .members-input, .members-select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; width: 100%; box-sizing: border-box; }
 .members-input:focus, .members-select:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
 .members-selects { display: flex; gap: 10px; }
+/* 押せる高さは 18 + 3×2 = 24px（WCAG 2.5.8） */
+.members-uncollected { align-self: flex-start; padding-block: 3px; font-size: 12px; line-height: 1.5; }
 /* Issue 413（WCAG 2.5.8）: label 全体が押せる範囲。文字 13px に上下 6px ずつ足して 25px にする */
 .members-check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); padding-block: 6px; }
 .members-check input { accent-color: var(--brass); margin: 0; }
