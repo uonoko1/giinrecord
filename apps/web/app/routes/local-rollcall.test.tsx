@@ -155,6 +155,20 @@ describe("LocalRollCallPage 行き先", () => {
 });
 
 describe("LocalRollCallPage meta", () => {
+  const titleOf = (over: Partial<LocalRollCall>) =>
+    (routeMeta({ data: { rollCall: { ...withCounts, kind: "知事提出議案", title: "条例の一部改正について", sessionLabel: "令和8年6月定例会", ...over }, assembly, meta: assemblyMeta } } as never).find((t) => "title" in t) as { title: string }).title;
+
+  it.each([
+    ["番号の原文を議会名の次に置く", { number: "第15号" }, "鳥取県議会 第15号 条例の一部改正について"],
+    ["数字だけの番号には種別を添える", { number: "92" }, "鳥取県議会 知事提出議案92 条例の一部改正について"],
+    ["注記つきの種別は番号に添えない", { number: "120", kind: "知事提出議案（※は議員提出）" }, "鳥取県議会 120 条例の一部改正について"],
+    ["番号が空なら落とす", { number: "" }, "鳥取県議会 条例の一部改正について"],
+    ["番号が「〃」なら落とす", { number: "〃" }, "鳥取県議会 条例の一部改正について"],
+    ["案件名が番号そのものなら 2 度書かない", { number: "会第３号", title: "会第３号" }, "鳥取県議会 会第３号"],
+  ])("title: %s", (_, over, head) => {
+    expect(titleOf(over)).toBe(`${head} ・ 令和8年6月定例会 採決の賛否 ・ 議員レコード`);
+  });
+
   it("title は議案名、description は評価を含まない事実だけ", () => {
     const tags = routeMeta({ data: { rollCall: withCounts, assembly, meta: assemblyMeta }, location: { pathname: "/assemblies/pref-31/rollcalls/x" } } as never);
     const title = tags.find((t) => "title" in t) as { title: string };
