@@ -1390,10 +1390,10 @@ EOF
 }
 test_case "858: 必須の検査が赤ければ、--allow-nonrequired-red があってもマージしない" t_858_required_red_never_merges_even_with_flag
 
-# 必須の赤が 5 種類それぞれで止まること。1 つだけ測って「必須は守られている」と言わない（#757）。
+# 必須の赤がどの種類でも止まること。1 つだけ測って「必須は守られている」と言わない（#757）。
 t_858_each_required_check_red_stops() {
   local name h
-  for name in check gitleaks forbidden-patterns audit pr-closes; do
+  for name in check gitleaks forbidden-patterns audit pr-closes shell-tests lint test-etl-1 test-etl-2 test-web site-build; do
     h=$(NAME="$name" bash -c 'cat' <<EOF
 handle() {
   case "\$*" in
@@ -1411,7 +1411,29 @@ EOF
     assert_not_contains "$LOG" $'pr\tmerge' "$name: マージしない"
   done
 }
-test_case "858: 必須 5 件はそれぞれ単独で赤でも止まる（母数を 1 件で測らない）" t_858_each_required_check_red_stops
+test_case "858: 必須の検査はそれぞれ単独で赤でも止まる（母数を 1 件で測らない）" t_858_each_required_check_red_stops
+
+# `check` は分けた job が終わってから作られる。その隙間を「全部緑」と読まない。
+t_waits_for_check_to_appear() {
+  local h; h=$(handler <<'EOF'
+handle() {
+  case "$*" in
+    "pr view 12 --json"*) echo '{"state":"OPEN","isDraft":false,"headRefName":"feat/x","mergeStateStatus":"CLEAN","url":"u","headRefOid":"oid1"}' ;;
+    "api repos/uonoko1/giinrecord/commits/"*"/check-runs"*)
+      if [ "$(bump)" -lt 3 ]; then echo '{"check_runs":[{"name":"shell-tests","status":"completed","conclusion":"success","started_at":"t1"}]}'
+      else echo '{"check_runs":[{"name":"shell-tests","status":"completed","conclusion":"success","started_at":"t1"},{"name":"check","status":"completed","conclusion":"success","started_at":"t2"}]}'; fi ;;
+    "pr merge 12 --squash --delete-branch") echo merged ;;
+    *) echo "unexpected: $*" >&2; exit 99 ;;
+  esac
+}
+EOF
+)
+  run_script "$h" merge-when-green.sh --no-review 'レビュアーを立てられない障害中' 12
+  assert_eq 0 "$STATUS" "check が出てから緑になれば進む: $ERR"
+  assert_contains "$ERR" "pending: check" "check がまだ無い間は待つ"
+  assert_contains "$ERR" "all 2 checks green" "check を数えてから緑と言う"
+}
+test_case "まとめ役の check がまだ作られていない間は、緑と読まずに待つ" t_waits_for_check_to_appear
 
 # **知らない名前は必須として扱う**（fail-closed）。新しい job が増えたとき、
 # 黙って「必須でない」側に落ちてはいけない。
@@ -4761,8 +4783,8 @@ t_1162_split_denominator_is_pinned() {
   local req nonreq
   req=$(grep -E '^REQUIRED_CHECKS=' "$PO_DIR/merge-when-green.sh")
   nonreq=$(grep -E '^NONREQUIRED_CHECKS=' "$PO_DIR/merge-when-green.sh")
-  assert_eq 'REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base)' "$req" \
-    "必須 6 件（従来の 5 件 + 割った stale-base）"
+  assert_eq 'REQUIRED_CHECKS=(check gitleaks forbidden-patterns audit pr-closes stale-base shell-tests lint test-etl-1 test-etl-2 test-web site-build)' "$req" \
+    "必須 12 件（従来の 5 件 + 割った stale-base + check がまとめる 6 件）"
   assert_eq 'NONREQUIRED_CHECKS=(stale-base-net-deletions docker-web)' "$nonreq" \
     "必須でないのは 2 件。stale-base ではなく stale-base-net-deletions（抜け道の口を狭めた）"
   # **`stale-base` が必須でない側に残っていないこと**を、部分一致ではなく**値として**見る
@@ -4780,7 +4802,7 @@ t_1162_split_denominator_is_pinned() {
   done
   assert_eq 0 "$found" "stale-base が NONREQUIRED_CHECKS に在る＝#1162 の穴に戻っている"
 }
-test_case "1162: 割った母数を固定する（必須 6 件 / 必須でない 2 件・値として照合）" \
+test_case "1162: 割った母数を固定する（必須 12 件 / 必須でない 2 件・値として照合）" \
   t_1162_split_denominator_is_pinned
 
 # --- #1180: 毎回鳴る「知らない検査」を黙らせる ------------------------------------------------

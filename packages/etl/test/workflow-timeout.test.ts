@@ -288,6 +288,12 @@ test("#556 数え上げ: jobs: 直下の job を全部拾えている（拾え�
   assert.deepEqual(found, [
     "branch-protection.yml:guard",
     "ci.yml:check",
+    "ci.yml:shell-tests",
+    "ci.yml:lint",
+    "ci.yml:test-etl-1",
+    "ci.yml:test-etl-2",
+    "ci.yml:test-web",
+    "ci.yml:site-build",
     "ci.yml:docker-web",
     "ci.yml:stale-base",
     // #1162: `--net-deletions` を `stale-base` から割った job。**check-run 名は job 名**なので、
@@ -359,8 +365,14 @@ test("#556 uses: の job に timeout-minutes を書かない（GitHub が受け�
  * #501: 個々は速いままでも wall time は 4.4 倍に伸びた）。
  *
  *   job                              n   min   med   p90   max   → 設定
- *   ci.yml:check                    26   414   629   652   658s  → 30 分（max の 2.7 倍。**2026-09-27
- *                                                                    再測。ref 0f734507 以降**。#1056）
+ *   ci.yml:check                     —     —     —     —     —    → 5 分（まとめ役。jq 1 回。数秒）
+ *   （ここから 6 行は旧 `check` を分けた job。2026-12-29 測定、#1676 の枝の success のみ、p90 は n が小さいので省く）
+ *   ci.yml:shell-tests               9   127   143     —   164s  → 15 分
+ *   ci.yml:lint                     10    38    50     —    60s  → 15 分
+ *   ci.yml:test-etl-1                3   138   155     —   159s  → 15 分
+ *   ci.yml:test-etl-2                4   138   151     —   166s  → 15 分
+ *   ci.yml:test-web                 12    76    96     —   118s  → 20 分（Playwright の取得が 1 回 600s まで待つ）
+ *   ci.yml:site-build               11   102   132     —   164s  → 15 分
  *   ci.yml:docker-web               53    82    99   110   114s  → 20 分（max の 10.5 倍。2026-09-27 再測）
  *   ci.yml:stale-base               17     6     8    10    10s  → 10 分
  *   ci.yml:stale-base-net-deletions  0     —     —     —     —    → 10 分（**#1162 で割った。
@@ -552,9 +564,16 @@ test("#556 uses: の job に timeout-minutes を書かない（GitHub が受け�
  */
 test("#556 値が実測から外れていない（短すぎる = 偽陽性 / 長すぎる = 止まらない）", () => {
   const expected: Record<string, number> = {
-    // #1056: 実測 min 414 / med 629 / p90 652 / max 658s（n=26、2026-09-27、ref 0f734507 以降）。
-    // max の 2.7 倍。**ci.yml 側からは数を消した**（2 か所にあると片方が腐る。上の表を見よ）。
-    "ci.yml:check": 30,
+    // まとめ役。中身は jq 1 回。
+    "ci.yml:check": 5,
+    // 旧 `check` を分けた 6 job。実測は上の表。
+    "ci.yml:shell-tests": 15,
+    "ci.yml:lint": 15,
+    "ci.yml:test-etl-1": 15,
+    "ci.yml:test-etl-2": 15,
+    // Playwright の取得が 1 回 600s まで待つので、ほかより長い（playwright-deps-budget.test.ts）。
+    "ci.yml:test-web": 20,
+    "ci.yml:site-build": 15,
     // #1056: 実測 min 82 / med 99 / p90 110 / max 114s（n=53、2026-09-27）。max の 10.5 倍。
     "ci.yml:docker-web": 20,
     "ci.yml:stale-base": 10,
