@@ -312,7 +312,7 @@ test("ci.yml: docker-web は URL smoke の後に Playwright（chromium）の bro
   const depsScript = read("scripts/ci/playwright-deps.sh");
   assert.match(depsScript, /playwright install --with-deps chromium/, "cache-miss 側で chromium を入れる");
   assert.match(depsScript, /playwright install-deps chromium/, "cache-hit 側で OS の依存を入れる");
-  assert.match(job, /actions\/cache@v4[\s\S]*?ms-playwright/, "chromium download is cached");
+  assert.match(job, /actions\/cache@[\s\S]*?ms-playwright/, "chromium download is cached");
   assert.match(job, /browser-check -- --url http:\/\/127\.0\.0\.1:8081/);
   assert.ok(
     orderIndexOf(job, "smoke -- --url http://127.0.0.1:8081") < orderIndexOf(job, "browser-check -- --url"),

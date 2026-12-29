@@ -78,7 +78,7 @@ jobs:
     #     ——**削る前に表の max を見よ。** stale-base と同値の 10 分。
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: PR 本文に Closes #N （または「Issue 無し」の明示）があること (#793)
         env:
           # env 経由で渡す。本文をそのまま run: に展開するとシェル差し込みになる（本文は誰でも書ける）。
