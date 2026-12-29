@@ -1,3 +1,4 @@
+throw new Error("わざと落とす");
 /**
  * Post-build step (cwd: apps/web): writes build/client/sitemap.xml and robots.txt.
  * Paths come from the same enumeration the prerender uses (app/lib/prerender.ts), so the
