@@ -16,9 +16,10 @@ concurrency:
 env:
   DATA_BRANCH: data/local-assemblies
   # `pnpm etl:local <name>` の name と assemblyId（name=id の組。順に直列で走らせる）
-  ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41"
+  ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 okinawa=pref-47"
   # 取り込みの上限（scripts/ci/etl-local-each.sh）。実測 2026-11-08 は 11 県で 491s、最長は 83s（佐賀）。
   # その後 #1494 で、会期が既定より増えた県は 2 回読むようになったので、その分を見込む。
+  # 沖縄は手元で 77s（取得を除く、2026-12-29）。
   ASSEMBLY_LIMIT_SEC: 480
   ETL_TOTAL_SEC: 1500
   FAILURE_ISSUE_TITLE: "地方議会 ETL 月次実行が失敗した（local-assemblies.yml）"

@@ -30,6 +30,7 @@ export const MEASURED = {
   "pref-36": { from: "2025-11-28", through: "2026-09-11", rosterAsOf: "2026-09-20", members: 36, unmatched: ["北島 一人", "古川 広志"] },
   "pref-39": { from: "2025-06-27", through: "2026-07-10", rosterAsOf: "2026-07-30", members: 36, unmatched: ["橋本敏男", "武石利彦", "田所裕介"] },
   "pref-41": { through: "2026-07-01", rosterAsOf: "2025-04-01", members: 37, unmatched: ["桃崎裕介", "猪村理恵子"] },
+  "pref-47": { through: "2026-12-21", rosterAsOf: "2026-03-26", members: 46, unmatched: ["座波一", "照屋大河", "花城大輔", "高屋優"] },
 } as const satisfies Record<string, { from?: string; through: string; rosterAsOf: string; members: number; unmatched: readonly string[] }>;
 
 export const LOCAL_PREFS = Object.keys(MEASURED).sort() as LocalPref[];

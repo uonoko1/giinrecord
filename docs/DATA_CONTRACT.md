@@ -230,7 +230,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 
 **書くのは事実だけ**（絶対原則）: **数だけ。** **誰と誰が入れ替わったかは書かない**（推定であり #569 が禁じる側）。**「選挙があった」とも書かない**——**選挙かまとまった辞職かは、表決 PDF と名簿からは区別できない。** **選挙の日付を外から持ち込まない。**
 
-**`SEATS_CHANGED_FLAG`（10）は「ここから先は選挙だ」という線ではない**——**今までに実際に起きた幅の外、という線だけ。** **実測 2026-09-25（本番 `data/` の 11 議会 / 119 会期 / 4,599 採決 / 198,221 票）: `seatsChanged` の最大は 5（滋賀 2023-05臨時 〜 2024-09 の 8 会期。母数 42 人）で、10 以上は 0 件。** **線を実測の内側に引けば今すぐ赤くなり、直せない赤はやがて誰も見なくなる**（#785）。 **⚠ この最大は #901 の進み方で動く**——**2026-09-21 の時点では 79 会期 / 最大 4（三重）だった。** **数は `packages/etl/test/local-session-roster-coverage.test.ts` が本番 `data/` から数え直しており、ここの数字がそれとずれると `packages/etl/test/seats-changed-line-numbers.test.ts` が落ちる**（#1007）。
+**`SEATS_CHANGED_FLAG`（10）は「ここから先は選挙だ」という線ではない**——**今までに実際に起きた幅の外、という線だけ。** **実測 2026-12-29（本番 `data/` の 12 議会 / 133 会期 / 5,315 採決 / 231,820 票）: `seatsChanged` の最大は 5（滋賀 2023-05臨時 〜 2024-09 の 8 会期。母数 42 人）で、10 以上は 0 件。** **線を実測の内側に引けば今すぐ赤くなり、直せない赤はやがて誰も見なくなる**（#785）。 **⚠ この最大は #901 の進み方で動く**——**2026-09-21 の時点では 79 会期 / 最大 4（三重）だった。** **数は `packages/etl/test/local-session-roster-coverage.test.ts` が本番 `data/` から数え直しており、ここの数字がそれとずれると `packages/etl/test/seats-changed-line-numbers.test.ts` が落ちる**（#1007）。
 
 **境をまたいだ形は 3 県で測った**（**1 県だけで線を引いていない**。#961）:
 
@@ -301,6 +301,12 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
   - **凡例は PDF ごとに読む**（2 種類ある。`「○」は賛成を、「×」は反対を、「議」は議長（表決権なし）、「－」は表決に参加していないことを表す。` と `「-」欠席を、「議」は議長（表決権なし）、「退」は退席を表す。`）。**同じ `-` の意味が会期で違う**ので、`mapped` は**記号ではなく凡例の意味**で引く。**凡例の文が 1 つも無い PDF がある**（実測 147 本中 19 本）ので、そのときは `legend` を `抽出不能` にして `mapped` を付けない（**例外にしない**——例外にするとその本の読めた票まで全部消える）。
   - **読めない一次資料**: **文字層の無い画像 PDF が 3 本ある**（`Kg265_250424`・`Kg274_250628`・`Kg337_sanpi-261127`）。**読めないのが正しい結果**で、会期ごと落とさずに `meta.unreadableSources`（URL と理由）に記録する。**書かないと「その日の採決は無かった」と読めてしまう。**
   - **氏名の字が壊れる**: `辻正隆` の `辻` が 2 本の PDF で `□`（U+25A1）に化ける（同じ会期の別の本では化けない）。**`辻` に戻さない**（推定であり別人の記録を作る側。#569／#674）。`unmatched.json` に `reason: "brokenGlyph"` として落ちる。
+- **沖縄県議会の取得先**（Issue #774。すべて `https://www.pref.okinawa.lg.jp`。assembly id `pref-47`、`pnpm etl:local okinawa`）: 名簿は `/kensei/gikai/1017039/1029763/1029769.html`（五十音順、1 ページ。氏名・ふりがな・会派・選挙区）。`id` は紹介ページの番号、`asOf` はページの更新日。
+  - **会期**は `/kensei/gikai/1016839/index.html` → 年 → 会期の順に下り、見出し「議決状況（議案等に対する議員の賛否状況）」のすぐ後の一覧にある PDF を全部読む（1 会期に 1〜8 本）。`sessionId` は `年-月-回`（`2025-05-3`。同じ月に臨時会が 2 つある）。
+  - **`kind`** はリンクの文言の先頭（「知事提出議案」「議員提出議案」「請願・陳情」「陳情」）。種別を書かないリンクは「議案等」。
+  - **議長**は `議`（令和8年11月定例会は `議長`）と書かれ、`投票なし`。過半数議決では表決権が無いと PDF の注記にある。表決者数にも入っていない。
+  - **請願・陳情**の賛否が委員長報告に対するものかどうかは PDF に書かれていないので、`voteSubject` と `committeeReport` は付けない。
+  - **撤回された議案**（記号の欄を斜線で消した行）は採決ではないので出さない。取り込みのログに番号と件名が出る。
 
 - **不変条件（`validateLocalAssemblies`、`validateDataset` から呼ぶ）**: `assemblies/index.json` の地方議会の行ごとに `assemblies/{id}/` があれば検査する（無くて `members/index.json` にその議会の行があれば違反）。全ファイルが stableJson。全レコードの `sourceUrl`（と `profileUrl`）のホストはその議会の `Assembly.sourceUrl` のホストに一致し https。`members/index.json` のその議会の行は id が一意で `p_{prefCode}_…`、`house` を持たず、`assemblyId` は index の id、`asOf` は ISO 日付。`members/{id}.json` は `terms[{group, district, asOf}]` を持ち、timeline は `localVote` だけ・新しい順・`counts.rollcalls` と一致。`sessions.json` は新しい順・id 一意で、各行の `rollcalls` と `date` は `rollcalls/index.json` のその会期の件数・最終議決日に一致（会期の集合も一致）。`rollcalls/index.json` は新しい順で votes を持たない。各 `LocalRollCall` の `votes[].value` は `raw`・`legend` が空でなく `mapped` は 3 値だけ（不明には付けない）。`method` はあれば `raw` と空でない `legend` を持つ（無い議会＝徳島は省略）。`referredCommittees` はあれば空でない文字列の空でない配列（付託委員会の欄がある議会＝島根だけ）。`counts` はあれば `yes` / `no` が数値で、`present`（宮城）・`voting`（宮城・鳥取）は公表する議会だけ。`memberId` は index にあるか、空なら `unmatched.json` に載っている。議員ごとの timeline の件数＝rollcalls/ にあるその人の票の数。`meta.counts` の members / rollcalls / cells（議員数×議案数、不明を含む）/ unknownCells / unmatchedNames が実ファイルと一致。
 - `assemblies/index.json` と `members/index.json` は国会の日次 ETL と共有する: 日次 ETL は国会の行を書き、既にある地方議会の行（`assemblies/index.json` の `pref-…` / `city-…`、`members/index.json` の `assemblyId` が `diet-` 以外の行とその `members/{id}.json`）を残す（地方の行が無ければ従来どおり＝byte-identical）。地方 ETL は自分の議会の行だけ入れ替え（名簿から消えた人の `members/{id}.json` も消す）、国会の 2 行がまだ無ければ補う。並びは国会の行 → 地方の行（`assemblies/index.json` は id 順、`members/index.json` は assemblyId 順 → id 順）。

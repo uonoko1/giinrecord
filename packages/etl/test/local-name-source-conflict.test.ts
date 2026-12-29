@@ -216,8 +216,8 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
   assert.ok(locals.length > 200, `地方名簿が読めていなければこの対照は無意味（${locals.length} 名）`);
   const assemblies = [...new Set(locals.map((m) => m.assemblyId!))].sort();
   // 2026-09-13 に滋賀（pref-25、#741）が 8 議会目、青森（pref-02、#750）が 9 議会目、
-  // 秋田（pref-05、#759）が 10 議会目、佐賀（pref-41、#768）が 11 議会目として入った
-  assert.equal(assemblies.length, 11, `全 11 議会を見ていること: ${assemblies.join(",")}`);
+  // 秋田（pref-05、#759）が 10 議会目、佐賀（pref-41、#768）が 11 議会目、沖縄（pref-47、#774）が 12 議会目として入った
+  assert.equal(assemblies.length, 12, `全 12 議会を見ていること: ${assemblies.join(",")}`);
 
   let rows = 0;
   let conflicts = 0;
@@ -269,7 +269,8 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
   // 行数は測った範囲で固定する。`sourceConflict` は名簿に 1 字違いの新人が入っても付くので、測った 4 行が残っていることを見る
   const then = LOCAL_PREFS.flatMap((p) => measuredUnmatched(p).map((u) => ({ p, ...u })));
   // #1024 で青森の会派が全会期で読めるようになり、会派が空の行と重なっていた 4 行が消えた（42 → 38）。
-  assert.equal(then.length, 38, "測ったときの unmatched（過去の票が消えたか、別人に寄ったら減る）");
+  // 沖縄（#774）で 4 人ぶん増えた（座波一・照屋大河・花城大輔・高屋優。どれも名簿に無い氏名で、理由の記載なし。38 → 42）。
+  assert.equal(then.length, 42, "測ったときの unmatched（過去の票が消えたか、別人に寄ったら減る）");
   assert.equal(then.filter((u) => u.reason === "sourceConflict" && ["pref-02", "pref-41"].includes(u.p)).length, 4, "sourceConflict の 4 行（青森 2・佐賀 2）");
   assert.ok(rows >= then.length, `全会期の行数（${rows}）`);
   // **真陽性が 1 件以上**（無ければ「全部 sourceConflict にしない実装」でも通ってしまう）

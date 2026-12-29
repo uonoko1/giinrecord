@@ -198,6 +198,7 @@ const ORIGIN: Record<LocalPref, string> = {
   "pref-24": "https://www.pref.mie.lg.jp", "pref-25": "https://www.shigaken-gikai.jp", "pref-29": "https://www.pref.nara.lg.jp",
   "pref-31": "https://www.pref.tottori.lg.jp", "pref-32": "https://www.pref.shimane.lg.jp", "pref-36": "https://www.pref.tokushima.lg.jp",
   "pref-39": "https://gikai.pref.kochi.lg.jp", "pref-41": "https://www.pref.saga.lg.jp",
+  "pref-47": "https://www.pref.okinawa.lg.jp",
 };
 
 test("全会期: 出典は https で、その議会の公式ホストにあり、meta.json の sources に載っている", () => {

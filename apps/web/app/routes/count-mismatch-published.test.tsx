@@ -40,10 +40,10 @@ async function renderCoverage(metas: LocalAssemblyMeta[]) {
 }
 
 describe("#826 本番データ: 記号の数と公表値の突き合わせが画面に出る", () => {
-  it("11 県すべての meta.json に countChecked がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
+  it("12 県すべての meta.json に countChecked がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
     const metas = await realLocalMetas();
     const local = metas.filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(11);
+    expect(local.length).toBe(12);
     for (const m of local) expect(countMismatchSummary(m), `${m.assemblyId} に countChecked が無い`).not.toBeNull();
   });
 
@@ -62,7 +62,7 @@ describe("#826 本番データ: 記号の数と公表値の突き合わせが画
   it("**母数の 3 つの内訳の和が母数になる**（黙って母数から外していない。県ごとにも）", async () => {
     const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
     // **#757。「突き合わせたのは N 件」だけ出して残りを黙って落とすと、N は意味を持たない**
-    expect(local.length, "母数（議会の数）").toBe(11);
+    expect(local.length, "母数（議会の数）").toBe(12);
     for (const m of local) {
       const s2 = countMismatchSummary(m)!;
       expect(s2.checked + s2.noCounts + s2.unreadableCells, `${m.assemblyId}`).toBe(s2.rows);

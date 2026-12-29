@@ -174,7 +174,7 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
   const found: Record<string, string[]> = {};
   const everywhere: string[] = [];
   let votes = 0;
-  assert.equal(LOCAL_PREFS.length, 11, "11 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
+  assert.equal(LOCAL_PREFS.length, 12, "12 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
   for (const p of LOCAL_PREFS) {
     const rollCalls = measuredRollCalls(p);
     for (const rc of rollCalls) votes += rc.votes.length;
@@ -193,7 +193,8 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
   // **#901 で滋賀を 2 → 19 会期にして 159,590 → 165,872**（**+6,282 セル増えても、寄った件数は奈良の 2 件のまま**）。
   // **青森で字が落ちたまま寄る `引 ユキ子`（#749 の機序 ②）は第300・301回にあり、
   // `--sessions 14` はその手前（2023-05臨時 まで）で止まるので、この範囲には 1 件も入らない。**
-  assert.equal(votes, 198221, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
+  // **沖縄（#774）で 198,221 → 231,820**（**名寄せは空白を除いた完全一致だけなので、寄った件数は奈良の 2 件のまま**）。
+  assert.equal(votes, 231820, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
   // **徳島を広げても 1 件も増えない**——**徳島の名寄せは空白を除いた完全一致だけで、
   // 寄らなかった 2 人（北島 一人・古川 広志）は `memberId` 空のまま残る**（**字を落として寄せていない**。#569）。
   // **奈良を 2 → 4 会期にすると `西川` が 125 → 180 に増える**（**同じ欠落が続く本が増えただけ**——
@@ -219,7 +220,7 @@ test("#778 公表した meta.json は、公表した票から計算し直した�
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".json") && e.name !== "index.json" ? [join(dir, e.name)] : []))).flat();
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true })).filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
-  assert.equal(prefs.length, 11, "11 県ぶんを見ていること");
+  assert.equal(prefs.length, 12, "12 県ぶんを見ていること");
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
     for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));

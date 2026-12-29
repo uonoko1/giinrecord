@@ -41,7 +41,7 @@ import type { LocalPref } from "./published-data.ts";
  * ## **なぜ「1 か所にまとめる」を選ばなかったか**（#985 / #757）
  *
  * **`DATA_CONTRACT.md` から数字を消して「テストを見よ」にするのが最短だが、そうしない。**
- * **母数（11 議会 / 119 会期 / 4,599 採決 / 198,221 票）は、読む人に数え直させるためにあえて書いてある**
+ * **母数（12 議会 / 133 会期 / 5,315 採決 / 231,820 票）は、読む人に数え直させるためにあえて書いてある**
  * ——**「10 以上は 0 件」を「見た上での 0」と読ませるには、何を見たかがその場に要る**（#757）。
  * **数字を消すと、`/coverage` の「0 件」と同じく「数えていない」と区別がつかなくなる。**
  *
@@ -78,7 +78,7 @@ const REPO = fileURLToPath(new URL("../../../", import.meta.url));
 const read = (p: string) => readFile(join(REPO, p), "utf-8");
 
 /**
- * **本番 `data/` の 11 県を数え直す**（**文章から読まない。数え直す**）。
+ * **本番 `data/` の 12 県を数え直す**（**文章から読まない。数え直す**）。
  * 文章の数は「測った時点」の記録なので、測った範囲（`published-data.ts` の `MEASURED`）で数える。
  * いま公表している全会期の印は、下のテストが別に見る。
  */
@@ -309,7 +309,7 @@ const tableRows = (text: string): Set<string> => {
 test("#1007 線と実測の距離を書いた 6 か所が、本番 data/ の実測と一致する", async () => {
   const m = await measure();
   // **母数を先に置く**（#757。**数え直しが空回りしていたら以降は無意味**）
-  assert.equal(m.assemblies, 11, "11 議会ぶんを数えたこと（母数）");
+  assert.equal(m.assemblies, 12, "12 議会ぶんを数えたこと（母数）");
   assert.ok(m.sessions > 0 && m.rollcalls > 0 && m.votes > 0, "data/ から数が出ていること");
   // ## **`max` と `flagged` も「数え直しの結果である」ことを守る**（#1007 のレビューが見つけた）
   //
@@ -376,7 +376,7 @@ test("#1007 線と実測の距離を書いた 6 か所が、本番 data/ の実�
  */
 test("#1007 「いちばん小さい境」の主張が、本番 data/ から組み直した境と一致する", async () => {
   const prefs = Object.keys(BOUNDARY_IN_OUT);
-  assert.equal(prefs.length, 8, "**測れた境の数**（母数。測れない 3 県を足して 11）");
+  assert.equal(prefs.length, 8, "**測れた境の数**（母数。測れない 4 県を足して 12）");
 
   const boundaries: { pref: string; seatsChanged: number }[] = [];
   for (const p of prefs) boundaries.push({ pref: p, seatsChanged: await boundarySeatsChanged(p) });
@@ -586,7 +586,7 @@ test("#1007 「いちばん小さい境」の主張が、本番 data/ から組�
  *
  * **`PLACES` は denylist なので、その外は素通りする。これは消せない**——
  * **が、「何本を対象外にしたか」を数えれば、新しいファイルが増えたときに気づける。**
- * **`local-seats-changed-boundaries.test.ts` が `BOUNDARIES` + `UNMEASURED_BOUNDARIES` = 11 で
+ * **`local-seats-changed-boundaries.test.ts` が `BOUNDARIES` + `UNMEASURED_BOUNDARIES` = 12 で
  * やっているのと同じ形である。**
  *
  * **PR 本文は当初「rg で当たるのは 9 本」と書いていたが誤りだった**（**レビュアーが見つけた**）。
@@ -606,7 +606,7 @@ const OUT_OF_SCOPE: Readonly<Record<string, string>> = {
   "apps/web/app/routes/coverage.tsx": "数字を書かず `meta.json` から描いている",
   // **⚠ 理由を訂正した**（#1033 の 3 巡目レビュー【E】）——**`toEqual` は確かに数え直しているが、
   // 同じファイルの docblock（53 行）が `96 会期` のまま 23 会期ぶん腐っていた。**
-  // **直したうえで、下の「`11 議会 … N 会期` の N」の検査で次の腐りを止める。**
+  // **直したうえで、下の「`12 議会 … N 会期` の N」の検査で次の腐りを止める。**
   "apps/web/app/routes/session-roster-coverage-published.test.tsx": "`toEqual` が本番 `data/` から数え直して固定している（docblock の会期数は下の SESSIONS_PHRASE が見る）",
   // **⚠ 理由を訂正した**（#1033 の 3 巡目レビュー【E】）——**「数字を書いていない」は事実と違った。**
   // **379 行に `4,599`、390 行に `198,221` を書いている**（ref: `origin/main` = `42f9c225`）。
@@ -649,7 +649,7 @@ const grepHits = async (): Promise<string[]> => {
  * **「本番 `data/` から数え直しているので安全」と名指しして対象外にした所に在った。**
  *
  * **だからこの検査だけは denylist を通さない**——
- * **追跡ファイル全部を見て、`11 議会 … N 会期` の N が実測と違えば落ちる。**
+ * **追跡ファイル全部を見て、`12 議会 … N 会期` の N が実測と違えば落ちる。**
  * **語を決め打ちにしているぶん取りこぼすが、`PLACES` の外でも効く。**
  *
  * **母数は実測**（**手で数えない**）。**`git grep` で当たる行を数えている**——
@@ -660,14 +660,14 @@ const grepHits = async (): Promise<string[]> => {
  *
  * **この検査は #1007 の後追いで足したもので、閉じる Issue は無い**（#1007 は PR #1013 で閉じた）。
  */
-const SESSIONS_PHRASE = /11 議会\s*\/?\s*([0-9０-９,_]+) 会期/g;
+const SESSIONS_PHRASE = /12 議会\s*\/?\s*([0-9０-９,_]+) 会期/g;
 
-test("#1033 「11 議会 … N 会期」と書いた所すべてで N が実測と一致する（denylist の外も見る）", async () => {
+test("#1033 「12 議会 … N 会期」と書いた所すべてで N が実測と一致する（denylist の外も見る）", async () => {
   const m = await measure();
   const { execFile } = await import("node:child_process");
   const { promisify } = await import("node:util");
   // **`data/` は出力なので除く**（**`pnpm-lock.yaml` も同じ**）
-  const { stdout } = await promisify(execFile)("git", ["grep", "-l", "-E", "11 議会"], { cwd: REPO });
+  const { stdout } = await promisify(execFile)("git", ["grep", "-l", "-E", "12 議会"], { cwd: REPO });
   const files = stdout.split("\n").filter(Boolean)
     // **`data/` は出力であって記述ではない。`pnpm-lock.yaml` も同じ**
     .filter((f) => !f.startsWith("data/") && f !== "pnpm-lock.yaml")
@@ -681,20 +681,20 @@ test("#1033 「11 議会 … N 会期」と書いた所すべてで N が実測�
     for (const g of text.matchAll(SESSIONS_PHRASE)) hits.push({ path, n: g[1] });
   }
   // **母数**（**0 を緑にしない**。#757。**実測 2026-09-27 で 11 行 / 8 ファイル**）
-  assert.equal(hits.length, 10, `**「11 議会 … N 会期」と書いた行の数**（母数。実測。今は ${hits.length} 行）`);
+  assert.equal(hits.length, 10, `**「12 議会 … N 会期」と書いた行の数**（母数。実測。今は ${hits.length} 行）`);
   assert.equal(new Set(hits.map((h) => h.path)).size, 7,
-    "**それを書いているファイルの数**（母数。**このファイル自身を除いた 7**——`git grep -l '11 議会'` は 8）");
+    "**それを書いているファイルの数**（母数。**このファイル自身を除いた 7**——`git grep -l '12 議会'` は 8）");
 
   // **どの行の N も実測の会期数**（**`96` のような古い値が 1 行でも残っていたら名指しして落ちる**）
-  const stale = hits.filter((h) => !spellings(m.sessions).includes(h.n)).map((h) => `${h.path}: 11 議会 … ${h.n} 会期`);
+  const stale = hits.filter((h) => !spellings(m.sessions).includes(h.n)).map((h) => `${h.path}: 12 議会 … ${h.n} 会期`);
   assert.deepEqual(stale, [], `**会期数が実測（${m.sessions}）とずれている行**（**#1033【E】の再発**）`);
 
   // **否定的対照**: **正規表現が空回りしていないこと**（**在り得ない値は捕まえる**）
-  assert.deepEqual([...("**実測: 11 議会 / 96 会期**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["96"],
-    "**`11 議会 / 96 会期` を拾える**（**腐っていた実物の書式**）");
-  assert.deepEqual([...("**11 議会 119 会期で**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["119"],
+  assert.deepEqual([...("**実測: 12 議会 / 96 会期**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["96"],
+    "**`12 議会 / 96 会期` を拾える**（**腐っていた実物の書式**）");
+  assert.deepEqual([...("**12 議会 133 会期で**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["133"],
     "**`/` の無い書式も拾える**（`guards.md` はこの形）");
-  assert.deepEqual([...("11 議会 / 119 会期 / 4,599 採決".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["119"],
+  assert.deepEqual([...("12 議会 / 133 会期 / 5,315 採決".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["133"],
     "**採決数を会期数と読み違えない**");
 });
 

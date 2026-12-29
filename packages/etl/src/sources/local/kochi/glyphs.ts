@@ -10,7 +10,7 @@ import { multiplyMatrix, readLines, type Matrix, type PageGeometry, type Item } 
  * 置いているので、オペレータ列を歩けば 1 文字ごとの正確な位置が取れる。
  *
  * 読み方を検証できない形は推測せず例外にする（黙って別の議員の列に記号を入れない。#569）。
- * 徳島の表決 PDF も同じ理由でこれを使う（#1273）。
+ * 徳島の表決 PDF も同じ理由でこれを使う（#1273）。沖縄は、罫線をまたいで 1 つになった番号と件名を分けるために使う（#774）。
  * 罫線は pdf-table.ts の readLines に任せる（CTM の掛け方を 1 か所に置く。#693 / #700）。
  */
 export async function readGlyphPages(bytes: Buffer): Promise<PageGeometry[]> {
@@ -39,7 +39,7 @@ const isIdentity = (m: Matrix): boolean => m.every((v, i) => v === IDENTITY[i]);
  * constructPath は無害だからではなく、罫線として readLines が別に読むので、このループでは何もしない。
  */
 const HARMLESS_OPS: ReadonlySet<number> = new Set([
-  OPS.setFillRGBColor, OPS.setStrokeRGBColor, OPS.setLineWidth, OPS.setLineCap, OPS.setLineJoin,
+  OPS.setFillRGBColor, OPS.setStrokeRGBColor, OPS.setLineWidth, OPS.setLineCap, OPS.setLineJoin, OPS.setDash,
   OPS.clip, OPS.eoClip,
   OPS.beginMarkedContent, OPS.beginMarkedContentProps, OPS.endMarkedContent,
   OPS.dependency, OPS.endText,

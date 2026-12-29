@@ -87,14 +87,14 @@ import type { LocalPref } from "./published-data.ts";
  * **動いたのは `pref-24` だけで、他の 10 議会は 1 バイトも変わっていない**）。
  */
 const CORPUS = {
-  assemblies: 13, // assemblies/index.json の全行（国会 2 ＋ 地方 11）
-  localAssemblies: 11,
-  // 名簿の行数（1,222 = 国会 771 + 地方 451）は選挙・辞職で動くので、下のテストで集計との一致と 1 割の幅を見る
+  assemblies: 14, // assemblies/index.json の全行（国会 2 ＋ 地方 12）
+  localAssemblies: 12,
+  // 名簿の行数（1,268 = 国会 771 + 地方 497）は選挙・辞職で動くので、下のテストで集計との一致と 1 割の幅を見る
   nationalMemberRows: 771,
-  localMemberRows: 451,
+  localMemberRows: 497,
   // ここから下は**測った範囲**（`published-data.ts` の `MEASURED`）の数。会期が増えても動かない。
-  rollCallFiles: 4599, // assemblies/*/rollcalls/**/*.json（index.json を除く）。**#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584、青森 113 → 611**、滋賀 14 → 163
-  voteCells: 198221, // その採決ファイルの votes[] の合計。**#901 で三重 17,032 → 34,590、徳島 3,780 → 5,562、高知 3,744 → 7,881、秋田 6,437 → 32,022、奈良 5,000 → 7,200、宮城 7,448 → 33,815、青森 5,111 → 29,015**、滋賀 604 → 6,886
+  rollCallFiles: 5315, // 沖縄（#774）で 4,599 → 5,315。以前: assemblies/*/rollcalls/**/*.json（index.json を除く）。**#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584、青森 113 → 611**、滋賀 14 → 163
+  voteCells: 231820, // 沖縄（#774）で 198,221 → 231,820。以前: その採決ファイルの votes[] の合計。**#901 で三重 17,032 → 34,590、徳島 3,780 → 5,562、高知 3,744 → 7,881、秋田 6,437 → 32,022、奈良 5,000 → 7,200、宮城 7,448 → 33,815、青森 5,111 → 29,015**、滋賀 604 → 6,886
   // ## **`blankNumber*` / `resultAbsent*` は `local-rollcall.tsx` の docblock が主張している母数**（#1038）
   //
   // **コメントに書いただけの数は誰も守らない。** **実測 2026-09-25**:
@@ -108,14 +108,14 @@ const CORPUS = {
   // **直すのは実装ではなくこの数**——**`data/` を作り直し、どの議会が何件動いたかをコミットメッセージに書く。**
   // **「赤いから」と検査を緩めないこと**（#943）。**議会ごとの内訳を持っているのは、
   // 合計だけだと内訳が入れ替わっても（167 + 3 が 168 + 2 になっても 170）気づかないからである。**
-  blankNumberByAssembly: { "pref-04": 4, "pref-25": 163, "pref-31": 3 } as Record<string, number>,
-  blankNumber: 170, // 上の内訳の合計（4 + 163 + 3）。青森の 2 件は読み違いで、#1024 で番号が入った。秋田の 2 件も読み違いで、取り直しを待っているので数えない（`AWAITING_REFETCH`）。**`・・` が出ていたページの数**（#1011 の実測）
+  blankNumberByAssembly: { "pref-04": 4, "pref-25": 163, "pref-31": 3, "pref-47": 2 } as Record<string, number>,
+  blankNumber: 172, // 上の内訳の合計（4 + 163 + 3 + 2）。沖縄の 2 件は予算の「再議の件」で、県の表に番号が無い（#774）。青森の 2 件は読み違いで、#1024 で番号が入った。秋田の 2 件も読み違いで、取り直しを待っているので数えない（`AWAITING_REFETCH`）。**`・・` が出ていたページの数**（#1011 の実測）
   // **`resultAbsent: true` の採決**。**`blankNumber` の部分集合である**——
-  // **内訳は 167（`number` 空だけ）+ 3（`number` 空 かつ `resultAbsent`）= 170。**
+  // **内訳は 169（`number` 空だけ）+ 3（`number` 空 かつ `resultAbsent`）= 172。**
   // **これが崩れると docblock の「別の母数だが部分集合」という説明が嘘になる**ので、
   // 下で `resultAbsentWithNumber` を 0 に固定して「はみ出しが無い」ことを別に測っている。
   // **`shiga-published-data.test.ts` も `absent.length === 3` を持っているが、あちらは滋賀だけを見る**——
-  // **滋賀以外に `resultAbsent` が生えても、あちらは緑のままである**（#1029）。**ここは 11 議会を横断して数える。**
+  // **滋賀以外に `resultAbsent` が生えても、あちらは緑のままである**（#1029）。**ここは 12 議会を横断して数える。**
   //
   // ## **合計だけでは「すべて滋賀」を守れない**（#1053）
   //
@@ -162,7 +162,7 @@ const CORPUS = {
  * **母数を先に測る。** **これが落ちたら、下の「違反 0 件」は意味を失っている**
  * （痩せたディレクトリを見て緑になっているのかもしれない。上の docblock の青森の実測）。
  */
-test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,221 セル・1,222 名簿行がある（#1038: `number` 空 170・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
+test("#855 母数: コミット済み data/ に 12 議会・5,315 採決・231,820 セル・1,268 名簿行がある（#1038: `number` 空 172・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
   // 共有の入口が、コミット済みの data/ を指していること（差し替えは SEIJI_DATA_DIR を渡したときだけ）
   assert.equal(DATA, process.env.SEIJI_DATA_DIR ?? fileURLToPath(new URL("../../../data/", import.meta.url)));
   const assemblies = JSON.parse(await readFile(join(DATA, "assemblies/index.json"), "utf-8")) as Assembly[];
@@ -209,7 +209,7 @@ test("#855 母数: コミット済み data/ に 11 議会・4,599 採決・198,2
   // **合計が動いたときも、内訳の diff がそのまま「どこで動いたか」を名指しする**ので、合計が後ろでも困らない。
   assert.deepEqual(resultAbsentByAssembly, CORPUS.resultAbsentByAssembly, "`resultAbsent: true` の採決の議会ごとの内訳（合計が同じままでも入れ替わりを捕まえる）");
   const resultAbsent = Object.values(resultAbsentByAssembly).reduce((s, n) => s + n, 0);
-  assert.equal(resultAbsent, CORPUS.resultAbsent, "`resultAbsent: true` の採決（11 議会を横断して数える）");
+  assert.equal(resultAbsent, CORPUS.resultAbsent, "`resultAbsent: true` の採決（12 議会を横断して数える）");
   // **議会ごとの内訳で固定する**——**合計だけだと、議会をまたいで 1 件動いても（171 + 3 → 172 + 2）緑のままになる**
   assert.deepEqual(blankNumberByAssembly, CORPUS.blankNumberByAssembly, "`number` が空の採決（`・・` が出ていたページ）の議会ごとの内訳");
   const blankNumber = Object.values(blankNumberByAssembly).reduce((s, n) => s + n, 0);

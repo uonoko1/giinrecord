@@ -197,16 +197,16 @@ import { LOCAL_SOURCES, defaultSessionsFor, DEFAULT_LOCAL_SESSIONS } from "../sr
  */
 
 test("#901 既定は議会ごとに持つ（全議会一律の 1 つの数にしない）", () => {
-  // **母数**: 11 議会すべてに既定がある（新しい議会を足して書き忘れたら落ちる）
+  // **母数**: 12 議会すべてに既定がある（新しい議会を足して書き忘れたら落ちる）
   const names = Object.keys(LOCAL_SOURCES).sort();
-  assert.equal(names.length, 11, `議会 ${names.length}`);
+  assert.equal(names.length, 12, `議会 ${names.length}`);
   for (const n of names) {
     const v = defaultSessionsFor(n);
     assert.ok(Number.isInteger(v) && v >= 1, `${n}: 既定 ${v} が 1 以上の整数でない`);
   }
 });
 
-test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・奈良は 14、高知・徳島は 16、鳥取は 17、滋賀は 19、秋田は 29（11 議会すべて測り終えた）", () => {
+test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・奈良は 14、高知・徳島は 16、沖縄は 14、鳥取は 17、滋賀は 19、秋田は 29（12 議会すべて測り終えた）", () => {
   assert.equal(defaultSessionsFor("mie"), 4, "三重は令和5年第2回定例会まで（2023年4月の一般選挙の後）");
   assert.equal(defaultSessionsFor("tokushima"), 16, "徳島は令和5年5月臨時会まで（17 会期目の令和5年2月は 2023-04 の一般選挙の前。#1273）");
   assert.equal(defaultSessionsFor("kochi"), 16, "高知は令和5年5月臨時会まで（17 会期目の令和5年2月は 2023-04 の一般選挙の前。#1273）");
@@ -244,20 +244,21 @@ test("#901 三重は 4、宮城は 11、島根は 12、佐賀は 13、青森・�
   // **鳥取は #901 の別 PR で 2 → 11 になった**（118 → 572 採決）。
   // **`measured` に入れた以上、ここでも値を固定する**——**「測った」と書くだけでは検査にならない。**
   assert.equal(defaultSessionsFor("tottori"), 17, "鳥取は令和5年5月臨時会まで（18 会期目の令和5年2月は 2023-04 の一般選挙の前。#1273）");
-  const measured = ["mie", "tokushima", "kochi", "akita", "nara", "miyagi", "aomori", "shimane", "saga", "tottori", "shiga"];
+  assert.equal(defaultSessionsFor("okinawa"), 14, "沖縄は令和6年第2回（6月定例会）まで（2024年6月の一般選挙の後の最初の会期）");
+  const measured = ["mie", "tokushima", "kochi", "akita", "nara", "miyagi", "aomori", "shimane", "saga", "tottori", "shiga", "okinawa"];
   // ## **#901 で 11 議会すべてを測り終えた**（滋賀が最後の 1 県）
   //
   // **`others` は空になったので、「測っていない議会を巻き込んでいない」という検査は
   //   もう何も主張しない**（空の配列は何を filter しても空）。**空回りする検査を残さない。**
-  // **代わりに「`measured` が 11 議会を過不足なく指している」ことを見る**——
+  // **代わりに「`measured` が 12 議会を過不足なく指している」ことを見る**——
   // **議会を足したのに `measured` に入れ忘れたら、ここで落ちる。**
   const others = Object.keys(LOCAL_SOURCES).filter((n) => !measured.includes(n));
-  assert.deepEqual(others, [], "**測っていない議会**（#901 は 11 議会すべてを測り終えた）");
+  assert.deepEqual(others, [], "**測っていない議会**（#901 で 11 議会、#774 で沖縄を測った）");
   assert.equal(measured.length, Object.keys(LOCAL_SOURCES).length, "measured と LOCAL_SOURCES の数");
-  assert.equal(measured.length, 11, "母数（議会の数）");
-  assert.equal(new Set(measured).size, 11, "measured に重複がある（数だけ合っても中身が違う）");
+  assert.equal(measured.length, 12, "母数（議会の数）");
+  assert.equal(new Set(measured).size, 12, "measured に重複がある（数だけ合っても中身が違う）");
   assert.deepEqual(measured.filter((n) => !Object.hasOwn(LOCAL_SOURCES, n)), [], "LOCAL_SOURCES に無い名前が measured にある");
-  // **11 議会とも既定の 2 から動いている**（**「広げた」と書いてあるのに動いていない議会が無い**）
+  // **12 議会とも既定の 2 から動いている**（**「広げた」と書いてあるのに動いていない議会が無い**）
   assert.deepEqual(measured.filter((n) => defaultSessionsFor(n) === DEFAULT_LOCAL_SESSIONS), [],
     "**測ったと書いてあるのに既定の 2 のままの議会**");
   assert.equal(DEFAULT_LOCAL_SESSIONS, 2, "これまでの一律の既定（知らない名前にはこれを返す）");
