@@ -214,7 +214,7 @@ export function unmatchedSpeechCoverage(stats: UnmatchedSpeechStats | null | und
 
 /**
  * `unmatched.json` の発言が、直近の取り込みで会議録を取得したどの回次のものか（#1060）。
- * `packages/etl/src/cli.ts` の取得範囲と同じ: 参院は取得対象の回次のうち名簿が在るもの、衆院は最新回次だけ。
+ * `packages/etl/src/cli.ts` の取得範囲と同じ: 参院は取得対象の回次のうち名簿が在るもの、衆院は会議録の出典 URL が示す回次。
  * 取得対象の回次は議案情報の出典に出る（`meta.sessions` は前回から引き継いだ回次も含む）。
  */
 export function countedSpeechSessions(meta: DatasetMeta | undefined): { house: House; sessions: number[] }[] | null {
@@ -222,8 +222,17 @@ export function countedSpeechSessions(meta: DatasetMeta | undefined): { house: H
   if (!meta || fetched.size === 0) return null;
   return [
     { house: "sangiin" as const, sessions: rosterScope(meta).sangiinSessions.filter((s) => fetched.has(s)) },
-    { house: "shugiin" as const, sessions: [Math.max(...meta.sessions)] },
+    { house: "shugiin" as const, sessions: shugiinSpeechSessions(meta) },
   ].filter((x) => x.sessions.length > 0);
+}
+
+/** 衆院の会議録を取った回次＝手元の名簿が覆う回次（#1643）。出典 URL の sessionFrom〜sessionTo から読む。 */
+export function shugiinSpeechSessions(meta: DatasetMeta | undefined): number[] {
+  const source = speechCoverage(meta).find((s) => s.house === "shugiin");
+  if (!meta || !source) return [];
+  const params = new URL(source.url).searchParams;
+  const [from, to] = [Number(params.get("sessionFrom")), Number(params.get("sessionTo"))];
+  return meta.sessions.filter((s) => from <= s && s <= to);
 }
 
 export interface ShugiinBillNameCoverage extends ShugiinBillNameStats {

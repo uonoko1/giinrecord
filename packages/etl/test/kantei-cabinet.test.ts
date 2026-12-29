@@ -213,3 +213,10 @@ test("#1140 名簿の形が変わったら黙って空を返さず例外にす�
     + '<p class="list-profile__name">高市 早苗</p><p class="label">衆議院</p></li>';
   assert.throws(() => parseMeiboPage(noRuby, url, "閣僚等"), /ふりがな/);
 });
+
+test("#1643 退任の印か在任期間の片方しか無い行は例外にする（退任した人を現職として出さない）", () => {
+  const url = meiboPageUrl(CABINET, "index.html");
+  const html = readFileSync(new URL("./fixtures/kantei-meibo-105-20261229-index.html", import.meta.url), "utf-8");
+  assert.throws(() => parseMeiboPage(html.replaceAll("list-profile__item--retired", ""), url, "閣僚等"), /退任の印と在任期間/);
+  assert.throws(() => parseMeiboPage(html.replaceAll(/<br \/>令和[^<]*～[^<]*/g, ""), url, "閣僚等"), /退任の印と在任期間/);
+});

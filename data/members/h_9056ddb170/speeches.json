@@ -2,6 +2,706 @@
  "id": "h_9056ddb170",
  "speeches": [
   {
+   "chars": 46,
+   "date": "2026-11-11",
+   "excerpt": "次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午後二時一分散会",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/199",
+   "speechId": "122204260X00520261111_199"
+  },
+  {
+   "chars": 10,
+   "date": "2026-11-11",
+   "excerpt": "次に、辰巳孝太郎君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/187",
+   "speechId": "122204260X00520261111_187"
+  },
+  {
+   "chars": 8,
+   "date": "2026-11-11",
+   "excerpt": "次に、林拓海君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/169",
+   "speechId": "122204260X00520261111_169"
+  },
+  {
+   "chars": 35,
+   "date": "2026-11-11",
+   "excerpt": "休憩前に引き続き会議を開きます。 質疑を続行いたします。豊田真由子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/155",
+   "speechId": "122204260X00520261111_155"
+  },
+  {
+   "chars": 58,
+   "date": "2026-11-11",
+   "excerpt": "午後一時から委員会を再開することとし、この際、休憩いたします。 午後零時四分休憩 ――――◇――――― 午後一時開議",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/154",
+   "speechId": "122204260X00520261111_154"
+  },
+  {
+   "chars": 10,
+   "date": "2026-11-11",
+   "excerpt": "次に、日野紗里亜君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/134",
+   "speechId": "122204260X00520261111_134"
+  },
+  {
+   "chars": 10,
+   "date": "2026-11-11",
+   "excerpt": "次に、井戸まさえ君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/113",
+   "speechId": "122204260X00520261111_113"
+  },
+  {
+   "chars": 18,
+   "date": "2026-11-11",
+   "excerpt": "浦野厚労副大臣、簡潔にお願いします。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/109",
+   "speechId": "122204260X00520261111_109"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-11",
+   "excerpt": "次に、阿部圭史君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/80",
+   "speechId": "122204260X00520261111_080"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-11",
+   "excerpt": "次に、浜地雅一君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/66",
+   "speechId": "122204260X00520261111_066"
+  },
+  {
+   "chars": 10,
+   "date": "2026-11-11",
+   "excerpt": "次に、早稲田ゆき君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/49",
+   "speechId": "122204260X00520261111_049"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-11",
+   "excerpt": "次に、沼崎満子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/29",
+   "speechId": "122204260X00520261111_029"
+  },
+  {
+   "chars": 9,
+   "date": "2026-11-11",
+   "excerpt": "次に、岡本康宏君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/15",
+   "speechId": "122204260X00520261111_015"
+  },
+  {
+   "chars": 29,
+   "date": "2026-11-11",
+   "excerpt": "質疑の申出がありますので、順次これを許します。岩崎比菜君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/3",
+   "speechId": "122204260X00520261111_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-11-11",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/2",
+   "speechId": "122204260X00520261111_002"
+  },
+  {
+   "chars": 159,
+   "date": "2026-11-11",
+   "excerpt": "これより会議を開きます。 厚生労働関係の基本施策に関する件について調査を進めます。 この際、お諮りいたします。 本件調査のため、本日、政府参考人として、お手元に配付いたしておりますとおり、内閣府賞勲局長相川哲也君外二十名の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第5号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00520261111/1",
+   "speechId": "122204260X00520261111_001"
+  },
+  {
+   "chars": 306,
+   "date": "2026-11-06",
+   "excerpt": "ただいま議題となりました特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案について、厚生労働委員会における審査の経過及び結果を御報告申し上げます。 本案は、特定Ｂ型肝炎ウイルス感染者給付金等の支給の請求状況等を勘案し、当該請求の請求期限を令和十四年三月三十一日まで延長する等の措置を講じようとするものであります。 本案は、去る十月二十七日本委員会に付託され、翌二十八日上",
+   "kind": "speech",
+   "meeting": "本会議 第7号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122205254X00720261106/11",
+   "speechId": "122205254X00720261106_011"
+  },
+  {
+   "chars": 49,
+   "date": "2026-10-30",
+   "excerpt": "次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午前十一時三十六分散会",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/120",
+   "speechId": "122204260X00420261030_120"
+  },
+  {
+   "chars": 66,
+   "date": "2026-10-30",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ――――――――――――― 〔報告書は附録に掲載〕 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/119",
+   "speechId": "122204260X00420261030_119"
+  },
+  {
+   "chars": 122,
+   "date": "2026-10-30",
+   "excerpt": "起立総員。よって、本案は原案のとおり可決すべきものと決しました。 お諮りいたします。 ただいま議決いたしました法律案に関する委員会報告書の作成につきましては、委員長に御一任願いたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/118",
+   "speechId": "122204260X00420261030_118"
+  },
+  {
+   "chars": 125,
+   "date": "2026-10-30",
+   "excerpt": "これより討論に入るのでありますが、その申出がありませんので、直ちに採決に入ります。 内閣提出、特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案について採決いたします。 本案に賛成の諸君の起立を求めます。 〔賛成者起立〕",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/117",
+   "speechId": "122204260X00420261030_117"
+  },
+  {
+   "chars": 35,
+   "date": "2026-10-30",
+   "excerpt": "以上で本案に対する質疑は終局いたしました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/116",
+   "speechId": "122204260X00420261030_116"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-30",
+   "excerpt": "次に、辰巳孝太郎君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/108",
+   "speechId": "122204260X00420261030_108"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-30",
+   "excerpt": "次に、古川あおい君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/98",
+   "speechId": "122204260X00420261030_098"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-30",
+   "excerpt": "次に、豊田真由子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/86",
+   "speechId": "122204260X00420261030_086"
+  },
+  {
+   "chars": 22,
+   "date": "2026-10-30",
+   "excerpt": "森光健康・生活衛生局長、簡潔にお願いします。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/83",
+   "speechId": "122204260X00420261030_083"
+  },
+  {
+   "chars": 28,
+   "date": "2026-10-30",
+   "excerpt": "申合せの時間が経過しておりますので、簡潔にお願いします。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/81",
+   "speechId": "122204260X00420261030_081"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-30",
+   "excerpt": "次に、岡野純子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/67",
+   "speechId": "122204260X00420261030_067"
+  },
+  {
+   "chars": 7,
+   "date": "2026-10-30",
+   "excerpt": "次に、東徹君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/51",
+   "speechId": "122204260X00420261030_051"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-30",
+   "excerpt": "次に、早稲田ゆき君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/39",
+   "speechId": "122204260X00420261030_039"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-30",
+   "excerpt": "次に、沼崎満子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/19",
+   "speechId": "122204260X00420261030_019"
+  },
+  {
+   "chars": 42,
+   "date": "2026-10-30",
+   "excerpt": "これより質疑に入ります。 質疑の申出がありますので、順次これを許します。高木宏壽君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/3",
+   "speechId": "122204260X00420261030_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-30",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/2",
+   "speechId": "122204260X00420261030_002"
+  },
+  {
+   "chars": 297,
+   "date": "2026-10-30",
+   "excerpt": "これより会議を開きます。 内閣提出、特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案を議題といたします。 この際、お諮りいたします。 本案審査のため、本日、政府参考人としてこども家庭庁長官官房審議官源河真規子君、文部科学省大臣官房審議官神山弘君、厚生労働省大臣官房医薬産業振興審議官安藤公一君、大臣官房審議官三好圭君、健康・生活衛生局長森光敬子君、健康・生活衛生局感染",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00420261030/1",
+   "speechId": "122204260X00420261030_001"
+  },
+  {
+   "chars": 82,
+   "date": "2026-10-28",
+   "excerpt": "以上で趣旨の説明は終わりました。 次回は、来る三十日金曜日午前八時五十分理事会、午前九時委員会を開会することとし、本日は、これにて散会いたします。 午後零時一分散会",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00320261028/3",
+   "speechId": "122204260X00320261028_003"
+  },
+  {
+   "chars": 171,
+   "date": "2026-10-28",
+   "excerpt": "これより会議を開きます。 内閣提出、特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案を議題といたします。 趣旨の説明を聴取いたします。上野厚生労働大臣。 ――――――――――――― 特定Ｂ型肝炎ウイルス感染者給付金等の支給に関する特別措置法の一部を改正する法律案 〔本号末尾に掲載〕 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00320261028/1",
+   "speechId": "122204260X00320261028_001"
+  },
+  {
+   "chars": 65,
+   "date": "2026-10-23",
+   "excerpt": "次回は、来る二十八日水曜日午前十一時五十分理事会、正午委員会を開会することとし、本日は、これにて散会いたします。 午後四時四分散会",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/252",
+   "speechId": "122204260X00220261023_252"
+  },
+  {
+   "chars": 17,
+   "date": "2026-10-23",
+   "excerpt": "上野厚労大臣、簡潔にお願いします。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/249",
+   "speechId": "122204260X00220261023_249"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-23",
+   "excerpt": "次に、辰巳孝太郎君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/233",
+   "speechId": "122204260X00220261023_233"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-23",
+   "excerpt": "次に、古川あおい君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/211",
+   "speechId": "122204260X00220261023_211"
+  },
+  {
+   "chars": 8,
+   "date": "2026-10-23",
+   "excerpt": "御退出ください。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/201",
+   "speechId": "122204260X00220261023_201"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-23",
+   "excerpt": "次に、豊田真由子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/187",
+   "speechId": "122204260X00220261023_187"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、岡野純子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/175",
+   "speechId": "122204260X00220261023_175"
+  },
+  {
+   "chars": 17,
+   "date": "2026-10-23",
+   "excerpt": "上野厚労大臣、簡潔にお願いします。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/172",
+   "speechId": "122204260X00220261023_172"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-23",
+   "excerpt": "次に、日野紗里亜君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/146",
+   "speechId": "122204260X00220261023_146"
+  },
+  {
+   "chars": 33,
+   "date": "2026-10-23",
+   "excerpt": "休憩前に引き続き会議を開きます。 質疑を続行いたします。浅野哲君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/130",
+   "speechId": "122204260X00220261023_130"
+  },
+  {
+   "chars": 58,
+   "date": "2026-10-23",
+   "excerpt": "午後一時から委員会を再開することとし、この際、休憩いたします。 午後零時五分休憩 ――――◇――――― 午後一時開議",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/129",
+   "speechId": "122204260X00220261023_129"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、伊東信久君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/115",
+   "speechId": "122204260X00220261023_115"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、沼崎満子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/96",
+   "speechId": "122204260X00220261023_096"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-23",
+   "excerpt": "では、退出してください。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/85",
+   "speechId": "122204260X00220261023_085"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-23",
+   "excerpt": "次に、早稲田ゆき君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/77",
+   "speechId": "122204260X00220261023_077"
+  },
+  {
+   "chars": 11,
+   "date": "2026-10-23",
+   "excerpt": "答弁は簡潔に願います。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/74",
+   "speechId": "122204260X00220261023_074"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、山本香苗君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/56",
+   "speechId": "122204260X00220261023_056"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、浜地雅一君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/40",
+   "speechId": "122204260X00220261023_040"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-23",
+   "excerpt": "次に、高階恵美子君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/19",
+   "speechId": "122204260X00220261023_019"
+  },
+  {
+   "chars": 29,
+   "date": "2026-10-23",
+   "excerpt": "質疑の申出がありますので、順次これを許します。仁木博文君。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/3",
+   "speechId": "122204260X00220261023_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-23",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/2",
+   "speechId": "122204260X00220261023_002"
+  },
+  {
+   "chars": 581,
+   "date": "2026-10-23",
+   "excerpt": "これより会議を開きます。 厚生労働関係の基本施策に関する件について調査を進めます。 この際、お諮りいたします。 本件調査のため、本日、政府参考人として内閣府大臣官房審議官中尾晃史君、地方創生推進事務局審議官小山和久君、健康・医療戦略推進事務局次長正田聡君、消費者庁審議官佐藤一絵君、こども家庭庁長官官房審議官姫野泰啓君、文部科学省大臣官房審議官神山弘君、大臣官房文部科学戦略官三木忠一君、厚生労働省大",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00220261023/1",
+   "speechId": "122204260X00220261023_001"
+  },
+  {
+   "chars": 68,
+   "date": "2026-10-21",
+   "excerpt": "次回は、来る二十三日金曜日午前八時五十分理事会、午前九時委員会を開会することとし、本日は、これにて散会いたします。 午後零時三十五分散会",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/17",
+   "speechId": "122204260X00120261021_017"
+  },
+  {
+   "chars": 15,
+   "date": "2026-10-21",
+   "excerpt": "次に、田中厚生労働大臣政務官。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/15",
+   "speechId": "122204260X00120261021_015"
+  },
+  {
+   "chars": 16,
+   "date": "2026-10-21",
+   "excerpt": "次に、長谷川厚生労働大臣政務官。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/13",
+   "speechId": "122204260X00120261021_013"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-21",
+   "excerpt": "次に、藤原厚生労働副大臣。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/11",
+   "speechId": "122204260X00120261021_011"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-21",
+   "excerpt": "次に、浦野厚生労働副大臣。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/9",
+   "speechId": "122204260X00120261021_009"
+  },
+  {
+   "chars": 99,
+   "date": "2026-10-21",
+   "excerpt": "この際、上野厚生労働大臣、浦野厚生労働副大臣、藤原厚生労働副大臣、長谷川厚生労働大臣政務官及び田中厚生労働大臣政務官から、それぞれ発言を求められておりますので、順次これを許します。上野厚生労働大臣。",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/7",
+   "speechId": "122204260X00120261021_007"
+  },
+  {
+   "chars": 37,
+   "date": "2026-10-21",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/6",
+   "speechId": "122204260X00120261021_006"
+  },
+  {
+   "chars": 251,
+   "date": "2026-10-21",
+   "excerpt": "次に、国政調査承認要求に関する件についてお諮りいたします。 厚生労働関係の基本施策に関する事項 社会保障制度、医療、公衆衛生、社会福祉及び人口問題に関する事項 労使関係、労働基準及び雇用・失業対策に関する事項 以上の各事項について、その実情を調査し、対策を樹立するため、小委員会の設置、関係各方面からの説明聴取及び資料の要求等の方法により、本会期中調査を進めたいと存じます。 つきましては、衆議院規則",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/5",
+   "speechId": "122204260X00120261021_005"
+  },
+  {
+   "chars": 72,
+   "date": "2026-10-21",
+   "excerpt": "御異議なしと認めます。 それでは、理事に 河野 正美君 斉木 武志君 高木 宏壽君 及び 仁木 博文君 を指名いたします。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/4",
+   "speechId": "122204260X00120261021_004"
+  },
+  {
+   "chars": 149,
+   "date": "2026-10-21",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 引き続き、理事補欠選任の件についてお諮りいたします。 ただいまの理事辞任及び委員の異動に伴い、現在理事が四名欠員となっております。その補欠選任につきましては、先例により、委員長において指名するに御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/3",
+   "speechId": "122204260X00120261021_003"
+  },
+  {
+   "chars": 75,
+   "date": "2026-10-21",
+   "excerpt": "理事辞任の件についてお諮りいたします。 理事古賀篤君から、理事辞任の申出があります。これを許可するに御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/2",
+   "speechId": "122204260X00120261021_002"
+  },
+  {
+   "chars": 410,
+   "date": "2026-10-21",
+   "excerpt": "これより会議を開きます。 この際、一言御挨拶を申し上げます。 この度、厚生労働委員長に就任いたしました瀬戸隆一でございます。 本委員会は、医療、介護、福祉、年金、労働問題等、国民生活に深く関わる重要な事項を所管しております。 特に、少子高齢化、人口減少が進み、社会構造が変化する中、誰もが安心できる持続可能な社会保障制度を確立し、次世代に継承していくことは極めて重要な課題であります。 また、一人一人",
+   "kind": "speech",
+   "meeting": "厚生労働委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204260X00120261021/1",
+   "speechId": "122204260X00120261021_001"
+  },
+  {
    "chars": 335,
    "date": "2026-05-28",
    "excerpt": "お答えさせていただきます。 先生の方から重要な御指摘をいただいたというふうに思っております。 福島におきましては、復興の歩みは着実に進んではおりますが、一方で、いまだに多くの帰還困難区域を抱える市町村もあります。また、避難指示解除の時期の違いから、市町村ごとに復興の状況はそれぞれ異なっておりまして、様々な課題に直面しているという現状であります。 そういった中、双葉町など避難指示解除の時期が遅かった",

@@ -81,6 +81,22 @@ export function mergeRosters(rosters: readonly Roster[]): Member[] {
   }));
 }
 
+/**
+ * mergeRosters の逆。前回出力の議員から、`before` より前の回次ごとの名簿を取り出す（#1643）。
+ * 衆院の名簿は「現在」の 1 枚しか公開されないので、過ぎた回次の名簿は前回出力の terms にしか残っていない。
+ */
+export function rostersBefore(members: readonly Member[], before: number): Roster[] {
+  const bySession = new Map<number, Member[]>();
+  for (const m of members) {
+    for (const t of m.terms) {
+      for (let s = t.sessionFrom; s <= (t.sessionTo ?? t.sessionFrom) && s < before; s++) {
+        bySession.set(s, [...(bySession.get(s) ?? []), { ...m, terms: [t] }]);
+      }
+    }
+  }
+  return [...bySession].map(([session, list]) => ({ session, members: list }));
+}
+
 const sameTerm = (a: MemberTerm, b: MemberTerm) => a.house === b.house && a.group === b.group && a.district === b.district && a.from === b.from && a.to === b.to;
 
 /** その採決でその会派の多数票。同数（0 対 0 を含む）なら undefined。会派の方針を推定するものではない。 */

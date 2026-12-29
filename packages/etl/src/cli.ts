@@ -11,6 +11,7 @@ import { billListUrl, committeeBills, fetchBills, matchBillResults, toBillDecisi
 import { matchSpeeches, speechRosters } from "./match-speeches.ts";
 import { matchBills } from "./match-bills.ts";
 import { addShugiinBillPage, fetchShugiinBills, shugiinBillListUrl } from "./sources/shugiin-bills.ts";
+import { resolveShugiinGroup } from "./sources/shugiin-groups.ts";
 import { matchShugiinBills } from "./match-shugiin-bills.ts";
 import { fetchShugiinQuestions, shugiinQuestionListUrl } from "./sources/shugiin-questions.ts";
 import { fetchSangiinQuestions, sangiinQuestionListUrl } from "./sources/sangiin-questions.ts";
@@ -23,7 +24,7 @@ import { CABINET, fetchCabinetPosts, meiboPageUrl } from "./sources/kantei-cabin
 import { matchCabinetPosts, type MatchedCabinetRole } from "./match-cabinet.ts";
 import { pastCabinetRoles, readCabinetHistory } from "./match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "./sources/kantei-past-cabinets.ts";
-import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
+import { buildDataset, mergeRosters, rostersBefore, rosterSessionsFor, type Roster } from "./aggregate.ts";
 import { dietAssemblies, readSessionsOnDisk, validateDataset, writeDataset } from "./dataset.ts";
 import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, lostBillFields, lostDecisions, lostMemberFields, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
 import { readMemberIndex } from "./local-assemblies.ts";
@@ -37,7 +38,7 @@ import { readMemberIndex } from "./local-assemblies.ts";
  *   unmatched.json, unmatched-bills.json, unmatched-groups.json, group-mismatch.json, meta.json
  *   （timeline には委員会出席の attendance 行も入る。#109）
  * then runs validateDataset (docs/DATA_CONTRACT.md) and exits non-zero on any violation.
- * Usage: pnpm etl [session...]   (default: DEFAULT_SESSIONS = 217..221)
+ * Usage: pnpm etl [session...]   (default: DEFAULT_SESSIONS)
  * 回次の扱い（#103、sessions.ts）: ネットワークから取得するのは指定された回次（無ければ既定の直近 5 回次）だけ。
  * data/ に既にある他の回次（第200〜216回など、手動実行で足した分）は前回出力から引き継ぐ（採決は現行名簿で再突合）ので、
  * 部分実行で他回次の出力は消えず、日次実行が毎日全回次を取り直すこともない。
@@ -101,10 +102,20 @@ console.log(`members: ${members.length} (${members.filter((m) => m.current).leng
 // 名簿の会派略称は正式名称に解決して公開する。
 const groupsUnknown = unmatchedGroups(members);
 warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
-// 衆院: 回次ごとの名簿は無く「現在」の名簿だけ（Issue #71）。個人別投票が公開されていないので採決の突合は参院名簿（members）だけで行い、
+// 衆院: 公開されているのは「現在」の名簿だけ（Issue #71）。過ぎた回次の分は、その回次が最新だった頃に取った名簿を前回出力から戻す（#1643）。
+// 戻さないと、新しい回次が始まった日に前の回次の衆院の記録（第221回の発言 34,261 件など）が在職未確認で全部落ちる。
+// 個人別投票が公開されていないので採決の突合は参院名簿（members）だけで行い、
 // 衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せに使う。公開する index には両院を並べる（house で区別）。
-const shugiin = await fetchShugiinMembers(memberSession);
-console.log(`shugiin: ${shugiin.members.length} members in roster (as of ${shugiin.asOf ?? "unknown"})`);
+const shugiinToday = await fetchShugiinMembers(memberSession);
+const shugiinPast = rostersBefore(carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => ({
+  ...m, terms: m.terms.map((t) => ({ ...t, group: resolveShugiinGroup(t.group) })),
+})), memberSession);
+const shugiin = { asOf: shugiinToday.asOf, members: mergeRosters([...shugiinPast, { session: memberSession, members: shugiinToday.members }]) };
+const shugiinCovered = rosterCoveredSessions(shugiin.members);
+// 衆院の発言と委員会を取る回次。targets のうち名簿が覆う回次と、常に memberSession（#236）。
+const shugiinTargets = shugiinCovered.filter((s) => s === memberSession || targets.includes(s));
+const shugiinCoverage = `roster covers sessions ${shugiinCovered.join(" ")} only`;
+console.log(`shugiin: ${shugiinToday.members.length} members in roster (as of ${shugiin.asOf ?? "unknown"}), ${shugiin.members.length} including sessions ${shugiinPast.map((r) => r.session).join(" ") || "(none)"} from the previous output`);
 const shugiinGroupsUnknown = unmatchedShugiinGroups(shugiin.members);
 warnUnknownGroups("shugiin ", "shugiin-groups.ts", shugiinGroupsUnknown);
 
@@ -240,12 +251,12 @@ for (const session of billSessions) {
   for (const b of list) if (addShugiinBillPage(shugiinBills, b)) shugiinMergedPages++;
 }
 if (shugiinMergedPages) console.log(`shugiin bills: merged ${shugiinMergedPages} additional session pages onto existing bills (#1218)`);
-// 提出者・賛成者は衆院の名簿に名寄せして timeline の bill 行にする（Issue #73）。名簿は「現在」の1回次分（memberSession）しか無いので、
-// 名寄せされるのはその回次に提出された議案だけ。過去回次の議案は氏名のまま残る（名簿 PBI #71 で回次ごとの名簿が入れば広がる）。
+// 提出者・賛成者は衆院の名簿に名寄せして timeline の bill 行にする（Issue #73）。名寄せされるのは
+// 名簿が覆う回次（第221回から。#1643）に提出された議案だけで、それより前の議案は氏名のまま残る。
 const shugiinMatched = matchShugiinBills([...shugiinBills.values()], shugiin.members);
 const shugiinWithNames = [...shugiinBills.values()].filter((b) => b.submitterNames?.length || b.supporterNames?.length).length;
 const shugiinLinked = shugiinMatched.bills.filter((b) => b.submitters?.length || b.supporters?.length).length;
-console.log(`shugiin bills: ${shugiinBills.size} total, ${shugiinWithNames} with submitter/supporter names, ${shugiinLinked} linked to roster members (session ${memberSession} only)`);
+console.log(`shugiin bills: ${shugiinBills.size} total, ${shugiinWithNames} with submitter/supporter names, ${shugiinLinked} linked to roster members (${shugiinCoverage})`);
 unmatched.push(...shugiinMatched.unmatched);
 
 // 質問主意書（Issue #106）: 衆院 質問答弁情報（一覧→経過ページ）、参院 質問主意書（一覧→詳細ページ）。提出者・件名・提出日・答弁書は原文（事実）。
@@ -258,7 +269,7 @@ for (const session of targets) {
   rawQuestions.push(...sh, ...sa);
 }
 const questions = matchQuestions(rawQuestions, [...members, ...shugiin.members]);
-console.log(`questions: ${rawQuestions.length} total, ${questions.questions.filter((q) => q.submitters?.length).length} linked to roster members (shugiin: session ${memberSession} only)`);
+console.log(`questions: ${rawQuestions.length} total, ${questions.questions.filter((q) => q.submitters?.length).length} linked to roster members (shugiin: ${shugiinCoverage})`);
 unmatched.push(...questions.unmatched);
 
 // 発言: 国会会議録API（公開まで約1ヶ月のラグ。meta.sources[].fetchedAt が「いつ時点の会議録か」を示す）。
@@ -275,11 +286,10 @@ unmatched.push(...questions.unmatched);
 // etl.yml の timeout-minutes: 360 に収まらないことがある。
 //
 // 衆院（Issue #73 / #242）については「どの回次を取るか」と「どの実行で取るか」は別の話なので、混ぜて読まない（#236 はこの混同から生まれた）。
-//   - 取得する回次（範囲）: memberSession の 1 回次だけ。衆院名簿は回次ごとの公開が無く「現在」の 1 回次分しか無い（#71）ため、
-//     議案の名寄せと同じく名簿が覆う回次しか突合できない。過去回次は取らない（名簿に無い旧議員を同名の現職に紐づけないため）。
-//     この範囲は #73 から変わっていない。**委員会を足しても変わらない**（サイズの都合ではなく DATA_CONTRACT の原則）。
+//   - 取得する回次（範囲）: 名簿が覆う回次だけ（shugiinTargets）。衆院名簿は「現在」しか公開されず（#71）、手元に在るのは
+//     第221回からなので、それより前は取らない（名簿に無い旧議員を同名の現職に紐づけないため）。
+//     **委員会を足しても変わらない**（サイズの都合ではなく DATA_CONTRACT の原則）。
 //   - 取得する実行（実行条件）: 制限なし。memberSession が targets でも carried でも毎回取る（#236。下の shugiinSpeeches）。
-// 「範囲が 1 回次」は「毎回取る」と矛盾しない。毎回取るのは常に同じ memberSession の 1 回次分で、取る回次が増えるわけではない。
 //
 // 名簿は**両院ぶんを渡す**（#313。speechRosters）。会議録は会議の院で分かれるが発言者はその院の議員とは限らない
 // （大臣・副大臣としての答弁、連合審査会など）。参院の会議録を参院名簿だけに突合していたため、そこに出た衆院議員の
@@ -299,10 +309,14 @@ for (const session of nameMatchableTargets) {
 // 引き継ぎが1度でも欠ければ（#103 以前の session の無い行など）0 のまま自力では戻らない。
 // 止める理由だった引き継ぎとの二重行（同じ speechId が2行。validateDataset の duplicate speechId 違反。#103 レビュー）は、
 // 取得をやめる代わりに dropCarriedSpeeches が「取得した speechId の引き継ぎ行を落とす」ことで防ぐ。
-const shugiinSpeeches = matchSpeeches(await fetchSpeeches(memberSession, "shugiin", SPEECH_SCOPE), speechMembers);
-console.log(`session ${memberSession}: ${shugiinSpeeches.speeches.length} shugiin speeches (${speechTally(shugiinSpeeches.speeches)}; roster covers session ${memberSession} only)`);
-speeches.push(...shugiinSpeeches.speeches);
-unmatched.push(...shugiinSpeeches.unmatched);
+const shugiinSpeeches: Speech[] = [];
+for (const session of shugiinTargets) {
+  const matched = matchSpeeches(await fetchSpeeches(session, "shugiin", SPEECH_SCOPE), speechMembers);
+  console.log(`session ${session}: ${matched.speeches.length} shugiin speeches (${speechTally(matched.speeches)}; ${shugiinCoverage})`);
+  shugiinSpeeches.push(...matched.speeches);
+  unmatched.push(...matched.unmatched);
+}
+speeches.push(...shugiinSpeeches);
 // 委員会出席（Issue #109）: 委員会会議録の冒頭「出席者」欄の「発議者」（参議院側だけ。案件に参法がある会議録だけ）を参院名簿に名寄せし、
 // timeline の attendance 行（「委員会に発議者として出席」）にする。出席した発議者は発議者全員ではないので Bill.submitters / bill 行には決して入れない。
 const attendance: MatchedAttendance[] = [];
@@ -322,20 +336,20 @@ for (const session of nameMatchableTargets) {
 //   - 参院: targets のうち**名簿が覆う回次だけ**（#1247。nameMatchableTargets）。
 //     参院名簿は回次ごとに公開が在るが、**公開が在るのは第216回以降だけ**である（第215回以前は 404）。
 //     ここにはかつて「targets の全回次」と書いてあり、**その前提が遡りでは成り立たなかった**。
-//   - 衆院: memberSession の 1 回次だけ。衆院名簿は「現在」の 1 回次分しか無い（#71）ので、
-//     過去回次を取っても `tenureVerified` が候補を落として全件 unmatched になるだけ。取りに行かない。
+//   - 衆院: 発言と同じ shugiinTargets（名簿が覆う回次だけ）。それより前は `tenureVerified` が候補を落として
+//     全件 unmatched になるだけなので取りに行かない。
 const committeeRoles: MatchedCommitteeRole[] = [];
 const rosterTargets: [number, House, Member[]][] = [
   // 参院: 名簿が覆う targets の回次だけ（#1247）。「参院名簿は回次ごとに公開がある」のは**第216回以降**で、
   // それより前の回次を取ると衆院の過去回次と同じ理由で全件 unmatched になる（実測 第204回 117/117）。
   ...nameMatchableTargets.map((s): [number, House, Member[]] => [s, "sangiin", members]),
-  [memberSession, "shugiin", shugiin.members],
+  ...shugiinTargets.map((s): [number, House, Member[]] => [s, "shugiin", shugiin.members]),
 ];
 for (const [session, house, roster] of rosterTargets) {
   const committeeRosters = await fetchCommitteeRosters(session, house);
   const matched = matchCommitteeRoles(committeeRosters, roster);
   const attendees = committeeRosters.reduce((n, r) => n + r.members.length, 0);
-  console.log(`session ${session}: ${committeeRosters.length} ${house} committee rosters, ${attendees} attendee names (${matched.entries.length} committeeRole entries matched, ${matched.unmatched.length} unmatched${house === "shugiin" ? `; roster covers session ${memberSession} only` : ""})`);
+  console.log(`session ${session}: ${committeeRosters.length} ${house} committee rosters, ${attendees} attendee names (${matched.entries.length} committeeRole entries matched, ${matched.unmatched.length} unmatched${house === "shugiin" ? `; ${shugiinCoverage}` : ""})`);
   committeeRoles.push(...matched.entries);
   unmatched.push(...matched.unmatched);
 }
@@ -394,7 +408,7 @@ const carriedOnRoster = carriedTenureVerified(carried.entries, [...members, ...s
 // 取得し直した衆院発言と同じ speechId の引き継ぎ行は落とす（#236）。memberSession が carried の実行でこれが効く。
 // 取得し直した委員会の役職と同じ行の引き継ぎも落とす（#1190）。衆院の委員会名簿も memberSession について毎回取得するので、
 // memberSession が carried になる遡りでは取得分と引き継ぎ分が二重になる（実測 2026-10-04: committeeRole 9,417 行のうち 2,047 行）。
-const carriedEntries = dropCarriedCommitteeRoles(dropCarriedSpeeches(carriedOnRoster, shugiinSpeeches.speeches), committeeRoles);
+const carriedEntries = dropCarriedCommitteeRoles(dropCarriedSpeeches(carriedOnRoster, shugiinSpeeches), committeeRoles);
 if (carried.entries.length) {
   const offRoster = carried.entries.length - carriedOnRoster.length;
   const refetched = carriedOnRoster.length - carriedEntries.length;
@@ -450,7 +464,7 @@ const dataset = {
       { name: `衆議院 議員一覧（${shugiin.asOf ?? "取得日"}現在）`, url: shugiinMemberListUrl(1), fetchedAt, house: "shugiin" as const, kind: "roster" as const },
       { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/japanese/touhyoulist/", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
       { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
-      { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "shugiin", SPEECH_SCOPE), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
+      { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(Math.min(...shugiinTargets), 1, "shugiin", SPEECH_SCOPE, memberSession), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
       { name: "国会会議録検索システム 検索用API（参議院 委員会の出席者欄）", url: attendancePageUrl(memberSession), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
       { name: "国会会議録検索システム 検索用API（参議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "sangiin"), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
       { name: "国会会議録検索システム 検索用API（衆議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "shugiin"), fetchedAt, house: "shugiin" as const, kind: "committee" as const },

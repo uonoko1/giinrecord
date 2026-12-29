@@ -13,7 +13,7 @@ import { stableJson } from "../src/json.ts";
 
 describe("planSessions: 今回取得する回次（targets）と引き継ぐ回次（carried）", () => {
   test("指定なし: 既定の 5 回次を取得し、data/ にある他の回次は引き継ぐ", () => {
-    assert.deepEqual(planSessions([], [200, 201, 217, 218, 219, 220, 221]), { targets: [217, 218, 219, 220, 221], carried: [200, 201], all: [200, 201, 217, 218, 219, 220, 221] });
+    assert.deepEqual(planSessions([], [200, 201, 217, 218, 219, 220, 221]), { targets: [218, 219, 220, 221, 222], carried: [200, 201, 217], all: [200, 201, 217, 218, 219, 220, 221, 222] });
   });
   test("指定あり: 指定回次だけ取得し、data/ にある指定外の回次（直近回次を含む）は引き継ぐ", () => {
     assert.deepEqual(planSessions([210, 200], [217, 218, 219, 220, 221]), { targets: [200, 210], carried: [217, 218, 219, 220, 221], all: [200, 210, 217, 218, 219, 220, 221] });
@@ -583,8 +583,8 @@ describe("#236 回帰: 最新回次が carried の実行でも衆院の発言は
 
   test("cli.ts は衆院発言の取得を条件分岐で囲まない（取得を丸ごとスキップする述語を復活させない）", async () => {
     const src = await readFile(new URL("../src/cli.ts", import.meta.url), "utf8");
-    // #242 で第4引数（会議の範囲 SPEECH_SCOPE）が付いた。守るのは「条件分岐で囲まないこと」であって引数の数ではない
-    assert.ok(/^const shugiinSpeeches = matchSpeeches\(await fetchSpeeches\(memberSession, "shugiin"[^)]*\)/m.test(src), "衆院の発言を memberSession で無条件に取得している");
+    // #1643 で取る回次が複数になった。memberSession が carried でも取ることは shugiin-session-rollover-run.test.ts が実行して確かめる
+    assert.ok(/^for \(const session of shugiinTargets\) \{\n  const matched = matchSpeeches\(await fetchSpeeches\(session, "shugiin"[^)]*\)/m.test(src), "衆院の発言を shugiinTargets の全回次で無条件に取得している");
     assert.ok(!/shouldFetchShugiinSpeeches/.test(src), "取得を丸ごとスキップする条件が cli.ts に残っている（#236）");
     assert.ok(/dropCarriedSpeeches\(/.test(src), "二重行は dropCarriedSpeeches で防ぐ");
   });
