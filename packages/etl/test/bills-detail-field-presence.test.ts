@@ -20,7 +20,7 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
 /** 個票に現れてよい項目。ここに無い項目が出たら、過去の回次にも遡って取ってから足す（#1190）。 */
 const KNOWN_FIELDS = [
-  "house", "id", "kind", "kindText", "number", "received", "referral", "result", "session", "shugiinGroupStance", "sourceUrl",
+  "house", "id", "kind", "kindText", "mergedIds", "number", "received", "referral", "result", "session", "shugiinGroupStance", "sourceUrl",
   "status", "submitterGroups", "submitterNames", "submitterText", "submitters", "supporterNames", "supporters", "title",
 ];
 
@@ -44,6 +44,18 @@ test("#1266 公開している議案の個票から、項目が消えていな�
   assert.ok(bills.length > 0, "bills/index.json が空（0 件を見て緑になっていないこと。#757）");
   assert.deepEqual([...new Set(bills.flatMap((b) => Object.keys(b)))].sort(), KNOWN_FIELDS);
   assert.deepEqual(billFieldProblems(bills), []);
+});
+
+/** 予算の組替え動議や修正案は、同じ回次に同じ件名で 2 件出ることがありうるので見ない。ここの種別は、年度と「その１」などの分冊が件名に入る。 */
+const ONE_PER_TITLE = ["決算", "国有財産", "ＮＨＫ決算", "承諾"];
+
+test("#1644 持ち越された決算・国有財産・承諾が、別の議案として並んでいない", () => {
+  const rows = bills.filter((b) => b.number === undefined && ONE_PER_TITLE.includes(b.kindText ?? b.kind));
+  assert.ok(rows.length >= 116, `番号の無い議案が ${rows.length} 件しか無い`);
+  const key = (b: Bill) => `${b.session} ${b.kindText} ${b.title}`;
+  const seen = new Set<string>();
+  const repeated = rows.filter((b) => seen.size === seen.add(key(b)).size);
+  assert.deepEqual(repeated.map((b) => `${key(b)} ${b.sourceUrl}`), []);
 });
 
 test("#1643 次の回次の議案が増えても、審議の途中の議案が在っても、問題にしない", () => {
