@@ -83,6 +83,7 @@ const NUMBER_RULES: Partial<Record<AssemblyId, NumberRule>> = {
     shape: new RegExp(`^([甲乙議]第${N}号議案|意第${N}号意見書案|請第${N}号請願|決第${N}号決議案|修第${N}号修正案)$`),
     printed: [{ number: /^－$/, where: /再議に付し|に対する附帯決議（案）$/, reason: "再議と附帯決議は、番号の欄が「－」" }],
   },
+  "pref-44": { shape: new RegExp(`^((議員提出|委員会提出)?第${N}号議案|第${N}号報告|(継続)?請願${N})$`), printed: [] },
 };
 
 /**

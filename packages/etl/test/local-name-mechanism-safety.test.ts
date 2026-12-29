@@ -76,8 +76,8 @@ const measure = (mutate: (key: string[], i: number) => string | null) => {
   return { total, self, other, none, wrong };
 };
 
-/** 測ったときの名簿（451 人）の字数。名簿は選挙・辞職で動くので、母数は 1 割の幅で見る */
-const MEASURED_TOTAL = 1786;
+/** 測ったときの名簿（2026-12-29、528 人）の字数。名簿は選挙・辞職で動くので、母数は 1 割の幅で見る */
+const MEASURED_TOTAL = 2095;
 const assertMeasuring = (total: number, label: string): void =>
   assert.ok(Math.abs(total - MEASURED_TOTAL) <= MEASURED_TOTAL * 0.1, `${label}: 母数が ${MEASURED_TOTAL} → ${total} に飛んだ（名簿が読めていない）`);
 

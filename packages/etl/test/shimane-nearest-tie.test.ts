@@ -742,13 +742,13 @@ test("#1023 6 県（高知・三重・宮城・奈良・徳島・鳥取）の票
  * **そのうち票の行き先を y の比較で決めているのは島根 1 県だけ**——
  * **その事実が変わったら（12 県目が増えた／別の県が y で選ぶようになった）、ここが落ちる。**
  */
-test("#1023 votes-pdf.ts を持つのは 12 県で、島根の nearestAnchor はタイを undefined にする", () => {
+test("#1023 votes-pdf.ts を持つのは 13 県で、島根の nearestAnchor はタイを undefined にする", () => {
   const dir = fileURLToPath(new URL("../src/sources/local/", import.meta.url));
   const prefs = readdirSync(dir, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .filter((e) => existsSync(`${dir}${e.name}/votes-pdf.ts`))
     .map((e) => e.name).sort();
-  assert.equal(prefs.length, 12, `votes-pdf.ts を持つ県が ${prefs.length}（実測は 12。増えたら票の道を測ること）: ${prefs.join(", ")}`);
+  assert.equal(prefs.length, 13, `votes-pdf.ts を持つ県が ${prefs.length}（実測は 13。増えたら票の道を測ること）: ${prefs.join(", ")}`);
   assert.ok(prefs.includes("shimane"), "島根が居ない");
 
   // **島根の `nearest` は `nearestAnchor` を通っている**（`reduce` の直書きに戻ったら落とす）

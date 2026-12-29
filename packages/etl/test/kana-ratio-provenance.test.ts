@@ -30,10 +30,10 @@ const localDir = fileURLToPath(new URL("../src/sources/local/", import.meta.url)
  * **つまり「氏名は PDF、かなは HTML」という組は、この repo のどこにも存在しない。**
  * **国会でも成り立っていない**ので、**#632 は最初から「独立した 2 つの値の検算」ではなかった。**
  */
-test("#771 名簿の氏名を PDF から取るモジュールは 1 つも無い（地方 12 県 + 衆参）", () => {
+test("#771 名簿の氏名を PDF から取るモジュールは 1 つも無い（地方 13 県 + 衆参）", () => {
   const prefs = readdirSync(localDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   // **県が増えたらここが落ちて、前提を測り直すことになる**（数を固定する。#753 の「母数は 1 つではない」）
-  assert.equal(prefs.length, 12, `地方は 12 県のはず: ${prefs.join(",")}`);
+  assert.equal(prefs.length, 13, `地方は 13 県のはず: ${prefs.join(",")}`);
 
   // **PDF を読む印**（pdfjs / pdf-table / getTextContent のいずれか）。
   // roster.ts が 1 つでも持っていたら、docblock の「氏名は名簿の PDF から」が成り立つ余地がある
@@ -41,14 +41,14 @@ test("#771 名簿の氏名を PDF から取るモジュールは 1 つも無い�
   const rosters = prefs.map((p) => ({ label: `local/${p}/roster.ts`, text: src(`sources/local/${p}/roster.ts`) }));
   rosters.push({ label: "shugiin-members.ts", text: src("sources/shugiin-members.ts") });
   rosters.push({ label: "sangiin-members.ts", text: src("sources/sangiin-members.ts") });
-  assert.equal(rosters.length, 14, "名簿を作るモジュールは 14");
+  assert.equal(rosters.length, 15, "名簿を作るモジュールは 15");
 
   const pdfRosters = rosters.filter((r) => readsPdf(r.text));
   assert.deepEqual(pdfRosters.map((r) => r.label), [], "名簿の氏名を PDF から取るモジュールは 0");
 
   // **全部が HTML パーサを使っている**（「PDF ではない」の否定形だけでなく、何を使っているかを固定する。#520）
   const noHtml = rosters.filter((r) => !/node-html-parser/.test(r.text));
-  assert.deepEqual(noHtml.map((r) => r.label), [], "14 モジュールすべてが HTML から名簿を作る");
+  assert.deepEqual(noHtml.map((r) => r.label), [], "15 モジュールすべてが HTML から名簿を作る");
 });
 
 /**

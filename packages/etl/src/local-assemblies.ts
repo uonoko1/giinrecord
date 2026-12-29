@@ -31,8 +31,10 @@ import { SAGA_ASSEMBLY } from "./sources/local/saga/site.ts";
 import { runSaga } from "./sources/local/saga/index.ts";
 import { YAMANASHI_ASSEMBLY } from "./sources/local/yamanashi/site.ts";
 import { runYamanashi } from "./sources/local/yamanashi/index.ts";
+import { OITA_ASSEMBLY } from "./sources/local/oita/site.ts";
+import { runOita } from "./sources/local/oita/index.ts";
 
-export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NARA_ASSEMBLY, SHIMANE_ASSEMBLY, KOCHI_ASSEMBLY, SHIGA_ASSEMBLY, AOMORI_ASSEMBLY, AKITA_ASSEMBLY, SAGA_ASSEMBLY, YAMANASHI_ASSEMBLY };
+export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NARA_ASSEMBLY, SHIMANE_ASSEMBLY, KOCHI_ASSEMBLY, SHIGA_ASSEMBLY, AOMORI_ASSEMBLY, AKITA_ASSEMBLY, SAGA_ASSEMBLY, YAMANASHI_ASSEMBLY, OITA_ASSEMBLY };
 
 /** 議会ごとの取得部が返す形（buildLocalAssembly の入力になる部分）。 */
 export interface LocalSourceRun {
@@ -63,6 +65,7 @@ export const LOCAL_SOURCES: Record<string, LocalSource> = {
   akita: { assembly: AKITA_ASSEMBLY, run: runAkita },
   saga: { assembly: SAGA_ASSEMBLY, run: runSaga },
   yamanashi: { assembly: YAMANASHI_ASSEMBLY, run: runYamanashi },
+  oita: { assembly: OITA_ASSEMBLY, run: runOita },
 };
 
 /** `defaultSessionsFor` が議会ごとの値を持たない議会に返す `--sessions` の既定（#901）。 */
@@ -107,6 +110,8 @@ const LOCAL_SESSIONS_DEFAULT: Readonly<Record<string, number>> = {
   shiga: 19,
   // 18 会期目（令和5年5月臨時会）が任期で最初の会期（#782）。18 会期すべて読める
   yamanashi: 18,
+  // 16 会期目（令和5年第1回臨時会、2023-05）が任期で最初の会期（#780）。16 会期すべて読める
+  oita: 16,
 };
 
 /** **その議会の `--sessions` の既定**。持っていない議会（と知らない名前）には `DEFAULT_LOCAL_SESSIONS`。 */
@@ -299,11 +304,11 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * 我々の一次資料（表決 PDF と名簿）からは区別できない**（`sessionRosterCoverage` の docblock）。
  *
  * **引いているのは「今まで実際に起きた幅の外」という線だけである。**
- * **実測 2026-12-29（本番 `data/` の 12 議会 / 137 会期 / 5,175 採決 / 219,017 票）:**
+ * **実測 2026-12-29（本番 `data/` の 13 議会 / 153 会期 / 5,707 採決 / 241,812 票）:**
  *
  * | `seatsChanged` | 会期 |
  * |---:|---:|
- * | 0 | 49 |
+ * | 0 | 65 |
  * | 1 | 18 |
  * | 2 | 45 |
  * | 3 | 9 |
@@ -311,11 +316,11 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * | **5** | **8**（滋賀 2023-05 〜 2024-09。母数 42 人） |
  * | **6 以上** | **0** |
  *
- * **10 以上は 0 件**（**「数えていない」ではなく「12 議会 137 会期すべてを数えた上での 0」**。#757）。
+ * **10 以上は 0 件**（**「数えていない」ではなく「13 議会 153 会期すべてを数えた上での 0」**。#757）。
  *
  * **`seatsChanged` の最大は 5 なので、10 は「任期の途中の辞職・補選では 1 度も出ていない幅の 2 倍」である。**
  * **⚠ この最大は #901 の進み方で動く**——**2026-09-21 の時点では 79 会期 / 最大 4 だったが、
- * #973 が滋賀を `--sessions 19` にして 119 会期 / 最大 5 になり、山梨（#782）の 18 会期で 137 会期になった。**
+ * #973 が滋賀を `--sessions 19` にして 119 会期 / 最大 5 になり、山梨（#782）の 18 会期と大分（#780）の 16 会期で 153 会期になった。**
  * **「最大 4」と書いてある古い記述（Issue #986 の本文を含む）は、この日付より前のものである。**
  *
  * **境をまたいだ形を 3 県で測った**（**1 県だけで線を引いていない**。#961）:
@@ -326,7 +331,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * | **宮城**（#953） | 2023-07-12 | 58 名中 18 名 | **16** | **鳴らない**（1,163 日） | **69.0%** |
  * | **青森**（#959） | 2023-03-08 | 44 名中 11 名が名簿に無い | **11** | **鳴らない**（1,174 日） | **75.0%** |
  *
- * **この線は 3 つとも捕まえ、今の 12 県では 1 件も鳴らない。**
+ * **この線は 3 つとも捕まえ、今の 13 県では 1 件も鳴らない。**
  * **3 県とも本番は境のこちら側で止まっている**（#950 / #953 / #959 の担当者が手で止めた）ので、
  * **「鳴らなかった」ではなく「境をまたいでいないので鳴りようがない」である。**
  *
@@ -334,7 +339,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * **秋田の境は 9、佐賀の境は 4 で、どちらもこの線の下にある**（下の表。**線の下は 秋田 9・佐賀 4**）。
  * **「線を 12 以上にすると青森（11）を取りこぼす」は正しいが、
  * 線が 10 のままでも既に 2 県を取りこぼしている。**
- * **上側の余裕（今の 12 県の最大 5 との差 5）より、下側は余裕ではなく取りこぼしである。**
+ * **上側の余裕（今の 13 県の最大 5 との差 5）より、下側は余裕ではなく取りこぼしである。**
  *
  * **青森は #928 との関係でも重要である**（#959 の要点）: **境は 14 ↔ 15 会期だが、
  * `LOCAL_TERM_DAYS` が初めて超えるのは 19 会期目で、境より 4 会期も後ろである。**
@@ -345,7 +350,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  *
  * ## ⚠ **今の「印 0 件」を「安全」と読まないこと**（#986 で測り直した）
  *
- * **12 県とも印が付いていないが、それは「境が無い」ではなく
+ * **13 県とも印が付いていないが、それは「境が無い」ではなく
  * 「担当者が境の手前で `--sessions` を止めている」という意味である。**
  * **この線が境を検出して止めた実績は 1 件も無い**（**止める道具ではないので当然である**）。
  *
@@ -353,8 +358,8 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  *
  * **`min(a, b) <= floor((a + b) / 2)` は恒等的に成り立ち、a = b のときですら等号である。**
  * **だから `seatsChanged` は `rosterAbsent + unmatchedNames` の半分を超えられない。**
- * **本番 12 議会 / 137 会期で、`seatsChanged` が総量と一致した会期は 0 件**
- * （**総量が 0 でない 94 会期の `seatsChanged / 総量` の最大は 0.50**。実測 2026-12-29）。
+ * **本番 13 議会 / 153 会期で、`seatsChanged` が総量と一致した会期は 0 件**
+ * （**総量が 0 でない 107 会期の `seatsChanged / 総量` の最大は 0.50**。実測 2026-12-29）。
  *
  * **「名簿の定数が減っている県だけが縮む」ではない**（#986 が佐賀の担当者の見立てを追試した結果）。
  * **非対称（名簿 R ≠ 境の PDF の氏名の数 P）が決めるのは、`min` がどちらの側を採るかだけである。**

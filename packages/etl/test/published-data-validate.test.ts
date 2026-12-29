@@ -87,14 +87,14 @@ import type { LocalPref } from "./published-data.ts";
  * **動いたのは `pref-24` だけで、他の 10 議会は 1 バイトも変わっていない**）。
  */
 const CORPUS = {
-  assemblies: 14, // assemblies/index.json の全行（国会 2 ＋ 地方 12）
-  localAssemblies: 12,
-  // 名簿の行数（1,257 = 国会 771 + 地方 486）は選挙・辞職で動くので、下のテストで集計との一致と 1 割の幅を見る
+  assemblies: 15, // assemblies/index.json の全行（国会 2 ＋ 地方 13）
+  localAssemblies: 13,
+  // 名簿の行数（1,299 = 国会 771 + 地方 528）は選挙・辞職で動くので、下のテストで集計との一致と 1 割の幅を見る
   nationalMemberRows: 771,
-  localMemberRows: 486,
+  localMemberRows: 528,
   // ここから下は**測った範囲**（`published-data.ts` の `MEASURED`）の数。会期が増えても動かない。
-  rollCallFiles: 5175, // assemblies/*/rollcalls/**/*.json（index.json を除く）。**#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584、青森 113 → 611**、滋賀 14 → 163。山梨 576（#782）
-  voteCells: 219017, // その採決ファイルの votes[] の合計。**#901 で三重 17,032 → 34,590、徳島 3,780 → 5,562、高知 3,744 → 7,881、秋田 6,437 → 32,022、奈良 5,000 → 7,200、宮城 7,448 → 33,815、青森 5,111 → 29,015**、滋賀 604 → 6,886。山梨 20,796（#782）
+  rollCallFiles: 5707, // assemblies/*/rollcalls/**/*.json（index.json を除く）。**#901 で三重 365 → 733、徳島 105 → 153、高知 104 → 221、秋田 157 → 785、奈良 125 → 180、宮城 133 → 584、青森 113 → 611**、滋賀 14 → 163。山梨 576（#782）、大分 532（#780）
+  voteCells: 241812, // その採決ファイルの votes[] の合計。**#901 で三重 17,032 → 34,590、徳島 3,780 → 5,562、高知 3,744 → 7,881、秋田 6,437 → 32,022、奈良 5,000 → 7,200、宮城 7,448 → 33,815、青森 5,111 → 29,015**、滋賀 604 → 6,886。山梨 20,796（#782）、大分 22,795（#780）
   // ## **`blankNumber*` / `resultAbsent*` は `local-rollcall.tsx` の docblock が主張している母数**（#1038）
   //
   // **コメントに書いただけの数は誰も守らない。** **実測 2026-09-25**:
@@ -162,7 +162,7 @@ const CORPUS = {
  * **母数を先に測る。** **これが落ちたら、下の「違反 0 件」は意味を失っている**
  * （痩せたディレクトリを見て緑になっているのかもしれない。上の docblock の青森の実測）。
  */
-test("#855 母数: コミット済み data/ に 12 議会・5,175 採決・219,017 セル・1,257 名簿行がある（#1038: `number` 空 170・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
+test("#855 母数: コミット済み data/ に 13 議会・5,707 採決・241,812 セル・1,299 名簿行がある（#1038: `number` 空 170・`resultAbsent` 3 も同じループで数える。#1053: どちらも議会ごとの内訳で固定する）", async () => {
   // 共有の入口が、コミット済みの data/ を指していること（差し替えは SEIJI_DATA_DIR を渡したときだけ）
   assert.equal(DATA, process.env.SEIJI_DATA_DIR ?? fileURLToPath(new URL("../../../data/", import.meta.url)));
   const assemblies = JSON.parse(await readFile(join(DATA, "assemblies/index.json"), "utf-8")) as Assembly[];
