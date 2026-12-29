@@ -222,6 +222,10 @@ jobs:
         run: |
           bash scripts/ci/gh-flags.sh
           bash scripts/ci/stub-dupes.sh
+      # factory は merge の手前でこの検査を見るが、人の PR は通らずに main へ入れた（#1662 で予算を 1 行超え、
+      # 無関係の書き換えの run が止まった）。同じ検査を全 PR に当てる。
+      - name: 1 ファイルの制御構造の行数が予算の中か
+        run: bash .claude/skills/verify/structure-check.sh
       - run: pnpm lint
       - name: actionlint (all workflows)
         run: |
