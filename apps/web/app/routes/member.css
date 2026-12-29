@@ -136,3 +136,4 @@
 .member-chip[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); font-weight: 700; }
 .member-chip:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .member-referral { display: block; }
+.member-referral + .member-referral { margin-top: 6px; }

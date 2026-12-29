@@ -889,9 +889,12 @@ function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
 /** 役割ごとの判の文言。色はどちらも act（行為の記録）。賛成者を提出者より軽く見せる色分けはしない。 */
 const BILL_STAMP: Record<BillRole, "提出" | "賛同"> = { 提出者: "提出", 賛成者: "賛同" };
 
+/** 継続審議の議案は国会ごとに付託し直され、手元にあるのは最後の付託日だけ（#1181）。初めての付託と読まれないように書く */
+const latestReferral = (date: string) => `最新の付託 ${formatDate(date)}`;
+
 /** 付託の記録が無ければ無いと書く（推定で埋めない） */
 function referralText(lines: ReferralLine[]): string {
-  return lines.length ? `付託委員会 ${lines.map((l) => l.label).join("・")}` : NO_REFERRAL;
+  return lines.length ? `付託委員会 ${lines.map((l) => (l.date ? `${l.label}（${latestReferral(l.date)}）` : l.label)).join("・")}` : NO_REFERRAL;
 }
 
 const NO_REFERRAL = "付託の記録なし";
@@ -960,6 +963,7 @@ function ReferralCell({ lines }: { lines: ReferralLine[] }) {
   return lines.map((l) => (
     <span key={l.label} className="member-referral">
       {l.label}
+      {l.date && <span className="member-note">{latestReferral(l.date)}</span>}
     </span>
   ));
 }
