@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import iconv from "iconv-lite";
 import type { Bill, BillSummary } from "@seiji-kiroku/shared";
 import { parseShugiinBill, toBillSummary } from "../src/sources/shugiin-bills.ts";
-import { billReferralViolations } from "../src/dataset.ts";
+import { billReferralViolations } from "../src/bill-referral-check.ts";
 
 /**
  * 議案の「付託」（#1133）。

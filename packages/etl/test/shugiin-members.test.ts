@@ -117,6 +117,12 @@ test("表が無い・空の HTML では例外（0名を黙って通さない）"
   assert.throws(() => parseShugiinMemberList("<html><body></body></html>", SRC, 221), /no members parsed/);
 });
 
+test("#1045 読めない行が 1 つでもあれば例外（黙って落とすと、その人が名簿から外れたように見える）", () => {
+  const row = (name: string, last: string) => `<TR><TD><a href='../../../../itdb_giinprof.nsf/html/profile/001.html'>${name}君</a></TD><TD>こう</TD><TD>自民</TD><TD>東京1</TD>${last}</TR>`;
+  const broken = `<table>${row("甲", "<TD>2</TD>")}${row("乙", "")}</table>`;
+  assert.throws(() => parseShugiinMemberList(broken, SRC, 221), /parsed \d+ members but found \d+ profile links/);
+});
+
 test("同じ氏名・かなの行が2つあれば例外（衝突を黙って通さない）", () => {
   const row = () => `<TR VALIGN = top><TD><TT><a href='../../../../itdb_giinprof.nsf/html/profile/001.html'>甲　乙君</a></TT></TD><TD><TT>こう おつ</TT></TD><TD><TT><CENTER>自民</CENTER></TT></TD><TD><TT>東京1</TT></TD><TD><TT><CENTER>2</CENTER></TT></TD></TR>`;
   assert.throws(() => parseShugiinMemberList(`<table>${row()}${row()}</table>`, SRC, 221), /duplicate member id/);
@@ -213,6 +219,19 @@ test("名簿は 10 ページ実際に取得している（列挙だけでなく�
  * **倒れる向きは #1037 と同じ**——**上流が 1 ページだけ 5xx を返した日に、
  * わ行の議員が名簿から消え、「辞職した」と区別がつかない。**
  */
+test("#1045 途中で切れたページは例外（切れた先の人が名簿から外れたように見える）", async () => {
+  setFetchTextForTest(async (url) => {
+    const page = ROSTER_PAGES.find((p) => memberListUrl(p) === url)!;
+    const html = decodeRosterPage(fixture(page));
+    return page === 10 ? html.slice(0, html.lastIndexOf("<TR", html.lastIndexOf("itdb_giinprof.nsf"))) : html;
+  });
+  try {
+    await assert.rejects(fetchShugiinMembers(221), /truncated/);
+  } finally {
+    setFetchTextForTest(undefined);
+  }
+});
+
 test("名簿の 1 ページが取れなければ例外（9 ページ分で黙って成功しない）", async () => {
   for (const broken of [1, 5, 10]) {
     const asked: string[] = [];

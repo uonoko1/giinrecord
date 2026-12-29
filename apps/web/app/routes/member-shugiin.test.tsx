@@ -40,6 +40,33 @@ describe("衆院議員ページ 表紙（#73）", () => {
   });
 });
 
+describe("衆院の元職（#1045）", () => {
+  const former: MemberDetail = { ...detail, current: false, lastListedAsOf: "2026-02-18" };
+  const show = (d: MemberDetail) => render(<MemberPage detail={d} meta={meta} speechCount={speechCount} />);
+  it("元職と書き、最後に載っていた名簿の日付を出す。外れた理由と日は、確かめていなければ書かない", () => {
+    show(former);
+    expect(screen.getByText(/衆議院 ・ 東京1区 ・ 日本共産党 ・ 元職/)).toBeInTheDocument();
+    const note = screen.getByTestId("member-former");
+    expect(note).toHaveTextContent("最後に載っていたのは、2026.02.18 現在の一覧です");
+    expect(note).toHaveTextContent("一覧から外れた理由と日は、一覧に書かれていないので出していません。");
+    expect(within(note).queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /議員プロフィール/ })).not.toBeInTheDocument();
+  });
+  it("一次資料で確かめた人には、理由と日を出典つきで出す", () => {
+    show({ ...former, departure: { date: "2026-09-17", reasonText: "逝去", sourceName: "会議録", sourceUrl: "https://kokkai.ndl.go.jp/txt/122205254X00520261027/2" } });
+    const note = screen.getByTestId("member-former");
+    expect(note).toHaveTextContent("2026.09.17 逝去（会議録");
+    expect(note).not.toHaveTextContent("出していません");
+    expect(within(note).getByRole("link")).toHaveAttribute("href", "https://kokkai.ndl.go.jp/txt/122205254X00520261027/2");
+  });
+  it("現職には出ない", () => {
+    show({ ...detail, current: true });
+    expect(screen.queryByTestId("member-former")).not.toBeInTheDocument();
+    expect(screen.queryByText(/元職/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /議員プロフィール/ })).toBeInTheDocument();
+  });
+});
+
 describe("衆院議員ページ 会派の態度（推定）", () => {
   it("stance 行は専用の判（est）で、「会派の態度（推定）」ラベルと会派名・態度の原文を出す", () => {
     renderPage();
