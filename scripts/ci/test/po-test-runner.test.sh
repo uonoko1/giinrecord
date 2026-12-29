@@ -72,6 +72,17 @@ run_fixture() { # run_fixture [args...] → OUT / STATUS
   set -e
 }
 
+# real_run [args...] → 本物の run.sh の OUT / STATUS。1 回 17 秒かかるので、同じ引数の 2 回目以降は控えを返す。
+real_run() {
+  local key; key="$TMP/real.$(printf '%s' "$*" | sha256sum | cut -c1-16)"
+  if [[ ! -f $key.rc ]]; then
+    local rc=0
+    bash "$RUNNER" "$@" > "$key.out" 2>&1 || rc=$?
+    echo "$rc" > "$key.rc"
+  fi
+  OUT=$(cat "$key.out"); STATUS=$(cat "$key.rc")
+}
+
 # ==== 1. フィルタが 1 件も当たらない =========================================================
 
 t_no_match_filter_fails() {
@@ -145,11 +156,9 @@ t_defined_count_matches_the_unfiltered_total() {
 
 t_real_runner_defined_count_is_the_total() {
   # 本物の 8 本でも同じ。**絞ったときに「定義」が縮まないこと。**
-  set +e
   local all few
-  all=$(bash "$RUNNER" 2>&1)
-  few=$(bash "$RUNNER" merge-when-green 2>&1)
-  set -e
+  real_run; all=$OUT
+  real_run merge-when-green; few=$OUT
   local all_ran all_def few_ran few_def
   all_ran=$(sed -n 's/^passed: \([0-9]*\).*/\1/p' <<<"$all")
   all_def=$(sed -n 's/.*(of \([0-9]*\) defined).*/\1/p' <<<"$all")
@@ -225,10 +234,8 @@ t_real_runner_accepts_the_filter_that_broke() {
   # **合成 fixture だけだと、私の思い込みを測っているだけになる。**
   # 本物の scripts/po/test/ に対して、#1124 で 0 件だった文字列を渡して 1 件以上走ることを見る。
   [[ -f "$PO_TEST_DIR/merge-when-green.test.sh" ]] || { fail "前提: merge-when-green.test.sh が無い"; return; }
-  set +e
   local out st
-  out=$(bash "$RUNNER" merge-when-green 2>&1); st=$?
-  set -e
+  real_run merge-when-green; out=$OUT st=$STATUS
   assert_eq 0 "$st" "本物の run.sh に merge-when-green を渡して通る"
   assert_not_contains "$out" "passed: 0  failed: 0" "#1124 の症状（0 件で緑）が出ない"
   # 本数はテストが増減するので固定しない。**1 件以上走ったこと**だけ見る（#757 の母数）。
@@ -270,10 +277,8 @@ EOF
 
 t_real_runner_no_filter_is_green() {
   # 本物の 8 本。**CI が叩いているのはこの形**なので、ここが赤くなると全員が止まる。
-  set +e
   local out st
-  out=$(bash "$RUNNER" 2>&1); st=$?
-  set -e
+  real_run; out=$OUT st=$STATUS
   assert_eq 0 "$st" "本物の run.sh（引数なし）が通る"
   assert_contains "$out" "failed: 0" "赤は無い"
   local n; n=$(sed -n 's/^passed: \([0-9]*\).*/\1/p' <<<"$out")
@@ -320,10 +325,8 @@ t_every_po_test_file_guards_direct_execution() {
 t_sourced_from_run_sh_is_not_blocked() {
   # **守りが強すぎて run.sh からも走らなくなっていないこと**（これが壊れると全部が止まる）。
   # t_real_runner_no_filter_is_green と別の角度: source 経由で「守りの行」が何も出力しないこと。
-  set +e
   local out st
-  out=$(bash "$RUNNER" 2>&1); st=$?
-  set -e
+  real_run; out=$OUT st=$STATUS
   assert_eq 0 "$st" "source 経由では守りが発火しない"
   assert_not_contains "$out" "run.sh から呼んでください" "案内文が誤発火していない"
 }
