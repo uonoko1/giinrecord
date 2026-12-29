@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { buildLocalAssembly, defaultSessionsFor, describeUnmatched, LOCAL_SOURCES, validateLocalAssemblies, writeLocalAssembly } from "./local-assemblies.ts";
 import { publishedSessionIds, runKeepingPublished } from "./local-published-sessions.ts";
-import { DEFAULT_SESSIONS, dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
+import { dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
 
 /**
  * 地方議会 ETL（Issue #157 宮城、#183 徳島）。月次（.github/workflows/local-assemblies.yml）。国会の日次 ETL（cli.ts）・選挙区（districts-cli.ts）とは独立。
@@ -85,8 +85,8 @@ if (built.unmatched.length) {
   for (const u of built.unmatched) console.warn(`  ${describeUnmatched(u, built.index)}`);
 }
 // assemblies/index.json に国会の 2 行が無ければ（日次 ETL がまだ #156 以降の形で走っていない）国会の行も補う
-const national = dietAssemblies(Math.max(...DEFAULT_SESSIONS, ...(await readSessionsOnDisk(DATA))));
-await writeLocalAssembly(DATA, built, { national });
+const dietSessions = await readSessionsOnDisk(DATA);
+await writeLocalAssembly(DATA, built, dietSessions.length ? { national: dietAssemblies(Math.max(...dietSessions)) } : {});
 
 const violations = await validateLocalAssemblies(DATA);
 if (violations.length) {

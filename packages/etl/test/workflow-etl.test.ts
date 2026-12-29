@@ -39,6 +39,16 @@ test("etl.yml: 日次の回次を workflow に書かず、ETL の既定に任せ
   assert.match(line, /^\s*SESSIONS: \$\{\{ github\.event\.inputs\.sessions \}\}\s*$/);
 });
 
+test("etl.yml: 会期一覧との照合は、公開を待つ step のあと、失敗 Issue を立てる step の前に、条件なしで走る（#1643）", () => {
+  const steps = [...workflow.matchAll(/^      - name: (.+)$/gm)].map((m) => m[1]);
+  const at = steps.findIndex((s) => s.startsWith("召集された国会が data/ に入っているか"));
+  assert.equal(steps[at - 1], "Wait for data PR merge, then deploy");
+  assert.equal(steps[at + 1], "Open failure Issue (deduped by title)");
+  const block = stepBlock(steps[at]);
+  assert.match(block, /src\/session-check-cli\.ts/);
+  assert.doesNotMatch(block, /^\s*(?:if|continue-on-error):/m);
+});
+
 /**
  * Issue #294: 作り直しのキャッシュ（ETL_CACHE_CLOSED_SESSIONS）は **rebuild の経路にだけ**立てる。
  *
