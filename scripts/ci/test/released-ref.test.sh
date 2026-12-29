@@ -130,7 +130,7 @@ t_release_fails_red() {
     GH_FAILS=$call release "$A"; [[ $STATUS != 0 ]] || fail "a failed $call must fail the job"
     run resolve; assert_eq "$B" "$OUT" "tag untouched"
   done
-  git --git-dir="$TMP/remote" update-ref -d refs/tags/released
+  make_repo
   GH_FAILS="POST repos/o/r/git/refs" release "$A"; [[ $STATUS != 0 ]] || fail "a failed first write must fail the job"
 }
 t_overlay_replaces_data_only() {
