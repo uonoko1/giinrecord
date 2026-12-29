@@ -42,6 +42,7 @@ const NUMBER_RULES: Partial<Record<AssemblyId, NumberRule>> = {
     ],
   },
   "pref-05": { shape: new RegExp(`^(${AKITA_KINDS})第${N}([-－]${N})?号$`), printed: [] },
+  "pref-19": { shape: new RegExp(`^([議同承認諮]?第${N}号|第${N}-${N}号)$`), printed: [] },
   "pref-24": {
     shape: new RegExp(`^第${N}号$`),
     printed: [

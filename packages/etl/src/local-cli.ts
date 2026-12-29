@@ -5,7 +5,7 @@ import { dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
 
 /**
  * 地方議会 ETL（月次。.github/workflows/local-assemblies.yml）。議会ごとの取得部は `LOCAL_SOURCES`、書き出す形は `local-assemblies.ts`。
- * Usage: pnpm etl:local <miyagi|tokushima|tottori|mie|nara|shimane|kochi|shiga|aomori|akita|saga> [--sessions N]
+ * Usage: pnpm etl:local <miyagi|tokushima|tottori|mie|nara|shimane|kochi|shiga|aomori|akita|saga|yamanashi> [--sessions N]
  *   N の既定は議会ごと（`defaultSessionsFor`。#901）。一律の数にしないのは、名簿が「今の 1 枚」しか無く、
  *   一般選挙をまたぐと引退した議員の票が今の別人に付きうるため（#569。任期の境は議会ごとに違う）。
  * 秋田の賛否 PDF 154 本の実測（#753。`akita/votes-pdf.ts` が設計に取り込んだ罠の規模）: `/Rotate 90` が 96 ページ / 70 本、
