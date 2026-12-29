@@ -230,6 +230,9 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
                 <span className="num">{formatSessionRange(shugiinSessions)}</span>です。
               </>
             )}
+            {" "}
+            名簿から外れた人は「元職」として残し、議員だった間の記録を出します。外れた理由と日は名簿に書かれていないので、
+            ほかの一次資料で確かめられた人にだけ書きます。
           </>
         )}
         {sangiinRoster && scope.sangiin && (
@@ -706,7 +709,7 @@ function CountMismatchSection({ local, metas }: { local: LocalCoverage[]; metas:
         {noCounts > 0 && (
           <>
             {" "}
-            <span className="num">{n(noCounts)}</span> 件は<strong>賛成者数の欄が PDF に無い</strong>ため、
+            <span className="num">{n(noCounts)}</span> 件は<strong>賛成者数・反対者数が PDF にそろって書かれていない</strong>ため、
           </>
         )}
         {unreadable > 0 && (

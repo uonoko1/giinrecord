@@ -260,7 +260,7 @@ export async function readShugiinBillNameStats(dataDir: string): Promise<Shugiin
   const bills = await readSessionFiles<BillNames>(path.join(dataDir, "bills"));
   if (!bills) return null;
 
-  const rosterNames = ((await readMemberIndex(dataDir)) ?? []).filter((m) => m.house === "shugiin").map((m) => normalizeName(m.name));
+  const rosterNames = ((await readMemberIndex(dataDir)) ?? []).filter((m) => m.house === "shugiin" && m.current !== false).map((m) => normalizeName(m.name));
   const roster = new Set(rosterNames);
 
   let names = 0;

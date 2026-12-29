@@ -259,7 +259,8 @@ export function lossyNameMatchesOf(
  * 例外にしない。数え方が県ごとに違い（山梨は議長の `〇` を賛成者数に入れない。#782／#811）、
  * 食い違いは壊れていることの証明にならないので、件数として残す。
  * 生の字ではなく `mapped` で数える（賛成は `○` と `〇`、反対は `×` と `●` に分かれている）。
- * `counts` の欄が無い行と、凡例の引けないセルがある行は母数から外し、外した数も返す（#757）。
+ * `counts` の無い行は母数から外す。読めないセルがある行も、そのセル次第で公表値に合いうるなら外す
+ * （合いえないなら食い違いに数える。#1120）。外した数も返す（#757）。
  * 議長の行は外さない。`議` は `投票なし` なので自然に合い、壊れやすい行を検算の外に出さない（#811）。
  */
 export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
@@ -271,12 +272,17 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
   for (const rc of rollCalls) {
     checked.rows++;
     if (!rc.counts) { checked.noCounts++; continue; }
-    if (rc.votes.some((v) => v.value.mapped === undefined)) { checked.unreadableCells++; continue; }
-    checked.checked++;
+    const { yes: publishedYes, no: publishedNo } = rc.counts;
     const yes = rc.votes.filter((v) => v.value.mapped === "賛成").length;
     const no = rc.votes.filter((v) => v.value.mapped === "反対").length;
-    if (yes === rc.counts.yes && no === rc.counts.no) continue;
-    mismatches.push({ rollCallId: rc.id, counted: { yes, no }, published: { yes: rc.counts.yes, no: rc.counts.no } });
+    const unread = rc.votes.filter((v) => v.value.mapped === undefined).length;
+    // 読めないセルが全部どちらに転んでも公表値に届かない（または超えている）なら、読めないままでも食い違いと言える
+    const short = [publishedYes - yes, publishedNo - no];
+    const fits = short.every((n) => n >= 0) && short[0] + short[1] <= unread;
+    if (fits && unread > 0) { checked.unreadableCells++; continue; }
+    checked.checked++;
+    if (fits) continue;
+    mismatches.push({ rollCallId: rc.id, counted: { yes, no }, published: { yes: publishedYes, no: publishedNo } });
   }
   return { mismatches: mismatches.sort((a, b) => cmp(a.rollCallId, b.rollCallId)), checked };
 }
