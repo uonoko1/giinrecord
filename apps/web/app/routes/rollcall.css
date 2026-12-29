@@ -1,17 +1,18 @@
 /* 採決ページ・採決一覧. Colours come only from tokens.css; no raw colour codes here. */
 .rollcall { max-width: 720px; margin: 0 auto; padding-bottom: 40px; }
 .rollcall .num { font-variant-numeric: tabular-nums; }
-.rollcall p { margin: 0; }
+/* 詳細度を要素 1 つぶんに抑える。`.x p` だと、下の各クラスが決めた余白まで 0 に戻してしまう */
+:where(.rollcall) p { margin: 0; }
 
 /* 表紙 */
 .rollcall-cover { padding: 14px 20px 18px; background: var(--cover); color: var(--cover-fg); }
 .rollcall-cover a { color: var(--brass-on-cover); }
 .rollcall-cover-top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
-.rollcall-date { display: flex; align-items: baseline; gap: 10px; margin-top: 20px; font-size: 12px; letter-spacing: 0.1em; color: var(--brass-on-cover); }
+.rollcall-date { display: flex; align-items: baseline; gap: 10px; margin-top: 20px; font-size: 12px; line-height: 1.5; letter-spacing: 0.1em; color: var(--brass-on-cover); }
 .rollcall-date time { font-family: var(--font-head); font-size: 15px; font-weight: 700; }
 .rollcall-title { margin: 6px 0 0; font-family: var(--font-head); font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: 0.02em; }
 .rollcall-tally { margin-top: 14px; padding-top: 12px; border-top: 1.5px solid var(--brass-on-cover); font-family: var(--font-head); font-size: 16px; font-weight: 700; }
-.rollcall-note { margin-top: 6px; font-size: 12px; opacity: 0.8; }
+.rollcall-note { margin-top: 6px; font-size: 12px; line-height: 1.6; opacity: 0.8; }
 
 /* 会派 */
 .rollcall-group { padding: 0 20px; }
@@ -41,7 +42,7 @@
 .rollcalls-meta time { color: var(--brass); font-weight: 700; }
 
 /* 出典（一覧） */
-.rollcall-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.rollcall-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 
 /* 採決一覧の折りたたみ（#363）。議員ページの「さらに表示」（.member-more）と同じ見た目にそろえる。 */
 .rollcalls-more { padding: 12px 20px 20px; text-align: center; }

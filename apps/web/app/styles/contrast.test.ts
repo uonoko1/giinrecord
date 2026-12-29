@@ -218,16 +218,21 @@ function onlyRedefinesRootTokens(rule: CSSStyleRule): boolean {
  *
  * `display` は箱を出す／隠すだけ、`width` は箱の幅を決めるだけで、**どの箱が地を敷くかを変えない**——
  * `backgroundTokenOf` は DOM の祖先を遡って地を解くので、この 2 つの値に関わらず同じ答えになる。
- * だから「`@media` の中の規則が**全部この 2 つだけ**」なら、この検査が見ていない領域に地は入らない。
+ * だから「`@media` の中の規則が**全部この名前だけ**」なら、この検査が見ていない領域に地は入らない。
+ * 余白・並べ方・行の高さも同じ（議員ページの表紙とタブをスマホ幅で詰める規則）。箱を重ねられる負の余白だけは通さない。
  * 宣言は名前で列挙して見るので、`background` などが 1 つでも混ざれば通さない（中身が入れ替わったら落とす。#499）。
  * どのファイルでも同じに扱う（`tokens.css` 向けの緩めとは別）。
  */
-const LAYOUT_ONLY_PROPERTIES: ReadonlySet<string> = new Set(["display", "width"]);
+const LAYOUT_ONLY_PROPERTIES: ReadonlySet<string> = new Set([
+  "display", "width", "min-width", "margin-top", "margin-right", "padding", "padding-top",
+  "padding-right", "padding-bottom", "padding-left", "gap", "line-height", "flex", "flex-grow",
+  "flex-shrink", "flex-basis", "flex-direction", "flex-wrap", "align-items", "justify-content",
+]);
 function onlyLayout(rule: CSSStyleRule): boolean {
   const names = Array.from(rule.style as Iterable<string>);
   if (names.length === 0) return false; // 空の規則を「無害」と数えない
   // `display: contents` は箱ごと消して地を敷かなくなる（`backgroundTokenOf` の答えが実 UI とずれる）ので通さない
-  return names.every((name) => LAYOUT_ONLY_PROPERTIES.has(name)) && rule.style.display !== "contents";
+  return names.every((name) => LAYOUT_ONLY_PROPERTIES.has(name) && !rule.style.getPropertyValue(name).startsWith("-")) && rule.style.display !== "contents";
 }
 
 /**
@@ -840,11 +845,12 @@ describe("文字色として使うトークンは全部 AA（4.5:1）を満た�
     expect(unreadableRules(`@media (prefers-color-scheme: dark) { ${selector} { --paper: #111; } }`, true)).toEqual([]);
   });
 
-  it("KILL C: display と width だけの @media は通し、地を敷く宣言が 1 つでも混ざれば通さない（#1381）", () => {
+  it("KILL C: 箱の並べ方だけの @media は通し、地を敷く宣言が 1 つでも混ざれば通さない（#1381）", () => {
     // 議員ページの表の 2 列モード（member.css）と同じ形。通すこともテストする（#484）
     const displayOnly = '@media (max-width: 479px) { .member-table[data-sp-keep] td { display: none; } .member-table .member-fold { display: block; } .member-table [data-col="referral"] { width: 6em; } }';
     expect(unreadableRules(displayOnly, false)).toEqual([]);
-    for (const decl of ["display: none; background: var(--paper);", "background: var(--paper);", "color: red;", "display: block; box-shadow: 0 0 0 4px red;", "display: contents;"]) {
+    expect(unreadableRules("@media (max-width: 479px) { .member-tabgroup { flex: 1 1 0; min-width: 0; margin-top: 0; padding: 12px 0; line-height: 1.5; } }", false)).toEqual([]);
+    for (const decl of ["display: none; background: var(--paper);", "background: var(--paper);", "color: red;", "display: block; box-shadow: 0 0 0 4px red;", "display: contents;", "margin-top: -4px;"]) {
       const css = `@media (max-width: 479px) { .member-tab { ${decl} } }`;
       expect(unreadableRules(css, false).join(" "), decl).toContain("CSSMediaRule");
     }
@@ -852,7 +858,11 @@ describe("文字色として使うトークンは全部 AA（4.5:1）を満た�
     expect(unreadableRules("@media (max-width: 479px) { .a { display: none; } .member-tab { background: var(--paper); } }", false).join(" ")).toContain("CSSMediaRule");
     // 空の規則を「無害」と数えない
     expect(unreadableRules("@media (max-width: 479px) { .a { } }", false).join(" ")).toContain("CSSMediaRule");
-    expect([...LAYOUT_ONLY_PROPERTIES].sort()).toEqual(["display", "width"]);
+    expect([...LAYOUT_ONLY_PROPERTIES].sort()).toEqual([
+      "align-items", "display", "flex", "flex-basis", "flex-direction", "flex-grow", "flex-shrink",
+      "flex-wrap", "gap", "justify-content", "line-height", "margin-right", "margin-top", "min-width",
+      "padding", "padding-bottom", "padding-left", "padding-right", "padding-top", "width",
+    ]);
   });
 
   /**
