@@ -2,7 +2,7 @@
  "asOf": "2026-12-23",
  "assemblyId": "pref-10",
  "counts": {
-  "rollcalls": 717
+  "rollcalls": 718
  },
  "current": true,
  "district": "みどり市",
@@ -4886,6 +4886,20 @@
    "sessionLabel": "令和7年第1回定例会",
    "sourceUrl": "https://www.pref.gunma.jp/uploaded/attachment/657002.pdf",
    "title": "群馬県国土強靱化地域計画の策定について",
+   "vote": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "date": "2025-03-19",
+   "kind": "localVote",
+   "result": "可決",
+   "rollCallId": "pref-10-2025-teirei-1-20250319-44",
+   "sessionLabel": "令和7年第1回定例会",
+   "sourceUrl": "https://www.pref.gunma.jp/uploaded/attachment/657002.pdf",
+   "title": "ぐんまこどもビジョン2025の策定について",
    "vote": {
     "legend": "賛成",
     "mapped": "賛成",
