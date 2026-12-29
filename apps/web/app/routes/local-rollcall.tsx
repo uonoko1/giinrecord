@@ -27,12 +27,18 @@ export function meta({ data }: MetaArgs<typeof loader>) {
   // 空の欄は落とす（#1003）。つなぐと `・・` が検索結果に出る（滋賀は 163 件すべて `number` が空）。
   const fields = [rollCall.sessionLabel, rollCall.number, resultTextForMeta(rollCall)].filter((s) => s !== "");
   return seoMeta({
-    title: rollCall.title,
-    description: `${formatDate(rollCall.date)} ${name}本会議の表決（${fields.join("・")}）。各議員の表決を、表決結果の原文と凡例のまま、出典付きで並べます。`,
+    title: `${[name, numberForTitle(rollCall), rollCall.title].filter(Boolean).join(" ")} ・ ${rollCall.sessionLabel} 採決の賛否`,
+    description: `${formatDate(rollCall.date)} ${name}本会議の表決（${fields.join("・")}）。各議員の賛否（表決）を、表決結果の原文と凡例のまま、出典付きで並べます。`,
     // 前の URL（#1024）で開いたページも、正規の URL はいまの id にする
     pathname: `/assemblies/${rollCall.assemblyId}/rollcalls/${encodeURIComponent(rollCall.id)}`,
     type: "article",
   });
+}
+
+/** 数字だけの番号には、同じ会期の別の種別と区別できるよう種別を添える。注記つきの種別（「※は議員提出」など）はどれに当たるか決まらないので添えない。 */
+function numberForTitle({ kind, number, title }: LocalRollCall): string {
+  if (/^[〃ー－]*$/.test(number) || title.startsWith(number)) return "";
+  return /^[\d年-]+$/.test(number) && !kind.includes("（") ? `${kind}${number}` : number;
 }
 
 /**

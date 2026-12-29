@@ -220,9 +220,9 @@ describe("Home", () => {
 });
 
 describe("meta()", () => {
-  it("title はサイト名、canonical と OGP（website）を持つ", () => {
+  it("title は載せている記録とサイト名、canonical と OGP（website）を持つ", () => {
     const tags = routeMeta({ location: { pathname: "/" } } as unknown as Parameters<typeof routeMeta>[0]);
-    expect(tags).toContainEqual({ title: "議員レコード" });
+    expect(tags).toContainEqual({ title: "国会と地方議会の議員の賛否・提出法案・発言 ・ 議員レコード" });
     expect(tags).toContainEqual({ tagName: "link", rel: "canonical", href: "/" });
     expect(tags).toContainEqual({ property: "og:type", content: "website" });
     expect(tags).toContainEqual({ name: "description", content: expect.stringContaining("評価はしません") });
