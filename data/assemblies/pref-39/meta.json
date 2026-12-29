@@ -1,8 +1,8 @@
 {
  "assemblyId": "pref-39",
  "countChecked": {
-  "checked": 0,
-  "noCounts": 756,
+  "checked": 756,
+  "noCounts": 0,
   "rows": 756,
   "unreadableCells": 0
  },
@@ -13,7 +13,7 @@
   "unknownCells": 0,
   "unmatchedNames": 5
  },
- "fetchedAt": "2026-12-28T16:57:37.248Z",
+ "fetchedAt": "2026-12-29T04:54:49.351Z",
  "rosterAsOf": "2026-07-30",
  "sessionRosterCoverage": [
   {
@@ -373,92 +373,92 @@
  ],
  "sources": [
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 議員名簿（会派別）",
    "url": "https://gikai.pref.kochi.lg.jp/member/categories/"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 議員別賛否の状況",
    "url": "https://gikai.pref.kochi.lg.jp/activity/decision.html"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和８年12月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00161572/0812.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和８年９月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00159258/0809.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和８年６月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00157346/080710.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和８年２月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00150866/0802.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和７年12月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00147774/0712.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和７年９月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00145978/0709.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和７年６月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00141109/0706.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和７年２月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00138420/0702.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和６年12月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00134668/0612.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和６年９月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00131971/0609.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和６年６月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00129091/0606.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和６年２月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00122788/0602.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和５年12月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00118248/0512.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和５年９月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00056519/0509.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和５年６月定例会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00056502/0506.pdf"
   },
   {
-   "fetchedAt": "2026-12-28T16:57:37.248Z",
+   "fetchedAt": "2026-12-29T04:54:49.351Z",
    "name": "高知県議会 令和５年５月臨時会議決結果一覧",
    "url": "https://gikai.pref.kochi.lg.jp/_files/00060899/R0505.pdf"
   }

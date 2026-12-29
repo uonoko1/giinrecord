@@ -36,12 +36,7 @@ import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCal
  *    **「`www.pref.` で始まる」と書いた検算を写すと、高知では嘘になる。**
  * 2. **議決結果の欄の `〃`（U+3003）は、上の行の結果を継いで `result` に出し、原文を `resultRaw` に残す**（#1609）。
  *    日付の `〃` も継ぐが、こちらは原文を `LocalRollCall` に残さない（`VotePdfRow.dateText` にだけ在る）。
- * 3. **`counts` が 104 行とも無い。** **PDF には賛成者数・反対者数の欄があり、
- *    `votes-pdf.ts` はそれを読んでいる**（`kochi-votes-pdf.test.ts` が 47 行で突き合わせている）が、
- *    **`rollcalls.ts` が `LocalRollCall` に載せていない。**
- *    **これは既知の状態である**（`kochi-votes-pdf.test.ts` の docblock が
- *    「`data/assemblies/pref-39/` の 104 行は 104 行とも `counts` を出力に入れていない」と書いている）。
- *    **ここでは「無い」を無いまま固定する**——**直すなら別の判断**（このテストは `data/` を変えない）。
+ * 3. 人数の欄は賛成者数・反対者数だけで、表決者数・出席者数は無い。`counts` は `{yes, no}` になる（#1120）。
  * 4. **`除`（除斥）が 221 採決で 1 件だけ。** 下村勝幸 の 1 票（2026-02 会期）。
  *    **広げても増えなかった**——**増えた 3 会期（2025-12 / 2025-09 / 2025-06）には `除` が 0 セル。**
  *    **これは #913（「2026-02 の x が `除` 1 セルに乗っている」）への実測の答えでもある:**
@@ -113,27 +108,14 @@ test("#901 本番 pref-39: 票の内訳 ○7173 / ×486 / 議221 / 除1（7,881 
   assert.equal(raw.get("不明"), undefined, "`不明`");
 });
 
-/**
- * ## **`counts` は 104 行とも無い**——**無いまま固定する**
- *
- * **PDF には賛成者数・反対者数の欄があり、`votes-pdf.ts` の `VotePdfRow.counts` はそれを読んでいる。**
- * **`rollcalls.ts` が `LocalRollCall` に載せていないだけである**（既知。
- * `kochi-votes-pdf.test.ts` の docblock が名指ししている）。
- *
- * **だから「`○` の数 = `counts.yes`」という他県の検算は、高知では書けない。**
- * **共通層の員数の検算も 1 行も走っていない**（`meta.countChecked` が `checked: 0 / noCounts: 104`）。
- *
- * **ここで「無い」を固定するのは、誰かが推定で足すのを止めるためではない**
- * （足すなら PDF から読み直すのが正しい）。**「今は無い」と「あるはずなのに落ちた」を
- * 区別できるようにするため**である——**足したときにここが落ちて、
- * そのとき初めて「本当に PDF の数字か」を見に行くことになる。**
- */
-test("#901 本番 pref-39: counts は 221 行とも無い（PDF には欄があるが LocalRollCall に載っていない。既知）", { skip: !hasData }, () => {
+/** 記号の列とは別の欄の人数と突き合わせる（#1120）。全会期の食い違い 0 は `published-invariants.test.ts` が見る。 */
+test("#1120 本番 pref-39: 賛成者数・反対者数が 221 行とも出ていて、記号の数と一致する", { skip: !hasData }, () => {
   const rcs = rollCalls();
-  assert.equal(rcs.length, 221, "母数");
-  assert.deepEqual(rcs.filter((r) => r.counts !== undefined).map((r) => r.id), [], "counts のある採決");
+  assert.deepEqual(rcs.filter((r) => Object.keys(r.counts ?? {}).sort().join() !== "no,yes").map((r) => r.id), [], "人数の無い採決");
   assert.deepEqual(rcs.filter((r) => r.method !== undefined).map((r) => r.id), [], "method のある採決");
-  assert.deepEqual(meta().countChecked, { checked: 0, noCounts: 221, rows: 221, unreadableCells: 0 });
+  assert.deepEqual(meta().countChecked, { checked: 221, noCounts: 0, rows: 221, unreadableCells: 0 });
+  assert.equal(meta().countMismatches, undefined);
+  assert.deepEqual(publishedRollCalls(PREF).filter((r) => r.counts === undefined).map((r) => r.id), [], "全会期でも、人数の無い採決は無い");
 });
 
 /** 日付と議決結果の「〃」は、どちらも上の行から継ぐ。議決結果は原文の「〃」を `resultRaw` に残す（#1609）。 */
