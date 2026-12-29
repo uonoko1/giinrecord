@@ -1,0 +1,386 @@
+{
+ "assemblyId": "pref-19",
+ "countsRaw": "出席者数「37」、表決者数「36」、賛成者数「36」、反対者数は空欄",
+ "date": "2023-12-18",
+ "id": "pref-19-2023-12-20231218-第94号",
+ "kind": "知事提出議案",
+ "number": "第94号",
+ "page": 1,
+ "result": "可決",
+ "sessionId": "2023-12",
+ "sessionLabel": "令和5年12月定例会",
+ "sourceUrl": "https://www.pref.yamanashi.jp/documents/111767/202312sanpi.pdf",
+ "title": "変更契約締結の件",
+ "votes": [
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_asakawa",
+   "nameText": "浅川力三",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_mochiduki_masaru",
+   "nameText": "望月 勝",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_kasai",
+   "nameText": "河西敏郎",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_kubota",
+   "nameText": "久保田松幸",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_yamada",
+   "nameText": "山田一功",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_mizugishi",
+   "nameText": "水岸富美男",
+   "value": {
+    "legend": "議長",
+    "mapped": "投票なし",
+    "raw": "議"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_uduki_masahito",
+   "nameText": "卯月政人",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_watanabe_jyunya",
+   "nameText": "渡辺淳也",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_miyamoto_hidenori",
+   "nameText": "宮本秀憲",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_y-hujimoto",
+   "nameText": "藤本好彦",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_r3_iijima_rikio",
+   "nameText": "飯島力男",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_r3_r5giinmeibo",
+   "nameText": "石原政信",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党・開の国",
+   "memberId": "p_19_r5_giinmeibo1",
+   "nameText": "中村正仁",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_y-sasuga",
+   "nameText": "流石恭史",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_y-usui",
+   "nameText": "臼井友基",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_kirihara_masahito",
+   "nameText": "桐原正仁",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_r3_nagasawa_ken_220118",
+   "nameText": "長澤 健",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "",
+   "nameText": "小沢栄一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_r5_giinmeibo3",
+   "nameText": "伊藤 毅",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_r3_terada_yoshihiko",
+   "nameText": "寺田義彦",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "",
+   "nameText": "望月大輔",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党新緑の会",
+   "memberId": "p_19_r3_watanabe_daiki",
+   "nameText": "渡辺大喜",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "未来やまなし",
+   "memberId": "p_19_dobashi",
+   "nameText": "土橋 亨",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "未来やまなし",
+   "memberId": "p_19_shimizu_kimio",
+   "nameText": "清水喜美男",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "未来やまなし",
+   "memberId": "p_19_huruya_masao",
+   "nameText": "古屋雅夫",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "未来やまなし",
+   "memberId": "p_19_r3_kasai_tatsuo_220118",
+   "nameText": "笠井辰生",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_19_shirakabe",
+   "nameText": "白壁賢一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "",
+   "nameText": "杉山 肇",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自由民主党",
+   "memberId": "p_19_t-ookubo",
+   "nameText": "大久保俊雄",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党",
+   "memberId": "p_19_r5_giinmeibo4",
+   "nameText": "名取 泰",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "日本共産党",
+   "memberId": "p_19_r3_sugano_mikiko",
+   "nameText": "菅野幹子",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "公明党",
+   "memberId": "p_19_h-sano",
+   "nameText": "佐野弘仁",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "リベラル山梨",
+   "memberId": "",
+   "nameText": "飯島 修",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "やまなし県民会議",
+   "memberId": "p_19_r5_giinmeibo6",
+   "nameText": "志村直毅",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "自民党信明会",
+   "memberId": "p_19_n-mukouyama",
+   "nameText": "向山憲稔",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "えがお夢",
+   "memberId": "p_19_r5_giinmeibo5",
+   "nameText": "福井太一",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  },
+  {
+   "group": "無所属",
+   "memberId": "p_19_r5_giinmeibo",
+   "nameText": "久嶋成美",
+   "value": {
+    "legend": "賛成",
+    "mapped": "賛成",
+    "raw": "○"
+   }
+  }
+ ]
+}

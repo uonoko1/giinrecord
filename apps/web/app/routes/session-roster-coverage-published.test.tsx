@@ -43,36 +43,36 @@ describe("#951 本番データ: 会期ごとの名簿の写り方が画面に出
   it("11 県すべての meta.json に sessionRosterCoverage がある（前提の確認。無ければ以降の検査は空回りしている）", async () => {
     const metas = await realLocalMetas();
     const local = metas.filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(11);
+    expect(local.length).toBe(12);
     for (const m of local) expect(sessionRosterCoverageSummary(m), `${m.assemblyId} に sessionRosterCoverage が無い`).not.toBeNull();
   });
 
   /**
    * **本番の母数と印の件数を固定する**（#757。**「数えていない」と区別する**）。
    *
-   * **実測 2026-09-25**: **11 議会 / 119 会期。`seatsChanged` の最大は 5（滋賀。#901 で 2 → 19 会期）で、
+   * **実測 2026-12-29**: **12 議会 / 137 会期。`seatsChanged` の最大は 5（滋賀。#901 で 2 → 19 会期）で、
    * 印（10 以上）は 0 件。** **#901 が会期を広げると、ここが動いて数え直しを強制する。**
    *
    * ## ⚠ **この docblock は `96 会期` のまま 23 会期ぶん腐っていた**（#1033 の 3 巡目レビューが見つけた）
    *
-   * **下の `toEqual` は `sessions: 119` を要求していたので、assert と docblock が食い違っていた。**
+   * **下の `toEqual` は当時 `sessions: 119` を要求していたので、assert と docblock が食い違っていた。**
    * **#1007 が `local-session-roster-coverage.test.ts` で直したのと寸分違わぬ形が、
    * 「本番 `data/` から数え直しているので安全」と名指しして対象外にした所に在った。**
    * **`packages/etl/test/seats-changed-line-numbers.test.ts` が
-   * 「`11 議会 … N 会期` と書いた所すべての N が実測と一致する」を見るようにしたので、
+   * 「`N 議会 … N 会期` と書いた所すべての N が実測と一致する」を見るようにしたので、
    * 次に腐ったら落ちる。**
    */
   it("本番の印は 0 件で、画面の集計は meta.json の値そのまま", async () => {
     const local = (await realLocalMetas()).filter((m) => m.assemblyId.startsWith("pref-"));
-    expect(local.length).toBe(11);
+    expect(local.length).toBe(12);
     for (const m of local) {
       const s = sessionRosterCoverageSummary(m)!;
       const seats = m.sessionRosterCoverage.map((r) => r.seatsChanged);
       expect({ sessions: s.sessions, max: s.maxSeatsChanged, rosterSize: s.rosterSize }, m.assemblyId)
         .toEqual({ sessions: m.sessions.length, max: Math.max(...seats), rosterSize: m.counts.members });
     }
-    // 測ったとき（2026-09-25）の会期数より減っていたら、過去の会期が消えている
-    expect(local.reduce((n, m) => n + m.sessions.length, 0)).toBeGreaterThanOrEqual(119);
+    // 測ったとき（2026-12-29）の会期数より減っていたら、過去の会期が消えている
+    expect(local.reduce((n, m) => n + m.sessions.length, 0)).toBeGreaterThanOrEqual(137);
     // **本丸**: 印の付く会期は 0 件（増えたら、名簿か氏名の寄せを疑う）
     expect(local.flatMap((m) => sessionRosterCoverageSummary(m)!.flagged.map((r) => `${m.assemblyId} ${r.sessionId}: ${r.seatsChanged}`))).toEqual([]);
   });

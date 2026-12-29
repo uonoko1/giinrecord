@@ -28,6 +28,7 @@ const FIXTURES: Record<string, { dirs: string[]; read: number; rows: number; unr
   shimane: { dirs: ["shimane"], read: 9, rows: 390, unreadable: 9 },
   tokushima: { dirs: ["tokushima", "tokushima-term"], read: 24, rows: 674, unreadable: 1 },
   tottori: { dirs: ["tottori", "tottori-term"], read: 14, rows: 466, unreadable: 1 },
+  yamanashi: { dirs: ["yamanashi"], read: 6, rows: 209, unreadable: 0 },
 };
 
 /** 公開している期間の外の PDF で、まだずれに弱いもの。公開の対象に入れるときは先に直す */

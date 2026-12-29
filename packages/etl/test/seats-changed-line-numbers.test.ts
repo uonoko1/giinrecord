@@ -41,7 +41,7 @@ import type { LocalPref } from "./published-data.ts";
  * ## **なぜ「1 か所にまとめる」を選ばなかったか**（#985 / #757）
  *
  * **`DATA_CONTRACT.md` から数字を消して「テストを見よ」にするのが最短だが、そうしない。**
- * **母数（11 議会 / 119 会期 / 4,599 採決 / 198,221 票）は、読む人に数え直させるためにあえて書いてある**
+ * **母数（12 議会 / 137 会期 / 5,175 採決 / 219,017 票）は、読む人に数え直させるためにあえて書いてある**
  * ——**「10 以上は 0 件」を「見た上での 0」と読ませるには、何を見たかがその場に要る**（#757）。
  * **数字を消すと、`/coverage` の「0 件」と同じく「数えていない」と区別がつかなくなる。**
  *
@@ -309,7 +309,7 @@ const tableRows = (text: string): Set<string> => {
 test("#1007 線と実測の距離を書いた 6 か所が、本番 data/ の実測と一致する", async () => {
   const m = await measure();
   // **母数を先に置く**（#757。**数え直しが空回りしていたら以降は無意味**）
-  assert.equal(m.assemblies, 11, "11 議会ぶんを数えたこと（母数）");
+  assert.equal(m.assemblies, 12, "12 議会ぶんを数えたこと（母数）");
   assert.ok(m.sessions > 0 && m.rollcalls > 0 && m.votes > 0, "data/ から数が出ていること");
   // ## **`max` と `flagged` も「数え直しの結果である」ことを守る**（#1007 のレビューが見つけた）
   //
@@ -376,7 +376,7 @@ test("#1007 線と実測の距離を書いた 6 か所が、本番 data/ の実�
  */
 test("#1007 「いちばん小さい境」の主張が、本番 data/ から組み直した境と一致する", async () => {
   const prefs = Object.keys(BOUNDARY_IN_OUT);
-  assert.equal(prefs.length, 8, "**測れた境の数**（母数。測れない 3 県を足して 11）");
+  assert.equal(prefs.length, 8, "**測れた境の数**（母数。測れない 4 県を足して 12）");
 
   const boundaries: { pref: string; seatsChanged: number }[] = [];
   for (const p of prefs) boundaries.push({ pref: p, seatsChanged: await boundarySeatsChanged(p) });
@@ -660,14 +660,14 @@ const grepHits = async (): Promise<string[]> => {
  *
  * **この検査は #1007 の後追いで足したもので、閉じる Issue は無い**（#1007 は PR #1013 で閉じた）。
  */
-const SESSIONS_PHRASE = /11 議会\s*\/?\s*([0-9０-９,_]+) 会期/g;
+const SESSIONS_PHRASE = /[0-9]+ 議会\s*\/?\s*([0-9０-９,_]+) 会期/g;
 
 test("#1033 「11 議会 … N 会期」と書いた所すべてで N が実測と一致する（denylist の外も見る）", async () => {
   const m = await measure();
   const { execFile } = await import("node:child_process");
   const { promisify } = await import("node:util");
   // **`data/` は出力なので除く**（**`pnpm-lock.yaml` も同じ**）
-  const { stdout } = await promisify(execFile)("git", ["grep", "-l", "-E", "11 議会"], { cwd: REPO });
+  const { stdout } = await promisify(execFile)("git", ["grep", "-l", "-E", "[0-9]+ 議会"], { cwd: REPO });
   const files = stdout.split("\n").filter(Boolean)
     // **`data/` は出力であって記述ではない。`pnpm-lock.yaml` も同じ**
     .filter((f) => !f.startsWith("data/") && f !== "pnpm-lock.yaml")
@@ -692,9 +692,9 @@ test("#1033 「11 議会 … N 会期」と書いた所すべてで N が実測�
   // **否定的対照**: **正規表現が空回りしていないこと**（**在り得ない値は捕まえる**）
   assert.deepEqual([...("**実測: 11 議会 / 96 会期**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["96"],
     "**`11 議会 / 96 会期` を拾える**（**腐っていた実物の書式**）");
-  assert.deepEqual([...("**11 議会 119 会期で**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["119"],
+  assert.deepEqual([...("**12 議会 137 会期で**".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["137"],
     "**`/` の無い書式も拾える**（`guards.md` はこの形）");
-  assert.deepEqual([...("11 議会 / 119 会期 / 4,599 採決".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["119"],
+  assert.deepEqual([...("12 議会 / 137 会期 / 4,599 採決".matchAll(SESSIONS_PHRASE))].map((g) => g[1]), ["137"],
     "**採決数を会期数と読み違えない**");
 });
 
