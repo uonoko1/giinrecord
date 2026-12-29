@@ -272,6 +272,7 @@ t_list_collects_real_primary_source_urls() {
   # （青森と同じで、許可リストを足す必要は無かった。実測 2026-09-13）。
   # **それでも「入っていること」は固定する**（#500: 抽出が佐賀を拾っていなくても緑にならないように）。
   assert_contains "$list" "https://www.pref.saga.lg.jp/" "佐賀の URL が入っている（#768）"
+  assert_contains "$list" "https://www.pref.okinawa.lg.jp/" "沖縄の URL が入っている（#774）"
   assert_contains "$list" "https://www.pref.yamanashi.jp/" "山梨の URL が入っている（#782）"
   # 重複していない（同じ PDF が数百の rollcall から参照される。全部叩いたら相手に失礼）
   assert_eq "$n" "$(printf '%s\n' "$list" | sed '/^$/d' | sort -u | wc -l | tr -d ' ')" "重複を除いてある"

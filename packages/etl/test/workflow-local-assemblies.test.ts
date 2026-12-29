@@ -24,8 +24,8 @@ test("local-assemblies.yml: 月 1 回の schedule と workflow_dispatch で動�
   assert.match(workflow, /workflow_dispatch:/);
 });
 
-test("local-assemblies.yml: 日次と同じイメージで local-cli.ts を ASSEMBLIES（miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 yamanashi=pref-19）の順に、県ごとに独立して走らせる（#1207）", () => {
-  assert.match(workflow, /ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 yamanashi=pref-19"/, "三重（#203）・奈良（#202）・島根（#221）・高知（#220）も同じループで走る");
+test("local-assemblies.yml: 日次と同じイメージで local-cli.ts を ASSEMBLIES（miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 yamanashi=pref-19 okinawa=pref-47）の順に、県ごとに独立して走らせる（#1207）", () => {
+  assert.match(workflow, /ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 yamanashi=pref-19 okinawa=pref-47"/, "三重（#203）・奈良（#202）・島根（#221）・高知（#220）も同じループで走る");
   // ループ・pipefail・コンテナの引数は scripts/ci/test/etl-local-each.test.sh が実際に流して見る
   assert.match(stepBlock("Run local assemblies ETL"), /^\s*run: bash scripts\/ci\/etl-local-each\.sh$/m);
 });
