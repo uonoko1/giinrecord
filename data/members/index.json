@@ -12643,6 +12643,22 @@
   "name": "渡辺 博道"
  },
  {
+  "assemblyId": "diet-shugiin",
+  "counts": {
+   "bills": 1,
+   "questions": 0,
+   "rollcalls": 0,
+   "speeches": 5
+  },
+  "current": false,
+  "district": "（比）北海道",
+  "group": "自由民主党・無所属の会",
+  "house": "shugiin",
+  "id": "h_42df80d20e",
+  "kana": "わたなべ こういち",
+  "name": "渡辺 孝一"
+ },
+ {
   "asOf": "2026-05-25",
   "assemblyId": "pref-02",
   "counts": {
