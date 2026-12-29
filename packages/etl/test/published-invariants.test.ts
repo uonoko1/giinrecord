@@ -113,13 +113,14 @@ test("新しい会期: いまの名簿に居る議員が、前の議決日から
 });
 
 /**
- * 議長も投票したか、議長が居ない採決と、原本の議長の欄が空欄の採決（島根 2 件。空欄の議員は `不明` のまま。#1273）。
+ * 議長も投票したか、議長が居ない採決と、原本の議長の欄が空欄の採決（島根 3 件。空欄の議員は `不明` のまま。#1273）。
  * 一次資料を見て確かめたものだけを名指しする。
  * 徳島は議長を票の記号で書かないので `tokushima-published-data.test.ts` が別に見る。
  */
 const NO_CHAIR = new Set([
   "pref-05-2026-07-03-20260703-議案第139号", "pref-41-2023-11-teirei-list05990-20231221-－-1",
   "pref-32-2024-09-20240930-議案-議員提出第12号", "pref-32-2024-09-20241009-議案-議員提出第13号",
+  "pref-32-2023-09-20231005-議案-第105号",
   // 奈良の再議 2 件。3 分の 2 以上の賛成が要り、議長（岩田国夫）も「○」で投票している
   "pref-29-2024-02-20240325-議員提出議案-議第120号", "pref-29-2024-02-20240325-議員提出議案-議第121号",
 ]);
@@ -204,6 +205,7 @@ const ORIGIN: Record<LocalPref, string> = {
   "pref-31": "https://www.pref.tottori.lg.jp", "pref-32": "https://www.pref.shimane.lg.jp", "pref-36": "https://www.pref.tokushima.lg.jp",
   "pref-39": "https://gikai.pref.kochi.lg.jp", "pref-41": "https://www.pref.saga.lg.jp",
   "pref-43": "https://www.pref.kumamoto.jp",
+  "pref-10": "https://www.pref.gunma.jp",
   "pref-44": "https://www.pref.oita.jp",
   "pref-47": "https://www.pref.okinawa.lg.jp",
 };

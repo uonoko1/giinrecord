@@ -32,7 +32,7 @@ test("#901 奈良の `--sessions` の既定は 14（他の議会の値は動か�
     // **宮城は #901 の別 PR で 2 → 11 になった**（第400 〜 第390回。2023-10 の一般選挙の手前）
     // **#901 で 10 議会が広がった**（`aomori` 14 / `shimane` 5 / `saga` 13 / `tottori` 11 / `shiga` 19）。
     // **据え置きは 1 議会も無い**——**11 議会すべてを測り終えた。**
-    [["mie", 4], ["tokushima", 16], ["kochi", 16], ["miyagi", 11], ["tottori", 17], ["shimane", 12], ["shiga", 19],
+    [["mie", 4], ["tokushima", 16], ["kochi", 16], ["miyagi", 11], ["tottori", 17], ["shimane", 16], ["shiga", 19],
     ["aomori", 14], ["akita", 29], ["saga", 13]],
   );
 });
@@ -200,7 +200,7 @@ test("#901 否定的対照: `-` → `―` を共有表に足すと、滋賀の�
   assert.notEqual(shiga.legend.votes["-"], nara[wouldFold("-")], "**同じ字が議会ごとに違う意味**（字形の揺れではない）");
 });
 
-test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、本番に出ている 313 票が凡例から外れる", async () => {
+test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、本番に出ている 522 票が凡例から外れる", async () => {
   // **本番 `data/` を読み直して数える**（#865 と同じ層。**推測ではない**）
   // 数は測った範囲で固定する（記号の数は会期が増えれば増える）
   const foldFF0D = (raw: string): string => legendKey(raw).replace(/－/g, "―");
@@ -223,9 +223,10 @@ test("#901 否定的対照: `－` U+FF0D → `―` を共有表に足すと、�
   // **この対照が強くなっただけで、性質は変わっていない**——**共有表に `－` → `―` を足せば、
   // 今度は 95 票が凡例から引けなくなる**（92 + 鳥取の 3）。
   // 山梨（pref-19、#782）の 21 票は、三重や島根と同じ「議場に不在」の `－`。沖縄（pref-47、#774）の 191 票も同じ。
-  assert.deepEqual(Object.fromEntries([...brokenPerAssembly].sort()), { "pref-04": 11, "pref-19": 21, "pref-24": 6, "pref-31": 3, "pref-32": 81, "pref-47": 191 });
-  assert.equal([...brokenPerAssembly.values()].reduce((a, b) => a + b, 0), 313, "合計（母数 " + total + " 票）");
-  // **奈良（pref-29）は 0**——**壊すのは奈良ではなく、他の 6 議会である**
+  // 群馬（pref-10、#769）の 209 票は、県が意味を書いていない `－`。
+  assert.deepEqual(Object.fromEntries([...brokenPerAssembly].sort()), { "pref-04": 11, "pref-10": 209, "pref-19": 21, "pref-24": 6, "pref-31": 3, "pref-32": 81, "pref-47": 191 });
+  assert.equal([...brokenPerAssembly.values()].reduce((a, b) => a + b, 0), 522, "合計（母数 " + total + " 票）");
+  // **奈良（pref-29）は 0**——**壊すのは奈良ではなく、他の 7 議会である**
   assert.equal(brokenPerAssembly.get("pref-29"), undefined);
 });
 

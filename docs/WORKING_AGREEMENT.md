@@ -224,7 +224,7 @@
     **PO は #840 をマージした 11 分後に本番を測り、「人数は公表記録にありません」と出たので
     「data は直ったのに index.json が古い」と結論して Issue を立てた。**
     **実際は次の Release（11 分後）でその表示は消えた。** **担当者が測り直して食い違いを申告し、PO が誤りを認めた。**
-    - **`released` タグと比べてから測る**——`git log --oneline released..origin/main` が空でなければ、
+    - **`released` タグと比べてから測る**——`git fetch -q origin refs/tags/released && git log --oneline "$(git cat-file -p FETCH_HEAD)..origin/main"` が空でなければ、
       **本番はまだ古い。**
     - **「マージした」と「本番に出た」は別である。** **この原則の表と裏で、2 回とも同じ境を踏んだ。**
     - **ただし Issue 自体は無駄ではなかった**——**`index.json` が原本と食い違っていたのは事実**で、

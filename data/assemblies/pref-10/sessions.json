@@ -1,0 +1,82 @@
+[
+ {
+  "date": "2026-12-11",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2026-teirei-3",
+  "label": "令和8年第3回定例会",
+  "rollcalls": 72,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/778216.html"
+ },
+ {
+  "date": "2026-06-12",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2026-teirei-2",
+  "label": "令和8年第2回定例会",
+  "rollcalls": 21,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/762793.html"
+ },
+ {
+  "date": "2026-03-18",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2026-teirei-1",
+  "label": "令和8年第1回定例会",
+  "rollcalls": 97,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/748005.html"
+ },
+ {
+  "date": "2025-12-12",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2025-teirei-3",
+  "label": "令和7年第3回定例会",
+  "rollcalls": 90,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/722521.html"
+ },
+ {
+  "date": "2025-06-13",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2025-teirei-2",
+  "label": "令和7年第2回定例会",
+  "rollcalls": 29,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/703162.html"
+ },
+ {
+  "date": "2025-03-19",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2025-teirei-1",
+  "label": "令和7年第1回定例会",
+  "rollcalls": 106,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/685710.html"
+ },
+ {
+  "date": "2024-12-13",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2024-teirei-3",
+  "label": "令和6年第3回定例会",
+  "rollcalls": 91,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/670406.html"
+ },
+ {
+  "date": "2024-06-17",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2024-teirei-2",
+  "label": "令和6年第2回定例会",
+  "rollcalls": 21,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/652545.html"
+ },
+ {
+  "date": "2024-03-18",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2024-teirei-1",
+  "label": "令和6年第1回定例会",
+  "rollcalls": 114,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/628583.html"
+ },
+ {
+  "date": "2023-12-14",
+  "fetchedAt": "2026-12-29T11:20:30.289Z",
+  "id": "2023-teirei-3",
+  "label": "令和5年第3回定例会",
+  "rollcalls": 77,
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/617272.html"
+ }
+]

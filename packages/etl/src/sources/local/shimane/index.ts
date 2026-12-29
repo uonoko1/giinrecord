@@ -5,7 +5,7 @@ import { SHIMANE_HOST, SHIMANE_ROSTER_URL } from "./site.ts";
 import { DISTRICT_PAGES, parseDistrictIndex, parseRoster, type Roster } from "./roster.ts";
 import { parseSessionIndex, parseSessionPage, SESSION_ARCHIVE_URL, SESSION_INDEX_URL } from "./sessions.ts";
 import { parseResultsPdf, parseVotePdf, type ResultRow, type VotePdf } from "./votes-pdf.ts";
-import { toLocalRollCalls } from "./rollcalls.ts";
+import { checkChairReportDates, toLocalRollCalls } from "./rollcalls.ts";
 
 /**
  * 島根県議会 ETL の取得部（#221）。名簿 → 会期 index → 会期ページ →「議員別採決結果一覧」PDF と「議決結果一覧」PDF。
@@ -77,6 +77,7 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
     let pdf: VotePdf;
     try {
       pdf = await parseVotePdf(bytes);
+      checkChairReportDates(pdf, s.sessionId);
     } catch (e) {
       const reason = e instanceof Error ? e.message : String(e);
       unreadableSources.push({ url: pdfUrl, reason, sessionLabel: s.sessionLabel });

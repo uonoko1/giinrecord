@@ -26,7 +26,7 @@ function rulesOf(text: string): RobotsRules {
   return parseRobots(text);
 }
 
-/** 15 県の公開ホスト（`src/sources/local/<県>/site.ts` に在るものに合わせた）。 */
+/** 16 県の公開ホスト（`src/sources/local/<県>/site.ts` に在るものに合わせた）。 */
 const HOSTS: Record<string, string> = {
   akita: "pref.akita.gsl-service.net",
   aomori: "www.pref.aomori.lg.jp",
@@ -37,6 +37,7 @@ const HOSTS: Record<string, string> = {
   saga: "www.pref.saga.lg.jp",
   shiga: "www.shigaken-gikai.jp",
   kumamoto: "www.pref.kumamoto.jp",
+  gunma: "www.pref.gunma.jp",
   okinawa: "www.pref.okinawa.lg.jp",
   oita: "www.pref.oita.jp",
   shimane: "www.pref.shimane.lg.jp",
@@ -45,9 +46,9 @@ const HOSTS: Record<string, string> = {
   yamanashi: "www.pref.yamanashi.jp",
 };
 
-test("フィクスチャは 15 県ぶんある（母数。0 件では下の検算が空回りする）", () => {
+test("フィクスチャは 16 県ぶんある（母数。0 件では下の検算が空回りする）", () => {
   const fx = readFixtures();
-  assert.equal(fx.size, 15, `robots フィクスチャは 15 県: ${[...fx.keys()].join(",")}`);
+  assert.equal(fx.size, 16, `robots フィクスチャは 16 県: ${[...fx.keys()].join(",")}`);
   assert.deepEqual([...fx.keys()].sort(), Object.keys(HOSTS).sort());
 });
 
@@ -61,16 +62,16 @@ test("フィクスチャは 15 県ぶんある（母数。0 件では下の検�
  * その `/tb/`・`/sp/` 版がある。** **`*` を含む規則は 0 件**なので、
  * **途中・先頭 `*` の 13 件・末尾のみ `*` の 1 件は動かない**（徳島の寄与は 0）。
  */
-test("15 県の Disallow は 33 件、うち途中・先頭に * を持つのは 13 件、末尾のみ * が 1 件、$ 付きは 0 件", () => {
+test("16 県の Disallow は 35 件、うち途中・先頭に * を持つのは 13 件、末尾のみ * が 1 件、$ 付きは 0 件", () => {
   const all = [...readFixtures().values()].flatMap((t) => rulesOf(t).disallow);
-  assert.equal(all.length, 33, "母数が動いたらこのテストの数字を測り直すこと");
+  assert.equal(all.length, 35, "母数が動いたらこのテストの数字を測り直すこと");
   const star = all.filter((d) => d.includes("*"));
   assert.equal(star.length, 14);
   // 末尾 1 文字を除いた部分に * があるもの＝**直す前の実装が剥がせなかったもの**
   const mid = star.filter((d) => d.slice(0, -1).includes("*"));
   assert.equal(mid.length, 13, `途中・先頭 *: ${mid.join(" ")}`);
   assert.equal(star.length - mid.length, 1, "末尾のみ * は奈良の /documents/22137/* の 1 件");
-  assert.equal(all.filter((d) => d.endsWith("$")).length, 0, "15 県の実物に $ 付きは無い（実装はするが、現物では効かない）");
+  assert.equal(all.filter((d) => d.endsWith("$")).length, 0, "16 県の実物に $ 付きは無い（実装はするが、現物では効かない）");
 });
 
 test("鳥取: 途中 * の Disallow で、拒否されるべき URL が拒否される（#894 の本体）", () => {

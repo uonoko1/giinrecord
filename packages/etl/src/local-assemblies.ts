@@ -37,8 +37,10 @@ import { OITA_ASSEMBLY } from "./sources/local/oita/site.ts";
 import { runOita } from "./sources/local/oita/index.ts";
 import { KUMAMOTO_ASSEMBLY } from "./sources/local/kumamoto/site.ts";
 import { runKumamoto } from "./sources/local/kumamoto/index.ts";
+import { GUNMA_ASSEMBLY } from "./sources/local/gunma/site.ts";
+import { runGunma } from "./sources/local/gunma/index.ts";
 
-export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NARA_ASSEMBLY, SHIMANE_ASSEMBLY, KOCHI_ASSEMBLY, SHIGA_ASSEMBLY, AOMORI_ASSEMBLY, AKITA_ASSEMBLY, SAGA_ASSEMBLY, YAMANASHI_ASSEMBLY, OKINAWA_ASSEMBLY, OITA_ASSEMBLY, KUMAMOTO_ASSEMBLY };
+export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NARA_ASSEMBLY, SHIMANE_ASSEMBLY, KOCHI_ASSEMBLY, SHIGA_ASSEMBLY, AOMORI_ASSEMBLY, AKITA_ASSEMBLY, SAGA_ASSEMBLY, YAMANASHI_ASSEMBLY, OKINAWA_ASSEMBLY, OITA_ASSEMBLY, KUMAMOTO_ASSEMBLY, GUNMA_ASSEMBLY };
 
 /** 議会ごとの取得部が返す形（buildLocalAssembly の入力になる部分）。 */
 export interface LocalSourceRun {
@@ -72,6 +74,7 @@ export const LOCAL_SOURCES: Record<string, LocalSource> = {
   okinawa: { assembly: OKINAWA_ASSEMBLY, run: runOkinawa },
   oita: { assembly: OITA_ASSEMBLY, run: runOita },
   kumamoto: { assembly: KUMAMOTO_ASSEMBLY, run: runKumamoto },
+  gunma: { assembly: GUNMA_ASSEMBLY, run: runGunma },
 };
 
 /** `defaultSessionsFor` が議会ごとの値を持たない議会に返す `--sessions` の既定（#901）。 */
@@ -106,8 +109,8 @@ const LOCAL_SESSIONS_DEFAULT: Readonly<Record<string, number>> = {
   nara: 14,
   // 読めるのは先頭 13 会期。12・13 本目（第389・388回）は 2023-10 の選挙の前（IN 18 / OUT 19）
   miyagi: 11,
-  // 読める会期の数。議員別 PDF を持つのは 2023-04 の選挙より後の 16 会期だけで、うち 4 会期は読めずに `unreadableSources` へ残る（#1273）
-  shimane: 12,
+  // 16 会期目（令和5年6月）が、議員別 PDF を持つ最初の会期。2023-04 の選挙より後で、16 会期すべて読める
+  shimane: 16,
   // 14 本目（令和5年2月定）は 2023-04 の選挙の前（IN 4 / OUT 5）。#928 は 753 日で鳴らない
   saga: 13,
   // 17 会期目（令和5年5月臨時会）が任期で最初の会期。その前の令和5年2月は 2023-04 の選挙の前。17 会期すべて読める（#1273）
@@ -122,6 +125,8 @@ const LOCAL_SESSIONS_DEFAULT: Readonly<Record<string, number>> = {
   oita: 16,
   // 18 会期目（令和5年5月臨時会）が任期で最初の会期（#781）。その前の令和5年2月は 2023-04 の選挙の前（IN 9 / OUT 7）。18 会期すべて読める
   kumamoto: 18,
+  // 12 会期目（令和5年第2回定例会、2023-05）が任期で最初の会期（#769）。うち 2 会期は議決日が PDF に無く、採決を出さない
+  gunma: 12,
 };
 
 /** **その議会の `--sessions` の既定**。持っていない議会（と知らない名前）には `DEFAULT_LOCAL_SESSIONS`。 */
@@ -314,11 +319,11 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * 我々の一次資料（表決 PDF と名簿）からは区別できない**（`sessionRosterCoverage` の docblock）。
  *
  * **引いているのは「今まで実際に起きた幅の外」という線だけである。**
- * **実測 2026-12-29（本番 `data/` の 15 議会 / 185 会期 / 7,502 採決 / 327,152 票）:**
+ * **実測 2026-12-29（本番 `data/` の 16 議会 / 195 会期 / 8,220 採決 / 361,189 票）:**
  *
  * | `seatsChanged` | 会期 |
  * |---:|---:|
- * | 0 | 94 |
+ * | 0 | 104 |
  * | 1 | 21 |
  * | 2 | 45 |
  * | 3 | 9 |
@@ -326,11 +331,11 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * | **5** | **8**（滋賀 2023-05 〜 2024-09。母数 42 人） |
  * | **6 以上** | **0** |
  *
- * **10 以上は 0 件**（**「数えていない」ではなく「15 議会 185 会期すべてを数えた上での 0」**。#757）。
+ * **10 以上は 0 件**（**「数えていない」ではなく「16 議会 195 会期すべてを数えた上での 0」**。#757）。
  *
  * **`seatsChanged` の最大は 5 なので、10 は「任期の途中の辞職・補選では 1 度も出ていない幅の 2 倍」である。**
  * **⚠ この最大は #901 の進み方で動く**——**2026-09-21 の時点では 79 会期 / 最大 4 だったが、
- * #973 が滋賀を `--sessions 19` にして 119 会期 / 最大 5 になり、山梨（#782）の 18 会期で 137 会期、沖縄（#774）の 14 会期で 151 会期、大分（#780）の 16 会期で 167 会期、熊本（#781）の 18 会期で 185 会期になった。**
+ * #973 が滋賀を `--sessions 19` にして 119 会期 / 最大 5 になり、山梨（#782）の 18 会期で 137 会期、沖縄（#774）の 14 会期で 151 会期、大分（#780）の 16 会期で 167 会期、熊本（#781）の 18 会期で 185 会期、群馬（#769）の 10 会期で 195 会期になった。**
  * **「最大 4」と書いてある古い記述（Issue #986 の本文を含む）は、この日付より前のものである。**
  *
  * **境をまたいだ形を 3 県で測った**（**1 県だけで線を引いていない**。#961）:
@@ -341,7 +346,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * | **宮城**（#953） | 2023-07-12 | 58 名中 18 名 | **16** | **鳴らない**（1,163 日） | **69.0%** |
  * | **青森**（#959） | 2023-03-08 | 44 名中 11 名が名簿に無い | **11** | **鳴らない**（1,174 日） | **75.0%** |
  *
- * **この線は 3 つとも捕まえ、今の 15 県では 1 件も鳴らない。**
+ * **この線は 3 つとも捕まえ、今の 16 県では 1 件も鳴らない。**
  * **3 県とも本番は境のこちら側で止まっている**（#950 / #953 / #959 の担当者が手で止めた）ので、
  * **「鳴らなかった」ではなく「境をまたいでいないので鳴りようがない」である。**
  *
@@ -349,7 +354,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * **秋田の境は 9、佐賀の境は 4 で、どちらもこの線の下にある**（下の表。**線の下は 秋田 9・佐賀 4**）。
  * **「線を 12 以上にすると青森（11）を取りこぼす」は正しいが、
  * 線が 10 のままでも既に 2 県を取りこぼしている。**
- * **上側の余裕（今の 15 県の最大 5 との差 5）より、下側は余裕ではなく取りこぼしである。**
+ * **上側の余裕（今の 16 県の最大 5 との差 5）より、下側は余裕ではなく取りこぼしである。**
  *
  * **青森は #928 との関係でも重要である**（#959 の要点）: **境は 14 ↔ 15 会期だが、
  * `LOCAL_TERM_DAYS` が初めて超えるのは 19 会期目で、境より 4 会期も後ろである。**
@@ -360,7 +365,7 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  *
  * ## ⚠ **今の「印 0 件」を「安全」と読まないこと**（#986 で測り直した）
  *
- * **15 県とも印が付いていないが、それは「境が無い」ではなく
+ * **16 県とも印が付いていないが、それは「境が無い」ではなく
  * 「担当者が境の手前で `--sessions` を止めている」という意味である。**
  * **この線が境を検出して止めた実績は 1 件も無い**（**止める道具ではないので当然である**）。
  *
@@ -368,13 +373,13 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  *
  * **`min(a, b) <= floor((a + b) / 2)` は恒等的に成り立ち、a = b のときですら等号である。**
  * **だから `seatsChanged` は `rosterAbsent + unmatchedNames` の半分を超えられない。**
- * **本番 15 議会 / 185 会期で、`seatsChanged` が総量と一致した会期は 0 件**
- * （**総量が 0 でない 136 会期の `seatsChanged / 総量` の最大は 0.50**。実測 2026-12-29）。
+ * **本番 16 議会 / 195 会期で、`seatsChanged` が総量と一致した会期は 0 件**
+ * （**総量が 0 でない 146 会期の `seatsChanged / 総量` の最大は 0.50**。実測 2026-12-29）。
  *
  * **「名簿の定数が減っている県だけが縮む」ではない**（#986 が佐賀の担当者の見立てを追試した結果）。
  * **非対称（名簿 R ≠ 境の PDF の氏名の数 P）が決めるのは、`min` がどちらの側を採るかだけである。**
  *
- * ### **15 県の境を同じ式に通した結果**（#986。**母数 15 / 測れた境 8 / 測れない 7**）
+ * ### **16 県の境を同じ式に通した結果**（#986。**母数 16 / 測れた境 8 / 測れない 8**）
  *
  * | 県 | `rosterAbsent` | `unmatchedNames` | 総量 | **`seatsChanged`** | この線 |
  * |---|---:|---:|---:|---:|---|
@@ -387,9 +392,9 @@ export function countMismatchesOf(rollCalls: readonly LocalRollCall[]): {
  * | **秋田 (05)** | **9** | **11** | **20** | **9** | **鳴らない**（線の下 1） |
  * | **佐賀 (41)** | **5** | **4** | **9** | **4** | **鳴らない**（線の下 6） |
  *
- * **測れない 7 県**: **三重**（境は隣だが IN / OUT の内訳が記録されていない。総量「9 人」のみ）・
+ * **測れない 8 県**: **三重**（境は隣だが IN / OUT の内訳が記録されていない。総量「9 人」のみ）・
  * **鳥取**（12 会期目が読めず境まで届かない）・**島根**（境が一次資料に無い）・
- * **山梨・沖縄・大分・熊本**（前の任期の会期を取っていない）。
+ * **山梨・沖縄・大分・熊本・群馬**（前の任期の会期を取っていない）。
  * **ただし三重は、総量 9 では上限が 4 なので、内訳を測らなくてもこの線には届かない**
  * （**線 10 に掛かるには総量 20 以上が要る**）。
  *

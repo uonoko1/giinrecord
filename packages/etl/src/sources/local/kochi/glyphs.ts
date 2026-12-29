@@ -61,6 +61,13 @@ const READABLE_TEXT_RENDERING_MODES: ReadonlySet<number> = new Set([0, 2]);
 const MAX_TEXT_SCALE_DRIFT = 1e-4;
 const isReadableScale = (s: number): boolean => Math.abs(s - 1) <= MAX_TEXT_SCALE_DRIFT;
 
+/**
+ * text matrix の傾き（b / c）として読んでよい大きさ。群馬の 684501.pdf が 1.75e-7 を使う。
+ * 位置には掛けない。ページの端から端（842pt）でも 0.001pt に満たない。
+ */
+const MAX_TEXT_SKEW = 1e-6;
+const isReadableSkew = (s: number): boolean => Math.abs(s) <= MAX_TEXT_SKEW;
+
 type Glyph = number | { unicode?: string; width?: number } | null;
 
 /**
@@ -133,7 +140,7 @@ export function readGlyphPageOps(fnArray: ArrayLike<number>, argsArray: ArrayLik
         const first = args[0] as unknown;
         const matrix = (args.length === 1 && typeof first === "object" && first !== null && "length" in (first as object) ? first : args) as ArrayLike<number>;
         const [a, b, c, d, e, f] = Array.from(matrix);
-        if (!isReadableScale(a) || b !== 0 || c !== 0 || !isReadableScale(d)) throw new Error(`page ${pageNo}: rotated/scaled text matrix [${a},${b},${c},${d}] not supported`);
+        if (![a, d].every(isReadableScale) || ![b, c].every(isReadableSkew)) throw new Error(`page ${pageNo}: rotated/scaled text matrix [${a},${b},${c},${d}] not supported`);
         scaleX = a;
         scaleY = d;
         startLine(e, f);

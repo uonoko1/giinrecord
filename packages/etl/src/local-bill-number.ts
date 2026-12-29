@@ -42,6 +42,10 @@ const NUMBER_RULES: Partial<Record<AssemblyId, NumberRule>> = {
     ],
   },
   "pref-05": { shape: new RegExp(`^(${AKITA_KINDS})第${N}([-－]${N})?号$`), printed: [] },
+  "pref-10": {
+    shape: new RegExp(`^[議承]?${N}$`),
+    printed: [{ number: /^$/, where: /年度群馬県.+決算(の認定について)?$/, reason: "決算の認定は、番号と件名の欄が 1 つに結合されている" }],
+  },
   "pref-19": { shape: new RegExp(`^([議同承認諮]?第${N}号|第${N}-${N}号)$`), printed: [] },
   "pref-24": {
     shape: new RegExp(`^第${N}号$`),
@@ -64,7 +68,11 @@ const NUMBER_RULES: Partial<Record<AssemblyId, NumberRule>> = {
   },
   "pref-32": {
     shape: new RegExp(`^(議員提出|承認|認定|請願)?第${N}号$`),
-    printed: [{ number: /^ー$/, where: /^(正副議長辞職にかかる表決|その他表決) /, reason: "議案以外の表決の表は、番号の欄が「ー」" }],
+    printed: [
+      { number: /^ー$/, where: /^(正副議長辞職にかかる表決|その他表決) /, reason: "議案以外の表決の表は、番号の欄が「ー」" },
+      { number: /^(所管事務|付託事件)の調査に関する(常任|特別)委員長報告$/, where: /^委員長報告 /, reason: "委員長報告の採決は、番号の欄に報告の名前を書く" },
+      { number: /^$/, where: /^議案 (常任|議会運営)委員の選任について$/, reason: "令和7年5月臨時会の委員の選任は、番号の欄が空" },
+    ],
   },
   "pref-36": {
     shape: new RegExp(`^第${N}号$`),

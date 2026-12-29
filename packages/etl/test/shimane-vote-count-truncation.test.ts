@@ -20,6 +20,10 @@ import { parseVotePdf, UNKNOWN_CELL } from "../src/sources/local/shimane/votes-p
  * **`/^\d+$/` は「数字である」の検査であって「切り詰められていない」の検査ではない。**
  * **形が正しいことと、値が正しいことは別である。**
  *
+ * ## いまの状態
+ *
+ * 下の「到達性」は 2026-09-28 の記録。`r0705rinji` は、いまは罫線で 4 つの採決に分けて読める（下の 1）。
+ *
  * ## 到達性（**まず自分で測り直した**。2026-09-28）
  *
  * **Issue には「いまは到達不能」と書いてある。それは今も本当だが、理由は 1 本の例外に乗っている。**
@@ -110,36 +114,19 @@ const votePdfs = (): string[] =>
 /**
  * **「島根で 0 件」と「数えていない」は違う**（#757）。**だから数える。**
  *
- * **読めた 8 本の票数はどの行も 1 アイテム。** **複数アイテムは `r0705rinji` だけで、
- * その本はより早く例外になる。** **＝いまは到達不能。**
- *
- * **この検査が落ちる意味は 2 つある**:
- * 1. **`r0705rinji` が読めるようになった**（＝**穴が開いた**。この Issue を読み直すこと）
- * 2. フィクスチャを足した／差し替えた（**測り直して数を更新する**）
+ * 複数アイテムの票数が 1 つの議案番号に並ぶのは `r0705rinji` の 第80号 だけ（賛成欄が 34・34・33・33）。
+ * 以前は 4 行ぶんが 1 行に集まるので例外になっていた。いまは賛成の欄を区切る罫線で 4 つの採決に分かれ、
+ * どの採決の票数も 1 アイテムになる。
  */
-test("#1055 島根: 複数アイテムの票数を持つ本は r0705rinji だけで、その本はより早く落ちる（＝いまは到達不能）", async () => {
-  const readable: string[] = [];
-  const unreadable: { file: string; message: string }[] = [];
-  let rows = 0;
+test("#1055 島根: 票数が 4 つ並ぶ r0705rinji は 4 つの採決に分かれ、どの採決も自分の票数だけを持つ（12 本 528 行）", async () => {
+  const counts = new Map<string, string[]>();
   for (const file of votePdfs()) {
-    try {
-      const v = await parseVotePdf(readFileSync(`${FIXTURES}${file}`));
-      readable.push(file);
-      rows += v.rows.length;
-    } catch (e) {
-      unreadable.push({ file, message: (e as Error).message });
-    }
+    const v = await parseVotePdf(readFileSync(`${FIXTURES}${file}`));
+    counts.set(file, v.rows.map((r) => `${r.counts.yes}/${r.counts.no}`));
   }
-  // **母数**（実測 2026-09-28）
-  assert.equal(votePdfs().length, 10, `前提: 表決 PDF のフィクスチャが ${votePdfs().length} 本（実測は 10）`);
-  assert.equal(readable.length, 9, `前提: 読めた本が ${readable.length} 本（実測は 9）`);
-  assert.equal(rows, 390, `前提: 読めた本の行が ${rows}（実測は 390）`);
-  // **到達不能の理由そのもの**。**この文言が変わったら、穴が開いたかを確かめること。**
-  assert.deepEqual(unreadable, [{
-    file: "r0705rinji_giinbetu_kekka.pdf",
-    message: "page 1: two vote marks in one cell (col 0)",
-  }], "読めない本／落ちる理由が変わった。**r0705rinji が読めるようになったなら #1055 の穴が開いている**"
-    + "（その本の賛成欄は 第80号 で ['34','34','33','33'] の 4 アイテム）");
+  assert.equal(counts.size, 12);
+  assert.equal([...counts.values()].flat().length, 528);
+  assert.deepEqual(counts.get("r0705rinji_giinbetu_kekka.pdf"), ["34/0", "34/0", "33/0", "33/0"]);
 });
 
 /* ───────── 2. 前提: 公表された票数は、その行の ○ ● の数と一致する ───────── */
@@ -149,7 +136,7 @@ test("#1055 島根: 複数アイテムの票数を持つ本は r0705rinji だけ
  *
  * **これが偽なら、足した検査は本番を壊す**（＝ **0 === 0 の比較ではない**ことの証明でもある）。
  */
-test("#1055 島根: 公表された票数は、その行に並んだ ○ ● の数と一致する（9 本 390 行で食い違い 0）", async () => {
+test("#1055 島根: 公表された票数は、その行に並んだ ○ ● の数と一致する（12 本 528 行で食い違い 0）", async () => {
   let rows = 0;
   let rowsWithUnknown = 0;
   const mismatch: string[] = [];
@@ -166,7 +153,7 @@ test("#1055 島根: 公表された票数は、その行に並んだ ○ ● の
       }
     }
   }
-  assert.equal(rows, 390, `前提: 行が ${rows}（実測は 390）`);
+  assert.equal(rows, 528, `前提: 行が ${rows}（実測は 528）`);
   // 2024-09 の議長の列に、原本が空欄のセルが 2 つある（#1273 で議長の結合セルを罫線で読むまでは 27）
   assert.equal(rowsWithUnknown, 2, `前提: ${UNKNOWN_CELL} のセルを持つ行が ${rowsWithUnknown}（実測は 2）`);
   assert.deepEqual(mismatch, [], `公表値と ○ ● の数が食い違う行がある（${mismatch.length} 行）。`
@@ -216,7 +203,7 @@ test("#1055 島根: 公表された票数は、その行に並んだ ○ ● の
  * （差 2.8e-14〜5.7e-14 pt。`nearestAnchor` は行を選ぶので桁が落ちず、切り詰めも起きない）。
  * **これは #1023 で測った「`===` の守る範囲は完全な等距離の 66%、残る 34% は 1e-14 pt の差で決まる」そのもの。**
  */
-test("#1055 島根: どの行の票数を割って落としても、必ず例外になる（180 組。素通り 0）", async () => {
+test("#1055 島根: どの行の票数を割って落としても、必ず例外になる（240 組。素通り 0）", async () => {
   let sites = 0;
   let caughtByDropFact = 0;
   let caughtByMarkTally = 0;
@@ -226,7 +213,6 @@ test("#1055 島根: どの行の票数を割って落としても、必ず例外
   for (const file of votePdfs()) {
     const bytes = readFileSync(`${FIXTURES}${file}`);
     let base: Awaited<ReturnType<typeof parseVotePdf>>;
-    // `r0705rinji` は「1 つのセルに票が 2 つ」で落ちる既知の本（上の 1 で固定してある）
     try { base = await parseVotePdf(bytes); } catch { continue; }
     const baseCounts = JSON.stringify(base.rows.map((r) => [r.counts.yes, r.counts.no]));
     // **`rowAssignments` は実装が使っている本物の `anchors`**（合成した座標ではない）
@@ -246,6 +232,7 @@ test("#1055 島根: どの行の票数を割って落としても、必ず例外
             else leaked.push(where);
           } catch (e) {
             const m = (e as Error).message;
+            // 罫線のある本では、罫線に掛かった文字そのもので落ちる
             if (m.includes("行が決まらなかった文字がある")) caughtByDropFact++;
             else if (m.includes("と合わない（票数が切り詰められた疑い")) caughtByMarkTally++;
             else otherError.push(`${where}: ${m.slice(0, 80)}`);
@@ -255,14 +242,14 @@ test("#1055 島根: どの行の票数を割って落としても、必ず例外
     }
   }
   // **母数**（#757）
-  assert.equal(sites, 180, `前提: (ページ, 行の対, 落とし方) の組が ${sites}（実測は 180 ＝ ページごと 先頭/まん中/末尾 × 2）`);
+  assert.equal(sites, 240, `前提: (ページ, 行の対, 落とし方) の組が ${sites}（実測は 240 ＝ ページごと 先頭/まん中/末尾 × 2）`);
   assert.deepEqual(otherError, [], `切り詰めと関係のない例外で落ちた（${otherError.length} 組）`);
   // **検出能力**（**これが 0 なら、下の `leaked` は何も守っていない**——#1056 の教訓）
-  assert.equal(caughtByDropFact, 57, `検査 (1)（落ちた事実）が捕まえた組が ${caughtByDropFact}（実測は 57）。`
+  assert.equal(caughtByDropFact, 80, `検査 (1)（落ちた事実）が捕まえた組が ${caughtByDropFact}（実測は 80）。`
     + "**0 に近づいたなら、合成が効いていないか検査が消えている**");
-  assert.equal(caughtByMarkTally, 104, `検査 (2)（○ ● との突き合わせ）が捕まえた組が ${caughtByMarkTally}（実測は 104）。`
+  assert.equal(caughtByMarkTally, 134, `検査 (2)（○ ● との突き合わせ）が捕まえた組が ${caughtByMarkTally}（実測は 134）。`
     + "**0 に近づいたなら、合成が効いていないか検査が消えている**");
-  assert.equal(noChange, 19, `切り詰めが起きなかった組が ${noChange}（実測は 19 ＝ 中点が完全な等距離にならない対）`);
+  assert.equal(noChange, 26, `切り詰めが起きなかった組が ${noChange}（実測は 26 ＝ 中点が等距離にも罫線の上にもならない対）`);
   // **本題**: **切り詰めが起きたのに素通りした組は 1 つも無い**
   assert.deepEqual(leaked, [], `票数が切り詰められたのに例外にならなかった（${leaked.length} 組）。`
     + "**#569 の重いほう——利用者から検出できない誤った票数が公開される**");
@@ -290,7 +277,7 @@ test("#1055 島根: どの行の票数を割って落としても、必ず例外
  *
  * **`someMarksDropped = true` の変異を当てると 30 → 0 になり、30 組が素通りする**（＝この検査が殺す）。
  */
-test("#1055 島根: 票数を水増しして 公表値 > ○● にしても、必ず例外になる（64 組。素通り 0）", async () => {
+test("#1055 島根: 票数を水増しして 公表値 > ○● にしても、必ず例外になる（86 組。素通り 0）", async () => {
   let sites = 0;
   let caught = 0;
   let noChange = 0;
@@ -312,10 +299,10 @@ test("#1055 島根: 票数を水増しして 公表値 > ○● にしても、�
       }
     }
   }
-  assert.equal(sites, 64, `前提: (ページ, 欄) の組が ${sites}（実測は 64）`);
-  assert.equal(caught, 34, `例外になった組が ${caught}（実測は 34）。`
+  assert.equal(sites, 86, `前提: (ページ, 欄) の組が ${sites}（実測は 86）`);
+  assert.equal(caught, 45, `例外になった組が ${caught}（実測は 45）。`
     + "**0 に近づいたなら、厳密一致の枝が消えている**（`someMarksDropped` を常に true にすると 0 になる）");
-  assert.equal(noChange, 30, `票数が変わらなかった組が ${noChange}（実測は 30 ＝ その欄に 2 桁が無い）`);
+  assert.equal(noChange, 41, `票数が変わらなかった組が ${noChange}（実測は 41 ＝ その欄に 2 桁が無い）`);
   assert.deepEqual(leaked, [], `票数が水増しされたのに例外にならなかった（${leaked.length} 組）`);
 });
 
@@ -382,8 +369,8 @@ test("#1055 島根: 票も落ちているページ（`>=` に緩む道）でも�
     }
   }
   assert.equal(sites, 80, `前提: 組が ${sites}（実測は 80 ＝ 20 組 × yes/no × tie/vanish）`);
-  assert.equal(caught, 36, `例外になった組が ${caught}（実測は 36）。**0 に近づいたなら合成が効いていない**`);
-  assert.equal(noChange, 44, `票数が変わらなかった組が ${noChange}（実測は 44）`);
+  assert.equal(caught, 37, `例外になった組が ${caught}（実測は 37）。**0 に近づいたなら合成が効いていない**`);
+  assert.equal(noChange, 43, `票数が変わらなかった組が ${noChange}（実測は 43）`);
   assert.deepEqual(leaked, [], `票も落ちているページで、票数の切り詰めが素通りした（${leaked.length} 組）`);
 });
 
