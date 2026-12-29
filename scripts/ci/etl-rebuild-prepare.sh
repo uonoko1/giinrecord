@@ -5,7 +5,7 @@
 #
 #   scripts/ci/etl-rebuild-prepare.sh <rebuild> <sessions>
 #     rebuild  … "yes" のときだけ消す。それ以外（空・"true"・"YES" 等）は何もせず exit 0
-#     sessions … 空白区切りの回次。rebuild のときは全 22 回次（REQUIRED_SESSIONS）が必要
+#     sessions … 空白区切りの回次。rebuild のときは data/meta.json の sessions の全回次が必要
 #
 # 設計（消してはいけないものを消さないための約束）:
 # - 既定では発火しない。cron 実行や sessions だけの手動実行では第 1 引数が空になり、何も消さない。
@@ -14,14 +14,11 @@
 #   members/index.json の地方の行）は日次 ETL が書かないので、消すと復元されない。
 #   **data/members はディレクトリごと消さない**（国会と地方が同じディレクトリを共有している。#157）。
 # - 回次が足りなければ消す前に失敗する。data/ を消したうえで既定の 5 回次だけ流すと、
-#   残り 17 回次を引き継ぐ元が無くなり永久に失われる（planSessions の carried は前回出力から作る）。
+#   残りの回次を引き継ぐ元が無くなり永久に失われる（planSessions の carried は前回出力から作る）。
 # - 何を消したかを標準出力と、GITHUB_STEP_SUMMARY があればそこにも書く。
 #
 # DATA_DIR で対象ディレクトリを差し替えられる（テスト用。既定は data）。
 set -euo pipefail
-
-# 作り直しで渡さなければならない回次（docs/ops/etl.md の全 22 回次 = 第200〜221回）。
-REQUIRED_SESSIONS=(200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221)
 
 REBUILD=${1:-}
 SESSIONS=${2:-}
@@ -42,7 +39,16 @@ if [[ $REBUILD != "yes" ]]; then
   exit 0
 fi
 
+# 作り直しで渡さなければならない回次 = いま data/ に在る全回次。ここに一覧を書くと、新しい回次が増えた日に古くなる（#1643）。
 # 回次の検査は削除の前に行う（不足のまま消すと復元できない）。
+mapfile -t REQUIRED_SESSIONS < <(node -e '
+  const { sessions } = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+  for (const s of sessions) console.log(s);
+' "$DATA_DIR/meta.json")
+if ((${#REQUIRED_SESSIONS[@]} == 0)); then
+  echo "rebuild: $DATA_DIR/meta.json から回次を読めない。data/ を消していない。" >&2
+  exit 1
+fi
 missing=()
 for s in "${REQUIRED_SESSIONS[@]}"; do
   # 空白区切りの完全一致。"21" が "217" に当たらないよう前後の空白ごと見る。

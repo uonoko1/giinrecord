@@ -33,6 +33,12 @@ test("bash -eo pipefail propagates non-zero exit through tee (sanity of the fix)
   assert.notEqual(withPipefail.status, 0);
 });
 
+/** 既定の回次を workflow にも書くと、片方だけ直して古い回次のまま動き続ける（#1643。第222回が 85 日間 1 件も出なかった）。 */
+test("etl.yml: 日次の回次を workflow に書かず、ETL の既定に任せる", () => {
+  const line = stepBlock("Run ETL").split("\n").find((l) => /^\s*SESSIONS:/.test(l)) ?? "";
+  assert.match(line, /^\s*SESSIONS: \$\{\{ github\.event\.inputs\.sessions \}\}\s*$/);
+});
+
 /**
  * Issue #294: 作り直しのキャッシュ（ETL_CACHE_CLOSED_SESSIONS）は **rebuild の経路にだけ**立てる。
  *

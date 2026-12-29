@@ -29,6 +29,13 @@ const open = async (...rows: CabinetRoleEntry[]) => {
 const row = (role: string) => within(screen.getByText(role).closest("li")!);
 
 describe("MemberPage 終わった内閣の役職（#1141）", () => {
+  it("いまの内閣を退任した人は「在任」で期間を出し、現職の名簿に繋ぐ（#1643）", async () => {
+    await open({ ...now, role: "農林水産大臣", past: { cabinetName: "第２次高市改造内閣", periodText: "令和８年９月１７日～令和８年１０月１５日" } });
+    expect(row("農林水産大臣").getByLabelText("在任")).toBeInTheDocument();
+    expect(row("農林水産大臣").getByText(/令和８年９月１７日～令和８年１０月１５日/)).toBeInTheDocument();
+    expect(row("農林水産大臣").getByRole("link", { name: "閣僚等名簿" })).toHaveAttribute("href", now.sourceUrl);
+  });
+
   it("第何代のどの内閣か・発足日・名簿の日付を出し、その代のページに繋ぐ", async () => {
     await open(minister, vice);
     expect(row("総務副大臣").getByText(/第96代 第2次安倍内閣（平成24年12月26日発足） ・ 平成26年8月18日現在/)).toBeInTheDocument();

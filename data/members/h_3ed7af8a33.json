@@ -1,5 +1,6 @@
 {
  "assemblyId": "diet-shugiin",
+ "current": true,
  "house": "shugiin",
  "id": "h_3ed7af8a33",
  "kana": "なかむら はやと",
@@ -12,10 +13,24 @@
    "group": "無所属",
    "house": "shugiin",
    "sessionFrom": 221,
+   "sessionTo": 222,
    "timesElected": 2
   }
  ],
  "timeline": [
+  {
+   "committee": "内閣委員会",
+   "date": "2026-10-21",
+   "estimated": false,
+   "firstDate": "2026-10-21",
+   "kind": "committeeRole",
+   "lastDate": "2026-10-30",
+   "meetingId": "122204889X00120261021_000",
+   "meetings": 4,
+   "role": "委員",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122204889X00120261021/0"
+  },
   {
    "committee": "内閣委員会",
    "date": "2026-04-03",

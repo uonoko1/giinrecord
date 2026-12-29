@@ -2,6 +2,636 @@
  "id": "h_19b4777ef4",
  "speeches": [
   {
+   "chars": 61,
+   "date": "2026-12-04",
+   "excerpt": "これにて質疑は終了しました。 次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午後零時八分散会",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/167",
+   "speechId": "122203815X00420261204_167"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-04",
+   "excerpt": "次に、畑野君枝君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/149",
+   "speechId": "122203815X00420261204_149"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-04",
+   "excerpt": "次に、宇佐美登君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/133",
+   "speechId": "122203815X00420261204_133"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-04",
+   "excerpt": "次に、谷浩一郎君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/111",
+   "speechId": "122203815X00420261204_111"
+  },
+  {
+   "chars": 10,
+   "date": "2026-12-04",
+   "excerpt": "理事会で検討します。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/77",
+   "speechId": "122203815X00420261204_077"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-04",
+   "excerpt": "次に、橋本幹彦君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/69",
+   "speechId": "122203815X00420261204_069"
+  },
+  {
+   "chars": 8,
+   "date": "2026-12-04",
+   "excerpt": "次に、西田薫君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/57",
+   "speechId": "122203815X00420261204_057"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-04",
+   "excerpt": "次に、吉田宣弘君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/47",
+   "speechId": "122203815X00420261204_047"
+  },
+  {
+   "chars": 8,
+   "date": "2026-12-04",
+   "excerpt": "次に、野間健君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/25",
+   "speechId": "122203815X00420261204_025"
+  },
+  {
+   "chars": 9,
+   "date": "2026-12-04",
+   "excerpt": "次に、河西宏一君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/12",
+   "speechId": "122203815X00420261204_012"
+  },
+  {
+   "chars": 24,
+   "date": "2026-12-04",
+   "excerpt": "大塚拓君、持ち合わせの時間が過ぎておりますので。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/10",
+   "speechId": "122203815X00420261204_010"
+  },
+  {
+   "chars": 28,
+   "date": "2026-12-04",
+   "excerpt": "質疑の申出がありますので、順次これを許します。大塚拓君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/3",
+   "speechId": "122203815X00420261204_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-12-04",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/2",
+   "speechId": "122203815X00420261204_002"
+  },
+  {
+   "chars": 183,
+   "date": "2026-12-04",
+   "excerpt": "これより会議を開きます。 国の安全保障に関する件について調査を進めます。 この際、お諮りいたします。 本件調査のため、本日、政府参考人として、お手元に配付のとおり、内閣官房内閣審議官笹野健君外十三名の出席を求め、説明を聴取し、また、会計検査院事務総局第二局長鷹箸博史君の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第4号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00420261204/1",
+   "speechId": "122203815X00420261204_001"
+  },
+  {
+   "chars": 225,
+   "date": "2026-10-30",
+   "excerpt": "ただいま議題となりました法律案につきまして、安全保障委員会における審査の経過及び結果を御報告申し上げます。 本案は、一般職の国家公務員の例に準じて防衛省職員の俸給月額等の改定等を行うものであります。 本案は、去る二十二日本委員会に付託され、翌二十三日小泉防衛大臣から趣旨の説明を聴取いたしました。二十七日、質疑を行い、採決の結果、全会一致をもって原案のとおり可決すべきものと決しました。 以上、御報告",
+   "kind": "speech",
+   "meeting": "本会議 第6号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122205254X00620261030/3",
+   "speechId": "122205254X00620261030_003"
+  },
+  {
+   "chars": 49,
+   "date": "2026-10-27",
+   "excerpt": "次回は、公報をもってお知らせすることとし、本日は、これにて散会いたします。 午前十一時二十六分散会",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/137",
+   "speechId": "122203815X00320261027_137"
+  },
+  {
+   "chars": 66,
+   "date": "2026-10-27",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ――――――――――――― 〔報告書は附録に掲載〕 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/136",
+   "speechId": "122203815X00320261027_136"
+  },
+  {
+   "chars": 122,
+   "date": "2026-10-27",
+   "excerpt": "起立総員。よって、本案は原案のとおり可決すべきものと決しました。 お諮りいたします。 ただいま議決いたしました法律案に関する委員会報告書の作成につきましては、委員長に御一任願いたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/135",
+   "speechId": "122203815X00320261027_135"
+  },
+  {
+   "chars": 112,
+   "date": "2026-10-27",
+   "excerpt": "これより討論に入るのでありますが、その申出がありませんので、直ちに採決に入ります。 内閣提出、防衛省の職員の給与等に関する法律の一部を改正する法律案について採決いたします。 本案に賛成の諸君の起立を求めます。 〔賛成者起立〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/134",
+   "speechId": "122203815X00320261027_134"
+  },
+  {
+   "chars": 36,
+   "date": "2026-10-27",
+   "excerpt": "これにて本案に対する質疑は終局いたしました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/133",
+   "speechId": "122203815X00320261027_133"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-27",
+   "excerpt": "理事会で協議します。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/113",
+   "speechId": "122203815X00320261027_113"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-27",
+   "excerpt": "次に、田村智子君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/105",
+   "speechId": "122203815X00320261027_105"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-27",
+   "excerpt": "次に、宇佐美登君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/85",
+   "speechId": "122203815X00320261027_085"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-27",
+   "excerpt": "次に、谷浩一郎君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/67",
+   "speechId": "122203815X00320261027_067"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-27",
+   "excerpt": "次に、橋本幹彦君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/37",
+   "speechId": "122203815X00320261027_037"
+  },
+  {
+   "chars": 42,
+   "date": "2026-10-27",
+   "excerpt": "これより質疑に入ります。 質疑の申出がありますので、順次これを許します。吉田宣弘君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/3",
+   "speechId": "122203815X00320261027_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-27",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/2",
+   "speechId": "122203815X00320261027_002"
+  },
+  {
+   "chars": 167,
+   "date": "2026-10-27",
+   "excerpt": "これより会議を開きます。 内閣提出、防衛省の職員の給与等に関する法律の一部を改正する法律案を議題といたします。 この際、お諮りいたします。 本案審査のため、本日、政府参考人として、お手元に配付のとおり、内閣官房内閣審議官渡辺公徳君外八名の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第3号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00320261027/1",
+   "speechId": "122203815X00320261027_001"
+  },
+  {
+   "chars": 84,
+   "date": "2026-10-23",
+   "excerpt": "これにて趣旨の説明は終わりました。 次回は、来る二十七日火曜日午前八時五十分理事会、午前九時委員会を開会することとし、本日は、これにて散会いたします。 午後零時八分散会",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/141",
+   "speechId": "122203815X00220261023_141"
+  },
+  {
+   "chars": 133,
+   "date": "2026-10-23",
+   "excerpt": "次に、内閣提出、防衛省の職員の給与等に関する法律の一部を改正する法律案を議題といたします。 趣旨の説明を聴取いたします。小泉防衛大臣。 ――――――――――――― 防衛省の職員の給与等に関する法律の一部を改正する法律案 〔本号末尾に掲載〕 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/139",
+   "speechId": "122203815X00220261023_139"
+  },
+  {
+   "chars": 33,
+   "date": "2026-10-23",
+   "excerpt": "外務大臣は御退席いただいて結構でございます。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/138",
+   "speechId": "122203815X00220261023_138"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、田村智子君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/126",
+   "speechId": "122203815X00220261023_126"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、宇佐美登君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/112",
+   "speechId": "122203815X00220261023_112"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、谷浩一郎君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/93",
+   "speechId": "122203815X00220261023_093"
+  },
+  {
+   "chars": 8,
+   "date": "2026-10-23",
+   "excerpt": "次に、福田徹君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/79",
+   "speechId": "122203815X00220261023_079"
+  },
+  {
+   "chars": 21,
+   "date": "2026-10-23",
+   "excerpt": "もう持ち時間が終了していますので、簡潔に。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/77",
+   "speechId": "122203815X00220261023_077"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-23",
+   "excerpt": "理事会で協議いたします。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/59",
+   "speechId": "122203815X00220261023_059"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、橋本幹彦君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/57",
+   "speechId": "122203815X00220261023_057"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-23",
+   "excerpt": "答弁は簡潔にお願いします。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/54",
+   "speechId": "122203815X00220261023_054"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、住吉寛紀君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/44",
+   "speechId": "122203815X00220261023_044"
+  },
+  {
+   "chars": 8,
+   "date": "2026-10-23",
+   "excerpt": "次に、野間健君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/30",
+   "speechId": "122203815X00220261023_030"
+  },
+  {
+   "chars": 9,
+   "date": "2026-10-23",
+   "excerpt": "次に、河西宏一君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/16",
+   "speechId": "122203815X00220261023_016"
+  },
+  {
+   "chars": 30,
+   "date": "2026-10-23",
+   "excerpt": "質疑の申出がありますので、順次これを許します。川松真一朗君。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/3",
+   "speechId": "122203815X00220261023_003"
+  },
+  {
+   "chars": 40,
+   "date": "2026-10-23",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ―――――――――――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/2",
+   "speechId": "122203815X00220261023_002"
+  },
+  {
+   "chars": 150,
+   "date": "2026-10-23",
+   "excerpt": "これより会議を開きます。 国の安全保障に関する件について調査を進めます。 この際、お諮りいたします。 本件調査のため、本日、政府参考人として、お手元に配付のとおり、外務省大臣官房審議官有吉孝史君外十七名の出席を求め、説明を聴取いたしたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第2号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00220261023/1",
+   "speechId": "122203815X00220261023_001"
+  },
+  {
+   "chars": 67,
+   "date": "2026-10-22",
+   "excerpt": "次回は、明二十三日金曜日午前八時五十分理事会、午前九時委員会を開会することとし、本日は、これにて散会いたします。 午前九時三十八分散会",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/29",
+   "speechId": "122203815X00120261022_029"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-22",
+   "excerpt": "次に、大空外務大臣政務官。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/27",
+   "speechId": "122203815X00120261022_027"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-22",
+   "excerpt": "次に、藤井外務大臣政務官。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/25",
+   "speechId": "122203815X00120261022_025"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-22",
+   "excerpt": "次に、生稲外務大臣政務官。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/23",
+   "speechId": "122203815X00120261022_023"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-22",
+   "excerpt": "次に、吉井防衛大臣政務官。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/21",
+   "speechId": "122203815X00120261022_021"
+  },
+  {
+   "chars": 13,
+   "date": "2026-10-22",
+   "excerpt": "次に、上杉防衛大臣政務官。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/19",
+   "speechId": "122203815X00120261022_019"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-22",
+   "excerpt": "次に、中曽根外務副大臣。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/17",
+   "speechId": "122203815X00120261022_017"
+  },
+  {
+   "chars": 11,
+   "date": "2026-10-22",
+   "excerpt": "次に、堀井外務副大臣。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/15",
+   "speechId": "122203815X00120261022_015"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-22",
+   "excerpt": "次に、こやり防衛副大臣。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/13",
+   "speechId": "122203815X00120261022_013"
+  },
+  {
+   "chars": 12,
+   "date": "2026-10-22",
+   "excerpt": "次に、小田原防衛副大臣。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/11",
+   "speechId": "122203815X00120261022_011"
+  },
+  {
+   "chars": 10,
+   "date": "2026-10-22",
+   "excerpt": "次に、茂木外務大臣。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/9",
+   "speechId": "122203815X00120261022_009"
+  },
+  {
+   "chars": 58,
+   "date": "2026-10-22",
+   "excerpt": "この際、国務大臣、副大臣及び大臣政務官より、それぞれ発言を求められておりますので、順次これを許します。小泉防衛大臣。",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/7",
+   "speechId": "122203815X00120261022_007"
+  },
+  {
+   "chars": 37,
+   "date": "2026-10-22",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/6",
+   "speechId": "122203815X00120261022_006"
+  },
+  {
+   "chars": 127,
+   "date": "2026-10-22",
+   "excerpt": "次に、国政調査承認要求に関する件についてお諮りいたします。 国の安全保障に関する事項について、本会期中国政に関する調査を行うため、衆議院規則第九十四条の規定により、議長に対し、承認を求めたいと存じますが、御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/5",
+   "speechId": "122203815X00120261022_005"
+  },
+  {
+   "chars": 93,
+   "date": "2026-10-22",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 それでは、理事に 大塚 拓君 國場幸之助君 細田 健一君 吉田 真次君 及び 住吉 寛紀君 を指名いたします。 ――――◇―――――",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/4",
+   "speechId": "122203815X00120261022_004"
+  },
+  {
+   "chars": 149,
+   "date": "2026-10-22",
+   "excerpt": "御異議なしと認めます。よって、そのように決しました。 引き続き、理事補欠選任の件についてお諮りいたします。 ただいまの理事辞任及び委員の異動に伴い、現在理事が五名欠員となっております。その補欠選任につきましては、先例により、委員長において指名するに御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/3",
+   "speechId": "122203815X00120261022_003"
+  },
+  {
+   "chars": 90,
+   "date": "2026-10-22",
+   "excerpt": "では、まず、理事辞任の件についてお諮りいたします。 理事大野敬太郎君及び福田達夫君から、理事辞任の申出があります。これを許可するに御異議ありませんか。 〔「異議なし」と呼ぶ者あり〕",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/2",
+   "speechId": "122203815X00120261022_002"
+  },
+  {
+   "chars": 307,
+   "date": "2026-10-22",
+   "excerpt": "これより会議を開きます。 この際、一言御挨拶を申し上げます。 この度、安全保障委員長を拝命いたしました辻清人でございます。誠に光栄に存じますとともに、その職責の重大さを痛感している次第であります。 現在、我が国を取り巻く安全保障環境は、戦後最も厳しく複雑な状況にあります。科学技術の急速な進展により、安全保障の在り方が根本的に変化する中、我が国の平和と安全を確保するため、当委員会に課せられた役割は誠",
+   "kind": "speech",
+   "meeting": "安全保障委員会 第1号",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122203815X00120261022/1",
+   "speechId": "122203815X00120261022_001"
+  },
+  {
    "chars": 555,
    "date": "2026-06-12",
    "excerpt": "お答えします。 来年、委員の御地元で開催される予定の横浜グリーンエクスポ、先ほど触れた循環経済の行動計画においても、循環経済を国民運動として展開していくことを柱の一つとして位置づけていまして、この横浜グリーンエクスポ会場のブースにおいても、展示やイベント等により循環経済の取組を発信することも施策の一つとして盛り込んでいます。 具体的な取組として、例えば、サステーナブルファッションの推進に向けた環境",

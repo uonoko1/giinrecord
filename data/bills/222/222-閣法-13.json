@@ -1,0 +1,46 @@
+{
+ "house": "shugiin",
+ "id": "222-閣法-13",
+ "kind": "閣法",
+ "number": 13,
+ "received": {
+  "sangiin": "2026-11-24",
+  "shugiin": "2026-10-13"
+ },
+ "referral": {
+  "sangiin": {
+   "committee": "経済産業",
+   "date": "2026-12-02"
+  },
+  "shugiin": {
+   "committee": "経済産業",
+   "date": "2026-11-12"
+  }
+ },
+ "result": {
+  "lawNumber": "94",
+  "promulgated": "2026-12-16",
+  "sangiin": "可決",
+  "shugiin": "可決"
+ },
+ "session": 222,
+ "shugiinGroupStance": {
+  "no": [
+   "日本共産党"
+  ],
+  "stanceText": "多数",
+  "yes": [
+   "自由民主党・無所属の会",
+   "中道",
+   "日本維新の会",
+   "国民民主党・無所属クラブ",
+   "参政党",
+   "チームみらい",
+   "志士の会"
+  ]
+ },
+ "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE351E.htm",
+ "status": "成立",
+ "submitterText": "内閣",
+ "title": "独立行政法人エネルギー・金属鉱物資源機構法の一部を改正する法律案"
+}

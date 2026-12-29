@@ -507,12 +507,16 @@ describe("紐づけられなかった発言の件数（#370）", () => {
     const giin = (session: number) => source({ name: `参議院 議員一覧（第${session}回）`, url: `https://www.sangiin.go.jp/japanese/joho1/kousei/giin/${session}/giin.htm` });
     const gian = (session: number) => source({ name: `参議院 議案情報（第${session}回）`, url: `https://www.sangiin.go.jp/japanese/joho1/kousei/gian/${session}/gian.htm`, kind: "bill" });
     const speechApi = source({ name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: "https://kokkai.ndl.go.jp/api/speech?sessionFrom=221", kind: "speech" });
+    const shugiinSpeechApi = (from: number, to: number) => source({ name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: `https://kokkai.ndl.go.jp/api/speech?sessionFrom=${from}&sessionTo=${to}`, kind: "speech" });
     const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
     /** `targets` の回次を取得した実行の meta。名簿と meta.sessions は、どの実行でも全回次ぶん載る */
-    const ranWith = (targets: number[]): Dataset => ({
-      ...withLocal,
-      meta: { ...dataset.meta!, sessions: range(200, 221), sources: [...range(216, 221).map(giin), speechApi, ...targets.map(gian)] },
-    });
+    const ranWith = (targets: number[], shugiinSpeeches: [number, number] = [221, 221]): Dataset => {
+      const latest = shugiinSpeeches[1];
+      return {
+        ...withLocal,
+        meta: { ...dataset.meta!, sessions: range(200, latest), sources: [...range(216, latest).map(giin), speechApi, shugiinSpeechApi(...shugiinSpeeches), ...targets.map(gian)] },
+      };
+    };
     const show = (data: Dataset) => {
       const { unmount } = render(<MemoryRouter><CoveragePage data={data} unmatchedSpeeches={stats} /></MemoryRouter>);
       const text = section().textContent ?? "";
@@ -522,6 +526,10 @@ describe("紐づけられなかった発言の件数（#370）", () => {
 
     it("日次の取り込み: 取得した回次を院ごとに書く。名簿はあるが取得していない第216回は書かない", () => {
       expect(show(ranWith(range(217, 221)))).toContain("参議院の第217・218・219・220・221回と衆議院の第221回の会議録を数えた件数です");
+    });
+
+    it("衆院の名簿が 2 回次を覆うようになったら、衆院も取得した回次を全部書く（#1643）", () => {
+      expect(show(ranWith(range(218, 222), [221, 222]))).toContain("参議院の第218・219・220・221・222回と衆議院の第221・222回の会議録を数えた件数です");
     });
 
     it("過去の回次の取り込み: 名簿の無い回次は会議録を取得しないので書かない", () => {

@@ -282,11 +282,11 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
             <>
               {all.some((e) => e.kind === "cabinetRole" && !e.past) && (
                 <p className="member-tab-note">
-                  「就任」は、首相官邸の閣僚等名簿に載っている現在の役職です。日付は内閣の発足日で、退任の記録は名簿に載りません。
+                  「就任」は、首相官邸の閣僚等名簿に載っている現在の役職です。日付は内閣の発足日です。
                 </p>
               )}
               <p className="member-tab-note">
-                「在任」は、首相官邸の歴代内閣の名簿に載っている過去の役職です。名簿に載った日の記録で、就任日・退任日は名簿に書かれている人だけ出します。
+                「在任」は、首相官邸の名簿に載っている過去の役職です。名簿に載った日の記録で、就任日・退任日は名簿に書かれている人だけ出します。
                 国会の公式プロフィールで本人と確かめられた役職だけなので、ここに無い役職もあります。副大臣と大臣政務官は、第96代（平成24年12月発足）より前の名簿に載っていません。
               </p>
             </>
@@ -707,7 +707,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
       // 名簿の区分（閣僚等／副大臣／大臣政務官）はリンクのラベルだけに持たせる（meta と 2 回並べない）
       return (
         <RecordRow stamp={<Stamp value={entry.past ? "在任" : "就任"} />} title={entry.role} parts={cabinetRoleParts(entry)}>
-          <ExternalLink href={entry.sourceUrl}>{`${entry.past ? "歴代内閣 " : ""}${entry.section}名簿`}</ExternalLink>
+          <ExternalLink href={entry.sourceUrl}>{`${entry.sourceUrl.includes("/rekidainaikaku/") ? "歴代内閣 " : ""}${entry.section}名簿`}</ExternalLink>
         </RecordRow>
       );
     case "speech":

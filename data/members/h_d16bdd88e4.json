@@ -1,5 +1,6 @@
 {
  "assemblyId": "diet-shugiin",
+ "current": true,
  "house": "shugiin",
  "id": "h_d16bdd88e4",
  "kana": "やまもと じょーじ",
@@ -12,10 +13,159 @@
    "group": "無所属",
    "house": "shugiin",
    "sessionFrom": 221,
+   "sessionTo": 222,
    "timesElected": 3
   }
  ],
  "timeline": [
+  {
+   "date": "2026-12-18",
+   "kind": "question",
+   "questionId": "222-shugiin-52",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222052.htm",
+   "status": "答弁延期",
+   "submitterText": "山本 ジョージ君",
+   "title": "インターネット上のいわゆる「消せない広告」の規制及び消費者保護に関する質問主意書"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "question",
+   "questionId": "222-shugiin-51",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222051.htm",
+   "status": "答弁延期",
+   "submitterText": "山本 ジョージ君",
+   "title": "株式の非公開化に伴う株主代表訴訟の原告適格の喪失と経営責任の追及に関する質問主意書"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "question",
+   "questionId": "222-shugiin-50",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222050.htm",
+   "status": "答弁延期",
+   "submitterText": "山本 ジョージ君",
+   "title": "非核三原則の憲法上の意義に関する質問主意書"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "question",
+   "questionId": "222-shugiin-49",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222049.htm",
+   "status": "答弁延期",
+   "submitterText": "山本 ジョージ君",
+   "title": "国税総合管理システムの移行に伴う納税者への影響に関する再質問主意書"
+  },
+  {
+   "answerDate": "2026-12-15",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222037.htm",
+   "date": "2026-12-04",
+   "kind": "question",
+   "questionId": "222-shugiin-37",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222037.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "ＴＨＥ ＰＡＲＬＩＡＭＥＮＴＡＲＹ ＣＯＮＦＥＲＥＮＣＥ〝ＰＡＲＬＩＡＭＥＮＴＡＲＩＡＮＳ ＦＯＲ ＴＨＥ ＴＰＮＷ〟に関する再質問主意書"
+  },
+  {
+   "answerDate": "2026-12-15",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222036.htm",
+   "date": "2026-12-03",
+   "kind": "question",
+   "questionId": "222-shugiin-36",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222036.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "住民基本台帳データの漏えいに関する質問主意書"
+  },
+  {
+   "answerDate": "2026-12-15",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222035.htm",
+   "date": "2026-12-03",
+   "kind": "question",
+   "questionId": "222-shugiin-35",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222035.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "国税総合管理システムの移行に伴う納税者への影響に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-12-04",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222027.htm",
+   "date": "2026-11-20",
+   "kind": "question",
+   "questionId": "222-shugiin-27",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222027.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "ＴＨＥ ＰＡＲＬＩＡＭＥＮＴＡＲＹ ＣＯＮＦＥＲＥＮＣＥ〝ＰＡＲＬＩＡＭＥＮＴＡＲＩＡＮＳ ＦＯＲ ＴＨＥ ＴＰＮＷ〟に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-11-17",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222021.htm",
+   "date": "2026-11-05",
+   "kind": "question",
+   "questionId": "222-shugiin-21",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222021.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "核兵器禁止条約第一回再検討会議国会議員会合に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-11-10",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222018.htm",
+   "date": "2026-10-29",
+   "kind": "question",
+   "questionId": "222-shugiin-18",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222018.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "信用保証協会の役員人事における地方公共団体出身者の長期固定化及び政府の是正措置に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-11-10",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222017.htm",
+   "date": "2026-10-29",
+   "kind": "question",
+   "questionId": "222-shugiin-17",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222017.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "東芝の会計処理に係る判決と課徴金納付命令の整合性等に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-11-10",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222016.htm",
+   "date": "2026-10-29",
+   "kind": "question",
+   "questionId": "222-shugiin-16",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222016.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "令和八年熊本地震における米軍による災害支援の要請手続等に関する質問主意書"
+  },
+  {
+   "answerDate": "2026-11-10",
+   "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222015.htm",
+   "date": "2026-10-29",
+   "kind": "question",
+   "questionId": "222-shugiin-15",
+   "session": 222,
+   "sourceUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/222015.htm",
+   "status": "答弁受理",
+   "submitterText": "山本 ジョージ君",
+   "title": "令和八年熊本地震における自衛隊の災害派遣の撤収手続等に関する質問主意書"
+  },
   {
    "answerDate": "2026-07-24",
    "answerUrl": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b221035.htm",

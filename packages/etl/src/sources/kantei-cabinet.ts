@@ -1,6 +1,7 @@
 import { parse } from "node-html-parser";
 import type { House } from "@seiji-kiroku/shared";
 import { fetchText } from "../fetch.ts";
+import { isPeriod, japaneseDate } from "./kantei-past-cabinets.ts";
 
 /**
  * 首相官邸の**現職**の閣僚等名簿（Issue #1140。調査の全文は #1135）。
@@ -90,6 +91,8 @@ export interface CabinetPost {
   effectiveDateText: string;
   /** その役職の出典 URL（一次資料）。役職 1 件ごとにこの行の URL が付く。 */
   sourceUrl: string;
+  /** 退任した人の行だけに在る。このときの `effectiveDate` は内閣の発足日ではなく `periodText` の始まりの日。 */
+  past?: { cabinetName: string; periodText: string };
 }
 
 /** 1 ページ分の名簿。 */
@@ -184,7 +187,12 @@ export function parseMeiboPage(html: string, sourceUrl: string, kind: CabinetPos
     const title = li.querySelector(".list-profile__title");
     if (title === null) throw new CabinetParseError(`${sourceUrl}: 役職名（.list-profile__title）が無い行があります`);
     // `<br>` で役職が並ぶ。innerHTML を割ってからタグを落とす（textContent では改行が消える）。
-    const roles = title.innerHTML.split(/<br\s*\/?>/i).map((s) => tidyRole(parse(s).text)).filter((s) => s !== "");
+    const lines = title.innerHTML.split(/<br\s*\/?>/i).map((s) => tidyRole(parse(s).text)).filter((s) => s !== "");
+    // 退任した人は同じ欄に在任期間が並ぶ（「文部科学大臣<br>令和８年９月１７日～令和８年１２月２８日」。2026-12-29 の実測で 2 人）。
+    const periodText = lines.find(isPeriod);
+    const since = periodText === undefined ? undefined : japaneseDate(periodText);
+    if (li.classList.contains("list-profile__item--retired") !== (since !== undefined)) throw new CabinetParseError(`${sourceUrl}: 退任の印と在任期間が揃っていない行があります（${lines.join(" / ")}）`);
+    const roles = lines.filter((s) => !isPeriod(s));
     if (roles.length === 0) throw new CabinetParseError(`${sourceUrl}: 役職名が空の行があります`);
 
     const nameEl = li.querySelector(".list-profile__name");
@@ -204,8 +212,9 @@ export function parseMeiboPage(html: string, sourceUrl: string, kind: CabinetPos
       kind, roles,
       ...(nameText === "" ? {} : { name: nameText }),
       kana, house,
-      effectiveDate: dateEl.date, effectiveDateText: dateEl.text,
+      effectiveDate: since ?? dateEl.date, effectiveDateText: dateEl.text,
       sourceUrl,
+      ...(periodText === undefined ? {} : { past: { cabinetName: heading.split(" ")[0], periodText } }),
     });
   }
   if (posts.length === 0) throw new CabinetParseError(`${sourceUrl}: 所属院のある行が 1 件もありません（名簿の構成が変わった可能性）`);
@@ -225,8 +234,8 @@ export function setFetchTextForTest(f: typeof fetchText | undefined): void { fet
 /**
  * 3 ページすべてを取得して結合する。
  *
- * **`noCache` は付けない**——名簿の URL に内閣の代が入っており（`/jp/105/meibo/`）、
- * 代が変われば URL も変わるので、同じ URL は同じ内閣の名簿を指す。
+ * 同じ URL の中身が辞任・交代で書き換わるので `noCache` で取る。日次の HTTP キャッシュは 9 月末の名簿を返し続け、
+ * 10 月 15 日に退任した農林水産大臣が 12 月 28 日まで現職のまま出ていた（#1643）。
  * 取得間隔は `fetchText` が `HTML_INTERVAL_MS`（= `POLITENESS_FLOOR_MS`）で待つ。
  */
 export async function fetchCabinetPosts(cabinet: number = CABINET): Promise<{ pages: MeiboPage[]; posts: CabinetPost[] }> {
@@ -234,7 +243,7 @@ export async function fetchCabinetPosts(cabinet: number = CABINET): Promise<{ pa
   const pages: MeiboPage[] = [];
   for (const { file, kind } of MEIBO_PAGES) {
     const url = meiboPageUrl(cabinet, file);
-    pages.push(parseMeiboPage(await get(url), url, kind));
+    pages.push(parseMeiboPage(await get(url, "utf-8", { noCache: true }), url, kind));
   }
   return { pages, posts: pages.flatMap((p) => p.posts) };
 }
