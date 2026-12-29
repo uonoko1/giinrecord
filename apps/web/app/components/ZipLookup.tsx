@@ -1,7 +1,5 @@
 /**
- * Home の郵便番号入力（Issue 112）: 7 桁の郵便番号から参院選挙区・衆院小選挙区の候補を出し、
- * /members?district= へ送る。データは build/client/data/districts/zip/{上3桁}.json（scripts/shard-districts.ts）を
- * 実行時に fetch するのでクライアント専用。プリレンダーされた HTML（JS 無し）では /members へのリンクだけを出す。
+ * Home の郵便番号入力（Issue 112）。郵便番号の分割ファイル（lib/districts.ts）を実行時に fetch するのでクライアント専用。
  * 解決は市区町村の粒度。候補が複数なら全部並べ、どれかを選ばない（推定しない）。
  */
 import { useEffect, useId, useState } from "react";
@@ -16,12 +14,10 @@ export const ZIP_FETCH_FAILED = "取得に失敗しました";
 export type ZipLookupFn = (zip: string) => Promise<ZipDistricts | null>;
 export type DistrictsMetaLoader = () => Promise<DistrictsMeta | null>;
 
-/**
- * 分割ファイルを fetch して 1 件引く。ファイルが無い（404）・200 でも JSON でない（SPA フォールバックの HTML など、Issue 120）・
- * その郵便番号が無い → null（「見つからない」）。5xx など他の失敗は例外（「取得に失敗しました」）。
- */
+/** null は「見つからない」、例外は「取得に失敗しました」（readJsonOrNull の分け方、Issue 120）。 */
 export async function fetchZipDistricts(zip: string): Promise<ZipDistricts | null> {
-  const shard = await readJsonOrNull<Record<string, ZipDistricts>>(await fetch(zipShardUrl(zip)), zipShardUrl(zip));
+  const url = zipShardUrl(zip);
+  const shard = await readJsonOrNull<Record<string, ZipDistricts>>(await fetch(url), url);
   return shard?.[zip] ?? null;
 }
 
@@ -29,11 +25,13 @@ export async function fetchDistrictsMeta(): Promise<DistrictsMeta | null> {
   return readJsonOrNull<DistrictsMeta>(await fetch(DISTRICTS_META_URL), DISTRICTS_META_URL);
 }
 
+type Found = { zip: string; districts: ZipDistricts; meta: DistrictsMeta | null };
+
 type State =
   | { status: "idle" }
   | { status: "loading"; zip: string }
   | { status: "message"; text: string }
-  | { status: "found"; zip: string; districts: ZipDistricts; meta: DistrictsMeta | null };
+  | ({ status: "found" } & Found);
 
 export function ZipLookup({ lookup = fetchZipDistricts, loadMeta = fetchDistrictsMeta }: { lookup?: ZipLookupFn; loadMeta?: DistrictsMetaLoader }) {
   const [mounted, setMounted] = useState(false);
@@ -43,7 +41,7 @@ export function ZipLookup({ lookup = fetchZipDistricts, loadMeta = fetchDistrict
 
   useEffect(() => setMounted(true), []);
 
-  // JS が無い（プリレンダーのまま）なら一覧への入口だけ
+  // プリレンダーされた HTML（JS 無し）では一覧への入口だけ
   if (!mounted) {
     return (
       <Link className="entry__link" to="/members">
@@ -63,8 +61,7 @@ export function ZipLookup({ lookup = fetchZipDistricts, loadMeta = fetchDistrict
     setState({ status: "loading", zip });
     try {
       const [districts, meta] = await Promise.all([lookup(zip), loadMeta().catch(() => null)]);
-      if (districts === null) setState({ status: "message", text: ZIP_NOT_FOUND });
-      else setState({ status: "found", zip, districts, meta });
+      setState(districts === null ? { status: "message", text: ZIP_NOT_FOUND } : { status: "found", zip, districts, meta });
     } catch {
       setState({ status: "message", text: ZIP_FETCH_FAILED });
     }
@@ -119,15 +116,23 @@ function DistrictLinks({ names }: { names: string[] }) {
   );
 }
 
-function ZipResult({ zip, districts, meta }: { zip: string; districts: ZipDistricts; meta: DistrictsMeta | null }) {
+function SourceLink({ source, label }: { source: DistrictsMeta["sources"][number] | undefined; label: string }) {
+  return source ? (
+    <a href={source.url} rel="noreferrer">
+      {label}
+    </a>
+  ) : (
+    label
+  );
+}
+
+function ZipResult({ zip, districts, meta }: Found) {
   const multiple = districts.sangiin.length > 1 || districts.shugiin.length > 1;
   const municipalities = districts.municipalities ?? [];
   const split = meta ? splitMunicipalitiesOf(districts, meta) : [];
-  const kenAll = meta?.sources.find((s) => s.name.includes("日本郵便"));
-  const soumu = meta?.sources.find((s) => s.name.includes("総務省"));
-  const title = `郵便番号 ${zip} の選挙区`;
+  const source = (name: string) => meta?.sources.find((s) => s.name.includes(name));
   return (
-    <section className="zip__result" aria-label={title}>
+    <section className="zip__result" aria-label={`郵便番号 ${zip} の選挙区`}>
       <h3 className="zip__title">
         〒{zip.slice(0, 3)}-{zip.slice(3)}
       </h3>
@@ -160,21 +165,9 @@ function ZipResult({ zip, districts, meta }: { zip: string; districts: ZipDistri
       )}
       <p className="note">
         出典：
-        {kenAll ? (
-          <a href={kenAll.url} rel="noreferrer">
-            日本郵便 郵便番号データ
-          </a>
-        ) : (
-          "日本郵便 郵便番号データ"
-        )}
+        <SourceLink source={source("日本郵便")} label="日本郵便 郵便番号データ" />
         {meta ? `（${formatDate(meta.asOf.kenAll)} 更新）` : ""}・
-        {soumu ? (
-          <a href={soumu.url} rel="noreferrer">
-            総務省 衆議院小選挙区の区割り
-          </a>
-        ) : (
-          "総務省 衆議院小選挙区の区割り"
-        )}
+        <SourceLink source={source("総務省")} label="総務省 衆議院小選挙区の区割り" />
         {meta ? `（${formatDate(meta.asOf.shugiinDistricts)} 施行）` : ""}
         。市区町村の単位で対応づけています。
       </p>
