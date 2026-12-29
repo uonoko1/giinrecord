@@ -52,6 +52,7 @@ export async function fetchShugiinMembers(session: number): Promise<{ members: M
     // **session を渡さない**（#294）。衆院名簿の URL には回次が無く、常に「現在」の名簿を返すので、
     // 回次で古さを判定できない。作り直しのキャッシュ（ETL_CACHE_CLOSED_SESSIONS）でも毎回取得する。
     const html = await get(url, "shift_jis", { noCache: true });
+    if (!/<\/html>\s*$/i.test(html)) throw new Error(`truncated page (no closing </html>): ${url}`);
     asOf ??= parseAsOf(html);
     members.push(...parseShugiinMemberList(html, url, session));
   }
@@ -102,6 +103,9 @@ export function parseShugiinMemberList(html: string, sourceUrl: string, session:
     };
     out.push({ id: memberIdFromName(name, kana), name, kana, house: "shugiin", terms: [term], sourceUrl });
   }
+  // 読み落とした行は「名簿から外れた人」と区別がつかない（#1045）
+  const links = html.match(/itdb_giinprof\.nsf\/html\/profile\//g)?.length ?? 0;
+  if (links !== out.length) throw new Error(`parsed ${out.length} members but found ${links} profile links in ${sourceUrl}: page layout may have changed`);
   if (out.length === 0) throw new Error(`no members parsed from ${sourceUrl} (session ${session}): page layout may have changed`);
   assertUniqueIds(out);
   return out;

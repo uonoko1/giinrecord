@@ -243,3 +243,14 @@ describe("data/cabinets/history.json（実物）", () => {
     assert.ok(suzuki.length > 0 && suzuki.every((e) => e.date > "1980"), "昭和33年の別人の役職が付いている");
   });
 });
+
+test("#1045 元職になってプロフィールへのリンクが消えても、在職中に確かめた役職は残る", () => {
+  const terms = [...page(100), current];
+  const before = matchPastCabinets(terms, ROSTER, PROFILES).resolved;
+  assert.ok(before.some((r) => r.memberId === ONIKI_SHU.id));
+  const left = ROSTER.map((m) => (m === ONIKI_SHU ? { ...m, current: false } : m));
+  const unlinked = new Map([...PROFILES].filter(([id]) => id !== ONIKI_SHU.id));
+  assert.deepEqual(matchPastCabinets(terms, left, unlinked, before).resolved, before);
+  assert.ok(matchPastCabinets(terms, left, unlinked).resolved.every((r) => r.memberId !== ONIKI_SHU.id), "確かめたことの無い結びつきは作らない");
+  assert.ok(matchPastCabinets(terms, ROSTER, unlinked, before).resolved.every((r) => r.memberId !== ONIKI_SHU.id), "現職は毎回プロフィールで確かめる");
+});

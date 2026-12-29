@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import type { Member, MemberId, MemberSummary } from "@seiji-kiroku/shared";
 import { fetchText, fetchTextOr404 } from "./fetch.ts";
 import { stableJson } from "./json.ts";
-import { CABINET_HISTORY_FILE, matchPastCabinets, type CabinetHistory, type RejectReason } from "./match-past-cabinets.ts";
+import { CABINET_HISTORY_FILE, matchPastCabinets, readCabinetHistory, type CabinetHistory, type RejectReason } from "./match-past-cabinets.ts";
 import { indexByName, normalizeName } from "./match-votes.ts";
 import { CABINET } from "./sources/kantei-cabinet.ts";
 import { fetchPastCabinets } from "./sources/kantei-past-cabinets.ts";
@@ -46,7 +46,7 @@ for (const url of ROSTER_PAGES.map(shugiinMemberListUrl)) {
   await load(shugiinProfileUrls(await fetchText(url, "shift_jis", { noCache: true }), url), "shift_jis", parseShugiinProfile);
 }
 
-const history: CabinetHistory = { fetchedAt: new Date().toISOString(), ...matchPastCabinets(terms, members, profiles) };
+const history: CabinetHistory = { fetchedAt: new Date().toISOString(), ...matchPastCabinets(terms, members, profiles, (await readCabinetHistory(DATA)).resolved) };
 await mkdir(`${DATA}cabinets`, { recursive: true });
 await writeFile(`${DATA}${CABINET_HISTORY_FILE}`, stableJson(history));
 
