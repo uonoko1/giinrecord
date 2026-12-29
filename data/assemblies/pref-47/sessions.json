@@ -1,0 +1,114 @@
+[
+ {
+  "date": "2026-12-21",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2026-11-4",
+  "label": "令和8年第4回（11月定例会）",
+  "rollcalls": 69,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1041820.html"
+ },
+ {
+  "date": "2026-10-21",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2026-10-3",
+  "label": "令和8年第3回（10月定例会）",
+  "rollcalls": 31,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1041602.html"
+ },
+ {
+  "date": "2026-07-13",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2026-06-2",
+  "label": "令和8年第2回（6月定例会）",
+  "rollcalls": 43,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1039367.html"
+ },
+ {
+  "date": "2026-03-27",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2026-02-1",
+  "label": "令和8年第1回（2月定例会）",
+  "rollcalls": 120,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1037684.html"
+ },
+ {
+  "date": "2025-12-22",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-11-7",
+  "label": "令和7年第7回（11月定例会）",
+  "rollcalls": 90,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1036710.html"
+ },
+ {
+  "date": "2025-10-24",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-10-6",
+  "label": "令和7年第6回（10月臨時会）",
+  "rollcalls": 2,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1036824.html"
+ },
+ {
+  "date": "2025-10-08",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-09-5",
+  "label": "令和7年第5回（9月定例会）",
+  "rollcalls": 45,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1035769.html"
+ },
+ {
+  "date": "2025-07-14",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-06-4",
+  "label": "令和7年第4回(6月定例会)",
+  "rollcalls": 49,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1034455.html"
+ },
+ {
+  "date": "2025-05-16",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-05-3",
+  "label": "令和7年第3回（5月臨時会）",
+  "rollcalls": 2,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1034771.html"
+ },
+ {
+  "date": "2025-05-09",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-05-2",
+  "label": "令和7年第2回（5月臨時会）",
+  "rollcalls": 4,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1034668.html"
+ },
+ {
+  "date": "2025-03-28",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2025-02-1",
+  "label": "令和7年第1回（2月定例会）",
+  "rollcalls": 113,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1032258/1032272.html"
+ },
+ {
+  "date": "2024-12-20",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2024-11-4",
+  "label": "令和6年第4回（11月定例会）",
+  "rollcalls": 75,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1029805/1031750.html"
+ },
+ {
+  "date": "2024-10-22",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2024-09-3",
+  "label": "令和6年第3回（9月定例会）",
+  "rollcalls": 30,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1029805/1030537.html"
+ },
+ {
+  "date": "2024-07-30",
+  "fetchedAt": "2026-12-29T08:33:40.648Z",
+  "id": "2024-06-2",
+  "label": "令和6年第2回（6月定例会）",
+  "rollcalls": 43,
+  "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1029805/1029807.html"
+ }
+]
