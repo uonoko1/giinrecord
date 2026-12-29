@@ -1,6 +1,6 @@
 import type { LocalMember, LocalRollCall, LocalUnmatchedName, LocalVote, VoteValue } from "@seiji-kiroku/shared";
 import { TOKUSHIMA_ASSEMBLY } from "./site.ts";
-import { legendKey, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
+import { legendOf, type VotePdf } from "./votes-pdf.ts";
 // 突合規則は地方 7 県で共通（#636。規則と根拠は name-match.ts）。徳島の PDF の氏名はフルネーム。
 import { localNameKey as nameKey, matchBySubsequence as matchName } from "../name-match.ts";
 
@@ -23,9 +23,7 @@ const MAPPED_BY_LEGEND: Record<string, VoteValue> = {
 };
 
 export function mapLegend(raw: string, legend: Record<string, string>, label: string): LocalVote {
-  if (raw === UNKNOWN_CELL) return { raw, legend: UNKNOWN_LEGEND };
-  // 寄せるのは凡例を引く鍵だけ。raw は原文のまま（〇 U+3007 と ○ U+25CB が同じ PDF に混ざる）
-  const meaning = legend[legendKey(raw)];
+  const meaning = legendOf(raw, legend);
   // label（どの議会・会期・議案か）が無いと、ETL が落ちたとき人間がどこを見ればよいか分からない（#679）
   if (!meaning) throw new Error(`${label}: cell "${raw}" is not in the legend (${Object.keys(legend).join("")})`);
   const mapped = MAPPED_BY_LEGEND[meaning];
