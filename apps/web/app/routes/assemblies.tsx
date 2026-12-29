@@ -99,34 +99,34 @@ export default function Assemblies({ data = bundled, membersByAssembly = bundled
 function DisclosureTable({ caption, rows, known }: { caption: string; rows: VoteDisclosureRow[]; known: ReadonlySet<string> }) {
   return (
     <div className="assemblies-table-wrap">
-      <table className="assemblies-table">
+      <table role="table" className="table-stack assemblies-table">
         <caption>個人別表決の公開状況 ・ {caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">議会</th>
-            <th scope="col">個人別表決</th>
-            <th scope="col">形式</th>
-            <th scope="col">出典</th>
-            <th scope="col">確認した会期・備考</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">議会</th>
+            <th role="columnheader" scope="col">個人別表決</th>
+            <th role="columnheader" scope="col">形式</th>
+            <th role="columnheader" scope="col">出典</th>
+            <th role="columnheader" scope="col">確認した会期・備考</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((r) => (
-            <tr key={r.assemblyId}>
-              <th scope="row">{known.has(r.assemblyId) ? <Link to={assemblyPath(r.assemblyId)}>{r.label}</Link> : r.label}</th>
-              <td>
+            <tr role="row" key={r.assemblyId}>
+              <th role="rowheader" scope="row">{known.has(r.assemblyId) ? <Link to={assemblyPath(r.assemblyId)}>{r.label}</Link> : r.label}</th>
+              <td role="cell">
                 <span className="assemblies-status" data-status={r.status}>
                   {r.status}
                 </span>
                 {r.statusNote && <span className="assemblies-status-note">（{r.statusNote}）</span>}
               </td>
-              <td>{r.format}</td>
-              <td>
+              <td role="cell">{r.format}</td>
+              <td role="cell">
                 <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">
                   確認したページ
                 </a>
               </td>
-              <td className="assemblies-note">{r.note}</td>
+              <td role="cell" className="assemblies-note">{r.note}</td>
             </tr>
           ))}
         </tbody>
