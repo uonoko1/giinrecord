@@ -251,7 +251,7 @@ test("#826 countMismatchesOf を直接叩ける", () => {
  * **変えたのは「その行の `counts` を読めるかどうか」だけである。**
  */
 test("#826 本番 data/: 母数 2,714 件のうち、記号の数と公表値が食い違う行は 0（測定の固定。#901 で 1,030 → 2,714。秋田で +397、宮城で +422、青森で +498、滋賀で +42）", async () => {
-  assert.equal(LOCAL_PREFS.length, 12, "12 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
+  assert.equal(LOCAL_PREFS.length, 13, "13 県ぶんを数えていること（母数が減ったらこの測定は無意味）");
   const total = { rows: 0, checked: 0, noCounts: 0, unreadableCells: 0 };
   const perPref: Record<string, number> = {};
   const mismatched: string[] = [];
@@ -272,8 +272,7 @@ test("#826 本番 data/: 母数 2,714 件のうち、記号の数と公表値が
   // （**増えた 397 件も、公表値と ○/× の数が 1 件残らず合っている**）。
   // **奈良を 2 → 4 会期にしても `checked` は 1 件も動かない**——**奈良の PDF に集計の欄が無く、
   // 125 → 180 がまるごと `noCounts` に行くため**（#865。**730 → 785**）。
-  // **沖縄（#774）は 716 / 716 本に `counts` があり、凡例の引けないセルも無い**（4,599 → 5,315、3,849 → 4,565。食い違いは 0 のまま）
-  assert.deepEqual(total, { rows: 5315, checked: 4565, noCounts: 564, unreadableCells: 186 }, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
+  assert.deepEqual(total, { rows: 5891, checked: 4693, noCounts: 1012, unreadableCells: 186 }, "測った範囲の母数（過去の採決が消えたか書き換わったら動く）");
   // **内訳の和が母数**（#757。黙って母数から外していない）
   assert.equal(total.checked + total.noCounts + total.unreadableCells, total.rows, "内訳の和 = 母数");
   // 564 件の内訳。高知の 221 件は PDF に欄があるのに出力へ載せていなかっただけなので、#1120 で `checked` に移った
@@ -284,9 +283,11 @@ test("#826 本番 data/: 母数 2,714 件のうち、記号の数と公表値が
   // **「空欄 = 反対 0」と読む実装を実際に書いて 154 本で測った**——
   // **`--sessions 29` の範囲では 1 行も嘘にならないが、154 本では 180 行が嘘になる**
   // （**反対 32 人を 0 人と公表することになる行が実在する**。`akita-votes-pdf.test.ts` の #901）。
-  assert.deepEqual(perPref, { "pref-05": 231, "pref-29": 180, "pref-36": 153 });
-  assert.equal(231 + 180 + 153, 564, "母数を式で残す");
-  assert.deepEqual(mismatched, [], "食い違った行");
+  assert.deepEqual(perPref, { "pref-05": 231, "pref-19": 448, "pref-29": 180, "pref-36": 153 });
+  assert.equal(231 + 448 + 180 + 153, 1012, "母数を式で残す");
+  // 山梨の議第22号は、原本の賛成者数の欄が 31、賛成の記号が 32（2026-12-29 に画像で確認）。
+  // 直前の議第21号も欄が 32、記号が 33 だが、反対者数の欄が空なので母数に入らない（`yamanashi-published-data.test.ts` が見る）
+  assert.deepEqual(mismatched, ["pref-19-2026-12-20261217-議第22号: 数えた 32/1 公表 31/1"], "食い違った行");
 });
 
 /**
@@ -299,7 +300,7 @@ test("#826 本番 data/: 母数 2,714 件のうち、記号の数と公表値が
 test("#826 公表した meta.json の countChecked / countMismatches は、公表した票から計算し直したものと一致する", async () => {
   const prefs = (await readdir(join(DATA, "assemblies"), { withFileTypes: true }))
     .filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
-  assert.equal(prefs.length, 12, "12 県ぶんを見ていること");
+  assert.equal(prefs.length, 13, "13 県ぶんを見ていること");
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
     for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));

@@ -1,5 +1,5 @@
 name: ETL local assemblies (monthly)
-# 地方議会（宮城県議会 pref-04 #157、徳島県議会 pref-36 #183、鳥取県議会 pref-31 #184、三重県議会 pref-24 #203、奈良県議会 pref-29 #202、島根県議会 pref-32 #221、高知県議会 pref-39 #220、滋賀県議会 pref-25 #741、青森県議会 pref-02 #750）の名簿と議員別表決の月次 ETL。議会は ASSEMBLIES に 1 行ずつ足す。議会は会期（定例会）単位で更新されるので月 1 回で足りる。
+# 地方議会（宮城県議会 pref-04 #157、徳島県議会 pref-36 #183、鳥取県議会 pref-31 #184、三重県議会 pref-24 #203、奈良県議会 pref-29 #202、島根県議会 pref-32 #221、高知県議会 pref-39 #220、滋賀県議会 pref-25 #741、青森県議会 pref-02 #750、秋田県議会 pref-05 #759、佐賀県議会 pref-41 #768、山梨県議会 pref-19 #782）の名簿と議員別表決の月次 ETL。議会は ASSEMBLIES に 1 行ずつ足す。議会は会期（定例会）単位で更新されるので月 1 回で足りる。
 # data PR の流れは districts.yml / 日次 etl.yml と同じ（docs/ops/etl.md）。ブランチ名と失敗 Issue のタイトルだけ別。
 on:
   schedule:
@@ -16,8 +16,9 @@ concurrency:
 env:
   DATA_BRANCH: data/local-assemblies
   # `pnpm etl:local <name>` の name と assemblyId（name=id の組。順に直列で走らせる）
-  ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 okinawa=pref-47"
+  ASSEMBLIES: "miyagi=pref-04 tokushima=pref-36 tottori=pref-31 mie=pref-24 nara=pref-29 shimane=pref-32 kochi=pref-39 shiga=pref-25 aomori=pref-02 akita=pref-05 saga=pref-41 yamanashi=pref-19 okinawa=pref-47"
   # 取り込みの上限（scripts/ci/etl-local-each.sh）。実測 2026-11-08 は 11 県で 491s、最長は 83s（佐賀）。
+  # 山梨は手元で 49s（2026-12-29。18 会期、HTML 21 本 ＋ PDF 21 本）。
   # その後 #1494 で、会期が既定より増えた県は 2 回読むようになったので、その分を見込む。
   # 沖縄は手元で 77s（取得を除く、2026-12-29）。
   ASSEMBLY_LIMIT_SEC: 480

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseRoster } from "../src/sources/local/okinawa/roster.ts";
-import { toLocalRollCalls, toLocalVote } from "../src/sources/local/okinawa/rollcalls.ts";
+import { petitionSubject, toLocalRollCalls, toLocalVote } from "../src/sources/local/okinawa/rollcalls.ts";
 import { fillUnknown, parseVotePdf, type VotePdf } from "../src/sources/local/okinawa/votes-pdf.ts";
 
 /** 沖縄の賛否 PDF（#774）。期待値は、PDF を画像にして目で読んだもの（2026-12-29） */
@@ -101,4 +101,9 @@ test("#774 名簿に居ない議員の票は、誰にも寄せずに「未照合
   assert.deepEqual(first.votes.filter((v) => v.memberId === "").map((v) => v.nameText).sort(), ["座波一", "照屋大河", "花城大輔"].sort());
   const names = new Map(members.map((m) => [m.id, m.name.replace(/\s/g, "")]));
   assert.deepEqual(first.votes.filter((v) => v.memberId !== "" && names.get(v.memberId) !== v.nameText), []);
+});
+
+test("#774 請願・陳情だけに、何への賛否かが PDF に無いことを付ける", () => {
+  assert.deepEqual(petitionSubject("請願・陳情"), { voteSubject: "請願・陳情への賛否か、委員会の報告への賛否かは PDF に記載なし" });
+  assert.deepEqual(petitionSubject("知事提出議案"), {});
 });

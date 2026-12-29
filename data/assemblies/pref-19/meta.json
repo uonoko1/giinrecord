@@ -1,0 +1,556 @@
+{
+ "assemblyId": "pref-19",
+ "countChecked": {
+  "checked": 128,
+  "noCounts": 448,
+  "rows": 576,
+  "unreadableCells": 0
+ },
+ "countMismatches": [
+  {
+   "counted": {
+    "no": 1,
+    "yes": 32
+   },
+   "published": {
+    "no": 1,
+    "yes": 31
+   },
+   "rollCallId": "pref-19-2026-12-20261217-議第22号"
+  }
+ ],
+ "counts": {
+  "cells": 20796,
+  "members": 35,
+  "rollcalls": 576,
+  "unknownCells": 0,
+  "unmatchedNames": 4
+ },
+ "fetchedAt": "2026-12-29T08:23:16.999Z",
+ "rosterAsOf": "2026-12-14",
+ "sessionRosterCoverage": [
+  {
+   "date": "2026-12-17",
+   "rollcalls": 58,
+   "rosterAbsent": 0,
+   "rosterSeen": 35,
+   "seatsChanged": 0,
+   "sessionId": "2026-12",
+   "unmatchedNames": 0,
+   "unmatchedVotes": 0,
+   "votes": 2030
+  },
+  {
+   "date": "2026-10-15",
+   "rollcalls": 22,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 1,
+   "sessionId": "2026-09",
+   "unmatchedNames": 1,
+   "unmatchedVotes": 22,
+   "votes": 748
+  },
+  {
+   "date": "2026-07-06",
+   "rollcalls": 22,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2026-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 66,
+   "votes": 792
+  },
+  {
+   "date": "2026-03-23",
+   "rollcalls": 77,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2026-02",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 231,
+   "votes": 2772
+  },
+  {
+   "date": "2026-02-03",
+   "rollcalls": 1,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2026-02-rinji",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 3,
+   "votes": 36
+  },
+  {
+   "date": "2025-12-19",
+   "rollcalls": 25,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2025-12",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 75,
+   "votes": 900
+  },
+  {
+   "date": "2025-10-09",
+   "rollcalls": 18,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2025-09",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 54,
+   "votes": 648
+  },
+  {
+   "date": "2025-06-27",
+   "rollcalls": 23,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2025-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 69,
+   "votes": 828
+  },
+  {
+   "date": "2025-03-21",
+   "rollcalls": 84,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2025-02",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 252,
+   "votes": 3024
+  },
+  {
+   "date": "2024-12-18",
+   "rollcalls": 28,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2024-12",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 84,
+   "votes": 1008
+  },
+  {
+   "date": "2024-10-11",
+   "rollcalls": 25,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2024-09",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 75,
+   "votes": 900
+  },
+  {
+   "date": "2024-07-10",
+   "rollcalls": 31,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2024-06",
+   "unmatchedNames": 3,
+   "unmatchedVotes": 93,
+   "votes": 1116
+  },
+  {
+   "date": "2024-03-21",
+   "rollcalls": 74,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2024-02",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 296,
+   "votes": 2738
+  },
+  {
+   "date": "2024-02-01",
+   "rollcalls": 1,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2024-02-rinji",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 4,
+   "votes": 37
+  },
+  {
+   "date": "2023-12-18",
+   "rollcalls": 27,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2023-12",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 108,
+   "votes": 999
+  },
+  {
+   "date": "2023-10-12",
+   "rollcalls": 27,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2023-09",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 108,
+   "votes": 999
+  },
+  {
+   "date": "2023-07-06",
+   "rollcalls": 26,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2023-06",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 104,
+   "votes": 962
+  },
+  {
+   "date": "2023-05-10",
+   "rollcalls": 7,
+   "rosterAbsent": 2,
+   "rosterSeen": 33,
+   "seatsChanged": 2,
+   "sessionId": "2023-05-rinji",
+   "unmatchedNames": 4,
+   "unmatchedVotes": 28,
+   "votes": 259
+  }
+ ],
+ "sessions": [
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf"
+   ],
+   "rollcalls": 58,
+   "sessionId": "2026-12",
+   "sessionLabel": "令和8年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0812.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/127399/sanpiichiran0809.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/127399/sanpiichiran0809.pdf"
+   ],
+   "rollcalls": 22,
+   "sessionId": "2026-09",
+   "sessionLabel": "令和8年9月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0809.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/126127/260706_sanpiitiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/126127/260706_sanpiitiran.pdf"
+   ],
+   "rollcalls": 22,
+   "sessionId": "2026-06",
+   "sessionLabel": "令和8年6月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0806.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/124451/sanpiichiran_0305_2.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/124451/sanpiichiran_0305_2.pdf",
+    "https://www.pref.yamanashi.jp/documents/124451/sanpiichiran_0323.pdf"
+   ],
+   "rollcalls": 77,
+   "sessionId": "2026-02",
+   "sessionLabel": "令和8年2月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r8/teireikainaiyou_0802.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/124423/0203_sanpiichiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/124423/0203_sanpiichiran.pdf"
+   ],
+   "rollcalls": 1,
+   "sessionId": "2026-02-rinji",
+   "sessionLabel": "令和8年2月臨時会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/teireikainaiyou_0802rinji.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/123624/sanpiitiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/123624/sanpiitiran.pdf"
+   ],
+   "rollcalls": 25,
+   "sessionId": "2025-12",
+   "sessionLabel": "令和7年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/12gikainaiyou.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/122612/sanpiichiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/122612/sanpiichiran.pdf"
+   ],
+   "rollcalls": 18,
+   "sessionId": "2025-09",
+   "sessionLabel": "令和7年9月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/gian_0709.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/121235/sanpiitiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/121235/sanpiitiran.pdf"
+   ],
+   "rollcalls": 23,
+   "sessionId": "2025-06",
+   "sessionLabel": "令和7年6月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/teireikainaiyou_0706.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/119329/r07_02sanpiitiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/119329/r07_02sanpiitiran.pdf",
+    "https://www.pref.yamanashi.jp/documents/119329/r7_02sanpiitiran2.pdf"
+   ],
+   "rollcalls": 84,
+   "sessionId": "2025-02",
+   "sessionLabel": "令和7年2月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r7/teireikainaiyou_0702.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/118477/r6_12sanpiitiran.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/118477/r6_12sanpiitiran.pdf"
+   ],
+   "rollcalls": 28,
+   "sessionId": "2024-12",
+   "sessionLabel": "令和6年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r6/teireikainaiyou_0612.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/117579/r06_09giansanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/117579/r06_09giansanpi.pdf"
+   ],
+   "rollcalls": 25,
+   "sessionId": "2024-09",
+   "sessionLabel": "令和6年9月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r6/teireikainaiyou_0609.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/116249/r6_06_giansanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/116249/r6_06_giansanpi.pdf"
+   ],
+   "rollcalls": 31,
+   "sessionId": "2024-06",
+   "sessionLabel": "令和6年6月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r6/teireikainaiyou_0606.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/112868/r060304sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/112868/r060304sanpi.pdf",
+    "https://www.pref.yamanashi.jp/documents/112868/20240321sannpikekka.pdf"
+   ],
+   "rollcalls": 74,
+   "sessionId": "2024-02",
+   "sessionLabel": "令和6年2月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/teireikainaiyour602.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/112550/r60201sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/112550/r60201sanpi.pdf"
+   ],
+   "rollcalls": 1,
+   "sessionId": "2024-02-rinji",
+   "sessionLabel": "令和6年2月臨時会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/202402rinjikaigian.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/111767/202312sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/111767/202312sanpi.pdf"
+   ],
+   "rollcalls": 27,
+   "sessionId": "2023-12",
+   "sessionLabel": "令和5年12月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/teireikainaiyou202312.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/110852/r509sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/110852/r509sanpi.pdf"
+   ],
+   "rollcalls": 27,
+   "sessionId": "2023-09",
+   "sessionLabel": "令和5年9月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/r509teireikainaiyou.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/109255/202306sanpi.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/109255/202306sanpi.pdf"
+   ],
+   "rollcalls": 26,
+   "sessionId": "2023-06",
+   "sessionLabel": "令和5年6月定例会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/teisyutugiai_20230620.html",
+   "unknownCells": 0
+  },
+  {
+   "pdfUrl": "https://www.pref.yamanashi.jp/documents/108909/sanpiichiranr050510.pdf",
+   "pdfUrls": [
+    "https://www.pref.yamanashi.jp/documents/108909/sanpiichiranr050510.pdf"
+   ],
+   "rollcalls": 7,
+   "sessionId": "2023-05-rinji",
+   "sessionLabel": "令和5年5月臨時会",
+   "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/r5/giketsukekka_202305.html",
+   "unknownCells": 0
+  }
+ ],
+ "sources": [
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 会派別名簿",
+   "url": "https://www.pref.yamanashi.jp/gikaisom/kaihabetu_meibo.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 選挙区別議員一覧",
+   "url": "https://www.pref.yamanashi.jp/gikaisom/senkyokubetu_meibo.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 定例会・臨時会の内容",
+   "url": "https://www.pref.yamanashi.jp/gikaisom/teireikainaiyo_index.html"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和8年12月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/128311/sanpiichiran_1217.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和8年9月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/127399/sanpiichiran0809.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和8年6月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/126127/260706_sanpiitiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和8年2月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/124451/sanpiichiran_0305_2.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和8年2月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/124451/sanpiichiran_0323.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和8年2月臨時会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/124423/0203_sanpiichiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和7年12月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/123624/sanpiitiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和7年9月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/122612/sanpiichiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和7年6月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/121235/sanpiitiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和7年2月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/119329/r07_02sanpiitiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和7年2月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/119329/r7_02sanpiitiran2.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和6年12月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/118477/r6_12sanpiitiran.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和6年9月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/117579/r06_09giansanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和6年6月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/116249/r6_06_giansanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和6年2月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/112868/r060304sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和6年2月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/112868/20240321sannpikekka.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和6年2月臨時会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/112550/r60201sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和5年12月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/111767/202312sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和5年9月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/110852/r509sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和5年6月定例会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/109255/202306sanpi.pdf"
+  },
+  {
+   "fetchedAt": "2026-12-29T08:23:16.999Z",
+   "name": "山梨県議会 令和5年5月臨時会 議案に対する賛否一覧",
+   "url": "https://www.pref.yamanashi.jp/documents/108909/sanpiichiranr050510.pdf"
+  }
+ ]
+}

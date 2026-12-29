@@ -358,7 +358,7 @@ test("#999 #1008 射程: 県ごとのファイルの比較関数が allowlist �
   }
   // **県のディレクトリを全部読んだこと**（**ファイル数の固定値ではなく、県の名前そのもので押さえる**。
   // **県を足したらここが落ちる＝新しい県を検査に載せ忘れない**）
-  assert.deepEqual(prefs.sort(), ["akita", "aomori", "kochi", "mie", "miyagi", "nara", "okinawa", "saga", "shiga", "shimane", "tokushima", "tottori"],
+  assert.deepEqual(prefs.sort(), ["akita", "aomori", "kochi", "mie", "miyagi", "nara", "okinawa", "saga", "shiga", "shimane", "tokushima", "tottori", "yamanashi"],
     `県のディレクトリ: ${prefs.join(" ")}`);
   // **下限**（#1008）。**「1 ファイルも読んでいない」「1 つも比較関数を見ていない」を 0 件と区別する**
   assert.ok(scanned > 60, `読んだファイル ${scanned}（実測 68。下限 60 で押さえる）`);

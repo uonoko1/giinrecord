@@ -12,7 +12,7 @@ import { legendOf, type VotePdf, type VotePdfRow, type VotePdfSection } from "./
  * - 氏名は PDF も名簿もフルネームで、字が落ちた列は無い（57 本 50 人）。完全一致だけで引き、一致しなければ「未照合」に残す。
  * - 議長は `議` と書かれ、過半数議決では表決権が無い（PDF の注記）。表決者数にも入らない。
  *   特別多数議決では議長も表決する。そのとき欄に `○` `×` があれば、ほかの議員と同じに読む。
- * - 請願・陳情の賛否が何に対するものか（請願そのものか、委員長報告か）は PDF に書かれていないので、`voteSubject` は付けない。
+ * - 請願・陳情の賛否が何に対するものか（請願そのものか、委員会の報告か）は PDF に書かれていない。書かれていないことを `voteSubject` に出す（山梨と同じ書き方）。
  */
 const MAPPED: Readonly<Record<string, VoteValue>> = {
   "賛成": "賛成",
@@ -29,6 +29,10 @@ export function toLocalVote(raw: string, pdfLegend: VotePdf["legend"]): LocalVot
   const mapped = MAPPED[legend];
   return mapped ? { raw, legend, mapped } : { raw, legend };
 }
+
+/** 請願・陳情の行だけに付ける */
+export const petitionSubject = (kind: string): { voteSubject?: string } =>
+  /請願|陳情/.test(kind) ? { voteSubject: `${kind}への賛否か、委員会の報告への賛否かは PDF に記載なし` } : {};
 
 export interface PdfSource {
   link: VoteLink;
@@ -60,6 +64,7 @@ function toRollCall(source: PdfSource, section: VotePdfSection, row: VotePdfRow,
     number: row.number,
     title: row.title,
     result: row.result,
+    ...petitionSubject(source.link.kind),
     ...countsOf(row.counts),
     votes: row.cells.map((raw, i) => {
       const { nameText, group } = section.members[i];

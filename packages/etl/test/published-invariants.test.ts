@@ -30,6 +30,8 @@ const groupBy = <T>(xs: readonly T[], key: (x: T) => string): Map<string, T[]> =
   return out;
 };
 
+/** 原本の賛成者数の欄と記号の数が合わない採決。PDF の画像を見て確かめたものだけを名指しする */
+const KNOWN_MISMATCH = new Set(["pref-19-2026-12-20261217-議第22号"]);
 test("全会期: meta.json の件数は実ファイルを数え直した値と一致する", () => {
   for (const pref of LOCAL_PREFS) {
     const rcs = publishedRollCalls(pref);
@@ -41,7 +43,7 @@ test("全会期: meta.json の件数は実ファイルを数え直した値と�
       unknownCells: cells.filter((v) => v.value.raw === "不明").length, unmatchedNames: publishedUnmatched(pref).length,
     }, `${pref}/meta.json の counts`);
     assert.deepEqual(meta.countChecked, checked, `${pref}/meta.json の countChecked`);
-    assert.deepEqual(mismatches, [], `${pref}: 記号の数と公表値が食い違う採決`);
+    assert.deepEqual(mismatches.map((m) => m.rollCallId).filter((id) => !KNOWN_MISMATCH.has(id)), [], `${pref}: 記号の数と公表値が食い違う採決`);
     const perSession = [...groupBy(rcs, (r) => r.sessionId)].map(([id, rs]) => [id, rs.length]).sort();
     assert.deepEqual(meta.sessions.map((s) => [s.sessionId, s.rollcalls]).sort(), perSession, `${pref}/meta.json の sessions`);
     const sessions = JSON.parse(readFileSync(join(DATA, "assemblies", pref, "sessions.json"), "utf-8")) as AssemblySession[];
@@ -195,7 +197,7 @@ test("全会期: 字の並びだけが違う会派名が無い", () => {
 
 const ORIGIN: Record<LocalPref, string> = {
   "pref-02": "https://www.pref.aomori.lg.jp", "pref-04": "https://www.pref.miyagi.jp", "pref-05": "https://pref.akita.gsl-service.net",
-  "pref-24": "https://www.pref.mie.lg.jp", "pref-25": "https://www.shigaken-gikai.jp", "pref-29": "https://www.pref.nara.lg.jp",
+  "pref-19": "https://www.pref.yamanashi.jp", "pref-24": "https://www.pref.mie.lg.jp", "pref-25": "https://www.shigaken-gikai.jp", "pref-29": "https://www.pref.nara.lg.jp",
   "pref-31": "https://www.pref.tottori.lg.jp", "pref-32": "https://www.pref.shimane.lg.jp", "pref-36": "https://www.pref.tokushima.lg.jp",
   "pref-39": "https://gikai.pref.kochi.lg.jp", "pref-41": "https://www.pref.saga.lg.jp",
   "pref-47": "https://www.pref.okinawa.lg.jp",

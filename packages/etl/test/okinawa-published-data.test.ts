@@ -33,11 +33,14 @@ test("#774 公開 pref-47: 名簿に居ない 4 人は、誰にも寄せずに�
   assert.deepEqual(measuredUnmatched(PREF).map((u) => [u.nameText, u.rollCallIds.length]), [["座波一", 463], ["照屋大河", 148], ["花城大輔", 148], ["高屋優", 100]]);
 });
 
-test("#774 公開 pref-47: 出どころの書き方を混ぜない（請願・陳情に委員長報告の欄は無い）", () => {
-  const petitions = measuredRollCalls(PREF).filter((r) => /陳情|請願/.test(r.kind));
+test("#774 公開 pref-47: 請願・陳情だけに、何への賛否かが PDF に無いことを出す", () => {
+  const rcs = measuredRollCalls(PREF);
+  const petitions = rcs.filter((r) => /陳情|請願/.test(r.kind));
   assert.equal(petitions.length, 151);
   assert.deepEqual(count(petitions, (r) => r.result), { "採択": 150, "一部採択": 1 });
-  assert.deepEqual(petitions.filter((r) => r.voteSubject !== undefined || r.committeeReport !== undefined), []);
+  assert.deepEqual(petitions.filter((r) => r.voteSubject !== `${r.kind}への賛否か、委員会の報告への賛否かは PDF に記載なし`), []);
+  assert.deepEqual(rcs.filter((r) => r.voteSubject !== undefined).length, petitions.length, "ほかの議案には付けない");
+  assert.deepEqual(rcs.filter((r) => r.committeeReport !== undefined), []);
 });
 
 test("#774 公開 pref-47: 議員の画像・電話番号・郵便番号を持たない", () => {
