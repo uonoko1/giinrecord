@@ -211,11 +211,11 @@ function resolvePost(post: CabinetPost, idx: HouseIndexes, at: RecordAt): Resolu
 
 /**
  * 議員でなくなった人は最新の回次の在職を確かめられない。同じ名簿の同じ役職が前回出力でその人に付いていれば、
- * 在職中に確かめた結びつきなので残す（#1045）。
+ * 在職中に確かめた結びつきなので残す（#1045）。1 行は 1 人なので、役職が増減しても 1 つ同じなら同じ人の行である。
  */
 function resolveFormer(post: CabinetPost, idx: HouseIndexes, linked: ReadonlySet<string>): { member: Member; by: MatchedCabinetRole["resolvedBy"] } | undefined {
   const held = (hits: readonly Member[] = []): Member[] => hits.filter((m) =>
-    m.current === false && post.roles.every((role) => linked.has(linkKey(m.id, post.sourceUrl, post.effectiveDate, role))));
+    m.current === false && post.roles.some((role) => linked.has(linkKey(m.id, post.sourceUrl, post.effectiveDate, role))));
   const byName = post.name === undefined ? [] : held(idx.name.get(normalizeName(post.name)));
   if (byName.length === 1) return { member: byName[0], by: "name" };
   const byKana = held(idx.kana.get(normalizeName(post.kana)));

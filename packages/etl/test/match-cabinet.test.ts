@@ -426,6 +426,8 @@ test("#1045 議員でなくなった人の役職は、前回出力でその人�
   assert.deepEqual(links(matchCabinetPosts(posts, former, { ...next, previous }).entries), links(matched.entries.filter((e) => e.house === "shugiin")));
 
   assert.equal(matchCabinetPosts(posts, former, next).entries.length, 0, "確かめたことの無い結びつきは作らない");
+  const added = posts.map((p) => ({ ...p, roles: [...p.roles, "増えた役職"] }));
+  assert.equal(matchCabinetPosts(added, former, { ...next, previous }).unresolved.length, 0, "役職が増えても同じ人の行");
   const moved = posts.map((p) => ({ ...p, roles: ["別の役職"] }));
   assert.equal(matchCabinetPosts(moved, former, { ...next, previous }).entries.length, 0, "別の役職は残さない");
   assert.equal(matchCabinetPosts(posts, shugiin, { ...next, previous }).entries.length, 0, "元職でない人には使わない");
