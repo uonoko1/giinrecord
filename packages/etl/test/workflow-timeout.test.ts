@@ -365,8 +365,14 @@ test("#556 uses: の job に timeout-minutes を書かない（GitHub が受け�
  * #501: 個々は速いままでも wall time は 4.4 倍に伸びた）。
  *
  *   job                              n   min   med   p90   max   → 設定
- *   ci.yml:check                    26   414   629   652   658s  → 30 分（max の 2.7 倍。**2026-09-27
- *                                                                    再測。ref 0f734507 以降**。#1056）
+ *   ci.yml:check                     —     —     —     —     —    → 5 分（まとめ役。jq 1 回。数秒）
+ *   （ここから 6 行は旧 `check` を分けた job。2026-12-29 測定、#1676 の枝の success のみ、p90 は n が小さいので省く）
+ *   ci.yml:shell-tests               9   127   143     —   164s  → 15 分
+ *   ci.yml:lint                     10    38    50     —    60s  → 15 分
+ *   ci.yml:test-etl-1                3   138   155     —   159s  → 15 分
+ *   ci.yml:test-etl-2                4   138   151     —   166s  → 15 分
+ *   ci.yml:test-web                 12    76    96     —   118s  → 20 分（Playwright の取得が 1 回 600s まで待つ）
+ *   ci.yml:site-build               11   102   132     —   164s  → 15 分
  *   ci.yml:docker-web               53    82    99   110   114s  → 20 分（max の 10.5 倍。2026-09-27 再測）
  *   ci.yml:stale-base               17     6     8    10    10s  → 10 分
  *   ci.yml:stale-base-net-deletions  0     —     —     —     —    → 10 分（**#1162 で割った。
