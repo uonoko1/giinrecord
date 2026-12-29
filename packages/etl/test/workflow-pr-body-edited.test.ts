@@ -240,6 +240,7 @@ function jobsReadingBody(): { file: string; job: Job }[] {
 function evalJobCondition(cond: string | undefined, action: string, file: string, job: string): boolean {
   if (cond === undefined) return true;
   const c = cond.replace(/^\$\{\{\s*/, "").replace(/\s*\}\}$/, "").trim();
+  if (c === "always()") return true;
   const and = c.split("&&");
   if (and.length > 1) return and.every((p) => evalJobCondition(p.trim(), action, file, job));
   if (/^github\.event_name\s*==\s*'pull_request'$/.test(c)) return true;
