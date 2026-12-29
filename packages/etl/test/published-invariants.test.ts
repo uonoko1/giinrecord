@@ -204,6 +204,7 @@ const ORIGIN: Record<LocalPref, string> = {
   "pref-31": "https://www.pref.tottori.lg.jp", "pref-32": "https://www.pref.shimane.lg.jp", "pref-36": "https://www.pref.tokushima.lg.jp",
   "pref-39": "https://gikai.pref.kochi.lg.jp", "pref-41": "https://www.pref.saga.lg.jp",
   "pref-43": "https://www.pref.kumamoto.jp",
+  "pref-10": "https://www.pref.gunma.jp",
   "pref-44": "https://www.pref.oita.jp",
   "pref-47": "https://www.pref.okinawa.lg.jp",
 };

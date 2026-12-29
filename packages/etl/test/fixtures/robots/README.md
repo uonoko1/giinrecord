@@ -24,5 +24,6 @@
 | `kochi.txt` | 高知 | `gikai.pref.kochi.lg.jp` | 「`Disallow: /search.html` `/reiki/` `/*.html.r` のみ」 |
 | `saga.txt` | 佐賀 | `www.pref.saga.lg.jp` | 「`*/Calendar.aspx` `*/Daily.aspx` `*/Weekly.aspx` `*/Yearly.aspx`（大小両方）のみ」＝8 行（219 B、md5 `844393c4…`） |
 | `yamanashi.txt` | 山梨 | `www.pref.yamanashi.jp` | SEO クローラ 11 種を名指しで `Disallow: /`。`User-agent: *` は無い（415 B、md5 `8b9997f0…`。原本そのまま、2026-12-29） |
+| `gunma.txt` | 群馬 | `www.pref.gunma.jp` | `*` に `Disallow: /koujisoutatsu/` `/site/koujisoutatsu/`、`ndl-japan` に空の `Disallow`（105 B、md5 `121e15e4…`。原本そのまま、2026-12-29） |
 
 **ホスト名はいずれも既にリポジトリの `src/sources/local/*/site.ts` に在る公開ホストである。**

@@ -94,4 +94,14 @@ describe("PoliteFetcher: 一時的な失敗を再試行する（#1343）", () =>
     // setTimeout は 1ms 早く起きることがある
     assert.ok(gap >= POLITENESS_FLOOR_MS - 5, `間隔 ${gap}ms`);
   });
+
+  test("間隔は議会ごとに延ばせるが、下限より短くはならない（群馬。#769）", async () => {
+    const gapOf = async (intervalMs: number) => {
+      const calls = play({ [ROBOTS]: [new Response("", { status: 404 })], [PAGE]: [ok("a")] });
+      await new PoliteFetcher(HOST, intervalMs).text(PAGE);
+      return calls[1]!.at - calls[0]!.at;
+    };
+    assert.ok(await gapOf(1_500) >= 1_500 - 5);
+    assert.ok(await gapOf(0) >= POLITENESS_FLOOR_MS - 5);
+  });
 });
