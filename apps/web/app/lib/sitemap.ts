@@ -16,14 +16,29 @@ function unescapeXml(s: string): string {
 export interface SitemapOptions {
   /** normalized origin ("" → relative) */
   origin: string;
-  /** ISO datetime (meta.fetchedAt); null → no <lastmod> */
-  lastmod: string | null;
+  /** ISO datetime per path; null → no <lastmod> */
+  lastmod: (path: string) => string | null;
+}
+
+/** Hand-written pages: no record on them changes when data is fetched. */
+const UNDATED_PATHS: ReadonlySet<string> = new Set(["/about", "/terms", "/privacy"]);
+
+/**
+ * When the records on a page were fetched. The Diet is refetched daily and each local assembly on its own
+ * schedule, so one shared date would claim daily changes on about 11,000 local pages that did not change.
+ */
+export function pageLastmod(dietFetchedAt: string | null, localFetchedAt: ReadonlyMap<string, string>): (path: string) => string | null {
+  return (path) => {
+    if (UNDATED_PATHS.has(path)) return null;
+    const prefecture = path.match(/^\/(?:assemblies\/pref-|members\/p_)(\d{2})/)?.[1];
+    return prefecture ? (localFetchedAt.get(`pref-${prefecture}`) ?? null) : dietFetchedAt;
+  };
 }
 
 export function buildSitemap(paths: string[], { origin, lastmod }: SitemapOptions): string {
-  const day = lastmod ? lastmod.slice(0, 10) : null;
   const urls = paths.map((p) => {
-    const loc = `<loc>${escapeXml(canonicalUrl(origin, p))}</loc>`;
+    const day = lastmod(p)?.slice(0, 10);
+    const loc = `<loc>${escapeXml(encodeURI(canonicalUrl(origin, p)))}</loc>`;
     return `  <url>${loc}${day ? `<lastmod>${day}</lastmod>` : ""}</url>`;
   });
   return [
