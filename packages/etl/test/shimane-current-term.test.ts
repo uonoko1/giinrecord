@@ -9,8 +9,8 @@ import { MEASURED, publishedMeta, publishedRollCalls, publishedUnmatched } from 
 import { before, on, speakers, vices } from "./shimane-speakers.ts";
 
 /**
- * 島根は、いまの任期（2023-04 の一般選挙の後）に議員別の表決を公表した 16 会期のうち、読める 12 会期を出す（#1273）。
- * 読めない 4 会期は `unreadableSources` に残す。
+ * 島根は、いまの任期（2023-04 の一般選挙の後）に議員別の表決を公表した 16 会期をすべて出す（#1273）。
+ * 読めない会期が出たら `unreadableSources` に残す。
  */
 const fixture = (name: string): Buffer => readFileSync(new URL(`./fixtures/shimane/${name}`, import.meta.url));
 const isChair = (raw: string): boolean => /^議[長⾧]$/.test(raw);
@@ -69,7 +69,8 @@ function fetcher(broken?: string): Fetcher {
   };
   for (const d of DISTRICT_PAGES) html[`${origin}${d.path}`] = fixture(`meibo-${d.slug}.html`).toString("utf8");
   const pdf: Record<string, string> = {
-    [`${archive}r0705/vote.pdf`]: "r0705rinji_giinbetu_kekka.pdf",
+    // 日付を確かめていない会期に、委員長報告の採決がある形
+    [`${archive}r0705/vote.pdf`]: "r0511_giinbetu_kekka.pdf",
     [`${archive}r0609/vote.pdf`]: "r0609_giinbetu_kekka.pdf",
     [`${archive}r0609/results.pdf`]: "r0609_giketu_kekka.pdf",
   };
@@ -86,7 +87,7 @@ test("#1273 runShimane: 読めない会期は URL・会期・理由を残して�
   const run = await runShimane({ sessions: 1, fetchedAt: "2026-12-29T00:00:00.000Z", fetcher: fetcher() });
   assert.deepEqual(run.sessions.map((s) => [s.sessionLabel, s.rollcalls]), [["令和6年9月定例会", 35]]);
   assert.deepEqual(run.unreadableSources, [
-    { url: `${archive}r0705/vote.pdf`, sessionLabel: "令和7年5月臨時会", reason: "page 1: two vote marks in one cell (col 0)" },
+    { url: `${archive}r0705/vote.pdf`, sessionLabel: "令和7年5月臨時会", reason: "page 4 所管事務の調査に関する常任委員長報告: 委員長報告の採決の日が分からない（会期ページの資料で確かめて CHAIR_REPORT_DATES に足す）" },
   ]);
 });
 
@@ -99,18 +100,20 @@ test("#1273 runShimane: PDF の取得に失敗したら、読めない会期と�
 
 const added = publishedRollCalls("pref-32").filter((r) => r.date < MEASURED["pref-32"].from);
 
-test("#1273 本番 pref-32: 足した 5 会期は 252 採決・9,072 票。最古は令和5年6月定例会で、選挙の前に届いていない", () => {
-  const perSession = Object.fromEntries(["2023-06", "2024-02", "2024-06", "2024-09", "2024-11"].map((id) => [id, added.filter((r) => r.sessionId === id).length]));
-  assert.deepEqual(perSession, { "2023-06": 27, "2024-02": 93, "2024-06": 36, "2024-09": 35, "2024-11": 61 });
-  assert.deepEqual([added.length, added.flatMap((r) => r.votes).length], [252, 9_072]);
+test("#1273 本番 pref-32: 足した 9 会期は 420 採決・15,116 票。最古は令和5年6月定例会で、選挙の前に届いていない", () => {
+  const perSession = Object.fromEntries(["2023-06", "2023-09", "2023-11", "2024-02", "2024-06", "2024-09", "2024-11", "2025-02", "2025-05-rinji"].map((id) => [id, added.filter((r) => r.sessionId === id).length]));
+  assert.deepEqual(perSession, {
+    "2023-06": 27, "2023-09": 30, "2023-11": 45, "2024-02": 93, "2024-06": 36, "2024-09": 35, "2024-11": 61, "2025-02": 89, "2025-05-rinji": 4,
+  });
+  assert.deepEqual([added.length, added.flatMap((r) => r.votes).length], [420, 15_116]);
   // いまの名簿の 35 人は全員、どの会期の表決にも出てくる。選挙をまたげば出てこない人が出る
   for (const c of publishedMeta("pref-32").sessionRosterCoverage.filter((c) => c.sessionId in perSession)) {
-    assert.deepEqual([c.rosterSeen, c.rosterAbsent, c.unmatchedNames], [35, 0, 1], c.sessionId);
+    assert.deepEqual([c.rosterSeen, c.rosterAbsent, c.unmatchedNames], [35, 0, c.sessionId === "2025-05-rinji" ? 0 : 1], c.sessionId);
   }
   assert.ok(added.every((r) => r.date > "2023-05-17"), "名簿の掲載日より後");
 });
 
-test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴代議長と一致する（空欄の 2 件を除く 250 件）", () => {
+test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴代議長と一致する（空欄の 3 件を除く 417 件）", () => {
   // 就任日は会期の初日。辞職の 4 行は、前の副議長と新しい議長が議長席に着く
   const expected = (r: LocalRollCall): string =>
     /^議長辞職/.test(r.title) ? before(vices, "2024-06-10") : on(speakers, r.date);
@@ -118,13 +121,13 @@ test("#1273 本番 pref-32: 足した採決の議長は、県が公表する歴�
     const seated = r.votes.filter((v) => isChair(v.value.raw)).map((v) => v.nameText);
     return seated.length === 1 && seated[0] === expected(r) ? [] : [`${r.number} ${seated.join()} / ${expected(r)}`];
   });
-  assert.deepEqual(wrong.sort(), ["議員提出第12号  / 中島謙二", "議員提出第13号  / 中島謙二"]);
+  assert.deepEqual(wrong.sort(), ["第105号  / 園山繁", "議員提出第12号  / 中島謙二", "議員提出第13号  / 中島謙二"]);
 });
 
 test("#1273 本番 pref-32: いまの名簿に居ない出川桃子の票は、誰にも寄せずに氏名のまま残す", () => {
   const votes = added.flatMap((r) => r.votes).filter((v) => v.memberId === "");
   assert.deepEqual([...new Set(votes.map((v) => v.nameText))], ["出川桃子"]);
-  assert.equal(votes.length, 252);
+  assert.equal(votes.length, 416);
   assert.deepEqual(publishedUnmatched("pref-32").map((u) => u.nameText), ["出川桃子"]);
 });
 

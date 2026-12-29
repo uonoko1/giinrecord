@@ -51,8 +51,8 @@ test("#901 2025-11 は読める（直す前は 付託委員会 が中央揃え�
 
 /* ==================== 2. 既定の値 ==================== */
 
-test("#1273 島根の --sessions の既定は、任期の内側で読める 12 会期", () => {
-  assert.equal(defaultSessionsFor("shimane"), 12);
+test("#1273 島根の --sessions の既定は、議員別の表決を公表した 16 会期すべて", () => {
+  assert.equal(defaultSessionsFor("shimane"), 16);
 });
 
 /* ==================== 3. 繋がった票の記号 ==================== */
@@ -110,17 +110,4 @@ test("#901 既定 5 会期の 231 行で、公表の賛成/反対と ○● の�
   assert.equal(rows, 231, "母数（既定 5 会期の行数）");
   assert.deepEqual(disagree, [], "食い違った行を全部並べる");
   assert.equal(agree, 231);
-});
-
-/* ==================== 4. 読めない会期 ==================== */
-
-/**
- * **2025-05 臨時会は読めない**（#874 の分類 E）。記号の行が 4 つあるのに議案番号は `第80号` の 1 つしか無く、
- * 4 行ぶんの記号が 1 行に集まる。取得部はこの例外を `unreadableSources` に残して先へ進む（`shimane-current-term.test.ts`）。
- */
-test("#901 2025-05 臨時会は、黙って一部だけ読まずに例外になる", async () => {
-  await assert.rejects(
-    () => parseVotePdf(fixture("r0705rinji_giinbetu_kekka.pdf")),
-    /two vote marks in one cell/,
-  );
 });
