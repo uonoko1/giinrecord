@@ -1,4 +1,4 @@
-import type { House, Member, MemberId, PastCabinetRole } from "@seiji-kiroku/shared";
+import type { House, Member, MemberDetail, MemberId, PastCabinetRole } from "@seiji-kiroku/shared";
 import { indexByName, normalizeName, resolveMember, tenureVerified, type NameIndex, type RecordAt } from "./match-votes.ts";
 import type { CabinetPost, CabinetPostKind } from "./sources/kantei-cabinet.ts";
 
@@ -96,8 +96,9 @@ export function indexByKana(members: readonly Member[]): KanaIndex {
 export function matchCabinetPosts(
   posts: readonly CabinetPost[],
   members: readonly Member[],
-  at: { session: number; cabinet: number },
+  at: { session: number; cabinet: number; previous?: readonly MemberDetail[] },
 ): { entries: MatchedCabinetRole[]; unresolved: UnresolvedCabinetPost[]; tally: CabinetMatchTally } {
+  const linked = new Set((at.previous ?? []).flatMap((m) => m.timeline.flatMap((e) => (e.kind === "cabinetRole" ? [linkKey(m.id, e.sourceUrl, e.date, e.role)] : []))));
   const indexes = new Map<House, HouseIndexes>();
   const indexesFor = (house: House): HouseIndexes => {
     let idx = indexes.get(house);
@@ -115,7 +116,9 @@ export function matchCabinetPosts(
 
   for (const post of posts) {
     tally.total++;
-    const resolution = resolvePost(post, indexesFor(post.house), { session: at.session, date: post.effectiveDate });
+    const idx = indexesFor(post.house);
+    const inOffice = resolvePost(post, idx, { session: at.session, date: post.effectiveDate });
+    const resolution = "reason" in inOffice ? resolveFormer(post, idx, linked) ?? inOffice : inOffice;
     if ("reason" in resolution) {
       tally.unresolved++;
       unresolved.push({
@@ -205,6 +208,21 @@ function resolvePost(post: CabinetPost, idx: HouseIndexes, at: RecordAt): Resolu
   if (kanaHits.length > 1) return { reason: "kana-ambiguous", candidates: kanaHits.map((m) => m.id) };
   return { reason: "no-candidate" };
 }
+
+/**
+ * 議員でなくなった人は最新の回次の在職を確かめられない。同じ名簿の同じ役職が前回出力でその人に付いていれば、
+ * 在職中に確かめた結びつきなので残す（#1045）。1 行は 1 人なので、役職が増減しても 1 つ同じなら同じ人の行である。
+ */
+function resolveFormer(post: CabinetPost, idx: HouseIndexes, linked: ReadonlySet<string>): { member: Member; by: MatchedCabinetRole["resolvedBy"] } | undefined {
+  const held = (hits: readonly Member[] = []): Member[] => hits.filter((m) =>
+    m.current === false && post.roles.some((role) => linked.has(linkKey(m.id, post.sourceUrl, post.effectiveDate, role))));
+  const byName = post.name === undefined ? [] : held(idx.name.get(normalizeName(post.name)));
+  if (byName.length === 1) return { member: byName[0], by: "name" };
+  const byKana = held(idx.kana.get(normalizeName(post.kana)));
+  return byKana.length === 1 ? { member: byKana[0], by: "kana" } : undefined;
+}
+
+const linkKey = (id: MemberId, sourceUrl: string, date: string, role: string): string => JSON.stringify([id, sourceUrl, date, role]);
 
 /** コードポイント順。`localeCompare` は実行環境のロケールで日本語の並びが変わるので使わない（`match-committee.ts` と同じ）。 */
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);

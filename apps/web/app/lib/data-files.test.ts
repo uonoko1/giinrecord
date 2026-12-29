@@ -228,6 +228,8 @@ describe("readShugiinBillNameStats（#251）", () => {
       JSON.stringify([
         { id: "h_1", name: "中島 克仁", kana: "なかじま かつひと", house: "shugiin", group: "立憲", district: "山梨1", counts: { rollcalls: 0, bills: 1, speeches: 0 } },
         { id: "h_2", name: "阿部 知子", kana: "あべ ともこ", house: "shugiin", group: "立憲", district: "神奈川12", counts: { rollcalls: 0, bills: 1, speeches: 0 } },
+        // 元職は現在の名簿に居ない（#1045）
+        { id: "h_3", name: "退任 太郎", kana: "たいにん たろう", house: "shugiin", group: "立憲", district: "東京1", current: false, counts: { rollcalls: 0, bills: 1, speeches: 0 } },
         // 参院議員は衆院の名簿に数えない
         { id: "m_1", name: "東 徹", kana: "あずま とおる", house: "sangiin", group: "維新", district: "大阪", counts: { rollcalls: 0, bills: 0, speeches: 0 } },
       ]),
