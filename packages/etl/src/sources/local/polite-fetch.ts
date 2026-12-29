@@ -68,11 +68,15 @@ export function isAllowedByRobots(rules: RobotsRules, url: string): boolean {
 }
 
 export class PoliteFetcher {
+  private readonly intervalMs: number;
   private lastFetch = 0;
   private robots: Promise<RobotsRules> | undefined;
   readonly fetched: { url: string; fetchedAt: string }[] = [];
 
-  constructor(private readonly host: string) {}
+  /** `intervalMs` は、下限より長く空ける必要があるサイトだけが渡す。下限より短くはならない */
+  constructor(private readonly host: string, intervalMs = MIN_INTERVAL_MS) {
+    this.intervalMs = Math.max(MIN_INTERVAL_MS, intervalMs);
+  }
 
   private assertAllowedHost(url: string): void {
     const u = new URL(url);
@@ -82,7 +86,7 @@ export class PoliteFetcher {
   /** 間隔は最後の試行が終わった時刻から数える。最初の試行から数えると、再試行の直後に次の URL へ飛ぶ（#1343）。 */
   private async request(url: string): Promise<Response> {
     const gap = Date.now() - this.lastFetch;
-    if (gap < MIN_INTERVAL_MS) await sleep(MIN_INTERVAL_MS - gap);
+    if (gap < this.intervalMs) await sleep(this.intervalMs - gap);
     try {
       return await fetchWithRetry(url);
     } finally {

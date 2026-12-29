@@ -33,6 +33,13 @@
   "sourceUrl": "https://pref.akita.gsl-service.net/doc/2018042300017/"
  },
  {
+  "id": "pref-10",
+  "kind": "prefectural",
+  "name": "群馬県議会",
+  "prefCode": "10",
+  "sourceUrl": "https://www.pref.gunma.jp/site/gikai/25704.html"
+ },
+ {
   "id": "pref-19",
   "kind": "prefectural",
   "name": "山梨県議会",

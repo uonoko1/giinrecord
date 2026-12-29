@@ -78,22 +78,22 @@ async function sessionsPassedTo(target: string, extra: string[] = []): Promise<n
  *
  * **だから議会を全部通す形にした**——**母数つきで、1 議会も飛ばさずに。**
  */
-test("#901 `--sessions` を渡さないとき、CLI は議会ごとの既定を使う（15 議会すべて。2 のままの議会は 1 つも無い）", async () => {
+test("#901 `--sessions` を渡さないとき、CLI は議会ごとの既定を使う（16 議会すべて。2 のままの議会は 1 つも無い）", async () => {
   // **これが M9 を殺す検査**——**CLI の中の `defaultSessionsFor(target)` を `2` に書き換えると落ちる**
   const expected: Readonly<Record<string, number>> = {
     mie: 4, tokushima: 16, nara: 14, kochi: 16, shimane: 16, miyagi: 11, tottori: 17,
-    saga: 13, aomori: 14, shiga: 19, akita: 29, yamanashi: 18, okinawa: 14, oita: 16, kumamoto: 18,
+    saga: 13, aomori: 14, shiga: 19, akita: 29, yamanashi: 18, okinawa: 14, oita: 16, kumamoto: 18, gunma: 12,
   };
-  // **母数**（#757）——**`LOCAL_SOURCES` の 15 議会を 1 つ残らず見ている**
+  // **母数**（#757）——**`LOCAL_SOURCES` の 16 議会を 1 つ残らず見ている**
   assert.deepEqual(Object.keys(expected).sort(), Object.keys(LOCAL_SOURCES).sort(), "見ていない議会がある");
-  assert.equal(Object.keys(expected).length, 15);
+  assert.equal(Object.keys(expected).length, 16);
   for (const [target, n] of Object.entries(expected)) {
     // **CLI が実際に渡した値**（`defaultSessionsFor` を直に呼ぶのではなく、子プロセスを走らせる）
     assert.equal(await sessionsPassedTo(target), n, `${target} の既定`);
     // **関数の返り値と、CLI が実際に渡した値が同じ**（片方だけ直して食い違う形を塞ぐ）
     assert.equal(await sessionsPassedTo(target), defaultSessionsFor(target), `${target}: CLI と関数が食い違う`);
   }
-  // **2 のままの議会は 1 つも無い**（#901 で 11 議会すべてを測り終え、山梨・沖縄・大分・熊本は入れたときに測った）
+  // **2 のままの議会は 1 つも無い**（#901 で 11 議会すべてを測り終え、山梨・沖縄・大分・熊本・群馬は入れたときに測った）
   assert.deepEqual(Object.entries(expected).filter(([, n]) => n === 2), [], "既定の 2 のままの議会");
 });
 

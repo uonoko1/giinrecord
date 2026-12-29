@@ -6,8 +6,11 @@ name: Release
 # The only gate is main's branch protection (4 required checks), and `ref` here is free-form, so even that is bypassable
 # by dispatching a ref that never passed CI. Do not treat "it deployed" as "someone reviewed it" — docs/ops/deploy.md.
 # Nothing else writes production code; daily data goes through deploy-data.yml (environment production-data).
-# Issue #134: after a successful release the lightweight tag `released` is moved to the released sha, so deploy-data.yml
+# Issue #134: after a successful release the tag `released` is rewritten to name the released sha, so deploy-data.yml
 # builds that code (not main) and lays main's data/ on top. Ref updates made with GITHUB_TOKEN trigger no other workflow.
+# The tag points at a blob whose content is the sha, not at the commit: GitHub refuses (403) to let GITHUB_TOKEN point a
+# ref at a commit whose .github/workflows/ differs from main's, which is every rollback across a workflow change and
+# every release that a workflow change overtakes (run 52504669177). Read it with scripts/ci/released-ref.sh resolve.
 on:
   workflow_dispatch:
     inputs:
@@ -44,7 +47,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Move tag `released` to the released sha
+      - name: Write the released sha to tag `released`
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -52,9 +55,10 @@ jobs:
           REF: ${{ inputs.ref }}
         run: |
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "deploy-site.yml returned no sha: '$SHA'"; exit 1; }
+          BLOB=$(gh api -X POST "repos/$GH_REPO/git/blobs" -f content="$SHA" --jq .sha)
           if gh api "repos/$GH_REPO/git/ref/tags/released" --silent 2>/dev/null; then
-            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/released" -f sha="$SHA" -F force=true --silent
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/released" -f sha="$BLOB" -F force=true --silent
           else
-            gh api -X POST "repos/$GH_REPO/git/refs" -f ref=refs/tags/released -f sha="$SHA" --silent
+            gh api -X POST "repos/$GH_REPO/git/refs" -f ref=refs/tags/released -f sha="$BLOB" --silent
           fi
           echo "tag \`released\` → \`$SHA\` (ref \`$REF\`); deploy-data.yml now builds this sha + data/ from main" >> "$GITHUB_STEP_SUMMARY"
