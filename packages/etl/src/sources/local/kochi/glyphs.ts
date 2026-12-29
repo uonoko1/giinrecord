@@ -10,6 +10,7 @@ import { multiplyMatrix, readLines, type Matrix, type PageGeometry, type Item } 
  * 置いているので、オペレータ列を歩けば 1 文字ごとの正確な位置が取れる。
  *
  * 読み方を検証できない形は推測せず例外にする（黙って別の議員の列に記号を入れない。#569）。
+ * 徳島の表決 PDF も同じ理由でこれを使う（#1273）。
  * 罫線は pdf-table.ts の readLines に任せる（CTM の掛け方を 1 か所に置く。#693 / #700）。
  */
 export async function readGlyphPages(bytes: Buffer): Promise<PageGeometry[]> {
