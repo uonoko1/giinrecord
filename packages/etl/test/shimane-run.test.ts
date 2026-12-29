@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runShimane, type Fetcher } from "../src/sources/local/shimane/index.ts";
 import { SHIMANE_ASSEMBLY } from "../src/sources/local/shimane/site.ts";
+import { PETITION_INDEX_URL } from "../src/sources/local/shimane/petitions.ts";
 import { DISTRICT_PAGES } from "../src/sources/local/shimane/roster.ts";
 import { buildLocalAssembly, validateLocalAssemblies, writeLocalAssembly } from "../src/local-assemblies.ts";
 import { runKeepingPublished } from "../src/local-published-sessions.ts";
@@ -19,7 +20,10 @@ const session0806 = `${origin}/gikai/ugoki/saikin/r0806/`;
 // この会期は PDF の作りが 6月と違い（節見出しが無い・列の x が違う・欄をまたぐ結合された文字列がある）、
 // 本番の ETL はここで落ちていた（Issue #221 の後、#232）。2 会期ぶん通ることを取得部でも確かめる。
 const session0802 = `${origin}/gikai/ugoki/gikai_kako/r0802/`;
+const petitionPdf = `${PETITION_INDEX_URL}index.data/seigan_R5-R8_R8.11.pdf`;
 const files: Record<string, string> = {
+  [PETITION_INDEX_URL]: "petition.html",
+  [petitionPdf]: "seigan_r5-r8.pdf",
   [`${origin}/gikai/gaido/meibo/tiku.html`]: "meibo-tiku.html",
   [`${origin}/gikai/ugoki/saikin/`]: "saikin.html",
   [`${origin}/gikai/ugoki/gikai_kako/`]: "gikai_kako.html",
@@ -67,7 +71,7 @@ test("runShimane: 出典は名簿・会期 index（最近／過去）・会期�
   assert.ok(run.sources.every((s) => s.url.startsWith(`${origin}/`) && s.fetchedAt === "2026-08-24T00:00:00.000Z"));
 });
 
-test("runShimane: 取得は名簿 index → 12 選挙区 → 会期 index 2 つ → 会期ページ → PDF の順。同じ URL は 1 回だけ", async () => {
+test("runShimane: 取得は名簿 index → 12 選挙区 → 会期 index 2 つ → 会期ページ → PDF → 請願の議決結果 の順。同じ URL は 1 回だけ", async () => {
   const f = fakeFetcher();
   await runShimane({ sessions: 1, fetchedAt: "2026-08-24T00:00:00.000Z", fetcher: f });
   assert.equal(f.urls[0], `${origin}/gikai/gaido/meibo/tiku.html`);
@@ -75,7 +79,7 @@ test("runShimane: 取得は名簿 index → 12 選挙区 → 会期 index 2 つ 
   assert.equal(f.urls[13], `${origin}/gikai/ugoki/saikin/`);
   assert.equal(f.urls[14], `${origin}/gikai/ugoki/gikai_kako/`);
   assert.equal(f.urls[15], session0806);
-  assert.deepEqual(f.urls.slice(16), [`${session0806}index.data/r0806_giinbetu_kekka.pdf`, `${session0806}index.data/r0806_giketu_kekka.pdf`]);
+  assert.deepEqual(f.urls.slice(16), [`${session0806}index.data/r0806_giinbetu_kekka.pdf`, `${session0806}index.data/r0806_giketu_kekka.pdf`, PETITION_INDEX_URL, petitionPdf]);
   assert.equal(new Set(f.urls).size, f.urls.length);
 });
 

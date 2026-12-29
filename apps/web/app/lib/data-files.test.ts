@@ -217,15 +217,15 @@ describe("readLocalRollCall / localRollCallPaths（#791）", () => {
     const index = new Set(await localRollCallPaths(data));
     const urlOf = (id: string) => `/assemblies/${id.split("-", 2).join("-")}/rollcalls/${id}`;
     const former = await movedRollCallPaths(data);
-    expect(Object.keys(MOVED_ROLL_CALLS)).toHaveLength(40);
+    expect(Object.keys(MOVED_ROLL_CALLS)).toHaveLength(54);
     for (const [from, to] of Object.entries(MOVED_ROLL_CALLS)) {
       const moved = index.has(urlOf(to));
       expect((await read(from))?.id, from).toBe(moved ? to : from);
       expect(former.includes(urlOf(from)), from).toBe(moved);
       expect(index.has(urlOf(from)), from).toBe(!moved);
     }
-    expect(former.length).toBeGreaterThanOrEqual(30);
-    expect(new Set(Object.values(MOVED_ROLL_CALLS)).size, "2 つの前の URL が同じ採決を指していない").toBe(40);
+    expect(former.length).toBeGreaterThanOrEqual(44);
+    expect(new Set(Object.values(MOVED_ROLL_CALLS)).size, "2 つの前の URL が同じ採決を指していない").toBe(54);
   });
   it("readLocalRollCallSummaries は votes を持たない一覧をそのまま返す", async () => {
     const list = await readLocalRollCallSummaries(assemblyFixtures, "pref-31");

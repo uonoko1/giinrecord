@@ -31,13 +31,13 @@ const LINK_TEXT = /^(令和|平成)(\d+|元)年(\d{1,2})月(定例会|臨時会)
 /** 回次を id にしていた頃に公開した会期。公開済みの URL を変えないために残す。新しい会期は足さない（#1273）。 */
 const PUBLISHED_IDS: Readonly<Record<string, string>> = { "2026-11": "501" };
 
-function pageContent(html: string, baseUrl: string): HTMLElement {
+export function pageContent(html: string, baseUrl: string): HTMLElement {
   const contents = parse(html).querySelector("#page-content");
   if (!contents) throw new Error(`${baseUrl}: #page-content not found`);
   return contents;
 }
 
-function linkText(a: HTMLElement): string {
+export function linkText(a: HTMLElement): string {
   return cleanText(a.text).normalize("NFKC");
 }
 
