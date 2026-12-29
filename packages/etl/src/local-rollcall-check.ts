@@ -23,11 +23,22 @@ export function checkRollCallFields(v: string[], rel: string, rc: LocalRollCall)
   if ("resultAbsent" in rc && rc.resultAbsent !== true) v.push(`${rel}: resultAbsent must be true when present`);
   // counts はその欄がある PDF（宮城・鳥取・島根）だけ。あれば yes / no は数値、present（宮城）・voting（宮城・鳥取）は公表する議会だけ
   if (rc.counts !== undefined && ([rc.counts.yes, rc.counts.no].some((n) => typeof n !== "number") || ("present" in rc.counts && typeof rc.counts.present !== "number") || ("voting" in rc.counts && typeof rc.counts.voting !== "number"))) v.push(`${rel}: counts.yes / no must be numbers (counts, present and voting optional)`);
+  if (rc.counts !== undefined) checkCountsAgree(v, rel, rc.counts, rc.votes?.length ?? 0);
   if ("countsRaw" in rc && (typeof rc.countsRaw !== "string" || rc.countsRaw === "" || rc.counts !== undefined)) v.push(`${rel}: countsRaw must be a non-empty string and is only for a row without counts`);
   // referredCommittees は付託委員会の欄がある議会（島根）だけ。あれば空でない文字列の空でない配列
   if ("referredCommittees" in rc && (!Array.isArray(rc.referredCommittees) || rc.referredCommittees.length === 0 || rc.referredCommittees.some((c) => typeof c !== "string" || c === ""))) v.push(`${rel}: referredCommittees must be a non-empty array of non-empty strings when present`);
   if ("voteSubject" in rc && (typeof rc.voteSubject !== "string" || rc.voteSubject === "")) v.push(`${rel}: voteSubject must be a non-empty string when present`);
   if ("committeeReport" in rc && (typeof rc.committeeReport !== "string" || rc.committeeReport === "")) v.push(`${rel}: committeeReport must be a non-empty string when present`);
+}
+
+/**
+ * 人数の欄どうしが両立するか（#1120）。`36` の `6` が落ちて `3` になっても数字なので、形の検査は通る。
+ * 賛成＋反対 ≤ 表決者数 ≤ 出席者数 ≤ 議員の列の数。等号にしないのは、退席した人を表決者数に入れる行が実在するため
+ * （佐賀 2025-10-02 乙第60号議案: 表決者数 36、賛成 35、反対 0）。
+ */
+function checkCountsAgree(v: string[], rel: string, counts: NonNullable<LocalRollCall["counts"]>, seats: number): void {
+  const chain = [counts.yes + counts.no, counts.voting, counts.present, seats].filter((n) => n !== undefined);
+  if (chain.some((n, i) => i > 0 && chain[i - 1] > n)) v.push(`${rel}: counts do not agree: yes ${counts.yes} + no ${counts.no} <= voting ${counts.voting ?? "-"} <= present ${counts.present ?? "-"} <= seats ${seats}`);
 }
 
 /** LocalVote の形: raw は空でなく、legend は空でない原文、mapped は国会の 3 値だけ（凡例から読めたときだけ）。 */

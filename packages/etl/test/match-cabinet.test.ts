@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import type { Member } from "@seiji-kiroku/shared";
+import type { Member, MemberDetail } from "@seiji-kiroku/shared";
 import { mergeRosters } from "../src/aggregate.ts";
 import { parseMemberList } from "../src/sources/sangiin-members.ts";
 import { decodeRosterPage, memberListUrl, parseShugiinMemberList, ROSTER_PAGES } from "../src/sources/shugiin-members.ts";
@@ -412,4 +412,23 @@ test("#1643 退任したあと別の役職に就いた人は、過去の役職�
   const left: CabinetPost = { ...post, roles: ["旧役職"], past: { cabinetName: "内閣", periodText: "令和８年９月１７日～令和８年１０月１日" } };
   const { entries } = matchCabinetPosts([post, left], ROSTER, AT);
   assert.deepEqual(entries.map((e) => [e.role, e.past !== undefined]).sort(), [...post.roles.map((r) => [r, false]), ["旧役職", true]].sort());
+});
+
+test("#1045 議員でなくなった人の役職は、前回出力でその人に付いていたものだけ残る", () => {
+  const next = { session: LATEST_SESSION + 1, cabinet: CABINET };
+  const former = shugiin.map((m) => ({ ...m, current: false }));
+  const previous = former.map((m): MemberDetail => ({ ...m, current: false,
+    timeline: matched.entries.filter((e) => e.memberId === m.id).map((e) => ({
+      kind: "cabinetRole", estimated: false, date: e.effectiveDate, effectiveDateText: e.effectiveDateText, cabinet: e.cabinet, section: e.kind, role: e.role, sourceUrl: e.sourceUrl,
+    })) }));
+  const posts = POSTS.filter((p) => p.house === "shugiin");
+  const links = (es: typeof matched.entries) => es.map((e) => `${e.memberId} ${e.role} ${e.resolvedBy}`);
+  assert.deepEqual(links(matchCabinetPosts(posts, former, { ...next, previous }).entries), links(matched.entries.filter((e) => e.house === "shugiin")));
+
+  assert.equal(matchCabinetPosts(posts, former, next).entries.length, 0, "確かめたことの無い結びつきは作らない");
+  const added = posts.map((p) => ({ ...p, roles: [...p.roles, "増えた役職"] }));
+  assert.equal(matchCabinetPosts(added, former, { ...next, previous }).unresolved.length, 0, "役職が増えても同じ人の行");
+  const moved = posts.map((p) => ({ ...p, roles: ["別の役職"] }));
+  assert.equal(matchCabinetPosts(moved, former, { ...next, previous }).entries.length, 0, "別の役職は残さない");
+  assert.equal(matchCabinetPosts(posts, shugiin, { ...next, previous }).entries.length, 0, "元職でない人には使わない");
 });

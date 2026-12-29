@@ -121,6 +121,7 @@ export function summarizeRollCall(rc: RollCall, decision?: string): RollCallSumm
  * - 発言は timeline ではなく speeches に入る（#242）。counts.speeches は役職付きも含めた行数。
  * - 衆院 議案（#73）: submitters / supporters は 提出者 / 賛成者 の bill 行（事実）。提出回次の会派が賛成会派／反対会派に
  *   載っていれば stance 行（推定。記録するのは会派名であって本人の賛否ではない）。衆院の受理日が無い議案は行にしない。
+ *   元職には作らない。議案に採決の日が無く、外れたあとの採決まで付いてしまうため（#1045。前回出力の行を carried で戻す）。
  * - 委員会出席（#109）は出席した発議者だけなので bill 行にせず、counts にも数えない。
  * - 委員会の役職（#244）は在任期間ではなく出席の事実。date は出席した最初の会議の日。
  * - counts は採決・議案・発言・質問主意書の 4 つ。stance・attendance・committeeRole・cabinetRole は数えない。
@@ -202,7 +203,7 @@ export function buildDataset(
     const stance = b.shugiinGroupStance;
     if (!stance) continue;
     for (const m of members) {
-      if (m.house !== "shugiin") continue;
+      if (m.house !== "shugiin" || m.current === false) continue;
       const group = groupAt(m, b.session)?.group;
       if (!group) continue;
       const side = stance.yes.includes(group) ? "賛成" : stance.no.includes(group) ? "反対" : undefined;
@@ -247,18 +248,20 @@ export function buildDataset(
     else slot.timeline.push(c.entry);
   }
 
-  // 付託は議案の事実なので、どの bill 行にも今の Bill の値を写す。引き継ぎ行の古い referral は置き換え、無ければ外す（#1377 / S-01）。
-  const referralOf = new Map(shugiinBills.flatMap((b) => (b.referral ? [[b.id, b.referral] as const] : [])));
-  const withReferral = (e: TimelineEntry): TimelineEntry => {
+  // 付託と審議状況は議案の事実なので、引き継ぎ行にも今の Bill の値を写す（#1377 / S-01。元職の stance 行は #1045）。
+  const billOf = new Map(shugiinBills.map((b) => [b.id, b]));
+  const withBillFacts = (e: TimelineEntry): TimelineEntry => {
+    if (e.kind === "stance") return { ...e, status: billOf.get(e.billId)?.status ?? e.status };
     if (e.kind !== "bill") return e;
+    // 古い referral は置き換え、無ければ外す
     const { referral: _previous, ...rest } = e;
-    const referral = referralOf.get(e.billId);
+    const referral = billOf.get(e.billId)?.referral;
     return referral ? { ...rest, referral } : rest;
   };
   const slotsInOrder = members.map((m) => slots.get(m.id)!);
   // assemblyId（#156）は国会の名簿パーサが付けないので補う。toSummary も同じ assemblyIdOf を使う。
   const details = slotsInOrder.map(({ timeline }, i): MemberDetail => ({
-    ...members[i], assemblyId: assemblyIdOf(members[i]), timeline: timeline.map(withReferral).sort(byDateDesc),
+    ...members[i], assemblyId: assemblyIdOf(members[i]), timeline: timeline.map(withBillFacts).sort(byDateDesc),
   }));
   const speechFiles = members.flatMap((m, i): MemberSpeeches[] => {
     const list = slotsInOrder[i].speeches;

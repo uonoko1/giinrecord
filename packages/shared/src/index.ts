@@ -54,7 +54,19 @@ export interface Member {
   terms: MemberTerm[];
   /** 最新回次の名簿に載っているか（辞職・任期満了で名簿から消えた人は false）。回次をまたいで統合したときに付く。 */
   current?: boolean;
+  /** 衆院の元職だけ。最後に載っていた議員一覧の「…現在」の日付（ISO）。在職の終わりの日ではない（#1045） */
+  lastListedAsOf?: string;
+  /** 衆院の元職だけ。名簿から外れた理由と日を一次資料で確かめられた人にだけ付く（#1045） */
+  departure?: MemberDeparture;
   sourceUrl: string;   // 衆参の議員一覧・プロフィール
+}
+
+/** 名簿から外れた理由と日。`reasonText` は一次資料の語。 */
+export interface MemberDeparture {
+  date: string;        // ISO date
+  reasonText: string;
+  sourceName: string;
+  sourceUrl: string;
 }
 
 /** Lightweight row for `data/members/index.json` (search / list). See docs/DATA_CONTRACT.md. */
@@ -851,9 +863,9 @@ export interface LocalAssemblyMeta {
    * **上の突き合わせの母数**（#757。**「0 件」と「1 件も見ていない」は違う**ので、食い違いが 0 でも必ず出す）。
    *   - `rows`: その議会の採決の総数
    *   - `checked`: 実際に突き合わせた採決の数
-   *   - `noCounts`: **`counts` の欄が PDF に無い**ので突き合わせられなかった数（奈良・徳島・高知・秋田）
-   *   - `unreadableCells`: **凡例が引けなかったセルがある**ので突き合わせられなかった数（滋賀・鳥取）。
-   *     その行は `mapped` が無く、意味で数えると 0 になるため、母数に入れると偽の食い違いが出る
+   *   - `noCounts`: **賛成者数・反対者数が PDF にそろっていない**ので突き合わせられなかった数（奈良・徳島は欄が無く、秋田は反対者数が空の行がある）
+   *   - `unreadableCells`: **凡例が引けなかったセルがある**ので突き合わせられなかった数。そのセル次第で公表値に合いうる行だけで、
+   *     全部どちらに転んでも合わない行は食い違いに数える（#1120）
    */
   countChecked: { rows: number; checked: number; noCounts: number; unreadableCells: number };
   /**

@@ -135,7 +135,7 @@ function ResultDittoNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" 
 
 /**
  * `votes` から数え直さない（#757）。数え直した値を出すと公表値と区別がつかなくなる。
- * 公表していない議会（徳島・奈良・島根）では「公表記録にありません」と書く。
+ * 公表していない議会（徳島・奈良）では「公表記録にありません」と書く。
  * 人数の欄が「不採択24」のような語なら、賛成・反対と読み替えずに原文を出す（#1273）。
  */
 function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw">) {
