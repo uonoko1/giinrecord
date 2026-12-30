@@ -1,12 +1,26 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 
+type LogoMarkProps = { height?: string | number };
+
+/** トップ以外のページだけが渡す。トップ自身はリンクにしない。 */
+type CoverBrandProps = { to?: string };
+
+const markStyle: CSSProperties = {
+  display: "inline-block",
+  verticalAlign: "-0.15em",
+  flex: "none",
+  color: "var(--cover-fg)",
+};
+
 /**
- * ロゴマーク（案 D「時系列」、Issue 129）。public/logo.svg と同じ形。色は currentColor と真鍮トークンだけなので、
- * 表紙（--cover-fg / --brass-on-cover）でもダークでも tokens に従って反転する。装飾なので aria-hidden。
+ * ロゴマーク（案 D「時系列」、Issue 129）。public/logo.svg と同じ形。
+ * 色を currentColor と真鍮トークンだけにしているので、表紙（--cover-fg / --brass-on-cover）でもダークでも tokens に従って反転する。
+ * 装飾なので読み上げない。
  */
-export function LogoMark({ height = "1em" }: { height?: string | number }) {
+export function LogoMark({ height = "1em" }: LogoMarkProps) {
   return (
-    <svg viewBox="0 0 100 100" height={height} width={height} aria-hidden="true" focusable="false" style={{ display: "inline-block", verticalAlign: "-0.15em", flex: "none", color: "var(--cover-fg)" }}>
+    <svg viewBox="0 0 100 100" height={height} width={height} aria-hidden="true" focusable="false" style={markStyle}>
       <g strokeWidth="7" strokeLinecap="round">
         <line x1="30" y1="14" x2="30" y2="86" stroke="currentColor" />
         <line x1="48" y1="28" x2="84" y2="28" stroke="currentColor" />
@@ -20,8 +34,8 @@ export function LogoMark({ height = "1em" }: { height?: string | number }) {
   );
 }
 
-/** 表紙の「議員レコード」文字ロゴ。マークを 1em で横に添える。`to` があればリンク（トップ以外のページ）。 */
-export function CoverBrand({ to }: { to?: string }) {
+/** 表紙の「議員レコード」文字ロゴ。マークを 1em で横に添える。 */
+export function CoverBrand({ to }: CoverBrandProps) {
   const inner = (
     <>
       <LogoMark />
