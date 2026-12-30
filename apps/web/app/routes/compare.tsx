@@ -118,15 +118,17 @@ function Body({ members, local, missing }: Loaded) {
     <>
       {missing.length > 0 && <p className="compare-note">{missing.join("、")} の記録は見つかりません。</p>}
       {local.length > 0 && (
-        <p className="compare-note">
-          {local.map((m, i) => (
-            <span key={m.id}>
-              {i > 0 && "、"}
-              <Link to={`/members/${m.id}`}>{m.name}</Link>
-            </span>
-          ))}{" "}
-          は県議会の議員です。この画面で並べられるのは国会議員の記録だけなので、表決はそれぞれの議員ページで見てください。
-        </p>
+        <div className="compare-section">
+          <p className="compare-note">
+            {local.map((m, i) => (
+              <span key={m.id}>
+                {i > 0 && "、"}
+                <Link to={`/members/${m.id}`}>{m.name}</Link>
+              </span>
+            ))}{" "}
+            は県議会の議員です。この画面で並べられるのは国会議員の記録だけなので、表決はそれぞれの議員ページで見てください。
+          </p>
+        </div>
       )}
       {first === undefined ? (
         <p className="compare-empty">
