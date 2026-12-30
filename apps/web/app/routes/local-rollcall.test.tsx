@@ -76,6 +76,18 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     expect(screen.getByTestId("local-rollcall-counts").textContent).toBe(countsRaw);
   });
 
+  /** 検索から直接着く人には、判の「議」「棄」の意味が分からない。 */
+  it("判に出る記号の意味を、その議会の凡例の原文で、同じ記号は 1 度だけ出す", () => {
+    const [yes, ...rest] = withCounts.votes;
+    renderPage({ ...withCounts, votes: [yes!, yes!, ...rest] });
+    const legend = [...screen.getByTestId("local-rollcall-legend").children].map((e) => e.textContent);
+    expect(legend).toEqual(["凡例", "○＝賛成", "×＝反対", "議＝議長", "棄＝棄権"]);
+  });
+  it("個人別の表決が無ければ、凡例も出さない", () => {
+    renderPage({ ...withCounts, votes: [] });
+    expect(screen.queryByTestId("local-rollcall-legend")).not.toBeInTheDocument();
+  });
+
   /** #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。 */
   it("賛否の対象・委員長報告の原文があれば添える", () => {
     renderPage(withoutCounts);
