@@ -115,6 +115,7 @@ const NO_WORD_SUMMARY: RollCallSummary = {
   title: NO_WORD_ROLL_CALL.title, totals: NO_WORD_ROLL_CALL.totals,
   result: "賛成 1・反対 0", sourceUrl: NO_WORD_ROLL_CALL.sourceUrl,
 };
+const BILL_PAGE = "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/209/meisai/m209080209001.htm";
 const MEMBER: Member = {
   id: "m_fixture", name: "一 郎", kana: "いち ろう", house: "sangiin", current: true,
   terms: [{ house: "sangiin", group: "自民", district: "東京", from: "", sessionFrom: 209 }],
@@ -122,7 +123,7 @@ const MEMBER: Member = {
 };
 
 /** 前回出力（`data/`）を一時ディレクトリに作る。`meta.json` の sessions が carried / targets を決める。 */
-async function seed(dir: string): Promise<void> {
+async function seed(dir: string, billUrl?: string): Promise<void> {
   const put = async (rel: string, value: unknown) => {
     await mkdir(join(dir, rel, ".."), { recursive: true });
     await writeFile(join(dir, rel), stableJson(value));
@@ -130,7 +131,7 @@ async function seed(dir: string): Promise<void> {
   await put("meta.json", { fetchedAt: "2026-10-01T00:00:00.000Z", sessions: [209, 221], sources: [] });
   await put("rollcalls/index.json", [SUMMARY, NO_WORD_SUMMARY]);
   // 個票の置き場は id から導く（手で書くと fixture の id を変えたときに黙ってずれる）
-  for (const rc of [ROLL_CALL, NO_WORD_ROLL_CALL]) await put(`rollcalls/${rc.session}/${rc.id}.json`, rc);
+  for (const rc of [ROLL_CALL, NO_WORD_ROLL_CALL]) await put(`rollcalls/${rc.session}/${rc.id}.json`, rc === ROLL_CALL && billUrl ? { ...rc, billUrl } : rc);
   await put("bills/index.json", []);
   await put("members/index.json", []);
   await put("assemblies/index.json", []);
@@ -207,7 +208,7 @@ function stubsFor(bill: { title: string; decision: string }): Stub[] {
     // `matchBillResults` / `toBillDecisions` は `export * from REAL` でそのまま効く（突合を模造しない）。
     { spec: "./sources/sangiin-bills.ts", source: [
       `export * from REAL;`,
-      `export const fetchBills = async () => [{ id: "209-閣法-1", session: 209, kind: "閣法", house: "sangiin", title: ${JSON.stringify(bill.title)}, submitterText: "内閣", plenary: [{ decision: ${JSON.stringify(bill.decision)}, date: "2025-11-28" }], sourceUrl: "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/209/meisai/m209080209001.htm" }];`,
+      `export const fetchBills = async () => [{ id: "209-閣法-1", session: 209, kind: "閣法", house: "sangiin", title: ${JSON.stringify(bill.title)}, submitterText: "内閣", plenary: [{ decision: ${JSON.stringify(bill.decision)}, date: "2025-11-28" }], sourceUrl: ${JSON.stringify(BILL_PAGE)} }];`,
     ].join("\n") },
     { spec: "./sources/kokkai-speeches.ts", source: [`export * from REAL;`, `export const fetchSpeeches = async () => [];`].join("\n") },
     { spec: "./sources/shugiin-bills.ts", source: [`export * from REAL;`, `export const fetchShugiinBills = async () => [];`].join("\n") },
@@ -313,12 +314,12 @@ async function writeLoader(work: string, dataDir: string, bill: { title: string;
 async function etl(
   sessions: number[],
   bill: { title: string; decision: string } = NO_MATCH,
-  opts: { breakRestore?: boolean } = {},
-): Promise<{ rows: RollCallSummary[]; declaredUnmatched: { rollCallId: string }[]; log: string; code: number }> {
+  opts: { breakRestore?: boolean; previousBillUrl?: string } = {},
+): Promise<{ rows: RollCallSummary[]; billUrls: Map<string, string | undefined>; declaredUnmatched: { rollCallId: string }[]; log: string; code: number }> {
   const work = await mkdtemp(join(tmpdir(), "giinrecord-1206-"));
   const data = join(work, "data");
   await mkdir(data, { recursive: true });
-  await seed(data);
+  await seed(data, opts.previousBillUrl);
   const breakRestore = opts.breakRestore ?? false;
   await writeLoader(work, data, bill, breakRestore);
   // **fixture が本当にこの形で入っていること**を、書き出した stub の上で確かめる。
@@ -358,7 +359,10 @@ async function etl(
     // 0 で終わった実行は必ず書いているはず。**読めないまま空として返さない。**
     if (code === 0) throw new Error(`ETL は 0 で終わったのに unmatched-bills.json が読めない: ${unmatchedPath}\n${String(err)}`);
   }
-  return { rows: JSON.parse(raw) as RollCallSummary[], declaredUnmatched, log: out, code };
+  const rows = JSON.parse(raw) as RollCallSummary[];
+  const billUrls = new Map<string, string | undefined>();
+  for (const { id, session } of rows) billUrls.set(id, (JSON.parse(await readFile(join(data, "rollcalls", String(session), `${id}.json`), "utf8")) as RollCall).billUrl);
+  return { rows, billUrls, declaredUnmatched, log: out, code };
 }
 
 const resultOf = (rows: RollCallSummary[]): string | undefined => rows.find((s) => s.id === "209-1128-v010")?.result;
@@ -390,6 +394,14 @@ test("#1206 今回の突合が当たれば、前回と違っても今回の語�
   assert.equal(resultOf(rows), "否決（賛成 1・反対 0）", `今回の突合（否決）が前回の語（可決）に上書きされた:\n${log.slice(-1500)}`);
   // 今回当たった採決は復元の対象にしない（件数が 0 件＝ログに行が出ない）
   assert.doesNotMatch(log, /roll call decisions restored/, `今回当たったのに復元も走っている:\n${log.slice(-1500)}`);
+});
+
+test("参院の議案ページは、今回当たった採決の個票に書き、引き継ぐ採決からは消さない", async () => {
+  const fetched = await etl([209], MATCHES);
+  assert.equal(fetched.billUrls.get(ROLL_CALL.id), BILL_PAGE, fetched.log.slice(-1500));
+  assert.equal(fetched.billUrls.get(NO_WORD_ROLL_CALL.id), undefined);
+  const carried = await etl([221], NO_MATCH, { previousBillUrl: BILL_PAGE });
+  assert.equal(carried.billUrls.get(ROLL_CALL.id), BILL_PAGE, carried.log.slice(-1500));
 });
 
 /** 判定の語（`decisionOfResult`）を持たない採決の id。`result` は票数だけでも非空なので、語で見る。 */

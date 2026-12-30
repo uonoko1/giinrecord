@@ -59,6 +59,8 @@ export interface Member {
   /** 衆院の元職だけ。名簿から外れた理由と日を一次資料で確かめられた人にだけ付く（#1045） */
   departure?: MemberDeparture;
   sourceUrl: string;   // 衆参の議員一覧・プロフィール
+  /** 本人のページ。国会は参院だけ（名簿の氏名のリンク先）で、元職のページは参院が消すので開けない。個人のページの無い地方議会では名簿の URL（`sourceUrl` と同じ） */
+  profileUrl?: string;
 }
 
 /** 名簿から外れた理由と日。`reasonText` は一次資料の語。 */
@@ -288,7 +290,8 @@ export interface RollCall {
   session: number;
   date: string;        // ISO date
   title: string;       // 案件名（原文）
-  billId?: string;
+  /** 参院 議案情報の議案ページ（議案要旨・提出法律案・経過）。ETL がその回次の議案情報を取得した採決で、1 件に決まるものだけ */
+  billUrl?: string;
   totals: { total: number; yes: number; no: number };
   /** Per-group tallies as published (事実). */
   groups: { group: string; size: number; yes: number; no: number }[];

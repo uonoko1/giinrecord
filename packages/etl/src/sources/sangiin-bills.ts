@@ -193,27 +193,31 @@ export function normalizeTitle(title: string): string {
 export function matchBillResults(
   rollCalls: readonly RollCall[],
   decisions: readonly BillDecision[],
-): { results: Map<string, { decision: string; sourceUrl: string }>; unmatched: UnmatchedBill[] } {
+): { results: Map<string, { decision: string; billUrl?: string }>; unmatched: UnmatchedBill[] } {
   const byId = new Map<string, BillDecision[]>();
   const byTitle = new Map<string, BillDecision[]>();
   for (const d of decisions) {
     if (d.rollCallId) push(byId, d.rollCallId, d);
     push(byTitle, normalizeTitle(d.title), d);
   }
-  const results = new Map<string, { decision: string; sourceUrl: string }>();
+  const results = new Map<string, { decision: string; billUrl?: string }>();
   const unmatched: UnmatchedBill[] = [];
   for (const rc of rollCalls) {
-    const found = unanimous(byId.get(rc.id)) ?? unanimous(byTitle.get(normalizeTitle(rc.title)));
-    if (found) results.set(rc.id, { decision: found.decision, sourceUrl: found.sourceUrl });
+    const found = [byId.get(rc.id), byTitle.get(normalizeTitle(rc.title))].find(unanimous);
+    if (found) results.set(rc.id, { decision: found[0].decision, ...(samePage(found) ? { billUrl: found[0].sourceUrl } : {}) });
     else unmatched.push({ rollCallId: rc.id, title: rc.title, sourceUrl: rc.sourceUrl });
   }
   return { results, unmatched };
 }
 
-/** 候補の議決が割れていれば undefined。どれかを選ぶのは推測になる。 */
-function unanimous(cands: BillDecision[] | undefined): BillDecision | undefined {
-  if (!cands?.length) return undefined;
-  return cands.every((c) => c.decision === cands[0].decision) ? cands[0] : undefined;
+/** 候補の議決が割れていれば使わない。どれかを選ぶのは推測になる。 */
+function unanimous(cands: BillDecision[] | undefined): cands is BillDecision[] {
+  return cands !== undefined && cands.every((c) => c.decision === cands[0].decision);
+}
+
+/** 議決の語が同じでも、同じ件名の別の議案なら議案ページは決まらない。 */
+function samePage(cands: BillDecision[]): boolean {
+  return cands.every((c) => c.sourceUrl === cands[0].sourceUrl);
 }
 
 function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
