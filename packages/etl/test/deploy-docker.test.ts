@@ -659,7 +659,7 @@ test("deploy-site.yml: 再利用ワークフロー。environment / site_origin /
   assert.match(deploySite, /site_origin: \$\{\{ inputs\.site_origin \}\}/);
   assert.match(buildSite, /SITE_ORIGIN: \$\{\{ inputs\.site_origin \}\}/);
   assert.match(deploySite, /ref: \$\{\{ inputs\.ref \}\}/);
-  assert.match(deploySite, /rsync -az --delete --exclude '\.well-known'/);
+  assert.match(deploySite, /rsync -az --delete-after --exclude '\.well-known'/);
   assert.match(deploySite, /\/var\/www\/giinrecord\/\$TARGET_DIR\//);
   assert.match(deploySite, /TARGET_DIR: \$\{\{ inputs\.target_dir \}\}/);
   assert.doesNotMatch(uncommented(deploySite), /docker/);

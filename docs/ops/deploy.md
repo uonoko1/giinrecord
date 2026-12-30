@@ -11,7 +11,7 @@ Issue #85・#939。構成と初回セットアップは `deploy/README.md`。こ
 
 - 3 つとも再利用ワークフロー `deploy-site.yml` を呼ぶだけ。違いは Environment・`SITE_ORIGIN`・rsync 先・（production-data だけ）`data_ref: main` の overlay。
 - **`deploy-site.yml` はビルドしない**（#1137）。`build-site.yml`（`pnpm build` → `upload-artifact`）を
-  **`secrets:` を 1 つも渡さずに**呼び、`deploy` job が `download-artifact` → `rsync --delete` する。
+  **`secrets:` を 1 つも渡さずに**呼び、`deploy` job が `download-artifact` → `rsync` する（部品の `assets/` を先に置き、残りと古いファイルの削除は後）。
   **`main` に入ったコードは deploy 鍵の無い runner で走る**——`deploy-staging.yml` は `push: branches:[main]` で
   承認なしに走るので、ビルドと鍵が同じ場所に在ると `vite.config.ts` に 1 行入れるだけで鍵が取れた。
 - staging ビルド（`SITE_ORIGIN=https://staging.giinrecord.jp`）は `robots.txt` が `Disallow: /`、全ページに `<meta name="robots" content="noindex, nofollow">`（`apps/web/app/lib/seo.ts`）。さらにコンテナの `site.conf` が Host `staging.giinrecord.jp` に `X-Robots-Tag: noindex, nofollow` を付ける。
@@ -320,7 +320,7 @@ gh run list --workflow link-check.yml --limit 1
 
 ## 構成の要点
 
-- 静的ファイルは `deploy-site.yml` が `rsync --delete` で `/var/www/giinrecord/site/`（production）と `/var/www/giinrecord/staging/`（staging）に置く（所有者 `ubuntu`）。**ここは変えない**。
+- 静的ファイルは `deploy-site.yml` が `rsync`（`--delete-after`）で `/var/www/giinrecord/site/`（production）と `/var/www/giinrecord/staging/`（staging）に置く（所有者 `ubuntu`）。**ここは変えない**。
 - それぞれを `web` / `web-staging` コンテナ（`nginx:alpine`、`deploy/docker-compose.yml`、同じ `site.conf`）が**読み取り専用**で bind mount し、`127.0.0.1:8081` / `127.0.0.1:8083` だけに公開する。
 - ホスト nginx（共用。他サイトも同居）は `server_name` ごとの block で TLS を終端し `proxy_pass` するだけ（`deploy/nginx-host-proxy.conf`、`sites-available/giinrecord.conf` と `giinrecord-staging.conf`）。SPA fallback・キャッシュ・セキュリティヘッダ・staging の noindex は全部コンテナ側 `deploy/nginx/site.conf`。
 - www→apex：ホスト側 `:80` block は www も apex も `https://giinrecord.jp` へ 301（テンプレートで定義。certbot の `--redirect` は使わない）。`:443` は両ホスト名を proxy し、https の www→apex 301 はコンテナの `site.conf`（#141）。
