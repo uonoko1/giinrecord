@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { localNameKey, matchByExact, matchBySubsequence, matchBySurnamePrefix } from "../src/sources/local/name-match.ts";
@@ -170,7 +171,7 @@ test("#778 同じ氏名は 1 行にまとめ、rollCalls に採決の数を数�
  * **公表データのどこにも出ていなかった。** この PR で `meta.json` に出る。
  */
 test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件と大分の 2 件だけ（測定の固定）", async () => {
-  const members = JSON.parse(await readFile(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
+  const members = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
   const found: Record<string, string[]> = {};
   const everywhere: string[] = [];
   let votes = 0;
@@ -215,7 +216,7 @@ test("#778 本番 data/: 字が落ちたまま寄った氏名は奈良の 2 件�
  * **`rollcalls/` のほうを正とする**——**票が一次資料に最も近い形だから。**
  */
 test("#778 公表した meta.json は、公表した票から計算し直したものと一致する", async () => {
-  const members = JSON.parse(await readFile(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
+  const members = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf8")) as { id: string; name: string }[];
   const walk = async (dir: string): Promise<string[]> => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(async (e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".json") && e.name !== "index.json" ? [join(dir, e.name)] : []))).flat();
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -223,9 +224,9 @@ test("#778 公表した meta.json は、公表した票から計算し直した�
   assert.equal(prefs.length, 16, "16 県ぶんを見ていること");
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
-    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));
+    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(readFileSync(f, "utf8")));
     const recomputed = lossyNameMatchesOf(rollCalls, members).sort((a, b) => cmp(a.nameText, b.nameText) || cmp(a.memberId, b.memberId));
-    const meta = JSON.parse(await readFile(join(DATA, "assemblies", p, "meta.json"), "utf8")) as { lossyNameMatches?: unknown[] };
+    const meta = JSON.parse(readFileSync(join(DATA, "assemblies", p, "meta.json"), "utf8")) as { lossyNameMatches?: unknown[] };
     // **0 件なら欄ごと無い**こと（空配列を書かない。`buildLocalAssembly` の形と同じ）
     assert.deepEqual(meta.lossyNameMatches ?? [], recomputed, `${p}/meta.json が票と食い違っている`);
     if (recomputed.length === 0) assert.equal("lossyNameMatches" in meta, false, `${p}/meta.json に空の欄がある`);

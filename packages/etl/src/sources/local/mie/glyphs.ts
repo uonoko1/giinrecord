@@ -1,4 +1,4 @@
-import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { getDocument, OPS } from "../../pdfjs.ts";
 import { CMAP_DIR, CMAP_OPTIONS, CMAP_PACKED } from "../pdf-cmap.ts";
 import { multiplyMatrix, readLines, type Matrix, type PageGeometry, type Item, type VLine, type HLine } from "../pdf-table.ts";
 

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkReferredOffset, checkTitleOffset, parseResultsPdf, parseVotePdf } from "../src/sources/local/shimane/votes-pdf.ts";
 import { parseSessionPage } from "../src/sources/local/shimane/sessions.ts";
+import "./pdf-once.ts";
 
 /**
  * 島根県議会の表決 PDF の **閾値 3 つ** と **議決結果一覧 PDF の URL の作り方** を見張る（Issue #896）。

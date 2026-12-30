@@ -10,6 +10,7 @@ import { PETITION_INDEX_URL } from "../src/sources/local/shimane/petitions.ts";
 import { DISTRICT_PAGES } from "../src/sources/local/shimane/roster.ts";
 import { buildLocalAssembly, validateLocalAssemblies, writeLocalAssembly } from "../src/local-assemblies.ts";
 import { runKeepingPublished } from "../src/local-published-sessions.ts";
+import "./pdf-once.ts";
 
 // 島根県議会 ETL の取得部（Issue #221）: 名簿（選挙区別 index → 12 選挙区）→ 会期 index（最近＋過去）
 // → 会期ページ →「議員別採決結果一覧」PDF（＋議決日を読む「議決結果一覧」PDF）。

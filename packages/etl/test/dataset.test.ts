@@ -1,6 +1,6 @@
-import { test, describe, beforeEach } from "node:test";
+import { after, before, beforeEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import iconv from "iconv-lite";
@@ -60,11 +60,17 @@ const readJson = <T,>(dir: string, rel: string): T => JSON.parse(readFileSync(jo
 const patch = <T,>(dir: string, rel: string, f: (v: T) => unknown) => writeFileSync(join(dir, rel), stableJson(f(readJson<T>(dir, rel))));
 
 describe("writeDataset / validateDataset: docs/DATA_CONTRACT.md の不変条件", () => {
+  let written: string;
   let dir: string;
-  beforeEach(async () => {
-    dir = mkdtempSync(join(tmpdir(), "seiji-dataset-"));
-    await writeDataset(dir, realDataset());
+  before(async () => {
+    written = mkdtempSync(join(tmpdir(), "seiji-dataset-"));
+    await writeDataset(written, realDataset());
   });
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), "seiji-dataset-"));
+    cpSync(written, dir, { recursive: true });
+  });
+  after(() => rmSync(written, { recursive: true, force: true }));
   const cleanup = () => rmSync(dir, { recursive: true, force: true });
 
   test("書き出した直後のデータセットは違反なし", async () => {

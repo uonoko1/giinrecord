@@ -89,9 +89,10 @@ test("#901 `--sessions` を渡さないとき、CLI は議会ごとの既定を�
   assert.equal(Object.keys(expected).length, 16);
   for (const [target, n] of Object.entries(expected)) {
     // **CLI が実際に渡した値**（`defaultSessionsFor` を直に呼ぶのではなく、子プロセスを走らせる）
-    assert.equal(await sessionsPassedTo(target), n, `${target} の既定`);
+    const passed = await sessionsPassedTo(target);
+    assert.equal(passed, n, `${target} の既定`);
     // **関数の返り値と、CLI が実際に渡した値が同じ**（片方だけ直して食い違う形を塞ぐ）
-    assert.equal(await sessionsPassedTo(target), defaultSessionsFor(target), `${target}: CLI と関数が食い違う`);
+    assert.equal(passed, defaultSessionsFor(target), `${target}: CLI と関数が食い違う`);
   }
   // **2 のままの議会は 1 つも無い**（#901 で 11 議会すべてを測り終え、山梨・沖縄・大分・熊本・群馬は入れたときに測った）
   assert.deepEqual(Object.entries(expected).filter(([, n]) => n === 2), [], "既定の 2 のままの議会");

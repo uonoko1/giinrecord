@@ -5,6 +5,7 @@ import type { LocalMember } from "@seiji-kiroku/shared";
 import { countsOf, PETITION_SUBJECT, toLocalRollCalls, toVote } from "../src/sources/local/yamanashi/rollcalls.ts";
 import type { SessionLink } from "../src/sources/local/yamanashi/sessions.ts";
 import { parseVotePdf } from "../src/sources/local/yamanashi/votes-pdf.ts";
+import "./pdf-once.ts";
 
 const LEGEND = { "○": "賛成", "×": "反対", "議": "議長", "欠": "欠席", "除": "除斥", "－": "議場に不在" };
 const session = (over: Partial<SessionLink> = {}): SessionLink => ({

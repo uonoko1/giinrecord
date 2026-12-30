@@ -7,7 +7,21 @@
  * 同じ理由で `text === stableJson(JSON.parse(text))` は両辺が同じ壊れ方をして恒真になり、検査にならない。
  */
 export function stableJson(value: unknown): string {
-  return write(value, "") + "\n";
+  const text = keysInOrder(value) ? JSON.stringify(value, null, 1) : undefined;
+  return (text ?? write(value, "")) + "\n";
+}
+
+/** もう辞書順に並んでいるか。並んでいれば `JSON.stringify` の出力がそのまま正しい（公開済みの `data/` はほぼ全部これ）。 */
+function keysInOrder(v: unknown): boolean {
+  if (v === null || typeof v !== "object") return true;
+  if (Array.isArray(v)) return v.every(keysInOrder);
+  if (typeof (v as { toJSON?: unknown }).toJSON === "function") return false;
+  let last: string | undefined;
+  for (const [k, e] of Object.entries(v)) {
+    if ((last !== undefined && !(last < k)) || !keysInOrder(e)) return false;
+    last = k;
+  }
+  return true;
 }
 
 const byKey = ([a]: readonly [string, unknown], [b]: readonly [string, unknown]) => (a < b ? -1 : a > b ? 1 : 0);
@@ -61,13 +75,14 @@ export function jsonKeyOrderViolations(text: string): string[] {
       prev.pop();
       i++;
     } else if (c === '"') {
-      const { value, end } = readString(text, i);
+      const end = stringEnd(text, i);
       let k = end;
       while (k < text.length && /\s/.test(text[k])) k++;
       if (text[k] !== ":") {
         i = end;
         continue;
       }
+      const value = unescaped(text, i, end);
       const last = prev[prev.length - 1];
       if (last !== undefined && !(last < value)) violations.push(`keys out of order: "${last}" before "${value}"`);
       prev[prev.length - 1] = value;
@@ -81,26 +96,21 @@ export function jsonKeyOrderViolations(text: string): string[] {
 
 const ESCAPES: Record<string, string> = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f" };
 
-/** `at` の `"` から始まる文字列リテラルの中身（エスケープを解いたもの）と、閉じ引用符の次の位置。 */
-function readString(text: string, at: number): { value: string; end: number } {
-  let value = "";
-  let j = at + 1;
-  while (j < text.length) {
-    const c = text[j];
-    if (c === '"') return { value, end: j + 1 };
-    if (c === "\\") {
-      const e = text[j + 1];
-      if (e === "u") {
-        value += String.fromCharCode(parseInt(text.slice(j + 2, j + 6), 16));
-        j += 6;
-      } else {
-        value += ESCAPES[e] ?? e;
-        j += 2;
-      }
-      continue;
-    }
-    value += c;
-    j++;
+/** `at` の `"` から始まる文字列リテラルの、閉じ引用符の次の位置。 */
+function stringEnd(text: string, at: number): number {
+  let quote = text.indexOf('"', at + 1);
+  while (quote !== -1) {
+    let slashes = 0;
+    while (text[quote - 1 - slashes] === "\\") slashes++;
+    if (slashes % 2 === 0) return quote + 1;
+    quote = text.indexOf('"', quote + 1);
   }
-  return { value, end: text.length };
+  return text.length;
+}
+
+/** `at` から `end` までの文字列リテラルの中身（エスケープを解いたもの）。 */
+function unescaped(text: string, at: number, end: number): string {
+  const raw = text.slice(at + 1, end - 1);
+  if (!raw.includes("\\")) return raw;
+  return raw.replace(/\\(?:u([0-9a-fA-F]{4})|(.))/gs, (_, hex: string | undefined, c: string) => (hex ? String.fromCharCode(parseInt(hex, 16)) : ESCAPES[c] ?? c));
 }

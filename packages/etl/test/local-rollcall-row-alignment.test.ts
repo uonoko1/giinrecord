@@ -7,6 +7,7 @@ import { parseVotePdf as aomoriParse } from "../src/sources/local/aomori/votes-p
 import { parseVotePdf as akitaParse } from "../src/sources/local/akita/votes-pdf.ts";
 import { parseVotePdf as sagaParse } from "../src/sources/local/saga/votes-pdf.ts";
 import { legendKey } from "../src/sources/local/glyph-variants.ts";
+import "./pdf-once.ts";
 
 /**
  * # y 方向（その行がどの議案か）の検算（Issue #819）

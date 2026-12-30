@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readdir, readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { mkdtemp, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
@@ -60,7 +61,7 @@ const localPrefs = async (): Promise<string[]> =>
     .filter((e) => e.isDirectory() && e.name.startsWith("pref-")).map((e) => e.name).sort();
 
 const metaOf = async (p: string): Promise<LocalAssemblyMeta> =>
-  JSON.parse(await readFile(join(DATA, "assemblies", p, "meta.json"), "utf-8")) as LocalAssemblyMeta;
+  JSON.parse(readFileSync(join(DATA, "assemblies", p, "meta.json"), "utf-8")) as LocalAssemblyMeta;
 
 /* ==================== 1. 本番 data/ で何件あるかを数える（母数つき。#757） ==================== */
 
@@ -154,11 +155,11 @@ test("#951 本番 data/: rosterSeen + rosterAbsent == counts.members（195 会�
  */
 test("#951 本番 data/: meta.sessionRosterCoverage が rollcalls/ + members/index.json から作り直した値と一致", async () => {
   const prefs = await localPrefs();
-  const members = JSON.parse(await readFile(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[];
+  const members = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf-8")) as LocalMember[];
   let sessions = 0;
   for (const p of prefs) {
     const rcs: LocalRollCall[] = [];
-    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rcs.push(JSON.parse(await readFile(f, "utf-8")) as LocalRollCall);
+    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rcs.push(JSON.parse(readFileSync(f, "utf-8")) as LocalRollCall);
     const roster = members.filter((m) => m.assemblyId === p);
     assert.ok(roster.length > 0, `${p}: 名簿が空（検算が空回りする）`);
     const want = sessionRosterCoverageOf(rcs, roster);
@@ -278,7 +279,7 @@ test("#951 境をまたいでも、既存の 4 つの守りは 1 つも鳴らな
   assert.deepEqual(v.filter((x) => x.includes("1 任期")), [], "#928 の違反");
   assert.deepEqual(v, [], `不変条件違反（${v.length} 件）`);
   // **それでも `data/` には痕跡が残っている**——**これがこの PBI の成果物である**
-  const meta = JSON.parse(await readFile(join(dir, "assemblies", "pref-04", "meta.json"), "utf-8")) as LocalAssemblyMeta;
+  const meta = JSON.parse(readFileSync(join(dir, "assemblies", "pref-04", "meta.json"), "utf-8")) as LocalAssemblyMeta;
   assert.equal(meta.sessionRosterCoverage.find((r) => r.sessionId === "old")!.seatsChanged, 17,
     "**書き出した `data/` に残る**（ログに出すだけでは消える。#951）");
 });
@@ -543,7 +544,7 @@ test("#951 meta.sessionRosterCoverage を書き換えると validateLocalAssembl
   assert.deepEqual(await validateLocalAssemblies(dir), [], "書いた直後は緑");
   // **印を消す**（**運用者が「赤いのが邪魔だから」と手で消した形**）
   const path = join(dir, "assemblies", "pref-04", "meta.json");
-  const meta = JSON.parse(await readFile(path, "utf-8")) as LocalAssemblyMeta;
+  const meta = JSON.parse(readFileSync(path, "utf-8")) as LocalAssemblyMeta;
   meta.sessionRosterCoverage = meta.sessionRosterCoverage.map((r) => ({ ...r, seatsChanged: 0 }));
   const { writeFile } = await import("node:fs/promises");
   await writeFile(path, JSON.stringify(meta));

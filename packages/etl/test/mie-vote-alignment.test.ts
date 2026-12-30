@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseVotePdf, UNKNOWN_CELL, type VotePdf } from "../src/sources/local/mie/votes-pdf.ts";
+import "./pdf-once.ts";
 
 /**
  * # 三重: x 方向（列）と y 方向（行）の対応を測る（Issue #835）
