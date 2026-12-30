@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate } from "react-router";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readMeta, readRollCallIndex } from "../lib/data-files";
@@ -8,11 +9,9 @@ import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
 import { matchesTitle, TitleSearch } from "../components/TitleSearch";
-import { useState } from "react";
 
-/* ---------- data (build time only; ssr:false + prerender) ----------
- * `/rollcalls` and `/rollcalls/:session` share this route; both are prerendered
- * (app/lib/prerender.ts), which is what makes a `loader` legal under ssr:false. */
+// `/rollcalls` と `/rollcalls/:session` はどちらも prerender する（app/lib/prerender.ts）。
+// ssr:false で loader を持てるのはそのため。
 
 export type RollCallsLoaderData = { rollcalls: RollCallSummary[]; session: number | undefined; meta: DatasetMeta | null };
 
@@ -53,12 +52,9 @@ export default function RollCallsRoute() {
   );
 }
 
-/* ---------- page ---------- */
-
 /**
- * 採決一覧の折りたたみ（#363）。他の一覧（発言・議員一覧・議員ページ）と同じ 200 件。
- * 実データ: 回次「すべて」で 380 件（本番のスマホ幅で DOM 1,600・**43 画面**）。
- * 最大の回次は第221回の 120 件なので、回次で絞れば常に全件出る。
+ * 他の一覧（発言・議員一覧・議員ページ）と同じ件数。回次「すべて」は 380 件で、本番のスマホ幅で DOM 1,600・43 画面になる。
+ * 回次で絞っている間は折りたたまない。最大の回次（第221回）でも 120 件で、絞った上にボタンを押させない（議員一覧と同じ）。
  */
 export const ROLLCALLS_FOLD = 200;
 
@@ -75,14 +71,11 @@ export function RollCallsPage({
 }) {
   const sessions = sessionsDesc(rollcalls);
   const all = sortByDateDesc(session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session));
-  // 回次「すべて」は 380 件になり、スマホで 43 画面ぶんスクロールする（#363）。
-  // 回次で絞っている間は折りたたまない——最大の回次でも 120 件で、絞った上でさらに
-  // ボタンを押させるのは煩わしい（#340 の議員一覧と同じ考え方）。
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
   const hits = all.filter((r) => matchesTitle(r.title, query));
   const folded = session === undefined && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
-  const rows = folded ? all.slice(0, ROLLCALLS_FOLD) : hits;
+  const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
 
   return (
     <>
