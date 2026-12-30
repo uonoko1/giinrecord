@@ -56,6 +56,13 @@ describe("memberSources: そのページが実際に使った出典だけを出�
     expect(names(got)).toEqual(["参議院 議員一覧", "参議院 質問主意書"].sort());
   });
 
+  it("回次ごとに分かれた出典は、その回次の記録がある回次だけを出す。種別が違う記録の回次は数えない", () => {
+    const at = (kind: "bill" | "question" | "roster", session: number) => ({ house: "shugiin" as const, kind, name: `衆議院 ${kind}（第${session}回）`, url: `https://example.invalid/${kind}/${session}`, fetchedAt: "" });
+    const sources = [at("roster", 219), at("roster", 221), at("bill", 220), at("bill", 221), at("bill", 222), at("question", 221), at("question", 222)];
+    const records = [{ kind: "stance", session: 221 }, { kind: "bill", session: 222 }, { kind: "question", session: 222 }] as Partial<TimelineEntry>[];
+    expect(names(memberSources(sources, member("shugiin", records), 0))).toEqual(["衆議院 bill（第221回）", "衆議院 bill（第222回）", "衆議院 question（第222回）", "衆議院 roster（第219回）", "衆議院 roster（第221回）"]);
+  });
+
   it("記録が揃った参院議員 → 参院の全種別が出て、衆院の出典は1件も混ざらない", () => {
     const got = memberSources(
       meta.sources,
