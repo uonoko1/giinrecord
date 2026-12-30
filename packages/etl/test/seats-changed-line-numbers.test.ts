@@ -606,7 +606,7 @@ const OUT_OF_SCOPE: Readonly<Record<string, string>> = {
   // **⚠ 理由を訂正した**（#1033 の 3 巡目レビュー【E】）——**`toEqual` は確かに数え直しているが、
   // 同じファイルの docblock（53 行）が `96 会期` のまま 23 会期ぶん腐っていた。**
   // **直したうえで、下の「`16 議会 … N 会期` の N」の検査で次の腐りを止める。**
-  "apps/web/app/routes/session-roster-coverage-published.test.tsx": "`toEqual` が本番 `data/` から数え直して固定している（docblock の会期数は下の SESSIONS_PHRASE が見る）",
+  "apps/web/app/routes/session-roster-coverage-published.test.tsx": "`meta.json` の値と画面を突き合わせている（会期数は下限だけ）",
   // **⚠ 理由を訂正した**（#1033 の 3 巡目レビュー【E】）——**「数字を書いていない」は事実と違った。**
   // **379 行に `4,599`、390 行に `198,221` を書いている**（ref: `origin/main` = `42f9c225`）。
   // **ただし書いてあるのは「grep が何か所に当たるか」という過去の測定の記録であって、
@@ -680,9 +680,9 @@ test("#1033 「16 議会 … N 会期」と書いた所すべてで N が実測�
     for (const g of text.matchAll(SESSIONS_PHRASE)) hits.push({ path, n: g[1] });
   }
   // **母数**（**0 を緑にしない**。#757。**実測 2026-09-27 で 11 行 / 8 ファイル**）
-  assert.equal(hits.length, 10, `**「16 議会 … N 会期」と書いた行の数**（母数。実測。今は ${hits.length} 行）`);
-  assert.equal(new Set(hits.map((h) => h.path)).size, 7,
-    "**それを書いているファイルの数**（母数。**このファイル自身を除いた 7**——`git grep -l '16 議会'` は 8）");
+  assert.equal(hits.length, 9, `**「16 議会 … N 会期」と書いた行の数**（母数。実測。今は ${hits.length} 行）`);
+  assert.equal(new Set(hits.map((h) => h.path)).size, 6,
+    "**それを書いているファイルの数**（母数。**このファイル自身を除いた 6**）");
 
   // **どの行の N も実測の会期数**（**`96` のような古い値が 1 行でも残っていたら名指しして落ちる**）
   const stale = hits.filter((h) => !spellings(m.sessions).includes(h.n)).map((h) => `${h.path}: 16 議会 … ${h.n} 会期`);

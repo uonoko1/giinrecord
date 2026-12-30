@@ -513,6 +513,15 @@ export function rosterWindowOf(rosterAsOf: string, rollCalls: readonly { date: s
 }
 
 /**
+ * 手元にある名簿のうち、いちばん古いものの日付。元職は、最後に載っていた名簿を取得した日（`lastListedOn`）を持つ。
+ * 改選のあとは `rosterAsOf` だけが次の任期へ進む。前の任期の採決は元職を含めた名簿で読んであるので、窓の古い側はここから測る。
+ * `rosterAsOf` から測ると、任期の最初の会期を出している県が、改選のたびに正しいデータで止まる。
+ */
+export function oldestRosterOn(rosterAsOf: string, members: readonly { lastListedOn?: string }[]): string {
+  return [rosterAsOf, ...members.flatMap((m) => m.lastListedOn ?? [])].sort(cmp)[0];
+}
+
+/**
  * **`rollcalls/index.json` の行を、採決の原本から `votes` を落として作る**（#851）。
  * 作る側（`buildLocalAssembly`）と検算する側（`validateLocalAssemblies`）が共有する。手で写すと #840 のように index だけ古いまま残る。
  * 並びは日付の降順 → id 順。
@@ -909,8 +918,10 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       // **名簿の掲載日から 1 任期より遠い採決に、その名簿を当てていないこと**（#928。理由は `rosterWindowOf`）。
       // **`rollcalls/` のほうを正とする**（採決の日付が一次資料に最も近い形だから）。
       const w = rosterWindowOf(meta.rosterAsOf, rollCallsOnDisk);
+      const oldest = oldestRosterOn(meta.rosterAsOf, index);
+      const { daysBefore } = rosterWindowOf(oldest, rollCallsOnDisk);
       if (w.daysAfter > LOCAL_TERM_DAYS) v.push(`assemblies/${a.id}/meta.json: 最新の採決 ${String(w.last)} が rosterAsOf ${meta.rosterAsOf} の ${w.daysAfter} 日後で、1 任期（${LOCAL_TERM_DAYS} 日）を超えている（間に必ず選挙がある。#928）`);
-      if (w.daysBefore > LOCAL_TERM_DAYS) v.push(`assemblies/${a.id}/meta.json: 最古の採決 ${String(w.first)} が rosterAsOf ${meta.rosterAsOf} の ${w.daysBefore} 日前で、1 任期（${LOCAL_TERM_DAYS} 日）を超えている（間に必ず選挙がある。#928）`);
+      if (daysBefore > LOCAL_TERM_DAYS) v.push(`assemblies/${a.id}/meta.json: 最古の採決 ${String(w.first)} が、手元のいちばん古い名簿 ${oldest} の ${daysBefore} 日前で、1 任期（${LOCAL_TERM_DAYS} 日）を超えている（間に必ず選挙がある。#928）`);
       // **会期ごとの名簿の写り方が、公表した票と食い違っていないこと**（#951。`countChecked` と同じ理由）。
       // **`rollcalls/` と `members/index.json` のほうを正とする**（どちらも一次資料に近い側）。
       const cov = sessionRosterCoverageOf(rollCallsOnDisk, index);
