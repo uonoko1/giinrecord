@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { MemberDetail, TimelineEntry } from "../lib/data-contract";
 import member from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
-import { EXPANDED_SESSIONS, MemberPage, groupBySession } from "./member";
+import { ALL_FOLD, EXPANDED_SESSIONS, MemberPage, groupBySession } from "./member";
 
 // Issue #103: 第200回以降の採決が入ると1人の timeline が数百行になる。回次（国会の回次）ごとに折りたたみ、直近2回次だけ展開する。
 
@@ -51,6 +51,17 @@ describe("MemberPage 回次ごとの折りたたみ（すべて）", () => {
     expect(sections).toHaveLength(1);
     expect(sections[0].hasAttribute("open")).toBe(true);
     expect(sections[0].querySelector("summary")).toHaveTextContent("第217回国会");
+  });
+});
+
+describe("MemberPage 回次の見出しの件数", () => {
+  it("「さらに表示」の手前で切れた回次は、その回次の記録の数と、見えている数の両方を書く", async () => {
+    const newer = Array.from({ length: ALL_FOLD - 1 }, () => vote(221, "0605"));
+    const { container } = renderPage({ ...base, timeline: [...newer, vote(219, "1128"), vote(219, "1127"), vote(219, "1126")] });
+    const heads = () => [...container.querySelectorAll(".member-session-head")].map((s) => s.textContent);
+    expect(heads()).toEqual(["第221回国会199件", "第219回国会3件（うち1件を表示）"]);
+    await userEvent.click(screen.getByRole("button", { name: /さらに表示/ }));
+    expect(heads()).toEqual(["第221回国会199件", "第219回国会3件"]);
   });
 });
 
