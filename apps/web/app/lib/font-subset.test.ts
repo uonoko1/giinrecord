@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { parseGoogleFontsCss, renderFontsCss } from "./self-hosted-fonts";
-import { SUBSET_FAMILY, SUBSET_FILE, SUBSET_WEIGHT, formatSubsetChars, parseSubsetChars, subsetFace, subsetUnicodeRange } from "./font-subset";
+import { SUBSET_FAMILY, SUBSET_FILE, SUBSET_WEIGHT, formatSubsetChars, missingFromSubset, parseSubsetChars, subsetFace, subsetUnicodeRange } from "./font-subset";
 
 describe("subsetUnicodeRange（サブセットが持つ字を unicode-range にする）", () => {
   it("連続するコードポイントは範囲にまとめる", () => {
@@ -100,5 +100,12 @@ describe("fonts.css に差し替えたとき", () => {
     expect(out).toContain("font-display: swap;");
     expect(out).toContain("unicode-range: U+4E00;");
     expect(out).toContain("font-weight: 700;");
+  });
+});
+
+describe("サブセットに無い字を、読める字と読めない字に分ける", () => {
+  it("外字・置換文字・未割り当て・制御文字は、端末の書体でも読めない", () => {
+    const unreadable = ["\uE000", "\uFFFD", "\u0378", "\u0007"];
+    expect(missingFromSubset(["鑫", "一", ...unreadable], new Set(["一"]))).toEqual({ fallback: ["鑫"], unreadable: [...unreadable].sort() });
   });
 });
