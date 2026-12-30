@@ -158,9 +158,13 @@ jobs:
           # --stats: 転送量と所要を残し、成功時との差を見られるようにする
           # 注: deploy 鍵は authorized_keys の command= で rrsync に固定されているので、
           #     失敗時に ssh で VPS の状態を採ることはできない（別の手段が要る）
-          rsync -az --delete --exclude '.well-known' --timeout=120 --stats \
-            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" \
-            site/ "$USER@$HOST:$TARGET_DIR/"   # deploy 鍵は rrsync /var/www/giinrecord に制限（deploy/ops-user-setup.sh）
+          # deploy 鍵は rrsync /var/www/giinrecord に制限（deploy/ops-user-setup.sh）
+          #
+          # HTML が読む部品（assets/）を先に置き、古い部品は最後に消す。1 回で送ると HTML が 16 秒ほど先に
+          # 着き、その間の部品の 404 を Cloudflare が約 3 分覚えて、画面が動かなくなる（2026-12-31 に本番で実測）。
+          export RSYNC_RSH="ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes"
+          rsync -az --timeout=120 --stats site/assets/ "$USER@$HOST:$TARGET_DIR/assets/"
+          rsync -az --delete-after --exclude '.well-known' --timeout=120 --stats site/ "$USER@$HOST:$TARGET_DIR/"
       - name: Summary
         env:
           ENVIRONMENT: ${{ inputs.environment }}
