@@ -1,10 +1,7 @@
 import { Link } from "react-router";
 import { InstallLink } from "../InstallLink";
 
-/**
- * 節「規約とプライバシー」。計測の説明は /privacy に置く（#166, #167）。
- * 末尾の InstallLink（#191）は対応ブラウザでマウント後にだけ描画され、プリレンダー HTML は変わらない。
- */
+/** 閲覧時に記録する情報の説明はこの節に書かず、/privacy に置く（#167）。 */
 export function PoliciesSection() {
   return (
     <section id="policies" className="section" aria-labelledby="policies-heading">
