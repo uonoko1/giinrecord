@@ -48,10 +48,12 @@ export interface SeoInput {
   pathname: string;
   /** "article" for a single record page. */
   type?: "website" | "article";
+  /** 表紙の右上に出している親ページへのリンクと、このページの見出し。検索結果の URL の代わりに出る（パンくず）。 */
+  breadcrumb?: { parent: { name: string; pathname: string }; name: string };
   origin?: string;
 }
 
-export function seoMeta({ title, description, pathname, type = "website", origin = siteOrigin() }: SeoInput) {
+export function seoMeta({ title, description, pathname, type = "website", breadcrumb, origin = siteOrigin() }: SeoInput) {
   const fullTitle = title ? `${title} ・ ${SITE_NAME}` : SITE_NAME;
   const url = canonicalUrl(origin, pathname);
   return [
@@ -67,7 +69,27 @@ export function seoMeta({ title, description, pathname, type = "website", origin
     { property: "og:image:width", content: String(OG_IMAGE_SIZE.width) },
     { property: "og:image:height", content: String(OG_IMAGE_SIZE.height) },
     { name: "twitter:card", content: "summary_large_image" },
+    ...(breadcrumb ? [breadcrumbJsonLd(breadcrumb, origin)] : []),
   ];
+}
+
+/** 最後の項目（このページ）に URL は要らない: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb */
+function breadcrumbJsonLd({ parent, name }: NonNullable<SeoInput["breadcrumb"]>, origin: string) {
+  return {
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: parent.name, item: canonicalUrl(origin, parent.pathname) },
+        { "@type": "ListItem", position: 2, name },
+      ],
+    },
+  };
+}
+
+/** トップページだけに置く: https://developers.google.com/search/docs/appearance/site-names */
+export function siteNameJsonLd(origin = siteOrigin()) {
+  return { "script:ld+json": { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: canonicalUrl(origin, "/") } };
 }
 
 /**
