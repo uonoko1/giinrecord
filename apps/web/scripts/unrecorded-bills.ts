@@ -5,12 +5,13 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { defaultDataDir, readBills, readRollCallIndex } from "../app/lib/data-files";
+import { defaultDataDir, readBills, readLawAbbreviations, readRollCallIndex } from "../app/lib/data-files";
+import { withLaws } from "../app/lib/law-names";
 import { UNRECORDED_BILLS_PATH, unrecordedBills } from "../app/lib/unrecorded-bills";
 
 const dataDir = defaultDataDir();
 const dst = path.join(process.env.BUILD_DIR ?? path.resolve(process.cwd(), "build/client"), UNRECORDED_BILLS_PATH);
-const bills = unrecordedBills(await readBills(dataDir), await readRollCallIndex(dataDir));
+const bills = withLaws(unrecordedBills(await readBills(dataDir), await readRollCallIndex(dataDir)), await readLawAbbreviations(dataDir));
 await mkdir(path.dirname(dst), { recursive: true });
 await writeFile(dst, JSON.stringify(bills));
 console.log(`unrecorded bills: ${bills.length} -> ${dst}`);

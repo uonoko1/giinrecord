@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate } from "react-router";
+import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
-import { defaultDataDir, readMeta, readRollCallIndex } from "../lib/data-files";
+import { defaultDataDir, readLawAbbreviations, readMeta, readRollCallIndex } from "../lib/data-files";
 import { formatDate, formatDateTime } from "../lib/format";
+import { type WithLaws, withLaws } from "../lib/law-names";
 import { sessionsDesc, sortByDateDesc } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
+import { AbbreviationSource, MatchedAbbreviations } from "../components/MatchedAbbreviations";
 import { TitleSearch } from "../components/TitleSearch";
 import { UnrecordedBills } from "../components/UnrecordedBills";
 import { searchTitles } from "../lib/title-search";
@@ -15,16 +18,24 @@ import { searchTitles } from "../lib/title-search";
 // `/rollcalls` と `/rollcalls/:session` はどちらも prerender する（app/lib/prerender.ts）。
 // ssr:false で loader を持てるのはそのため。
 
-export type RollCallsLoaderData = { rollcalls: RollCallSummary[]; session: number | undefined; meta: DatasetMeta | null };
+type SearchedRollCall = RollCallSummary & WithLaws;
+
+export type RollCallsLoaderData = {
+  rollcalls: SearchedRollCall[];
+  session: number | undefined;
+  meta: DatasetMeta | null;
+  /** 法律の略称の出典。略称の一覧が無ければ省く */
+  abbreviations?: LawAbbreviations["source"];
+};
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<RollCallsLoaderData> {
   const dir = defaultDataDir();
-  const [rollcalls, meta] = await Promise.all([readRollCallIndex(dir), readMeta(dir)]);
+  const [rollcalls, meta, laws] = await Promise.all([readRollCallIndex(dir), readMeta(dir), readLawAbbreviations(dir)]);
   const session = params.session === undefined ? undefined : Number(params.session);
   if (session !== undefined && !rollcalls.some((r) => r.session === session)) {
     throw new Response("Not Found", { status: 404 });
   }
-  return { rollcalls, session, meta };
+  return { rollcalls: withLaws(rollcalls, laws), session, meta, abbreviations: laws?.source };
 }
 
 function pageTitle(session: number | undefined): string {
@@ -42,19 +53,21 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 }
 
 export default function RollCallsRoute() {
-  const { rollcalls, session, meta } = useLoaderData<typeof loader>();
+  const { rollcalls, session, meta, abbreviations } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   return (
     <RollCallsPage
       rollcalls={rollcalls}
       session={session}
       meta={meta}
+      abbreviations={abbreviations}
       onSessionChange={(s) => navigate(s === undefined ? "/rollcalls" : `/rollcalls/${s}`)}
     />
   );
 }
 
-const titleOf = (r: RollCallSummary) => r.title;
+const titleOf = (r: SearchedRollCall) => r.title;
+const lawsOf = (r: SearchedRollCall) => r.laws;
 
 /**
  * 他の一覧（発言・議員一覧・議員ページ）と同じ件数。回次「すべて」は 380 件で、本番のスマホ幅で DOM 1,600・43 画面になる。
@@ -67,18 +80,14 @@ export function RollCallsPage({
   session,
   onSessionChange,
   meta,
-}: {
-  rollcalls: RollCallSummary[];
-  session: number | undefined;
-  onSessionChange: (session: number | undefined) => void;
-  meta: DatasetMeta | null;
-}) {
+  abbreviations,
+}: RollCallsLoaderData & { onSessionChange: (session: number | undefined) => void }) {
   const sessions = sessionsDesc(rollcalls);
   const all = sortByDateDesc(session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session));
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
-  const { hits, split } = searchTitles(all, query, titleOf);
-  const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf).hits.length - hits.length;
+  const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
+  const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf, lawsOf).hits.length - hits.length;
   const folded = session === undefined && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
   const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
 
@@ -147,6 +156,7 @@ export function RollCallsPage({
                   {" ・ "}第{r.session}回国会{" ・ "}
                   {r.result}
                 </p>
+                <MatchedAbbreviations laws={r.laws} query={query} />
               </li>
             ))}
           </ul>
@@ -169,6 +179,7 @@ export function RollCallsPage({
 
         <footer className="rollcall-source">
           <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>
+          {abbreviations && <AbbreviationSource source={abbreviations} />}
           <p>評価・採点はしません。記録をそのまま並べています。</p>
         </footer>
       </main>
