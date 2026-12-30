@@ -277,9 +277,16 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
 
             <section className="section" aria-label="議員一覧" id={listId}>
               {fold.groups.length === 0 ? (
-                <p className="note">
-                  {query === "" || fieldMatch ? "該当する議員はいません。" : `${heading}に、氏名・ふりがなが「${query}」に一致する人はいません。`}
-                </p>
+                <>
+                  <p className="note">
+                    {query === "" || fieldMatch ? "該当する議員はいません。" : `${heading}に、氏名・ふりがなが「${query}」に一致する人はいません。`}
+                  </p>
+                  {query !== "" && !hasOthers && (
+                    <p className="note">
+                      この欄は、住所や郵便番号ではさがせません。住所からは、<Link to="/">トップの郵便番号の欄</Link>でさがせます。
+                    </p>
+                  )}
+                </>
               ) : (
                 fold.groups.map((s) => (
                   <div key={s.row} className="members-row-group">
