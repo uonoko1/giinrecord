@@ -1,11 +1,4 @@
 import { useId } from "react";
-import { normalizeForSearch } from "../lib/member-search";
-
-/** 空白で区切った語をすべて含むか。全角と半角、かなとカナの違いは無視する。 */
-export function matchesTitle(text: string, query: string): boolean {
-  const target = normalizeForSearch(text);
-  return query.split(/\s+/).every((word) => target.includes(normalizeForSearch(word)));
-}
 
 /** 採決・表決の一覧を案件名で絞る欄（国会と地方で共通）。JavaScript が無いと動かないので、その環境では CSS で隠す。 */
 export function TitleSearch({
@@ -15,6 +8,7 @@ export function TitleSearch({
   query,
   onQuery,
   shown,
+  split,
   total,
 }: {
   label: string;
@@ -24,6 +18,8 @@ export function TitleSearch({
   query: string;
   onQuery: (query: string) => void;
   shown: number;
+  /** 入力をそのまま含むものは無く、区切った語をすべて含むものを出している */
+  split: boolean;
   total: number;
 }) {
   const id = useId();
@@ -36,7 +32,9 @@ export function TitleSearch({
       <input id={id} type="search" className="title-search__input" value={query} onChange={(e) => onQuery(e.target.value)} placeholder={placeholder} autoComplete="off" />
       <p className="note" role="status">
         {query.trim() !== "" &&
-          (shown === 0 ? `${all}に、${label}が「${query}」に一致するものはありません。` : `「${query}」に一致 ${shown.toLocaleString("ja-JP")} 件（${all}のうち）`)}
+          (shown === 0
+            ? `${all}に、${label}が「${query}」に一致するものはありません。正式な件名で載せているので、ニュースの呼び名では見つからないことがあります。件名に入っていそうな短い語でさがしてください。`
+            : `${split ? `「${query}」と続けて書いた${label}はありません。語に区切ると一致` : `「${query}」に一致`} ${shown.toLocaleString("ja-JP")} 件（${all}のうち）`)}
       </p>
     </div>
   );

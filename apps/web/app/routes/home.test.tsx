@@ -81,6 +81,12 @@ describe("Home", () => {
     expect(screen.getByRole("link", { name: /議員一覧/ })).toHaveAttribute("href", "/members");
   });
 
+  it("さがす入口から、全部の回次の採決を件名でさがす一覧へ 1 回で行ける", () => {
+    renderHome();
+    const entry = screen.getByRole("region", { name: "さがす" });
+    expect(within(entry).getByRole("link", { name: /採決一覧.*件名でさがす/ })).toHaveAttribute("href", "/rollcalls");
+  });
+
   it("郵便番号の入力欄がさがす入口にある（#112）", () => {
     renderHome();
     const entry = screen.getByRole("region", { name: "さがす" });

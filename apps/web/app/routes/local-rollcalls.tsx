@@ -2,12 +2,13 @@ import { useState } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "react-router";
 import { SiteFooter } from "../components/SiteFooter";
 import { CoverBrand } from "../components/CoverBrand";
-import { matchesTitle, TitleSearch } from "../components/TitleSearch";
+import { TitleSearch } from "../components/TitleSearch";
 import { findAssembly } from "../lib/assemblies";
 import type { Assembly, LocalRollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalRollCallSummaries } from "../lib/data-files";
 import { formatDate } from "../lib/format";
 import { seoMeta } from "../lib/seo";
+import { searchTitles } from "../lib/title-search";
 import "../styles/pages.css";
 import "./assemblies.css";
 
@@ -54,7 +55,8 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
   const omitted = rollCalls.length - shown.length;
   const [query, setQuery] = useState("");
   // 行は作り直さずに隠す。1,079 件の絞り込みを消すときの待ちが約 1 秒から約 0.5 秒に減る（実測）。
-  const hits = new Set(shown.filter((r) => matchesTitle(`${r.title} ${r.kind ?? ""} ${r.number ?? ""}`, query)));
+  const found = searchTitles(shown, query, (r) => `${r.title} ${r.kind ?? ""} ${r.number ?? ""}`);
+  const hits = new Set(found.hits);
   return (
     <>
       <main className="page assembly local-rollcalls">
@@ -82,7 +84,7 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
             <h2 id="local-rollcalls-heading" className="section__title">
               表決
             </h2>
-            <TitleSearch label="議案名・種別・番号" placeholder="例：請願" scope={`${name}の表決`} query={query} onQuery={setQuery} shown={hits.size} total={shown.length} />
+            <TitleSearch label="議案名・種別・番号" placeholder="例：請願" scope={`${name}の表決`} query={query} onQuery={setQuery} shown={hits.size} split={found.split} total={shown.length} />
             <div className="assemblies-table-wrap" hidden={hits.size === 0}>
               <table role="table" className="table-stack assembly-sessions" aria-label="表決">
                 <thead role="rowgroup">
