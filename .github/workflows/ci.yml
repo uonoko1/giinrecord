@@ -302,8 +302,8 @@ jobs:
           set -euo pipefail
           command -v bats >/dev/null || sudo apt-get install -y -qq bats
           n=$(find .claude/skills/verify -maxdepth 1 -name '*.bats' | wc -l)
-          echo ".bats ファイル: $n（床 2）"
-          [ "$n" -ge 2 ] || { echo "FAIL: .bats が床を割った。消したなら床も直す"; exit 1; }
+          echo ".bats ファイル: $n（床 3）"
+          [ "$n" -ge 3 ] || { echo "FAIL: .bats が床を割った。消したなら床も直す"; exit 1; }
           bats .claude/skills/verify/*.bats
   test-etl-1:
     runs-on: ubuntu-latest

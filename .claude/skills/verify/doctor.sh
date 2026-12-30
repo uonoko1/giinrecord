@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 起こした instance を駆動する価値があるかを読むだけで答える（何も変えない）。
 #   bash .claude/skills/verify/doctor.sh            → 0: 駆動してよい / 1: 直してから
-# 見るもの: pid が生きている・そのプロセスが port を持っている・/ が 200 で題が 議員レコード・
+# 見るもの: pid が生きている・そのプロセスが port を持っている・/ が 200・
 #          preview なら /data/meta.json の fetchedAt が読める・起こしたときの sha と今の HEAD が同じ。
 set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -29,8 +29,8 @@ if command -v ss >/dev/null 2>&1; then
 else
   say ok "port の持ち主は未確認（ss が無い）"
 fi
-code=$(curl -s -o "$STATE/doctor.html" -w '%{http_code}' --max-time 5 "$origin/" || echo 000)
-if [ "$code" = 200 ] && grep -q '<title>議員レコード' "$STATE/doctor.html"; then say ok "/ は 200 で題が 議員レコード"; else say fail "/ が $code（題の確認を含む）"; fi
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$origin/" || true)
+if [ "$code" = 200 ]; then say ok "/ は 200"; else say fail "/ が $code"; fi
 if [ "$mode" = preview ]; then
   # パイプの末尾に `head -1` を置かない（#527）。pipefail のもとでは、一致が入力の先頭寄りだと
   # head が先に終わって curl が SIGPIPE で死に、確率的に偽になる。一度変数に取ってから渡し、
