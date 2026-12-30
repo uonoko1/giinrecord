@@ -1,18 +1,23 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { renderToString } from "react-dom/server";
 import { render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, useLocation } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RollCall } from "../lib/data-contract";
 import type { RollCallBill, RollCallOutcome } from "../lib/data-files";
 import meta from "../test-fixtures/meta";
 import fixture from "../test-fixtures/rollcall.json";
-import { RollCallPage, meta as routeMeta } from "./rollcall";
+import { RollCallPage, loader, meta as routeMeta, shouldRevalidate } from "./rollcall";
 
 const rollCall = fixture as RollCall;
 
 function renderPage(rc: RollCall = rollCall, outcome: RollCallOutcome = {}) {
   return render(
     <MemoryRouter>
-      <RollCallPage rollCall={rc} outcome={outcome} meta={meta} />
+      <RollCallPage rollCall={rc} districts={[]} outcome={outcome} meta={meta} />
     </MemoryRouter>,
   );
 }
@@ -99,7 +104,7 @@ describe("RollCallPage 会派", () => {
   it("会派は人数の多い順に並ぶ（データの順序ではなく）", () => {
     renderPage();
     const names = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(names).toEqual(["審議の記録", "れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
+    expect(names).toEqual(["審議の記録", "選挙区でさがす", "れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
   });
   it("会派ごとの集計（人数・賛成・反対）を出す", () => {
     renderPage();
@@ -154,12 +159,12 @@ describe("meta()", () => {
   const args = { data: { rollCall: { ...rollCall, id: "r_1" }, outcome: { decision: "否決" }, meta }, location: { pathname: "/rollcalls/209/r_old" } } as unknown as Parameters<typeof routeMeta>[0];
   it("title は案件名・議決日・賛否で、議事日程の番号は付けない", () => {
     const title = "日程第１１　森林法の一部を改正する法律案（内閣提出、衆議院送付）";
-    const tags = routeMeta({ ...args, data: { rollCall: { ...rollCall, title }, outcome: {}, meta } });
+    const tags = routeMeta({ ...args, data: { rollCall: { ...rollCall, title }, districts: [], outcome: {}, meta } });
     expect(tags).toContainEqual({ title: "森林法の一部を改正する法律案（内閣提出、衆議院送付） ・ 参議院 2026.07.24 採決の賛否 ・ 議員レコード" });
     expect(tags).toContainEqual({ name: "description", content: expect.stringContaining("2026.07.24") });
   });
   it("説明文は日付・議決の結果・人数から始まり、結果が分からなければ人数だけを書く", () => {
-    const description = (outcome: RollCallOutcome) => routeMeta({ ...args, data: { rollCall, outcome, meta } }).find((t) => "name" in t && t.name === "description");
+    const description = (outcome: RollCallOutcome) => routeMeta({ ...args, data: { rollCall, districts: [], outcome, meta } }).find((t) => "name" in t && t.name === "description");
     expect(description({ decision: "否決" })).toMatchObject({ content: expect.stringMatching(/^2026\.07\.24 参議院本会議 否決。賛成 3 ・ 反対 6 ・ 投票総数 9。/) });
     expect(description({})).toMatchObject({ content: expect.stringMatching(/^2026\.07\.24 参議院本会議の記名投票。賛成 3 ・ 反対 6 ・ 投票総数 9。/) });
   });
@@ -172,5 +177,92 @@ describe("meta()", () => {
     expect(routeMeta({ data: undefined, location: { pathname: "/x" } } as unknown as Parameters<typeof routeMeta>[0])).toEqual([
       { title: "議員レコード" },
     ]);
+  });
+});
+
+describe("RollCallPage 選挙区", () => {
+  const DISTRICTS: Record<string, string> = { m_010001: "鳥取・島根", m_022003: "東京", m_016007: "沖縄", m_025027: "沖縄" };
+  const located = { ...rollCall, votes: rollCall.votes.filter((v) => v.memberId in DISTRICTS || !v.memberId).map((v) => (v.memberId ? { ...v, district: DISTRICTS[v.memberId] } : v)) };
+  function Search() {
+    return <output data-testid="search">{decodeURIComponent(useLocation().search)}</output>;
+  }
+  function renderAt(url: string) {
+    render(
+      <MemoryRouter initialEntries={[url]}>
+        <RollCallPage rollCall={located} districts={["東京", "鳥取・島根", "沖縄"]} outcome={{}} meta={meta} />
+        <Search />
+      </MemoryRouter>,
+    );
+    return screen.getByRole("region", { name: "選挙区でさがす" });
+  }
+
+  it("JavaScript が無くても、氏名の横に選挙区が出る。照合できない票には出さず、その人数を書く", () => {
+    const html = renderToString(
+      <MemoryRouter>
+        <RollCallPage rollCall={located} districts={["東京", "鳥取・島根", "沖縄"]} outcome={{}} meta={meta} />
+      </MemoryRouter>,
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const rows = [...doc.querySelectorAll(".rollcall-vote")].map((li) => li.textContent);
+    expect(rows).toContain("反対青木 一彦鳥取・島根");
+    expect(rows).toContain("賛成伊勢崎 賢治");
+    expect(rows).toHaveLength(located.votes.length);
+    expect(html).toContain("1名は、名簿と照合できず");
+  });
+  it("選挙区を選ぶと、その選挙区の議員の票だけが会派付きで出て、選んだ選挙区は URL に残る", async () => {
+    const region = renderAt("/rollcalls/221/x");
+    expect(within(region).queryAllByRole("listitem")).toHaveLength(0);
+    await userEvent.selectOptions(within(region).getByRole("combobox", { name: "選挙区" }), "沖縄");
+    expect(within(region).getAllByRole("listitem").map((r) => r.textContent)).toEqual(["賛成伊波 洋一沖縄の風", "賛成高良 沙哉沖縄の風"]);
+    expect(within(region).getByRole("status")).toHaveTextContent("沖縄の議員 2名");
+    expect(screen.getByTestId("search")).toHaveTextContent("?district=沖縄");
+  });
+  it("選挙区つきの URL で開くと、選んだ状態で出る", () => {
+    expect(within(renderAt("/rollcalls/221/x?district=東京")).getAllByRole("listitem").map((r) => r.textContent)).toEqual(["反対赤松 健自由民主党・無所属の会"]);
+  });
+  it("データに無い選挙区の URL は、選ばれていない扱いにする", () => {
+    const region = renderAt("/rollcalls/221/x?district=横浜");
+    expect(within(region).queryAllByRole("listitem")).toHaveLength(0);
+    expect(within(region).getByRole("combobox", { name: "選挙区" })).toHaveValue("");
+    expect(within(region).getByRole("status")).toBeEmptyDOMElement();
+  });
+  it("照合できた票が 1 つも無い採決には、選択欄を出さず、載せていないことを書く", () => {
+    renderPage();
+    const region = screen.getByRole("region", { name: "選挙区でさがす" });
+    expect(within(region).queryByRole("combobox")).not.toBeInTheDocument();
+    expect(region).toHaveTextContent("選挙区を載せていません");
+  });
+  it("選挙区を選んだだけでは、データを取り直さない", () => {
+    const at = (url: string) => new URL(url, "https://giinrecord.jp");
+    const ask = (to: string) => shouldRevalidate({ currentUrl: at("/rollcalls/221/x"), nextUrl: at(to), defaultShouldRevalidate: true } as never);
+    expect(ask("/rollcalls/221/x?district=東京")).toBe(false);
+    expect(ask("/rollcalls/221/y")).toBe(true);
+  });
+});
+
+describe("loader 選挙区", () => {
+  let dir: string;
+  const write = async (file: string, value: unknown) => {
+    await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
+    await writeFile(path.join(dir, file), JSON.stringify(value));
+  };
+  beforeEach(async () => {
+    dir = await mkdtemp(path.join(tmpdir(), "rollcall-district-"));
+    vi.stubEnv("SEIJI_DATA_DIR", dir);
+  });
+  afterEach(async () => {
+    vi.unstubAllEnvs();
+    await rm(dir, { recursive: true });
+  });
+  it("選挙の後の名簿しか無い回次でも、採決の日の選挙区を付ける", async () => {
+    const votes = [
+      { memberId: "m_1", nameText: "移った 人", group: "あ", value: "賛成" },
+      { memberId: "", nameText: "照合 できず", group: "あ", value: "賛成" },
+    ];
+    await write("rollcalls/217/217-0620-v001.json", { ...rollCall, id: "217-0620-v001", session: 217, date: "2025-06-20", votes });
+    await write("members/m_1.json", { terms: [{ district: "比例", sessionFrom: 217, sessionTo: 222, to: "2031-07-28" }, { district: "鳥取・島根", sessionFrom: 216, sessionTo: 216, to: "2025-07-28" }] });
+    const data = await loader({ params: { session: "217", id: "217-0620-v001" } } as never);
+    expect(data.rollCall.votes.map((v) => v.district)).toEqual(["鳥取・島根", undefined]);
+    expect(data.districts).toEqual(["鳥取・島根"]);
   });
 });
