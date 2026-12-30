@@ -61,7 +61,8 @@ function useSingleHeadMeta(key: string) {
 const count = (n: number) => n.toLocaleString("ja-JP");
 
 const PREFECTURES = 47;
-const otherLabel = (o: FieldMatch & { count: number }) => `${fieldMatchLabel(o)} ${count(o.count)} 名`;
+const sameField = (a: FieldMatch | null, b: FieldMatch) => a?.field === b.field && a.term === b.term;
+const otherLabel = (o: FieldMatch & { count: number; formerOnly: boolean }) => `${fieldMatchLabel(o)}${o.formerOnly ? "元職" : ""} ${count(o.count)} 名`;
 
 /**
  * 名簿の全件は lib/members.ts に分けてある（数えるだけのページに gzip 40KB を読ませないため）。
@@ -108,6 +109,11 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
     applyScope(next ? { ...scope, includeFormer: true } : { ...scope, includeFormer: false, group: "", district: "" });
   }
 
+  function chooseField(next: FieldMatch | null, formerOnly: boolean) {
+    setFieldMatch(next);
+    if (next && formerOnly) changeIncludeFormer(true);
+  }
+
   // 既定は現職（最新回次の名簿に載っている人）だけ。元職も事実なのでトグルで同じ一覧に出す。current が無い古いデータは現職扱い。
   const inAssembly = useMemo(() => members.filter((m) => !assemblyId || memberAssemblyId(m) === assemblyId), [members, assemblyId]);
   const all = useMemo(() => inAssembly.filter((m) => includeFormer || m.current !== false), [inAssembly, includeFormer]);
@@ -120,7 +126,12 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
     [query, fieldMatch, assemblyName],
   );
   const hits = useMemo(() => search(inScope), [search, inScope]);
-  const others = useMemo(() => otherFieldMatches(inScope, query, assemblyName), [inScope, query, assemblyName]);
+  // 現職に一致が無い語（現職のいない会派など）は、元職の一致を出す。
+  const others = useMemo(() => {
+    const shown = otherFieldMatches(inScope, query, assemblyName).map((o) => ({ ...o, formerOnly: false }));
+    const former = otherFieldMatches(formerInScope, query, assemblyName).map((o) => ({ ...o, formerOnly: true }));
+    return [...shown, ...former.filter((o) => !shown.some((s) => sameField(s, o)))];
+  }, [inScope, formerInScope, query, assemblyName]);
   const formerHits = useMemo(() => (normalizeForSearch(query) === "" ? 0 : search(formerInScope).length), [query, search, formerInScope]);
   const hasOthers = others.length > 0 || formerHits > 0;
   const formerLabel = `元職 ${count(formerHits)} 名も含める`;
@@ -248,9 +259,9 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                 <div className="members-others" role="group" aria-label="ほかの一致">
                   <span className="members-field__label">ほかの一致</span>
                   {others.map((o) => {
-                    const pressed = fieldMatch?.field === o.field && fieldMatch.term === o.term;
+                    const pressed = sameField(fieldMatch, o);
                     return (
-                      <button key={fieldMatchLabel(o)} type="button" className="members-other" aria-pressed={pressed} onClick={() => setFieldMatch(pressed ? null : o)}>
+                      <button key={fieldMatchLabel(o)} type="button" className="members-other" aria-pressed={pressed} onClick={() => chooseField(pressed ? null : o, o.formerOnly)}>
                         {otherLabel(o)}
                       </button>
                     );

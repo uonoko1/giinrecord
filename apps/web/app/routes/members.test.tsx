@@ -156,6 +156,29 @@ describe("/members", () => {
       expect(screen.getByRole("checkbox", { name: "元職も含める" })).toBeChecked();
     });
 
+    it("現職のいない会派の名前は、元職の一致を人数つきで示し、押すとその人たちが並ぶ。もう一度押すと戻る", async () => {
+      const user = userEvent.setup();
+      const former = { ...members[0], id: "m_f", name: "元 職太郎", kana: "もと しょくたろう", group: "れいわ新選組", current: false };
+      renderMembers([...members, former]);
+      await user.type(search(), "れいわ");
+      const button = within(screen.getByRole("group", { name: "ほかの一致" })).getByRole("button", { name: "会派名に「れいわ」を含む元職 1 名" });
+      expect(screen.getByRole("status")).toHaveTextContent("0 名 ほかの一致：会派名に「れいわ」を含む元職 1 名");
+      await user.click(button);
+      expect(names()).toEqual(["元 職太郎"]);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+      expect(button).toHaveFocus();
+      expect(screen.getByRole("checkbox", { name: "元職も含める" })).toBeChecked();
+      await user.click(button);
+      expect(names()).toEqual([]);
+    });
+
+    it("現職にも一致がある会派は、元職だけのボタンを重ねて出さない", async () => {
+      const user = userEvent.setup();
+      renderMembers([...members, { ...members[0], id: "m_f", name: "元 職太郎", kana: "もと しょくたろう", current: false }]);
+      await user.type(search(), members[0].group);
+      expect(within(screen.getByRole("group", { name: "ほかの一致" })).getAllByRole("button")).toHaveLength(1);
+    });
+
     it("字体のちがう氏名も拾い、公式の表記のまま出して、字体がちがうことを人数で示す", async () => {
       const user = userEvent.setup();
       renderMembers([
