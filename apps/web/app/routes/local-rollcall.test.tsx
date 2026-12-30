@@ -234,8 +234,8 @@ describe("LocalRollCallPage 議決結果が一次資料に無いとき（#1003�
   it("resultAbsent が無い（＝結果が読めている）採決には、その注記を出さない", () => {
     renderShiga(present);
     expect(screen.queryByTestId("local-rollcall-result-absent")).not.toBeInTheDocument();
-    // 議決結果の原文は見出しの補足行にそのまま出る（`resultAbsent` の注記に置き換わらない）
-    expect(document.querySelector(".rollcall-note")).toHaveTextContent("議案等 ・ 承認");
+    // 議決結果の原文がそのまま出る（`resultAbsent` の注記に置き換わらない）
+    expect(document.querySelector(".rollcall-result")).toHaveTextContent(/^承認$/);
   });
 
   /** `number` も空（滋賀は 163 件すべて空）。`.filter(Boolean)` で落ちた結果、見出しが「議案等」だけになっていた。 */
@@ -302,7 +302,7 @@ describe("LocalRollCallPage 議決結果の欄が「〃」の採決（#1609）",
 
   it("上の行から継いだ結果を出し、一次資料の欄が「〃」であることを添える", () => {
     renderPage({ ...withCounts, result: "原案可決", resultRaw: "〃" });
-    expect(document.querySelector(".rollcall-note")).toHaveTextContent(/ ・ 原案可決$/);
+    expect(document.querySelector(".rollcall-result")).toHaveTextContent(/^原案可決$/);
     expect(dittoNote()).toHaveTextContent("議決結果の欄は、一次資料では「〃」（上の行と同じ）です。上の行の「原案可決」を書いています。");
   });
 

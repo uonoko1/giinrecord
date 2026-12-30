@@ -2,16 +2,17 @@ import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import type { RollCall } from "../lib/data-contract";
+import type { RollCallBill, RollCallOutcome } from "../lib/data-files";
 import meta from "../test-fixtures/meta";
 import fixture from "../test-fixtures/rollcall.json";
 import { RollCallPage, meta as routeMeta } from "./rollcall";
 
 const rollCall = fixture as RollCall;
 
-function renderPage(rc: RollCall = rollCall) {
+function renderPage(rc: RollCall = rollCall, outcome: RollCallOutcome = {}) {
   return render(
     <MemoryRouter>
-      <RollCallPage rollCall={rc} meta={meta} />
+      <RollCallPage rollCall={rc} outcome={outcome} meta={meta} />
     </MemoryRouter>,
   );
 }
@@ -21,7 +22,7 @@ describe("RollCallPage 見出し", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(rollCall.title);
     expect(screen.getByText("2026.07.24")).toBeInTheDocument();
-    expect(screen.getByText(/第221回国会/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "第221回国会の採決" })).toBeInTheDocument();
     expect(screen.getByText(/賛成 3 ・ 反対 6 ・ 投票総数 9/)).toBeInTheDocument();
   });
   it("出典（参院投票結果）へのリンクを持つ", () => {
@@ -33,11 +34,63 @@ describe("RollCallPage 見出し", () => {
   });
 });
 
+const bill: RollCallBill = {
+  session: 221,
+  kind: "閣法",
+  number: 1,
+  submitterText: "内閣",
+  referral: { shugiin: { committee: "財務金融", date: "2026-03-05" }, sangiin: { committee: "財政金融", date: "2026-03-23" } },
+  result: { shugiin: "可決", sangiin: "可決", promulgated: "2026-03-31", lawNumber: "13" },
+  status: "成立",
+  sourceUrl: "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE14CE.htm",
+};
+
+describe("RollCallPage 議決の結果", () => {
+  const NOT_MATCHED = /議決の結果.*照合できていない/;
+  it("議決の結果の原文を、人数の前に出す", () => {
+    renderPage(rollCall, { decision: "是認" });
+    const result = screen.getByText("是認");
+    expect(result.compareDocumentPosition(screen.getByText(/^賛成 3/)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText(NOT_MATCHED)).not.toBeInTheDocument();
+  });
+  it("結果が分からない採決は、人数から可否を補わず、載せていないことを書く", () => {
+    renderPage(rollCall, {});
+    expect(screen.getByText(NOT_MATCHED)).toBeInTheDocument();
+    expect(document.querySelector(".rollcall-result")).toBeNull();
+  });
+});
+
+describe("RollCallPage 議案の記録", () => {
+  const section = () => screen.getByRole("region", { name: "議案の記録" });
+  it("提出・付託委員会・両院の結果・審議状況・公布を原文で出し、両院の議案情報へリンクする", () => {
+    renderPage(rollCall, { decision: "可決", bill });
+    const rows = [...section().querySelectorAll("dl > div")].map((d) => [...d.children].map((c) => c.textContent).join(": "));
+    expect(rows).toEqual([
+      "提出: 第221回国会 ・ 閣法 第1号 ・ 内閣",
+      "付託委員会: 衆・財務金融 ・ 参・財政金融",
+      "両院の結果: 衆議院 可決 ・ 参議院 可決",
+      "審議状況: 成立",
+      "公布: 2026.03.31 ・ 法律番号 13",
+    ]);
+    expect(within(section()).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/gian.htm", bill.sourceUrl]);
+  });
+  it("データに無い欄は行ごと出さない", () => {
+    renderPage(rollCall, { decision: "承諾", bill: { session: 216, kind: "その他", kindText: "承諾", sourceUrl: bill.sourceUrl } });
+    expect([...section().querySelectorAll("dl > div")].map((d) => d.textContent)).toEqual(["提出第216回国会 ・ 承諾"]);
+    expect(section()).not.toHaveTextContent("PDF");
+  });
+  it("議案が決まらない採決にも、その回次の参議院の一覧へのリンクは出す", () => {
+    renderPage(rollCall, { decision: "同意" });
+    expect(within(section()).getAllByRole("link")).toHaveLength(1);
+    expect(section().querySelector("dl")).toBeNull();
+  });
+});
+
 describe("RollCallPage 会派", () => {
   it("会派は人数の多い順に並ぶ（データの順序ではなく）", () => {
     renderPage();
     const names = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(names).toEqual(["れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
+    expect(names).toEqual(["議案の記録", "れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
   });
   it("会派ごとの集計（人数・賛成・反対）を出す", () => {
     renderPage();
@@ -89,12 +142,17 @@ describe("RollCallPage フッター", () => {
 });
 
 describe("meta()", () => {
-  const args = { data: { rollCall: { ...rollCall, id: "r_1" }, meta }, location: { pathname: "/rollcalls/209/r_old" } } as unknown as Parameters<typeof routeMeta>[0];
+  const args = { data: { rollCall: { ...rollCall, id: "r_1" }, outcome: { decision: "否決" }, meta }, location: { pathname: "/rollcalls/209/r_old" } } as unknown as Parameters<typeof routeMeta>[0];
   it("title は案件名・議決日・賛否で、議事日程の番号は付けない", () => {
     const title = "日程第１１　森林法の一部を改正する法律案（内閣提出、衆議院送付）";
-    const tags = routeMeta({ ...args, data: { rollCall: { ...rollCall, title }, meta } });
+    const tags = routeMeta({ ...args, data: { rollCall: { ...rollCall, title }, outcome: {}, meta } });
     expect(tags).toContainEqual({ title: "森林法の一部を改正する法律案（内閣提出、衆議院送付） ・ 参議院 2026.07.24 採決の賛否 ・ 議員レコード" });
     expect(tags).toContainEqual({ name: "description", content: expect.stringContaining("2026.07.24") });
+  });
+  it("説明文は日付・議決の結果・人数から始まり、結果が分からなければ人数だけを書く", () => {
+    const description = (outcome: RollCallOutcome) => routeMeta({ ...args, data: { rollCall, outcome, meta } }).find((t) => "name" in t && t.name === "description");
+    expect(description({ decision: "否決" })).toMatchObject({ content: expect.stringMatching(/^2026\.07\.24 参議院本会議 否決。賛成 3 ・ 反対 6 ・ 投票総数 9。/) });
+    expect(description({})).toMatchObject({ content: expect.stringMatching(/^2026\.07\.24 参議院本会議の記名投票。賛成 3 ・ 反対 6 ・ 投票総数 9。/) });
   });
   it("canonical（前の URL で開いても、いまの id の URL）と OGP（article）を持つ", () => {
     const tags = routeMeta(args);

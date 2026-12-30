@@ -82,7 +82,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           </p>
           <h1 className="rollcall-title">{rollCall.title}</h1>
           <p className="rollcall-note">
-            {[rollCall.kind, rollCall.number, rollCall.method?.raw, rollCall.result].filter(Boolean).join(" ・ ")}
+            {[rollCall.kind, rollCall.number, rollCall.method?.raw].filter(Boolean).join(" ・ ")}
           </p>
           <ResultAbsentNote rollCall={rollCall} />
           <ResultDittoNote rollCall={rollCall} />
@@ -91,6 +91,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
             <p className="rollcall-note">{[rollCall.voteSubject, rollCall.committeeReport && `委員長報告 ${rollCall.committeeReport}`].filter(Boolean).join(" ・ ")}</p>
           )}
           {rollCall.referredCommittees && rollCall.referredCommittees.length > 0 && <p className="rollcall-note">付託委員会 {rollCall.referredCommittees.join(" ・ ")}</p>}
+          {rollCall.result && <p className="rollcall-result">{rollCall.result}</p>}
           <Counts counts={rollCall.counts} countsRaw={rollCall.countsRaw} />
           <Legend votes={rollCall.votes} />
           <p className="rollcall-note">判の文字は表決結果の原文です。凡例で意味の読めない記号は、賛成・反対に置き換えません。</p>
