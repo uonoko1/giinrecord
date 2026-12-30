@@ -6,11 +6,9 @@ import { resolveDistricts } from "./sources/districts/resolve.ts";
 import { buildDistrictsMeta, validateDistricts, writeDistricts } from "./sources/districts/dataset.ts";
 
 /**
- * 選挙区 ETL（Issue #111）。月次（.github/workflows/districts.yml）。日次 ETL（cli.ts）とは独立。
- *   日本郵便 KEN_ALL（郵便番号 → 市区町村）× 総務省 衆院小選挙区の区域 PDF（市区町村 → 小選挙区）× 参院は都道府県（合区あり）
- *   → data/districts/by-zip.json, municipalities.json, meta.json
- * 推定しない: 分割された市区町村は候補を全部並べ、件数をログに出す。照合できなければ非 0 終了。
- * Usage: pnpm etl:districts
+ * 郵便番号 → 選挙区の対応表を data/districts/ に書く月次 ETL（.github/workflows/districts.yml）。日次 ETL（cli.ts）とは独立に走る。
+ * 参院の選挙区は都道府県（合区あり）。
+ * 推定しない: 複数の小選挙区にまたがる市区町村は候補を全部並べ、運用者が確かめられるよう一覧をログに出す。照合できなければ非 0 で終わる。
  */
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 const fetchedAt = new Date().toISOString();
@@ -25,7 +23,6 @@ console.log(`hokkaido: ${bureaus.size} bureaus, ${[...bureaus.values()].flat().l
 
 const resolved = resolveDistricts(kenAll.rows, soumu.prefectures, bureaus);
 console.log(`districts: ${resolved.municipalities.length} municipalities, ${Object.keys(resolved.byZip).length} zips`);
-// 分割区（市区町村が複数の小選挙区にまたがる）は推定せず候補を並べる。運用者が確認できるよう件数と一覧を出す。
 console.log(`split municipalities (candidates listed, not resolved): ${resolved.splits.length}`);
 for (const s of resolved.splits) console.log(`  ${s.pref}${s.city} (${s.code}): ${s.shugiin.join(" / ")}`);
 const multiZips = Object.values(resolved.byZip).filter((z) => z.shugiin.length > 1).length;
