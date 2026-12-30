@@ -18,7 +18,7 @@ bash .claude/skills/verify/launch.sh start --no-build # 直前に build 済み�
 bash .claude/skills/verify/launch.sh start --mode dev # react-router dev。速いが /data/*.json は配られない（画面の往復だけ見るとき）
 ```
 
-ready は「`/` が 200 で `<title>` に 議員レコード、preview なら `/data/meta.json` に `fetchedAt`」まで待つ（プロセスが居ることでは判定しない）。
+ready は「`/` が 200、preview なら `/data/meta.json` に `fetchedAt`」まで待つ（プロセスが居ることでは判定しない）。
 出力の `origin http://127.0.0.1:<port>/` を以降の `--origin` に使う。port は 4310〜4399 の空きを取るので 2 つ並べて起こせる（状態の置き場は 1 つなので、同時に持てる instance は 1 つ。2 つ目が要るなら別の worktree で）。
 既に起きていれば何もしないで戻る。
 

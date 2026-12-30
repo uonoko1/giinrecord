@@ -7,7 +7,7 @@
 #                  本番との差は nginx が無いこと（未知の URL は 404 ではなく index.html の 200、セキュリティヘッダ無し）。
 # dev:             react-router dev。速いが /data/*.json は配られず（HTML が返る）、未知の URL も 200。画面の往復だけ見るとき用。
 # 状態は .measure/verify/instance/ に置く（pid・port・mode・log）。stop は自分が起こした pid だけを殺す（名前では殺さない）。
-# 待つのはプロセスではなく応答（/ が 200 で <title> に 議員レコード、preview なら /data/meta.json に fetchedAt）。
+# 待つのはプロセスではなく応答（/ が 200、preview なら /data/meta.json に fetchedAt）。題は変わるので見ない。
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(git -C "$HERE" rev-parse --show-toplevel)
@@ -25,13 +25,12 @@ free_port() {
 }
 
 ready() {
-  local origin=$1 mode=$2 html
-  html=$(curl -s --max-time 5 "$origin/" || true)
-  grep -q '<title>議員レコード' <<<"$html" || return 1
+  local origin=$1 mode=$2
+  curl -sf -o /dev/null --max-time 5 "$origin/" || return 1
   if [ "$mode" = preview ]; then
     # `grep -q` をパイプの末尾に置かない（#527）。pipefail のもとでは一致が先頭寄りだと
     # curl が SIGPIPE で死に、grep が 0 を返してもパイプライン全体が 141 = 偽になる。
-    # 直し方は 2 行上の `<<<"$html"` と同じ形に揃える（一度変数に取ってから渡す）。
+    # だから一度変数に取ってから渡す。
     local meta; meta=$(curl -s --max-time 5 "$origin/data/meta.json" || true)
     grep -q '"fetchedAt"' <<<"$meta" || return 1
   fi
@@ -40,8 +39,9 @@ ready() {
 # setsid で新しいセッション（= 自分のプロセスグループ）を作り、その中の bash が自分の pid を書いてから exec する。
 # pid ファイルの値 = プロセスグループ id なので、stop は `kill -- -pid` でこのグループだけを殺せる（名前では殺さない）。
 spawn() {
+  # exec が無いと、囲みの bash が呼び出し元の出力を握ったまま残り、`launch.sh start | tail` が stop まで戻らない
   # shellcheck disable=SC2016  # $$ と $@ は setsid の中の bash が展開する
-  (cd "$ROOT" && setsid bash -c 'echo $$ >"$0/pid"; exec "$@"' "$STATE" "$@" >"$STATE/log" 2>&1 &)
+  (cd "$ROOT" && exec setsid bash -c 'echo $$ >"$0/pid"; exec "$@"' "$STATE" "$@" >"$STATE/log" 2>&1 &)
   local i=0
   until [ -s "$STATE/pid" ]; do sleep 0.2; i=$((i + 1)); [ $i -lt 50 ] || { echo "launch: pid が書かれない" >&2; exit 1; }; done
 }
