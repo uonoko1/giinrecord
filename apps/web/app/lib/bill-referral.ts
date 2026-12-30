@@ -43,6 +43,17 @@ function slotsOf(referral: BillReferral | undefined): Slot[] {
   });
 }
 
+/** 委員会名として数えていない値は、委員会名と読ませない（#1133）。予備付託を本付託と混ぜると、2 回付託されたように見える。 */
+function labelOf(s: Slot, prefix: string): string {
+  const name = "name" in s ? s.name : `「${s.unknownText}」（委員会名として未確認の記載）`;
+  return `${prefix}${name}${s.preliminary ? "（予備審査）" : ""}`;
+}
+
+/** 1 件の議案の付託先。院名を必ず付ける。 */
+export function referralLabels(referral: BillReferral | undefined): string[] {
+  return slotsOf(referral).map((s) => labelOf(s, HOUSE_PREFIX[s.house]));
+}
+
 export function billReferralView(bills: readonly BillEntry[]): BillReferralView {
   const housesOf = new Map<string, Set<House>>();
   for (const b of bills) {
@@ -51,12 +62,10 @@ export function billReferralView(bills: readonly BillEntry[]): BillReferralView 
     }
   }
   const lineOf = (s: Slot): ReferralLine => {
-    // 予備付託を本付託と混ぜると、2 回付託されたように見える（#1133）
-    const suffix = s.preliminary ? "（予備審査）" : "";
-    if (!("name" in s)) return { label: `${HOUSE_PREFIX[s.house]}「${s.unknownText}」（委員会名として未確認の記載）${suffix}`, chip: false, date: s.date };
+    if (!("name" in s)) return { label: labelOf(s, HOUSE_PREFIX[s.house]), chip: false, date: s.date };
     // 院名は、同じ名前がこの議員の提出法案の両院に出るときだけ付ける
     const prefix = (housesOf.get(s.name)?.size ?? 0) > 1 ? HOUSE_PREFIX[s.house] : "";
-    return { label: `${prefix}${s.name}${suffix}`, chip: true, date: s.date };
+    return { label: labelOf(s, prefix), chip: true, date: s.date };
   };
   const linesOf = (b: BillEntry) => slotsOf(b.referral).map(lineOf);
   const chronological = [...bills].sort((a, b) => a.date.localeCompare(b.date));

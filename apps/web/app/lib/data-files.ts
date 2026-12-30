@@ -5,10 +5,11 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { Assembly, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
+import { billOfRollCall, billTitle, decisionOf } from "./rollcall";
 import { MOVED_DIET_ROLL_CALLS, MOVED_ROLL_CALLS } from "./moved-roll-calls";
 import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary } from "./data-contract";
 
@@ -106,6 +107,29 @@ export async function readRollCall(dataDir: string, session: string, id: string)
   const movedTo = MOVED_DIET_ROLL_CALLS[id];
   if (listed || !movedTo) return listed;
   return readJson<RollCall>(path.join(dataDir, "rollcalls", movedTo.split("-")[0], `${movedTo}.json`));
+}
+
+export type RollCallBill = Pick<Bill, "session" | "kind" | "kindText" | "number" | "submitterText" | "referral" | "result" | "status" | "sourceUrl">;
+
+/** What the vote decided (公表の原文) and the bill it was taken on. Each is absent when `data/` does not settle it. */
+export interface RollCallOutcome {
+  decision?: string;
+  bill?: RollCallBill;
+}
+
+export async function readRollCallOutcome(dataDir: string, rollCall: RollCall): Promise<RollCallOutcome> {
+  const summary = (await readRollCallIndex(dataDir)).find((r) => r.id === rollCall.id);
+  if (!summary) return {};
+  const title = billTitle(summary.title);
+  const index = (await readJson<Bill[]>(path.join(dataDir, "bills", "index.json"))) ?? [];
+  const sameTitle = await Promise.all(index.filter((b) => b.title.trim() === title).map((b) => readJson<Bill>(path.join(dataDir, "bills", String(b.session), `${b.id}.json`))));
+  const bill = billOfRollCall(summary, sameTitle.filter((b) => b !== null));
+  return { decision: decisionOf(summary.result), ...(bill ? { bill: forPage(bill) } : {}) };
+}
+
+/** Everything returned here is embedded in the prerendered HTML, so the names and 会派態度 stay out. */
+function forPage({ session, kind, kindText, number, submitterText, referral, result, status, sourceUrl }: Bill): RollCallBill {
+  return { session, kind, kindText, number, submitterText, referral, result, status, sourceUrl };
 }
 
 /** `assemblies/index.json` (#156). Null for data older than #156. */

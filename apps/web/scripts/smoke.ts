@@ -4,7 +4,7 @@
  * href resolves to a file or dir/index.html, that sitemap.xml lists exactly the built pages,
  * and that data/data-archive.zip exists with one entry per data/ file (+ README) within
  * ARCHIVE_MAX_BYTES, that data/members/{id}.json exists for every member (fetched at runtime by /compare, #104),
- * that member covers and roll-call votes say what data/ says (app/lib/page-facts.ts),
+ * that member covers, roll-call results and votes say what data/ says (app/lib/page-facts.ts),
  * and that data/districts/zip/{first3}.json + meta.json exist and a sample zip resolves like by-zip.json (Home 郵便番号, #112),
  * and that favicon / manifest / og-image.png exist (#129),
  * and that no page or fonts/fonts.css loads a resource from another origin (self-hosted fonts, #168),
@@ -24,7 +24,7 @@ import { ARCHIVE_NAME, checkArchive, collectDataFiles } from "../app/lib/archive
 import type { MemberSummary } from "../app/lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readRollCallIndex } from "../app/lib/data-files";
 import { DISTRICTS_DATA_PATH, zipPrefix } from "../app/lib/districts";
-import { checkPageFacts, type PageFacts, type VoteRow } from "../app/lib/page-facts";
+import { checkPageFacts, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
 import { checkBrandAssets, checkBuild, checkDistrictData, checkMemberData, checkNoExternalResources, checkNotFoundPage, checkOpsData, checkSitemap, checkSpaFallback, FONTS_CSS, formatReport, NOT_FOUND_FILE, OPS_DATA_FILES, SPA_FALLBACK_FILE, type BuildFiles, type ExpectedData } from "../app/lib/smoke";
 import { checkServed, urlSmokeTargets, type ServedResponse } from "../app/lib/smoke-url";
 
@@ -102,15 +102,15 @@ async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageF
   const assemblies = (await readAssemblies(dataDir)) ?? [];
   const names = new Map(assemblies.map((a) => [a.id, a.name]));
   const index = JSON.parse(await readFile(path.join(dataDir, "members", "index.json"), "utf8")) as MemberSummary[];
-  const rollCalls = new Map<string, VoteRow[]>();
-  for (const { session, id } of data.rollCalls ?? []) {
+  const rollCalls = new Map<string, RollCallRow>();
+  for (const { session, id, result } of await readRollCallIndex(dataDir)) {
     const votes = await readVotes<string>(path.join(dataDir, "rollcalls", String(session), `${id}.json`));
-    rollCalls.set(`rollcalls/${session}/${id}/index.html`, votes.map((v) => ({ memberId: v.memberId, label: v.value })));
+    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value })), result: /^(.+)（賛成/.exec(result)?.[1] });
   }
   for (const a of assemblies) {
-    for (const { id, sessionId } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {
+    for (const { id, sessionId, result } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {
       const votes = await readVotes<LocalVote>(path.join(dataDir, "assemblies", a.id, "rollcalls", sessionId, `${id}.json`));
-      rollCalls.set(`assemblies/${a.id}/rollcalls/${id}/index.html`, votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${v.value.legend}）` })));
+      rollCalls.set(`assemblies/${a.id}/rollcalls/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${v.value.legend}）` })), result: result || undefined });
     }
   }
   return { members: index.map((m) => ({ ...m, assemblyName: names.get(m.assemblyId ?? `diet-${m.house}`) ?? "" })), rollCalls };

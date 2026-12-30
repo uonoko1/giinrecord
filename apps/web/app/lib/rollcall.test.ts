@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
+import type { Bill } from "@seiji-kiroku/shared";
+import { billOfRollCall, decisionOf, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
 
 describe("groupsBySize", () => {
   it("人数の多い順。同数は原文の順を保つ", () => {
@@ -71,5 +72,43 @@ describe("unlistedGroups: groups[] に無い会派の票を黙って落とさな
   });
   it("すべての票の会派が groups[] にあれば空", () => {
     expect(unlistedGroups(groups, [{ memberId: "m1", nameText: "一", group: "A", value: "賛成" }])).toEqual([]);
+  });
+});
+
+describe("decisionOf", () => {
+  it("人数の前の原文だけを返し、得票だけなら何も返さない", () => {
+    expect(decisionOf("可決（賛成 145・反対 99）")).toBe("可決");
+    expect(decisionOf("賛成 230・反対 10")).toBeUndefined();
+  });
+});
+
+describe("billOfRollCall", () => {
+  const bill = (id: string, sangiin: string, more: Partial<Bill> = {}): Bill => {
+    const [session, kind, number] = id.split("-");
+    return { id, session: Number(session), kind: kind as Bill["kind"], number: Number(number), title: "裁判所職員定員法の一部を改正する法律案", house: "shugiin", received: { sangiin }, result: { sangiin: "可決" }, sourceUrl: "", ...more };
+  };
+  const vote = { date: "2026-04-24", title: "日程第２　裁判所職員定員法の一部を改正する法律案（内閣提出、衆議院送付）", result: "可決（賛成 200・反対 40）" };
+
+  it("毎年同じ件名で出る議案は、公布済みのものを除いて選ぶ", () => {
+    const last = bill("217-閣法-14", "2025-03-18", { result: { sangiin: "可決", promulgated: "2025-04-18" } });
+    expect(billOfRollCall(vote, [last, bill("221-閣法-19", "2026-04-16")])?.id).toBe("221-閣法-19");
+    expect(billOfRollCall(vote, [last])).toBeUndefined();
+  });
+  it("公布の無い承認案件は、採決の前に参議院が受理したいちばん新しいもの", () => {
+    expect(billOfRollCall(vote, [bill("217-承認-1", "2025-03-21"), bill("221-承認-1", "2026-03-13"), bill("222-承認-1", "2026-10-05")])?.id).toBe("221-承認-1");
+  });
+  it("提出者か参議院の結果が食い違う議案、参議院に来ていない議案は選ばない", () => {
+    expect(billOfRollCall(vote, [bill("221-衆法-2", "2026-04-16")])).toBeUndefined();
+    expect(billOfRollCall(vote, [bill("221-閣法-19", "2026-04-16", { result: { sangiin: "否決" } })])).toBeUndefined();
+    expect(billOfRollCall(vote, [bill("221-閣法-19", "2026-04-16", { received: {} })])).toBeUndefined();
+  });
+  it("同じ日に受理した同じ件名の 2 件は、件名の番号で決め、番号が無ければ選ばない", () => {
+    const two = [bill("217-衆法-9", "2025-03-04"), bill("217-衆法-10", "2025-03-04")];
+    const title = "日程第２　裁判所職員定員法の一部を改正する法律案（衆議院提出第１０号）";
+    expect(billOfRollCall({ ...vote, title }, two)?.id).toBe("217-衆法-10");
+    expect(billOfRollCall({ ...vote, title: "裁判所職員定員法の一部を改正する法律案（衆議院提出）" }, two)).toBeUndefined();
+  });
+  it("議決の結果が分からない採決には、議案を付けない", () => {
+    expect(billOfRollCall({ ...vote, result: "賛成 200・反対 40" }, [bill("221-閣法-19", "2026-04-16")])).toBeUndefined();
   });
 });
