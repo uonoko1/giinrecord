@@ -33,6 +33,7 @@ export function meta({ data }: MetaArgs<typeof loader>) {
     // 前の URL（#1024）で開いたページも、正規の URL はいまの id にする
     pathname: `/assemblies/${rollCall.assemblyId}/rollcalls/${encodeURIComponent(rollCall.id)}`,
     type: "article",
+    breadcrumb: { parent: { name: `${name}の採決`, pathname: `/assemblies/${rollCall.assemblyId}/rollcalls` }, name: rollCall.title },
   });
 }
 

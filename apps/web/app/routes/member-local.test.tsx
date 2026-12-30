@@ -21,7 +21,7 @@ describe("地方議員の議員ページ（#158）: 表紙と注記", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("宮城 太郎");
     expect(screen.getByText("みやぎ たろう")).toBeInTheDocument();
-    expect(screen.getByText("宮城県議会 ・ 仙台市青葉区 ・ 自由民主党・県民会議")).toBeInTheDocument();
+    expect(document.querySelector(".member-affil")).toHaveTextContent("宮城県議会 ・ 仙台市青葉区 ・ 自由民主党・県民会議");
     expect(screen.getByText("表決", { selector: "dt" }).nextElementSibling).toHaveTextContent("4");
   });
 
