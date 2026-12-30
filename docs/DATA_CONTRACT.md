@@ -35,6 +35,8 @@ data/
   unmatched-bills.json              議案情報の審議結果と紐づかなかった採決の一覧（人事案件・決議など。得票のみの result になる）
   unmatched-groups.json             名簿の会派略称のうち対応表（sangiin-groups.ts）に無いものの一覧（group は原文のまま公開され、運用者が対応表に追記する）
   group-mismatch.json               氏名で1人に紐づいたが、投票結果ページの会派がその議員のどの回次の名簿の会派とも一致しなかった票の一覧 {memberId, nameText, voteGroup, rosterGroup, rollCallId}（運用者が確認する）
+  diet-sessions.json                DietSession[]    国会の回次と召集日（衆議院「国会会期一覧」。新しい順）。採決の日付の照合に使う
+  misfiled-rollcalls.json           MisfiledRollCall[] 一次資料が載せた回次の会期に日付が無いので、`rollcalls/` に載せない採決。`heldInSession` がその日付の会期の回次
   cabinets/
     history.json                    CabinetHistory   終わった内閣の役職と、名寄せの内訳（#1141。日次の ETL は読むだけ。`pnpm etl:cabinet-history` が書く）
   districts/
@@ -349,6 +351,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 ## 不変条件
 - `RollCall.votes[].memberId` は `members/index.json` に存在する id、または名寄せ失敗時は `""`（その場合 `unmatched.json` に載る）。
 - `Σ groups[].size === votes.length`（会派人数と個人票の件数は一致する）。
+- 採決の `date` の時点で召集されていた最新の回次（`diet-sessions.json`）は、その採決の `session` と一致する。合わない採決は取り込みの時点で外し、`misfiled-rollcalls.json` に出典と一緒に残す。参議院のサイトは、第219回（2025-11-28）の採決 10 件を第209回のページにも「第209回国会」として載せている（2026-12-30 確認）。
 - `MemberSummary.group` は会派の正式名称（投票結果ページと同じ表記。名簿の略称「自民」「い党」等は ETL が解決する）。解決できなかった略称は原文のまま入り `unmatched-groups.json` に載る。
 - `MemberSummary.current` は最新回次（`meta.sessions` の最大）の名簿に載っているか。辞職・任期満了・補選で入れ替わった議員も `false` のまま残り、票の事実は消えない。Web の `/members` は既定で現職のみを出し、トグルで元職も出す。
 - **衆院の元職（#1045）**: 衆院の名簿は「現在」の 1 枚だけなので、外れた人は前回出力から引き継いで `current: false` で残す（`packages/etl/src/shugiin-roster.ts`）。`lastListedAsOf` は最後に載っていた議員一覧の「…現在」の日付で、**在職の終わりの日ではない**（一覧は辞職や死去のあともしばらく直らない）。`departure`（日付・理由・出典）は一次資料で確かめた人にだけ付く。どちらも `current: false` の議員だけが持つ。「会派の態度」は在職中に作った行だけを残し、外れたあとは足さない（議案に採決の日が無いため）。

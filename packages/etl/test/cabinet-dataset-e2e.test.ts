@@ -126,7 +126,7 @@ describe("#1152 cli.ts の配線: 官邸の名簿 3 ページ → data/ の cabi
       await writeDataset(dir, {
         ...built,
         assemblies: dietAssemblies(221),
-        rollCallDetails: [], bills: [], unmatched: [], unmatchedBills: [], unmatchedGroups: [], groupMismatch: [],
+        rollCallDetails: [], bills: [], unmatched: [], unmatchedBills: [], unmatchedGroups: [], groupMismatch: [], dietSessions: [], misfiledRollCalls: [],
         meta: {
           fetchedAt: "2026-10-08T00:00:00.000Z", sessions: [221],
           sources: [

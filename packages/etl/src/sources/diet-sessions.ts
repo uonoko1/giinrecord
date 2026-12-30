@@ -1,15 +1,10 @@
 import { parse } from "node-html-parser";
+import type { DietSession } from "@seiji-kiroku/shared";
 import { fetchText } from "../fetch.ts";
 import { warekiToIso } from "./sangiin-members.ts";
 
 /** 衆議院「国会会期一覧」（Shift_JIS）。召集された回次が新しい順に載る。 */
 export const DIET_SESSIONS_URL = "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiki.htm";
-
-export interface DietSession {
-  session: number;
-  /** 召集日（ISO） */
-  convened: string;
-}
 
 export function parseDietSessions(html: string): DietSession[] {
   const out: DietSession[] = [];

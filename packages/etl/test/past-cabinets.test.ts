@@ -209,7 +209,7 @@ describe("data/cabinets/history.json（実物）", () => {
       try {
         await writeDataset(dir, {
           ...buildDataset([oniki], [], new Map(), [], [], [], [], [], [], [], rows),
-          assemblies: dietAssemblies(221), rollCallDetails: [], bills: [], unmatched: [], unmatchedBills: [], unmatchedGroups: [], groupMismatch: [],
+          assemblies: dietAssemblies(221), rollCallDetails: [], bills: [], unmatched: [], unmatchedBills: [], unmatchedGroups: [], groupMismatch: [], dietSessions: [], misfiledRollCalls: [],
           meta: { fetchedAt: history.fetchedAt, sessions: [221], sources: [] },
         } as never);
         return await validateDataset(dir);
