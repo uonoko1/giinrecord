@@ -37,7 +37,7 @@ describe("checkPageFacts 議員ページ", () => {
 
 const rollCall = rollCallFixture as unknown as RollCall;
 const localRollCall = localRollCallFixture as unknown as LocalRollCall;
-const tottori = { id: "pref-31", name: "鳥取県議会" } as Assembly;
+const tottori: Assembly = { id: "pref-31", name: "鳥取県議会", kind: "prefectural", prefCode: "31", sourceUrl: "https://www.pref.tottori.lg.jp/gikai/" };
 const pages: Record<string, { page: string; votes: VoteRow[] }> = {
   国会: { page: html(<RollCallPage rollCall={rollCall} meta={null} />), votes: rollCall.votes.map((v) => ({ memberId: v.memberId, label: v.value })) },
   県議会: {
