@@ -1,8 +1,9 @@
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "react-router";
 import { SourceLine } from "../components";
+import { LocalStamp } from "../components/LocalStamp";
 import { SiteFooter } from "../components/SiteFooter";
-import { findAssembly, localVoteTone } from "../lib/assemblies";
-import type { Assembly, LocalAssemblyMeta, LocalRollCall, LocalVote } from "../lib/data-contract";
+import { findAssembly } from "../lib/assemblies";
+import type { Assembly, LocalAssemblyMeta, LocalRollCall } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCall } from "../lib/data-files";
 import { formatDate, formatDateTime } from "../lib/format";
 import { seoMeta } from "../lib/seo";
@@ -90,6 +91,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           )}
           {rollCall.referredCommittees && rollCall.referredCommittees.length > 0 && <p className="rollcall-note">付託委員会 {rollCall.referredCommittees.join(" ・ ")}</p>}
           <Counts counts={rollCall.counts} countsRaw={rollCall.countsRaw} />
+          <Legend votes={rollCall.votes} />
           <p className="rollcall-note">判の文字は表決結果の原文です。凡例で意味の読めない記号は、賛成・反対に置き換えません。</p>
         </header>
 
@@ -169,6 +171,20 @@ function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw
   );
 }
 
+/** このページの判に出る記号と、その議会の凡例での意味の原文。票に出ない記号は並べない。 */
+function Legend({ votes }: { votes: readonly Vote[] }) {
+  const items = [...new Set(votes.map(({ value }) => `${value.raw}＝${value.legend}`))];
+  if (items.length === 0) return null;
+  return (
+    <p className="rollcall-note rollcall-legend" data-testid="local-rollcall-legend">
+      <span>凡例</span>
+      {items.map((item) => (
+        <span key={item}>{item}</span>
+      ))}
+    </p>
+  );
+}
+
 /** 人数で並べ替えない。公表記録の順を変えない。 */
 export function groupVotes(votes: readonly Vote[]): { name: string; votes: Vote[] }[] {
   const out: { name: string; votes: Vote[] }[] = [];
@@ -202,13 +218,5 @@ function GroupSection({ id, name, votes }: { id: string; name: string; votes: Vo
         ))}
       </ul>
     </section>
-  );
-}
-
-function LocalStamp({ vote }: { vote: LocalVote }) {
-  return (
-    <span className="member-stamp" data-tone={localVoteTone(vote)} role="img" aria-label={`${vote.raw}（${vote.legend}）`}>
-      {vote.raw}
-    </span>
   );
 }

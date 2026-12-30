@@ -1,0 +1,10 @@
+/* 判。議員ページと県議会の採決ページが使う。片方のページの CSS に置くと、もう片方に直接着いたとき素の文字になる */
+.member-stamp { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 48px; white-space: nowrap; height: 26px; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; border: 1.5px solid transparent; } /* 鳥取の「趣旨採択」は 48px に収まらないので伸ばす（#1273） */
+.member-stamp[data-tone="yes"] { background: var(--yes-bg); color: var(--yes-fg); border-color: var(--yes-line); }
+.member-stamp[data-tone="no"] { background: var(--no-bg); color: var(--no-fg); border-color: var(--no-line); }
+.member-stamp[data-tone="none"] { background: var(--none-bg); color: var(--none-fg); border-color: var(--none-line); border-style: dashed; }
+.member-stamp[data-tone="act"] { background: var(--act-bg); color: var(--act-fg); border-color: var(--act-line); }
+/* 地方議会の表決で凡例から国会の値に対応づけられない値（棄権・白票 など）: 中立の判。色で意味を足さない */
+.member-stamp[data-tone="raw"] { background: var(--paper); color: var(--ink); border-color: var(--rule); }
+/* 推定（衆院の会派態度）: 破線＋薄地の専用の判。賛成・反対で色を変えない */
+.member-stamp[data-tone="est"] { background: var(--est-bg); color: var(--est-fg); border-color: var(--est-line); border-style: dashed; }

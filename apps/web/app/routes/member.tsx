@@ -1,15 +1,17 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type LoaderFunctionArgs, type MetaArgs, useLoaderData } from "react-router";
 import { CompareAdd } from "../components/CompareAdd";
+import { LocalStamp } from "../components/LocalStamp";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
 import type { Assembly } from "@seiji-kiroku/shared";
-import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects, localVoteTone, voteSubjectNote } from "../lib/assemblies";
+import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects, voteSubjectNote } from "../lib/assemblies";
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
 import { seoMeta } from "../lib/seo";
+import "../components/stamp.css";
 import "./member.css";
 import { memberSources, type PlainSource } from "../lib/member-sources";
 import { type BillReferralView, billReferralView, type ReferralLine, referralMatches } from "../lib/bill-referral";
@@ -416,8 +418,9 @@ function TabGroupBar({ group, current, counts, onSelect }: { group: TabGroup; cu
 
 /* ---------- cover ---------- */
 
+/** `terms` は新しい順（docs/DATA_CONTRACT.md）。参院の `to` は任期満了の予定日で、在職中でも入っている。 */
 function currentTerm(detail: MemberDetail) {
-  return detail.terms.find((t) => !t.to) ?? detail.terms[detail.terms.length - 1];
+  return detail.terms[0];
 }
 
 function affiliation(detail: MemberDetail, assembly: Assembly | null = null): string {
@@ -1069,15 +1072,6 @@ function Stamp({ value }: { value: StampValue }) {
   return (
     <span className="member-stamp" data-tone={STAMP_TONE[value]} role="img" aria-label={value}>
       {value === "投票なし" ? "－" : value}
-    </span>
-  );
-}
-
-/** 文字は表決結果の原文、aria-label は「原文（凡例）」。色は凡例が国会の値に対応づくときだけ。 */
-function LocalStamp({ vote }: { vote: LocalVoteEntry["vote"] }) {
-  return (
-    <span className="member-stamp" data-tone={localVoteTone(vote)} role="img" aria-label={`${vote.raw}（${vote.legend}）`}>
-      {vote.raw}
     </span>
   );
 }
