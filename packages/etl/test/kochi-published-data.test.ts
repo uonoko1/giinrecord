@@ -311,10 +311,9 @@ test("#901 本番 pref-39: sourceUrl は 7 本すべて https://gikai.pref.kochi
   // **会期は 5 本、内訳は 23 + 81 + 75 + 18 + 24 = 221**
   assert.deepEqual(m.sessions.map((s) => [s.sessionId, s.rollcalls]).sort(), [["2025-06", 24], ["2025-09", 18], ["2025-12", 75], ["2026-02", 81], ["2026-06", 23]]);
   assert.equal(m.sessions.reduce((s, x) => s + (x.rollcalls ?? 0), 0), 221, "会期ごとの採決数の合計");
-  // **`rosterAsOf` から最古の採決まで 398 日**（**上限 1,461 日の 27%。#928 の検査は鳴らない**）
+  // 名簿の日付からの隔たりは `local-roster-window.test.ts` が見る。名簿の日付は月次の更新で動くので、ここで日数を固定しない
   const oldest = rcs.map((r) => r.date).sort()[0];
   assert.equal(oldest, "2025-06-27", "最古の採決");
-  assert.equal(Math.round((Date.parse(`${m.rosterAsOf}T00:00:00Z`) - Date.parse(`${oldest}T00:00:00Z`)) / 86_400_000), 398, "rosterAsOf からの隔たり（日）");
   // **全部の採決に件名がある。id が重複していない**
   assert.deepEqual(rcs.filter((r) => r.title === "").map((r) => r.id), [], "件名が空の採決");
   assert.equal(new Set(rcs.map((r) => r.id)).size, rcs.length, "id の重複");
