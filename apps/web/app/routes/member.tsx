@@ -274,6 +274,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
       <main className="member">
         <Cover detail={detail} counts={counts} assembly={assembly} />
         {detail.house === "shugiin" && detail.current === false && <FormerShugiinNotice detail={detail} />}
+        {local && detail.current === false && <FormerLocalNotice detail={detail} assembly={assembly} />}
         {local ? <LocalNotice detail={detail} assembly={assembly} /> : detail.house === "shugiin" && <ShugiinNotice />}
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
         <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
@@ -523,6 +524,23 @@ function FormerShugiinNotice({ detail }: { detail: MemberDetail }) {
   );
 }
 
+/** 地方議会の名簿から外れた人。辞職・死去・落選のどれかは確かめていないので、書くのは名簿を取得した日と、載っていたかだけにする。 */
+function FormerLocalNotice({ detail, assembly }: { detail: MemberDetail; assembly: Assembly | null }) {
+  return (
+    <p className="member-notice" data-testid="member-former">
+      いまの{assemblyLabel(detail, assembly)}の議員名簿には載っていません。
+      {detail.lastListedOn && detail.unlistedOn && (
+        <>
+          このサイトが取得した名簿には、<span className="num">{formatDate(detail.lastListedOn)}</span> までは載っていて、
+          <span className="num">{formatDate(detail.unlistedOn)}</span> には載っていませんでした。
+        </>
+      )}
+      名簿から外れた理由と日は確かめていないので、出していません。会派と選挙区は、最後に載っていた名簿のものです。議員だった間の記録を、そのまま残しています。
+      {detail.assemblyId && <a href={assemblyPath(detail.assemblyId)}>いまの議員は議会ページで見られます</a>}
+    </p>
+  );
+}
+
 /** 衆院は個人の投票記録が公開されていない事実を、冒頭で 1 文だけ示す（評価はしない）。 */
 function ShugiinNotice() {
   return (
@@ -584,8 +602,8 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <Count n={counts.speech} label="発言" />
         </dl>
       )}
-      {/* 衆院の元職の sourceUrl は、もう本人が載っていない「現在」の一覧を指す（#1045） */}
-      {!(detail.house === "shugiin" && detail.current === false) && (
+      {/* 衆院と地方議会の元職の sourceUrl は、もう本人が載っていない「いま」の一覧を指す（#1045） */}
+      {!((detail.house === "shugiin" || isLocalMember(detail)) && detail.current === false) && (
         <p className="member-profile">
           <OfficialLink detail={detail} />
         </p>

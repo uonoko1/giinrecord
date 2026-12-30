@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SEATS_CHANGED_FLAG, sessionRosterCoverageOf } from "../src/local-assemblies.ts";
-import { DATA, LOCAL_PREFS, MEASURED, measuredCoverage, publishedMeta } from "./published-data.ts";
+import { DATA, LOCAL_PREFS, MEASURED, measuredCoverage, coverageWithFormer } from "./published-data.ts";
 import type { LocalPref } from "./published-data.ts";
 
 /**
@@ -325,9 +325,8 @@ test("#1007 線と実測の距離を書いた 6 か所が、本番 data/ の実�
     "**印の件数は分布から数え直したものと一致する**");
   assert.equal([...m.hist.values()].reduce((a, b) => a + b, 0), m.sessions, "**分布の合計は会期数**（母数の検算）");
   assert.equal(m.flagged, 0, "**`seatsChanged >= 10` の会期は 0 件**（**この欄で最も重い主張**）");
-  // **いま公表している全会期でも 0 件**（文章の「0 件」は、会期が増えても名簿が変わっても成り立つと読まれる）
-  assert.deepEqual(LOCAL_PREFS.flatMap((p) => publishedMeta(p).sessionRosterCoverage
-    .filter((c) => c.seatsChanged >= SEATS_CHANGED_FLAG).map((c) => `${p} ${c.sessionId}: ${c.seatsChanged}`)), [], "全会期で印の付く会期");
+  assert.deepEqual(LOCAL_PREFS.flatMap((p) => coverageWithFormer(p)
+    .filter((c) => c.seatsChanged >= SEATS_CHANGED_FLAG).map((c) => `${p} ${c.sessionId}: ${c.seatsChanged}`)), [], "全会期でも、選挙の前の会期をいまの名簿だけで読んでいない");
   assert.equal(PLACES.length, 6, "見る所の数（母数。rg の 14 本のうち数字を書いている所）");
 
   // **数え直しの母数**（**検査した (所 × 数) の組の数。0 を緑にしない**。#757）

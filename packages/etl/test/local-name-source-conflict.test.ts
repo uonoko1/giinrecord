@@ -3,12 +3,11 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
-import { conflictingRosterNames, unmatchedReason, matchBySubsequence } from "../src/sources/local/name-match.ts";
+import { conflictingRosterNames, localNameKey, unmatchedReason, matchBySubsequence } from "../src/sources/local/name-match.ts";
 import { buildLocalAssembly, describeUnmatched, validateLocalAssemblies, MIYAGI_ASSEMBLY } from "../src/local-assemblies.ts";
 import { stableJson } from "../src/json.ts";
-import { LOCAL_PREFS, measuredUnmatched } from "./published-data.ts";
+import { DATA, LOCAL_PREFS, measuredUnmatched, publishedUnmatched } from "./published-data.ts";
 
 /**
  * **一次資料どうしが氏名で食い違ったときに、それと分かる形で出さない**（Issue #711）。
@@ -210,7 +209,6 @@ test("#711 validateLocalAssemblies: unmatched.json の sourceConflict が名簿�
  * 計算し直した値と一致すること。** **行数は測った範囲だけで固定する**（`published-data.ts`）。
  */
 test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算し直した値と一致する", async () => {
-  const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
   const members = JSON.parse(await readFile(join(DATA, "members/index.json"), "utf-8")) as (LocalMember & { assemblyId?: string })[];
   const locals = members.filter((m) => typeof m.assemblyId === "string" && m.assemblyId.startsWith("pref-"));
   assert.ok(locals.length > 200, `地方名簿が読めていなければこの対照は無意味（${locals.length} 名）`);
@@ -219,7 +217,6 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
   // 秋田（pref-05、#759）が 10 議会目、佐賀（pref-41、#768）が 11 議会目、山梨（pref-19、#782）が 12 議会目、沖縄（pref-47、#774）が 13 議会目、大分（pref-44、#780）が 14 議会目、熊本（pref-43、#781）が 15 議会目、群馬（pref-10、#769）が 16 議会目として入った
   assert.equal(assemblies.length, 16, `全 16 議会を見ていること: ${assemblies.join(",")}`);
 
-  let rows = 0;
   let conflicts = 0;
   let others = 0;
   const hits: string[] = [];
@@ -227,7 +224,6 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
     const roster = locals.filter((m) => m.assemblyId === a).map((m) => ({ id: m.id, name: m.name }));
     const um = JSON.parse(await readFile(join(DATA, `assemblies/${a}/unmatched.json`), "utf-8")) as { nameText: string; reason?: string }[];
     for (const u of um) {
-      rows++;
       if (u.reason === "sourceConflict") conflicts++; else others++;
       const reason = unmatchedReason(u.nameText, roster);
       if (reason !== u.reason) hits.push(`${a} ${u.nameText}: ${String(reason)} !== ${String(u.reason)}`);
@@ -271,7 +267,10 @@ test("#711 否定的対照: 本番 data/ の unmatched 行の reason が計算�
   // #1024 で青森の会派が全会期で読めるようになり、会派が空の行と重なっていた 4 行が消えた（42 → 38）。山梨の 4 人（任期の途中で退いた議員。1 字違いの氏名は名簿に無い）で 42。沖縄の 4 人（座波一・照屋大河・花城大輔・高屋優。同じく名簿に無い）で 46。
   assert.equal(then.length, 57, "測ったときの unmatched（過去の票が消えたか、別人に寄ったら減る）");
   assert.equal(then.filter((u) => u.reason === "sourceConflict" && ["pref-02", "pref-41"].includes(u.p)).length, 4, "sourceConflict の 4 行（青森 2・佐賀 2）");
-  assert.ok(rows >= then.length, `全会期の行数（${rows}）`);
+  const former = locals.filter((m) => !m.current);
+  const lost = then.filter((u) => !publishedUnmatched(u.p).some((now) => now.nameText === u.nameText)
+    && !former.some((m) => m.assemblyId === u.p && localNameKey(m.name) === localNameKey(u.nameText)));
+  assert.deepEqual(lost.map((u) => `${u.p} ${u.nameText}`), [], "測ったときに寄らなかった氏名は、いまも寄らないままか、本人の元職のページに付いている");
   // **真陽性が 1 件以上**（無ければ「全部 sourceConflict にしない実装」でも通ってしまう）
   assert.ok(conflicts >= 1, `本番に sourceConflict の真陽性が 1 件も無い（${conflicts} 件）。この対照は空回りしている`);
   // **sourceConflict でない行も残っている**（無ければ「全部 sourceConflict にする実装」でも通ってしまう）

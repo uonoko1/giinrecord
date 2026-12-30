@@ -73,7 +73,7 @@ test("#1207 落ちた県があれば、公開まで終えてから job を失敗
 });
 
 /** 失敗 Issue の step の script を取り出し、GitHub を模したものに向けて実際に流す。 */
-async function openFailureIssue(failures: string | undefined, openIssues: { number: number; title: string }[]): Promise<string> {
+async function openFailureIssue(failures: string | undefined, openIssues: { number: number; title: string }[], HELD_PR = ""): Promise<string> {
   const script = workflow.slice(workflow.indexOf("          script: |\n") + "          script: |\n".length);
   const bodies: string[] = [];
   const github = {
@@ -85,7 +85,7 @@ async function openFailureIssue(failures: string | undefined, openIssues: { numb
     } },
   };
   const fs = { existsSync: () => failures !== undefined, readFileSync: () => failures };
-  const env = { FAILURE_ISSUE_TITLE: "T" };
+  const env = { FAILURE_ISSUE_TITLE: "T", HELD_PR };
   const AsyncFunction = (async () => {}).constructor as new (...a: string[]) => (...a: unknown[]) => Promise<void>;
   await new AsyncFunction("github", "context", "core", "require", "process", script)(
     github, { serverUrl: "https://example.test", repo: { owner: "o", repo: "r" }, runId: 7 }, { info: () => {} }, () => fs, { env });
@@ -104,6 +104,19 @@ test("#1207 失敗 Issue に、落ちた県の名前と理由が載る（新し�
 
 test("#1207 県の失敗ではないとき（PR やマージ待ちの失敗）は、県の欄を出さない", async () => {
   for (const failures of [undefined, ""]) assert.doesNotMatch(await openFailureIssue(failures, []), /失敗した県/);
+});
+
+test("門（exit 10）が PR を止めた月は、job が緑でも同じ Issue で知らせる", async () => {
+  const block = stepBlock("Open failure Issue (deduped by title)");
+  assert.match(block, /^\s*if: failure\(\) \|\| steps\.pr\.outputs\.gate == '10'$/m);
+  assert.match(block, /HELD_PR: \$\{\{ steps\.pr\.outputs\.gate == '10' && steps\.pr\.outputs\.number \|\| '' \}\}/);
+  for (const open of [[], [{ number: 5, title: "T" }]]) {
+    const body = await openFailureIssue("", open, "1900");
+    assert.match(body, /公開が止まっ/);
+    assert.match(body, /データ PR #1900 は/);
+    assert.doesNotMatch(body, /失敗しました|再度失敗/);
+    assert.doesNotMatch(await openFailureIssue("", open), /データ PR|止まって/);
+  }
 });
 
 test("package.json: `pnpm etl:local miyagi` が local-cli.ts を起動する", () => {

@@ -421,12 +421,14 @@ export const SEATS_CHANGED_FLAG = 10;
  * `rosterAbsent` だけなら読めた会期が少ないだけ、`unmatchedNames` だけなら字が壊れただけかもしれない。
  * 誰が誰に替わったかは書かない（推定になる。#569）。
  * `rosterAbsent` は欠席ではない（欠席者にも `欠` の列がある）。母数（`rollcalls` / `votes`）を必ず持つ（#757）。
+ * 比べる相手はいまの名簿なので、元職の票は「名簿に無い氏名」に数える。
  */
 export function sessionRosterCoverageOf(
   rollCalls: readonly LocalRollCall[],
-  members: readonly { id: string }[],
+  members: readonly { id: string; current?: boolean }[],
 ): LocalAssemblyMeta["sessionRosterCoverage"] {
-  const rosterSize = new Set(members.map((m) => m.id)).size;
+  const unlisted = new Set(["", ...members.filter((m) => m.current === false).map((m) => m.id)]);
+  const rosterSize = new Set(members.filter((m) => !unlisted.has(m.id)).map((m) => m.id)).size;
   const bySession = new Map<string, { date: string; rollcalls: number; votes: number; seen: Set<string>; unmatched: Set<string>; unmatchedVotes: number }>();
   for (const rc of rollCalls) {
     const s = bySession.get(rc.sessionId) ?? { date: "", rollcalls: 0, votes: 0, seen: new Set<string>(), unmatched: new Set<string>(), unmatchedVotes: 0 };
@@ -435,7 +437,7 @@ export function sessionRosterCoverageOf(
     s.rollcalls++;
     for (const v of rc.votes) {
       s.votes++;
-      if (v.memberId === "") { s.unmatched.add(v.nameText); s.unmatchedVotes++; }
+      if (unlisted.has(v.memberId)) { s.unmatched.add(v.nameText); s.unmatchedVotes++; }
       else s.seen.add(v.memberId);
     }
     bySession.set(rc.sessionId, s);
@@ -588,7 +590,7 @@ export function buildLocalAssembly(input: LocalAssemblyInput): LocalAssemblyData
     sources: input.sources,
     rosterAsOf: input.rosterAsOf,
     sessions: input.sessions,
-    counts: { members: index.length, rollcalls: rollCalls.length, cells, unknownCells, unmatchedNames: unmatchedList.length },
+    counts: { members: index.filter((m) => m.current).length, rollcalls: rollCalls.length, cells, unknownCells, unmatchedNames: unmatchedList.length },
     ...(input.unreadableSources?.length ? { unreadableSources: [...input.unreadableSources].sort((a, b) => cmp(a.url, b.url)) } : {}),
     ...(lossyNameMatches.length ? { lossyNameMatches: lossyNameMatches.sort((a, b) => cmp(a.nameText, b.nameText) || cmp(a.memberId, b.memberId)) } : {}),
     // **母数はいつも出す**（食い違いが 0 でも。「0 件」は「見た上での 0」でなければ意味が無い。#757）
@@ -657,6 +659,10 @@ export function membersByAssembly(members: readonly { house?: string; assemblyId
  */
 export async function writeLocalAssembly(dir: string, ds: LocalAssemblyDataset, opts: { national?: Assembly[] } = {}): Promise<void> {
   if (!/^(pref|city)-[0-9]+$/.test(ds.assembly.id)) throw new Error(`refusing to write assembly id ${ds.assembly.id}`);
+  const existingMembers = await readMemberIndex(dir);
+  const keep = new Set(ds.index.map((m) => m.id));
+  const lost = existingMembers.filter((m) => m.assemblyId === ds.assembly.id && !keep.has(m.id));
+  if (lost.length) throw new Error(`${ds.assembly.id}: 公開済みの議員 ${lost.length} 人のページが消える（元職として残していない）: ${lost.map((m) => `${m.id} ${m.name}`).join("、")}`);
   const base = join(dir, "assemblies", ds.assembly.id);
   await rm(base, { recursive: true, force: true });
   const put = async (file: string, value: unknown) => {
@@ -669,12 +675,7 @@ export async function writeLocalAssembly(dir: string, ds: LocalAssemblyDataset, 
   await put(join(base, "unmatched.json"), ds.unmatched);
   await put(join(base, "meta.json"), ds.meta);
 
-  // members/: 自分の議会の古い行（名簿から消えた人の detail ファイル）を消し、国会と他の議会の行は触らない
-  const existingMembers = await readMemberIndex(dir);
-  const keep = new Set(ds.index.map((m) => m.id));
-  for (const m of existingMembers) {
-    if (m.assemblyId === ds.assembly.id && !keep.has(m.id)) await rm(join(dir, "members", `${m.id}.json`), { force: true });
-  }
+  // members/: 国会と他の議会の行は触らない
   const others = existingMembers.filter((m) => m.assemblyId !== ds.assembly.id);
   const memberIndex = mergeMemberIndex(others, [...others, ...ds.index]);
   await put(join(dir, "members", "index.json"), memberIndex);
@@ -751,6 +752,8 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if (typeof m.kana !== "string" || typeof m.group !== "string" || typeof m.district !== "string") v.push(`${label}: kana / group / district required`);
       else if (typeof m.name === "string" && kanaNameRatioExceeds(m.name, m.kana)) v.push(`${label}: kana "${m.kana}" is disproportionate to name "${m.name}" (name may have lost a character. #632)`);
       if (typeof m.current !== "boolean") v.push(`${label}: current must be boolean`);
+      const gone = [m.lastListedOn, m.unlistedOn];
+      if (m.current ? gone.some((d) => d !== undefined) : !(gone.every((d) => ISO_DATE.test(String(d))) && gone[0]! <= gone[1]!)) v.push(`${label}: 元職だけが lastListedOn <= unlistedOn（ISO date）を持つ: ${gone.join(" / ")}`);
       if (typeof m.asOf !== "string" || !ISO_DATE.test(m.asOf)) v.push(`${label}: asOf must be ISO date`);
       checkSource(label, m);
       checkSource(`${label} profileUrl`, { sourceUrl: m.profileUrl });
@@ -894,7 +897,8 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if (meta.counts.cells !== cells) v.push(`assemblies/${a.id}/meta.json: counts.cells ${meta.counts.cells} !== ${cells} cells in rollcalls/`);
       if (meta.counts.unknownCells !== unknownCells) v.push(`assemblies/${a.id}/meta.json: counts.unknownCells ${meta.counts.unknownCells} !== ${unknownCells}`);
       if (meta.counts.rollcalls !== summaries.length) v.push(`assemblies/${a.id}/meta.json: counts.rollcalls ${meta.counts.rollcalls} !== ${summaries.length}`);
-      if (meta.counts.members !== index.length) v.push(`assemblies/${a.id}/meta.json: counts.members ${meta.counts.members} !== ${index.length}`);
+      const seated = index.filter((m) => m.current).length;
+      if (meta.counts.members !== seated) v.push(`assemblies/${a.id}/meta.json: counts.members ${meta.counts.members} !== ${seated}`);
       if (meta.counts.unmatchedNames !== unmatched.length) v.push(`assemblies/${a.id}/meta.json: counts.unmatchedNames ${meta.counts.unmatchedNames} !== ${unmatched.length}`);
       // **公表した meta が、公表した票と食い違っていないこと**（#826。**#778 と同じ理由**——
       // **`meta.json` は運用者が見る唯一の窓**なので、そこが票とずれたまま出ている状態にしない）。

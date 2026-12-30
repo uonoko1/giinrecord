@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { SHIGA_HOST } from "../src/sources/local/shiga/site.ts";
-import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
+import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, publishedRoster, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-25/` に出したものを、出した後から読み直して数える**（Issue #865／#901）。
@@ -43,7 +43,7 @@ const PREF = "pref-25";
 const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
 const meta = (): LocalAssemblyMeta => measuredMeta(PREF);
-const members = (): LocalMember[] => publishedMembers(PREF);
+const members = (): LocalMember[] => publishedRoster(PREF);
 
 /**
  * 測った範囲（`MEASURED`）の数を固定する。県が名簿を動かしても、新しい会期を公表しても動かない。
@@ -401,5 +401,5 @@ test("#901 本番 pref-25: 名簿 42 人（採決数は 163 が 36 人・126 が
   const seen = new Set(rollCalls().flatMap((r) => r.votes.map((v) => personOf(PREF, v))));
   seen.delete("");
   assert.equal(seen.size, 42, `票に出る議員（${seen.size} 人）`);
-  assert.deepEqual([...seen].filter((id) => !id.startsWith("left:") && !ms.some((m) => m.id === id)), [], "名簿に無い memberId の票");
+  assert.deepEqual([...seen].filter((id) => !id.startsWith("left:") && !publishedMembers(PREF).some((m) => m.id === id)), [], "ページの無い memberId の票");
 });

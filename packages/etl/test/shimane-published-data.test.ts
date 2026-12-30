@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { SHIMANE_HOST } from "../src/sources/local/shimane/site.ts";
-import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
+import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, personOf, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-32/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -349,7 +349,7 @@ test("#865 本番 pref-32: sourceUrl は 18 本すべて https://www.pref.shiman
 
 /** **名簿 35 人に kana / district / group が揃っている**（#632 の検算が効く議会）。 */
 test("#865 本番 pref-32: 35 人全員に kana・選挙区・会派がある", { skip: !hasData }, () => {
-  const shimane = publishedMembers(PREF);
+  const shimane = publishedRoster(PREF);
   assert.ok(rosterSizeIsPlausible(shimane.length, 35), `母数（${shimane.length}）`);
   assert.deepEqual(shimane.filter((m) => m.kana === "").map((m) => m.name), [], "かなの無い議員");
   assert.deepEqual(shimane.filter((m) => m.district === "").map((m) => m.name), [], "選挙区の無い議員");

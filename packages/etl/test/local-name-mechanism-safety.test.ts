@@ -36,11 +36,11 @@ import { DATA } from "./published-data.ts";
  */
 
 
-type Member = { id: string; name: string; assemblyId?: string };
+type Member = { id: string; name: string; assemblyId?: string; current: boolean };
 
 const roster = (): Map<string, { id: string; name: string }[]> => {
   const all = JSON.parse(readFileSync(join(DATA, "members", "index.json"), "utf8")) as Member[];
-  const locals = all.filter((m) => typeof m.assemblyId === "string" && m.assemblyId.startsWith("pref-"));
+  const locals = all.filter((m) => typeof m.assemblyId === "string" && m.assemblyId.startsWith("pref-") && m.current);
   const byAssembly = new Map<string, { id: string; name: string }[]>();
   for (const m of locals) {
     const list = byAssembly.get(m.assemblyId!) ?? [];

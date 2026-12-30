@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { buildLocalAssembly, defaultSessionsFor, describeUnmatched, LOCAL_SOURCES, validateLocalAssemblies, writeLocalAssembly } from "./local-assemblies.ts";
+import { keepFormerMembers, publishedRoster } from "./local-former-members.ts";
 import { publishedSessions, runKeepingPublished } from "./local-published-sessions.ts";
 import { dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
 
@@ -26,7 +27,9 @@ const fetchedAt = new Date().toISOString();
 
 // `--sessions` を明示した人は範囲を自分で決めているので、公開済みの会期を守るのは既定のときだけ
 const published = explicitSessions ? [] : await publishedSessions(DATA, source.assembly.id);
-const run = await runKeepingPublished(source, published, { sessions, fetchedAt, log: (line) => console.log(line) });
+const fetched = await runKeepingPublished(source, published, { sessions, fetchedAt, log: (line) => console.log(line) });
+const run = keepFormerMembers(await publishedRoster(DATA, source.assembly.id), fetched, fetchedAt);
+for (const m of run.roster.members) if (!m.current) console.log(`${m.id} ${m.name}: not in the roster since ${m.unlistedOn} (last listed on ${m.lastListedOn}); kept as a former member`);
 const built = buildLocalAssembly({
   assembly: source.assembly,
   members: run.roster.members,

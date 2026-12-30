@@ -682,10 +682,14 @@ export interface LocalMember {
   district: string;
   /** 名簿のプロフィールページ */
   profileUrl: string;
-  /** 名簿に載っている（表決 PDF にだけ出る氏名は members には入れず unmatched.json に載せる） */
+  /** 名簿に載っている。false は元職（前は載っていて、いまは載っていない）。表決 PDF にだけ出る氏名は members には入れず unmatched.json に載せる */
   current: boolean;
-  /** 名簿ページの掲載日（ISO）。名簿の as-of */
+  /** 名簿ページの掲載日（ISO）。名簿の as-of。元職は、最後に載っていた名簿のもの */
   asOf: string;
+  /** 元職だけ。その人が載っている名簿を最後に取得した日（JST）。辞めた日ではない */
+  lastListedOn?: string;
+  /** 元職だけ。その人が載っていない名簿を最初に取得した日（JST） */
+  unlistedOn?: string;
   /** 名簿ページ（議会の公式ホスト） */
   sourceUrl: string;
   counts: { rollcalls: number };
@@ -832,6 +836,7 @@ export interface LocalAssemblyMeta {
   rosterAsOf: string;
   /** 対象会期。pdfUrl はその会期の表決 PDF（採決日ごとに PDF が分かれる議会（徳島）は最初の 1 本。全部は pdfUrls） */
   sessions: { sessionId: string; sessionLabel: string; sourceUrl: string; pdfUrl: string; pdfUrls?: string[]; rollcalls: number; unknownCells: number }[];
+  /** `members` はいまの名簿の人数（元職を含まない） */
   counts: { members: number; rollcalls: number; cells: number; unknownCells: number; unmatchedNames: number };
   /**
    * **読めなかった一次資料**（滋賀 #741 が最初）。**「公表されていない」と区別するために書く。**
@@ -913,7 +918,7 @@ export interface LocalAssemblyMeta {
    *   - `rosterSeen`: **名簿の議員のうち、その会期の票に現れた人数**
    *   - `rosterAbsent`: **名簿の議員のうち、その会期の票に 1 度も現れなかった人数**
    *     （`rosterSeen + rosterAbsent` = `meta.counts.members`）
-   *   - `unmatchedNames` / `unmatchedVotes`: **その会期で名簿に寄らなかった氏名の数と票数**
+   *   - `unmatchedNames` / `unmatchedVotes`: **その会期で、いまの名簿に無い氏名の数と票数**（元職を含む）
    *   - `seatsChanged`: **`min(rosterAbsent, unmatchedNames)`**——
    *     **その会期と名簿の間で、確実に持ち主が変わっている席の数。**
    *     **「名簿に居るのにこの会期に居ない人」と「この会期に居るのに名簿に無い氏名」が

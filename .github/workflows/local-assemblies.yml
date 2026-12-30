@@ -200,8 +200,11 @@ jobs:
           echo "::error::取り込みに失敗した県: $FAILED"
           exit 1
 
+      # 門が PR を止めた月も知らせる。job は緑のままなので、ここで書かないと 48 時間後の監視まで誰も気づかない。
       - name: Open failure Issue (deduped by title)
-        if: failure()
+        if: failure() || steps.pr.outputs.gate == '10'
+        env:
+          HELD_PR: ${{ steps.pr.outputs.gate == '10' && steps.pr.outputs.number || '' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -209,20 +212,22 @@ jobs:
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const fs = require("fs");
             const failures = fs.existsSync("etl-failures.log") ? fs.readFileSync("etl-failures.log", "utf8").trim().replaceAll("`", "'") : "";
+            const held = process.env.HELD_PR ? ["", `データ PR #${process.env.HELD_PR} は、公開済みのファイルが消えるので自動で取り込まずに止めた。人が中身を見るまで、どの県も更新されない。理由は実行の Summary の「auto-merge の門」に在る。`] : [];
             const failed = failures === "" ? [] : ["", "失敗した県と理由（ほかの県は更新を続けている。全県が失敗した回は何も更新していない）:", "```", failures, "```"];
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
             const dup = open.find((i) => i.title === title && !i.pull_request);
             if (dup) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`再度失敗: ${runUrl}`, ...failed].join("\n") });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`${held.length ? "公開が止まっている" : "再度失敗"}: ${runUrl}`, ...held, ...failed].join("\n") });
               core.info(`commented on existing #${dup.number}`);
               return;
             }
             const { data } = await github.rest.issues.create({
               ...context.repo, title, labels: ["etl", "infra"],
               body: [
-                "地方議会 ETL ワークフロー（月次）が失敗しました。",
+                `地方議会 ETL ワークフロー（月次）${held.length ? "の公開が止まっています" : "が失敗しました"}。`,
                 "",
                 `- 実行: ${runUrl}`,
+                ...held,
                 ...failed,
                 "",
                 "- 手順と失敗モード: docs/ops/etl.md（地方議会 ETL の節）",

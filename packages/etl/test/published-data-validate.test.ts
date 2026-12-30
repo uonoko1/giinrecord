@@ -170,12 +170,13 @@ test("#855 母数: コミット済み data/ に 16 議会・8,220 採決・361,1
   const local = assemblies.filter((a) => a.kind !== "national");
   assert.equal(assemblies.length, CORPUS.assemblies);
   assert.equal(local.length, CORPUS.localAssemblies);
-  const localRows = members.filter((m) => m.assemblyId !== undefined && !m.assemblyId.startsWith("diet-")).length;
+  const localRows = members.filter((m) => m.assemblyId !== undefined && !m.assemblyId.startsWith("diet-"));
+  const seated = localRows.filter((m) => m.current).length;
   const byAssembly = JSON.parse(await readFile(join(DATA, "members/by-assembly.json"), "utf-8")) as { total: number }[];
   assert.equal(members.length, byAssembly.reduce((n, a) => n + a.total, 0), "members/index.json の行数と by-assembly.json の合計");
-  assert.equal(localRows, LOCAL_PREFS.reduce((n, p) => n + publishedMeta(p).counts.members, 0), "地方議員の行数と各 meta.json の合計");
-  assert.ok(rosterSizeIsPlausible(localRows, CORPUS.localMemberRows), `地方議員の行数（${localRows}）`);
-  assert.ok(rosterSizeIsPlausible(members.length - localRows, CORPUS.nationalMemberRows), `国会議員の行数（${members.length - localRows}）`);
+  assert.equal(seated, LOCAL_PREFS.reduce((n, p) => n + publishedMeta(p).counts.members, 0), "地方議員の現職の行数と各 meta.json の合計");
+  assert.ok(rosterSizeIsPlausible(seated, CORPUS.localMemberRows), `地方議員の現職の行数（${seated}）`);
+  assert.ok(rosterSizeIsPlausible(members.length - localRows.length, CORPUS.nationalMemberRows), `国会議員の行数（${members.length - localRows.length}）`);
   let files = 0;
   let cells = 0;
   // **#1038: `local-rollcall.tsx` の docblock が主張している母数を、このループのついでに数える**（新しい走査を足さない）

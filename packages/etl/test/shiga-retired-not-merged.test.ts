@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalRollCall, LocalUnmatchedName } from "@seiji-kiroku/shared";
 import { localNameKey, matchBySubsequence } from "../src/sources/local/name-match.ts";
-import { DATA, measuredPeople, measuredRollCalls, measuredUnmatched } from "./published-data.ts";
+import { DATA, measuredPeople, measuredRollCalls, measuredUnmatched, publishedMembers } from "./published-data.ts";
 
 /**
  * # **引退した議員の票が、同じ姓の現職に寄っていないこと**（Issue #901 / #569）
@@ -65,7 +65,7 @@ const members = () => measuredPeople(PREF);
 const unmatched = (): LocalUnmatchedName[] => measuredUnmatched(PREF);
 
 /** 測った範囲と、測ったときの名簿で固定する。県が名簿を動かしても動かない（数を置き換えて緑にしない。#943）。 */
-test("#901 本番 pref-25: 寄らなかった氏名の票は 1 つ残らず `memberId` 空（現職に寄った票は 0）", { skip: !hasData }, () => {
+test("#901 本番 pref-25: 寄らなかった氏名の票は、別人に 1 票も寄っていない", { skip: !hasData }, () => {
   const names = new Set(unmatched().map((u) => u.nameText));
   assert.equal(names.size, 9, "母数（氏名。`九里 学` と `大野和三郎` は会派違いで 2 行ずつ）");
   const rcs = rollCalls();
@@ -74,9 +74,10 @@ test("#901 本番 pref-25: 寄らなかった氏名の票は 1 つ残らず `mem
   const theirs = all.filter((v) => names.has(v.nameText));
   // **母数**（#757）——**0 件を緑にしない。この人たちの票が実際に在ることを先に言う**
   assert.equal(theirs.length, 757, "寄らなかった氏名の票");
-  // **本丸**: **1 票も現職に寄っていない**
+  // **本丸**: **1 票も別人に寄っていない**（本人の元職のページに付くのは正しい）
+  const retired = new Map(publishedMembers(PREF).filter((m) => !m.current).map((m) => [m.id, localNameKey(m.name)]));
   assert.deepEqual(
-    theirs.filter((v) => v.memberId !== "").map((v) => `${v.nameText} → ${v.memberId}`),
+    theirs.filter((v) => v.memberId !== "" && retired.get(v.memberId) !== localNameKey(v.nameText)).map((v) => `${v.nameText} → ${v.memberId}`),
     [],
     "**引退した議員の票が現職に寄っている**（#569 の重いほう）",
   );

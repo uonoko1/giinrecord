@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseVotePdf } from "../src/sources/local/miyagi/votes-pdf.ts";
 import { toIsoDate } from "../src/sources/local/miyagi/rollcalls.ts";
 import { defaultSessionsFor } from "../src/local-assemblies.ts";
-import type { LocalMember } from "@seiji-kiroku/shared";
+import { publishedRoster, rosterSizeIsPlausible } from "./published-data.ts";
 import "./pdf-once.ts";
 
 /**
@@ -406,9 +406,8 @@ test("#901 一般選挙の前にだけ出る 18 人は、今の名簿 56 人の�
   assert.equal(onlyBefore.length, 18, "選挙の前にだけ出る氏名");
 
   // **今の名簿**（本番の `data/members/index.json` の pref-04 の行）
-  const roster = (JSON.parse(readFileSync(new URL("../../../data/members/index.json", import.meta.url), "utf8")) as LocalMember[])
-    .filter((m) => m.assemblyId === "pref-04");
-  assert.equal(roster.length, 56, "名簿（母数）");
+  const roster = publishedRoster("pref-04");
+  assert.ok(rosterSizeIsPlausible(roster.length, 56), `名簿（母数。${roster.length} 人）`);
   const hits = onlyBefore
     .map((n) => ({ pdf: n, id: matchBySubsequence(n, roster).memberId }))
     .filter((x) => x.id !== "");

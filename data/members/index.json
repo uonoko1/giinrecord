@@ -16229,6 +16229,23 @@
   "sourceUrl": "https://www.pref.mie.lg.jp/KENGIKAI/08089011294.htm"
  },
  {
+  "asOf": "2025-11-18",
+  "assemblyId": "pref-24",
+  "counts": {
+   "rollcalls": 838
+  },
+  "current": false,
+  "district": "三重郡",
+  "group": "新政みえ",
+  "id": "p_24_itou_masayoshi15",
+  "kana": "いとう まさよし",
+  "lastListedOn": "2026-09-20",
+  "name": "伊藤 雅慶",
+  "profileUrl": "https://www.pref.mie.lg.jp/KENGIKAI/08102011316.htm#itou_masayoshi15",
+  "sourceUrl": "https://www.pref.mie.lg.jp/KENGIKAI/08089011294.htm",
+  "unlistedOn": "2026-12-28"
+ },
+ {
   "asOf": "2026-12-21",
   "assemblyId": "pref-24",
   "counts": {
@@ -16724,6 +16741,23 @@
   "sourceUrl": "https://www.shigaken-gikai.jp/g07_giinlistP.asp"
  },
  {
+  "asOf": "2026-09-23",
+  "assemblyId": "pref-25",
+  "counts": {
+   "rollcalls": 163
+  },
+  "current": false,
+  "district": "草津市",
+  "group": "さざなみ倶楽部",
+  "id": "p_25_150",
+  "kana": "こまい ちよ",
+  "lastListedOn": "2026-09-23",
+  "name": "駒井 千代",
+  "profileUrl": "https://www.shigaken-gikai.jp/g07_giinlistS.asp?SrchID=150",
+  "sourceUrl": "https://www.shigaken-gikai.jp/g07_giinlistP.asp",
+  "unlistedOn": "2026-12-28"
+ },
+ {
   "asOf": "2026-12-29",
   "assemblyId": "pref-25",
   "counts": {
@@ -16887,6 +16921,23 @@
   "name": "清水 ひとみ",
   "profileUrl": "https://www.shigaken-gikai.jp/g07_giinlistS.asp?SrchID=177",
   "sourceUrl": "https://www.shigaken-gikai.jp/g07_giinlistP.asp"
+ },
+ {
+  "asOf": "2026-09-13",
+  "assemblyId": "pref-25",
+  "counts": {
+   "rollcalls": 163
+  },
+  "current": false,
+  "district": "草津市",
+  "group": "自由民主党滋賀県議会議員団",
+  "id": "p_25_178",
+  "kana": "しらい ゆきのり",
+  "lastListedOn": "2026-09-13",
+  "name": "白井 幸則",
+  "profileUrl": "https://www.shigaken-gikai.jp/g07_giinlistS.asp?SrchID=178",
+  "sourceUrl": "https://www.shigaken-gikai.jp/g07_giinlistP.asp",
+  "unlistedOn": "2026-09-23"
  },
  {
   "asOf": "2026-12-29",
@@ -17292,6 +17343,23 @@
   "name": "木沢 成人",
   "profileUrl": "https://www.shigaken-gikai.jp/g07_giinlistS.asp?SrchID=47",
   "sourceUrl": "https://www.shigaken-gikai.jp/g07_giinlistP.asp"
+ },
+ {
+  "asOf": "2026-09-13",
+  "assemblyId": "pref-25",
+  "counts": {
+   "rollcalls": 163
+  },
+  "current": false,
+  "district": "栗東市",
+  "group": "無所属",
+  "id": "p_25_50",
+  "kana": "くのり まなぶ",
+  "lastListedOn": "2026-09-13",
+  "name": "九里 学",
+  "profileUrl": "https://www.shigaken-gikai.jp/g07_giinlistS.asp?SrchID=50",
+  "sourceUrl": "https://www.shigaken-gikai.jp/g07_giinlistP.asp",
+  "unlistedOn": "2026-09-23"
  },
  {
   "asOf": "2026-12-29",

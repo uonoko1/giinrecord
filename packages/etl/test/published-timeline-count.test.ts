@@ -4,12 +4,13 @@ import { readFileSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Bill, LocalRollCall, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
+import type { Bill, LocalRollCall, LocalUnmatchedName, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
 import { groupAt } from "../src/group-history.ts";
 import { sessionField } from "../src/aggregate.ts";
 import { readSessionsOnDisk } from "../src/dataset.ts";
 import { readCabinetHistory } from "../src/match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "../src/sources/kantei-past-cabinets.ts";
+import { flatName } from "./published-data.ts";
 import { assertSameByMember } from "./same-by-member.ts";
 
 /**
@@ -268,9 +269,14 @@ const UNDERIVABLE_FLOOR = {
  *
  * **実測 2026-09-28: 1,222 人中 3 人**。**ここが増えたら、誰かの記録が丸ごと消えている可能性がある**
  * 最新の回次で初めて名簿に載った国会議員は、まだ記録が無いのが普通なので数えない（#1643）。
+ * 地方議会の補選などで名簿に載ったばかりの人も同じ。ただし、同じ姓の票が誰にも寄っていなければ、記録が落ちた疑いがあるので数える。
  * **`--sessions` を広げると減る方向にしか動かない**ので、**増えたときだけが疑わしい。**
  */
 const EMPTY_TIMELINE_MEMBERS = 3;
+
+/** 名簿のこの人と氏名の頭 2 字が同じ票が、誰にも寄らずに残っているか */
+const hasStrayVotes = async (m: MemberSummary): Promise<boolean> =>
+  (await readJson<LocalUnmatchedName[]>(join(DATA, `assemblies/${m.assemblyId}/unmatched.json`))).some((u) => flatName(u.nameText).startsWith(flatName(m.name).slice(0, 2)));
 
 const walkJson = async (dir: string): Promise<string[]> => {
   const out: string[] = [];
@@ -337,7 +343,7 @@ const scanOnce = async () => {
     details.set(m.id, d);
     const timeline = d.timeline ?? [];
     // 歴代内閣の役職（#1141）は国会の記録とは別の出典なので除いて数える。混ぜると、国会の記録が丸ごと消えた議員が隠れる。
-    if (timeline.every((e) => e.kind === "cabinetRole" && e.past) && !(d.house && d.terms.every((t) => t.sessionFrom === latestSession))) empty++;
+    if (timeline.every((e) => e.kind === "cabinetRole" && e.past) && !(d.house ? d.terms.every((t) => t.sessionFrom === latestSession) : !(await hasStrayVotes(m)))) empty++;
     const seen: Record<string, Set<string>> = {};
     for (const e of timeline) {
       (byKind[e.kind] ??= {})[m.id] = ((byKind[e.kind] ?? {})[m.id] ?? 0) + 1;

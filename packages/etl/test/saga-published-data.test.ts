@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { SAGA_HOST } from "../src/sources/local/saga/site.ts";
-import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
+import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-41/` に出したものを、出した後から読み直して数える**（Issue #768）。
@@ -178,7 +178,7 @@ test("#768 本番 pref-41: ○ の数 = counts.yes / × の数 = counts.no（全
 
 /** **`kana` が 37 人すべてにある**（#632 の検算が効く議会。青森・秋田は空だった）。 */
 test("#768 本番 pref-41: 37 人全員に kana がある（#632 の検算が効く）", { skip: !hasData }, () => {
-  const saga = publishedMembers(PREF);
+  const saga = publishedRoster(PREF);
   assert.ok(rosterSizeIsPlausible(saga.length, 37), `母数（${saga.length}）`);
   assert.deepEqual(saga.filter((m) => m.kana === "").map((m) => m.name), []);
   assert.deepEqual(saga.filter((m) => m.district === "").map((m) => m.name), []);

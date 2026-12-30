@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { KOCHI_HOST } from "../src/sources/local/kochi/site.ts";
-import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
+import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, publishedRoster, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-39/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -245,12 +245,11 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
     [], "同じ採決に同じ議員が 2 回",
   );
   // **票の氏名（空白を除く）が、名簿の氏名（空白を除く）と完全一致する**
-  const kochi = publishedMembers(PREF);
   const people = measuredPeople(PREF);
   assert.equal(people.length, 36, "測ったときの名簿");
   const strip = (s: string) => s.replace(/[\s　]/g, "");
   const rosterName = new Map(people.map((m) => [m.id, strip(m.name)]));
-  const rosterGroup = new Map(kochi.map((m) => [m.id, m.group]));
+  const rosterGroup = new Map(publishedMembers(PREF).map((m) => [m.id, m.group]));
   let matched = 0;
   for (const [id, names] of idToNames) {
     assert.equal(rosterName.get(id), strip([...names][0]), `${id}: PDF「${[...names][0]}」と名簿「${rosterName.get(id)}」`);
@@ -272,6 +271,7 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
     "一燈立志の会": 559, "公明党": 663, "県民の会": 809, "自由の風": 221, "自由民主党": 4303, "日本共産党": 1326,
   });
   assert.equal([...voteGroups.values()].reduce((a, b) => a + b, 0), 7_881, "会派ごとの票数の合計");
+  const kochi = publishedRoster(PREF);
   const memberGroups = new Map<string, number>();
   for (const m of kochi) memberGroups.set(m.group, (memberGroups.get(m.group) ?? 0) + 1);
   assert.ok(groupsArePlausible(kochi, ["一燈立志の会", "公明党", "県民の会", "自由の風", "自由民主党", "日本共産党"]), `会派欄が崩れている（${[...memberGroups.keys()].join(" / ")}）`);
@@ -323,7 +323,7 @@ test("#901 本番 pref-39: sourceUrl は 7 本すべて https://gikai.pref.kochi
 
 /** **名簿 36 人に kana / district / group が揃っている**（#632 の検算が効く議会）。 */
 test("#865 本番 pref-39: 36 人全員に kana・選挙区・会派がある", { skip: !hasData }, () => {
-  const kochi = publishedMembers(PREF);
+  const kochi = publishedRoster(PREF);
   const people = measuredPeople(PREF);
   assert.ok(rosterSizeIsPlausible(kochi.length, 36), `母数（${kochi.length}）`);
   assert.deepEqual(kochi.filter((m) => m.kana === "").map((m) => m.name), [], "かなの無い議員");

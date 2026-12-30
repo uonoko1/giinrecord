@@ -792,7 +792,7 @@ function SessionRosterCoverageSection({ local, metas }: { local: LocalCoverage[]
         表決の記録を古い会期まで広げると、その頃の議員の氏名に今の名簿を当てることになります。
         一般選挙をはさむと議員が入れ替わりますが、<strong>同じ氏名が同じ人かどうかは、公表されている資料からは確かめられません</strong>。
         そこで会期ごとに、<strong>名簿に載っているのにその会期の表決に出てこない議員の数</strong>と、
-        <strong>その会期の表決に出てくるのに名簿に無い氏名の数</strong>を数えています。
+        <strong>その会期の表決に出てくるのに、いまの名簿に無い氏名の数</strong>を数えています。
         いま数えたのは <span className="num">{n(sessions)}</span> 会期で、
         入れ替わりがいちばん多い会期でも <span className="num">{n(maxSeats)}</span> 人です。
       </p>

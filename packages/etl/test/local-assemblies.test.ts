@@ -200,7 +200,7 @@ test("validateLocalAssemblies: かなが空の議員は、氏名が短くても�
   assert.ok(!v.some((l) => /disproportionate/.test(l)), v.join("\n"));
 });
 
-test("writeLocalAssembly: members/index.json は国会の行を残し、自分の議会の行だけ入れ替える（名簿から消えた人の detail も消す）", async () => {
+test("writeLocalAssembly: members/index.json は国会の行を残し、自分の議会の行だけ入れ替える", async () => {
   const dir = await mkdtemp(join(tmpdir(), "giinrecord-local-"));
   await mkdir(join(dir, "members"), { recursive: true });
   const diet = { id: "m_x", name: "国会 太郎", kana: "こっかい たろう", house: "sangiin", assemblyId: "diet-sangiin", group: "g", district: "d", current: true, counts: { rollcalls: 0, bills: 0, speeches: 0, questions: 0 } };
@@ -212,10 +212,9 @@ test("writeLocalAssembly: members/index.json は国会の行を残し、自分�
   await writeLocalAssembly(dir, buildLocalAssembly({ ...input, members: [member("p_04_b", "引退 花子"), member("p_04_a", "柚木 貴光")] }), { national: dietAssemblies(221) });
   let ids = (JSON.parse(await readFile(join(dir, "members", "index.json"), "utf8")) as { id: string }[]).map((m) => m.id);
   assert.deepEqual(ids, ["m_x", "p_04_a", "p_04_b"], "国会の行 → 地方の行（id 順）");
-  await writeLocalAssembly(dir, buildLocalAssembly({ ...input, members: [member("p_04_a", "柚木 貴光")] }));
+  await writeLocalAssembly(dir, buildLocalAssembly({ ...input, members: ["p_04_c", "p_04_b", "p_04_a"].map((id) => member(id, "柚木 貴光")) }));
   ids = (JSON.parse(await readFile(join(dir, "members", "index.json"), "utf8")) as { id: string }[]).map((m) => m.id);
-  assert.deepEqual(ids, ["m_x", "p_04_a"]);
-  await assert.rejects(readFile(join(dir, "members", "p_04_b.json")), "名簿から消えた人の detail は消す");
+  assert.deepEqual(ids, ["m_x", "p_04_a", "p_04_b", "p_04_c"]);
   assert.ok(await readFile(join(dir, "members", "m_x.json"), "utf8"), "国会の detail は触らない");
   assert.deepEqual(await validateLocalAssemblies(dir), []);
 });

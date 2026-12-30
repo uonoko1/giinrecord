@@ -4,7 +4,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalRollCall } from "@seiji-kiroku/shared";
 import { AKITA_HOST } from "../src/sources/local/akita/site.ts";
-import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
+import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-05/` に出したものを、出した後から読み直して数える**（Issue #759）。
@@ -177,7 +177,7 @@ test("#759 本番 pref-05: 日付・出典・id（一次資料に辿れる）", 
 });
 
 test("#759 本番 pref-05: 名簿（41 人・かなは空・字形を寄せていない）", { skip: !hasData }, () => {
-  const akita = publishedMembers(PREF);
+  const akita = publishedRoster(PREF);
   const people = measuredPeople(PREF);
   assert.equal(people.length, 41, "測ったときの名簿");
   // **かなは全員空**（一覧ページにふりがなが無い。ローマ字からも起こさない。#569）
