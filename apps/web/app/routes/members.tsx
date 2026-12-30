@@ -302,10 +302,10 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
         <footer className="section members-source">
           {data.meta ? (
             <span>
-              取得 <time dateTime={data.meta.fetchedAt}>{formatDateTime(data.meta.fetchedAt)}</time>
+              国会の名簿の取得 <time dateTime={data.meta.fetchedAt}>{formatDateTime(data.meta.fetchedAt)}</time>
             </span>
           ) : null}
-          <span>出典：参議院「議員一覧」、衆議院「議員一覧」。各議員ページに公式プロフィールへのリンクがあります。</span>
+          <span>出典：参議院「議員一覧」、衆議院「議員一覧」、各県議会の議員名簿。それぞれの議員ページの末尾に、その議員の出典と取得日時があります。</span>
         </footer>
       </main>
       <SiteFooter />
