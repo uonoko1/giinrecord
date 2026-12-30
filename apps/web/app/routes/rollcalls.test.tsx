@@ -1,13 +1,23 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RollCallSummary } from "../lib/data-contract";
 import index from "../test-fixtures/data/rollcalls/index.json";
 import meta from "../test-fixtures/meta";
 import { ROLLCALLS_FOLD, RollCallsPage, meta as routeMeta } from "./rollcalls";
 
 const rollcalls = index as RollCallSummary[];
+
+const UNRECORDED = [
+  { title: "政治資金規正法の一部を改正する法律案", session: 213, kind: "衆法", number: 13, shugiin: "修正", sangiin: "可決", status: "成立", groupStance: true, sourceUrl: "https://www.shugiin.go.jp/213" },
+  { title: "民法の一部を改正する法律案", session: 217, kind: "衆法", number: 29, status: "未了", sourceUrl: "https://www.shugiin.go.jp/217" },
+  ...Array.from({ length: 12 }, (_, i) => ({ title: "公職選挙法の一部を改正する法律案", session: 200 + i, kind: "衆法", number: 1, sourceUrl: `https://www.shugiin.go.jp/k${i}` })),
+];
+const respond = (body: unknown, status = 200) => vi.fn(async (_url: string) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }));
+
+beforeEach(() => vi.stubGlobal("fetch", respond(UNRECORDED)));
+afterEach(() => vi.unstubAllGlobals());
 
 function renderPage(session?: number, onSessionChange = vi.fn()) {
   render(
@@ -91,6 +101,66 @@ describe("RollCallsPage 案件名で絞り込み", () => {
     await userEvent.type(search(), "特別区");
     expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("第220回国会の採決 1 件に、案件名が「特別区」に一致するものはありません。");
+  });
+});
+
+describe("RollCallsPage 議員ごとの票が無い議案", () => {
+  const type = (text: string) => userEvent.type(screen.getByRole("searchbox", { name: "案件名" }), text);
+  const section = () => screen.findByRole("region", { name: "議員ごとの票が無いもの" });
+
+  it("起立採決で可決された法案は、票が無いことと、公式の経過への道を出す", async () => {
+    renderPage();
+    await type("政治資金規正法改正案");
+    const row = within(await section()).getByRole("listitem");
+    expect(row).toHaveTextContent("政治資金規正法の一部を改正する法律案");
+    expect(row).toHaveTextContent("第213回国会 衆法 第13号 ・ 衆議院 修正 ・ 参議院 可決（議員ごとの票の公表なし） ・ 審議状況 成立");
+    expect(within(row).getByRole("link", { name: "衆議院 議案情報（経過と、衆議院での会派ごとの賛否）" })).toHaveAttribute("href", "https://www.shugiin.go.jp/213");
+  });
+
+  it("成立しなかった法案は、審議状況だけを書き、参議院で採決したとは書かない", async () => {
+    renderPage();
+    await type("民法");
+    const row = within(await section()).getByRole("listitem");
+    expect(row).toHaveTextContent("審議状況 未了");
+    expect(row).not.toHaveTextContent("参議院");
+  });
+
+  it("多いときは 10 件で折りたたみ、押すと全部出る", async () => {
+    renderPage();
+    await type("公職選挙法");
+    expect(within(await section()).getAllByRole("listitem")).toHaveLength(10);
+    await userEvent.click(screen.getByRole("button", { name: "さらに表示（残り2件）" }));
+    expect(within(await section()).getAllByRole("listitem")).toHaveLength(12);
+  });
+
+  it("打つまで一覧を取りに行かず、打ち続けても 1 回だけ取る", async () => {
+    renderPage();
+    expect(fetch).not.toHaveBeenCalled();
+    await type("民法");
+    await section();
+    expect(vi.mocked(fetch).mock.calls).toEqual([["/data/bills/unrecorded.json"]]);
+  });
+
+  it.each([404, 500])("取得に失敗したら（HTTP %i）、票の無い議案が無いかのように黙らない", async (status) => {
+    vi.stubGlobal("fetch", respond(null, status));
+    renderPage();
+    await type("民法");
+    expect(await screen.findByText("議員ごとの票が無い議案の一覧は、取得に失敗しました。")).toBeInTheDocument();
+  });
+
+  it("検索しなくても（JS が無くても）、どの採決を載せているかが読める", () => {
+    renderPage();
+    expect(screen.getByText(/起立採決には議員ごとの票が無く、衆議院は個人の投票記録を公開していません/)).toBeInTheDocument();
+  });
+});
+
+describe("RollCallsPage ほかの回次", () => {
+  it("回次の中に無い案件がほかの回次にあれば、件数を出して 1 回で移れる", async () => {
+    const onChange = renderPage(220);
+    expect(screen.queryByRole("button", { name: /ほかの回次/ })).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole("searchbox", { name: "案件名" }), "特別区");
+    await userEvent.click(screen.getByRole("button", { name: "ほかの回次にも 1 件（すべての回次でさがす）" }));
+    expect(onChange).toHaveBeenLastCalledWith(undefined);
   });
 });
 

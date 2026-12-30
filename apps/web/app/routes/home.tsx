@@ -60,6 +60,12 @@ export default function Home({ data = bundled, membersByAssembly = bundledMember
             議員一覧
             <span className="entry__sub">　名前・ふりがなでさがす</span>
           </Link>
+          {data.rollcalls.length > 0 && (
+            <Link className="entry__link" to="/rollcalls">
+              採決一覧
+              <span className="entry__sub">　法案の件名でさがす</span>
+            </Link>
+          )}
           {/* クライアント専用。JS 無しでは /members へのリンク（#112） */}
           <ZipLookup assemblies={data.assemblies} />
           <Link className="entry__link" to="/assemblies">

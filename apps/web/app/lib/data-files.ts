@@ -149,6 +149,13 @@ export async function readRollCallOutcome(dataDir: string, rollCall: RollCall): 
   return { decision: decisionOf(summary.result), ...(bill ? { bill: forPage(bill) } : {}) };
 }
 
+/** `bills/index.json` の全議案の本体。新しい提出回次から。 */
+export async function readBills(dataDir: string): Promise<Bill[]> {
+  const index = (await readJson<Bill[]>(path.join(dataDir, "bills", "index.json"))) ?? [];
+  const bills = await Promise.all(index.map((b) => readJson<Bill>(path.join(dataDir, "bills", String(b.session), `${b.id}.json`))));
+  return bills.filter((b) => b !== null);
+}
+
 /** Everything returned here is embedded in the prerendered HTML, so the names and 会派態度 stay out. */
 function forPage({ session, kind, kindText, number, submitterText, referral, result, status, sourceUrl }: Bill): RollCallBill {
   return { session, kind, kindText, number, submitterText, referral, result, status, sourceUrl };
