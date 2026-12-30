@@ -47,4 +47,4 @@ GitHub 側は Environment `staging` / `production` / `production-data` に同じ
 
 ## ライセンス
 
-コード: MIT / データ: CC BY 4.0（出典: 参議院・衆議院・国立国会図書館）
+コード: MIT / データ: CC BY 4.0（出典: 参議院・衆議院・国立国会図書館。`data/laws/` は e-Gov法令検索を加工して作成、公共データ利用規約 第1.0版）

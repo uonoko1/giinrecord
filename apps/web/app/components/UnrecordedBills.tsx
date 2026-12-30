@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { readJsonOrNull } from "../lib/districts";
 import { searchTitles } from "../lib/title-search";
 import { decidedInSangiin, UNRECORDED_BILLS_PATH, type UnrecordedBill } from "../lib/unrecorded-bills";
+import { MatchedAbbreviations } from "./MatchedAbbreviations";
 import { MoreButton } from "./MoreButton";
 
 const FOLD = 10;
@@ -29,7 +30,7 @@ export function UnrecordedBills({ query }: { query: string }) {
 
   if (bills === "loading") return null;
   if (bills === "failed") return <p className="rollcalls-unrecorded">議員ごとの票が無い議案の一覧は、取得に失敗しました。</p>;
-  const { hits } = searchTitles(bills, query, (b) => b.title);
+  const { hits } = searchTitles(bills, query, (b) => b.title, (b) => b.laws);
   if (hits.length === 0) return null;
   const rows = expandedFor === query ? hits : hits.slice(0, FOLD);
   return (
@@ -37,12 +38,13 @@ export function UnrecordedBills({ query }: { query: string }) {
       <h2 id="unrecorded" className="rollcall-group-name">
         議員ごとの票が無いもの
       </h2>
-      <p>件名が一致した議案のうち {hits.length.toLocaleString("ja-JP")} 件には、参議院本会議の議員ごとの票がありません。起立採決だった議案を先に、参議院本会議の採決に至っていない議案を後に、それぞれ新しい順に並べます。</p>
+      <p>一致した議案のうち {hits.length.toLocaleString("ja-JP")} 件には、参議院本会議の議員ごとの票がありません。起立採決だった議案を先に、参議院本会議の採決に至っていない議案を後に、それぞれ新しい順に並べます。</p>
       <ul>
         {rows.map((b) => (
           <li key={b.sourceUrl}>
             <span className="rollcalls-unrecorded-title">{b.title}</span>
             <span className="num">{factsOf(b).join(" ・ ")}</span>
+            <MatchedAbbreviations laws={b.laws} query={query} />
             <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer">
               衆議院 議案情報（{b.groupStance ? "経過と、衆議院での会派ごとの賛否" : "経過"}）
             </a>

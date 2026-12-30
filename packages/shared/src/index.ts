@@ -963,3 +963,16 @@ export interface LocalUnmatchedName {
    */
   reason?: "brokenGlyph" | "sourceConflict";
 }
+
+/** 法律の名称と略称。略称は e-Gov法令検索が公表した文字のまま。公表されていなければ空。 */
+export interface LawName {
+  lawId: string;
+  title: string;
+  abbreviations: string[];
+}
+
+/** `data/laws/abbreviations.json`。日次の ETL は触らない。`pnpm etl:law-abbreviations` が書く。 */
+export interface LawAbbreviations {
+  source: { name: string; url: string; license: string; licenseUrl: string; note: string; fetchedAt: string };
+  laws: LawName[];
+}

@@ -4,11 +4,12 @@
  */
 import type { Bill } from "@seiji-kiroku/shared";
 import type { RollCallSummary } from "./data-contract";
+import type { WithLaws } from "./law-names";
 import { billOfRollCall, billTitle, proposerAgrees } from "./rollcall";
 
 export const UNRECORDED_BILLS_PATH = "data/bills/unrecorded.json";
 
-export type UnrecordedBill = Pick<Bill, "title" | "session" | "number" | "status" | "sourceUrl"> & {
+export type UnrecordedBill = Pick<Bill, "title" | "session" | "number" | "status" | "sourceUrl"> & WithLaws & {
   kind: string;
   shugiin?: string;
   sangiin?: string;
