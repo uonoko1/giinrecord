@@ -348,6 +348,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
     const rc = await read<RollCall>(rel);
     if (!rc) continue;
     checkSource(rel, rc);
+    if (rc.billUrl !== undefined && !BILL_SOURCE.test(rc.billUrl)) v.push(`${rel}: billUrl must be a 参院 議案ページ (kousei/gian/{session}/meisai/), got ${rc.billUrl}`);
     const size = rc.groups.reduce((a, g) => a + g.size, 0);
     if (size !== rc.votes.length) v.push(`${rel}: Σ groups[].size ${size} !== votes.length ${rc.votes.length}`);
     for (const vote of rc.votes) {

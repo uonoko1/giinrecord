@@ -86,6 +86,15 @@ describe("RollCallPage 議案の記録", () => {
   });
 });
 
+describe("RollCallPage 参院の議案ページ", () => {
+  it("議案ページの URL がデータにあれば、一覧ではなくそのページへリンクする", () => {
+    const billUrl = "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/221/meisai/m221080221001.htm";
+    renderPage({ ...rollCall, billUrl }, { decision: "可決", bill });
+    expect(screen.getByRole("link", { name: "参議院 議案情報（この件のページ）" })).toHaveAttribute("href", billUrl);
+    expect(screen.queryByRole("link", { name: /一覧/ })).not.toBeInTheDocument();
+  });
+});
+
 describe("RollCallPage 会派", () => {
   it("会派は人数の多い順に並ぶ（データの順序ではなく）", () => {
     renderPage();

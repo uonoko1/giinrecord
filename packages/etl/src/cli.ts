@@ -465,7 +465,10 @@ const dataset = {
   // 議会一覧（#156）: 国会の2行。members の assemblyId（diet-sangiin / diet-shugiin）はこの id を指す。
   assemblies: dietAssemblies(memberSession),
   ...buildDataset([...members, ...shugiin.members], rollCalls, decisions, speeches, proposed.entries, shugiinMatched.bills, questions.questions, attendance, committeeRoles, carriedEntries, cabinetRoles),
-  rollCallDetails: rollCalls,
+  rollCallDetails: rollCalls.map((rc) => {
+    const billUrl = bills.results.get(rc.id)?.billUrl;
+    return billUrl ? { ...rc, billUrl } : rc;
+  }),
   bills: shugiinMatched.bills,
   unmatched,
   unmatchedBills,
