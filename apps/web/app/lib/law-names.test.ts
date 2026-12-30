@@ -29,6 +29,32 @@ describe("withLaws", () => {
     expect(found(title)).toEqual([]);
   });
 
+  describe("名称が変わった法律", () => {
+    const a = { title: "甲法", revisionId: "1_a" };
+    const b = { title: "乙法", revisionId: "1_b" };
+    const file = { laws: [{ ...law("丙法"), formerTitles: [a, b] }, law("航空法")] } as LawAbbreviations;
+    const otherTitles = (title: string) => withLaws([{ title }], file)[0].laws?.map((l) => l.otherTitles);
+
+    it.each([
+      ["甲法の一部を改正する法律案", [{ title: "丙法" }, b]],
+      ["航空法及び乙法の一部を改正する法律案", [{ title: "丙法" }, a]],
+      ["丙法の一部を改正する法律案", [a, b]],
+    ])("%s に、件名に無い方の名称を付ける", (title, titles) => {
+      expect(otherTitles(title)).toEqual([titles]);
+    });
+
+    it("実データ: 旧名称の改正案にいまの略称が付く", async () => {
+      const dir = defaultDataDir();
+      const rows = withLaws(await readRollCallIndex(dir), await readLawAbbreviations(dir));
+      const shitauke = rows.filter((r) => r.title.includes("下請代金支払遅延等防止法"));
+      expect(shitauke.map((r) => r.laws?.[0].abbreviations)).toEqual([expect.arrayContaining(["取適法"])]);
+    });
+  });
+
+  it("旧名称を持たない一覧（取り直す前の版）でも、略称は付く", () => {
+    expect(withLaws([{ title: "航空法の一部を改正する法律案" }], FILE)[0].laws).toEqual([{ lawId: "航空法", abbreviations: ["航空"] }]);
+  });
+
   it("略称の一覧が無ければ、行をそのまま返す", () => {
     expect(withLaws([{ title: "航空法の一部を改正する法律案" }], null)).toEqual([{ title: "航空法の一部を改正する法律案" }]);
   });

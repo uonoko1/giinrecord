@@ -978,6 +978,14 @@ export interface LawName {
   lawId: string;
   title: string;
   abbreviations: string[];
+  /** いまと違う名称。古い順。改正で名称が変わっていなければ省く。 */
+  formerTitles?: FormerLawTitle[];
+}
+
+export interface FormerLawTitle {
+  title: string;
+  /** その名称だった版の法令履歴ID（`{lawId}_{施行日}_{改正した法令のID}`）。 */
+  revisionId: string;
 }
 
 /** `data/laws/abbreviations.json`。日次の ETL は触らない。`pnpm etl:law-abbreviations` が書く。 */

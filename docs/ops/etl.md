@@ -163,13 +163,13 @@ git diff --stat data/cabinets
 
 代が増えたときは、先に `packages/etl/src/sources/kantei-cabinet.ts` の `CABINET` を上げる。総選挙のあとは、`packages/etl/src/sources/member-profiles.ts` の総選挙の日付の表にも 1 行足す。
 
-## 法律の略称を取り直すとき
+## 法律の略称と旧名称を取り直すとき
 
-採決一覧は、国が公表している略称（給特法、入管法）でもさがせる。略称は `data/laws/abbreviations.json` から出し、日次の ETL は取りに行かない。
-国会が閉じて新しい法律が公布されたあとに、手元で流して PR にする。古いままでも、新しい法律の略称で見つからないだけで、ほかは変わらない。
+採決一覧は、国が公表している略称（給特法、入管法）と、改正で変わる前といまの名称でもさがせる。どちらも `data/laws/abbreviations.json` から出し、日次の ETL は取りに行かない。
+国会が閉じて新しい法律が公布されたあとに、手元で流して PR にする。名称を変える改正が施行されたあとも流す。古いままでも、新しい略称と名称で見つからないだけで、ほかは変わらない。
 
 ```
-pnpm etl:law-abbreviations    # e-Gov の法令API を 3 回読む（1 秒間隔）
+pnpm etl:law-abbreviations    # e-Gov の法令API を 1 時点あたり 3 回、2017 年からの各年と今日の時点で読む（1 秒間隔。2026 年末で 33 回、約 2 分）
 git diff --stat data/laws
 ```
 

@@ -1,6 +1,6 @@
 /** 採決・表決・議案の一覧を件名で絞る。並べ替えはしない。 */
 import { foldGlyphs } from "./glyph-fold";
-import type { AbbreviatedLaw } from "./law-names";
+import type { NamedLaw } from "./law-names";
 import { normalizeForSearch } from "./member-search";
 
 const KANJI_DIGITS = "〇一二三四五六七八九";
@@ -32,42 +32,61 @@ const withoutSuffix = (word: string): string => word.replace(/^(.{2,}?)(?:改正
 /** 「給特法」「給特法改正案」「給特」を同じ略称とみなす。 */
 const abbreviationKey = (s: string): string => searchKey(s).toLowerCase().replace(/法?(?:改正(?:法律案|法案|案)?|案)?$/, "");
 
-export type MatchedAbbreviation = { lawId: string; abbreviation: string };
+/** 略称の一部だけの一致は、別の法律を拾うので採らない。 */
+const isAbbreviatedAs = (word: string) => (abbreviation: string): boolean => abbreviationKey(abbreviation) === abbreviationKey(word);
 
-/** 入力の語と同じ略称。略称の一部だけの一致は、別の法律を拾うので採らない。 */
-export function matchedAbbreviations(laws: readonly AbbreviatedLaw[] = [], query: string): MatchedAbbreviation[] {
-  const keys = wordsOf(query).map(abbreviationKey);
-  return laws.flatMap(({ lawId, abbreviations }) => abbreviations.filter((a) => keys.includes(abbreviationKey(a))).map((abbreviation) => ({ lawId, abbreviation })));
+const isPartOf = (word: string) => ({ title }: { title: string }): boolean => searchKey(title).includes(word);
+
+const hasAbbreviation = ({ abbreviations }: NamedLaw, word: string): boolean => abbreviations.some(isAbbreviatedAs(word));
+
+const isCalled = (law: NamedLaw, word: string): boolean => hasAbbreviation(law, word) || (law.otherTitles ?? []).some(isPartOf(word));
+
+export type MatchedLawName = { kind: "略称" | "いまの名称" | "旧名称"; name: string; /** e-Gov法令検索で、その名称の載っている版 */ path: string };
+
+/** 件名に無い入力の語が、件名の法律のどの名称に当たったか。旧名称の件名が略称で見つかったら、いまの名称も添える。 */
+export function matchedLawNames(title: string, laws: readonly NamedLaw[] = [], query: string): MatchedLawName[] {
+  const words = wordsOf(query);
+  const missing = words.map(withoutSuffix).filter((w) => !searchKey(title).includes(w));
+  return laws.flatMap(({ lawId, abbreviations, otherTitles = [] }) => {
+    const abbreviated = abbreviations.filter((a) => words.some((w) => isAbbreviatedAs(w)(a)));
+    const titles = otherTitles.filter((t) => missing.some((w) => isPartOf(w)(t)) || (abbreviated.length > 0 && !t.revisionId));
+    return [
+      ...abbreviated.map((name): MatchedLawName => ({ kind: "略称", name, path: lawId })),
+      ...titles.map(({ title: name, revisionId }): MatchedLawName =>
+        revisionId ? { kind: "旧名称", name, path: revisionId.replace("_", "/") } : { kind: "いまの名称", name, path: lawId },
+      ),
+    ];
+  });
 }
 
-/** 語を 2 字以上ずつに区切ると、そのすべてが件名にあるか（「国旗損壊」と「国旗の損壊等の処罰」）。 */
+/** 語を 2 字以上ずつに区切ると、そのすべてが件名にあるか（「国旗損壊」と「国旗の損壊等の処罰」）。区切れた位置を 1 度ずつ見るので、長い法律名でも止まらない。 */
 function madeOfPartsOf(title: string, word: string): boolean {
-  for (let end = word.length; end >= 2; end--) {
-    if (title.includes(word.slice(0, end)) && (end === word.length || madeOfPartsOf(title, word.slice(end)))) return true;
+  const cuts = new Set([0]);
+  for (const from of cuts) {
+    for (let to = from + 2; to <= word.length && title.includes(word.slice(from, to)); to++) cuts.add(to);
   }
-  return false;
+  return cuts.has(word.length);
 }
 
 export type TitleHits<T> = { hits: T[]; /** 入力をそのまま含む件名は無く、区切った語をすべて含むものを出している */ split: boolean };
 
 /**
- * 入力をそのまま含む件名と、件名の法律の略称が入力と同じもの。
- * どちらも無いときだけ、助詞や「改正案」の違いを越えて探す。
+ * 入力をそのまま含む件名と、件名の法律の略称が入力と同じか、旧名称やいまの名称が入力をそのまま含むもの。
+ * 件名にも略称にも無いときだけ、助詞や「改正案」の違いを越えて探す。
  */
 export function searchTitles<T>(
   rows: readonly T[],
   query: string,
   textOf: (row: T) => string,
-  lawsOf: (row: T) => readonly AbbreviatedLaw[] | undefined = () => undefined,
+  lawsOf: (row: T) => readonly NamedLaw[] | undefined = () => undefined,
 ): TitleHits<T> {
   const words = wordsOf(query);
   const titled = rows.map((row) => ({ row, title: searchKey(textOf(row)) }));
-  const rowsWhere = (test: (title: string) => boolean): T[] => titled.filter((t) => test(t.title)).map((t) => t.row);
-  const whole = titled
-    .filter(({ row, title }) => words.every((w) => title.includes(w) || matchedAbbreviations(lawsOf(row), w).length > 0))
-    .map((t) => t.row);
-  if (whole.length > 0) return { hits: whole, split: false };
-  const cores = words.map(withoutSuffix);
-  const parts = rowsWhere((title) => cores.every((w) => madeOfPartsOf(title, w)));
-  return { hits: parts, split: parts.length > 0 };
+  const rowsWhere = (each: readonly string[], inTitle: (title: string, word: string) => boolean, ofLaw: (law: NamedLaw, word: string) => boolean): T[] =>
+    titled.filter(({ row, title }) => each.every((w) => inTitle(title, w) || lawsOf(row)?.some((law) => ofLaw(law, w)))).map((t) => t.row);
+  const contains = (title: string, w: string): boolean => title.includes(w);
+  const whole = rowsWhere(words, contains, isCalled);
+  if (rowsWhere(words, contains, hasAbbreviation).length > 0) return { hits: whole, split: false };
+  const parts = rowsWhere(words.map(withoutSuffix), madeOfPartsOf, isCalled);
+  return { hits: parts, split: parts.length > whole.length };
 }

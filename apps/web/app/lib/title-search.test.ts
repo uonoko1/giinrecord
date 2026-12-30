@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchedAbbreviations, matchesTitle, searchTitles } from "./title-search";
+import { matchedLawNames, matchesTitle, searchTitles } from "./title-search";
 
 describe("matchesTitle", () => {
   const title = "令和８年度三重県一般会計予算";
@@ -63,6 +63,12 @@ describe("searchTitles", () => {
     expect(search(query).hits.filter((t) => !t.includes(query))).toEqual([]);
   });
 
+  it("区切り方が何通りもある長い語でも、すぐに終わる", () => {
+    const started = performance.now();
+    expect(searchTitles(["及び".repeat(20)], `${"及び".repeat(20)}法`, (t) => t).hits).toEqual([]);
+    expect(performance.now() - started).toBeLessThan(500);
+  });
+
   it("空の入力は絞り込まない", () => {
     expect(search(" ")).toEqual({ hits: TITLES, split: false });
   });
@@ -95,8 +101,56 @@ describe("略称でさがす", () => {
   });
 
   it("どの略称で見つかったのかを、出典の文字のまま返す", () => {
-    expect(matchedAbbreviations(ROWS[1].laws, "AI法")).toEqual([{ lawId: "507AC0000000053", abbreviation: "ＡＩ法" }]);
-    expect(matchedAbbreviations(ROWS[0].laws, "教育職員")).toEqual([]);
-    expect(matchedAbbreviations(undefined, "給特法")).toEqual([]);
+    expect(matchedLawNames(ROWS[1].title, ROWS[1].laws, "AI法")).toEqual([{ kind: "略称", name: "ＡＩ法", path: "507AC0000000053" }]);
+    expect(matchedLawNames(ROWS[0].title, ROWS[0].laws, "教育職員")).toEqual([]);
+    expect(matchedLawNames(ROWS[3].title, undefined, "刑訴法")).toEqual([]);
+  });
+});
+
+describe("名称が変わった法律", () => {
+  const NOW = "製造委託等に係る中小受託事業者に対する代金の支払の遅延等の防止に関する法律";
+  const OLD = "下請代金支払遅延等防止法";
+  const law = { lawId: "331AC0000000120", abbreviations: ["取適法"] };
+  const former = { title: OLD, revisionId: "331AC0000000120_20100101_421AC0000000051" };
+  const ROWS = [
+    { title: `${OLD}の一部を改正する法律案`, laws: [{ ...law, otherTitles: [{ title: NOW }] }] },
+    { title: `${NOW}の一部を改正する法律案`, laws: [{ ...law, otherTitles: [former] }] },
+    { title: "中小企業等経営強化法の一部を改正する法律案" },
+  ];
+  const search = (query: string) => searchTitles(ROWS, query, (r) => r.title, (r) => r.laws);
+  const names = (row: number, query: string) => matchedLawNames(ROWS[row].title, ROWS[row].laws, query);
+
+  it.each([OLD, NOW, "取適法", "下請代金", "中小受託", "取適法 下請代金"])("「%s」で、旧名称の改正案もいまの名称の改正案も出る", (query) => {
+    expect(search(query)).toEqual({ hits: ROWS.slice(0, 2), split: false });
+  });
+
+  it.each([`${OLD}改正案`, `${NOW}改正案`])("「%s」でも、両方出る", (query) => {
+    expect(search(query)).toEqual({ hits: ROWS.slice(0, 2), split: true });
+  });
+
+  it("件名に無い方の名称だけに当たっても、区切ると一致する件名を隠さない", () => {
+    const rows = [ROWS[0], { title: "中小事業の受託者の支援に関する法律案" }];
+    const searchIn = (query: string) => searchTitles(rows, query, (r) => r.title, (r) => ("laws" in r ? r.laws : undefined));
+    expect(searchIn("中小受託")).toEqual({ hits: rows, split: true });
+    expect(searchIn("中小受託事業者")).toEqual({ hits: [ROWS[0]], split: false });
+  });
+
+  it("名称を 2 つ以上に区切って合わせることはしない", () => {
+    expect(search("受託代金").hits).toEqual([ROWS[1]]);
+  });
+
+  it("件名に無い方の名称で見つかった行に、その名称と、その名称が載っている版を示す", () => {
+    expect(names(0, "中小受託")).toEqual([{ kind: "いまの名称", name: NOW, path: "331AC0000000120" }]);
+    expect(names(1, `${OLD}改正案`)).toEqual([{ kind: "旧名称", name: OLD, path: "331AC0000000120/20100101_421AC0000000051" }]);
+  });
+
+  it("件名に書かれた語で見つかった行には、もう一方の名称を書かない", () => {
+    expect(names(0, OLD)).toEqual([]);
+    expect(names(0, "代金")).toEqual([]);
+  });
+
+  it("旧名称の件名が略称で見つかったら、いまの名称も示す。いまの名称の件名なら略称だけを示す", () => {
+    expect(names(0, "取適法").map((n) => n.kind)).toEqual(["略称", "いまの名称"]);
+    expect(names(1, "取適法").map((n) => n.kind)).toEqual(["略称"]);
   });
 });

@@ -40,7 +40,7 @@ data/
   cabinets/
     history.json                    CabinetHistory   終わった内閣の役職と、名寄せの内訳（#1141。日次の ETL は読むだけ。`pnpm etl:cabinet-history` が書く）
   laws/
-    abbreviations.json              LawAbbreviations  法律の名称と、国が公表している略称（e-Gov法令検索。日次の ETL は触らない。`pnpm etl:law-abbreviations` が書く）
+    abbreviations.json              LawAbbreviations  法律の名称と旧名称、国が公表している略称（e-Gov法令検索。日次の ETL は触らない。`pnpm etl:law-abbreviations` が書く）
   districts/
     by-zip.json                     Record<郵便番号7桁, { sangiin: string[]; shugiin: string[]; municipalities: string[] }>  郵便番号 → 選挙区の候補と市区町村名（Issue #111 / #120、月次）
     municipalities.json             { code, pref, city, shugiin: string[], split: boolean }[]   市区町村 → 小選挙区の候補（団体コード順）
@@ -459,11 +459,13 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - **議員ごとの票が無い議案**（`apps/web/app/lib/unrecorded-bills.ts`）: ビルドが `build/client/data/bills/unrecorded.json` に、採決のページと対応の付かない閣法・衆法・参法・予算・条約・承認だけを抜き出す。`/rollcalls` の検索が、打たれたときに 1 回だけ取りに行く。起立採決で議決された議案と、参議院本会議の採決に至っていない議案が入る。同じ回次に同じ件名で始まる採決があって対応を決められない議案は入れない（票があるのに「無い」と書かないため）。決算などの「その他」と院の決議も、照合できないので入れない。全部が押しボタン投票だった第217回と第219回に、参議院で議決された議案が 1 件もここに入らないことをテストが確かめる。
 - timeline の `bill` 行は参法（参院 議案情報）に加え、衆院の Bill の `submitters` / `supporters`（名簿に名寄せできた衆院議員）からも作る（#73）。`role` は 提出者 / 賛成者、`date` は衆議院の議案受理年月日（`received.shugiin`）、`sourceUrl` は経過ページ、`submitterText` は「議案提出者」欄の原文。受理日の無い議案は行にしない（日付を推定しない）。
 
-## 法律の略称（`laws/abbreviations.json`）
+## 法律の略称と旧名称（`laws/abbreviations.json`）
 - 出典は e-Gov法令検索の法令API Version 2（`https://laws.e-gov.go.jp/api/2/laws?law_type=Act`）の `law_title` と `abbrev`。略称は出典の文字のままで、**自分で足さない**。出典に無い呼び名（再審法、国民投票法）は無いままにする。1 件ごとの一次資料は `https://laws.e-gov.go.jp/law/{lawId}`。
 - 利用条件は公共データ利用規約（第1.0版）。出典、利用した日、加工したことを `source` に持ち、`/rollcalls` の末尾に出す。
 - 略称の無い法律も載せる。件名に並ぶ法律を 1 つ残らず名称で決めるために要る。
-- 件名との対応（`apps/web/app/lib/law-names.ts`、ビルド時）: 「A法及びB法の一部を改正する法律案」の A と B、または「A法案」の A が、法律の名称と**完全に一致する**ときだけ付ける。1 つでも決まらない法律が並ぶ件名には付けない。改正の後に名称が変わった法律の古い改正案は、名称が一致しないので付かない。
+- 件名との対応（`apps/web/app/lib/law-names.ts`、ビルド時）: 「A法及びB法の一部を改正する法律案」の A と B、または「A法案」の A が、法律の名称と**完全に一致する**ときだけ付ける。1 つでも決まらない法律が並ぶ件名には付けない。名称は旧名称でもよい。
+- `formerTitles`（旧名称、省略可）: 同じ法令 ID が、過去の時点で名乗っていた名称。`asof` に 2017 年からの各年 4 月 1 日を指定した一覧の `revision_info.law_title` のうち、いまの名称と違うもの。API は 2017-04-01 より前を返さないので、それより前の名称は無い。廃止されて別の法律に置き換わったものは対応を公表していないので、つながない。2026-12-31 に 60 件の改正履歴（`/law_revisions/{lawId}`）と突き合わせ、施行済みの名称の漏れは 0 件。`revisionId` は、その名称だった版のページ `https://laws.e-gov.go.jp/law/{lawId}/{残り}` を開くために持つ。
+- 検索は、件名に無い方の名称も件名と同じく部分一致でみる。区切ってさがすのは件名だけ。見つかった行には「いまの名称「…」」か「旧名称「…」」を出す。
 - 1 つの略称が複数の法律を指すとき（情報公開法、保安四法）は選ばず、どの法律の案件も出す。
 
 ## 会派の態度（timeline の `stance` 行、Issue #73）

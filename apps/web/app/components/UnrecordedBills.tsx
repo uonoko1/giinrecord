@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { readJsonOrNull } from "../lib/districts";
 import { searchTitles } from "../lib/title-search";
 import { decidedInSangiin, UNRECORDED_BILLS_PATH, type UnrecordedBill } from "../lib/unrecorded-bills";
-import { MatchedAbbreviations } from "./MatchedAbbreviations";
+import { MatchedLawNames } from "./MatchedLawNames";
 import { MoreButton } from "./MoreButton";
 
 const FOLD = 10;
@@ -44,7 +44,7 @@ export function UnrecordedBills({ query }: { query: string }) {
           <li key={b.sourceUrl}>
             <span className="rollcalls-unrecorded-title">{b.title}</span>
             <span className="num">{factsOf(b).join(" ・ ")}</span>
-            <MatchedAbbreviations laws={b.laws} query={query} />
+            <MatchedLawNames title={b.title} laws={b.laws} query={query} />
             <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer">
               衆議院 議案情報（{b.groupStance ? "経過と、衆議院での会派ごとの賛否" : "経過"}）
             </a>
