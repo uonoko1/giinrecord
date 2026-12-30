@@ -27,6 +27,15 @@
 .rollcall-bill-links a { display: inline-block; padding-block: 4px; margin-right: 0.5em; }
 .rollcall-bill-links span { color: var(--muted); }
 
+/* 選挙区 */
+.rollcall-district { padding: 0 20px; font-size: 13px; line-height: 1.6; }
+.rollcall-district-note { color: var(--muted); }
+.rollcall-district-field { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.rollcall-district-field select { font: inherit; font-size: 16px; padding: 6px 10px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 0; }
+
+/* 会派名は選挙区名より長いので、列を広く取る */
+.rollcall-district .rollcall-votes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
 /* 会派 */
 .rollcall-group { padding: 0 20px; }
 .rollcall-group-name { margin: 22px 0 0; font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--brass); }
@@ -35,6 +44,7 @@
 .rollcall-vote { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
 .rollcall-vote a { color: var(--ink); text-decoration: none; }
 .rollcall-vote a:hover { text-decoration: underline; }
+.rollcall-vote-note { margin-left: auto; font-size: 12px; text-align: right; color: var(--muted); }
 .rollcall-empty { padding: 24px 20px; color: var(--muted); }
 
 /* 一覧 */

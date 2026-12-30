@@ -95,6 +95,11 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           )}
           <Legend votes={rollCall.votes} />
           <p className="rollcall-note">判の文字は表決結果の原文です。凡例で意味の読めない記号は、賛成・反対に置き換えません。</p>
+          {assembly && (
+            <p className="rollcall-note">
+              議員の選挙区は、<Link to={`/assemblies/${assembly.id}#assembly-members-heading`}>{name}のページ</Link>で見られます（いまの名簿の選挙区）。
+            </p>
+          )}
         </header>
 
         {groups.length === 0 ? (

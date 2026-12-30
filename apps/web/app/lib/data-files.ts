@@ -9,7 +9,7 @@ import type { Assembly, Bill, LocalRollCall, LocalRollCallSummary } from "@seiji
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
-import { billOfRollCall, billTitle, decisionOf } from "./rollcall";
+import { billOfRollCall, billTitle, decisionOf, districtOn } from "./rollcall";
 import { MOVED_DIET_ROLL_CALLS, MOVED_ROLL_CALLS } from "./moved-roll-calls";
 import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary } from "./data-contract";
 
@@ -107,6 +107,28 @@ export async function readRollCall(dataDir: string, session: string, id: string)
   const movedTo = MOVED_DIET_ROLL_CALLS[id];
   if (listed || !movedTo) return listed;
   return readJson<RollCall>(path.join(dataDir, "rollcalls", movedTo.split("-")[0], `${movedTo}.json`));
+}
+
+export type VoteWithDistrict = RollCall["votes"][number] & { district?: string };
+export type RollCallWithDistricts = Omit<RollCall, "votes"> & { votes: VoteWithDistrict[] };
+
+const memberTerms = new Map<string, Promise<MemberDetail["terms"]>>();
+
+/** 同じ議員が数百の採決に出て、議員のファイルは大きいので、読むのは 1 人 1 回にする。 */
+function readTerms(dataDir: string, id: string): Promise<MemberDetail["terms"]> {
+  const key = path.join(dataDir, id);
+  const terms = memberTerms.get(key) ?? readMemberDetail(dataDir, id).then((m) => m?.terms ?? []);
+  memberTerms.set(key, terms);
+  return terms;
+}
+
+/** 名簿と照合できていない票と、採決の日の選挙区が決まらない票には、`district` を付けない。 */
+export async function withDistricts(dataDir: string, rollCall: RollCall): Promise<RollCallWithDistricts> {
+  const votes = rollCall.votes.map(async (v) => {
+    const district = v.memberId ? districtOn(rollCall.date, await readTerms(dataDir, v.memberId)) : undefined;
+    return district ? { ...v, district } : v;
+  });
+  return { ...rollCall, votes: await Promise.all(votes) };
 }
 
 export type RollCallBill = Pick<Bill, "session" | "kind" | "kindText" | "number" | "submitterText" | "referral" | "result" | "status" | "sourceUrl">;

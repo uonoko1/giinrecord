@@ -3,7 +3,7 @@
 ## Sub-features
 
 - `/rollcalls/` 回次ごとの採決一覧（`ul.rollcalls-list` → `li.rollcalls-item` → `/rollcalls/<回次>/<id>`）、`/rollcalls/<回次>/`
-- `/rollcalls/<回次>/<id>` 1 件の採決: 賛否の表（本人の記録は事実、衆院は会派の態度＝推定）
+- `/rollcalls/<回次>/<id>` 1 件の採決: 賛否の表（本人の記録は事実、衆院は会派の態度＝推定）。氏名の横に採決の日の選挙区、「選挙区でさがす」（`.rollcall-district select`）でその選挙区の票だけを出す。選んだ値は `?district=`
 - `/assemblies/` 国会と地方議会 11 県の一覧（`a[href^="/assemblies/pref-"]` が 11。S-09）、`/assemblies/<id>` と `/assemblies/<id>/rollcalls`（地方の表決。#791）。`/assemblies/<id>` の議員は選挙区ごとに並び、JS なしで選挙区から議員に着けるのはここだけ（国会は `details` の中）
 
 ## How to get to it (user POV)
