@@ -159,11 +159,17 @@ const MATCHER: Partial<Record<LocalPref, typeof matchByExact>> = { "pref-31": ma
 
 test("全会期: 票の memberId は、氏名を名簿から引き直した相手と一致する", () => {
   assert.deepEqual(violations((pref, rcs) => {
-    const roster = publishedMembers(pref);
+    const members = publishedMembers(pref);
     const match = MATCHER[pref] ?? matchBySubsequence;
-    const pairs = new Map(rcs.flatMap((r) => r.votes.map((v) => [`${v.nameText}\t${v.memberId}`, r] as const)));
+    // 改選などで新しく載った人は、まだ名簿に居なかった日までの採決では引かない
+    const seatedOn = (date: string) => members.filter((m) => date > (m.notListedOn ?? ""));
+    const pairs = new Map(rcs.flatMap((r) => {
+      const seated = seatedOn(r.date).length;
+      return r.votes.map((v) => [`${v.nameText}\t${v.memberId}\t${seated}`, r] as const);
+    }));
     return [...pairs].flatMap(([k, r]) => {
       const [name, id] = k.split("\t");
+      const roster = seatedOn(r.date);
       const want = match(name, roster).memberId;
       // 名簿の表記が変わった在職議員を別表で寄せる場合に限り、姓が同じなら引けなくてもよい
       const surname = localNameKey(roster.find((m) => m.id === id)?.name.split(/[\s　]/)[0] ?? "");
@@ -177,11 +183,12 @@ test("全会期: 票の memberId は、氏名を名簿から引き直した相�
 test("全会期: 名簿がかな書きにした在職議員から票が外れていない", () => {
   assert.deepEqual(violations((pref, rcs) => {
     const lost = publishedUnmatched(pref).filter((u) => /\p{Script=Han}$/u.test(flatName(u.nameText)));
+    const dateOf = new Map(rcs.map((r) => [r.id, r.date]));
     return publishedMembers(pref).flatMap((m) => {
       const parts = /^(\p{Script=Han}+)[\s　]*(\p{Script=Hiragana}+)$/u.exec(m.name);
       if (!parts) return [];
       const surname = localNameKey(parts[1]);
-      return lost.filter((u) => localNameKey(u.nameText).startsWith(surname)).map((u) =>
+      return lost.filter((u) => localNameKey(u.nameText).startsWith(surname) && u.rollCallIds.some((id) => dateOf.get(id)! > (m.notListedOn ?? ""))).map((u) =>
         `${m.id} ${m.name}（${m.counts.rollcalls} 票）に「${u.nameText}」の ${u.rollCallIds.length} 票が寄っていない: ${at(rcs.find((r) => r.id === u.rollCallIds[0])!)} 名簿 ${m.profileUrl}`);
     });
   }), []);

@@ -6,6 +6,7 @@ import type {
 } from "@seiji-kiroku/shared";
 import { jsonKeyOrderViolations, stableJson } from "./json.ts";
 import { checkLocalVote, checkRollCallFields } from "./local-rollcall-check.ts";
+import { identityViolations } from "./local-member-identity.ts";
 import { conflictingRosterNames, isLossyName, nonNameCharacters, unmatchedReason } from "./sources/local/name-match.ts";
 import { normalizeTitle } from "./sources/local/title-normalize.ts";
 import { MIYAGI_ASSEMBLY } from "./sources/local/miyagi/site.ts";
@@ -763,6 +764,7 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if (typeof m.current !== "boolean") v.push(`${label}: current must be boolean`);
       const gone = [m.lastListedOn, m.unlistedOn];
       if (m.current ? gone.some((d) => d !== undefined) : !(gone.every((d) => ISO_DATE.test(String(d))) && gone[0]! <= gone[1]!)) v.push(`${label}: 元職だけが lastListedOn <= unlistedOn（ISO date）を持つ: ${gone.join(" / ")}`);
+      v.push(...identityViolations(label, m));
       if (typeof m.asOf !== "string" || !ISO_DATE.test(m.asOf)) v.push(`${label}: asOf must be ISO date`);
       checkSource(label, m);
       checkSource(`${label} profileUrl`, { sourceUrl: m.profileUrl });

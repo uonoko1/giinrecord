@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { LocalAssemblyMeta, LocalMember, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
+import type { LocalAssemblyMeta, LocalMember, LocalRollCall, LocalRollCallSummary, LocalUnmatchedName } from "@seiji-kiroku/shared";
 import { readMemberIndex } from "./local-assemblies.ts";
-import { localNameKey } from "./sources/local/name-match.ts";
+import { identifyMembers } from "./local-member-identity.ts";
+import { isLossyName, localNameKey } from "./sources/local/name-match.ts";
 import { jstDate } from "./sources/local/tokushima/index.ts";
 
 /** 公開済みの議員。`texts` は、その人に付いている票の氏名の表記（表決 PDF の原文）。 */
@@ -36,49 +37,54 @@ export async function publishedRoster(dir: string, assemblyId: string): Promise<
 }
 
 /**
- * 今日の名簿に、公開済みで名簿から消えた人を元職として足し、その人の票を付け直す。国会の衆院（`shugiin-roster.ts`）と同じ考え方。
+ * 今日の名簿の人を公開済みの人と突き合わせ（`identifyMembers`）、名簿から消えた人を元職として足し、票を付け直す。
+ * 国会の衆院（`shugiin-roster.ts`）と同じ考え方。
  *
- * 地方の名簿は「いま」の 1 枚だけなので、取得部は消えた人の票を誰にも寄せられない（同じ姓の新人に寄せることもある）。
- * 公開済みの票と同じ表記の票を、名簿に載っていた日までは本人に付ける。載っていた最後の日と、載っていないと分かった日の間は、
- * 誰にも寄らなかった票だけを付ける。その間に取得部がほかの人に寄せた票は、どちらの票か分からないので誰にも付けない。
+ * 地方の名簿は「いま」の 1 枚だけなので、取得部は昔の票もいまの名簿の人に寄せる（消えた人と同じ姓の新人に寄せることもある）。
+ *   - 新しい人には、まだ名簿に居なかった日（`notListedOn`）までの票を付けない。
+ *   - 元職には、公開済みの票と同じ表記の票を、名簿に載っていた日まで付ける。載っていた最後の日と、載っていないと分かった日の間は、
+ *     誰にも寄らなかった票だけを付ける。その間に取得部がほかの人に寄せた票は、どちらの票か分からないので誰にも付けない。
+ *   - 氏名の全部が書かれていない票は、元職の票とも読めるなら、元職が居た間は誰にも付けない。
+ *     同姓の 2 人のどちらか分からなかった票が、1 人が辞めたあとに残った人へ寄るのを防ぐ。
  */
-export function keepFormerMembers<T extends { roster: { members: LocalMember[] }; rollCalls: LocalRollCall[] }>(
+export function keepFormerMembers<T extends { roster: { members: LocalMember[] }; rollCalls: LocalRollCall[]; unmatched?: LocalUnmatchedName[] }>(
   published: PublishedRoster | undefined, run: T, fetchedAt: string,
 ): T {
   if (!published) return run;
-  const listed = run.roster.members;
-  assertSameRoster(published, listed);
+  assertNotShrunk(published, run.roster.members);
+  const today = jstDate(fetchedAt);
+  const listed = identifyMembers(published.members.map(({ row }) => row), published.fetchedOn, run.roster.members, today);
+  const byRosterId = new Map(listed.map((m) => [m.rosterId ?? m.id, m]));
   const ids = new Set(listed.map((m) => m.id));
   const former = published.members.filter(({ row }) => !ids.has(row.id))
-    .map(({ row, texts }) => ({ row: { ...row, current: false, lastListedOn: row.lastListedOn ?? published.fetchedOn, unlistedOn: row.unlistedOn ?? jstDate(fetchedAt) }, texts }))
+    .map(({ row, texts }) => ({ row: { ...row, current: false, lastListedOn: row.lastListedOn ?? published.fetchedOn, unlistedOn: row.unlistedOn ?? today }, texts }))
     .sort((a, b) => (a.row.lastListedOn < b.row.lastListedOn ? -1 : 1));
-  const rollCalls = run.rollCalls.map((rc) => ({
-    ...rc,
-    votes: rc.votes.map((v) => {
-      const owner = former.find(({ row, texts }) => texts.has(v.nameText) && rc.date < row.unlistedOn)?.row;
-      if (!owner) return v;
-      return { ...v, memberId: rc.date <= owner.lastListedOn || v.memberId === "" ? owner.id : "" };
-    }),
-  }));
-  return { ...run, roster: { ...run.roster, members: [...listed, ...former.map(({ row }) => row)] }, rollCalls };
+  const rollCalls = run.rollCalls.map((rc) => {
+    const seated = former.filter(({ row }) => rc.date < row.unlistedOn && !(row.notListedOn && rc.date <= row.notListedOn));
+    const votes = rc.votes.map((v) => {
+      const hit = byRosterId.get(v.memberId);
+      const now = hit?.notListedOn && rc.date <= hit.notListedOn ? undefined : hit;
+      const owner = seated.find(({ texts }) => texts.has(v.nameText))?.row;
+      if (owner) return { ...v, memberId: rc.date <= owner.lastListedOn || !now ? owner.id : "" };
+      const unsure = now && localNameKey(v.nameText) !== localNameKey(now.name) && seated.some(({ row }) => mayMean(v.nameText, row.name));
+      return { ...v, memberId: now && !unsure ? now.id : hit ? "" : v.memberId };
+    });
+    return { ...rc, votes };
+  });
+  const unmatched = run.unmatched?.map((u) => (u.candidates ? { ...u, candidates: u.candidates.map((c) => ({ ...c, id: byRosterId.get(c.id)?.id ?? c.id })) } : u));
+  return { ...run, roster: { ...run.roster, members: [...listed, ...former.map(({ row }) => row)] }, rollCalls, ...(unmatched ? { unmatched } : {}) };
 }
 
-/** 名簿の読み落としと、公開済みの id（ページの URL）が別人のものになる変化を、書く前に止める。 */
-function assertSameRoster(published: PublishedRoster, listed: readonly LocalMember[]): void {
+/** 票の氏名が、この人のものとも読めるか（姓だけの「○○議員」や、字の落ちた氏名を含む）。 */
+function mayMean(nameText: string, name: string): boolean {
+  const text = localNameKey(nameText).replace(/議員$/, "");
+  return text === localNameKey(name) || isLossyName(text, name);
+}
+
+/** 名簿の読み落としを、書く前に止める。 */
+function assertNotShrunk(published: PublishedRoster, listed: readonly LocalMember[]): void {
   const seated = published.members.filter(({ row }) => row.current).length;
   if (seated - listed.length > MAX_ROSTER_SHRINK) {
     throw new Error(`名簿が一度に ${seated - listed.length} 人減った（${seated} 人 → ${listed.length} 人、上限 ${MAX_ROSTER_SHRINK} 人）。名簿の読み落としとみなして止める`);
   }
-  const byId = new Map(listed.map((m) => [m.id, m]));
-  const byName = new Map(listed.map((m) => [localNameKey(m.name), m]));
-  const doubtful = published.members.flatMap(({ row }) => {
-    const now = byId.get(row.id);
-    if (!now) {
-      const namesake = byName.get(localNameKey(row.name));
-      return namesake ? [`${row.id} ${row.name} が消え、同じ氏名の ${namesake.id} が載った`] : [];
-    }
-    const same = localNameKey(now.name) === localNameKey(row.name) || (row.kana !== "" && localNameKey(now.kana) === localNameKey(row.kana));
-    return same ? [] : [`${row.id} が ${row.name} から ${now.name} に変わった`];
-  });
-  if (doubtful.length) throw new Error(`公開済みの議員と同じ人か分からない人が ${doubtful.length} 人いる。確かめるまで止める: ${doubtful.join("、")}`);
 }

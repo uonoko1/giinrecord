@@ -690,6 +690,10 @@ export interface LocalMember {
   lastListedOn?: string;
   /** 元職だけ。その人が載っていない名簿を最初に取得した日（JST） */
   unlistedOn?: string;
+  /** いまの名簿から作った id が `id` と違うときだけ、その id。高知の議席番号のように、改選で名簿の id が別の人のものになる県がある */
+  rosterId?: string;
+  /** 公開を始めたあとに名簿へ載った人だけ。その人がまだ載っていない名簿を最後に取得した日（JST）。この日までの票は付けない */
+  notListedOn?: string;
   /** 名簿ページ（議会の公式ホスト） */
   sourceUrl: string;
   counts: { rollcalls: number };

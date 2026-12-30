@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Bill, LocalRollCall, LocalUnmatchedName, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
+import type { Bill, LocalMember, LocalRollCall, LocalRollCallSummary, LocalUnmatchedName, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
 import { groupAt } from "../src/group-history.ts";
 import { sessionField } from "../src/aggregate.ts";
 import { readSessionsOnDisk } from "../src/dataset.ts";
@@ -274,9 +274,13 @@ const UNDERIVABLE_FLOOR = {
  */
 const EMPTY_TIMELINE_MEMBERS = 3;
 
-/** 名簿のこの人と氏名の頭 2 字が同じ票が、誰にも寄らずに残っているか */
-const hasStrayVotes = async (m: MemberSummary): Promise<boolean> =>
-  (await readJson<LocalUnmatchedName[]>(join(DATA, `assemblies/${m.assemblyId}/unmatched.json`))).some((u) => flatName(u.nameText).startsWith(flatName(m.name).slice(0, 2)));
+/** 名簿のこの人と氏名の頭 2 字が同じ票が、誰にも寄らずに残っているか。改選などで新しく載った人では、載る前の票を数えない */
+const hasStrayVotes = async (m: LocalMember): Promise<boolean> => {
+  const base = join(DATA, "assemblies", m.assemblyId);
+  const dateOf = new Map((await readJson<LocalRollCallSummary[]>(join(base, "rollcalls", "index.json"))).map((r) => [r.id, r.date]));
+  return (await readJson<LocalUnmatchedName[]>(join(base, "unmatched.json"))).some((u) =>
+    flatName(u.nameText).startsWith(flatName(m.name).slice(0, 2)) && u.rollCallIds.some((id) => dateOf.get(id)! > (m.notListedOn ?? "")));
+};
 
 const walkJson = async (dir: string): Promise<string[]> => {
   const out: string[] = [];
@@ -343,7 +347,7 @@ const scanOnce = async () => {
     details.set(m.id, d);
     const timeline = d.timeline ?? [];
     // 歴代内閣の役職（#1141）は国会の記録とは別の出典なので除いて数える。混ぜると、国会の記録が丸ごと消えた議員が隠れる。
-    if (timeline.every((e) => e.kind === "cabinetRole" && e.past) && !(d.house ? d.terms.every((t) => t.sessionFrom === latestSession) : !(await hasStrayVotes(m)))) empty++;
+    if (timeline.every((e) => e.kind === "cabinetRole" && e.past) && !(d.house ? d.terms.every((t) => t.sessionFrom === latestSession) : !(await hasStrayVotes(m as unknown as LocalMember)))) empty++;
     const seen: Record<string, Set<string>> = {};
     for (const e of timeline) {
       (byKind[e.kind] ??= {})[m.id] = ((byKind[e.kind] ?? {})[m.id] ?? 0) + 1;

@@ -107,23 +107,135 @@ test("名簿が一度に大きく減ったら、読み落としとみなして�
   await month(dir, FEBRUARY, crowd(20, 40 - MAX_ROSTER_SHRINK), rcs);
 });
 
-test("同じ id が別人のものになったら止める（高知の id は議席番号）。氏名の表記だけが変わったのは通す", async () => {
+const seat = (n: number, name: string, kana: string, district = "高知市"): LocalMember => ({ ...member(String(n), name, kana), district });
+
+test("改選で議席番号が別人のものになっても（高知の id は議席番号）、止まらず、前の人のページと票は前の人のまま。新人は別の id になる", async () => {
   const dir = await newDir();
-  const rcs = [rollCall("2026-12-17", {})];
-  await month(dir, DECEMBER, [A, member("12", "小川 泰江", "おがわ やすえ")], rcs);
-  await assert.rejects(month(dir, JANUARY, [A, member("12", "別の 人", "べつの ひと")], rcs), /p_04_12 が 小川 泰江 から 別の 人 に変わった/);
-  await month(dir, JANUARY, [A, member("12", "小川 やすえ", "おがわ やすえ")], rcs);
-  // ふりがなの無い名簿（青森・秋田）では、空どうしを一致とみなさない
-  const noKana = await newDir();
-  await month(noKana, DECEMBER, [{ ...A, kana: "" }], rcs);
-  await assert.rejects(month(noKana, JANUARY, [{ ...A, name: "別の 人", kana: "" }], rcs), /変わった/);
+  const [hama, imai, kane] = [seat(1, "浜口 卓也", "はまぐち たくや"), seat(2, "今城 誠司", "いまじょう せいし"), seat(3, "金岡 佳時", "かなおか よしとき")];
+  await month(dir, DECEMBER, [hama, imai, kane], [rollCall("2026-12-17", { "浜口卓也": "1", "今城誠司": "2", "金岡佳時": "3" })]);
+
+  // 1 番は新人、2 番は落選して 3 番だった金岡が入り、3 番には別の新人が入る
+  const after = [seat(1, "新田 花", "にった はな"), seat(2, "金岡 佳時", "かなおか よしとき"), seat(3, "森 太郎", "もり たろう")];
+  const old = rollCall("2026-12-17", { "浜口卓也": "", "今城誠司": "", "金岡佳時": "2" });
+  const later = rollCall("2027-01-20", { "新田花": "1", "金岡佳時": "2", "森太郎": "3" });
+  const pages = async () => Promise.all(["1", "2", "3", "1_20270105", "3_20270105"].map(async (id) => {
+    const d = await detail(dir, id);
+    return [d.name, d.current, d.rosterId, dates(d)];
+  }));
+  for (const at of [JANUARY, FEBRUARY]) {
+    const built = await month(dir, at, after, [old, later]);
+    assert.equal(built.index.length, 5, "再選された金岡は 1 人のまま");
+    assert.deepEqual(built.unmatched, []);
+    assert.deepEqual(await pages(), [
+      ["浜口 卓也", false, undefined, ["2026-12-17"]],
+      ["今城 誠司", false, undefined, ["2026-12-17"]],
+      ["金岡 佳時", true, "p_04_2", ["2027-01-20", "2026-12-17"]],
+      ["新田 花", true, "p_04_1", ["2027-01-20"]],
+      ["森 太郎", true, "p_04_3", ["2027-01-20"]],
+    ]);
+  }
+  // 新人の氏名の表記が変わっても、議席番号（rosterId）から同じ人と分かる
+  const built = await month(dir, "2027-03-04T20:30:00.000Z", [seat(1, "にった 花", "にった はな"), after[1], after[2]], [old, rollCall("2027-01-20", { "新田花": "", "金岡佳時": "2", "森太郎": "3" })]);
+  assert.deepEqual([built.index.length, (await detail(dir, "1_20270105")).name], [5, "にった 花"]);
 });
 
-test("消えた人と同じ氏名の人が別の id で載ったら止める（県が URL を変えただけの人を元職にしない）", async () => {
+test("名簿の id が別人のものになっても、同姓のどちらかの候補は公開した id で残る", async () => {
+  const dir = await newDir();
+  await month(dir, DECEMBER, [seat(1, "浜口 卓也", "はまぐち たくや")], [rollCall("2026-12-17", { "浜口卓也": "1" })]);
+  const unmatched = [{ nameText: "新田議員", group: "会派", rollCallIds: ["x"], candidates: [{ id: "p_04_1", name: "新田 花" }] }];
+  const run = keepFormerMembers(await publishedRoster(dir, "pref-04"), { roster: { members: [seat(1, "新田 花", "にった はな")] }, rollCalls: [], unmatched }, JANUARY);
+  assert.deepEqual(run.unmatched[0].candidates, [{ id: "p_04_1_20270105", name: "新田 花" }]);
+});
+
+test("同じ人か分からないときは止める: 氏名は同じで選挙区が違う・ふりがなは同じで氏名が違う・ふりがなの無い名簿で id だけ違う・改姓かもしれない", async () => {
   const dir = await newDir();
   const rcs = [rollCall("2026-12-17", {})];
-  await month(dir, DECEMBER, [A, B], rcs);
-  await assert.rejects(month(dir, JANUARY, [A, { ...B, id: "p_04_b2" }], rcs), /p_04_b 泉 花子 が消え、同じ氏名の p_04_b2 が載った/);
+  const yasue = seat(12, "小川 泰江", "おがわ やすえ");
+  await month(dir, DECEMBER, [A, yasue], rcs);
+  for (const [m, why] of [
+    [seat(13, "小川 泰江", "おがわ やすえ", "南国市"), "選挙区が違う"],
+    [seat(13, "小川 やすえ", "おがわ やすえ"), "氏名が違う"],
+    [seat(12, "森 泰江", "もり やすえ", "南国市"), "同じ id で名が同じ"],
+    [seat(13, "森 泰江", "もり やすえ"), "同じ選挙区で名が同じ"],
+  ] as const) await assert.rejects(month(dir, JANUARY, [A, m], rcs), /同じ人か分からない人が 1 組いる.*p_04_12 小川 泰江/, why);
+  await month(dir, JANUARY, [A, seat(12, "小川 やすえ", "おがわ やすえ", "南国市")], rcs);
+
+  const noKana = await newDir();
+  await month(noKana, DECEMBER, [{ ...A, kana: "" }, { ...B, name: "中村絢", kana: "" }], rcs);
+  await assert.rejects(month(noKana, JANUARY, [{ ...A, id: "p_04_a2", kana: "" }, B], rcs), /p_04_a 青葉 太郎/);
+  await assert.rejects(month(noKana, JANUARY, [{ ...A, kana: "" }, { ...B, name: "森絢", kana: "" }], rcs), /p_04_b 中村絢/);
+  // ふりがなの空どうしを一致とみなすと、別人が中村のページに入る
+  await month(noKana, JANUARY, [{ ...A, kana: "" }, { ...B, name: "森太一", kana: "" }], rcs);
+  assert.deepEqual([(await detail(noKana, "b")).name, (await detail(noKana, "b_20270105")).name], ["中村絢", "森太一"]);
+});
+
+test("いま居る議員とふりがなが同じ別人が、その人の元の議席番号で入っても、別の人になる", async () => {
+  const dir = await newDir();
+  const rcs = [rollCall("2026-12-17", {})];
+  await month(dir, DECEMBER, [seat(1, "浜口 卓也", "はまぐち たくや")], rcs);
+  const built = await month(dir, JANUARY, [seat(2, "浜口 卓也", "はまぐち たくや"), seat(1, "濱口 拓哉", "はまぐち たくや", "南国市")], rcs);
+  assert.deepEqual(built.index.map((m) => [m.id, m.name]), [["p_04_1", "浜口 卓也"], ["p_04_1_20270105", "濱口 拓哉"]]);
+});
+
+test("同じ議席番号に元職が何人居ても、いちばん最近の人と比べる", async () => {
+  const dir = await newDir();
+  const rcs = [rollCall("2026-12-17", {})];
+  const [old, recent] = [seat(1, "浜口 卓也", "はまぐち たくや"), seat(1, "新田 花", "にった はな")];
+  await month(dir, DECEMBER, [old], rcs);
+  await month(dir, JANUARY, [recent], rcs);
+  await month(dir, FEBRUARY, [A], rcs);
+  await assert.rejects(month(dir, "2027-03-04T20:30:00.000Z", [A, { ...old, district: "南国市" }], rcs), /p_04_1 浜口 卓也/);
+  const built = await month(dir, "2027-03-04T20:30:00.000Z", [A, { ...recent, name: "にった 花" }], rcs);
+  assert.deepEqual(built.index.filter((m) => m.current).map((m) => [m.id, m.name]), [["p_04_a", "青葉 太郎"], ["p_04_1_20270105", "にった 花"]]);
+});
+
+test("改選の前の票は、氏名や姓が同じ新人に付けない。誰の票か分からないまま残す", async () => {
+  const dir = await newDir();
+  await month(dir, DECEMBER, [A], [rollCall("2026-12-17", { "青葉太郎": "a", "平井議員": "", "西内健": "" })]);
+  const fresh = [member("h", "平井 二郎"), member("n", "西内 健")];
+  // 取得部は、いまの名簿だけを見て昔の票も新人に寄せる
+  const rcs = ["2026-12-17", "2026-12-28", "2026-12-29"].map((d) => rollCall(d, { "青葉太郎": "a", "平井議員": "h", "西内健": "n" }));
+  for (const at of [JANUARY, FEBRUARY]) {
+    const { unmatched } = await month(dir, at, [A, ...fresh], rcs);
+    assert.deepEqual([dates(await detail(dir, "h")), dates(await detail(dir, "n"))], [["2026-12-29"], ["2026-12-29"]]);
+    assert.deepEqual(unmatched.map((u) => [u.nameText, u.rollCallIds.length]), [["平井議員", 2], ["西内健", 2]]);
+  }
+});
+
+test("同姓の 2 人のどちらか分からなかった票は、1 人が辞めても残った人に付けない。辞めたあとの票は付ける", async () => {
+  const dir = await newDir();
+  const [ichi, ji] = [member("1", "平井 一郎"), member("2", "平井 二郎")];
+  await month(dir, DECEMBER, [ichi, ji], [rollCall("2026-12-17", { "平井議員": "" })]);
+  const rcs = ["2026-12-17", "2027-01-20"].map((d) => rollCall(d, { "平井議員": "2" }));
+  for (const at of [JANUARY, FEBRUARY]) {
+    await month(dir, at, [ji], rcs);
+    assert.deepEqual([dates(await detail(dir, "1")), dates(await detail(dir, "2"))], [[], ["2027-01-20"]]);
+  }
+});
+
+test("氏名の一部が辞めた人と重なるとき、票に全部書かれた氏名の人に付ける", async () => {
+  const dir = await newDir();
+  const [long, short] = [member("l", "平井 太郎"), member("s", "平井 太")];
+  await month(dir, DECEMBER, [long, short], [rollCall("2026-12-17", { "平井太": "s" })]);
+  await month(dir, JANUARY, [short], [rollCall("2026-12-17", { "平井太": "s" })]);
+  assert.deepEqual(dates(await detail(dir, "s")), ["2026-12-17"]);
+
+  // 逆に残ったのが太郎なら、「平井太」は辞めた太の票とも読めるので付けない（取得部は字の落ちた太郎とみなす）
+  const other = await newDir();
+  await month(other, DECEMBER, [long, short], [rollCall("2026-12-17", {})]);
+  await month(other, JANUARY, [long], [rollCall("2026-12-17", { "平井太": "l" })]);
+  assert.deepEqual(dates(await detail(other, "l")), []);
+});
+
+test("辞めたあとに名簿へ戻った人の昔の票は、留守の間に居た同じ姓の人に付けない", async () => {
+  const dir = await newDir();
+  const [ichi, ji] = [member("1", "平井 一郎"), member("2", "平井 二郎")];
+  const votes = (id: string, ...ds: string[]) => ds.map((d) => rollCall(d, { "平井議員": id }));
+  await month(dir, DECEMBER, [ichi], votes("1", "2026-12-17"));
+  await month(dir, JANUARY, [ji], votes("2", "2026-12-17"));
+  await month(dir, FEBRUARY, [ji], votes("2", "2026-12-17", "2027-01-20"));
+  await month(dir, "2027-03-04T20:30:00.000Z", [ichi], votes("1", "2026-12-17", "2027-01-20", "2027-03-20"));
+  assert.deepEqual([dates(await detail(dir, "1")), dates(await detail(dir, "2"))], [["2027-03-20", "2026-12-17"], ["2027-01-20"]]);
 });
 
 test("公開済みの議員を含まないデータは書かない", async () => {
@@ -146,6 +258,14 @@ test("検査: 日付の無い元職と、日付を持つ現職を違反にする
     await writeLocalAssembly(copy, buildLocalAssembly({ ...base, members: [A, { ...B, ...bad }] }));
     assert.match((await validateLocalAssemblies(copy)).join("\n"), /p_04_b: 元職だけが lastListedOn <= unlistedOn/);
   }
+});
+
+test("検査: id と同じ rosterId と、日付でない notListedOn を違反にする", async () => {
+  const dir = await newDir();
+  await month(dir, DECEMBER, [{ ...A, rosterId: A.id, notListedOn: "きのう" }], [rollCall("2026-12-17", {})]).then(() => assert.fail("違反が出ない"), (e: Error) => {
+    assert.match(e.message, /rosterId は id と違うときだけ持つ/);
+    assert.match(e.message, /notListedOn must be ISO date/);
+  });
 });
 
 test("まだ公開していない議会は、そのまま通す", async () => {
