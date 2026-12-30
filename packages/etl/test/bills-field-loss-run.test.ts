@@ -190,6 +190,7 @@ function stubs(): Stub[] {
     { spec: "./sources/shugiin-questions.ts", source: [`export * from REAL;`, `export const fetchShugiinQuestions = async () => [];`].join("\n") },
     { spec: "./sources/sangiin-questions.ts", source: [`export * from REAL;`, `export const fetchSangiinQuestions = async () => [];`].join("\n") },
     { spec: "./sources/kokkai-attendance.ts", source: [`export * from REAL;`, `export const fetchCommitteeAttendance = async () => [];`].join("\n") },
+    { spec: "./session-dates.ts", source: [`export * from REAL;`, `export const currentDietSessions = async () => [{ session: 200, convened: "2019-10-04" }];`].join("\n") },
     { spec: "./sources/kokkai-committee.ts", source: [`export * from REAL;`, `export const fetchCommitteeRosters = async () => [];`].join("\n") },
     // **`fetchText` も塞ぐ**（上の差し替えから漏れた経路が 1 本でも在れば HTTP に出る）。
     // **黙ってネットワークに出ることが無い**ように、どの URL も例外にする。

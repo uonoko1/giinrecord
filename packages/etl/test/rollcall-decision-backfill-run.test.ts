@@ -66,7 +66,7 @@ const repo = fileURLToPath(new URL("../../../", import.meta.url));
  * **直っていなければ遡りの側だけが落ちる**——**それが「遡りでだけ出る壊れ方」の定義である。**
  */
 
-/** 実物（data/rollcalls/209/209-1128-v010.json）から採った形。votes は 1 票に縮めてある。 */
+/** 参議院の第209回のページから採った形（第219回の採決が載っていた誤りで、data/ からは外した）。votes は 1 票に縮めてある。 */
 const ROLL_CALL: RollCall = {
   id: "209-1128-v010",
   session: 209,
@@ -214,6 +214,8 @@ function stubsFor(bill: { title: string; decision: string }): Stub[] {
     { spec: "./sources/shugiin-questions.ts", source: [`export * from REAL;`, `export const fetchShugiinQuestions = async () => [];`].join("\n") },
     { spec: "./sources/sangiin-questions.ts", source: [`export * from REAL;`, `export const fetchSangiinQuestions = async () => [];`].join("\n") },
     { spec: "./sources/kokkai-attendance.ts", source: [`export * from REAL;`, `export const fetchCommitteeAttendance = async () => [];`].join("\n") },
+    // 第219回を載せない一覧にして、2025-11-28 の採決を第209回のものとして通す（会期の照合はこのテストの対象ではない）
+    { spec: "./session-dates.ts", source: [`export * from REAL;`, `export const currentDietSessions = async () => [{ session: 209, convened: "2022-08-03" }];`].join("\n") },
     { spec: "./sources/kokkai-committee.ts", source: [`export * from REAL;`, `export const fetchCommitteeRosters = async () => [];`].join("\n") },
     // **`fetchText` も塞ぐ**（上の差し替えから漏れた経路が 1 本でも在れば HTTP に出る）。
     // `cli.ts` は投票結果ページだけ `fetchText` を直に呼ぶので、その 1 本は空文字を返す
@@ -290,7 +292,7 @@ async function writeLoader(work: string, dataDir: string, bill: { title: string;
   ].join("\n");
   await writeFile(join(work, "loader.mjs"), loader);
   // **差し替えの表が空でないこと**（空のまま走ると本物の取得が全部走る。#514 / #757 の母数）
-  assert.equal(map.length, breakRestore ? 12 : 11, "差し替えの表の件数が意図と食い違っている");
+  assert.equal(map.length, breakRestore ? 13 : 12, "差し替えの表の件数が意図と食い違っている");
   return loader;
 }
 

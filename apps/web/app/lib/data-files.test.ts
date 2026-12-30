@@ -227,6 +227,18 @@ describe("readLocalRollCall / localRollCallPaths（#791）", () => {
     expect(former.length).toBeGreaterThanOrEqual(44);
     expect(new Set(Object.values(MOVED_ROLL_CALLS)).size, "2 つの前の URL が同じ採決を指していない").toBe(54);
   });
+  it("第209回として載せていた第219回の採決 10 件は、前の URL でも正しい回次の採決を出す", async () => {
+    const data = fileURLToPath(new URL("../../../../data", import.meta.url));
+    const listed = await rollCallPaths(data);
+    const former = (await movedRollCallPaths(data)).filter((p) => p.startsWith("/rollcalls/"));
+    expect(former).toHaveLength(10);
+    for (const url of former) {
+      const id = url.split("/").pop() ?? "";
+      expect(await readRollCall(data, "209", id)).toMatchObject({ id: id.replace(/^209-/, "219-"), session: 219, date: "2025-11-28" });
+      expect(listed).not.toContain(url);
+    }
+    expect(await readRollCall(data, "209", "209-1128-v011")).toBeNull();
+  });
   it("readLocalRollCallSummaries は votes を持たない一覧をそのまま返す", async () => {
     const list = await readLocalRollCallSummaries(assemblyFixtures, "pref-31");
     expect(list).toHaveLength(3);

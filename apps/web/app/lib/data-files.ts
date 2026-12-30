@@ -9,7 +9,7 @@ import type { Assembly, LocalRollCall, LocalRollCallSummary } from "@seiji-kirok
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
-import { MOVED_ROLL_CALLS } from "./moved-roll-calls";
+import { MOVED_DIET_ROLL_CALLS, MOVED_ROLL_CALLS } from "./moved-roll-calls";
 import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary } from "./data-contract";
 
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
@@ -102,7 +102,10 @@ export async function readRollCallIndex(dataDir: string): Promise<RollCallSummar
 
 export async function readRollCall(dataDir: string, session: string, id: string): Promise<RollCall | null> {
   if (!SAFE_ID.test(session) || !SAFE_ID.test(id)) return null;
-  return readJson<RollCall>(path.join(dataDir, "rollcalls", session, `${id}.json`));
+  const listed = await readJson<RollCall>(path.join(dataDir, "rollcalls", session, `${id}.json`));
+  const movedTo = MOVED_DIET_ROLL_CALLS[id];
+  if (listed || !movedTo) return listed;
+  return readJson<RollCall>(path.join(dataDir, "rollcalls", movedTo.split("-")[0], `${movedTo}.json`));
 }
 
 /** `assemblies/index.json` (#156). Null for data older than #156. */
@@ -198,13 +201,16 @@ export async function localRollCallPaths(dataDir: string): Promise<string[]> {
   return paths;
 }
 
-/** The former URLs of local roll calls whose id changed (#1024). Prerendered, but not in the sitemap. */
+/** The former URLs of roll calls whose id changed (#1024). Prerendered, but not in the sitemap. */
 export async function movedRollCallPaths(dataDir: string): Promise<string[]> {
-  const current = new Set(await localRollCallPaths(dataDir));
-  return Object.entries(MOVED_ROLL_CALLS).flatMap(([from, to]) => {
+  const current = new Set([...(await rollCallPaths(dataDir)), ...(await localRollCallPaths(dataDir))]);
+  const dietPath = (id: string) => `/rollcalls/${id.split("-")[0]}/${id}`;
+  const diet = Object.entries(MOVED_DIET_ROLL_CALLS).filter(([from, to]) => current.has(dietPath(to)) && !current.has(dietPath(from))).map(([from]) => dietPath(from));
+  const local = Object.entries(MOVED_ROLL_CALLS).flatMap(([from, to]) => {
     const list = `/assemblies/${from.split("-", 2).join("-")}/rollcalls`;
     return current.has(`${list}/${to}`) ? [`${list}/${from}`] : [];
   });
+  return [...diet, ...local];
 }
 
 /**

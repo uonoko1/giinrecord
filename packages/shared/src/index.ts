@@ -368,6 +368,25 @@ export interface DatasetSource {
   kind: SourceKind;
 }
 
+/** `diet-sessions.json` の1行。衆議院「国会会期一覧」に載る回次。 */
+export interface DietSession {
+  session: number;
+  /** 召集日（ISO） */
+  convened: string;
+}
+
+/** `misfiled-rollcalls.json` の1行。一次資料が載せた回次の会期に日付が無いので、`rollcalls/` に載せない採決。 */
+export interface MisfiledRollCall {
+  id: string;
+  /** 一次資料が載せた回次 */
+  session: number;
+  date: string;
+  title: string;
+  sourceUrl: string;
+  /** その日付の会期の回次。会期一覧より前の日付なら省略 */
+  heldInSession?: number;
+}
+
 export interface DatasetMeta {
   fetchedAt: string;   // ISO datetime
   sources: DatasetSource[];
