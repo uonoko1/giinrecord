@@ -690,7 +690,7 @@ export interface LocalMember {
 
 /**
  * 地方議員の所属（名簿の掲載日時点の会派・選挙区）。国会の MemberTerm（院・回次・任期）に当たる情報は名簿に無いので持たない。
- * Web の議員ページは `terms` の最後の行の `group` / `district` を表示する。
+ * Web の議員ページは `terms` の先頭の行の `group` / `district` を表示する。
  */
 export interface LocalMemberTerm {
   group: string;
