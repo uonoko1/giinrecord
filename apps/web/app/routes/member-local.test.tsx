@@ -25,6 +25,15 @@ describe("地方議員の議員ページ（#158）: 表紙と注記", () => {
     expect(screen.getByText("表決", { selector: "dt" }).nextElementSibling).toHaveTextContent("4");
   });
 
+  it("公式へのリンクは、個人のページが名簿にあればそこへ、無ければ「議員一覧」と書いて一覧へ", () => {
+    const profileUrl = "https://www.pref.miyagi.jp/site/kengikai/miyagi.html";
+    const { rerender } = render(<MemberPage detail={{ ...detail, profileUrl }} meta={meta} assembly={miyagi} />);
+    expect(screen.getByRole("link", { name: "議員プロフィール（公式）" })).toHaveAttribute("href", profileUrl);
+    rerender(<MemberPage detail={{ ...detail, profileUrl: detail.sourceUrl }} meta={meta} assembly={miyagi} />);
+    expect(screen.queryByRole("link", { name: "議員プロフィール（公式）" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "議員一覧（公式）" })).toHaveAttribute("href", detail.sourceUrl);
+  });
+
   it("冒頭に議会名と出典（議会の公式ページ・議会ページへのリンク）を1文で示し、評価語を含まない", () => {
     const { container } = renderPage();
     const notice = screen.getByText(/宮城県議会の記録です/);
