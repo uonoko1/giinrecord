@@ -20,6 +20,7 @@ test("先頭の議員: 氏名の全角空白は1つに正規化、かな・会�
   assert.equal(m.kana, "あおき あい");
   assert.equal(m.house, "sangiin");
   assert.equal(m.sourceUrl, SRC);
+  assert.equal(m.profileUrl, "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7007006.htm");
   assert.deepEqual(m.terms, [{ house: "sangiin", group: "立憲民主・無所属", district: "比例", from: "", to: "2028-07-25", sessionFrom: 221 }]);
 });
 

@@ -74,7 +74,7 @@ export function RollCallPage({ rollCall, outcome, meta }: RollCallLoaderData) {
           <p className="rollcall-note">「投票なし」は欠席と棄権を区別しません（公式記録に理由は載りません）。</p>
         </header>
 
-        <BillSection session={rollCall.session} bill={outcome.bill} />
+        <BillSection session={rollCall.session} billUrl={rollCall.billUrl} bill={outcome.bill} />
 
         {groups.length === 0 && unlisted.length === 0 ? (
           <p className="rollcall-empty">個人別の票はありません。</p>
@@ -103,7 +103,7 @@ export function RollCallPage({ rollCall, outcome, meta }: RollCallLoaderData) {
   );
 }
 
-/** 議案ページは回次ごとの一覧から引ける。人事案件と決議案も同じ一覧に載る。 */
+/** 議案ページの URL を持たない採決（ETL が議案情報を取り直していない回次）の行き先。人事案件と決議案も同じ一覧に載る。 */
 function sangiinBillListUrl(session: number): string {
   return `https://www.sangiin.go.jp/japanese/joho1/kousei/gian/${session}/gian.htm`;
 }
@@ -111,7 +111,7 @@ function sangiinBillListUrl(session: number): string {
 /** 一覧の行に並ぶ PDF。予算・決算・人事案件の行には無い。 */
 const LISTED_DOCUMENTS: Partial<Record<RollCallBill["kind"], string>> = { 閣法: "議案要旨と提出法律案", 衆法: "議案要旨と提出法律案", 参法: "議案要旨と提出法律案", 条約: "議案要旨", 承認: "議案要旨" };
 
-function BillSection({ session, bill }: { session: number; bill: RollCallBill | undefined }) {
+function BillSection({ session, billUrl, bill }: { session: number; billUrl: string | undefined; bill: RollCallBill | undefined }) {
   const documents = bill && LISTED_DOCUMENTS[bill.kind];
   return (
     <section className="rollcall-bill" aria-labelledby="bill">
@@ -130,10 +130,10 @@ function BillSection({ session, bill }: { session: number; bill: RollCallBill | 
       )}
       <ul className="rollcall-bill-links">
         <li>
-          <a href={sangiinBillListUrl(session)} target="_blank" rel="noopener noreferrer">
-            参議院 議案情報（第{session}回国会の一覧）
+          <a href={billUrl ?? sangiinBillListUrl(session)} target="_blank" rel="noopener noreferrer">
+            参議院 議案情報（{billUrl ? "この件のページ" : `第${session}回国会の一覧`}）
           </a>
-          {documents && <span>この件名の行に、{documents}の PDF があります。</span>}
+          {documents && <span>{billUrl ? `経過と、${documents}があります。` : `この件名の行に、${documents}の PDF があります。`}</span>}
         </li>
         {bill && (
           <li>

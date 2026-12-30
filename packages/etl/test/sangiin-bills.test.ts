@@ -184,7 +184,7 @@ describe("matchBillResults: 採決と議案の審議結果の突合", () => {
       [rc("221-0331-v009", "日程第３　公債特例法案（内閣提出、衆議院送付）")],
       [decision({ title: "財政運営に必要な財源の確保を図るための公債の発行の特例に関する法律の一部を改正する法律案", decision: "可決", rollCallId: "221-0331-v009" })],
     );
-    assert.deepEqual(results.get("221-0331-v009"), { decision: "可決", sourceUrl: `${GIAN}/meisai/m.htm` });
+    assert.deepEqual(results.get("221-0331-v009"), { decision: "可決", billUrl: `${GIAN}/meisai/m.htm` });
     assert.deepEqual(unmatched, []);
   });
 
@@ -204,6 +204,14 @@ describe("matchBillResults: 採決と議案の審議結果の突合", () => {
     );
     assert.equal(results.size, 0);
     assert.equal(unmatched.length, 1);
+  });
+
+  test("同じ件名・同じ結果の別の議案が残ったら、結果は付けても議案ページは決めない", () => {
+    const { results } = matchBillResults(
+      [rc("221-0601-v001", "Ａ法案（衆議院提出）")],
+      [decision({ title: "Ａ法案", decision: "可決" }), decision({ title: "Ａ法案", decision: "可決", sourceUrl: `${GIAN}/meisai/m2.htm` })],
+    );
+    assert.deepEqual(results.get("221-0601-v001"), { decision: "可決" });
   });
 
   test("突合できない採決は unmatched に列挙され、例外にはならない", () => {

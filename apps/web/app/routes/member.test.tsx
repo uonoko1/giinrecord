@@ -45,6 +45,20 @@ describe("MemberPage 表紙", () => {
   });
 });
 
+describe("MemberPage 表紙の公式へのリンク", () => {
+  const profileUrl = "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/profile/7010001.htm";
+  const show = (current: boolean) =>
+    render(<MemberPage detail={{ ...detail, profileUrl, current }} meta={meta} />);
+  it("参院の現職は本人のプロフィールへ", () => {
+    show(true);
+    expect(screen.getByRole("link", { name: "議員プロフィール（公式）" })).toHaveAttribute("href", profileUrl);
+  });
+  it("参院の元職は、プロフィールが公式サイトから消えているので一覧へ", () => {
+    show(false);
+    expect(screen.getByRole("link", { name: "議員一覧（公式）" })).toHaveAttribute("href", detail.sourceUrl);
+  });
+});
+
 describe("MemberPage 表紙の会派の欄のリンク", () => {
   const scopeOf = (over: Partial<MemberDetail>, roster: MemberSummary[]) => {
     render(<MemberPage detail={{ ...detail, ...over }} meta={meta} />);
