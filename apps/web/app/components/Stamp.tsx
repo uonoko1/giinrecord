@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 
-/** 判。賛成／反対は善悪ではなく「対」として色分けする（tokens の yes/no/none/act）。 */
 export type StampValue = "賛成" | "反対" | "投票なし" | "発言" | "提出";
 
-const tone: Record<StampValue, "yes" | "no" | "none" | "act"> = {
+type Tone = "yes" | "no" | "none" | "act";
+
+/** 賛成／反対は善悪ではなく「対」として色分けする。 */
+const tone: Record<StampValue, Tone> = {
   賛成: "yes",
   反対: "no",
   投票なし: "none",
