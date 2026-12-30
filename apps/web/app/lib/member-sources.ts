@@ -16,7 +16,7 @@ const SOURCE_OF_ENTRY: Record<TimelineEntry["kind"], SourceKind | undefined> = {
   question: "question",
   committeeRole: "committee",
   attendance: "committee",
-  // 発言は timeline に入らない（#242）。speechCount で決める
+  // 発言は timeline に入らない（#242）。speechCount で決める。会議録の出典は回次ごとに分かれていない
   speech: undefined,
   cabinetRole: undefined,
   // 地方議会の票。議会ごとの出典は呼び手が別に出す
@@ -27,7 +27,7 @@ const SOURCE_OF_ENTRY: Record<TimelineEntry["kind"], SourceKind | undefined> = {
  * その議員ページが実際に引いた出典だけに絞る（#339）。
  * 「全行に一次資料リンク」の約束上、引いていない資料を出典に並べない
  * （以前は衆院議員のページに参議院の出典が 17 件並び、開いてもその議員の記録は無かった）。
- * 院（`both` は常に残す）と、その議員が持つ記録の種別で絞る。
+ * 院（`both` は常に残す）と、その議員が持つ記録の種別、回次ごとの出典ならその回次の記録の有無で絞る。
  * 議員一覧（roster）は氏名・会派・選挙区の出所なので、記録が 0 件でも残す。
  */
 export function memberSources(sources: DatasetSource[], detail: MemberDetail, speechCount: number): DatasetSource[] {
@@ -39,7 +39,17 @@ export function memberSources(sources: DatasetSource[], detail: MemberDetail, sp
 
   const kinds = new Set<SourceKind | undefined>(["roster", ...detail.timeline.map((e) => SOURCE_OF_ENTRY[e.kind])]);
   if (speechCount > 0) kinds.add("speech");
-  return sources.filter((s) => (s.house === "both" || s.house === detail.house) && kinds.has(s.kind));
+  const recorded = new Set(detail.timeline.map((e) => `${SOURCE_OF_ENTRY[e.kind]} ${"session" in e ? e.session : ""}`));
+  const hasRecordOf = (s: DatasetSource) => {
+    const session = sessionOfSource(s);
+    return session === undefined || recorded.has(`${s.kind} ${session}`);
+  };
+  return sources.filter((s) => (s.house === "both" || s.house === detail.house) && kinds.has(s.kind) && hasRecordOf(s));
+}
+
+/** 「衆議院 議案情報（第221回）」の 221。議員一覧は、在職した回次の名簿すべてが会派と選挙区の出所なので絞らない。 */
+function sessionOfSource({ kind, name }: DatasetSource): string | undefined {
+  return kind === "roster" ? undefined : /（第(\d+)回）$/.exec(name)?.[1];
 }
 
 /**
