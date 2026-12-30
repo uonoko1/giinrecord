@@ -1,5 +1,6 @@
+import type { DietSession } from "@seiji-kiroku/shared";
 import { fetchText } from "./fetch.ts";
-import { DIET_SESSIONS_URL, fetchDietSessions, type DietSession } from "./sources/diet-sessions.ts";
+import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
 import { billListUrl, parseBillList } from "./sources/sangiin-bills.ts";
 import { memberListUrl, parseMemberList } from "./sources/sangiin-members.ts";
 import { parseSangiinQuestionList, sangiinQuestionListUrl } from "./sources/sangiin-questions.ts";

@@ -50,6 +50,8 @@ function realDataset(): Dataset {
     unmatchedBills: [{ rollCallId: "221-0724-v001", title: rollCalls[1].title, sourceUrl: rollCalls[1].sourceUrl }],
     unmatchedGroups: [{ group: "新党", memberIds: ["m_000001"], sourceUrl: ROSTER }],
     groupMismatch: [MISMATCH],
+    dietSessions: [{ session: 221, convened: "2026-02-18" }, { session: 219, convened: "2025-10-21" }],
+    misfiledRollCalls: [],
     meta: { fetchedAt: "2026-08-22T00:00:00.000Z", sessions: [221], sources: [{ name: "参議院 議員一覧", url: ROSTER, fetchedAt: "2026-08-22T00:00:00.000Z", house: "sangiin", kind: "roster" }] },
   };
 }
@@ -71,7 +73,7 @@ describe("writeDataset / validateDataset: docs/DATA_CONTRACT.md の不変条件"
   });
 
   test("契約どおりのファイル一式を書く（キーソート・末尾改行）", () => {
-    for (const rel of ["meta.json", "assemblies/index.json", "members/index.json", "members/m_007006.json", "rollcalls/index.json", "rollcalls/221/221-0605-v001.json", "bills/index.json", "bills/221/221-衆法-1.json", "bills/219/219-決算-1DE115E.json", "unmatched.json", "unmatched-bills.json", "unmatched-groups.json", "group-mismatch.json"]) {
+    for (const rel of ["meta.json", "assemblies/index.json", "members/index.json", "members/m_007006.json", "rollcalls/index.json", "rollcalls/221/221-0605-v001.json", "bills/index.json", "bills/221/221-衆法-1.json", "bills/219/219-決算-1DE115E.json", "unmatched.json", "unmatched-bills.json", "unmatched-groups.json", "group-mismatch.json", "diet-sessions.json", "misfiled-rollcalls.json"]) {
       const text = readFileSync(join(dir, rel), "utf-8");
       assert.equal(text, stableJson(JSON.parse(text)), rel);
     }

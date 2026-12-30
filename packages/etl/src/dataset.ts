@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import type { Dirent } from "node:fs";
 import { join } from "node:path";
-import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, DietSession, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, MisfiledRollCall, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
 import type { Aggregated } from "./aggregate.ts";
 import { billReferralViolations } from "./bill-referral-check.ts";
 import { DIET_ASSEMBLY_IDS } from "./assemblies.ts";
@@ -12,6 +12,7 @@ import { pastRoleViolations } from "./sources/kantei-past-cabinets.ts";
 import type { GroupMismatch } from "./match-votes.ts";
 import { readUnmatched, writeUnmatched, type UnmatchedRow } from "./unmatched.ts";
 import { toBillSummary } from "./sources/shugiin-bills.ts";
+import { DIET_SESSIONS_FILE, MISFILED_FILE, sessionDateViolations } from "./session-dates.ts";
 import type { UnmatchedBill } from "./sources/sangiin-bills.ts";
 import { memberListUrl, type UnmatchedGroup } from "./sources/sangiin-members.ts";
 import { memberListUrl as shugiinMemberListUrl } from "./sources/shugiin-members.ts";
@@ -48,6 +49,10 @@ export interface Dataset extends Aggregated {
   unmatchedGroups: UnmatchedGroup[];
   /** 氏名だけで紐づき、採決ページの会派がどの回次の名簿の会派とも違った票（Issue #24）。会派移動は推定しない。 */
   groupMismatch: GroupMismatch[];
+  /** 国会会期一覧。採決の日付が回次の会期に在るかを、ネットワークに出ずに検査するために置く。 */
+  dietSessions: DietSession[];
+  /** 会期に合わないので載せなかった採決。 */
+  misfiledRollCalls: MisfiledRollCall[];
   meta: DatasetMeta;
 }
 
@@ -115,6 +120,8 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   await put("unmatched-bills.json", ds.unmatchedBills);
   await put("unmatched-groups.json", ds.unmatchedGroups);
   await put("group-mismatch.json", ds.groupMismatch);
+  await put(DIET_SESSIONS_FILE, ds.dietSessions);
+  await put(MISFILED_FILE, [...ds.misfiledRollCalls].sort((a, b) => a.id < b.id ? -1 : 1));
   await put("meta.json", ds.meta);
 }
 
@@ -328,6 +335,9 @@ export async function validateDataset(dir: string): Promise<string[]> {
     else if ("billId" in u) unmatchedBillNameKeys.add(`${u.billId}\t${u.nameText}`);
   }
   const summaries = (await read<RollCallSummary[]>("rollcalls/index.json")) ?? [];
+  const dietSessions = await read<DietSession[]>(DIET_SESSIONS_FILE);
+  if (dietSessions) v.push(...sessionDateViolations(summaries, dietSessions));
+  await read<MisfiledRollCall[]>(MISFILED_FILE);
   let matchedVotes = 0;
   for (let i = 0; i < summaries.length; i++) {
     const s = summaries[i];
