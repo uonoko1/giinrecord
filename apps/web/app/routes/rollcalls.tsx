@@ -8,7 +8,9 @@ import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
-import { matchesTitle, TitleSearch } from "../components/TitleSearch";
+import { TitleSearch } from "../components/TitleSearch";
+import { UnrecordedBills } from "../components/UnrecordedBills";
+import { searchTitles } from "../lib/title-search";
 
 // `/rollcalls` と `/rollcalls/:session` はどちらも prerender する（app/lib/prerender.ts）。
 // ssr:false で loader を持てるのはそのため。
@@ -52,6 +54,8 @@ export default function RollCallsRoute() {
   );
 }
 
+const titleOf = (r: RollCallSummary) => r.title;
+
 /**
  * 他の一覧（発言・議員一覧・議員ページ）と同じ件数。回次「すべて」は 380 件で、本番のスマホ幅で DOM 1,600・43 画面になる。
  * 回次で絞っている間は折りたたまない。最大の回次（第221回）でも 120 件で、絞った上にボタンを押させない（議員一覧と同じ）。
@@ -73,7 +77,8 @@ export function RollCallsPage({
   const all = sortByDateDesc(session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session));
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
-  const hits = all.filter((r) => matchesTitle(r.title, query));
+  const { hits, split } = searchTitles(all, query, titleOf);
+  const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf).hits.length - hits.length;
   const folded = session === undefined && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
   const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
 
@@ -88,6 +93,7 @@ export function RollCallsPage({
             <span>参議院本会議 ・ 記名投票</span>
           </p>
           <h1 className="rollcall-title">{pageTitle(session)}</h1>
+          <p className="rollcall-note">参議院本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票が無く、衆議院は個人の投票記録を公開していません。</p>
         </header>
 
         <div className="rollcalls-filter">
@@ -117,8 +123,16 @@ export function RollCallsPage({
             query={query}
             onQuery={setQuery}
             shown={hits.length}
+            split={split}
             total={all.length}
           />
+        )}
+        {elsewhere > 0 && (
+          <p className="rollcalls-more">
+            <button type="button" className="rollcalls-more-button" onClick={() => onSessionChange(undefined)}>
+              ほかの回次にも {elsewhere} 件（すべての回次でさがす）
+            </button>
+          </p>
         )}
 
         {all.length === 0 ? (
@@ -143,6 +157,7 @@ export function RollCallsPage({
           className="rollcalls"
           onExpand={() => setExpanded(true)}
         />
+        {query.trim() !== "" && <UnrecordedBills query={query} />}
 
         <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
           {sessions.map((s) => (

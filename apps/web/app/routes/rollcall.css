@@ -77,3 +77,10 @@
    プログラムから移した先なので、**見えるフォーカス**を必ず出す（どこに来たか分からないと意味が無い）。 */
 .rollcalls-more-done { font-size: 12px; color: var(--muted); }
 .rollcalls-more-done:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* 検索に一致した、議員ごとの票が無い議案 */
+.rollcalls-unrecorded { padding: 0 20px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.rollcalls-unrecorded ul { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.rollcalls-unrecorded li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.rollcalls-unrecorded-title { color: var(--ink); font-size: 14.5px; line-height: 1.5; }
+.rollcalls-unrecorded a { padding-block: 4px; }

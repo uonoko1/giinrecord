@@ -63,7 +63,7 @@ export function billTitle(rollCallTitle: string): string {
 }
 
 /** 件名の末尾に書かれた提出者と番号（「衆議院提出第９号」）。書かれていなければ、どの議案とも食い違わない。 */
-function proposerAgrees(title: string, bill: Bill): boolean {
+export function proposerAgrees(title: string, bill: Bill): boolean {
   const proposer = /（(内閣|衆議院)提出(?:第([0-9０-９]+)号)?[^（）]*）$/.exec(title);
   if (!proposer) return true;
   const [, house, number] = proposer;
