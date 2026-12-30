@@ -54,6 +54,7 @@ const stubs = (roster: readonly Member[]): Record<string, string> => ({
   "sources/kokkai-attendance.ts": `export const fetchCommitteeAttendance = async () => [];`,
   "session-dates.ts": `export const currentDietSessions = async () => [{ session: 200, convened: "2019-10-04" }];`,
   "sources/kokkai-committee.ts": `export const fetchCommitteeRosters = async () => [];`,
+  "sources/kantei-cabinet.ts": `export const fetchCabinetPosts = async () => ({ pages: [], posts: [] });`,
   "fetch.ts": `export const fetchText = async (u) => { throw new Error("塞いでいない取得: " + u); };`,
 });
 
