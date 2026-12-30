@@ -1,16 +1,15 @@
 import { Link, type MetaArgs } from "react-router";
-import type { Assembly } from "@seiji-kiroku/shared";
+import type { Assembly, AssemblyKind, MemberAssemblyCount } from "@seiji-kiroku/shared";
 import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
 import { assemblyPath, DISCLOSURE_STATUSES, type DisclosureStatus, VOTE_DISCLOSURE, type VoteDisclosureRow } from "../lib/assemblies";
 import { DIET_ASSEMBLIES } from "../lib/data-contract";
 import { type Dataset, dataset as bundled } from "../lib/dataset";
 import { formatDate } from "../lib/format";
+import { currentMembersOf, membersByAssembly as bundledMembersByAssembly } from "../lib/members-by-assembly";
 import { seoMeta } from "../lib/seo";
 import "../styles/pages.css";
 import "./assemblies.css";
-import { currentMembersOf, membersByAssembly as bundledMembersByAssembly } from "../lib/members-by-assembly";
-import type { MemberAssemblyCount } from "@seiji-kiroku/shared";
 
 const DESCRIPTION = "参議院・衆議院と地方議会の一覧。各議会が議員ごとの表決をどの形で公開しているかを、確認したページの出典つきで並べます。評価はしません。";
 
@@ -18,7 +17,7 @@ export function meta({ location }: MetaArgs) {
   return seoMeta({ title: "議会一覧", description: DESCRIPTION, pathname: location.pathname });
 }
 
-/** 調査の 4 値の定義（docs/research/local-assemblies.md の表をそのまま）。評価語は入れない */
+/** docs/research/local-assemblies.md の表の写し。評価語は入れない */
 const STATUS_MEANING: Record<DisclosureStatus, string> = {
   公開: "議員の氏名ごとに賛否（○×など）が載る一次資料を確認した",
   会派別: "会派（および無所属議員）ごとの賛否だけを確認した。個人票は無い",
@@ -26,16 +25,11 @@ const STATUS_MEANING: Record<DisclosureStatus, string> = {
   不明: "1〜2 ページの範囲で賛否の資料に到達できなかった。無いとは言っていない",
 };
 
-const KIND_LABEL = { prefectural: "都道府県議会", municipal: "政令指定都市議会" } as const;
+const KIND_LABEL: Record<AssemblyKind, string> = { national: "国会", prefectural: "都道府県議会", municipal: "政令指定都市議会" };
 
 /**
- * /assemblies: このサイトにある議会（assemblies/index.json。無ければ国会の2議会）と、
- * 47 都道府県 + 20 政令市の「個人別表決の公開状況」（#128 の調査表）。どちらも事実としてそのまま並べる。
- */
-/**
- * Issue 441: 議員について使うのは「議会ごとに現職が何人か」だけ。
- * `members/index.json` 全件（gzip 40KB）ではなく ETL の集計（`members/by-assembly.json`、gzip 187B）を読む。
- * 差し替えられるように prop にしておく（テストが人数を作れる）。
+ * 人数は `members/index.json`（gzip 40KB）ではなく ETL の集計 `members/by-assembly.json`（gzip 187B）から読む（#441）。
+ * prop はテストが人数を差し替えるため。
  */
 export default function Assemblies({ data = bundled, membersByAssembly = bundledMembersByAssembly }: { data?: Dataset; membersByAssembly?: readonly MemberAssemblyCount[] }) {
   const assemblies: readonly Assembly[] = data.assemblies ?? DIET_ASSEMBLIES;
@@ -59,10 +53,9 @@ export default function Assemblies({ data = bundled, membersByAssembly = bundled
               <li key={a.id} className="list__item">
                 <Link to={assemblyPath(a.id)}>{a.name}</Link>
                 <div className="list__meta">
-                  {a.kind === "national" ? "国会" : KIND_LABEL[a.kind]}
+                  {KIND_LABEL[a.kind]}
                   {" ・ "}
-                  {/* 数えるのは**現職だけ**（#355）。元職を足すと参院が 307 名になり定数248を超える。
-                      収録範囲（/coverage）は別で、あちらは元職を含めて数えるのが正しい */}
+                  {/* 現職だけ数える（#355）。元職を足すと参院が 307 名になり定数 248 を超える。/coverage は元職を含めるのが正しい */}
                   <b className="num">{currentMembersOf(membersByAssembly, a.id).toLocaleString("ja-JP")} 名</b>
                 </div>
               </li>
