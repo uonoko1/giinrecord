@@ -5,8 +5,8 @@ import { fetchWithRetry, HTML_INTERVAL_MS, sleep } from "../../fetch.ts";
 const CACHE_DIR = new URL("../../../.cache/", import.meta.url);
 
 /**
- * バイナリ（zip・PDF）向けの丁寧な fetch（Issue #111）。`fetchText` と同じ UA・キャッシュ置き場・取得間隔（`HTML_INTERVAL_MS`。#231 で 0.5 → 1 秒）。
- * 月次データと HTML は `noCache` で毎回取得し、総務省の PDF（URL が固定）だけキャッシュする。
+ * zip・PDF を取る。UA・再試行・取得間隔は `fetchText` と同じ。置き場は本番の `.cache/` 固定で、`setCacheDirForTest` では動かない。
+ * キャッシュが効くのは URL が固定の総務省の PDF だけで、月次で変わる KEN_ALL の zip は呼び手が `noCache` で毎回取る。
  */
 export async function fetchBytes(url: string, opts: { noCache?: boolean } = {}): Promise<Buffer> {
   await mkdir(CACHE_DIR, { recursive: true });
