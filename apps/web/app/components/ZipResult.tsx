@@ -117,12 +117,12 @@ function PrefecturalRow({ pref, assemblies }: { pref: string; assemblies: readon
       <dt>{kind}</dt>
       <dd>
         {assembly ? (
-          <>
+          <div className="zip__seat">
             <Link className="zip__district" to={assemblyPath(assembly.id)}>
               {assembly.name}
             </Link>
             <p className="note">議員の一覧と、議案ごとの賛否があります。{kind}の選挙区は、郵便番号からは決められません。</p>
-          </>
+          </div>
         ) : (
           <div className="zip__seat">
             {pref}議会は、このサイトに収録していません。<Link to={`/assemblies#${id}`}>議員ごとの賛否の公開状況</Link>
