@@ -107,10 +107,10 @@ describe("prefecturesOf / shugiinBlocksOf", () => {
     });
     expect(unread).toEqual([]);
   });
-  it("47 都道府県が 11 の選挙区に 1 回ずつ入り、どれも調査表の別々の行に当たる", () => {
+  it("47 都道府県が 11 の選挙区に 1 回ずつ入り、どれも調査表の自分の行に当たる", () => {
     const prefectures = Object.values(SHUGIIN_BLOCKS).flat();
-    expect(new Set(prefectures.map((pref) => disclosureForPrefecture(pref)?.assemblyId)).size).toBe(47);
-    expect(prefectures).toHaveLength(47);
+    const ids = prefectures.map((pref) => disclosureForPrefecture(pref)?.assemblyId);
+    expect(ids.sort()).toEqual(Array.from({ length: 47 }, (_, i) => `pref-${String(i + 1).padStart(2, "0")}`));
     expect(Object.keys(SHUGIIN_BLOCKS)).toHaveLength(11);
   });
   it("県をまたぐ郵便番号は両方の県と比例の選挙区を返す", () => {
