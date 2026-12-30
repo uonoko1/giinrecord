@@ -24,14 +24,15 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<RollCallLo
   return { rollCall, meta };
 }
 
-export function meta({ data, location }: MetaArgs<typeof loader>) {
+export function meta({ data }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
   const { rollCall } = data;
   return seoMeta({
     // 議事日程の番号はその日の審議順で、案件を探す手がかりにならない。見出し（h1）は原文のまま
     title: `${rollCall.title.replace(/^日程第[０-９]+　/, "")} ・ 参議院 ${formatDate(rollCall.date)} 採決の賛否`,
     description: `${formatDate(rollCall.date)} 第${rollCall.session}回国会 参議院本会議の記名投票。${tallyText(rollCall)}。全議員の賛否を会派ごとに、出典付きで並べます。`,
-    pathname: location.pathname,
+    // 前の URL で開いたページも、正規の URL はいまの id にする
+    pathname: `/rollcalls/${rollCall.session}/${rollCall.id}`,
     type: "article",
   });
 }

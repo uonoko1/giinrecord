@@ -89,14 +89,14 @@ describe("RollCallPage フッター", () => {
 });
 
 describe("meta()", () => {
-  const args = { data: { rollCall, meta }, location: { pathname: "/rollcalls/221/r_1" } } as unknown as Parameters<typeof routeMeta>[0];
+  const args = { data: { rollCall: { ...rollCall, id: "r_1" }, meta }, location: { pathname: "/rollcalls/209/r_old" } } as unknown as Parameters<typeof routeMeta>[0];
   it("title は案件名・議決日・賛否で、議事日程の番号は付けない", () => {
     const title = "日程第１１　森林法の一部を改正する法律案（内閣提出、衆議院送付）";
     const tags = routeMeta({ ...args, data: { rollCall: { ...rollCall, title }, meta } });
     expect(tags).toContainEqual({ title: "森林法の一部を改正する法律案（内閣提出、衆議院送付） ・ 参議院 2026.07.24 採決の賛否 ・ 議員レコード" });
     expect(tags).toContainEqual({ name: "description", content: expect.stringContaining("2026.07.24") });
   });
-  it("canonical と OGP（article）を持つ", () => {
+  it("canonical（前の URL で開いても、いまの id の URL）と OGP（article）を持つ", () => {
     const tags = routeMeta(args);
     expect(tags).toContainEqual({ tagName: "link", rel: "canonical", href: "/rollcalls/221/r_1" });
     expect(tags).toContainEqual({ property: "og:type", content: "article" });

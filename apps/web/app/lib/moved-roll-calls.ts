@@ -66,3 +66,11 @@ export const MOVED_ROLL_CALLS: Readonly<Record<string, string>> = {
   "pref-32-2026-06-20260702-その他表決-ー-3": "pref-32-2026-06-20260609-その他表決-ー-3",
   "pref-32-2026-06-20260702-その他表決-ー-4": "pref-32-2026-06-20260609-その他表決-ー-4",
 };
+
+/**
+ * 参議院のサイトは、第219回（2025-11-28）の採決 10 件を第209回のページにも載せている。それを第209回の採決として
+ * 載せていた頃の id → 正しい回次の id。前の URL にも同じ採決のページを出す。
+ */
+export const MOVED_DIET_ROLL_CALLS: Readonly<Record<string, string>> = Object.fromEntries(
+  Array.from({ length: 10 }, (_, i) => `1128-v${String(i + 1).padStart(3, "0")}`).map((n) => [`209-${n}`, `219-${n}`]),
+);
