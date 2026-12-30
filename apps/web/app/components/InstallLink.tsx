@@ -3,13 +3,12 @@ import { useInstallPrompt } from "../lib/install-prompt";
 import "../styles/pages.css";
 
 export const INSTALL_LABEL = "ホーム画面に追加";
-/** iOS Safari 向けの手順（1行）。beforeinstallprompt が無いので案内だけ出す。 */
+/** iOS Safari には beforeinstallprompt が無く prompt() を呼べないので、手順を案内するだけ。 */
 export const IOS_HINT = "Safari の「共有」から「ホーム画面に追加」を選ぶと追加できます。";
 
 /**
- * 「ホーム画面に追加」の控えめなテキストリンク（Issue 191）。
- * 描画はマウント後の判定に従う：非対応ブラウザ／インストール済みでは何も出さない（プリレンダー HTML に DOM を出さない）。
- * ボタンなのは prompt() を呼ぶだけで遷移先が無いため。見た目はリンクと揃える（tokens のみ）。
+ * 判定はマウント後なので、プリレンダー HTML には何も出ない。非対応ブラウザ・インストール済みでも出さない。
+ * 遷移先が無く prompt() を呼ぶだけなので <a> ではなく <button>。見た目はリンクに揃える（tokens のみ）。
  */
 export function InstallLink() {
   const { state, install } = useInstallPrompt();
