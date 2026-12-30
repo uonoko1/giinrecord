@@ -1131,6 +1131,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 /** 出典はこのページが実際に使ったものだけを出す。引いていない資料を出典として並べない。 */
 function SourceLine({ meta, detail, speechCount, localSources }: { meta: DatasetMeta | null; detail: MemberDetail; speechCount: number; localSources: PlainSource[] | null }) {
   const sources: PlainSource[] = localSources ?? memberSources(meta?.sources ?? [], detail, speechCount);
+  // `meta` は国会の取得日時。県議会は議会ごとに別の日に取得している
+  const fetchedAt = localSources ? localSources[0]?.fetchedAt : meta?.fetchedAt;
   return (
     <footer className="member-source">
       <p>
@@ -1142,7 +1144,7 @@ function SourceLine({ meta, detail, speechCount, localSources }: { meta: Dataset
           </span>
         ))}
       </p>
-      <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>
+      <p className="num">{fetchedAt ? `取得 ${formatDateTime(fetchedAt)}` : "データ未取得"}</p>
       <p>評価・採点はしません。記録をそのまま並べています。</p>
     </footer>
   );
