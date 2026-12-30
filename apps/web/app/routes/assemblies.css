@@ -46,6 +46,17 @@
   .table-stack__title a { margin-right: 8px; }
   .table-stack__title .assemblies-status-note { display: inline-block; }
   .table-stack .assemblies-note { flex: 0 0 100%; min-width: 0; }
+  :root .table-stack .table-stack__lead { order: -2; }
+}
+
+/* 地方の表決の一覧。画面が広いときは /compare と同じ幅まで広げる。
+   会期は「（」の前や空白でだけ折り、結果は「原案可決」の 4 字を 1 行に収める */
+@media (min-width: 768px) {
+  .page.local-rollcalls { max-width: 960px; }
+  .local-rollcalls .table-stack__title a { margin-right: 8px; }
+  .local-rollcalls .table-stack__title .assemblies-status-note { display: inline-block; }
+  .local-rollcalls__session { word-break: keep-all; }
+  .local-rollcalls__result { min-width: 4em; }
 }
 
 /* 収録範囲 /coverage（#218）。議会ごとのまとまり */
