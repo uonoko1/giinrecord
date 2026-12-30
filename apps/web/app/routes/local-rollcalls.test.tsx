@@ -112,7 +112,7 @@ describe("LocalRollCallsPage meta", () => {
   it("title に議会名、description は事実だけ", () => {
     const tags = routeMeta({ data: { assembly, rollCalls }, location: { pathname: "/assemblies/pref-31/rollcalls" } } as never);
     const title = tags.find((t) => "title" in t) as { title: string };
-    expect(title.title).toContain("鳥取県議会");
+    expect(title.title).toBe("鳥取県議会の議案ごとの賛否（本会議表決） ・ 議員レコード");
     const desc = tags.find((t) => (t as { name?: string }).name === "description") as { content: string };
     expect(desc.content).not.toMatch(/評価|おすすめ|ランキング|率/);
   });

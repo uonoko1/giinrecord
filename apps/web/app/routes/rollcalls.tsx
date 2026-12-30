@@ -32,9 +32,10 @@ function pageTitle(session: number | undefined): string {
 
 export function meta({ data, location }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
+  const sessionLabel = data.session === undefined ? "" : `第${data.session}回国会 `;
   return seoMeta({
-    title: pageTitle(data.session),
-    description: "参議院本会議の記名投票を日付順に並べます。各採決で全議員の票を会派ごとに見られます。",
+    title: `${sessionLabel}参議院本会議の採決と議員ごとの賛否`,
+    description: `${sessionLabel}参議院本会議の記名投票を日付順に並べます。各採決で全議員の賛否を会派ごとに見られます。`,
     pathname: location.pathname,
   });
 }
@@ -149,6 +150,14 @@ export function RollCallsPage({
           className="rollcalls"
           onExpand={() => setExpanded(true)}
         />
+
+        <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
+          {sessions.map((s) => (
+            <Link key={s} to={`/rollcalls/${s}`}>
+              第{s}回
+            </Link>
+          ))}
+        </nav>
 
         <footer className="rollcall-source">
           <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>

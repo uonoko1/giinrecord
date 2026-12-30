@@ -42,6 +42,14 @@ describe("RollCallsPage 一覧", () => {
 });
 
 describe("RollCallsPage 回次で絞り込み", () => {
+  it.each([undefined, 220])("回次 %s の画面から、どの回次の一覧へもリンクで着ける（select は JS が要る）", (session) => {
+    renderPage(session);
+    const links = within(screen.getByRole("navigation", { name: "回次ごとの採決" })).getAllByRole("link");
+    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["第221回", "/rollcalls/221"],
+      ["第220回", "/rollcalls/220"],
+    ]);
+  });
   it("session が指定されればその回次だけ", () => {
     renderPage(220);
     const links = within(screen.getByRole("list")).getAllByRole("link");
@@ -89,9 +97,9 @@ describe("RollCallsPage 案件名で絞り込み", () => {
 describe("meta()", () => {
   const args = (session: number | undefined, pathname: string) =>
     ({ data: { rollcalls, session, meta }, location: { pathname } }) as unknown as Parameters<typeof routeMeta>[0];
-  it("回次指定なら「第N回国会の採決」、無指定なら「本会議採決」", () => {
-    expect(routeMeta(args(221, "/rollcalls/221"))).toContainEqual({ title: "第221回国会の採決 ・ 議員レコード" });
-    expect(routeMeta(args(undefined, "/rollcalls"))).toContainEqual({ title: "本会議採決 ・ 議員レコード" });
+  it("title に院と、回次指定ならその回次を入れる", () => {
+    expect(routeMeta(args(221, "/rollcalls/221"))).toContainEqual({ title: "第221回国会 参議院本会議の採決と議員ごとの賛否 ・ 議員レコード" });
+    expect(routeMeta(args(undefined, "/rollcalls"))).toContainEqual({ title: "参議院本会議の採決と議員ごとの賛否 ・ 議員レコード" });
   });
   it("canonical はそのページのパス", () => {
     expect(routeMeta(args(221, "/rollcalls/221"))).toContainEqual({ tagName: "link", rel: "canonical", href: "/rollcalls/221" });

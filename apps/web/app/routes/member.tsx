@@ -60,9 +60,9 @@ async function fetchSpeeches(id: string): Promise<SpeechEntry[]> {
 export function pageTitle(detail: MemberDetail, assembly: Assembly | null = null): string {
   const term = currentTerm(detail);
   // 議会の公表は「表決」なので、地方議員には「投票」と言わない
-  if (isLocalMember(detail)) return `${detail.name}（${[assemblyLabel(detail, assembly), term?.district].filter(Boolean).join("・")}）の表決記録`;
+  if (isLocalMember(detail)) return `${detail.name}（${[assemblyLabel(detail, assembly), term?.district].filter(Boolean).join("・")}）の賛否（表決記録）`;
   const where = [HOUSE_LABEL[detail.house], term?.district].filter(Boolean).join("・");
-  return `${detail.name}（${where}）の${detail.house === "shugiin" ? "記録" : "投票記録"}`;
+  return `${detail.name}（${where}）の${detail.house === "shugiin" ? "記録" : "賛否（投票記録）"}`;
 }
 
 export function meta({ data, location }: MetaArgs<typeof loader>) {
@@ -71,10 +71,10 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
   return seoMeta({
     title: pageTitle(detail, assembly),
     description: isLocalMember(detail)
-      ? `${affiliation(detail, assembly)}。本会議の表決を議会の公表（凡例付きの原文）から出典付きで並べます。`
+      ? `${detail.name}（${affiliation(detail, assembly)}）の本会議の議案ごとの賛否（表決）を、議会の公表（凡例付きの原文）から出典付きで並べます。`
       : detail.house === "shugiin"
-        ? `${affiliation(detail)}。提出法案・賛同法案・質問主意書・本会議と委員会の発言と、所属会派の態度（推定）を公式記録から出典付きで並べます。`
-        : `${affiliation(detail)}。本会議の採決・提出法案・質問主意書・本会議と委員会の発言を公式記録から出典付きで並べます。`,
+        ? `${detail.name}（${affiliation(detail)}）の提出法案・賛同法案・質問主意書・本会議と委員会の発言と、所属会派の態度（推定）を公式記録から出典付きで並べます。`
+        : `${detail.name}（${affiliation(detail)}）の本会議の採決ごとの賛否・提出法案・質問主意書・本会議と委員会の発言を公式記録から出典付きで並べます。`,
     pathname: location.pathname,
     type: "article",
   });
