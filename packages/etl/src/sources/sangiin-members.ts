@@ -36,7 +36,8 @@ export function parseMemberList(html: string, sourceUrl: string, session: number
   const out: Member[] = [];
   for (const tr of parse(html).querySelectorAll("tr")) {
     const a = tr.querySelector("td a[href]");
-    const profileId = a?.getAttribute("href")?.match(/profile\/(\d+)\.htm/)?.[1];
+    const href = a?.getAttribute("href") ?? "";
+    const profileId = href.match(/profile\/(\d+)\.htm/)?.[1];
     if (!a || !profileId) continue;
     const cells = tr.querySelectorAll("td").map((td) => normalize(td.text));
     if (cells.length < 5) continue;
@@ -49,6 +50,7 @@ export function parseMemberList(html: string, sourceUrl: string, session: number
       house: "sangiin",
       terms: [{ house: "sangiin", group: resolveGroup(cells[2]), district: cells[3], from: "", to: warekiToIso(cells[4]), sessionFrom: session }],
       sourceUrl,
+      profileUrl: new URL(href, sourceUrl).href,
     });
   }
   // 0 名は表が無いかリンク形式が変わったときにしか起きない。[] を返すと cli.ts がコミット済みの index.json を空で上書きする。

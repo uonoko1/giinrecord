@@ -372,6 +372,8 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
   - **名寄せの厳格化で意図的に減るとき（#230）**: 紐づけの規則を厳しくする変更は、正しく動くほど前回出力より行が減るので、この 3 つの検出（`lostVoteMatches` / `lostTimelineEntries` / `lostSessionEntries`）に必ず引っかかる。**検出を緩めるフラグは足さない**（同じ緩めが後日の事故の見落としになる）。既存の escape hatch をそのまま使う: `data/` を消してから全回次を取り直す（前回出力が無いので 3 つとも引っかからない）。手順は `docs/ops/etl.md`。減った件数は PR と `DATA_CONTRACT.md` に数字で残し、「意図した減少」であることを事実として書く。
 - どのレコードも `sourceUrl` を持ち、衆参・NDL のドメインを指す。
 - `RollCallSummary.result` / `TimelineEntry(vote).result` は必ず得票「賛成 N・反対 N」を含む。参院 議案情報の審議結果（原文: 可決・否決・同意・是認 など）と紐づいた採決は「可決（賛成 N・反対 N）」の形。可否を多数決から推論しない。
+- `RollCall.billUrl`（`rollcalls/{session}/{id}.json`）は、その採決にかかった件の参院 議案情報の議案ページ（`…/gian/{回次}/meisai/m….htm`。議案要旨・提出法律案・経過が載る）。ETL が議案情報を取得した回次で、議案ページが投票結果ページを指しているか件名が一致し、1 ページに決まる採決にだけ付く。取得しない回次は前回の値を引き継ぐので、日次で取得しなくなった古い回次には、その回次を指定して取り直すまで付かない。無い採決のページは `gian/{回次}/gian.htm`（一覧）へリンクする。
+- 参院の `Member.profileUrl` は名簿の氏名のリンク先（`…/giin/profile/{7桁}.htm`）。元職になるとそのページは公式サイトから消える（2026-12-30 に現職 2 名が 200、元職 2 名が 404）が、値は残す。Web は現職にだけリンクする。
 - 「投票なし」は欠席と棄権を区別しない。区別した表現を作らない。
 - `TimelineEntry(bill)` は参院 議案情報の議案詳細ページ（meisai）から作る。`sourceUrl` は必ずその議案ページ（`https://www.sangiin.go.jp/japanese/joho1/kousei/gian/{回次}/meisai/m….htm`）。`date` は議案ページの「提出日」（参法の参議院への提出＝受理の日）。`billId` は `{回次}-{種別}-{提出番号}`（例 `221-参法-16`）。`counts.bills` は timeline の bill 行の数。
 - 参法の「発議者」欄に載る氏名は筆頭者だけ（原文「打越さく良君 外9名」）で、「外N名」と賛成者の氏名は議案ページにも提出法律案 PDF にも公表されていない。載っている氏名だけを `role: "提出者"` にし、人数の事実は `submitterText` に原文のまま残す。誰が「外N名」かを推測しない。`role: "賛成者"` は型として残すが、現在の一次資料からは生成されない。参議院公報（Web 版）・参議院法制局・国会会議録（委員会の出席者欄に載るのは出席した発議者だけ）・衆院の経過ページにも全員の氏名は無いことを #63 で確認した（`docs/research/sangiin-cosponsors.md`）。

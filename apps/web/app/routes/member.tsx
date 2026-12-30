@@ -589,10 +589,10 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
   );
 }
 
-/** 国会と、個人のページの無い議会（高知・佐賀）は、本人の載っている一覧へ。一覧を「プロフィール」とは呼ばない。 */
+/** 衆院と参院の元職、個人のページの無い議会（高知・佐賀）は、本人の載っている一覧へ。一覧を「プロフィール」とは呼ばない。 */
 function OfficialLink({ detail }: { detail: MemberDetail }) {
-  const { profileUrl, sourceUrl } = detail;
-  if (profileUrl && profileUrl !== sourceUrl) return <ExternalLink href={profileUrl}>議員プロフィール（公式）</ExternalLink>;
+  const { profileUrl, sourceUrl, current } = detail;
+  if (profileUrl && profileUrl !== sourceUrl && current !== false) return <ExternalLink href={profileUrl}>議員プロフィール（公式）</ExternalLink>;
   return <ExternalLink href={sourceUrl}>議員一覧（公式）</ExternalLink>;
 }
 
