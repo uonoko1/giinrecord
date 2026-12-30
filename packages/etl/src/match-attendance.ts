@@ -2,7 +2,7 @@ import type { Member, MemberId } from "@seiji-kiroku/shared";
 import { indexByName, resolveMember } from "./match-votes.ts";
 import type { CommitteeMeeting } from "./sources/kokkai-attendance.ts";
 
-/** 名寄せできなかった出席者欄の氏名表記。`data/unmatched.json` の1行（運用者が確認する）。会議録の出席者欄に会派は無いので group は空。 */
+/** `data/unmatched.json` の1行。会議録の出席者欄に会派は無いので group は空。 */
 export interface UnmatchedAttendee {
   kind: "attendance";
   nameText: string;
@@ -10,12 +10,11 @@ export interface UnmatchedAttendee {
   meetingId: string;
 }
 
-/** 名簿に名寄せ済みの「委員会に発議者として出席」1 件（1 人 × 1 会議）。timeline の attendance 行の材料。 */
+/** 1 人 × 1 会議。 */
 export interface MatchedAttendance {
   memberId: MemberId;
-  /** 出席者欄の氏名の原文（空白と「君」を除いたもの）。 */
+  /** 出席者欄の氏名から空白と「君」を除いたもの。 */
   nameText: string;
-  /** 会議の回次（timeline の session）。 */
   session: number;
   meetingId: string;
   meeting: string;
@@ -26,10 +25,8 @@ export interface MatchedAttendance {
 }
 
 /**
- * 委員会に出席した発議者（parseAttendancePage の出力）を参院名簿に名寄せする純粋関数（Issue #109）。
- * 正規化・同姓同名の扱いは matchVotes と同じ resolveMember。会議の回次に効いている名簿で突合する。
- * 出席者欄に会派は無いので同姓同名は絞れず unmatched（`kind: "attendance"`、meetingId 付き）に載せる（推定しない）。
- * 出力は Bill.submitters には決して流さない（出席した発議者は発議者全員ではない）。
+ * 出席者欄に会派が無いので、同姓同名は絞れず unmatched に落とす（推定しない）。
+ * 出力を Bill.submitters に流さない。出席した発議者は発議者全員ではない。
  */
 export function matchAttendance(meetings: readonly CommitteeMeeting[], members: readonly Member[]): { entries: MatchedAttendance[]; unmatched: UnmatchedAttendee[] } {
   const index = indexByName(members.filter((m) => m.house === "sangiin"));
