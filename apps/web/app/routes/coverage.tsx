@@ -277,11 +277,12 @@ function ShugiinRosterSection({ data, billNames, linked }: { data: Dataset; bill
         <p className="card__body">
           衆議院の議案に載る提出者・賛成者の氏名は延べ <span className="num">{n(bills.names)}</span> 件あり、そのうち議員に紐づいているのは{" "}
           <span className="num">{n(bills.linked)}</span> 件です。残る <span className="num">{n(bills.unlinked)}</span>{" "}
-          件の氏名は、議案のページには原文のまま載りますが、議員ページには出ません。
+          件の氏名は、衆議院の議案情報には原文のまま載っていますが、このサイトの議員ページには出ません。
           {bills.rosterDuplicateNames === 0 && (
             <>
               {" "}
-              現在の名簿 <span className="num">{n(bills.rosterMembers)}</span> 人のなかに同じ氏名の人はいません。
+              現在の名簿 <span className="num">{n(bills.rosterMembers)}</span>{" "}
+              人どうしに同じ氏名の人はいませんが、本人がその回次に議員だったことを確かめられなければ、名簿の人と同じ氏名であっても紐づけていません。
             </>
           )}
         </p>

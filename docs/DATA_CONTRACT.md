@@ -85,7 +85,7 @@ interface LocalVote { raw: string; legend: string; mapped?: VoteValue }   // 地
 ### 地方議会の Web 表示が読む形（Issue #158。地方 ETL #157 はこの形で書く）
 
 地方議会の議員は国会と同じ `members/index.json`（`assemblyId` が `pref-…` / `city-…`）と `members/{id}.json` に載る。`/members/{id}` は `assemblyId` が `diet-` で始まらなければ地方議員として描画する（`house` は見ない）。
-地方議員の行は `LocalMember`（`packages/shared/src/index.ts`）: 国会の `MemberSummary` と違い **`house` を持たず**（`house` は国会の院の意味のままなので地方議員に付けない。トップの参院／衆院の人数にも数えない）、`counts` は `{ rollcalls }` だけ（議案・発言・質問主意書は取得していない）。名簿の `profileUrl` / `asOf`（掲載日）/ `sourceUrl` を持つ。detail（`LocalMemberDetail`）は `terms: [{ group, district, asOf }]`（名簿の掲載日時点の会派・選挙区。Web の議員ページは最後の行の `group` / `district` を出す）と `timeline`（`LocalVoteEntry` だけ、新しい順）。
+地方議員の行は `LocalMember`（`packages/shared/src/index.ts`）: 国会の `MemberSummary` と違い **`house` を持たず**（`house` は国会の院の意味のままなので地方議員に付けない。トップの参院／衆院の人数にも数えない）、`counts` は `{ rollcalls }` だけ（議案・発言・質問主意書は取得していない）。名簿の `profileUrl` / `asOf`（掲載日）/ `sourceUrl` を持つ。detail（`LocalMemberDetail`）は `terms: [{ group, district, asOf }]`（名簿の掲載日時点の会派・選挙区。Web の議員ページは先頭の行の `group` / `district` を出す）と `timeline`（`LocalVoteEntry` だけ、新しい順）。
 
 ```ts
 // members/{id}.json の timeline に足す行（事実）。国会の VoteEntry（value: VoteValue）とは kind で分ける。

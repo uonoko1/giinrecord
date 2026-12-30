@@ -18,6 +18,7 @@ import {
   parseCompareIds,
   readStoredCompareIds,
 } from "../lib/compare";
+import { isLocalMember } from "../lib/assemblies";
 import type { DatasetMeta, MemberDetail, StanceEntry } from "../lib/data-contract";
 import { dataset } from "../lib/dataset";
 import { formatDate, formatDateTime } from "../lib/format";
@@ -55,7 +56,8 @@ export default function CompareRoute() {
   return <ComparePage ids={ids} load={fetchMemberDetail} meta={dataset.meta ?? null} />;
 }
 
-type Loaded = { members: MemberDetail[]; missing: string[] };
+/** `local` は県議会の議員。並べる表（参院の記名投票・衆院の会派の態度）に載る記録を持たない。 */
+type Loaded = { members: MemberDetail[]; local: MemberDetail[]; missing: string[] };
 type State = { status: "loading" } | { status: "error"; message: string } | ({ status: "ready" } & Loaded);
 
 export function ComparePage({ ids, load, meta }: { ids: string[]; load: (id: string) => Promise<MemberDetail | null>; meta: DatasetMeta | null }) {
@@ -74,7 +76,7 @@ export function ComparePage({ ids, load, meta }: { ids: string[]; load: (id: str
           if (m === null) missing.push(id);
           else members.push(m);
         }
-        setState({ status: "ready", members, missing });
+        setState({ status: "ready", members: members.filter((m) => !isLocalMember(m)), local: members.filter(isLocalMember), missing });
       })
       .catch((err: unknown) => {
         if (!cancelled) setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
@@ -101,7 +103,7 @@ export function ComparePage({ ids, load, meta }: { ids: string[]; load: (id: str
         ) : state.status === "error" ? (
           <p className="compare-empty">記録を読み込めませんでした（{state.message}）。</p>
         ) : (
-          <Body members={state.members} missing={state.missing} />
+          <Body members={state.members} local={state.local} missing={state.missing} />
         )}
         <Footer meta={meta} members={state.status === "ready" ? state.members : []} />
       </main>
@@ -110,11 +112,24 @@ export function ComparePage({ ids, load, meta }: { ids: string[]; load: (id: str
   );
 }
 
-function Body({ members, missing }: Loaded) {
+function Body({ members, local, missing }: Loaded) {
   const [first] = members;
   return (
     <>
       {missing.length > 0 && <p className="compare-note">{missing.join("、")} の記録は見つかりません。</p>}
+      {local.length > 0 && (
+        <div className="compare-section">
+          <p className="compare-note">
+            {local.map((m, i) => (
+              <span key={m.id}>
+                {i > 0 && "、"}
+                <Link to={`/members/${m.id}`}>{m.name}</Link>
+              </span>
+            ))}{" "}
+            は県議会の議員です。この画面で並べられるのは国会議員の記録だけなので、表決はそれぞれの議員ページで見てください。
+          </p>
+        </div>
+      )}
       {first === undefined ? (
         <p className="compare-empty">
           並べる議員がいません。議員ページの「比較に追加」で最大{COMPARE_MAX}名まで選ぶか、

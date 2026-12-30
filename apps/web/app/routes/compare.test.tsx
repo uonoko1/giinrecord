@@ -10,11 +10,12 @@ import adachi from "../test-fixtures/compare/m_014002.json";
 import otsubaki from "../test-fixtures/compare/m_023003.json";
 import aisawa from "../test-fixtures/compare/h_41f223ac28.json";
 import aoki from "../test-fixtures/compare/h_dcf5bd65bf.json";
+import localMember from "../test-fixtures/assemblies/member-local.json";
 import meta from "../test-fixtures/meta";
 import { ComparePage, memberDataUrl, meta as routeMeta } from "./compare";
 
 const fixtures: Record<string, MemberDetail> = Object.fromEntries(
-  [adachi, otsubaki, aisawa, aoki].map((m) => [m.id, m as MemberDetail]),
+  [adachi, otsubaki, aisawa, aoki, localMember].map((m) => [m.id, m as MemberDetail]),
 );
 
 /** HTTP 境界だけを差し替える（/data/members/{id}.json の代わりにフィクスチャを返す）。 */
@@ -119,6 +120,17 @@ describe("ComparePage 異常系", () => {
   });
   // #353: 出典は**並べている議員が実際に使うものだけ**。以前は meta.sources 33件を丸ごと出しており、
   // 誰も選んでいないときですら33本のリンクが並んでいた（記録が1行も無いのに）。
+  it("県議会の議員は、並べられないと書いて議員ページへ送る。白紙にせず、国会の出典も出さない", async () => {
+    renderPage([localMember.id]);
+    expect(await screen.findByText(/この画面で並べられるのは国会議員の記録だけ/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: localMember.name })).toHaveAttribute("href", `/members/${localMember.id}`);
+    expect(screen.queryByText(/^出典/)).not.toBeInTheDocument();
+  });
+  it("県議会の議員が混ざっても、国会議員の表にその列を作らない", async () => {
+    renderPage(["m_014002", localMember.id, "m_023003"]);
+    const table = await screen.findByRole("table", { name: "採決（事実）" });
+    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["案件", "阿達 雅志参議院", "大椿 ゆうこ参議院", "出典"]);
+  });
   it("取得日時と、並べた議員が実際に使う出典だけを出す", async () => {
     renderPage(["m_014002", "m_023003"]);
     await screen.findByRole("table", { name: "採決（事実）" });
