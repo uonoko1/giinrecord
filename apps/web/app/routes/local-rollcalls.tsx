@@ -57,7 +57,7 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
   const hits = new Set(shown.filter((r) => matchesTitle(`${r.title} ${r.kind ?? ""} ${r.number ?? ""}`, query)));
   return (
     <>
-      <main className="page assembly">
+      <main className="page assembly local-rollcalls">
         <header className="cover">
           <CoverBrand to="/" />
           <h1 className="cover__title">{name}の本会議表決</h1>
@@ -104,8 +104,8 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
                         <Link to={`/assemblies/${r.assemblyId}/rollcalls/${r.id}`}>{r.title}</Link>
                         <span className="assemblies-status-note">{[r.kind, r.number].filter(Boolean).join(" ・ ")}</span>
                       </td>
-                      <td role="cell">{r.sessionLabel}</td>
-                      <td role="cell">
+                      <td role="cell" className="local-rollcalls__session">{r.sessionLabel}</td>
+                      <td role="cell" className="local-rollcalls__result">
                         <ResultCell rollCall={r} />
                       </td>
                       <td role="cell">

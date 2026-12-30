@@ -13,6 +13,7 @@ import type { MemberSummary } from "../lib/dataset";
 import { dataset } from "../test-fixtures/dataset";
 import Assemblies from "./assemblies";
 import { AssemblyPage } from "./assembly";
+import { CoveragePage } from "./coverage";
 import { LocalRollCallsPage } from "./local-rollcalls";
 
 /** jsdom は `@media` も幅も解かないので、本番の markup と CSS を Chromium に当てて測る。 */
@@ -43,6 +44,8 @@ const LONG_DISTRICT = "奈半利町・田野町・安田町・北川村・馬路
 const inRouter = (page: React.ReactNode) => renderToStaticMarkup(<MemoryRouter>{page}</MemoryRouter>);
 const rollCalls = inRouter(<LocalRollCallsPage assembly={assembly} rollCalls={TITLES.map((t, i) => rollCall(i + 1, t))} />);
 const disclosure = inRouter(<Assemblies data={dataset} />);
+const coverage = inRouter(<CoveragePage data={dataset} />);
+const DIET = 'table[aria-label="国会の収録範囲"]';
 const members = inRouter(
   <AssemblyPage id="pref-31" allMembers={(localMembers as MemberSummary[]).map((m) => ({ ...m, assemblyId: assembly.id, district: LONG_DISTRICT }))} data={{ ...dataset, assemblies: [assembly] }} sessions={new Map()} />,
 );
@@ -64,6 +67,16 @@ async function open<T>(markup: string, width: number, run: (page: Page) => Promi
     await page.close();
   }
 }
+
+/** 文字が何行に折れているか（行の箱どうしは重ならない） */
+const textLines = (page: Page, selector: string) =>
+  page.locator(selector).evaluateAll((cells) =>
+    cells.map((cell) => {
+      const text = document.createRange();
+      text.selectNodeContents(cell);
+      return new Set([...text.getClientRects()].map((r) => Math.round(r.top))).size;
+    }),
+  );
 
 /** セルの幅が文字の何字ぶんか */
 const cellEms = (page: Page, selector: string) =>
@@ -92,6 +105,18 @@ describe("スマホ幅では、列の多い表の 1 行を 1 かたまりに積�
       expect(scroll).toEqual([0, 0]);
     });
 
+    it(`${width}px: 国会の収録範囲は、記録の種類が幅いっぱい、回次と件数が 1 行に出る`, async () => {
+      const { kind, lines, scroll } = await open(coverage, width, async (page) => ({
+        kind: await cellEms(page, `${DIET} td.table-stack__title`),
+        lines: await page.locator(`${DIET} tbody :is(th, td.num)`).evaluateAll((cells) => cells.map((c) => Math.round(c.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(c).lineHeight)))),
+        scroll: await page.locator(DIET).evaluate((t) => t.parentElement!.scrollWidth - t.parentElement!.clientWidth),
+      }));
+      expect(kind).toHaveLength(4);
+      expect(Math.min(...kind)).toBeGreaterThan(20);
+      expect(Math.max(...lines)).toBeLessThanOrEqual(2); // 回次の下に「うち…のある回次」の注記が付く
+      expect(scroll).toBe(0);
+    });
+
     it(`${width}px: 会派と選挙区が長くても、議員の氏名は 1 行に出る`, async () => {
       const lines = await open(members, width, (page) =>
         page.locator(".assembly-member__name").evaluateAll((names) => names.map((n) => Math.round(n.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(n).fontSize)))),
@@ -117,14 +142,40 @@ describe("スマホ幅では、列の多い表の 1 行を 1 かたまりに積�
 
   /** Chromium は display を変えても表の役割を残すので、上の検査では role の書き忘れに気づけない */
   it("display を変える表の部品は、すべて role を自分で持つ", async () => {
-    for (const markup of [rollCalls, disclosure]) {
+    for (const markup of [rollCalls, disclosure, coverage]) {
       const missing = await open(markup, 375, (page) => page.locator(".table-stack, .table-stack :is(thead, tbody, tr, th, td)").evaluateAll((parts) => parts.filter((e) => !e.hasAttribute("role")).map((e) => e.tagName)));
       expect(missing).toEqual([]);
     }
+  });
+
+  it("積んでも、院の名前・議員数・出典は記録の種類より先に出る", async () => {
+    const [house, kind, , , count, source] = await open(coverage, 375, (page) => page.locator(`${DIET} tbody tr`).first().evaluate((tr) => [...tr.children].map((c) => c.getBoundingClientRect().top)));
+    expect(Math.max(house!, count!, source!)).toBeLessThan(kind!);
   });
 
   it("PC 幅では今までどおりの表", async () => {
     const display = await open(rollCalls, 1280, (page) => page.locator("tbody tr").first().evaluate((tr) => [getComputedStyle(tr).display, getComputedStyle(tr.children[0]!).display]));
     expect(display).toEqual(["table-row", "table-cell"]);
   });
+});
+
+describe("表決の一覧は、画面が広いときは表も広げて行を低くする", () => {
+  for (const { width, titleEms } of [
+    { width: 768, titleEms: 22 },
+    { width: 1280, titleEms: 34 },
+    { width: 1440, titleEms: 34 },
+  ]) {
+    it(`${width}px: 会期は「（」の前でだけ折れ、結果は 1 行に出る`, async () => {
+      const { session, result, title, over } = await open(rollCalls, width, async (page) => ({
+        session: await textLines(page, "tbody td:nth-child(3)"),
+        result: await textLines(page, "tbody td:nth-child(4)"),
+        title: await cellEms(page, "tbody td:nth-child(2)"),
+        over: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      }));
+      expect(Math.max(...session)).toBeLessThanOrEqual(2);
+      expect(result).toEqual([1, 1]);
+      expect(Math.min(...title)).toBeGreaterThan(titleEms);
+      expect(over).toBe(0);
+    });
+  }
 });
