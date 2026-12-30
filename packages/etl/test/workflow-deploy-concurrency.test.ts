@@ -68,14 +68,17 @@ test("deploy-site.yml を呼ぶワークフローは、すべてこの group で
 });
 
 test("rsync は無応答のまま固まらない（#308 の診断）", () => {
-  const line = deploySite.split("\n").map(stripComment).find((l) => /^\s*rsync\s/.test(l)) ?? "";
-  const timeout = line.match(/--timeout=(\d+)/)?.[1];
-  assert.ok(timeout, "rsync に --timeout が無い");
-  const n = Number(timeout);
-  // 実測は 7.7〜9.8 秒（成功 run 5本、rsync ステップの前後のログ行から）。
-  // 短すぎれば正常な転送を落とし、長すぎれば固まったまま待ち続ける。
-  assert.ok(n >= 60 && n <= 600, `--timeout=${n} が想定の範囲外（60〜600 秒）`);
-  assert.match(line, /--stats/, "rsync に --stats が無い（成功時の転送量が残らない）");
+  const lines = deploySite.split("\n").map(stripComment).filter((l) => /^\s*rsync\s/.test(l));
+  assert.equal(lines.length, 2);
+  for (const line of lines) {
+    const timeout = line.match(/--timeout=(\d+)/)?.[1];
+    assert.ok(timeout, "rsync に --timeout が無い");
+    const n = Number(timeout);
+    // 実測は 7.7〜9.8 秒（成功 run 5本、rsync ステップの前後のログ行から）。
+    // 短すぎれば正常な転送を落とし、長すぎれば固まったまま待ち続ける。
+    assert.ok(n >= 60 && n <= 600, `--timeout=${n} が想定の範囲外（60〜600 秒）`);
+    assert.match(line, /--stats/, "rsync に --stats が無い（成功時の転送量が残らない）");
+  }
 });
 
 test("失敗を隠すリトライを足していない（#308）", () => {
