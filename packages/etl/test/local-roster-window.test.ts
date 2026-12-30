@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import {
-  buildLocalAssembly, LOCAL_TERM_DAYS, MIYAGI_ASSEMBLY, rosterWindowOf, validateLocalAssemblies, writeLocalAssembly,
+  buildLocalAssembly, LOCAL_TERM_DAYS, MIYAGI_ASSEMBLY, oldestRosterOn, rosterWindowOf, validateLocalAssemblies, writeLocalAssembly,
 } from "../src/local-assemblies.ts";
-import { DATA, MEASURED, measuredRollCalls, publishedMeta, publishedRollCalls } from "./published-data.ts";
+import { DATA, MEASURED, measuredRollCalls, publishedMembers, publishedMeta, publishedRollCalls } from "./published-data.ts";
 import type { LocalPref } from "./published-data.ts";
 
 /**
@@ -84,9 +84,13 @@ const localPrefs = async (): Promise<string[]> =>
 /** 測ったときの窓（名簿の日付も採決も測った範囲） */
 const windowOfPref = (p: string): ReturnType<typeof rosterWindowOf> =>
   rosterWindowOf(MEASURED[p as LocalPref].rosterAsOf, measuredRollCalls(p as LocalPref));
-/** いま公表している名簿と採決の窓 */
-const publishedWindowOf = (p: string): ReturnType<typeof rosterWindowOf> =>
-  rosterWindowOf(publishedMeta(p as LocalPref).rosterAsOf, publishedRollCalls(p as LocalPref));
+/** いま公表している名簿（元職を含む）と採決が、1 任期まであと何日か */
+const publishedSlackOf = (p: LocalPref): number => {
+  const { rosterAsOf } = publishedMeta(p);
+  const rcs = publishedRollCalls(p);
+  const { daysBefore } = rosterWindowOf(oldestRosterOn(rosterAsOf, publishedMembers(p)), rcs);
+  return LOCAL_TERM_DAYS - Math.max(rosterWindowOf(rosterAsOf, rcs).daysAfter, daysBefore);
+};
 
 /* ==================== 1. 本番 data/ の実測値を固定する ==================== */
 
@@ -180,8 +184,7 @@ test("#928 本番 data/: 16 議会とも rosterAsOf から 1 任期（1,461 日�
   for (const [p, s] of Object.entries(slack)) assert.ok(s > 0, `${p}: 1 任期を ${-s} 日超えている`);
   // **いま公表している全会期でも内側**
   for (const p of prefs) {
-    const w = publishedWindowOf(p);
-    const s = LOCAL_TERM_DAYS - Math.max(w.daysAfter, w.daysBefore);
+    const s = publishedSlackOf(p as LocalPref);
     assert.ok(s > 0, `${p}: いまの名簿と採決が 1 任期を ${-s} 日超えている`);
   }
   // **#901 で滋賀を 2 → 19 会期にしたので、いちばん余裕が無いのは秋田（296）から滋賀（228）に変わった。**
@@ -247,13 +250,13 @@ const rollCall = (id: string, date: string, memberId: string, nameText: string):
   votes: [{ memberId, nameText, group: "会派", value: { raw: "○", legend: "賛成", mapped: "賛成" } }],
 });
 
-/** `rosterAsOf` と採決日を指定して 1 議会ぶんを書き出し、`validateLocalAssemblies` に掛ける。 */
-const writeAndValidate = async (rosterAsOf: string, dates: readonly string[]): Promise<string[]> => {
+/** `rosterAsOf` と採決日を指定して 1 議会ぶんを書き出し、`validateLocalAssemblies` に掛ける。`former` を足すと元職も居る。 */
+const writeAndValidate = async (rosterAsOf: string, dates: readonly string[], former: LocalMember[] = []): Promise<string[]> => {
   const dir = await mkdtemp(join(tmpdir(), "gikailog-928-"));
   const built = buildLocalAssembly({
     assembly: MIYAGI_ASSEMBLY, fetchedAt: `${rosterAsOf}T00:00:00.000Z`, rosterAsOf, sources: [],
     sessions: [{ sessionId: "398", sessionLabel: "令和7年11月定例会（第398回）", sourceUrl: "https://www.pref.miyagi.jp/site/kengikai/hyoketu071217.html", pdfUrl: PDF, rollcalls: dates.length, unknownCells: 0 }],
-    members: [member("p_04_a", "山田太郎", rosterAsOf)],
+    members: [member("p_04_a", "山田太郎", rosterAsOf), ...former],
     rollCalls: dates.map((d, i) => rollCall(`pref-04-${i}`, d, "p_04_a", "山田太郎")),
   });
   await writeLocalAssembly(dir, built);
@@ -272,7 +275,7 @@ test("#928 会期を広げて前の任期に入ると落ちる（rosterAsOf 2023
   // **1 日超えたら落ちる**
   const over = await writeAndValidate("2023-04-30", ["2019-04-29"]);
   assert.equal(over.length, 1, `違反はちょうど 1 件（got ${JSON.stringify(over)}）`);
-  assert.match(over[0], /最古の採決 2019-04-29 が rosterAsOf 2023-04-30 の 1462 日前/);
+  assert.match(over[0], /最古の採決 2019-04-29 が、手元のいちばん古い名簿 2023-04-30 の 1462 日前/);
   assert.match(over[0], /1 任期（1461 日）を超えている/);
   assert.match(over[0], /#928/);
 });
@@ -288,6 +291,16 @@ test("#928 名簿が古いまま採決だけ新しくなると落ちる（鳥取
   const over = await writeAndValidate("2023-04-30", ["2027-05-01"]);
   assert.equal(over.length, 1, `違反はちょうど 1 件（got ${JSON.stringify(over)}）`);
   assert.match(over[0], /最新の採決 2027-05-01 が rosterAsOf 2023-04-30 の 1462 日後/);
+});
+
+/** 改選で名簿の日付が次の任期へ進んでも、前の任期の採決は、そのとき名簿に居た人（元職）を含めて読んである。 */
+test("改選のあと、前の任期の最初の採決が rosterAsOf から 1 任期より離れても、前の名簿の人が元職で残っていれば通す", async () => {
+  const former: LocalMember = { ...member("p_04_b", "泉花子", "2026-11-01"), current: false, lastListedOn: "2027-04-05", unlistedOn: "2027-06-05" };
+  assert.deepEqual(await writeAndValidate("2027-06-10", ["2023-05-11", "2027-06-25"], [former]), []);
+  assert.equal((await writeAndValidate("2027-06-10", ["2023-05-11", "2027-06-25"])).length, 1, "元職が居なければ、前の名簿で読んだ証拠が無い");
+  // さらに前の任期へ広げたら、これまでどおり鳴る
+  assert.deepEqual(await writeAndValidate("2027-06-10", ["2023-04-05"], [former]), [], "1,461 日ちょうど");
+  assert.match((await writeAndValidate("2027-06-10", ["2023-04-04"], [former])).join("\n"), /最古の採決 2023-04-04 が、手元のいちばん古い名簿 2027-04-05 の 1462 日前/);
 });
 
 /**
