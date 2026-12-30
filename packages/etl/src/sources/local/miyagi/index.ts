@@ -3,21 +3,17 @@ import { PoliteFetcher } from "../polite-fetch.ts";
 import { SessionTally } from "../session-tally.ts";
 import { MIYAGI_HOST, MIYAGI_ROSTER_INDEX_URL } from "./site.ts";
 import { parseRoster, ROSTER_URLS, type Roster } from "./roster.ts";
-import { parseSessionIndex, parseSessionPage, sessionIndexUrl, type SessionLink } from "./sessions.ts";
+import { parseSessionIndex, parseSessionPage, sessionIndexUrl } from "./sessions.ts";
 import { parseVotePdf } from "./votes-pdf.ts";
 import { toLocalRollCalls } from "./rollcalls.ts";
 
-/**
- * 宮城県議会 ETL の取得部（Issue #157）。名簿 3 ページ → 会期 index → 直近 N 会期の会期ページ → 表決 PDF。
- * 取得先は県の公式ホストだけ。PDF はキャッシュ、HTML は毎回取得。
- */
 export interface MiyagiRun {
   roster: Roster;
   rollCalls: LocalRollCall[];
   unmatched: LocalUnmatchedName[];
   sessions: LocalAssemblyMeta["sessions"];
   sources: LocalAssemblyMeta["sources"];
-  /** 会期ごとの PDF 解析の要約（ログ用） */
+  /** ログ用 */
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; pdfUrl: string }[];
 }
 
@@ -34,7 +30,7 @@ export async function runMiyagi(opts: { sessions: number; fetchedAt: string; log
   const indexTally = new SessionTally();
   const index = parseSessionIndex(await f.text(sessionIndexUrl), sessionIndexUrl, indexTally);
   log(`session index: ${indexTally.line()}`);
-  const targets: SessionLink[] = index.slice(0, opts.sessions);
+  const targets = index.slice(0, opts.sessions);
   log(`sessions: ${targets.map((s) => `${s.sessionId}（${s.sessionLabel}）`).join(" / ")}`);
 
   const rollCalls: LocalRollCall[] = [];

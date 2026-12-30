@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# テスト中の curl・wget・gh（どれもこのファイル）。この機械の中だけを見る呼び出しは本物に渡し、残りは記録して落とす（../offline.ts）
+set -u
+tool=${0##*/}
+here='^https?://(localhost|127\.[0-9.]+|\[::1\])([:/]|$)'
+local_only=0
+for arg in "$@"; do
+  case $arg in
+    --help | --version) local_only=1 ;;
+    http://* | https://*) if [[ $arg =~ $here ]]; then local_only=1; else local_only=0; break; fi ;;
+  esac
+done
+if [ "$local_only" = 1 ]; then
+  PATH=${PATH//"${0%/*}:"/} exec "$tool" "$@"
+fi
+echo "$tool $*" >>"${OFFLINE_LOG:?}"
+echo "テストから外へ出ようとした: $tool $*" >&2
+exit 7
