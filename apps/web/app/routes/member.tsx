@@ -418,8 +418,9 @@ function TabGroupBar({ group, current, counts, onSelect }: { group: TabGroup; cu
 
 /* ---------- cover ---------- */
 
+/** `terms` は新しい順（docs/DATA_CONTRACT.md）。参院の `to` は任期満了の予定日で、在職中でも入っている。 */
 function currentTerm(detail: MemberDetail) {
-  return detail.terms.find((t) => !t.to) ?? detail.terms[detail.terms.length - 1];
+  return detail.terms[0];
 }
 
 function affiliation(detail: MemberDetail, assembly: Assembly | null = null): string {
