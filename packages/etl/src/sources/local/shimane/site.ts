@@ -1,16 +1,13 @@
 import type { Assembly } from "@seiji-kiroku/shared";
 
 /**
- * 島根県議会（Issue #221、Phase 1 第7号）。取得先は県の公式ホストだけ（許可リスト）。
- * すべての出力レコードの sourceUrl はこのホストに限る（validateLocalAssemblies）。
- * robots.txt（2026-08-24 時点）は 404（＝クロールの制限は置かれていない。polite-fetch.ts は 404 を「制限なし」として扱う）。
- * 利用条件は /cl.html「著作権・リンク等について」: 著作権は県または提供者にあり「私的使用のための複製」「引用」など
- * 著作権法上認められた場合を除いて無断転用・引用はできない、リンクは原則自由、という一般的な記載のみ。
- * 機械的な取得（クローリング・スクレイピング）を禁じる文言は無い。取得のたびに robots.txt を読んで従う（polite-fetch.ts）。
+ * 島根県議会。取得先はこのホストだけで、出力の sourceUrl もここに限る（validateLocalAssemblies）。
+ * robots.txt は 404（2026-08-24 時点）で、polite-fetch.ts はそれを「制限なし」と読む。
+ * 利用条件（/cl.html「著作権・リンク等について」）は著作権法上の例外を除く無断転用の禁止とリンク自由だけで、
+ * 機械的な取得を禁じる文言は無い。
  */
 export const SHIMANE_HOST = "www.pref.shimane.lg.jp";
 export const SHIMANE_ORIGIN = `https://${SHIMANE_HOST}`;
-/** 議員名簿（選挙区別）の入口（Assembly.sourceUrl）。 */
 export const SHIMANE_ROSTER_URL = `${SHIMANE_ORIGIN}/gikai/gaido/meibo/tiku.html`;
 
 export const SHIMANE_ASSEMBLY: Assembly = {
@@ -21,7 +18,7 @@ export const SHIMANE_ASSEMBLY: Assembly = {
   sourceUrl: SHIMANE_ROSTER_URL,
 };
 
-/** 相対 URL を県の公式ホストの絶対 URL にする。別ホストなら例外（取得先の許可リスト）。フラグメントは落とす。 */
+/** 別ホストへは取りに行かない（許可リスト）。 */
 export function resolveShimaneUrl(href: string, base: string): string {
   const url = new URL(href.trim(), base);
   if (url.protocol !== "https:" || url.host !== SHIMANE_HOST) throw new Error(`URL not on ${SHIMANE_HOST}: ${url.href}`);
@@ -29,22 +26,22 @@ export function resolveShimaneUrl(href: string, base: string): string {
   return url.href;
 }
 
-/** HTML の実体参照と空白を寄せる（&nbsp; → 半角空白、全角空白も含め連続空白は半角 1 つ、前後は削る）。 */
+/** `\s` は全角空白（U+3000）と &nbsp; の実体（U+00A0）も含む。 */
 export function cleanText(s: string): string {
-  return s
-    .replace(/&nbsp;| /g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/[\s　]+/g, " ")
-    .trim();
+  return s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 }
 
-/** 和暦（令和N年・平成N年。全角数字も）→ 西暦。元年は 1。 */
+const ERA_BASE = new Map([
+  ["令和", 2018],
+  ["平成", 1988],
+]);
+
 export function warekiYear(era: string, n: string): number {
   const num = n === "元" ? 1 : Number(n.normalize("NFKC"));
   if (!Number.isInteger(num) || num < 1) throw new Error(`bad wareki year ${era}${n}`);
-  if (era === "令和") return 2018 + num;
-  if (era === "平成") return 1988 + num;
-  throw new Error(`unknown era ${era}`);
+  const base = ERA_BASE.get(era);
+  if (base === undefined) throw new Error(`unknown era ${era}`);
+  return base + num;
 }
 
 export const isoDate = (y: number, m: number, d: number): string => {
