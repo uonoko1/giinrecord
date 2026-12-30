@@ -6,6 +6,7 @@ import type { LocalMember } from "@seiji-kiroku/shared";
 import { mapLegend, parseDateText, resolveDate, sessionOf, toLocalRollCalls } from "../src/sources/local/akita/rollcalls.ts";
 import { parseVotePdf, UNKNOWN_CELL, UNKNOWN_LEGEND } from "../src/sources/local/akita/votes-pdf.ts";
 import { parseRoster } from "../src/sources/local/akita/roster.ts";
+import "./pdf-once.ts";
 
 const pdf = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/akita/${name}.pdf`, import.meta.url)));
 const html = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/akita/${name}.html`, import.meta.url)), "utf-8");

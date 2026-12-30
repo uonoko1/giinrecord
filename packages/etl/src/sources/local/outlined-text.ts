@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { getDocument, OPS } from "../pdfjs.ts";
 import { textLines } from "./cell-text.ts";
 import { multiplyMatrix, type HLine, type Item, type Matrix, type PageGeometry, type VLine } from "./pdf-table.ts";
 

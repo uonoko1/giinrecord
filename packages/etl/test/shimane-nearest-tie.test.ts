@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { nearestAnchor, parseVotePdf, UNKNOWN_CELL } from "../src/sources/local/shimane/votes-pdf.ts";
+import "./pdf-once.ts";
 
 /**
  * # 島根だけ「票の行き先」を y の比較そのものが決めている（Issue #1023）

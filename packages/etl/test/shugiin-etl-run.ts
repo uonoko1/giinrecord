@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { copyFile, mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -83,25 +83,46 @@ export async function load(url, ctx, next) {
 
 export interface EtlResult { members: Record<string, MemberDetail & { speeches: MemberSpeeches["speeches"] }>; index: MemberSummary[]; byAssembly: MemberAssemblyCount[]; rollCalls: RollCallSummary[]; misfiled: { id: string; heldInSession?: number }[]; data: string; log: string }
 
-/** 空の `data/` から順に走らせる。どれかの実行が止まれば、その出力を持つ例外になる。 */
-export async function runEtl(runs: readonly EtlRun[]): Promise<EtlResult> {
-  const work = await mkdtemp(join(tmpdir(), "giinrecord-etl-run-"));
-  const data = join(work, "data");
+interface Published { data: string; log: string }
+const published = new Map<string, Promise<Published>>();
+
+/** `runs` を順に走らせたあとの `data/`。同じ並びは 1 度しか走らせないので、返した `data/` には書き込まない。 */
+function publishedAfter(runs: readonly EtlRun[]): Promise<Published> {
+  const key = JSON.stringify(runs);
+  const done = published.get(key) ?? (runs.length === 0 ? emptyData() : runOnce(runs.slice(0, -1), runs[runs.length - 1]));
+  published.set(key, done);
+  return done;
+}
+
+async function emptyData(): Promise<Published> {
+  const data = await mkdtemp(join(tmpdir(), "giinrecord-etl-empty-"));
   for (const rel of ["rollcalls/index.json", "members/index.json", "assemblies/index.json", "unmatched.json"]) {
     await mkdir(join(data, rel, ".."), { recursive: true });
     await writeFile(join(data, rel), stableJson([]));
   }
   await mkdir(join(data, "cabinets"));
   await copyFile(join(repo, "data/cabinets/history.json"), join(data, "cabinets/history.json"));
+  return { data, log: "" };
+}
+
+async function runOnce(before: readonly EtlRun[], last: EtlRun): Promise<Published> {
+  const previous = await publishedAfter(before);
+  const work = await mkdtemp(join(tmpdir(), "giinrecord-etl-run-"));
+  const data = join(work, "data");
+  await cp(previous.data, data, { recursive: true });
   const hook = await writeHook(work);
   const fixture = join(work, "run.json");
-  let log = "";
-  for (const r of runs) {
-    await writeFile(fixture, JSON.stringify(r));
-    const { stdout, stderr } = await run(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/cli.ts"), ...r.sessions.map(String)],
-      { cwd: join(repo, "packages/etl"), env: { ...process.env, ETL_RUN_FIXTURE: fixture }, timeout: 180_000, maxBuffer: 32 * 1024 * 1024 });
-    log = stdout + stderr;
-  }
+  await writeFile(fixture, JSON.stringify(last));
+  const { stdout, stderr } = await run(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/cli.ts"), ...last.sessions.map(String)],
+    { cwd: join(repo, "packages/etl"), env: { ...process.env, ETL_RUN_FIXTURE: fixture }, timeout: 180_000, maxBuffer: 32 * 1024 * 1024 });
+  return { data, log: stdout + stderr };
+}
+
+/** 空の `data/` から順に走らせる。どれかの実行が止まれば、その出力を持つ例外になる。返す `data` は呼び出しごとの写し。 */
+export async function runEtl(runs: readonly EtlRun[]): Promise<EtlResult> {
+  const { data: shared, log } = await publishedAfter(runs);
+  const data = await mkdtemp(join(tmpdir(), "giinrecord-etl-data-"));
+  await cp(shared, data, { recursive: true });
   const read = async <T>(rel: string): Promise<T> => JSON.parse(await readFile(join(data, "members", rel), "utf8")) as T;
   const index = await read<MemberSummary[]>("index.json");
   const members: EtlResult["members"] = {};

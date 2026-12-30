@@ -5,6 +5,7 @@ import { parseVotePdf } from "../src/sources/local/miyagi/votes-pdf.ts";
 import { toIsoDate } from "../src/sources/local/miyagi/rollcalls.ts";
 import { defaultSessionsFor } from "../src/local-assemblies.ts";
 import type { LocalMember } from "@seiji-kiroku/shared";
+import "./pdf-once.ts";
 
 /**
  * # 宮城の `--sessions` を広げる前に直した 2 つの欠陥（Issue #901）

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import type {
@@ -718,7 +719,7 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
     if (!host) { v.push(`assemblies/index.json ${a.id}: sourceUrl invalid`); continue; }
     const read = async <T,>(rel: string): Promise<T | undefined> => {
       let text: string;
-      try { text = await readFile(join(dir, rel), "utf-8"); } catch { v.push(`${rel}: missing`); return undefined; }
+      try { text = readFileSync(join(dir, rel), "utf-8"); } catch { v.push(`${rel}: missing`); return undefined; }
       let value: T;
       try { value = JSON.parse(text) as T; } catch { v.push(`${rel}: not JSON`); return undefined; }
       if (text !== stableJson(value)) v.push(`${rel}: not in stableJson form (sorted keys, indent 1, trailing newline)`);
@@ -799,6 +800,7 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
     let unknownCells = 0;
     // **記号の数と公表値の突き合わせを meta と照合するために、読んだ採決を集める**（#826）
     const rollCallsOnDisk: LocalRollCall[] = [];
+    const readFiles = new Set<string>();
     for (let i = 0; i < summaries.length; i++) {
       const s = summaries[i];
       const label = `assemblies/${a.id}/rollcalls/index.json[${i}]`;
@@ -810,6 +812,7 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if (s.date > ps.last) ps.last = s.date;
       perSession.set(s.sessionId, ps);
       const rel = `assemblies/${a.id}/rollcalls/${s.sessionId}/${s.id}.json`;
+      readFiles.add(rel);
       const rc = await read<LocalRollCall>(rel);
       // **原本が無ければ黙って飛ばさない**（#851。飛ばすと下の突き合わせの母数から消える）
       if (!rc) { v.push(`${label}: ${rel} が無い（index にある採決の原本が読めない）`); continue; }
@@ -836,8 +839,9 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       const onDisk = [...rollCallsOnDisk];
       const seen = new Set(onDisk.map((rc) => rc.id));
       for (const f of await walkJson(join(base, "rollcalls"))) {
-        if (f.endsWith(`${sep}index.json`)) continue;
-        const rc = await read<LocalRollCall>(relative(dir, f).split(sep).join("/"));
+        const rel = relative(dir, f).split(sep).join("/");
+        if (rel.endsWith("/index.json") || readFiles.has(rel)) continue;
+        const rc = await read<LocalRollCall>(rel);
         if (rc && !seen.has(rc.id)) { seen.add(rc.id); onDisk.push(rc); }
       }
       const expected = rollCallIndexOf(onDisk);

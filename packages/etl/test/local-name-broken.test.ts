@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { mkdtemp, mkdir, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,7 +58,7 @@ test("#680 unmatchedReason: 名前になれない字があれば brokenGlyph、�
 test("#680 否定的対照: 本番 data/ で当たるのは unmatched.json に落ちた氏名だけ（偽陽性 0 件）", async () => {
   const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
-  const members = JSON.parse(await readFile(join(DATA, "members/index.json"), "utf-8")) as { name: string }[];
+  const members = JSON.parse(readFileSync(join(DATA, "members/index.json"), "utf-8")) as { name: string }[];
   assert.ok(members.length > 900, `名簿が読めていなければこの対照は無意味（${members.length} 行）`);
   const memberHits = members.filter((m) => nonNameCharacters(m.name).length > 0);
   assert.deepEqual(memberHits.map((m) => m.name), [], "members/index.json の氏名に当たった");
@@ -68,7 +69,7 @@ test("#680 否定的対照: 本番 data/ で当たるのは unmatched.json に�
     for (const e of await readdir(dir, { withFileTypes: true })) {
       if (e.isDirectory()) { await walk(join(dir, e.name)); continue; }
       if (!e.name.endsWith(".json") || e.name === "index.json") continue;
-      const rc = JSON.parse(await readFile(join(dir, e.name), "utf-8")) as { votes?: { nameText: string }[] };
+      const rc = JSON.parse(readFileSync(join(dir, e.name), "utf-8")) as { votes?: { nameText: string }[] };
       for (const v of rc.votes ?? []) {
         votes++;
         if (nonNameCharacters(v.nameText).length > 0) voteHits.add(v.nameText);
@@ -86,7 +87,7 @@ test("#680 否定的対照: 本番 data/ で当たるのは unmatched.json に�
   for (const e of await readdir(join(DATA, "assemblies"), { withFileTypes: true })) {
     if (!e.isDirectory()) continue;
     try {
-      const list = JSON.parse(await readFile(join(DATA, "assemblies", e.name, "unmatched.json"), "utf-8")) as { nameText: string }[];
+      const list = JSON.parse(readFileSync(join(DATA, "assemblies", e.name, "unmatched.json"), "utf-8")) as { nameText: string }[];
       for (const u of list) unmatchedNames.add(u.nameText);
     } catch { /* unmatched.json の無い議会 */ }
   }
