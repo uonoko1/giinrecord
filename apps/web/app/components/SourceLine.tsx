@@ -1,3 +1,5 @@
+import { formatDateTime } from "../lib/format";
+
 /** 出典と取得日時。すべての記録はこの行を持つ。 */
 export function SourceLine({ sourceUrl, sourceName, fetchedAt }: { sourceUrl: string; sourceName?: string; fetchedAt: string }) {
   return (
@@ -6,7 +8,7 @@ export function SourceLine({ sourceUrl, sourceName, fetchedAt }: { sourceUrl: st
         出典{sourceName ? `：${sourceName}` : ""}
       </a>
       <span>
-        取得 <time dateTime={fetchedAt}>{fetchedAt}</time>
+        取得 <time dateTime={fetchedAt}>{formatDateTime(fetchedAt)}</time>
       </span>
     </footer>
   );

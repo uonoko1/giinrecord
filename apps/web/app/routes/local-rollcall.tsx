@@ -5,7 +5,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { findAssembly } from "../lib/assemblies";
 import type { Assembly, LocalAssemblyMeta, LocalRollCall } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCall } from "../lib/data-files";
-import { formatDate, formatDateTime } from "../lib/format";
+import { formatDate } from "../lib/format";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 
@@ -104,7 +104,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           ))
         )}
 
-        <SourceLine sourceUrl={rollCall.sourceUrl} sourceName={`${name} 表決結果（${rollCall.page} ページ目）`} fetchedAt={meta?.fetchedAt ? formatDateTime(meta.fetchedAt) : "未取得"} />
+        <SourceLine sourceUrl={rollCall.sourceUrl} sourceName={`${name} 表決結果（${rollCall.page} ページ目）`} fetchedAt={meta?.fetchedAt ?? "未取得"} />
       </main>
       <SiteFooter />
     </>
