@@ -10,7 +10,9 @@ describe("SourceLine", () => {
     const link = screen.getByRole("link", { name: /出典/ });
     expect(link).toHaveAttribute("href", url);
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
-    expect(screen.getByText(/取得/)).toHaveTextContent("2026-08-21T03:00:00Z");
+    const time = screen.getByText("2026.08.21 12:00");
+    expect(time).toHaveAttribute("dateTime", "2026-08-21T03:00:00Z");
+    expect(time.parentElement).toHaveTextContent("取得 2026.08.21 12:00");
   });
 
   it("出典名を指定できる", () => {
