@@ -32,7 +32,7 @@ const pages = {
   地方議員: member(localMember),
   採決: renderToStaticMarkup(
     <MemoryRouter>
-      <RollCallPage rollCall={rollcall as unknown as RollCall} outcome={{}} meta={meta} />
+      <RollCallPage rollCall={rollcall as unknown as RollCall} districts={[]} outcome={{}} meta={meta} />
     </MemoryRouter>,
   ),
 };

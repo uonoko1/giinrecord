@@ -41,6 +41,12 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     expect(screen.getByText(/可決/)).toBeInTheDocument();
   });
 
+  it("票に選挙区は付けず（名簿は今のものしか無い）、選挙区の載っている議会のページへの道を出す", () => {
+    renderPage();
+    expect(screen.getByRole("link", { name: "鳥取県議会のページ" })).toHaveAttribute("href", "/assemblies/pref-31#assembly-members-heading");
+    expect(document.querySelector(".rollcall-vote-note")).toBeNull();
+  });
+
   /** #791 の絶対原則。一次資料へのリンクが無い行は出せない。 */
   it("一次資料（表決結果 PDF）への外部リンクを出す", () => {
     renderPage();

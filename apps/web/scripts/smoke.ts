@@ -22,9 +22,9 @@ import path from "node:path";
 import type { LocalVote, ZipDistricts } from "@seiji-kiroku/shared";
 import { ARCHIVE_NAME, checkArchive, collectDataFiles } from "../app/lib/archive";
 import type { MemberSummary } from "../app/lib/data-contract";
-import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readRollCallIndex } from "../app/lib/data-files";
+import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readMemberDetail, readRollCallIndex } from "../app/lib/data-files";
 import { DISTRICTS_DATA_PATH, zipPrefix } from "../app/lib/districts";
-import { checkPageFacts, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
+import { checkPageFacts, districtInForce, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
 import { checkBrandAssets, checkBuild, checkDistrictData, checkMemberData, checkNoExternalResources, checkNotFoundPage, checkOpsData, checkSitemap, checkSpaFallback, FONTS_CSS, formatReport, NOT_FOUND_FILE, OPS_DATA_FILES, SPA_FALLBACK_FILE, type BuildFiles, type ExpectedData } from "../app/lib/smoke";
 import { checkServed, urlSmokeTargets, type ServedResponse } from "../app/lib/smoke-url";
 
@@ -102,10 +102,11 @@ async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageF
   const assemblies = (await readAssemblies(dataDir)) ?? [];
   const names = new Map(assemblies.map((a) => [a.id, a.name]));
   const index = JSON.parse(await readFile(path.join(dataDir, "members", "index.json"), "utf8")) as MemberSummary[];
+  const terms = new Map(await Promise.all(index.filter((m) => m.house === "sangiin").map(async (m) => [m.id, (await readMemberDetail(dataDir, m.id))?.terms ?? []] as const)));
   const rollCalls = new Map<string, RollCallRow>();
-  for (const { session, id, result } of await readRollCallIndex(dataDir)) {
+  for (const { session, id, date, result } of await readRollCallIndex(dataDir)) {
     const votes = await readVotes<string>(path.join(dataDir, "rollcalls", String(session), `${id}.json`));
-    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value })), result: /^(.+)（賛成/.exec(result)?.[1] });
+    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value, district: districtInForce(terms.get(v.memberId ?? "") ?? [], date) })), result: /^(.+)（賛成/.exec(result)?.[1] });
   }
   for (const a of assemblies) {
     for (const { id, sessionId, result } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {
@@ -187,7 +188,7 @@ const report = { ...pages, failures: [...pages.failures, ...sitemap.failures, ..
 console.log(`smoke: build=${buildDir} data=${dataDir} members=${data.memberIds?.length ?? "none"} rollcalls=${data.rollCalls?.length ?? "none"} local-rollcalls=${data.localRollCalls?.length ?? "none"} assemblies=${data.assemblyIds?.length ?? "none"}`);
 console.log(`smoke: sitemap.xml ${sitemap.checkedUrls} urls checked`);
 console.log(`smoke: data/members ${memberData.checkedFiles} member files checked`);
-console.log(`smoke: page facts: ${pageFacts.checkedMembers} member pages and ${pageFacts.checkedVotes} votes compared with data/ (${factsSeconds}s)`);
+console.log(`smoke: page facts: ${pageFacts.checkedMembers} member pages and ${pageFacts.checkedVotes} votes (${pageFacts.checkedDistricts} with a district) compared with data/ (${factsSeconds}s)`);
 console.log(`smoke: data/districts ${districtData.checkedFiles} shard files checked (sample zip ${data.districts?.sample.zip ?? "none"})`);
 console.log(`smoke: brand assets ${brandAssets.checkedFiles} files checked (favicon / manifest / og-image)`);
 console.log(`smoke: data/ ops files ${opsData.checkedFiles} checked (${data.opsFiles?.join(", ") || "none"})`);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Bill } from "@seiji-kiroku/shared";
-import { billOfRollCall, decisionOf, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
+import { billOfRollCall, decisionOf, districtOn, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
 
 describe("groupsBySize", () => {
   it("人数の多い順。同数は原文の順を保つ", () => {
@@ -110,5 +110,31 @@ describe("billOfRollCall", () => {
   });
   it("議決の結果が分からない採決には、議案を付けない", () => {
     expect(billOfRollCall({ ...vote, result: "賛成 200・反対 40" }, [bill("221-閣法-19", "2026-04-16")])).toBeUndefined();
+  });
+});
+
+// data/members の実物の形。2025 年 7 月の選挙で、選挙区から比例に移った人
+const moved = [
+  { district: "比例", to: "2031-07-28" },
+  { district: "鳥取・島根", to: "2025-07-28" },
+];
+
+describe("districtOn 採決の日の選挙区", () => {
+  it("選挙で選挙区が替わった人は、採決の日の任期の選挙区になる", () => {
+    expect(districtOn("2025-06-20", moved)).toBe("鳥取・島根");
+    expect(districtOn("2025-07-28", moved)).toBe("鳥取・島根");
+    expect(districtOn("2025-07-29", moved)).toBe("比例");
+    expect(districtOn("2026-12-23", moved)).toBe("比例");
+  });
+  it("会派だけが替わって行が分かれていても、選挙区は 1 つに決まる", () => {
+    expect(districtOn("2026-12-23", [{ district: "東京", to: "2028-07-25" }, { district: "東京", to: "2028-07-25" }])).toBe("東京");
+  });
+  it("採決の日を含む任期が名簿に無ければ、別の任期の選挙区で埋めない", () => {
+    expect(districtOn("2025-06-20", [{ district: "東京", to: "2031-07-28" }])).toBeUndefined();
+    expect(districtOn("2025-08-01", [{ district: "東京", to: "2025-07-28" }])).toBeUndefined();
+    expect(districtOn("2025-06-20", [{ district: "東京" }])).toBeUndefined();
+  });
+  it("同じ任期に選挙区が 2 つあれば、どちらとも決めない", () => {
+    expect(districtOn("2026-12-23", [{ district: "大阪", to: "2028-07-25" }, { district: "比例", to: "2028-07-25" }])).toBeUndefined();
   });
 });

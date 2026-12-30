@@ -21,6 +21,8 @@ export interface VoteRow {
   memberId?: string;
   /** 判の読み上げ文。国会は「賛成」、地方は「○（賛成）」 */
   label: string;
+  /** 採決の日の選挙区。国会だけ。ページに出ていないはずの票には無い */
+  district?: string;
 }
 
 export interface RollCallRow {
@@ -38,6 +40,8 @@ export interface PageFacts {
 export interface PageFactsReport {
   checkedMembers: number;
   checkedVotes: number;
+  /** そのうち、選挙区も突き合わせた票 */
+  checkedDistricts: number;
   failures: string[];
 }
 
@@ -60,15 +64,24 @@ function memberCover(m: MemberRow): Record<string, string | undefined> {
   };
 }
 
-const VOTE = /<li class="rollcall-vote"><span [^>]*?aria-label="([^"]*)"[^>]*>[^<]*<\/span>(?:<a href="\/members\/([^"]*)")?/g;
+const VOTE = /<li class="rollcall-vote"><span [^>]*?aria-label="([^"]*)"[^>]*>[^<]*<\/span>(?:<a href="\/members\/([^"]*)"[^>]*>[^<]*<\/a>|<span>[^<]*<\/span>)(?:<span class="rollcall-vote-note">([^<]*)<\/span>)?/g;
+
+/** 採決の日のあとで最初に満了する任期の選挙区。ページ側（rollcall.ts の districtOn）とは別の引き方で確かめる。 */
+export function districtInForce(terms: readonly { district: string; to?: string }[], date: string): string | undefined {
+  const ahead = terms.filter((t) => t.to !== undefined && t.to >= date);
+  const next = ahead.map((t) => t.to!).sort()[0];
+  const districts = new Set(ahead.filter((t) => t.to === next).map((t) => t.district));
+  return districts.size === 1 ? [...districts][0] : undefined;
+}
 
 function voteKeys(votes: VoteRow[]): string[] {
-  return votes.map((v) => `${v.memberId || "（議員ページなし）"} ${v.label}`).sort();
+  return votes.map((v) => `${v.memberId || "（議員ページなし）"} ${v.label}${v.district ? ` ${v.district}` : ""}`).sort();
 }
 
 export function checkPageFacts(files: BuildFiles, facts: PageFacts): PageFactsReport {
   const failures: string[] = [];
   let checkedVotes = 0;
+  let checkedDistricts = 0;
   for (const m of facts.members) {
     const file = `members/${m.id}/index.html`;
     const html = files.get(file);
@@ -83,11 +96,12 @@ export function checkPageFacts(files: BuildFiles, facts: PageFacts): PageFactsRe
     if (html === undefined) continue;
     const shownResult = textIn(html, "rollcall-result");
     if (shownResult !== result) failures.push(`${file}: 議決の結果が「${shownResult ?? "なし"}」。data/ では「${result ?? "なし"}」`);
-    const shown = voteKeys([...html.matchAll(VOTE)].map(([, label, memberId]) => ({ label: textOf(label!), memberId })));
+    const shown = voteKeys([...html.matchAll(VOTE)].map(([, label, memberId, district]) => ({ label: textOf(label!), memberId, district })));
     const expected = voteKeys(votes);
     checkedVotes += expected.length;
+    checkedDistricts += votes.filter((v) => v.district).length;
     const at = expected.findIndex((v, i) => v !== shown[i]);
     if (at >= 0 || shown.length !== expected.length) failures.push(`${file}: 票が data/ と違う（ページ ${shown.length} 人・data ${expected.length} 人。最初の違い: ページ「${shown[at] ?? "なし"}」、data「${expected[at] ?? "なし"}」）`);
   }
-  return { checkedMembers: facts.members.length, checkedVotes, failures };
+  return { checkedMembers: facts.members.length, checkedVotes, checkedDistricts, failures };
 }
