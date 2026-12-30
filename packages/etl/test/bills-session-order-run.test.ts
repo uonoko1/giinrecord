@@ -77,6 +77,7 @@ export const fetchText = async (u) => { if (!(u in PAGES)) throw new Error("fixt
   "sources/shugiin-questions.ts": `export const fetchShugiinQuestions = async () => [];`,
   "sources/sangiin-questions.ts": `export const fetchSangiinQuestions = async () => [];`,
   "sources/kokkai-attendance.ts": `export const fetchCommitteeAttendance = async () => [];`,
+  "sources/diet-sessions.ts": `export const fetchDietSessions = async () => [{ session: 200, convened: "2019-10-04" }];`,
   "sources/kokkai-committee.ts": `export const fetchCommitteeRosters = async () => [];`,
   "sources/kantei-cabinet.ts": `export const fetchCabinetPosts = async () => ({ pages: [], posts: [] });`,
 };

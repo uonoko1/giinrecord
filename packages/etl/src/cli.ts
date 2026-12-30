@@ -8,6 +8,7 @@ import { fetchSpeeches, speechPageUrl, type SpeechScope } from "./sources/kokkai
 import { matchVotes, type GroupMismatch } from "./match-votes.ts";
 import { defaultSessions } from "./default-sessions.ts";
 import { shardUnmatched, type UnmatchedRow } from "./unmatched.ts";
+import { carriedMisfiled, currentDietSessions, misfiledRollCall } from "./session-dates.ts";
 import { billListUrl, committeeBills, fetchBills, matchBillResults, toBillDecisions, type Bill } from "./sources/sangiin-bills.ts";
 import { matchSpeeches, speechRosters } from "./match-speeches.ts";
 import { matchBills } from "./match-bills.ts";
@@ -37,7 +38,7 @@ import { readMemberIndex } from "./local-assemblies.ts";
  *   assemblies/index.json（国会の2議会。#156。地方議会は別 Issue の ETL が足す）,
  *   members/index.json, members/{id}.json, rollcalls/index.json, rollcalls/{session}/{id}.json,
  *   bills/index.json, bills/{session}/{id}.json（衆院 議案情報。S5 #72）,
- *   unmatched.json, unmatched-bills.json, unmatched-groups.json, group-mismatch.json, meta.json
+ *   unmatched.json, unmatched-bills.json, unmatched-groups.json, group-mismatch.json, diet-sessions.json, misfiled-rollcalls.json, meta.json
  *   （timeline には委員会出席の attendance 行も入る。#109）
  * then runs validateDataset (docs/DATA_CONTRACT.md) and exits non-zero on any violation.
  * Usage: pnpm etl [session...]   (default: defaultSessions)
@@ -143,7 +144,15 @@ if (uncoveredTargets.length) {
 const rollCalls: RollCall[] = [];
 const unmatched: UnmatchedRow[] = [];
 const groupMismatch: GroupMismatch[] = [];
+const dietSessions = await currentDietSessions(DATA);
+const misfiledRollCalls = await carriedMisfiled(DATA, plan.carried);
 const addRollCall = (rc: RollCall) => {
+  const misfiled = misfiledRollCall(rc, dietSessions);
+  if (misfiled) {
+    misfiledRollCalls.push(misfiled);
+    console.warn(`::warning::会期に合わない採決を載せない: ${rc.id}（${rc.date} は第${misfiled.heldInSession ?? "?"}回国会。${rc.sourceUrl}）`);
+    return;
+  }
   const matched = matchVotes(rc, members);
   rollCalls.push(matched.rollCall);
   unmatched.push(...matched.unmatched);
@@ -462,6 +471,8 @@ const dataset = {
   unmatchedBills,
   unmatchedGroups: [...groupsUnknown, ...shugiinGroupsUnknown],
   groupMismatch,
+  dietSessions,
+  misfiledRollCalls,
   meta: {
     fetchedAt,
     sessions: plan.all,

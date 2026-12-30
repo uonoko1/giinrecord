@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import type { Bill, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, Speech } from "@seiji-kiroku/shared";
+import type { Bill, DietSession, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
 import { stableJson } from "../src/json.ts";
 import type { CabinetPost } from "../src/sources/kantei-cabinet.ts";
 
@@ -15,8 +15,11 @@ import type { CabinetPost } from "../src/sources/kantei-cabinet.ts";
 const run = promisify(execFile);
 const repo = fileURLToPath(new URL("../../../", import.meta.url));
 
-/** 1 回の実行と、そのとき公開されているもの。 */
-export interface EtlRun { sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[]; posts?: CabinetPost[] }
+/** 1 回の実行と、そのとき公開されているもの。`dietSessions` の null は会期一覧が読めない日、省略は回次ごとに 1 件の仮の一覧。 */
+export interface EtlRun {
+  sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[]; posts?: CabinetPost[];
+  rollCalls?: RollCall[]; dietSessions?: DietSession[] | null;
+}
 
 const SANGIIN: Member = {
   id: "m_fixture", name: "一 郎", kana: "いち ろう", house: "sangiin",
@@ -29,7 +32,14 @@ const STUBS: Record<string, string> = {
   "sources/sangiin-members.ts": `export const fetchMembers = async () => ${JSON.stringify([SANGIIN])};`,
   "sources/shugiin-members.ts": `${RUN} export const fetchShugiinMembers = async () => ({ members: run.roster, asOf: run.asOf });`,
   "sources/kokkai-speeches.ts": `${RUN} export const fetchSpeeches = async (s, house) => house === "shugiin" ? run.speeches.filter((x) => x.session === s) : [];`,
-  "sources/sangiin-votes.ts": `export const listRollCalls = async () => []; export const standingVoteNote = () => undefined;`,
+  "sources/sangiin-votes.ts": `${RUN} const all = run.rollCalls ?? [];
+    export const listRollCalls = async (s) => all.filter((r) => r.session === s).map((r) => ({ href: r.sourceUrl, title: r.title, dateJa: "" }));
+    export const parseRollCall = (_html, url) => all.find((r) => r.sourceUrl === url); export const standingVoteNote = () => undefined;`,
+  "fetch.ts": `export const fetchText = async () => "";`,
+  "sources/diet-sessions.ts": `${RUN} export const fetchDietSessions = async () => {
+    if (run.dietSessions === null) throw new Error("会期一覧が読めない");
+    return run.dietSessions ?? run.sessions.map((session) => ({ session, convened: "2000-01-01" }));
+  };`,
   "sources/sangiin-bills.ts": `export const fetchBills = async () => [];`,
   "sources/shugiin-bills.ts": `${RUN} export const fetchShugiinBills = async (s) => (run.bills ?? []).filter((b) => b.session === s);`,
   "sources/shugiin-questions.ts": `export const fetchShugiinQuestions = async () => [];`,
@@ -71,7 +81,7 @@ export async function load(url, ctx, next) {
   return pathToFileURL(hook).href;
 }
 
-export interface EtlResult { members: Record<string, MemberDetail & { speeches: MemberSpeeches["speeches"] }>; index: MemberSummary[]; byAssembly: MemberAssemblyCount[]; log: string }
+export interface EtlResult { members: Record<string, MemberDetail & { speeches: MemberSpeeches["speeches"] }>; index: MemberSummary[]; byAssembly: MemberAssemblyCount[]; rollCalls: RollCallSummary[]; misfiled: { id: string; heldInSession?: number }[]; data: string; log: string }
 
 /** 空の `data/` から順に走らせる。どれかの実行が止まれば、その出力を持つ例外になる。 */
 export async function runEtl(runs: readonly EtlRun[]): Promise<EtlResult> {
@@ -99,5 +109,5 @@ export async function runEtl(runs: readonly EtlRun[]): Promise<EtlResult> {
     const speeches = m.counts.speeches ? (await read<MemberSpeeches>(`${m.id}/speeches.json`)).speeches : [];
     members[m.name] = { ...(await read<MemberDetail>(`${m.id}.json`)), speeches };
   }
-  return { members, index, byAssembly: await read("by-assembly.json"), log };
+  return { members, index, byAssembly: await read("by-assembly.json"), rollCalls: await read("../rollcalls/index.json"), misfiled: await read("../misfiled-rollcalls.json"), data, log };
 }
