@@ -31,6 +31,7 @@ export function meta({ data }: MetaArgs<typeof loader>) {
     // 前の URL で開いたページも、正規の URL はいまの id にする
     pathname: `/rollcalls/${rollCall.session}/${rollCall.id}`,
     type: "article",
+    breadcrumb: { parent: { name: `第${rollCall.session}回国会の採決`, pathname: `/rollcalls/${rollCall.session}` }, name: rollCall.title },
   });
 }
 

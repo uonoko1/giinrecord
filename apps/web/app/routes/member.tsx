@@ -10,6 +10,7 @@ import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, Dataset
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
+import { memberAssemblyId, membersQueryString } from "../lib/member-search";
 import { seoMeta } from "../lib/seo";
 import "../components/stamp.css";
 import "./member.css";
@@ -79,6 +80,7 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
         : `${detail.name}（${affiliation(detail)}）の本会議の採決ごとの賛否・提出法案・質問主意書・本会議と委員会の発言を公式記録から出典付きで並べます。`,
     pathname: location.pathname,
     type: "article",
+    breadcrumb: { parent: { name: whereLabel(detail, assembly), pathname: assemblyPath(memberAssemblyId(detail)) }, name: detail.name },
   });
 }
 
@@ -423,10 +425,18 @@ function currentTerm(detail: MemberDetail) {
   return detail.terms[0];
 }
 
+function whereLabel(detail: MemberDetail, assembly: Assembly | null): string {
+  return isLocalMember(detail) ? assemblyLabel(detail, assembly) : HOUSE_LABEL[detail.house];
+}
+
+/** その議会で、会派の欄が同じ議員の一覧（「無所属」など会派でない欄もある）。元職の欄の値は現職だけの一覧に無いことがあるので、元職も含める。 */
+function groupFilterPath(detail: MemberDetail, group: string): string {
+  return `/members?${membersQueryString({ assemblyId: memberAssemblyId(detail), group, district: "", includeFormer: detail.current === false })}`;
+}
+
 function affiliation(detail: MemberDetail, assembly: Assembly | null = null): string {
   const term = currentTerm(detail);
-  const where = isLocalMember(detail) ? assemblyLabel(detail, assembly) : HOUSE_LABEL[detail.house];
-  return [where, term?.district, term?.group, detail.current === false && "元職"].filter(Boolean).join(" ・ ");
+  return [whereLabel(detail, assembly), term?.district, term?.group, detail.current === false && "元職"].filter(Boolean).join(" ・ ");
 }
 
 /** 地方議員: どの議会の記録で、表決が何の原文かを冒頭で 1 文だけ示す（評価はしない）。 */
@@ -521,14 +531,25 @@ type Counts = Record<TimelineEntry["kind"], number> & { all: number; submitted: 
 
 function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Counts; assembly: Assembly | null }) {
   const term = currentTerm(detail);
+  const where = whereLabel(detail, assembly);
   return (
     <header className="member-cover">
       <div className="member-cover-top">
         <a href="/">← 議員レコード</a>
+        <a href={assemblyPath(memberAssemblyId(detail))}>{where}</a>
       </div>
       <p className="member-kana">{detail.kana}</p>
       <h1 className="member-name">{detail.name}</h1>
-      <p className="member-affil">{affiliation(detail, assembly)}</p>
+      <p className="member-affil">
+        {[where, term?.district].filter(Boolean).join(" ・ ")}
+        {term?.group && (
+          <>
+            {" ・ "}
+            <a href={groupFilterPath(detail, term.group)}>{term.group}</a>
+          </>
+        )}
+        {detail.current === false && " ・ 元職"}
+      </p>
       {term?.to && <p className="member-term num">任期満了 {formatYearMonth(term.to)}</p>}
       {isLocalMember(detail) ? (
         <dl className="member-counts">

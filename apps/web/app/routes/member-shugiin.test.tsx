@@ -25,7 +25,7 @@ describe("衆院議員ページ 表紙（#73）", () => {
   });
   it("所属は 衆議院 ・ 選挙区 ・ 会派", () => {
     renderPage();
-    expect(screen.getByText(/衆議院 ・ 東京1区 ・ 日本共産党/)).toBeInTheDocument();
+    expect(document.querySelector(".member-affil")).toHaveTextContent("衆議院 ・ 東京1区 ・ 日本共産党");
   });
   it("ページ冒頭に「衆議院は個人の投票記録が公開されていません。」と /about へのリンクを出す", () => {
     renderPage();
@@ -45,7 +45,7 @@ describe("衆院の元職（#1045）", () => {
   const show = (d: MemberDetail) => render(<MemberPage detail={d} meta={meta} speechCount={speechCount} />);
   it("元職と書き、最後に載っていた名簿の日付を出す。外れた理由と日は、確かめていなければ書かない", () => {
     show(former);
-    expect(screen.getByText(/衆議院 ・ 東京1区 ・ 日本共産党 ・ 元職/)).toBeInTheDocument();
+    expect(document.querySelector(".member-affil")).toHaveTextContent("衆議院 ・ 東京1区 ・ 日本共産党 ・ 元職");
     const note = screen.getByTestId("member-former");
     expect(note).toHaveTextContent("最後に載っていたのは、2026.02.18 現在の一覧です");
     expect(note).toHaveTextContent("一覧から外れた理由と日は、一覧に書かれていないので出していません。");
