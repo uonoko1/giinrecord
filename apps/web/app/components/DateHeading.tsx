@@ -1,5 +1,5 @@
-/** 日付（真鍮）＋ラベル。`date` は ISO 日付（YYYY-MM-DD）。 */
-export function DateHeading({ date, label }: { date: string; label?: string }) {
+type IsoDate = `${number}-${number}-${number}`;
+export function DateHeading({ date, label }: { date: IsoDate; label?: string }) {
   return (
     <div style={{ display: "flex", alignItems: "baseline", gap: 10, padding: "16px 20px 6px", borderBottom: "1px solid var(--rule)" }}>
       <time
