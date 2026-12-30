@@ -1,7 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import type { MemberDetail, MemberSpeeches, SpeechEntry } from "../lib/data-contract";
+import { DIET_ASSEMBLIES, type MemberDetail, type MemberSpeeches, type MemberSummary, type SpeechEntry } from "../lib/data-contract";
+import { membersScopeFromQuery } from "../lib/member-search";
 import member from "../test-fixtures/member.json";
 import memberSpeeches from "../test-fixtures/member-speeches.json";
 import meta from "../test-fixtures/meta";
@@ -27,20 +28,36 @@ describe("MemberPage 表紙", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("藤川 政人");
     expect(screen.getByText("ふじかわ まさひと")).toBeInTheDocument();
-    expect(screen.getByText(/参議院 ・ 愛知 ・ 自由民主党・無所属の会/)).toBeInTheDocument();
+    expect(document.querySelector(".member-affil")).toHaveTextContent("参議院 ・ 愛知 ・ 自由民主党・無所属の会");
   });
 
   it("改選や会派の異動があった議員は、いまの選挙区・会派・任期満了を、画面・題名・説明に出す", () => {
     const latest = { ...detail.terms[0]!, district: "比例", group: "無所属", to: "2031-07-28", sessionFrom: 218, sessionTo: 222 };
     const moved: MemberDetail = { ...detail, terms: [latest, { ...detail.terms[0]!, sessionTo: 217 }] };
     render(<MemberPage detail={moved} meta={meta} />);
-    expect(screen.getByText("参議院 ・ 比例 ・ 無所属")).toBeInTheDocument();
+    expect(document.querySelector(".member-affil")).toHaveTextContent("参議院 ・ 比例 ・ 無所属");
     expect(screen.getByText("任期満了 2031.07")).toBeInTheDocument();
     const args = { data: { detail: moved, meta: null }, location: { pathname: "/members/m_1" } } as unknown as Parameters<typeof routeMeta>[0];
     const tags = JSON.stringify(routeMeta(args));
     expect(tags).toContain("（参議院・比例）");
     expect(tags).toContain("参議院 ・ 比例 ・ 無所属");
     expect(tags).not.toContain("愛知");
+  });
+});
+
+describe("MemberPage 表紙の会派の欄のリンク", () => {
+  const scopeOf = (over: Partial<MemberDetail>, roster: MemberSummary[]) => {
+    render(<MemberPage detail={{ ...detail, ...over }} meta={meta} />);
+    const href = screen.getByRole("link", { name: "自由民主党・無所属の会" }).getAttribute("href")!;
+    return membersScopeFromQuery(new URL(href, "https://example.test").searchParams, DIET_ASSEMBLIES, roster);
+  };
+  const summary = { house: "sangiin", assemblyId: "diet-sangiin", group: "自由民主党・無所属の会" } as MemberSummary;
+
+  it("会派の欄は、その院でその欄が同じ議員に絞った一覧へのリンク", () => {
+    expect(scopeOf({}, [summary])).toMatchObject({ assemblyId: "diet-sangiin", group: "自由民主党・無所属の会", includeFormer: false });
+  });
+  it("元職は、同じ欄の現職がいなくても本人が一覧に出るよう、元職も含めて絞る", () => {
+    expect(scopeOf({ current: false }, [{ ...summary, current: false }])).toMatchObject({ group: "自由民主党・無所属の会", includeFormer: true });
   });
 });
 

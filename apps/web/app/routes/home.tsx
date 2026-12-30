@@ -5,7 +5,7 @@ import { ZipLookup } from "../components/ZipLookup";
 import { localAssemblies } from "../lib/assemblies";
 import { type Dataset, dataset as bundled, formatSessions, REPO_URL } from "../lib/dataset";
 import { formatDateTime } from "../lib/format";
-import { seoMeta } from "../lib/seo";
+import { seoMeta, siteNameJsonLd } from "../lib/seo";
 import "../styles/pages.css";
 import { currentMembersOfHouse, membersByAssembly as bundledMembersByAssembly } from "../lib/members-by-assembly";
 import type { MemberAssemblyCount } from "@seiji-kiroku/shared";
@@ -17,7 +17,7 @@ import type { MemberAssemblyCount } from "@seiji-kiroku/shared";
 const DESCRIPTION = "国会議員が本会議でどう投票したか、どの法案を出したか、本会議と委員会で何を発言したか。地方議会は議員ごとの表決を。公式記録だけを、そのまま並べます。評価はしません。";
 
 export function meta({ location }: MetaArgs) {
-  return seoMeta({ title: "国会と地方議会の議員の賛否・提出法案・発言", description: DESCRIPTION, pathname: location.pathname });
+  return [...seoMeta({ title: "国会と地方議会の議員の賛否・提出法案・発言", description: DESCRIPTION, pathname: location.pathname }), siteNameJsonLd()];
 }
 
 const RECENT_LIMIT = 4;
