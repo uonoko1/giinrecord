@@ -410,7 +410,7 @@ describe("/coverage 収録範囲", () => {
       expect(section()).toHaveTextContent("延べ 400 件");
       expect(section()).toHaveTextContent("紐づいているのは 30 件");
       expect(section()).toHaveTextContent("残る 370 件");
-      expect(section()).toHaveTextContent("現在の名簿 465 人のなかに同じ氏名の人はいません");
+      expect(section()).toHaveTextContent("現在の名簿 465 人どうしに同じ氏名の人はいませんが、本人がその回次に議員だったことを確かめられなければ、名簿の人と同じ氏名であっても紐づけていません");
     });
 
     // #259 レビュー: 「第N回のぶんだけ出る」という代理値の主張をやめ、実際に出ている件数（counts の合計）を書く

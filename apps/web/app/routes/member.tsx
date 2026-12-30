@@ -577,7 +577,7 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <ExternalLink href={detail.sourceUrl}>議員プロフィール（公式）</ExternalLink>
         </p>
       )}
-      <CompareAdd memberId={detail.id} />
+      {!isLocalMember(detail) && <CompareAdd memberId={detail.id} />}
     </header>
   );
 }
