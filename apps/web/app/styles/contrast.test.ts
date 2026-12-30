@@ -137,7 +137,7 @@ const NOT_PAINTED = new Set(["", "none", "transparent", "rgba(0, 0, 0, 0)"]);
 
 /** 本番と同じ CSS を全部読む。地は別のファイルの規則から敷かれることがあるので**まとめて**食わせる */
 const TOKENS_FILE = "styles/tokens.css";
-const CSS_FILES = [TOKENS_FILE, "styles/pages.css", "routes/member.css", "routes/compare.css"] as const;
+const CSS_FILES = [TOKENS_FILE, "styles/pages.css", "components/stamp.css", "routes/member.css", "routes/compare.css"] as const;
 const CSS_TEXTS: readonly (readonly [string, string])[] = CSS_FILES.map((p) => [p, readFileSync(join(import.meta.dirname, "..", p), "utf8")] as const);
 const ALL_CSS = CSS_TEXTS.map(([, text]) => text).join("\n");
 
@@ -574,12 +574,12 @@ describe("文字色として使うトークンは全部 AA（4.5:1）を満た�
     ["muted-on-cover", "cover", "pages.css の .cover .note"],
     ["link-on-cover", "cover", "pages.css の .cover .note a"],
     ["cover", "brass-on-cover", "member.css:23 .compare-add-button[aria-pressed=\"true\"]（前景と地が入れ替わる）"],
-    // 判（member.css:85-92 / compare.css:35 / member.css:94）
-    ["yes-fg", "yes-bg", "member.css:85 .member-stamp[data-tone=\"yes\"]"],
-    ["no-fg", "no-bg", "member.css:86 .member-stamp[data-tone=\"no\"]"],
-    ["none-fg", "none-bg", "member.css:87 .member-stamp[data-tone=\"none\"]"],
-    ["act-fg", "act-bg", "member.css:88 .member-stamp[data-tone=\"act\"]"],
-    ["est-fg", "est-bg", "member.css:92,94 / compare.css:35（推定の判）、member.css:45（.member-tabs が est-bg を敷く）"],
+    // 判（stamp.css / compare.css:35 / member.css:94）
+    ["yes-fg", "yes-bg", "stamp.css .member-stamp[data-tone=\"yes\"]"],
+    ["no-fg", "no-bg", "stamp.css .member-stamp[data-tone=\"no\"]"],
+    ["none-fg", "none-bg", "stamp.css .member-stamp[data-tone=\"none\"]"],
+    ["act-fg", "act-bg", "stamp.css .member-stamp[data-tone=\"act\"]"],
+    ["est-fg", "est-bg", "stamp.css / member.css:94 / compare.css:35（推定の判）、member.css:45（.member-tabs が est-bg を敷く）"],
     /*
      * **入れ子の地（--est-bg）の上に乗る文字。Issue 476**
      *

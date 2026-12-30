@@ -29,6 +29,19 @@ describe("MemberPage 表紙", () => {
     expect(screen.getByText("ふじかわ まさひと")).toBeInTheDocument();
     expect(screen.getByText(/参議院 ・ 愛知 ・ 自由民主党・無所属の会/)).toBeInTheDocument();
   });
+
+  it("改選や会派の異動があった議員は、いまの選挙区・会派・任期満了を、画面・題名・説明に出す", () => {
+    const latest = { ...detail.terms[0]!, district: "比例", group: "無所属", to: "2031-07-28", sessionFrom: 218, sessionTo: 222 };
+    const moved: MemberDetail = { ...detail, terms: [latest, { ...detail.terms[0]!, sessionTo: 217 }] };
+    render(<MemberPage detail={moved} meta={meta} />);
+    expect(screen.getByText("参議院 ・ 比例 ・ 無所属")).toBeInTheDocument();
+    expect(screen.getByText("任期満了 2031.07")).toBeInTheDocument();
+    const args = { data: { detail: moved, meta: null }, location: { pathname: "/members/m_1" } } as unknown as Parameters<typeof routeMeta>[0];
+    const tags = JSON.stringify(routeMeta(args));
+    expect(tags).toContain("（参議院・比例）");
+    expect(tags).toContain("参議院 ・ 比例 ・ 無所属");
+    expect(tags).not.toContain("愛知");
+  });
 });
 
 describe("MemberPage 時系列", () => {
