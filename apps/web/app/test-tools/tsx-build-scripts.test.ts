@@ -267,7 +267,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
     expect(
       entries.map((e) => path.basename(e)),
       "scripts/*.ts の顔ぶれ",
-    ).toEqual(["brand-assets.ts", "browser-check.ts", "build-archive.ts", "copy-member-data.ts", "font-subset.ts", "fonts.ts", "shard-districts.ts", "sitemap.ts", "smoke.ts"]);
+    ).toEqual(["brand-assets.ts", "browser-check.ts", "build-archive.ts", "copy-member-data.ts", "font-subset.ts", "fonts.ts", "shard-districts.ts", "sitemap.ts", "smoke.ts", "unrecorded-bills.ts"]);
     // package.json が実際に tsx で走らせているものが、入口に全部入っていること。
     // 入口を手で並べると漏れる（それが #490 そのもの）ので、**走査の結果を宣言の側と突き合わせる**
     const pkg = readFileSync(path.join(webRoot, "package.json"), "utf8");
@@ -314,6 +314,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
       "app/lib/sitemap.ts",
       "app/lib/smoke-url.ts",
       "app/lib/smoke.ts",
+      "app/lib/unrecorded-bills.ts",
     ]);
   });
 
