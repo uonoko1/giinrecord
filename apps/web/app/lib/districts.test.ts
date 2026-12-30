@@ -10,7 +10,7 @@ import byZipJson from "../test-fixtures/districts/by-zip.json";
 import metaJson from "../test-fixtures/districts/meta.json";
 import { disclosureForPrefecture } from "./assemblies";
 import type { MemberSummary } from "./data-contract";
-import { SANGIIN_PROPORTIONAL, SHUGIIN_BLOCKS, ZIP_NOT_FOUND, membersByDistrictUrl, normalizeZip, prefecturesOf, shardByZip, shugiinBlocksOf, splitMunicipalitiesOf, splitMunicipalityFor, zipShardUrl } from "./districts";
+import { SANGIIN_PROPORTIONAL, SHUGIIN_BLOCKS, ZIP_NOT_FOUND, membersByDistrictUrl, normalizeZip, prefecturesOf, seatMembers, shardByZip, shugiinBlocksOf, splitMunicipalitiesOf, splitMunicipalityFor, zipShardUrl } from "./districts";
 import { filterMembers, membersScopeFromQuery } from "./member-search";
 
 const byZip = byZipJson as Record<string, ZipDistricts>;
@@ -86,6 +86,16 @@ describe("membersByDistrictUrl", () => {
       return district === "" || hits.length === 0 || hits.some((m) => m.assemblyId !== assembly);
     });
     expect(wrong).toEqual([]);
+  });
+});
+
+describe("seatMembers", () => {
+  it("公表データの、郵便番号に出る選挙区の現職を過不足なく抜き出し、どの選挙区にも 1 人以上いる", () => {
+    const seats = seatMembers(published<MemberSummary[]>("members/index.json"));
+    const inZips = new Set(Object.values(publishedByZip).flatMap((d) => [...d.sangiin, ...d.shugiin]));
+    expect(new Set(seats.map((m) => m.district))).toEqual(inZips);
+    const expected = publishedMembers.filter((m) => m.assemblyId === `diet-${m.house}` && inZips.has(m.district));
+    expect(seats.map((m) => m.id)).toEqual(expected.map((m) => m.id));
   });
 });
 

@@ -11,7 +11,8 @@ import byZipJson from "../test-fixtures/districts/by-zip.json";
 import metaJson from "../test-fixtures/districts/meta.json";
 import type { Assembly } from "@seiji-kiroku/shared";
 import type { MemberSummary } from "../lib/data-contract";
-import { ZipLookup, fetchDistrictsMeta, fetchZipDistricts } from "./ZipLookup";
+import { seatMembers } from "../lib/districts";
+import { ZipLookup, fetchDistrictMembers, fetchDistrictsMeta, fetchZipDistricts } from "./ZipLookup";
 
 const byZip = byZipJson as Record<string, ZipDistricts>;
 const meta = metaJson as DistrictsMeta;
@@ -28,7 +29,7 @@ const roster = [
   person("h_1", "衆院 一", "diet-shugiin", "宮城1"),
   person("p_04_1", "県議 宮城", "pref-04", "宮城"),
 ];
-const loadMembers = async () => roster;
+const loadMembers = async () => seatMembers(roster);
 const assemblies: Assembly[] = [{ id: "pref-04", kind: "prefectural", name: "宮城県議会", prefCode: "04", sourceUrl: "https://example.com" }];
 const miyagi: ZipDistricts = { sangiin: ["宮城"], shugiin: ["宮城1"], municipalities: ["宮城県仙台市青葉区"] };
 
@@ -98,7 +99,7 @@ describe("ZipLookup", () => {
     await search("1000001");
     expect(await screen.findAllByText("いまの名簿に、この選挙区の議員は載っていません")).toHaveLength(2);
     unmount();
-    renderLookup({ loadMembers: async () => Promise.reject(new Error("chunk")) });
+    renderLookup({ loadMembers: async () => Promise.reject(new Error("HTTP 500")) });
     await search("1000001");
     expect(await screen.findByRole("link", { name: "東京1" })).toBeInTheDocument();
     expect(screen.queryByText(/いまの名簿に/)).not.toBeInTheDocument();
@@ -244,6 +245,12 @@ describe("fetchZipDistricts / fetchDistrictsMeta（fetch の境界、#120）", (
     vi.stubGlobal("fetch", vi.fn(async () => response(500, "error", "text/plain")));
     await expect(fetchZipDistricts("1000001")).rejects.toThrow(/HTTP 500/);
     await expect(fetchDistrictsMeta()).rejects.toThrow(/HTTP 500/);
+  });
+
+  it("選挙区の議員のファイルが無ければ null（氏名を出さないだけで、検索は失敗にしない）", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => response(404, "not found", "text/html")));
+    expect(await fetchDistrictMembers()).toBeNull();
+    expect(fetch).toHaveBeenCalledWith("/data/districts/members.json");
   });
 
   it("meta.json は JSON なら返す", async () => {

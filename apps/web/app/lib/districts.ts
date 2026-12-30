@@ -4,7 +4,7 @@
  * 入力欄はその 1 ファイルだけを fetch する。解決は市区町村の粒度で、候補が複数なら全部並べる（推定しない）。
  */
 import type { DistrictsMeta, House, ZipDistricts } from "@seiji-kiroku/shared";
-import { DIET_ASSEMBLY_IDS } from "./data-contract";
+import { DIET_ASSEMBLY_IDS, type MemberSummary } from "./data-contract";
 
 export const ZIP_NOT_FOUND = "該当する郵便番号が見つかりません";
 /** 会社・役所などの個別番号は KEN_ALL（住所の郵便番号）に無い。 */
@@ -14,6 +14,7 @@ export const ZIP_MULTIPLE = "この郵便番号は複数の選挙区にまたが
 /** build/client 相対。nginx は /data/ を 1h キャッシュで配信する。 */
 export const DISTRICTS_DATA_PATH = "data/districts";
 export const DISTRICTS_META_URL = `/${DISTRICTS_DATA_PATH}/meta.json`;
+export const DISTRICT_MEMBERS_URL = `/${DISTRICTS_DATA_PATH}/members.json`;
 
 export const ZIP_PREFIX_LENGTH = 3;
 
@@ -52,6 +53,16 @@ export function membersByDistrictUrl(house: House, district: string): string {
 
 /** 参議院の比例代表（全国で 1 つ）の、名簿での選挙区名。 */
 export const SANGIIN_PROPORTIONAL = "比例";
+
+/** 郵便番号の結果に氏名を出す人。 */
+export type SeatMember = Pick<MemberSummary, "id" | "name" | "group" | "house" | "district">;
+
+/** 国会の、比例でない選挙区の現職。トップに名簿の全件（gzip 約 50KB）を読ませないために抜き出す（#441）。 */
+export function seatMembers(members: readonly MemberSummary[]): SeatMember[] {
+  return members
+    .filter((m) => m.current !== false && (m.assemblyId ?? DIET_ASSEMBLY_IDS[m.house]) === DIET_ASSEMBLY_IDS[m.house] && !/^(比例|（比）)/.test(m.district))
+    .map(({ id, name, group, house, district }) => ({ id, name, group, house, district }));
+}
 
 export const SHUGIIN_BLOCKS_SOURCE = { name: "公職選挙法 別表第二", url: "https://laws.e-gov.go.jp/law/325AC1000000100" };
 

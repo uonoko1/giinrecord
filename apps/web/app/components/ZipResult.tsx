@@ -4,13 +4,12 @@
  */
 import { Link } from "react-router";
 import type { Assembly, DistrictsMeta, House, ZipDistricts } from "@seiji-kiroku/shared";
-import { assemblyPath, disclosureForPrefecture, isLocalMember } from "../lib/assemblies";
-import type { MemberSummary } from "../lib/data-contract";
-import { SANGIIN_PROPORTIONAL, SHUGIIN_BLOCKS_SOURCE, ZIP_MULTIPLE, membersByDistrictUrl, prefecturesOf, shugiinBlocksOf, splitMunicipalitiesOf } from "../lib/districts";
+import { assemblyPath, disclosureForPrefecture } from "../lib/assemblies";
+import { SANGIIN_PROPORTIONAL, SHUGIIN_BLOCKS_SOURCE, type SeatMember, ZIP_MULTIPLE, membersByDistrictUrl, prefecturesOf, shugiinBlocksOf, splitMunicipalitiesOf } from "../lib/districts";
 import { formatDate } from "../lib/format";
 
 /** `members` が null なのは名簿を読めなかったとき。氏名は出さず、選挙区のリンクだけを出す。 */
-export type Found = { zip: string; districts: ZipDistricts; meta: DistrictsMeta | null; members: readonly MemberSummary[] | null };
+export type Found = { zip: string; districts: ZipDistricts; meta: DistrictsMeta | null; members: readonly SeatMember[] | null };
 
 type Source = { name: string; url: string };
 
@@ -84,7 +83,7 @@ function DietRow({ label, house, districts, members, children }: { label: string
             <Link className="zip__district" to={membersByDistrictUrl(house, district)}>
               {district}
             </Link>
-            {members && <SeatMembers members={members.filter((m) => m.house === house && !isLocalMember(m) && m.current !== false && m.district === district)} />}
+            {members && <SeatMembers members={members.filter((m) => m.house === house && m.district === district)} />}
           </div>
         ))}
         <div className="zip__seat">{children}</div>
@@ -93,7 +92,7 @@ function DietRow({ label, house, districts, members, children }: { label: string
   );
 }
 
-function SeatMembers({ members }: { members: MemberSummary[] }) {
+function SeatMembers({ members }: { members: SeatMember[] }) {
   if (members.length === 0) return <span>いまの名簿に、この選挙区の議員は載っていません</span>;
   return (
     <ul className="zip__members">

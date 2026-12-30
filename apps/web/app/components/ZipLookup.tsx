@@ -5,8 +5,7 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router";
 import type { Assembly, DistrictsMeta, ZipDistricts } from "@seiji-kiroku/shared";
-import type { MemberSummary } from "../lib/data-contract";
-import { DISTRICTS_META_URL, ZIP_NOT_FOUND, ZIP_NOT_FOUND_HINT, normalizeZip, readJsonOrNull, zipShardUrl } from "../lib/districts";
+import { DISTRICTS_META_URL, DISTRICT_MEMBERS_URL, type SeatMember, ZIP_NOT_FOUND, ZIP_NOT_FOUND_HINT, normalizeZip, readJsonOrNull, zipShardUrl } from "../lib/districts";
 import { type Found, ZipResult } from "./ZipResult";
 
 export const ZIP_INVALID = "郵便番号は7桁で入力してください";
@@ -14,7 +13,7 @@ export const ZIP_FETCH_FAILED = "取得に失敗しました";
 
 export type ZipLookupFn = (zip: string) => Promise<ZipDistricts | null>;
 export type DistrictsMetaLoader = () => Promise<DistrictsMeta | null>;
-export type MembersLoader = () => Promise<readonly MemberSummary[]>;
+export type MembersLoader = () => Promise<readonly SeatMember[] | null>;
 
 /** null は「見つからない」、例外は「取得に失敗しました」（readJsonOrNull の分け方、Issue 120）。 */
 export async function fetchZipDistricts(zip: string): Promise<ZipDistricts | null> {
@@ -27,8 +26,9 @@ export async function fetchDistrictsMeta(): Promise<DistrictsMeta | null> {
   return readJsonOrNull<DistrictsMeta>(await fetch(DISTRICTS_META_URL), DISTRICTS_META_URL);
 }
 
-/** 名簿は gzip 約 50KB なので、郵便番号でさがした人にだけ読ませる。 */
-const importMembers: MembersLoader = async () => (await import("../lib/members")).members;
+export async function fetchDistrictMembers(): Promise<SeatMember[] | null> {
+  return readJsonOrNull<SeatMember[]>(await fetch(DISTRICT_MEMBERS_URL), DISTRICT_MEMBERS_URL);
+}
 
 type Props = { assemblies?: readonly Assembly[]; lookup?: ZipLookupFn; loadMeta?: DistrictsMetaLoader; loadMembers?: MembersLoader };
 
@@ -38,7 +38,7 @@ type State =
   | { status: "message"; text: string }
   | ({ status: "found" } & Found);
 
-export function ZipLookup({ assemblies = [], lookup = fetchZipDistricts, loadMeta = fetchDistrictsMeta, loadMembers = importMembers }: Props) {
+export function ZipLookup({ assemblies = [], lookup = fetchZipDistricts, loadMeta = fetchDistrictsMeta, loadMembers = fetchDistrictMembers }: Props) {
   const [mounted, setMounted] = useState(false);
   const [input, setInput] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
