@@ -196,6 +196,17 @@ describe("/members", () => {
     });
   });
 
+  it("市区町村名を入れて何にも一致しないときは、郵便番号でさがせるトップへ送る。ほかの一致があれば出さない", async () => {
+    const user = userEvent.setup();
+    renderMembers();
+    const box = screen.getByRole("searchbox", { name: /氏名/ });
+    await user.type(box, "世田谷区");
+    expect(screen.getByRole("link", { name: "トップの郵便番号の欄" })).toHaveAttribute("href", "/");
+    await user.clear(box);
+    await user.type(box, "愛知県");
+    expect(screen.queryByRole("link", { name: "トップの郵便番号の欄" })).not.toBeInTheDocument();
+  });
+
   it("データ取得前（0名）でも落ちず、取得前と示す", () => {
     renderMembers([]);
     expect(screen.getByText("取得前です。")).toBeInTheDocument();

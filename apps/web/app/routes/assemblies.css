@@ -25,6 +25,11 @@
 .assembly-facts__item { display: contents; }
 .assembly-facts dt { color: var(--muted); }
 .assembly-facts dd { margin: 0; }
+.assembly-seats { margin: 0; font-size: 13px; }
+.assembly-seats > div { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--rule); }
+.assembly-seats dt { flex: 0 0 7em; }
+.assembly-seats dd { margin: 0; }
+.assembly-district { margin: 0; padding: 14px 0 4px; font-size: 14px; font-weight: 700; color: var(--brass); }
 .assembly-members { list-style: none; margin: 0; padding: 0; }
 .assembly-member { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .assembly-member__link { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; text-decoration: none; color: var(--ink); }
