@@ -436,9 +436,9 @@ function whereLabel(detail: MemberDetail, assembly: Assembly | null): string {
   return isLocalMember(detail) ? assemblyLabel(detail, assembly) : HOUSE_LABEL[detail.house];
 }
 
-/** その議会で、会派の欄が同じ議員の一覧（「無所属」など会派でない欄もある）。元職の欄の値は現職だけの一覧に無いことがあるので、元職も含める。 */
-function groupFilterPath(detail: MemberDetail, group: string): string {
-  return `/members?${membersQueryString({ assemblyId: memberAssemblyId(detail), group, district: "", includeFormer: detail.current === false })}`;
+/** その議会で、会派か選挙区の欄が同じ議員の一覧（「無所属」など会派でない欄もある）。元職の欄の値は現職だけの一覧に無いことがあるので、元職も含める。 */
+function filterPath(detail: MemberDetail, field: { group?: string; district?: string }): string {
+  return `/members?${membersQueryString({ assemblyId: memberAssemblyId(detail), group: "", district: "", ...field, includeFormer: detail.current === false })}`;
 }
 
 function affiliation(detail: MemberDetail, assembly: Assembly | null = null): string {
@@ -548,11 +548,17 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
       <p className="member-kana">{detail.kana}</p>
       <h1 className="member-name">{detail.name}</h1>
       <p className="member-affil">
-        {[where, term?.district].filter(Boolean).join(" ・ ")}
+        {where}
+        {term?.district && (
+          <>
+            {" ・ "}
+            <a href={filterPath(detail, { district: term.district })}>{term.district}</a>
+          </>
+        )}
         {term?.group && (
           <>
             {" ・ "}
-            <a href={groupFilterPath(detail, term.group)}>{term.group}</a>
+            <a href={filterPath(detail, { group: term.group })}>{term.group}</a>
           </>
         )}
         {detail.current === false && " ・ 元職"}

@@ -42,18 +42,32 @@ describe("/assemblies/{id} 地方議会", () => {
     for (const word of EVALUATIVE_WORDS) expect(container.textContent).not.toContain(word);
   });
 
-  it("議員一覧: その議会の議員だけをかな順に、会派・選挙区つきで /members/{id} へリンク。元職は明記", () => {
+  it("議員: その議会の議員だけを選挙区ごとに、会派つきで /members/{id} へリンク。元職は明記", () => {
     renderPage("pref-04");
-    const list = screen.getByRole("list", { name: "議員" });
-    const links = within(list).getAllByRole("link");
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/members/p_04_000002", "/members/p_04_000003", "/members/p_04_000001"]);
-    const row = links[0]!.closest("li")!;
-    expect(row).toHaveTextContent("みやぎ県民の声");
-    expect(row).toHaveTextContent("石巻市・牡鹿郡");
-    expect(links[1]!.closest("li")).toHaveTextContent("元職");
+    const section = screen.getByRole("region", { name: "選挙区ごとの議員" });
+    const seats = within(section).getAllByRole("list").map((ul) => [ul.getAttribute("aria-labelledby"), [...ul.querySelectorAll("a")].map((a) => a.getAttribute("href"))]);
+    expect(seats).toHaveLength(3);
+    expect(Object.fromEntries(seats)).toEqual({
+      "district-仙台市青葉区": ["/members/p_04_000001"],
+      "district-気仙沼・本吉": ["/members/p_04_000003"],
+      "district-石巻市・牡鹿郡": ["/members/p_04_000002"],
+    });
+    expect(within(section).getByRole("list", { name: "石巻市・牡鹿郡" })).toHaveTextContent("みやぎ県民の声");
+    expect(within(section).getByRole("list", { name: "気仙沼・本吉" })).toHaveTextContent("元職");
     // 見出しの人数は**現職だけ**（#355）。一覧には元職も「元職」の印つきで載る（3人並ぶ）
     expect(screen.getByText("2 名")).toBeInTheDocument();
+  });
+
+  it("選挙区の名前から、その選挙区の見出しへ跳べる", () => {
+    renderPage("pref-04");
+    const links = within(screen.getByRole("navigation", { name: "選挙区" })).getAllByRole("link");
     expect(links).toHaveLength(3);
+    for (const a of links) expect(document.getElementById(decodeURIComponent(a.getAttribute("href")!.slice(1)))).toHaveTextContent(a.textContent!);
+  });
+
+  it("名前・会派でさがす人は、その議会に絞った議員一覧へ行ける", () => {
+    renderPage("pref-04");
+    expect(screen.getByRole("link", { name: /宮城県議会の議員一覧/ })).toHaveAttribute("href", "/members?assembly=pref-04");
   });
 
   it("会期一覧: sessions.json の並びのまま、会期の原文・議決日・表決件数・出典（公式）", () => {
@@ -99,7 +113,7 @@ describe("/assemblies/{id} 国会", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("参議院");
     expect(screen.getByRole("link", { name: /議員一覧/ })).toHaveAttribute("href", "/members?assembly=diet-sangiin");
     expect(screen.getByRole("link", { name: /本会議採決/ })).toHaveAttribute("href", "/rollcalls");
-    expect(screen.getByText(/^氏名の一覧/).closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByText(/^選挙区ごとの氏名の一覧/).closest("details")).not.toHaveAttribute("open");
     expect(screen.getByText("3 名")).toBeInTheDocument();
   });
   it("元職を含む全員の議員ページへ、JS 無しでも着ける", () => {
@@ -114,10 +128,10 @@ describe("/assemblies/{id} 国会", () => {
         <AssemblyPage id="diet-shugiin" data={withLocal} sessions={sessions} allMembers={roster} />
       </MemoryRouter>,
     );
-    const details = screen.getByText("氏名の一覧（元職を含む 2 名）").closest("details")!;
+    const details = screen.getByText("選挙区ごとの氏名の一覧（元職を含む 2 名）").closest("details")!;
     expect([...details.querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["青木 現", "/members/h_1"],
-      ["渡辺 元", "/members/h_2"],
+      ["渡辺 元（元職）", "/members/h_2"],
     ]);
   });
   it("衆議院: 個人の投票記録が公開されていない事実を1文で示し、採決へのリンクは出さない", () => {

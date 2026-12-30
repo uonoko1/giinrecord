@@ -88,15 +88,14 @@ describe("Home", () => {
     expect(within(entry).getByRole("button", { name: "選挙区をさがす" })).toBeInTheDocument();
   });
 
-  it("プリレンダー（JS 無し）の HTML では入力欄の代わりに /members へのリンクを出す", () => {
+  it("プリレンダー（JS 無し）の HTML では入力欄の代わりに、選挙区ごとに議員が並ぶ議会のページへ送る", () => {
     const html = renderToString(
       <MemoryRouter>
         <Home data={dataset} />
       </MemoryRouter>,
     );
     expect(html).not.toContain("<input");
-    expect(html).toContain('href="/members"');
-    expect(html).toContain("選挙区からさがす");
+    expect(html).toMatch(/href="\/assemblies"[^>]*>選挙区からさがす/);
   });
 
   it("最近の本会議採決は日付降順で上位4件を出し、各件が採決ページへリンクする", () => {
