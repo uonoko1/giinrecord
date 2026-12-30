@@ -5,7 +5,7 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { Assembly, Bill, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, LawAbbreviations, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
@@ -99,6 +99,11 @@ export async function rollCallPaths(dataDir: string): Promise<string[]> {
 
 export async function readRollCallIndex(dataDir: string): Promise<RollCallSummary[]> {
   return (await readJson<RollCallSummary[]>(path.join(dataDir, "rollcalls", "index.json"))) ?? [];
+}
+
+/** `laws/abbreviations.json`（e-Gov法令検索の略称）。無ければ、略称では見つからないだけ。 */
+export function readLawAbbreviations(dataDir: string): Promise<LawAbbreviations | null> {
+  return readJson<LawAbbreviations>(path.join(dataDir, "laws", "abbreviations.json"));
 }
 
 export async function readRollCall(dataDir: string, session: string, id: string): Promise<RollCall | null> {
