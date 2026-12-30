@@ -13,7 +13,8 @@
     "smoke": "tsx scripts/smoke.ts",
     "browser-check": "tsx scripts/browser-check.ts",
     "fonts": "tsx scripts/fonts.ts",
-    "font-subset": "tsx scripts/font-subset.ts"
+    "font-subset": "tsx scripts/font-subset.ts",
+    "font-subset-check": "tsx scripts/font-subset-check.ts"
   },
   "dependencies": {
     "@react-router/node": "^7.18.7",

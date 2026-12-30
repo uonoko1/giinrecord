@@ -20,7 +20,8 @@ Issue #168。Google Fonts は訪問者の IP を Google に送るため、Shippo
 | 純粋関数（CSS の解析・生成）とテスト | `apps/web/app/lib/self-hosted-fonts.ts` |
 | 純粋関数（明朝700 が描く字を集める） | `apps/web/app/lib/head-font-chars.ts`（HTML から）/ `head-font-data-chars.ts`（`data/` から）/ `head-font-data-source.ts`（`data/` の読み取り） |
 | 純粋関数（サブセットの `unicode-range`・字一覧） | `apps/web/app/lib/font-subset.ts` |
-| **サブセットが `data/` を覆っているかの検査** | `apps/web/app/lib/font-subset-coverage.test.ts`（`pnpm test` で毎回走る） |
+| **サブセットが `data/` を覆っているかの検査** | `apps/web/scripts/font-subset-check.ts`（日次の ETL が公開のあとに流す。手元では `pnpm --filter web font-subset-check`） |
+| サブセットが壊れていないかの検査 | `apps/web/app/lib/font-subset-coverage.test.ts`（`pnpm test` で毎回走る） |
 | nginx | `deploy/nginx/site.conf`: `/fonts/` は `Cache-Control: public, max-age=604800`（ファイル名にハッシュが無いので immutable にしない） |
 
 ## 分割方式
@@ -104,10 +105,9 @@ Google の分割は「1 字のために 66 KB」を実在させる。`/members` 
 **`―` は滋賀の賛否 PDF のセルの記号で、凡例が引けない会期に 9 個出る**）。
 **#759（秋田県議会 pref-05、41 名）で 943 → 979 字になった**（2026-09-13 に作り直し。
 **増えた 8 字は `丈憂湯瓜薄邉鉱館`**——**秋田の議員の氏名と選挙区**）。
-**`pnpm test` の `font-subset-coverage.test.ts` が落ちて気づいた**——
-**議会を足したら、この検査が必ず教えてくれる。**
+**議会を足したら、`pnpm --filter web font-subset-check` を流すこと**（`pnpm test` では落ちない。下の「足りなくなったとき」）。
 
-> #### **議会を足したときだけではない——`--sessions` を広げたときも落ちる**（#901。**2 県が続けて踏んだ**）
+> #### **議会を足したときだけではない——`--sessions` を広げたときも足りなくなる**（#901。**2 県が続けて踏んだ**）
 >
 > | 県 | 足りなかった字 | 何の記号か | 字数 |
 > |---|---|---|---|
@@ -123,8 +123,7 @@ Google の分割は「1 字のために 66 KB」を実在させる。`/members` 
 > **寄せると凡例が引けなくなる県が出る**（#901 奈良の `―` U+2015 ↔ `-` U+002D。`local-assemblies.ts`）。
 > **サブセットを作り直すのが正しい。**
 >
-> **#901 で県を広げる担当者は、`pnpm test` まで通してから PR を出すこと**——
-> **`pnpm --filter @seiji-kiroku/etl test` だけでは気づかない**（この検査は `apps/web` にある）。
+> **県を広げる担当者は、`pnpm --filter web font-subset-check` を通してから PR を出すこと。**
 >
 > #### ⚠ **2 県が同時に広げると、このファイルが衝突する**（#967 ↔ #968 で実際に起きた）
 >
@@ -134,7 +133,7 @@ Google の分割は「1 字のために 66 KB」を実在させる。`/members` 
 > **正しい直し方**: **先にマージされた版を土台に rebase し、手順 B で作り直す。**
 > **検算は「増える方向にしかならないこと」**——
 > **減る方向の数字が出たら、どちらかの字を落としている。**
-> **`font-subset-coverage.test.ts` が「今の `data/` に出る字が 1 字残らず入っているか」を見るので、
+> **`pnpm --filter web font-subset-check` が「今の `data/` に出る字が 1 字残らず入っているか」を見るので、
 > 作り直したあとに必ず走らせること。**
 >
 > **作り直すときは `NODE_OPTIONS=--max-old-space-size=8192` を忘れないこと**（手順 B）——
@@ -222,9 +221,15 @@ node apps/web/scripts/font-transfer-bench.mjs <buildDir> <ラベル> > out.json
 「記録が出ない」ではないので許容している。**許容していないのは「気づけないこと」**で、
 転送量も箱も変わらないため、**検査が無ければ誰も気づかない**。
 
-`apps/web/app/lib/font-subset-coverage.test.ts` が `pnpm test` で毎回、
-**いまの `data/` に出る字が 1 字残らずサブセットに入っているか**を検査する。
-新しい議員が入って字が増えたら**ここで落ちる**。落ちたら下の手順で作り直す。
+日次の ETL が、公開のあとに `apps/web/scripts/font-subset-check.ts` で
+**いまの `data/` に出る字が 1 字残らずサブセットに入っているか**を見る。足りなければ、その字と氏名を出して赤になり、
+失敗の Issue が立つ。下の手順 B で作り直す。県議会の月次のデータも同じ `data/` に在るので、翌朝までに気づく。
+
+**`pnpm test` では落とさない。** 新人の氏名の字は毎月増えうる。以前はここで落としていて、1 県の新人 1 人で
+全県のデータの PR が止まる形だった。`pnpm test` で落ちるのは、どの端末にも字形の無い字（外字・`U+FFFD`）が
+`data/` に入ったときと、サブセットの字数が減ったとき・一覧と実物が食い違ったときだけである。
+
+**議会を足す・`--sessions` を広げる PR では、`pnpm --filter web font-subset-check` を手で流し、同じ PR でフォントも作り直す。**
 
 > **この検査が見るのは `data/` 側だけ**である。
 > **静的な語（`.tag` の「事実」、`/terms` の見出しなど）が増える経路は、何も守っていない。**
@@ -287,7 +292,10 @@ python3 -m venv .venv && .venv/bin/pip install 'fonttools[woff]'
 （Linux の Chromium で消え、Windows の描画でもごく薄くなる）。太さを 1 画素以上に保つ命令へ替える。
 別の字で落ちたら、輪郭が横線 1 本の字ならスクリプトの `CHARS` に足す。
 
-**B. 明朝700 のサブセットを作り直す（`font-subset-coverage.test.ts` が落ちたとき、または A のあと）**
+**B. 明朝700 のサブセットを作り直す（日次の `font-subset-check` が赤になったとき、または A のあと）**
+
+`data/` の字が増えただけなら 1 のビルドは要らない。前の一覧に `data/` の字を足して作る:
+`HTML_CHARS_CACHE=public/fonts/shippori-mincho-700.subset.txt PYFTSUBSET=<絶対パス>/pyftsubset pnpm --filter web font-subset`
 
 1. `pnpm --filter web build` — **先にビルドする**（HTML 全ページから静的な語を集めるため）
 2. `NODE_OPTIONS=--max-old-space-size=8192 PYFTSUBSET=.venv/bin/pyftsubset pnpm --filter web font-subset`
@@ -306,7 +314,7 @@ python3 -m venv .venv && .venv/bin/pip install 'fonttools[woff]'
    **「数十分」と書いていたのは高負荷時の値**で、条件を書かずに一般化していた（#520 のレビュー指摘）。
    キャッシュの根拠は「常に遅いから」ではなく、**途中で落ちるとやり直しになるから**である
    （実装時に 1,400/1,466 まで進んだところでプロセスが消え、全部やり直しになった）。
-3. `pnpm --filter web test` — 覆えているか、消し忘れが無いかを検査する
+3. `pnpm --filter web font-subset-check` で覆えているか、`pnpm --filter web test` で壊れていないか・消し忘れが無いかを検査する
 4. `public/fonts/` と `fonts.css` の差分をコミットする
 
 **C. どちらの場合も最後に**

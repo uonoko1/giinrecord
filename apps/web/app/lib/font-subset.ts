@@ -63,6 +63,15 @@ export function parseSubsetChars(text: string): Set<string> {
   return out;
 }
 
+/** 私用領域・未割り当て・制御・置換文字。どの端末にも字形が無いので、書体が替わるのではなく読めない */
+const UNREADABLE = /[\p{Co}\p{Cn}\p{Cs}\p{Cc}\uFFFD]/u;
+
+/** サブセットに無い字を、端末の書体で読める字（`fallback`）と読めない字（`unreadable`）に分ける */
+export function missingFromSubset(needed: Iterable<string>, subset: ReadonlySet<string>): { fallback: string[]; unreadable: string[] } {
+  const missing = [...needed].filter((c) => !subset.has(c)).sort();
+  return { fallback: missing.filter((c) => !UNREADABLE.test(c)), unreadable: missing.filter((c) => UNREADABLE.test(c)) };
+}
+
 /** fonts.css に置く 1 面。`renderFontsCss` がそのまま並べられる形にする。 */
 export function subsetFace(chars: Iterable<string>) {
   return {
