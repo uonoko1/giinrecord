@@ -139,6 +139,11 @@ describe("地方議員の出典（#346）", () => {
     );
   });
 
+  it("取得日時は、国会のものではなくその議会のものを日本時間で出す", () => {
+    render(<MemberPage detail={detail} meta={meta} assembly={miyagi} localSources={localSources} />);
+    expect(footer()).toHaveTextContent("取得 2026.08.24 21:12");
+  });
+
   it("国会の出典は1件も出ない", () => {
     render(<MemberPage detail={detail} meta={meta} assembly={miyagi} localSources={localSources} />);
     const hrefs = within(footer()).getAllByRole("link").map((a) => a.getAttribute("href") ?? "");
