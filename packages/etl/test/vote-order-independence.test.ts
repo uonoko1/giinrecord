@@ -8,7 +8,6 @@ import * as saga from "../src/sources/local/saga/votes-pdf.ts";
 import * as akita from "../src/sources/local/akita/votes-pdf.ts";
 import { UNKNOWN_CELL } from "../src/sources/local/akita/votes-pdf.ts";
 import * as shiga from "../src/sources/local/shiga/votes-pdf.ts";
-import "./pdf-once.ts";
 
 /**
  * # 「票のセルは、渡されたアイテムの並び順に依らない」ことを固定する（Issue #1002）

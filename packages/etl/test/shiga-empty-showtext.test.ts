@@ -3,10 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
-import { getDocument, OPS } from "../src/sources/pdfjs.ts";
+import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { CMAP_OPTIONS } from "../src/sources/local/pdf-cmap.ts";
 import { parseVotePdf } from "../src/sources/local/shiga/votes-pdf.ts";
-import "./pdf-once.ts";
 
 // ===========================================================================
 // Issue #927 — **CMap を渡しても滋賀の 3 本に空の showText が 21 回残る。その 21 回は何か。**
