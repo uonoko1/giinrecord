@@ -481,18 +481,18 @@ function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSession
         </p>
       )}
       <div className="assemblies-table-wrap">
-        <table className="assemblies-table" aria-label="国会の収録範囲">
-          <thead>
-            <tr>
-              <th scope="col">院</th>
-              <th scope="col">記録の種類</th>
-              <th scope="col">回次</th>
-              <th scope="col">件数</th>
-              <th scope="col">議員</th>
-              <th scope="col">出典</th>
+        <table role="table" className="assemblies-table table-stack" aria-label="国会の収録範囲">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">院</th>
+              <th role="columnheader" scope="col">記録の種類</th>
+              <th role="columnheader" scope="col">回次</th>
+              <th role="columnheader" scope="col">件数</th>
+              <th role="columnheader" scope="col">議員</th>
+              <th role="columnheader" scope="col">出典</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {diet.map((d) => (
               <DietRows key={d.assemblyId} coverage={d} />
             ))}
@@ -522,24 +522,24 @@ function DietRows({ coverage: d }: { coverage: DietCoverage }) {
   return (
     <>
       {rows.map((r, i) => (
-        <tr key={r.key}>
+        <tr role="row" key={r.key}>
           {i === 0 && (
-            <th scope="row" rowSpan={rows.length}>
+            <th role="rowheader" className="table-stack__lead" scope="row" rowSpan={rows.length}>
               <Link to={assemblyPath(d.assemblyId)}>{d.name}</Link>
             </th>
           )}
-          <td>{r.kind}</td>
-          <td className="num">
+          <td role="cell" className="table-stack__title">{r.kind}</td>
+          <td role="cell" className="num">
             <SessionRangeCell range={r.range} unit={r.unit} />
           </td>
-          <td className="num">{r.count === null ? "—" : `${n(r.count)} 件`}</td>
+          <td role="cell" className="num">{r.count === null ? "—" : `${n(r.count)} 件`}</td>
           {i === 0 && (
-            <td className="num" rowSpan={rows.length}>
+            <td role="cell" className="table-stack__lead num" rowSpan={rows.length}>
               {n(d.members)} 名
             </td>
           )}
           {i === 0 && (
-            <td rowSpan={rows.length}>
+            <td role="cell" className="table-stack__lead" rowSpan={rows.length}>
               <ExternalLink href={d.sourceUrl}>
                 議員一覧（公式）
               </ExternalLink>
