@@ -17,7 +17,7 @@ import type { MemberAssemblyCount } from "@seiji-kiroku/shared";
 const DESCRIPTION = "国会議員が本会議でどう投票したか、どの法案を出したか、本会議と委員会で何を発言したか。地方議会は議員ごとの表決を。公式記録だけを、そのまま並べます。評価はしません。";
 
 export function meta({ location }: MetaArgs) {
-  return seoMeta({ description: DESCRIPTION, pathname: location.pathname });
+  return seoMeta({ title: "国会と地方議会の議員の賛否・提出法案・発言", description: DESCRIPTION, pathname: location.pathname });
 }
 
 const RECENT_LIMIT = 4;

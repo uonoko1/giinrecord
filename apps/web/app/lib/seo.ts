@@ -42,7 +42,7 @@ export function canonicalUrl(origin: string, pathname: string): string {
 }
 
 export interface SeoInput {
-  /** Without the site name; omitted on the home page. */
+  /** Without the site name. */
   title?: string;
   description: string;
   pathname: string;

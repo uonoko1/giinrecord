@@ -94,13 +94,31 @@ describe("/assemblies/{id} 地方議会", () => {
 });
 
 describe("/assemblies/{id} 国会", () => {
-  it("参議院: 議員一覧は /members?assembly=diet-sangiin へ、採決は /rollcalls へリンクし、議員を並べない", () => {
+  it("参議院: 議員一覧は /members?assembly=diet-sangiin へ、採決は /rollcalls へリンクし、氏名の一覧は閉じておく", () => {
     renderPage("diet-sangiin");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("参議院");
     expect(screen.getByRole("link", { name: /議員一覧/ })).toHaveAttribute("href", "/members?assembly=diet-sangiin");
     expect(screen.getByRole("link", { name: /本会議採決/ })).toHaveAttribute("href", "/rollcalls");
-    expect(screen.queryByRole("list", { name: "議員" })).toBeNull();
+    expect(screen.getByText(/^氏名の一覧/).closest("details")).not.toHaveAttribute("open");
     expect(screen.getByText("3 名")).toBeInTheDocument();
+  });
+  it("元職を含む全員の議員ページへ、JS 無しでも着ける", () => {
+    const [current] = members;
+    const roster: MemberSummary[] = [
+      { ...current!, id: "h_2", house: "shugiin", name: "渡辺 元", kana: "わたなべ はじめ", current: false },
+      { ...current!, id: "h_1", house: "shugiin", name: "青木 現", kana: "あおき げん" },
+      { ...current!, id: "m_1", house: "sangiin" },
+    ];
+    render(
+      <MemoryRouter>
+        <AssemblyPage id="diet-shugiin" data={withLocal} sessions={sessions} allMembers={roster} />
+      </MemoryRouter>,
+    );
+    const details = screen.getByText("氏名の一覧（元職を含む 2 名）").closest("details")!;
+    expect([...details.querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["青木 現", "/members/h_1"],
+      ["渡辺 元", "/members/h_2"],
+    ]);
   });
   it("衆議院: 個人の投票記録が公開されていない事実を1文で示し、採決へのリンクは出さない", () => {
     renderPage("diet-shugiin");
@@ -139,7 +157,7 @@ describe("meta", () => {
   });
   it("canonical は /assemblies/{id}", () => {
     const tags = routeMeta({ location: { pathname: "/assemblies/diet-sangiin" }, params: { id: "diet-sangiin" } } as unknown as Parameters<typeof routeMeta>[0]);
-    expect(tags).toContainEqual({ title: "参議院 ・ 議員レコード" });
+    expect(tags).toContainEqual({ title: "参議院の議員一覧 ・ 議員レコード" });
     expect(tags).toContainEqual({ tagName: "link", rel: "canonical", href: "/assemblies/diet-sangiin" });
   });
 });

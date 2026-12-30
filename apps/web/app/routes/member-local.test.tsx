@@ -108,12 +108,12 @@ describe("地方議員の議員ページ: 表決の行は凡例付きの原文",
 });
 
 describe("地方議員の議員ページ: meta", () => {
-  it("pageTitle は「{氏名}（{議会}・{選挙区}）の表決記録」", () => {
-    expect(pageTitle(detail, miyagi)).toBe("宮城 太郎（宮城県議会・仙台市青葉区）の表決記録");
+  it("pageTitle は「{氏名}（{議会}・{選挙区}）の賛否（表決記録）」", () => {
+    expect(pageTitle(detail, miyagi)).toBe("宮城 太郎（宮城県議会・仙台市青葉区）の賛否（表決記録）");
   });
   it("description に議会名を含み、評価語を含まない", () => {
     const tags = routeMeta({ data: { detail, meta, assembly: miyagi }, location: { pathname: "/members/p_04_000001" } } as unknown as Parameters<typeof routeMeta>[0]);
-    expect(tags).toContainEqual({ title: "宮城 太郎（宮城県議会・仙台市青葉区）の表決記録 ・ 議員レコード" });
+    expect(tags).toContainEqual({ title: "宮城 太郎（宮城県議会・仙台市青葉区）の賛否（表決記録） ・ 議員レコード" });
     const desc = (tags.find((t) => "name" in t && t.name === "description") as { content: string }).content;
     expect(desc).toContain("宮城県議会");
     expect(desc).toContain("凡例");

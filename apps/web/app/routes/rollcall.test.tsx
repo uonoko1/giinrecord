@@ -90,9 +90,10 @@ describe("RollCallPage フッター", () => {
 
 describe("meta()", () => {
   const args = { data: { rollCall, meta }, location: { pathname: "/rollcalls/221/r_1" } } as unknown as Parameters<typeof routeMeta>[0];
-  it("title は案件名", () => {
-    const tags = routeMeta(args);
-    expect(tags).toContainEqual({ title: `${rollCall.title} ・ 議員レコード` });
+  it("title は案件名・議決日・賛否で、議事日程の番号は付けない", () => {
+    const title = "日程第１１　森林法の一部を改正する法律案（内閣提出、衆議院送付）";
+    const tags = routeMeta({ ...args, data: { rollCall: { ...rollCall, title }, meta } });
+    expect(tags).toContainEqual({ title: "森林法の一部を改正する法律案（内閣提出、衆議院送付） ・ 参議院 2026.07.24 採決の賛否 ・ 議員レコード" });
     expect(tags).toContainEqual({ name: "description", content: expect.stringContaining("2026.07.24") });
   });
   it("canonical と OGP（article）を持つ", () => {
