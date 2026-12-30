@@ -1,14 +1,9 @@
 /**
- * Issue #325: catch-all（`*`）ルート。どのルートにも一致しなかった URL の画面。
+ * どのルートにも一致しない URL の画面。これが無いと React Router は何も描かず、nginx の SPA fallback の
+ * `<title>Loading...</title>` のまま止まる。nginx はこの本文を 404 で返す
+ * （deploy/nginx/site.conf の `try_files … =404` + `error_page 404 /__spa-fallback.html`）。
  *
- * これが無いと、React Router は未知のパスに対して何も描かず、nginx が返した SPA fallback の
- * `<title>Loading...</title>` のまま止まっていた。nginx は同じ本文を **404** で返す
- * （deploy/nginx/site.conf の `try_files … =404` + `error_page 404 /__spa-fallback.html`）ので、
- * ステータスと画面の両方が「無い」を表すようになる。
- *
- * meta は /compare（#104）と同じく noindex だけ。canonical も OGP も出さない：
- * 存在しない URL に正規 URL は無く、出せば「実在するページ」の signal になってしまう。
- * 何が入っていて何が入っていないかは /coverage に書いてあるので、そこへ導線を置く。
+ * canonical も OGP も出さない。存在しない URL に正規 URL は無く、出せば実在するページの signal になる。
  */
 import { Link } from "react-router";
 import { CoverBrand } from "../components/CoverBrand";
@@ -32,7 +27,7 @@ export default function NotFound() {
       <main className="page">
         <header className="cover">
           <CoverBrand to="/" />
-          <h1 className="cover__title">ページが見つかりません</h1>
+          <h1 className="cover__title">{TITLE}</h1>
           <p className="cover__lead">
             指定された URL のページはありません。アドレスの打ち間違いか、以前あった URL が変わったか、まだこのサイトに入っていない記録です。
           </p>
