@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { DATA, measuredRollCalls, measuredUnmatched, publishedMembers, publishedMeta, publishedRollCalls } from "./published-data.ts";
+import { DATA, measuredRollCalls, measuredUnmatched, extraMemberFields, publishedMeta, publishedRollCalls } from "./published-data.ts";
 
 /** 公表した data/ を読み直して数える。固定した数は測った範囲（2026-12-17 の議決まで）に当てる */
 const PREF = "pref-19";
@@ -45,6 +45,5 @@ test("山梨: 名簿に寄らない氏名は、いまの名簿に居ない 4 人
 });
 
 test("山梨: 名簿には、住所・電話・写真を出さない", () => {
-  const keys = new Set(publishedMembers(PREF).flatMap((m) => Object.keys(m)));
-  assert.deepEqual([...keys].sort(), ["asOf", "assemblyId", "counts", "current", "district", "group", "id", "kana", "name", "profileUrl", "sourceUrl"]);
+  assert.deepEqual(extraMemberFields(PREF), []);
 });

@@ -34,6 +34,19 @@ describe("地方議員の議員ページ（#158）: 表紙と注記", () => {
     expect(screen.getByRole("link", { name: "議員一覧（公式）" })).toHaveAttribute("href", detail.sourceUrl);
   });
 
+  it("元職は、名簿に載っていた日と載っていなかった日を出し、理由は書かない。本人の載っていない一覧へは送らない", () => {
+    const { rerender } = render(<MemberPage detail={{ ...detail, current: false, lastListedOn: "2026-12-28", unlistedOn: "2027-01-05" }} meta={meta} assembly={miyagi} />);
+    expect(document.querySelector(".member-affil")).toHaveTextContent("自由民主党・県民会議 ・ 元職");
+    const note = screen.getByTestId("member-former");
+    expect(note).toHaveTextContent("いまの宮城県議会の議員名簿には載っていません。");
+    expect(note).toHaveTextContent("2026.12.28 までは載っていて、2027.01.05 には載っていませんでした。");
+    expect(note).toHaveTextContent("理由と日は確かめていないので、出していません。");
+    expect(screen.queryByRole("link", { name: /議員(プロフィール|一覧)（公式）/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["すべて4件", "表決4件"]);
+    rerender(<MemberPage detail={detail} meta={meta} assembly={miyagi} />);
+    expect(screen.queryByTestId("member-former")).not.toBeInTheDocument();
+  });
+
   it("冒頭に議会名と出典（議会の公式ページ・議会ページへのリンク）を1文で示し、評価語を含まない", () => {
     const { container } = renderPage();
     const notice = screen.getByText(/宮城県議会の記録です/);

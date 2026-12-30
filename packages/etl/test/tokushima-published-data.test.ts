@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { TOKUSHIMA_HOST } from "../src/sources/local/tokushima/site.ts";
-import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
+import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-36/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -317,7 +317,7 @@ test("#865/#901 本番 pref-36: sourceUrl はすべて https://www.pref.tokushim
 
 /** **名簿 36 人に kana / district / group が揃っている**（#632 の検算が効く議会）。 */
 test("#865 本番 pref-36: 36 人全員に kana・選挙区・会派がある", { skip: !hasData }, () => {
-  const tokushima = publishedMembers(PREF);
+  const tokushima = publishedRoster(PREF);
   assert.ok(rosterSizeIsPlausible(tokushima.length, 36), `母数（${tokushima.length}）`);
   assert.deepEqual(tokushima.filter((m) => m.kana === "").map((m) => m.name), [], "かなの無い議員");
   assert.deepEqual(tokushima.filter((m) => m.district === "").map((m) => m.name), [], "選挙区の無い議員");

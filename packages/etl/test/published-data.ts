@@ -60,8 +60,16 @@ export const publishedRollCalls = (pref: LocalPref): LocalRollCall[] => {
 };
 export const publishedMeta = (pref: LocalPref): LocalAssemblyMeta => readJson("assemblies", pref, "meta.json");
 export const publishedUnmatched = (pref: LocalPref): LocalUnmatchedName[] => readJson("assemblies", pref, "unmatched.json");
+/** ページのある議員（元職を含む） */
 export const publishedMembers = (pref: LocalPref): LocalMember[] =>
   readJson<LocalMember[]>("members", "index.json").filter((m) => m.assemblyId === pref);
+/** いまの名簿に載っている議員 */
+export const publishedRoster = (pref: LocalPref): LocalMember[] => publishedMembers(pref).filter((m) => m.current);
+
+/** 議員の行に出してよい欄。名簿に載っていても、住所・電話・写真は出さない */
+const MEMBER_FIELDS: readonly string[] = ["asOf", "assemblyId", "counts", "current", "district", "group", "id", "kana", "lastListedOn", "name", "profileUrl", "sourceUrl", "unlistedOn"];
+export const extraMemberFields = (pref: LocalPref): string[] =>
+  [...new Set(publishedMembers(pref).flatMap((m) => Object.keys(m)))].filter((k) => !MEMBER_FIELDS.includes(k));
 
 /** 測った範囲の採決（中身は公表したまま） */
 export const measuredRollCalls = (pref: LocalPref): LocalRollCall[] => {
@@ -94,12 +102,19 @@ export const measuredPeople = (pref: LocalPref): { id: string; name: string; cou
   return [...people.values()].sort((a, b) => cmp(a.id, b.id));
 };
 
-/** 測ったときに寄らなかった氏名の行。採決 id は測った範囲に絞る */
+/** 測った範囲の票のうち、測ったときに寄らなかった氏名の行。その後に本人の元職のページへ付いた票も含む */
 export const measuredUnmatched = (pref: LocalPref): LocalUnmatchedName[] => {
-  const ids = new Set(measuredRollCalls(pref).map((r) => r.id));
-  return publishedUnmatched(pref).filter((u) => wasUnmatched(pref, u))
-    .map((u) => ({ ...u, rollCallIds: u.rollCallIds.filter((id) => ids.has(id)) }))
-    .filter((u) => u.rollCallIds.length > 0);
+  const key = (u: { nameText: string; group: string }): string => `${u.nameText}\t${u.group}`;
+  const now = new Map(publishedUnmatched(pref).map((u) => [key(u), u]));
+  const rows = new Map<string, LocalUnmatchedName>();
+  for (const rc of measuredRollCalls(pref)) {
+    for (const v of rc.votes.filter((v) => wasUnmatched(pref, v))) {
+      const row = rows.get(key(v)) ?? { ...now.get(key(v)), nameText: v.nameText, group: v.group, rollCallIds: [] };
+      row.rollCallIds.push(rc.id);
+      rows.set(key(v), row);
+    }
+  }
+  return [...rows.values()].map((u) => ({ ...u, rollCallIds: u.rollCallIds.sort(cmp) })).sort((a, b) => cmp(a.nameText, b.nameText) || cmp(a.group, b.group));
 };
 
 /** 測った範囲の採決と、測ったときの名簿の大きさから組み直した `sessionRosterCoverage` */
@@ -110,6 +125,13 @@ export const measuredCoverage = (pref: LocalPref): LocalAssemblyMeta["sessionRos
   }));
   return sessionRosterCoverageOf(then, Array.from({ length: MEASURED[pref].members }, (_, i) => ({ id: `m${i}` })));
 };
+
+/**
+ * 全会期の `sessionRosterCoverage` を、元職も名簿に居る人として数え直したもの。元職の票は本人に付いているので、分からない氏名に数えない。
+ * これで席が大きく入れ替わっていれば、選挙の前の会期をいまの名簿だけで読んでいる。元職を外して数えると、改選のたびに正しいデータが赤くなる。
+ */
+export const coverageWithFormer = (pref: LocalPref): LocalAssemblyMeta["sessionRosterCoverage"] =>
+  sessionRosterCoverageOf(publishedRollCalls(pref), publishedMembers(pref).map(({ id }) => ({ id })));
 
 /** 測った範囲の採決から数え直した `meta.json`。`meta.json` そのものの一致は `published-invariants.test.ts` が見る */
 export const measuredMeta = (pref: LocalPref): LocalAssemblyMeta => {

@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { MIE_HOST } from "../src/sources/local/mie/site.ts";
-import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
+import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-24/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -25,7 +25,7 @@ const PREF = "pref-24";
 const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
 const meta = (): LocalAssemblyMeta => measuredMeta(PREF);
-const members = (): LocalMember[] => publishedMembers(PREF);
+const members = (): LocalMember[] => publishedRoster(PREF);
 
 test("#901 本番 pref-24: 採決 733 / セル 34,590 / 名簿 47 人（meta.json と実物が一致する）", { skip: !hasData }, () => {
   const m = meta();

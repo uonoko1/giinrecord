@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { MIYAGI_HOST } from "../src/sources/local/miyagi/site.ts";
-import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
+import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, silencedMembers, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-04/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -27,7 +27,7 @@ const PREF = "pref-04";
 const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
 const meta = (): LocalAssemblyMeta => measuredMeta(PREF);
-const members = (): LocalMember[] => publishedMembers(PREF);
+const members = (): LocalMember[] => publishedRoster(PREF);
 
 test("#901 本番 pref-04: 採決 584・セル 33,815・不明セル 29（11 会期。#865 の 133 / 7,448 から広げた）", { skip: !hasData }, () => {
   const m = meta();

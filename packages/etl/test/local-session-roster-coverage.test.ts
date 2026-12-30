@@ -8,7 +8,7 @@ import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kirok
 import {
   buildLocalAssembly, LOCAL_TERM_DAYS, MIYAGI_ASSEMBLY, SEATS_CHANGED_FLAG, sessionRosterCoverageOf, validateLocalAssemblies, writeLocalAssembly,
 } from "../src/local-assemblies.ts";
-import { DATA, LOCAL_PREFS, measuredCoverage } from "./published-data.ts";
+import { DATA, LOCAL_PREFS, measuredCoverage, coverageWithFormer } from "./published-data.ts";
 
 /**
  * **一般選挙の境をまたいだ寄せに、痕跡を残す**（Issue #951）。
@@ -107,11 +107,9 @@ test("#951 本番 data/: 16 議会 195 会期の seatsChanged 分布（最大 5�
   const prefs = await localPrefs();
   assert.equal(prefs.length, 16, "16 議会ぶんを見ていること（母数。#757）");
   const rows = LOCAL_PREFS.flatMap((p) => measuredCoverage(p));
-  const published: { pref: string; row: LocalAssemblyMeta["sessionRosterCoverage"][number] }[] = [];
   for (const p of prefs) {
     const cov = (await metaOf(p)).sessionRosterCoverage;
     assert.ok(Array.isArray(cov) && cov.length > 0, `${p}: sessionRosterCoverage が無い（以降の検算が空回りする）`);
-    published.push(...cov.map((row) => ({ pref: p, row })));
   }
   // **母数を 3 通りで持つ**（会期・採決・票）。**どれか 1 つが痩せても気づける**
   assert.equal(rows.length, 195, "会期の合計");
@@ -122,9 +120,9 @@ test("#951 本番 data/: 16 議会 195 会期の seatsChanged 分布（最大 5�
   for (const r of rows) hist.set(r.seatsChanged, (hist.get(r.seatsChanged) ?? 0) + 1);
   assert.deepEqual(Object.fromEntries([...hist].sort((a, b) => a[0] - b[0])), { 0: 104, 1: 21, 2: 45, 3: 9, 4: 8, 5: 8 });
   assert.equal(Math.max(...rows.map((r) => r.seatsChanged)), 5, "今までに実際に起きた最大の入れ替わり");
-  // **本丸**: **いま公表している全会期で、印が付く会期は 0 件**（**16 議会を全部見たうえでの 0**）
-  assert.deepEqual(published.filter(({ row }) => row.seatsChanged >= SEATS_CHANGED_FLAG).map(({ pref, row }) => `${pref} ${row.sessionId} (${row.date}): ${row.seatsChanged}`), [],
-    `seatsChanged >= ${SEATS_CHANGED_FLAG} の会期`);
+  // **本丸**: いま公表している全会期で、選挙の前の会期をいまの名簿だけで読んでいるものは 0 件（16 議会を全部見たうえでの 0）
+  assert.deepEqual(LOCAL_PREFS.flatMap((p) => coverageWithFormer(p)
+    .filter((c) => c.seatsChanged >= SEATS_CHANGED_FLAG).map((c) => `${p} ${c.sessionId}: ${c.seatsChanged}`)), []);
   // **線が今の実測の外にあること**（**内側に引けば、今すぐ赤くなって誰も見なくなる**。#785）
   assert.ok(SEATS_CHANGED_FLAG > 5, "線は今までに起きた最大（5）より外に在る");
 });

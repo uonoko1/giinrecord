@@ -119,3 +119,10 @@ test("#1494 CLI は公開済みの会期を data/ から読み、欠けていれ
   const n = defaultSessionsFor("aomori");
   assert.match(stdout, new RegExp(`^ASKED=${n},${n + published.length}$`, "m"));
 });
+
+test("CLI は公開済みの名簿と比べてから書く（名簿が空で返ってきたら、元職にせずその県を止める）", async () => {
+  await assert.rejects(
+    runCli("miyagi", ["--sessions", "1"], "async () => ({ roster: { members: [], asOf: '2026-12-31' }, rollCalls: [], sessions: [], sources: [] })"),
+    /名簿が一度に \d+ 人減った/,
+  );
+});

@@ -6,7 +6,7 @@ import type { AssemblySession, LocalMemberDetail, LocalRollCall } from "@seiji-k
 import { countMismatchesOf } from "../src/local-assemblies.ts";
 import { localNameKey, matchByExact, matchBySubsequence, matchBySurnamePrefix } from "../src/sources/local/name-match.ts";
 import {
-  DATA, flatName, LOCAL_PREFS, MEASURED, publishedMembers, publishedMeta, publishedRollCalls, publishedUnmatched, rosterSizeIsPlausible,
+  DATA, flatName, LOCAL_PREFS, MEASURED, publishedMembers, publishedMeta, publishedRollCalls, publishedRoster, publishedUnmatched, rosterSizeIsPlausible,
 } from "./published-data.ts";
 import type { LocalPref } from "./published-data.ts";
 
@@ -42,7 +42,7 @@ test("全会期: meta.json の件数は実ファイルを数え直した値と�
     const cells = rcs.flatMap((r) => r.votes);
     const { checked, mismatches } = countMismatchesOf(rcs);
     assert.deepEqual(meta.counts, {
-      members: publishedMembers(pref).length, rollcalls: rcs.length, cells: cells.length,
+      members: publishedRoster(pref).length, rollcalls: rcs.length, cells: cells.length,
       unknownCells: cells.filter((v) => v.value.raw === "不明").length, unmatchedNames: publishedUnmatched(pref).length,
     }, `${pref}/meta.json の counts`);
     assert.deepEqual(meta.countChecked, checked, `${pref}/meta.json の countChecked`);
@@ -100,7 +100,7 @@ test("全会期: 同じ議決日の採決には同じ議員が 1 回ずつ並ぶ
 /** 退いた議員は名簿からも消える。名簿に残っているのに列ごと減ったら、読み落としか名簿の取り残し */
 test("新しい会期: いまの名簿に居る議員が、前の議決日から列ごと消えていない", () => {
   assert.deepEqual(violations((pref, rcs) => {
-    const roster = new Map<string, string>(publishedMembers(pref).map((m) => [m.id, m.name]));
+    const roster = new Map<string, string>(publishedRoster(pref).map((m) => [m.id, m.name]));
     const days = [...groupBy(rcs, (r) => r.date).values()].map((rs) => rs[0]).sort((a, b) => (a.date < b.date ? -1 : 1));
     return days.flatMap((day, i) => {
       const prev = days[i - 1];
@@ -225,7 +225,8 @@ test("名簿: 全員に選挙区・会派・かながあり、id が重ならず
   for (const pref of LOCAL_PREFS) {
     const ms = publishedMembers(pref);
     const { members, rosterAsOf } = MEASURED[pref];
-    assert.ok(rosterSizeIsPlausible(ms.length, members), `${pref}: 名簿 ${ms.length} 人（測ったとき ${members} 人）`);
+    const seated = publishedRoster(pref).length;
+    assert.ok(rosterSizeIsPlausible(seated, members), `${pref}: 名簿 ${seated} 人（測ったとき ${members} 人）`);
     assert.equal(new Set(ms.map((m) => m.id)).size, ms.length, `${pref}: id の重複`);
     assert.deepEqual(ms.filter((m) => m.name === "" || m.district === "" || m.group === "").map((m) => m.id), [], `${pref}: 氏名・選挙区・会派が空`);
     // 青森と秋田の名簿のページにはふりがなが無い。推定で埋めていないことを見る

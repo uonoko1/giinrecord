@@ -5,7 +5,7 @@ import { parseVotePdf } from "../src/sources/local/saga/votes-pdf.ts";
 import { parseRoster } from "../src/sources/local/saga/roster.ts";
 import { matchName } from "../src/sources/local/saga/rollcalls.ts";
 import { defaultSessionsFor, LOCAL_TERM_DAYS, SEATS_CHANGED_FLAG, sessionRosterCoverageOf } from "../src/local-assemblies.ts";
-import { measuredCoverage, publishedMeta } from "./published-data.ts";
+import { coverageWithFormer, measuredCoverage } from "./published-data.ts";
 
 /**
  * # 佐賀の `--sessions` の既定を 2 → 13 にした根拠（Issue #901 / #961）
@@ -315,7 +315,7 @@ test("#901/#951 本番に出した 13 会期は seatsChanged が最大 1（線 1
   const cov = measuredCoverage("pref-41");
   assert.equal(cov.length, 13, "**母数**——13 会期ぶんある（#951 の検査が数える単位）");
   assert.equal(Math.max(...cov.map((c) => c.seatsChanged)), 1, "**最大 1**（字の食い違い 1 人ぶん）");
-  assert.deepEqual(publishedMeta("pref-41").sessionRosterCoverage.filter((c) => c.seatsChanged >= SEATS_CHANGED_FLAG).map((c) => c.sessionId), [], "全会期でも印の付く会期は 0");
+  assert.deepEqual(coverageWithFormer("pref-41").filter((c) => c.seatsChanged >= SEATS_CHANGED_FLAG).map((c) => c.sessionId), [], "全会期でも、選挙の前の会期をいまの名簿だけで読んでいない");
   // **否定的対照**: 線そのものは動く値であること（`SEATS_CHANGED_FLAG` を読んでいる）
   assert.ok(cov.every((c) => c.seatsChanged < SEATS_CHANGED_FLAG));
   assert.equal(SEATS_CHANGED_FLAG, 10, "線（変わったらこのテストの意味も変わる）");

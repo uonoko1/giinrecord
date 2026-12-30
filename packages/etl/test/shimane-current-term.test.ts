@@ -6,7 +6,7 @@ import { runShimane, type Fetcher } from "../src/sources/local/shimane/index.ts"
 import { PETITION_INDEX_URL } from "../src/sources/local/shimane/petitions.ts";
 import { DISTRICT_PAGES } from "../src/sources/local/shimane/roster.ts";
 import { parseVotePdf } from "../src/sources/local/shimane/votes-pdf.ts";
-import { MEASURED, publishedMeta, publishedRollCalls, publishedUnmatched } from "./published-data.ts";
+import { MEASURED, measuredCoverage, publishedMeta, publishedRollCalls, publishedUnmatched } from "./published-data.ts";
 import { before, on, speakers, vices } from "./shimane-speakers.ts";
 
 /**
@@ -111,8 +111,8 @@ test("#1273 本番 pref-32: 足した 9 会期は 420 採決・15,116 票。最�
     "2023-06": 27, "2023-09": 30, "2023-11": 45, "2024-02": 93, "2024-06": 36, "2024-09": 35, "2024-11": 61, "2025-02": 89, "2025-05-rinji": 4,
   });
   assert.deepEqual([added.length, added.flatMap((r) => r.votes).length], [420, 15_116]);
-  // いまの名簿の 35 人は全員、どの会期の表決にも出てくる。選挙をまたげば出てこない人が出る
-  for (const c of publishedMeta("pref-32").sessionRosterCoverage.filter((c) => c.sessionId in perSession)) {
+  // 測ったときの名簿の 35 人は全員、どの会期の表決にも出てくる。選挙をまたげば出てこない人が出る
+  for (const c of measuredCoverage("pref-32").filter((c) => c.sessionId in perSession)) {
     assert.deepEqual([c.rosterSeen, c.rosterAbsent, c.unmatchedNames], [35, 0, c.sessionId === "2025-05-rinji" ? 0 : 1], c.sessionId);
   }
   assert.ok(added.every((r) => r.date > "2023-05-17"), "名簿の掲載日より後");

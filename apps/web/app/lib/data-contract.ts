@@ -3,7 +3,7 @@
  * These mirror the types the contract says will be added to `packages/shared`;
  * once they land there (ETL PBI), replace this file with re-exports.
  */
-import type { Assembly, AssemblyId, AssemblyKind, BillReferral, DatasetMeta, DatasetSource, DietAssemblyId, LocalAssemblyMeta, House, LocalVote, LocalRollCall, LocalRollCallSummary, Member, MemberId, RollCall, RollCallSummary, SourceHouse, SourceKind, VoteValue } from "@seiji-kiroku/shared";
+import type { Assembly, AssemblyId, AssemblyKind, BillReferral, DatasetMeta, DatasetSource, DietAssemblyId, LocalAssemblyMeta, House, LocalMember, LocalVote, LocalRollCall, LocalRollCallSummary, Member, MemberId, RollCall, RollCallSummary, SourceHouse, SourceKind, VoteValue } from "@seiji-kiroku/shared";
 
 export type { Assembly, AssemblyId, AssemblyKind, DatasetMeta, DatasetSource, DietAssemblyId, LocalAssemblyMeta, LocalVote, LocalRollCall, LocalRollCallSummary, RollCall, RollCallSummary, SourceHouse, SourceKind, VoteValue };
 
@@ -40,7 +40,7 @@ export interface MemberSummary {
  * 発言は `members/{id}/speeches.json`（`MemberSpeeches`）にあり、議員ページは発言タブを開いたときに実行時 fetch する。
  * 件数は `Member.counts.speeches` に残るので、取りに行く前でもタブの件数は出せる。
  */
-export interface MemberDetail extends Member {
+export interface MemberDetail extends Member, Pick<LocalMember, "lastListedOn" | "unlistedOn"> {
   timeline: TimelineEntry[];
 }
 

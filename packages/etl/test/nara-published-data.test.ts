@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { NARA_HOST } from "../src/sources/local/nara/site.ts";
-import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, publishedMembers, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
+import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, publishedRoster, publishedMeta, publishedRollCalls, rosterSizeIsPlausible } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-29/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -30,7 +30,7 @@ const PREF = "pref-29";
 const rollCalls = (): LocalRollCall[] => measuredRollCalls(PREF);
 const hasData = (() => { try { return statSync(join(DIR, "meta.json")).isFile(); } catch { return false; } })();
 const meta = (): LocalAssemblyMeta => measuredMeta(PREF);
-const members = (): LocalMember[] => publishedMembers(PREF);
+const members = (): LocalMember[] => publishedRoster(PREF);
 
 test("#865/#901 本番 pref-29: 採決 180 × 議員 40 = 7,200 セル、未突合 0", { skip: !hasData }, () => {
   const m = meta();
