@@ -13,6 +13,7 @@
 .rollcall-title { margin: 6px 0 0; font-family: var(--font-head); font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: 0.02em; }
 .rollcall-tally { margin-top: 14px; padding-top: 12px; border-top: 1.5px solid var(--brass-on-cover); font-family: var(--font-head); font-size: 16px; font-weight: 700; }
 .rollcall-note { margin-top: 6px; font-size: 12px; line-height: 1.6; opacity: 0.8; }
+.rollcall-legend { display: flex; flex-wrap: wrap; column-gap: 14px; }
 
 /* 会派 */
 .rollcall-group { padding: 0 20px; }
