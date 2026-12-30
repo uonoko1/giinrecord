@@ -1,8 +1,7 @@
 /**
- * ブランド画像のラスタライズ（#129）。brand/icon-square.svg と brand/og-image.svg を sharp で PNG にし、
- * favicon.ico は PNG を ICO コンテナに詰める（Vista 以降のブラウザはすべて PNG 入り ICO を読む）。
- * 入出力はメモリ上の Buffer だけで、同じ SVG からは同じバイト列になる（sharp は時刻などのメタデータを書かない）。
- * ファイル I/O は scripts/brand-assets.ts が担う。
+ * brand/*.svg を PNG と favicon.ico にする。
+ * sharp は時刻などのメタデータを書かないので、同じ SVG からは同じバイト列になる。
+ * favicon.ico は PNG 入り ICO（Vista 以降のブラウザはすべて読む）。
  */
 import sharp from "sharp";
 
@@ -13,6 +12,8 @@ export interface BrandSources {
   og: Buffer;
 }
 
+type IcoEntry = { size: number; png: Buffer };
+
 export const ICO_SIZES = [16, 32, 48] as const;
 
 export const RASTER_OUTPUTS = [
@@ -22,7 +23,7 @@ export const RASTER_OUTPUTS = [
   { name: "og-image.png", source: "og", width: 1200, height: 630 },
 ] as const satisfies readonly { name: string; source: keyof BrandSources; width: number; height: number }[];
 
-/** SVG を指定サイズの PNG に。density を上げてから resize するので小さいサイズでも線が潰れない。 */
+/** density を上げてから resize する。上げないと小さいサイズで線が潰れる。 */
 async function rasterize(svg: Buffer, width: number, height: number): Promise<Buffer> {
   return sharp(svg, { density: 384 })
     .resize(width, height, { fit: "fill", kernel: "lanczos3" })
@@ -30,8 +31,8 @@ async function rasterize(svg: Buffer, width: number, height: number): Promise<Bu
     .toBuffer();
 }
 
-/** PNG 群を ICO に詰める（ICONDIR + ICONDIRENTRY×n + PNG データ）。 */
-export function encodeIco(entries: { size: number; png: Buffer }[]): Buffer {
+/** ICONDIR(6) + ICONDIRENTRY(16)×n + PNG データ。幅・高さの 256 は 0 と書く。 */
+export function encodeIco(entries: IcoEntry[]): Buffer {
   const header = Buffer.alloc(6);
   header.writeUInt16LE(0, 0); // reserved
   header.writeUInt16LE(1, 2); // type: icon
@@ -53,11 +54,11 @@ export function encodeIco(entries: { size: number; png: Buffer }[]): Buffer {
   return Buffer.concat([header, dir, ...entries.map((e) => e.png)]);
 }
 
-/** ICO のディレクトリを読む（テスト・検証用）。PNG 入り ICO のみ想定。 */
-export function parseIcoDirectory(ico: Buffer): { size: number; png: Buffer }[] {
+/** PNG 入り ICO だけを読む。 */
+export function parseIcoDirectory(ico: Buffer): IcoEntry[] {
   if (ico.length < 6 || ico.readUInt16LE(0) !== 0 || ico.readUInt16LE(2) !== 1) throw new Error("not an ICO file");
   const n = ico.readUInt16LE(4);
-  const out: { size: number; png: Buffer }[] = [];
+  const out: IcoEntry[] = [];
   for (let i = 0; i < n; i++) {
     const o = 6 + i * 16;
     const w = ico.readUInt8(o);
@@ -68,11 +69,10 @@ export function parseIcoDirectory(ico: Buffer): { size: number; png: Buffer }[] 
   return out;
 }
 
-/** 出力ファイル名 → バイト列。 */
 export async function renderBrandAssets(sources: BrandSources): Promise<Map<string, Buffer>> {
   const out = new Map<string, Buffer>();
   for (const o of RASTER_OUTPUTS) out.set(o.name, await rasterize(sources[o.source], o.width, o.height));
-  const icoEntries = [];
+  const icoEntries: IcoEntry[] = [];
   for (const size of ICO_SIZES) icoEntries.push({ size, png: await rasterize(sources.icon, size, size) });
   out.set("favicon.ico", encodeIco(icoEntries));
   return out;
