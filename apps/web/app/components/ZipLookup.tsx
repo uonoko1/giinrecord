@@ -41,12 +41,12 @@ export function ZipLookup({ lookup = fetchZipDistricts, loadMeta = fetchDistrict
 
   useEffect(() => setMounted(true), []);
 
-  // プリレンダーされた HTML（JS 無し）では一覧への入口だけ
+  // プリレンダーされた HTML（JS 無し）では入口だけ。議員一覧の絞り込みは JS が要るので、選挙区ごとに並ぶ議会のページへ送る
   if (!mounted) {
     return (
-      <Link className="entry__link" to="/members">
+      <Link className="entry__link" to="/assemblies">
         選挙区からさがす
-        <span className="entry__sub">　議員一覧で選挙区を選ぶ</span>
+        <span className="entry__sub">　議会のページに、選挙区ごとの議員の一覧</span>
       </Link>
     );
   }

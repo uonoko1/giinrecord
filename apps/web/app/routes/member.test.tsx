@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { DIET_ASSEMBLIES, type MemberDetail, type MemberSpeeches, type MemberSummary, type SpeechEntry } from "../lib/data-contract";
@@ -59,10 +59,10 @@ describe("MemberPage 表紙の公式へのリンク", () => {
   });
 });
 
-describe("MemberPage 表紙の会派の欄のリンク", () => {
-  const scopeOf = (over: Partial<MemberDetail>, roster: MemberSummary[]) => {
+describe("MemberPage 表紙の会派・選挙区の欄のリンク", () => {
+  const scopeOf = (over: Partial<MemberDetail>, roster: MemberSummary[], name = "自由民主党・無所属の会") => {
     render(<MemberPage detail={{ ...detail, ...over }} meta={meta} />);
-    const href = screen.getByRole("link", { name: "自由民主党・無所属の会" }).getAttribute("href")!;
+    const href = screen.getByRole("link", { name }).getAttribute("href")!;
     return membersScopeFromQuery(new URL(href, "https://example.test").searchParams, DIET_ASSEMBLIES, roster);
   };
   const summary = { house: "sangiin", assemblyId: "diet-sangiin", group: "自由民主党・無所属の会" } as MemberSummary;
@@ -72,6 +72,12 @@ describe("MemberPage 表紙の会派の欄のリンク", () => {
   });
   it("元職は、同じ欄の現職がいなくても本人が一覧に出るよう、元職も含めて絞る", () => {
     expect(scopeOf({ current: false }, [{ ...summary, current: false }])).toMatchObject({ group: "自由民主党・無所属の会", includeFormer: true });
+  });
+  it("選挙区の欄は、その院の同じ選挙区の議員に絞った一覧へのリンク。元職なら元職も含める", () => {
+    const { district } = detail.terms[0]!;
+    expect(scopeOf({}, [{ ...summary, district }], district)).toMatchObject({ assemblyId: "diet-sangiin", district, group: "", includeFormer: false });
+    cleanup();
+    expect(scopeOf({ current: false }, [{ ...summary, district, current: false }], district)).toMatchObject({ district, includeFormer: true });
   });
 });
 

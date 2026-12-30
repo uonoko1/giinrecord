@@ -9,6 +9,7 @@ import { members as bundledMembers } from "../lib/members";
 import { formatDate, formatDateTime } from "../lib/format";
 import { memberAssemblyId } from "../lib/member-search";
 import { isCurrentMember } from "../lib/members-count";
+import { groupByDistrict } from "../lib/by-district";
 import { seoMeta } from "../lib/seo";
 import "../styles/pages.css";
 import "./assemblies.css";
@@ -41,8 +42,6 @@ export default function AssemblyRoute({ data = bundled, sessions, allMembers }: 
   const { id = "" } = useParams();
   return <AssemblyPage id={id} data={data} sessions={sessions} allMembers={allMembers} />;
 }
-
-const collator = new Intl.Collator("ja");
 
 /** 名簿の全件（lib/members.ts）を読む。議員 1 人ずつの氏名・ふりがな・会派・選挙区を並べるため（#441 で Dataset から分けた）。 */
 export function AssemblyPage({ id, data = bundled, sessions = bundledSessions(), allMembers = bundledMembers }: PageSources & { id: string }) {
@@ -102,7 +101,7 @@ function AssembliesLink() {
   );
 }
 
-const byKana = (members: readonly MemberSummary[]) => [...members].sort((a, b) => collator.compare(a.kana, b.kana));
+const FORMER = "元職";
 
 function DietSections({ assembly, members, data }: { assembly: Assembly; members: readonly MemberSummary[]; data: Dataset }) {
   const sangiin = assembly.id === "diet-sangiin";
@@ -121,34 +120,48 @@ function DietSections({ assembly, members, data }: { assembly: Assembly; members
       {!sangiin && <p className="note">衆議院は本会議の個人別の投票記録を公表していません。所属会派の態度は「推定」として区別して示します。</p>}
       {/* /members の一覧は 200 名で折りたたむので（#340）、JS 無しで全員のページへ着ける道はここだけ */}
       <details>
-        <summary>氏名の一覧（元職を含む {members.length.toLocaleString("ja-JP")} 名）</summary>
-        <div className="links">
-          {byKana(members).map((m) => (
-            <Link key={m.id} to={`/members/${m.id}`}>
-              {m.name}
-            </Link>
+        <summary>選挙区ごとの氏名の一覧（元職を含む {members.length.toLocaleString("ja-JP")} 名）</summary>
+        <dl className="assembly-seats">
+          {groupByDistrict(members).map(({ district, members: seat }) => (
+            <div key={district}>
+              <dt>{district}</dt>
+              <dd className="links">
+                {seat.map((m) => (
+                  <Link key={m.id} to={`/members/${m.id}`}>
+                    {m.name}
+                    {m.current === false && `（${FORMER}）`}
+                  </Link>
+                ))}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </details>
     </section>
   );
 }
 
+const districtAnchor = (district: string) => `district-${district}`;
+
 function LocalSections({ assembly, members, sessions }: { assembly: Assembly; members: MemberSummary[]; sessions: readonly AssemblySession[] }) {
   const disclosure = disclosureFor(assembly.id);
-  const sorted = byKana(members);
+  const seats = groupByDistrict(members);
   const rollcallCount = sessions.reduce((n, x) => n + x.rollcalls, 0);
   return (
     <>
-      {/* 0 件のときにリンクを出すと、空の一覧が「表決が無かった」と読める（#757） */}
-      {rollcallCount > 0 && (
-        <section className="section entry" aria-label="さがす">
+      <section className="section entry" aria-label="さがす">
+        {/* 0 件のときにリンクを出すと、空の一覧が「表決が無かった」と読める（#757） */}
+        {rollcallCount > 0 && (
           <Link className="entry__link" to={`/assemblies/${assembly.id}/rollcalls`}>
             本会議表決
             <span className="entry__sub">　{rollcallCount.toLocaleString("ja-JP")} 件　議案名・議決日・各議員の表決</span>
           </Link>
-        </section>
-      )}
+        )}
+        <Link className="entry__link" to={`/members?assembly=${assembly.id}`}>
+          {assembly.name}の議員一覧
+          <span className="entry__sub">　名前・ふりがな・会派・選挙区でさがす</span>
+        </Link>
+      </section>
       {disclosure && (
         <section className="section" aria-labelledby="assembly-disclosure-heading">
           <h2 id="assembly-disclosure-heading" className="section__title">
@@ -185,22 +198,38 @@ function LocalSections({ assembly, members, sessions }: { assembly: Assembly; me
 
       <section className="section" aria-labelledby="assembly-members-heading">
         <h2 id="assembly-members-heading" className="section__title">
-          議員
+          選挙区ごとの議員
         </h2>
-        {sorted.length === 0 ? (
+        {seats.length === 0 ? (
           <p className="note">取得前です。</p>
         ) : (
-          <ul className="assembly-members" aria-label="議員">
-            {sorted.map((m) => (
-              <li key={m.id} className="assembly-member">
-                <Link className="assembly-member__link" to={`/members/${m.id}`}>
-                  <span className="assembly-member__kana">{m.kana}</span>
-                  <span className="assembly-member__name">{m.name}</span>
-                </Link>
-                <span className="assembly-member__meta">{[m.group, m.district, m.current === false ? "元職" : undefined].filter(Boolean).join(" ・ ")}</span>
-              </li>
+          <>
+            <nav className="links" aria-label="選挙区">
+              {seats.map(({ district }) => (
+                <a key={district} href={`#${districtAnchor(district)}`}>
+                  {district}
+                </a>
+              ))}
+            </nav>
+            {seats.map(({ district, members: seat }) => (
+              <div key={district}>
+                <h3 id={districtAnchor(district)} className="assembly-district">
+                  {district}
+                </h3>
+                <ul className="assembly-members" aria-labelledby={districtAnchor(district)}>
+                  {seat.map((m) => (
+                    <li key={m.id} className="assembly-member">
+                      <Link className="assembly-member__link" to={`/members/${m.id}`}>
+                        <span className="assembly-member__kana">{m.kana}</span>
+                        <span className="assembly-member__name">{m.name}</span>
+                      </Link>
+                      <span className="assembly-member__meta">{[m.group, m.current === false ? FORMER : undefined].filter(Boolean).join(" ・ ")}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </>
         )}
       </section>
 
