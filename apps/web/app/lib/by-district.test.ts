@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { groupByDistrict } from "./by-district";
+import { distinctDistricts, groupByDistrict } from "./by-district";
 import type { MemberSummary } from "./data-contract";
 
 const published = JSON.parse(readFileSync(join(import.meta.dirname, "../../../../data/members/index.json"), "utf8")) as MemberSummary[];
@@ -30,4 +30,8 @@ describe("groupByDistrict", () => {
     const kana = tokyo.members.map((m) => m.kana);
     expect(kana).toEqual([...kana].sort(new Intl.Collator("ja").compare));
   });
+});
+
+it("distinctDistricts は北海道から順に並べ、合区は先の県の位置、比例は最後に置く", () => {
+  expect(distinctDistricts(["比例", "愛知", undefined, "鳥取・島根", "東京", "北海道", "東京", "岡山"])).toEqual(["北海道", "東京", "愛知", "鳥取・島根", "岡山", "比例"]);
 });

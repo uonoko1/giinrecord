@@ -1,5 +1,5 @@
-/** 採決ページの並べ替えと、議案との突き合わせだけを持つ。票の良し悪しは判定しない。 */
-import type { Bill } from "@seiji-kiroku/shared";
+/** 採決ページの並べ替えと、議案・議員の名簿との突き合わせだけを持つ。票の良し悪しは判定しない。 */
+import type { Bill, MemberTerm } from "@seiji-kiroku/shared";
 import type { RollCall, RollCallSummary } from "./data-contract";
 
 type Group = RollCall["groups"][number];
@@ -10,8 +10,8 @@ export function groupsBySize(groups: readonly Group[]): Group[] {
   return [...groups].sort((a, b) => b.size - a.size);
 }
 
-export function votesByGroup(votes: readonly Vote[]): Map<string, Vote[]> {
-  const map = new Map<string, Vote[]>();
+export function votesByGroup<V extends Vote>(votes: readonly V[]): Map<string, V[]> {
+  const map = new Map<string, V[]>();
   for (const v of votes) {
     const list = map.get(v.group);
     if (list) list.push(v);
@@ -24,6 +24,23 @@ export function votesByGroup(votes: readonly Vote[]): Map<string, Vote[]> {
 export function unlistedGroups(groups: readonly Group[], votes: readonly Vote[]): string[] {
   const listed = new Set(groups.map((g) => g.group));
   return [...new Set(votes.map((v) => v.group))].filter((g) => !listed.has(g));
+}
+
+/** 参議院議員の任期（日本国憲法第 46 条）。 */
+const TERM_YEARS = 6;
+
+function termCovers(date: string, to: string): boolean {
+  const previousEnd = `${Number(to.slice(0, 4)) - TERM_YEARS}${to.slice(4)}`;
+  return previousEnd < date && date <= to;
+}
+
+/**
+ * 選挙区は任期満了日で引く。名簿は会期の後の断面なので、回次で引くと、第217回（2025 年 6 月まで）の票に
+ * 2025 年 7 月の選挙の後の選挙区が付く。1 つに決まらなければ undefined。
+ */
+export function districtOn(date: string, terms: readonly Pick<MemberTerm, "district" | "to">[]): string | undefined {
+  const districts = new Set(terms.filter((t) => t.to !== undefined && termCovers(date, t.to)).map((t) => t.district));
+  return districts.size === 1 ? [...districts][0] : undefined;
 }
 
 /** 同日は id 降順。ETL の byDateDesc・議員 timeline と同じ規則。 */
