@@ -19,8 +19,8 @@ describe("root links / meta（#129 ファビコン・manifest）", () => {
   });
 
   // Issue #168: フォントは自サイト配信。Google Fonts への link / preconnect は無く、外部 URL を一切含まない
-  it("フォントは /fonts/fonts.css（自サイト配信）だけを読み込み、preconnect や外部 URL を含まない", () => {
-    expect(byRel("stylesheet")).toEqual([{ rel: "stylesheet", href: FONTS_CSS_HREF }]);
+  it("head には外部 URL も preconnect も、描画を止める書体の一覧も無い（書体は body の末尾の /fonts/fonts.css だけ）", () => {
+    expect(byRel("stylesheet")).toEqual([]);
     expect(FONTS_CSS_HREF).toBe("/fonts/fonts.css");
     expect(byRel("preconnect")).toEqual([]);
     for (const l of all) expect(l.href).not.toMatch(/^(https?:)?\/\//);

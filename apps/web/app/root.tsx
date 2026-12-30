@@ -16,7 +16,6 @@ export const FONTS_CSS_HREF = "/fonts/fonts.css";
 
 export function links() {
   return [
-    { rel: "stylesheet", href: FONTS_CSS_HREF },
     // #129: ダーク対応の SVG を優先し、ICO は旧ブラウザ向け。PNG/ICO は scripts/brand-assets.ts がビルド時に作る
     { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
@@ -67,6 +66,8 @@ function Document({ children }: { children: React.ReactNode }) {
         </div>
         <ScrollRestoration />
         <Scripts />
+        {/* head に置くと、書体の一覧（約 320 KB、圧縮後 約 40 KB）が届くまで本文が描かれない。ここなら端末の書体で先に読める */}
+        <link rel="stylesheet" href={FONTS_CSS_HREF} />
       </body>
     </html>
   );
