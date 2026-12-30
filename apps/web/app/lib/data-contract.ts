@@ -41,6 +41,8 @@ export interface MemberSummary {
  * 件数は `Member.counts.speeches` に残るので、取りに行く前でもタブの件数は出せる。
  */
 export interface MemberDetail extends Member {
+  /** 地方議員だけ（`LocalMember`）。個人のページの無い議会では名簿の URL（`sourceUrl` と同じ） */
+  profileUrl?: string;
   timeline: TimelineEntry[];
 }
 
