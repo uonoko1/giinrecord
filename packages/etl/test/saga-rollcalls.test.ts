@@ -7,6 +7,7 @@ import { parseVotePdf } from "../src/sources/local/saga/votes-pdf.ts";
 import { parseRoster } from "../src/sources/local/saga/roster.ts";
 import { conflictingRosterNames, unmatchedReason } from "../src/sources/local/name-match.ts";
 import { buildLocalAssembly, SAGA_ASSEMBLY } from "../src/local-assemblies.ts";
+import "./pdf-once.ts";
 
 const bytes = (name: string): Buffer => readFileSync(new URL(`./fixtures/saga/${name}`, import.meta.url));
 const roster = (): LocalMember[] => parseRoster(readFileSync(new URL("./fixtures/saga/roster.html", import.meta.url), "utf-8")).members;

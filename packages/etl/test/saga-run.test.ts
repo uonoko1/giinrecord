@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { runSaga, sameSession, type Fetcher } from "../src/sources/local/saga/index.ts";
 import { SAGA_INDEX_URL, SAGA_ORIGIN, SAGA_ROSTER_URL } from "../src/sources/local/saga/site.ts";
 import { lossyNameMatchesOf } from "../src/local-assemblies.ts";
+import "./pdf-once.ts";
 
 /**
  * 佐賀県議会 ETL の取得部（Issue #768）。本物の HTML / PDF をフィクスチャから返す stub で回す。

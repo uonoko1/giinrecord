@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall, LocalVote } from "@seiji-kiroku/shared";
 import { buildLocalAssembly, countMismatchesOf, MIYAGI_ASSEMBLY } from "../src/local-assemblies.ts";
@@ -308,8 +309,8 @@ test("#826 公表した meta.json の countChecked / countMismatches は、公�
   assert.equal(prefs.length, 16, "16 県ぶんを見ていること");
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
-    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));
-    const meta = JSON.parse(await readFile(join(DATA, "assemblies", p, "meta.json"), "utf8")) as LocalAssemblyMeta;
+    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(readFileSync(f, "utf8")));
+    const meta = JSON.parse(readFileSync(join(DATA, "assemblies", p, "meta.json"), "utf8")) as LocalAssemblyMeta;
     const { mismatches, checked } = countMismatchesOf(rollCalls);
     assert.deepEqual(meta.countChecked, checked, `${p}/meta.json の countChecked`);
     assert.deepEqual(meta.countMismatches ?? [], mismatches, `${p}/meta.json の countMismatches`);

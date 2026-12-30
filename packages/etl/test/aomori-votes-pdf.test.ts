@@ -8,6 +8,7 @@ import {
   type NameBand,
 } from "../src/sources/local/aomori/votes-pdf.ts";
 import { readPages, type Item } from "../src/sources/local/pdf-table.ts";
+import "./pdf-once.ts";
 
 const pdf = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/aomori/${name}.pdf`, import.meta.url)));
 
