@@ -74,13 +74,14 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     sessions.push({ sessionId, month, heading, url: resolveTokushimaUrl(links[0].getAttribute("href") ?? "", baseUrl) });
     tally?.take();
   }
-  if (sessions.length === 0) throw new Error(`${baseUrl}: no sessions found`);
   for (let i = 1; i < sessions.length; i++) {
     if (sessions[i - 1].month <= sessions[i].month) throw new Error(`${baseUrl}: sessions not in descending order at ${sessions[i].heading}`);
   }
   const prevLabel = previousYearLabel(year);
   const prev = root.querySelectorAll("a").find((a) => cleanText(a.text) === prevLabel);
   const previousYearUrl = prev ? resolveTokushimaUrl(prev.getAttribute("href") ?? "", baseUrl) : undefined;
+  // 年が変わってから最初の議会までは、今年のページに会期が無い。前年のページへ進めなければ、別のページを読んだとみなす
+  if (sessions.length === 0 && !previousYearUrl) throw new Error(`${baseUrl}: no sessions found`);
   return previousYearUrl ? { yearLabel, year, sessions, previousYearUrl } : { yearLabel, year, sessions };
 }
 

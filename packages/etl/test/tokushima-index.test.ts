@@ -38,6 +38,21 @@ test("parseSessionIndex: 会期の見出しが無い・県のホスト以外の�
   assert.throws(() => parseSessionIndex(evil, sessionIndexUrl), /not on www\.pref\.tokushima\.lg\.jp/);
 });
 
+/** 2026-08-24 のページを、令和9年に切り替わって会期がまだ 1 つも載っていない形にする */
+function newYearPage(): string {
+  const page = html("gaiyou.html")
+    .replaceAll("令和8年 定例会の概要", "令和9年 定例会の概要")
+    .replaceAll("令和7年 定例会の概要", "令和8年 定例会の概要")
+    .replaceAll("/gaiyou/r07/", "/gaiyou/r08/");
+  return page.replace(/<figcaption[^>]*>(?:(?!<\/figcaption>)[\s\S])*定例会(?:(?!<\/figcaption>)[\s\S])*<\/figcaption>/g, "");
+}
+
+test("#1207 parseSessionIndex: 年が変わって会期がまだ無いページは、前年のページへ進む（取り込みを止めない）", () => {
+  assert.deepEqual(parseSessionIndex(newYearPage(), sessionIndexUrl), {
+    yearLabel: "令和9年", year: 2027, sessions: [], previousYearUrl: "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/r08/",
+  });
+});
+
 test("parseSessionPage: 会期ページの h1 から会期の原文（令和8年6月定例会）を取り、「各議員の表決態度（M月D日採決）」の PDF だけを採決日つきで並べる（請願審査報告書は除く）", () => {
   const page = parseSessionPage(html("7314697.html"), "https://www.pref.tokushima.lg.jp/gikai/honkaigi/r08/7314697/");
   assert.equal(page.sessionLabel, "令和8年6月定例会");
