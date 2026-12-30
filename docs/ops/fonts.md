@@ -11,7 +11,7 @@ Issue #168。Google Fonts は訪問者の IP を Google に送るため、Shippo
 | woff2（unicode-range 分割、**372 ファイル**） | `apps/web/public/fonts/<family>-<weight>.<slice>.woff2` |
 | **明朝700 の実測サブセット（1 ファイル）** | `apps/web/public/fonts/shippori-mincho-700.subset.woff2`（#477。下の「明朝700 のサブセット」） |
 | **サブセットが収録する字の一覧** | `apps/web/public/fonts/shippori-mincho-700.subset.txt`（コミットする。検査が読む） |
-| `@font-face` 一覧（`font-display: swap`） | `apps/web/public/fonts/fonts.css`（`root.tsx` が `<link rel=stylesheet href=/fonts/fonts.css>`） |
+| `@font-face` 一覧（`font-display: swap`） | `apps/web/public/fonts/fonts.css`（`root.tsx` が body の末尾に `<link rel=stylesheet href=/fonts/fonts.css>`。head に置くと届くまで本文が描かれない） |
 | ライセンス（SIL OFL 1.1、両ファミリー分） | `apps/web/public/fonts/OFL.txt` |
 | 生成スクリプト（122 面の取得） | `apps/web/scripts/fonts.ts`（`pnpm --filter web fonts`、手動実行。ビルドでは動かない） |
 | 生成スクリプト（明朝700 のサブセット） | `apps/web/scripts/font-subset.ts`（`pnpm --filter web font-subset`、手動実行。**`pyftsubset` が要る**） |
