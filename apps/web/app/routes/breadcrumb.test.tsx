@@ -23,7 +23,7 @@ const location = { pathname: "/x" };
 const pages: Record<string, { tags: unknown; page: ReactElement }> = {
   衆院議員: { tags: memberMeta({ data: member(shugiin, null).data, location } as never), page: member(shugiin, null).page },
   県議: { tags: memberMeta({ data: member(localMember, miyagi).data, location } as never), page: member(localMember, miyagi).page },
-  国会の採決: { tags: rollCallMeta({ data: { rollCall, meta: null }, location } as never), page: <RollCallPage rollCall={rollCall} meta={null} /> },
+  国会の採決: { tags: rollCallMeta({ data: { rollCall, outcome: {}, meta: null }, location } as never), page: <RollCallPage rollCall={rollCall} outcome={{}} meta={null} /> },
   県議会の採決: { tags: localRollCallMeta({ data: { rollCall: localRollCall, assembly: tottori, meta: null }, location } as never), page: <LocalRollCallPage rollCall={localRollCall} assembly={tottori} meta={null} /> },
 };
 

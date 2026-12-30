@@ -443,6 +443,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - **`bills/by-session.json`（#411）**: `bills/index.json` を院・回次ごとに数えた行（`{ house, session, count }`）。`house` 昇順・回次昇順で、**件数が 0 の (house, session) の行は書かない**（行が無い＝0 件）。
   `/coverage` は議案について `house` と `session` しか使わないのに `bills/index.json` 全件（raw 573KB / gzip 55KB）を読んでいたので、この集計（raw 1.5KB / gzip 231B）だけを読むようにした。`bills/index.json` は議員ページ側の紐づけで使うので残る。
   不変条件（`validateDataset`）: **`bills/index.json` を数え直した結果と完全に一致すること**、および**ファイルが存在すること**。食い違えば `/coverage` が違う件数を出すので違反にする（「記録が出ない」より重い、利用者から検出できない虚偽）。
+- **採決のページが出す議案**（`apps/web/app/lib/rollcall.ts` の `billOfRollCall`）: `rollcalls/index.json` の採決と `bills/` の議案は id で結ばれていないので、ビルド時に次の条件をすべて満たす議案を探す。件名が一致する（案件名の「日程第○」と末尾の「（…提出…）」を除く）。参議院が受理した日から公布日までに採決の日が入る。参議院の審議結果が採決の `result` の語と同じ。案件名に書かれた提出者（内閣・衆議院）と番号が食い違わない。複数残れば受理がいちばん新しいものを採り、同じ日なら選ばない。2026-12-29 のデータでは 405 件のうち 312 件で決まり、同じ議案が 2 つの採決に付くことは無い。決まらない 93 件（人事案件、決算、参議院の決議など）には、その回次の参議院 議案情報の一覧へのリンクだけを出す。
 - timeline の `bill` 行は参法（参院 議案情報）に加え、衆院の Bill の `submitters` / `supporters`（名簿に名寄せできた衆院議員）からも作る（#73）。`role` は 提出者 / 賛成者、`date` は衆議院の議案受理年月日（`received.shugiin`）、`sourceUrl` は経過ページ、`submitterText` は「議案提出者」欄の原文。受理日の無い議案は行にしない（日付を推定しない）。
 
 ## 会派の態度（timeline の `stance` 行、Issue #73）

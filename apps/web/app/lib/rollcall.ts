@@ -1,5 +1,6 @@
-/** 採決ページの並べ替えだけを持つ。票の良し悪しは判定しない。 */
-import type { RollCall } from "./data-contract";
+/** 採決ページの並べ替えと、議案との突き合わせだけを持つ。票の良し悪しは判定しない。 */
+import type { Bill } from "@seiji-kiroku/shared";
+import type { RollCall, RollCallSummary } from "./data-contract";
 
 type Group = RollCall["groups"][number];
 type Vote = RollCall["votes"][number];
@@ -32,4 +33,46 @@ export function sortByDateDesc<T extends { id: string; date: string }>(rows: rea
 
 export function sessionsDesc(rows: readonly { session: number }[]): number[] {
   return [...new Set(rows.map((r) => r.session))].sort((a, b) => b - a);
+}
+
+/** 「可決（賛成 145・反対 99）」の「可決」。得票だけなら undefined（可否を多数決から推論しない。docs/DATA_CONTRACT.md）。 */
+export function decisionOf(result: string): string | undefined {
+  return /^(.+?)（賛成 \d+・反対 \d+）$/.exec(result)?.[1];
+}
+
+/** 案件名から、先頭の「日程第○」と末尾の「（内閣提出、衆議院送付）」を除く。ETL の normalizeTitle と同じ規則。 */
+export function billTitle(rollCallTitle: string): string {
+  return rollCallTitle.replace(/^日程第[0-9０-９]+[\s　]*/, "").replace(/（[^（）]*(?:提出|送付|発議)[^（）]*）$/, "").trim();
+}
+
+/** 件名の末尾に書かれた提出者と番号（「衆議院提出第９号」）。書かれていなければ、どの議案とも食い違わない。 */
+function proposerAgrees(title: string, bill: Bill): boolean {
+  const proposer = /（(内閣|衆議院)提出(?:第([0-9０-９]+)号)?[^（）]*）$/.exec(title);
+  if (!proposer) return true;
+  const [, house, number] = proposer;
+  if (house === "内閣" ? ["衆法", "参法"].includes(bill.kind) : bill.kind === "閣法") return false;
+  return number === undefined || Number(number.normalize("NFKC")) === bill.number;
+}
+
+/**
+ * 採決にかかった議案。件名は毎年同じものが出るので、参議院が受理してから公布されるまでに採決の日が入り、
+ * 参議院の結果が採決の結果と同じ語の議案だけを候補にし、受理がいちばん新しいものを採る。
+ * それでも 1 件に決まらなければ選ばない。
+ */
+export function billOfRollCall(rollCall: Pick<RollCallSummary, "date" | "title" | "result">, bills: readonly Bill[]): Bill | undefined {
+  const title = billTitle(rollCall.title);
+  const decision = decisionOf(rollCall.result);
+  if (decision === undefined) return undefined;
+  const candidates = bills.filter(
+    (b) =>
+      b.title.trim() === title &&
+      b.received?.sangiin !== undefined &&
+      b.received.sangiin <= rollCall.date &&
+      (b.result?.promulgated ?? rollCall.date) >= rollCall.date &&
+      b.result?.sangiin === decision &&
+      proposerAgrees(rollCall.title, b),
+  );
+  const latest = candidates.map((b) => b.received!.sangiin!).sort().at(-1);
+  const newest = candidates.filter((b) => b.received!.sangiin === latest);
+  return newest.length === 1 ? newest[0] : undefined;
 }
