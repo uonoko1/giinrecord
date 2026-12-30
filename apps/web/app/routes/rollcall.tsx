@@ -9,11 +9,8 @@ import { groupsBySize, unlistedGroups, votesByGroup } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 
-/* ---------- data (build time only; ssr:false + prerender) ----------
- * routes.ts registers this route only when data/rollcalls/index.json exists (a `loader`
- * under ssr:false is valid only on prerendered routes), so argument types are declared by hand. */
-
-type Vote = RollCall["votes"][number];
+// ssr:false では loader を持てるのは prerender するルートだけなので、routes.ts は
+// data/rollcalls/index.json が在るときだけこのルートを登録する。だから引数の型は手で書く。
 
 export type RollCallLoaderData = { rollCall: RollCall; meta: DatasetMeta | null };
 
@@ -42,8 +39,6 @@ export default function RollCallRoute() {
   return <RollCallPage rollCall={rollCall} meta={meta} />;
 }
 
-/* ---------- page ---------- */
-
 const SOURCE_NAME = "参議院 本会議投票結果";
 
 function tallyText(rc: RollCall): string {
@@ -53,7 +48,7 @@ function tallyText(rc: RollCall): string {
 export function RollCallPage({ rollCall, meta }: { rollCall: RollCall; meta: DatasetMeta | null }) {
   const groups = groupsBySize(rollCall.groups);
   const votes = votesByGroup(rollCall.votes);
-  // groups[] に無い会派の票は黙って落とさず、集計なしとして末尾に出す（記録にあるものはすべて見せる）
+  // groups[] に無い会派の票も落とさず、集計なしとして末尾に出す
   const unlisted = unlistedGroups(rollCall.groups, rollCall.votes);
   return (
     <>
@@ -83,11 +78,14 @@ export function RollCallPage({ rollCall, meta }: { rollCall: RollCall; meta: Dat
                 {g.size}名 ・ 賛成 {g.yes} ・ 反対 {g.no}
               </GroupSection>
             ))}
-            {unlisted.map((name, ui) => (
-              <GroupSection key={name} id={`group-unlisted-${ui}`} name={name} votes={votes.get(name) ?? []}>
-                {votes.get(name)?.length ?? 0}名 ・ 会派別の集計は公表記録にありません
-              </GroupSection>
-            ))}
+            {unlisted.map((name, ui) => {
+              const groupVotes = votes.get(name) ?? [];
+              return (
+                <GroupSection key={name} id={`group-unlisted-${ui}`} name={name} votes={groupVotes}>
+                  {groupVotes.length}名 ・ 会派別の集計は公表記録にありません
+                </GroupSection>
+              );
+            })}
           </>
         )}
 
@@ -98,7 +96,7 @@ export function RollCallPage({ rollCall, meta }: { rollCall: RollCall; meta: Dat
   );
 }
 
-function GroupSection({ id, name, votes, children }: { id: string; name: string; votes: Vote[]; children: ReactNode }) {
+function GroupSection({ id, name, votes, children }: { id: string; name: string; votes: RollCall["votes"]; children: ReactNode }) {
   return (
     <section className="rollcall-group" aria-labelledby={id}>
       <h2 id={id} className="rollcall-group-name">
