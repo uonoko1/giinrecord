@@ -172,7 +172,7 @@ test("#533: package.json は apps/web を pnpm -r test の対象に含めてい�
   );
   const etl = read("packages/etl/package.json");
   assert.ok(
-    etl.includes("node --test --import tsx ${ETL_TEST_SHARD:+--test-shard=$ETL_TEST_SHARD} test/*.test.ts"),
+    etl.includes("node --test --import tsx --import ../../scripts/test/offline.ts ${ETL_TEST_SHARD:+--test-shard=$ETL_TEST_SHARD} test/*.test.ts"),
     "packages/etl/package.json の test スクリプトの glob が変わっている。" +
       "変えたなら webTestFiles / etlTestFiles の数え方も合わせて直すこと。",
   );

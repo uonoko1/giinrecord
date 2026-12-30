@@ -217,6 +217,7 @@ function stubsFor(bill: { title: string; decision: string }): Stub[] {
     // 第219回を載せない一覧にして、2025-11-28 の採決を第209回のものとして通す（会期の照合はこのテストの対象ではない）
     { spec: "./session-dates.ts", source: [`export * from REAL;`, `export const currentDietSessions = async () => [{ session: 209, convened: "2022-08-03" }];`].join("\n") },
     { spec: "./sources/kokkai-committee.ts", source: [`export * from REAL;`, `export const fetchCommitteeRosters = async () => [];`].join("\n") },
+    { spec: "./sources/kantei-cabinet.ts", source: [`export * from REAL;`, `export const fetchCabinetPosts = async () => ({ pages: [], posts: [] });`].join("\n") },
     // **`fetchText` も塞ぐ**（上の差し替えから漏れた経路が 1 本でも在れば HTTP に出る）。
     // `cli.ts` は投票結果ページだけ `fetchText` を直に呼ぶので、その 1 本は空文字を返す
     // （`standingVoteNote` / `parseRollCall` は上で差し替えてあるので中身は使われない）。
@@ -292,7 +293,7 @@ async function writeLoader(work: string, dataDir: string, bill: { title: string;
   ].join("\n");
   await writeFile(join(work, "loader.mjs"), loader);
   // **差し替えの表が空でないこと**（空のまま走ると本物の取得が全部走る。#514 / #757 の母数）
-  assert.equal(map.length, breakRestore ? 13 : 12, "差し替えの表の件数が意図と食い違っている");
+  assert.equal(map.length, breakRestore ? 14 : 13, "差し替えの表の件数が意図と食い違っている");
   return loader;
 }
 
