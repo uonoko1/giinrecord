@@ -212,6 +212,12 @@ export function groupBySession(entries: TimelineEntry[]): SessionGroup[] {
   return keys.map((session, i) => ({ session, entries: map.get(session)!, expanded: i < EXPANDED_SESSIONS }));
 }
 
+/** 「さらに表示」の手前で切れた回次は、見えている行の数と記録の数が違うので両方書く。 */
+function sessionCountText(total: number, shown: number): string {
+  const all = `${total.toLocaleString("ja-JP")}件`;
+  return shown < total ? `${all}（うち${shown.toLocaleString("ja-JP")}件を表示）` : all;
+}
+
 /** 発言はタブを開くまで取りに行かない（"idle"）。 */
 type SpeechState = { status: "idle" | "loading" } | { status: "ready"; speeches: SpeechEntry[] } | { status: "error"; message: string };
 
@@ -260,6 +266,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
     : null;
   const folded = foldAt !== null && !foldExpanded && all.length > foldAt;
   const entries = folded ? all.slice(0, foldAt) : all;
+  const sessionTotals = new Map(groupBySession(all).map((g) => [g.session, g.entries.length]));
   const counts = { ...countKinds(detail.timeline), speech: speechCount };
 
   return (
@@ -322,7 +329,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               <details key={g.session ?? "none"} className="member-session" open={g.expanded}>
                 <summary className="member-session-head">
                   <span className="member-session-name">{g.session === undefined ? "回次不明" : `第${g.session}回国会`}</span>
-                  <span className="member-session-count num">{g.entries.length.toLocaleString("ja-JP")}件</span>
+                  <span className="member-session-count num">{sessionCountText(sessionTotals.get(g.session) ?? 0, g.entries.length)}</span>
                 </summary>
                 {tab === "vote" ? (
                   <VoteTable votes={g.entries.filter((e): e is VoteEntry => e.kind === "vote")} />
@@ -574,12 +581,19 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
       {/* 衆院の元職の sourceUrl は、もう本人が載っていない「現在」の一覧を指す（#1045） */}
       {!(detail.house === "shugiin" && detail.current === false) && (
         <p className="member-profile">
-          <ExternalLink href={detail.sourceUrl}>議員プロフィール（公式）</ExternalLink>
+          <OfficialLink detail={detail} />
         </p>
       )}
       <CompareAdd memberId={detail.id} />
     </header>
   );
+}
+
+/** 国会と、個人のページの無い議会（高知・佐賀）は、本人の載っている一覧へ。一覧を「プロフィール」とは呼ばない。 */
+function OfficialLink({ detail }: { detail: MemberDetail }) {
+  const { profileUrl, sourceUrl } = detail;
+  if (profileUrl && profileUrl !== sourceUrl) return <ExternalLink href={profileUrl}>議員プロフィール（公式）</ExternalLink>;
+  return <ExternalLink href={sourceUrl}>議員一覧（公式）</ExternalLink>;
 }
 
 function Count({ n, label }: { n: number; label: string }) {
