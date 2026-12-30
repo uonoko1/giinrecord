@@ -308,6 +308,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
       "app/lib/nojs.ts",
       "app/lib/page-facts.ts",
       "app/lib/prerender.ts",
+      "app/lib/rollcall.ts",
       "app/lib/self-hosted-fonts.ts",
       "app/lib/seo.ts",
       "app/lib/sitemap.ts",

@@ -23,10 +23,16 @@ export interface VoteRow {
   label: string;
 }
 
+export interface RollCallRow {
+  votes: VoteRow[];
+  /** 議決の結果の原文。`data/` に無ければ、ページにも出ていないこと */
+  result?: string;
+}
+
 export interface PageFacts {
   members: MemberRow[];
-  /** 採決のページのファイル名 → その採決の全員の票 */
-  rollCalls: Map<string, VoteRow[]>;
+  /** 採決のページのファイル名 → その採決 */
+  rollCalls: Map<string, RollCallRow>;
 }
 
 export interface PageFactsReport {
@@ -72,9 +78,11 @@ export function checkPageFacts(files: BuildFiles, facts: PageFacts): PageFactsRe
       if (shown !== expected) failures.push(`${file}: .${className} が「${shown ?? "なし"}」。members/index.json では「${expected ?? "なし"}」`);
     }
   }
-  for (const [file, votes] of facts.rollCalls) {
+  for (const [file, { votes, result }] of facts.rollCalls) {
     const html = files.get(file);
     if (html === undefined) continue;
+    const shownResult = textIn(html, "rollcall-result");
+    if (shownResult !== result) failures.push(`${file}: 議決の結果が「${shownResult ?? "なし"}」。data/ では「${result ?? "なし"}」`);
     const shown = voteKeys([...html.matchAll(VOTE)].map(([, label, memberId]) => ({ label: textOf(label!), memberId })));
     const expected = voteKeys(votes);
     checkedVotes += expected.length;
