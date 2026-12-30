@@ -33,12 +33,17 @@
 .zip__button:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .zip__result { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--rule); }
 .zip__title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
-.zip__rows { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 14px; }
+.zip__rows { display: flex; flex-direction: column; gap: 12px; margin: 0; font-size: 14px; }
 .zip__item { display: flex; gap: 12px; align-items: baseline; }
-.zip__item dt { flex-shrink: 0; width: 3.5em; font-size: 12px; color: var(--muted); }
+.zip__item dt { flex-shrink: 0; width: 4em; font-size: 12px; color: var(--muted); }
 .zip__item dd { margin: 0; }
-.zip__links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.zip__maps a { margin-right: 8px; }
+.zip__seat a { display: inline-block; padding-block: 5px; }
+.zip__seat a + a { margin-left: 12px; }
 .zip__district { font-weight: 700; }
+.zip__members { list-style: none; margin: 0; padding: 0; }
+.zip__members a { font-size: 16px; font-weight: 700; margin-right: 8px; }
+.zip__group { font-size: 12px; color: var(--muted); }
 
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .list__item { padding: 10px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; }

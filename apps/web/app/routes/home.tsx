@@ -61,7 +61,7 @@ export default function Home({ data = bundled, membersByAssembly = bundledMember
             <span className="entry__sub">　名前・ふりがなでさがす</span>
           </Link>
           {/* クライアント専用。JS 無しでは /members へのリンク（#112） */}
-          <ZipLookup />
+          <ZipLookup assemblies={data.assemblies} />
           <Link className="entry__link" to="/assemblies">
             議会一覧
             <span className="entry__sub">　国会と地方議会、個人別表決の公開状況</span>
