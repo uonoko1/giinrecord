@@ -4,6 +4,7 @@
  * href resolves to a file or dir/index.html, that sitemap.xml lists exactly the built pages,
  * and that data/data-archive.zip exists with one entry per data/ file (+ README) within
  * ARCHIVE_MAX_BYTES, that data/members/{id}.json exists for every member (fetched at runtime by /compare, #104),
+ * that member covers and roll-call votes say what data/ says (app/lib/page-facts.ts),
  * and that data/districts/zip/{first3}.json + meta.json exist and a sample zip resolves like by-zip.json (Home 郵便番号, #112),
  * and that favicon / manifest / og-image.png exist (#129),
  * and that no page or fonts/fonts.css loads a resource from another origin (self-hosted fonts, #168),
@@ -18,10 +19,12 @@
  */
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { ZipDistricts } from "@seiji-kiroku/shared";
+import type { LocalVote, ZipDistricts } from "@seiji-kiroku/shared";
 import { ARCHIVE_NAME, checkArchive, collectDataFiles } from "../app/lib/archive";
+import type { MemberSummary } from "../app/lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readRollCallIndex } from "../app/lib/data-files";
 import { DISTRICTS_DATA_PATH, zipPrefix } from "../app/lib/districts";
+import { checkPageFacts, type PageFacts, type VoteRow } from "../app/lib/page-facts";
 import { checkBrandAssets, checkBuild, checkDistrictData, checkMemberData, checkNoExternalResources, checkNotFoundPage, checkOpsData, checkSitemap, checkSpaFallback, FONTS_CSS, formatReport, NOT_FOUND_FILE, OPS_DATA_FILES, SPA_FALLBACK_FILE, type BuildFiles, type ExpectedData } from "../app/lib/smoke";
 import { checkServed, urlSmokeTargets, type ServedResponse } from "../app/lib/smoke-url";
 
@@ -90,6 +93,29 @@ async function readExpected(dataDir: string): Promise<ExpectedData> {
   return { memberIds, speechMemberIds, rollCalls, assemblyIds, localRollCalls, districts, opsFiles };
 }
 
+async function readVotes<V>(file: string): Promise<{ memberId?: string; value: V }[]> {
+  return (JSON.parse(await readFile(file, "utf8")) as { votes: { memberId?: string; value: V }[] }).votes;
+}
+
+async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageFacts> {
+  if (data.memberIds === null) return { members: [], rollCalls: new Map() };
+  const assemblies = (await readAssemblies(dataDir)) ?? [];
+  const names = new Map(assemblies.map((a) => [a.id, a.name]));
+  const index = JSON.parse(await readFile(path.join(dataDir, "members", "index.json"), "utf8")) as MemberSummary[];
+  const rollCalls = new Map<string, VoteRow[]>();
+  for (const { session, id } of data.rollCalls ?? []) {
+    const votes = await readVotes<string>(path.join(dataDir, "rollcalls", String(session), `${id}.json`));
+    rollCalls.set(`rollcalls/${session}/${id}/index.html`, votes.map((v) => ({ memberId: v.memberId, label: v.value })));
+  }
+  for (const a of assemblies) {
+    for (const { id, sessionId } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {
+      const votes = await readVotes<LocalVote>(path.join(dataDir, "assemblies", a.id, "rollcalls", sessionId, `${id}.json`));
+      rollCalls.set(`assemblies/${a.id}/rollcalls/${id}/index.html`, votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${v.value.legend}）` })));
+    }
+  }
+  return { members: index.map((m) => ({ ...m, assemblyName: names.get(m.assemblyId ?? `diet-${m.house}`) ?? "" })), rollCalls };
+}
+
 const buildDir = process.env.BUILD_DIR ?? path.resolve(process.cwd(), "build/client");
 const dataDir = defaultDataDir();
 const files = await listBuild(buildDir);
@@ -98,6 +124,9 @@ const pages = checkBuild(files, data);
 const sitemap = checkSitemap(files, data);
 const memberData = checkMemberData(files, data);
 const districtData = checkDistrictData(files, data);
+const factsStart = performance.now();
+const pageFacts = checkPageFacts(files, await readPageFacts(dataDir, data));
+const factsSeconds = ((performance.now() - factsStart) / 1000).toFixed(1);
 const brandAssets = checkBrandAssets(files);
 const opsData = checkOpsData(files, data);
 const external = checkNoExternalResources(files);
@@ -154,10 +183,11 @@ if (baseUrl) {
   console.log(`smoke: url=${baseUrl} ${served.checked} urls fetched`);
 }
 
-const report = { ...pages, failures: [...pages.failures, ...sitemap.failures, ...memberData.failures, ...districtData.failures, ...brandAssets.failures, ...opsData.failures, ...external.failures, ...spaFallback.failures, ...notFoundPage.failures, ...archiveFailures, ...servedFailures] };
+const report = { ...pages, failures: [...pages.failures, ...sitemap.failures, ...memberData.failures, ...pageFacts.failures, ...districtData.failures, ...brandAssets.failures, ...opsData.failures, ...external.failures, ...spaFallback.failures, ...notFoundPage.failures, ...archiveFailures, ...servedFailures] };
 console.log(`smoke: build=${buildDir} data=${dataDir} members=${data.memberIds?.length ?? "none"} rollcalls=${data.rollCalls?.length ?? "none"} local-rollcalls=${data.localRollCalls?.length ?? "none"} assemblies=${data.assemblyIds?.length ?? "none"}`);
 console.log(`smoke: sitemap.xml ${sitemap.checkedUrls} urls checked`);
 console.log(`smoke: data/members ${memberData.checkedFiles} member files checked`);
+console.log(`smoke: page facts: ${pageFacts.checkedMembers} member pages and ${pageFacts.checkedVotes} votes compared with data/ (${factsSeconds}s)`);
 console.log(`smoke: data/districts ${districtData.checkedFiles} shard files checked (sample zip ${data.districts?.sample.zip ?? "none"})`);
 console.log(`smoke: brand assets ${brandAssets.checkedFiles} files checked (favicon / manifest / og-image)`);
 console.log(`smoke: data/ ops files ${opsData.checkedFiles} checked (${data.opsFiles?.join(", ") || "none"})`);
