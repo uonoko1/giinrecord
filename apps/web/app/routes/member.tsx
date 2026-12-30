@@ -584,7 +584,7 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <OfficialLink detail={detail} />
         </p>
       )}
-      <CompareAdd memberId={detail.id} />
+      {!isLocalMember(detail) && <CompareAdd memberId={detail.id} />}
     </header>
   );
 }

@@ -60,14 +60,14 @@ describe("RollCallPage 議決の結果", () => {
   });
 });
 
-describe("RollCallPage 議案の記録", () => {
-  const section = () => screen.getByRole("region", { name: "議案の記録" });
+describe("RollCallPage 審議の記録", () => {
+  const section = () => screen.getByRole("region", { name: "審議の記録" });
   it("提出・付託委員会・両院の結果・審議状況・公布を原文で出し、両院の議案情報へリンクする", () => {
     renderPage(rollCall, { decision: "可決", bill });
     const rows = [...section().querySelectorAll("dl > div")].map((d) => [...d.children].map((c) => c.textContent).join(": "));
     expect(rows).toEqual([
       "提出: 第221回国会 ・ 閣法 第1号 ・ 内閣",
-      "付託委員会: 衆・財務金融 ・ 参・財政金融",
+      "付託委員会: 衆・財務金融 ／ 参・財政金融",
       "両院の結果: 衆議院 可決 ・ 参議院 可決",
       "審議状況: 成立",
       "公布: 2026.03.31 ・ 法律番号 13",
@@ -99,7 +99,7 @@ describe("RollCallPage 会派", () => {
   it("会派は人数の多い順に並ぶ（データの順序ではなく）", () => {
     renderPage();
     const names = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(names).toEqual(["議案の記録", "れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
+    expect(names).toEqual(["審議の記録", "れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
   });
   it("会派ごとの集計（人数・賛成・反対）を出す", () => {
     renderPage();

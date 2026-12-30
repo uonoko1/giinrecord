@@ -116,7 +116,7 @@ function BillSection({ session, billUrl, bill }: { session: number; billUrl: str
   return (
     <section className="rollcall-bill" aria-labelledby="bill">
       <h2 id="bill" className="rollcall-group-name">
-        議案の記録
+        審議の記録
       </h2>
       {bill && (
         <dl className="rollcall-bill-facts">
@@ -152,7 +152,7 @@ function billFacts({ session, kind, kindText, number, submitterText, referral, r
   const houses = [result?.shugiin && `衆議院 ${result.shugiin}`, result?.sangiin && `参議院 ${result.sangiin}`].filter(Boolean);
   const rows: [string, string | undefined][] = [
     ["提出", [`第${session}回国会`, `${kindText ?? kind}${number === undefined ? "" : ` 第${number}号`}`, submitterText].filter(Boolean).join(" ・ ")],
-    ["付託委員会", committees.join(" ・ ")],
+    ["付託委員会", committees.join(" ／ ")],
     ["両院の結果", houses.join(" ・ ")],
     ["審議状況", status],
     ["公布", result?.promulgated && [formatDate(result.promulgated), result.lawNumber && `法律番号 ${result.lawNumber}`].filter(Boolean).join(" ・ ")],
