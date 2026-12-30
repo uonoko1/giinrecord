@@ -14,7 +14,8 @@
   6. マージ待ち → Deploy    最大 15 分 PR の state を 20 秒ごとに見る。MERGED で `gh workflow run deploy-data.yml --ref main`（staging + production の両方、#939）
   7. 会期一覧と照合         召集から 7 日たっても data/ に無い国会が在れば赤（`session-check-cli.ts`。公開のあとなので、データは止めない。#1643）
   8. 付託先の確認           許可リストに無い委員会名（`unknownText`）が 1 件でも在れば、議案 id と原文を出して赤（`bill-referral-check-cli.ts`。7 が赤でも走る）
-  9. failure()              「ETL 日次実行が失敗した（etl.yml）」という Issue を作る（同タイトルの open Issue があればコメントだけ）
+  9. 見出しのフォントの確認  フォントに無い字が data/ に在れば、字と氏名を出して赤（`apps/web/scripts/font-subset-check.ts`。7・8 が赤でも走る）
+  10. failure()             「ETL 日次実行が失敗した（etl.yml）」という Issue を作る（同タイトルの open Issue があればコメントだけ）
 ```
 
 - `.cache/` のうち回次一覧 `vote_ind.htm`・議員名簿・議案ページ（参院 meisai・衆院 kaiji/keika）・会議録 API は ETL 側が `noCache` で毎回取得する。衆院 議案情報は Shift_JIS で、回次あたり一覧 1 ページ＋経過ページ約 160 枚（1 秒間隔で約 3 分。#231 以前は 0.5 秒で約 1.5 分）。質問主意書（#106）も毎回取得する: 衆院 `itdb_shitsumon.nsf/html/shitsumon/kaiji{回次}_l.htm`（Shift_JIS）→ 経過ページ、参院 `joho1/kousei/syuisyo/{回次}/syuisyo.htm` → 詳細ページ。提出日・答弁書受領日は一覧に無く詳細ページにしかないので1件1ページ（第217回は衆 352＋参 247 枚、5 回次合計で約 1,100 枚 ≒ 20 分。#231 以前は約 10 分）。キャッシュが効くのは各採決の投票結果ページ（不変）だけ。
@@ -70,6 +71,7 @@
 | `action_required` の run が出る | fork 由来ではないので通常は出ない。出た場合はワークフローが `actions/runs/{id}/approve` を試みる | 承認できない（権限）なら Actions UI で承認 |
 | Deploy が `waiting` のまま | environment に required reviewers が設定された（**いまは 3 つとも置いていない**ので通常は起きない。#659） | `gh api repos/uonoko1/giinrecord/environments` で `protection_rules` を見る。ETL 側からは承認しない（人が判断する） |
 | `召集された国会が data/ に入っているか` で赤 | 召集から 7 日たった国会が入っていない、または国会会期一覧が読めない（#1643）。その日のデータは公開済み | `Run ETL` のログの `::warning::第N回` が、揃っていない一覧の URL を名指しする。公開されているのに読めないならパーサーを直す |
+| `見出しのフォントに無い字が data/ に無いか` で赤 | 新しい議員の氏名などに、見出しのフォントに無い字が入った。データは公開済みで、その字は端末の書体で出ている | `docs/ops/fonts.md` の手順 B でフォントを作り直す PR を出す |
 | 失敗 Issue が作られない | `issues: write` 権限・`etl`/`infra` label の欠落 | run ログの `Open failure Issue` ステップを見る。label は存在しないと API が 422 を返すので事前に作っておく |
 | 同じ失敗で Issue が増える | タイトルが変わった／前の Issue を close していた | タイトルは `FAILURE_ISSUE_TITLE` で固定。直したら close、直るまで open のままにする |
 

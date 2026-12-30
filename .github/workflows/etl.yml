@@ -317,6 +317,15 @@ jobs:
             -v "$PWD/data:/app/data:ro" \
             giinrecord-etl:ci --import tsx src/bill-referral-check-cli.ts
 
+      # 新しい議員の氏名などの字が見出しのフォントに無いと、その字だけ端末の書体になる。読めるので公開は止めず、ここで知らせる。
+      # 月次の県議会のデータも data/ に在るので、この 1 か所で足りる。
+      - name: 見出しのフォントに無い字が data/ に無いか
+        if: ${{ !cancelled() && steps.sessions.outcome != 'skipped' }}
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --entrypoint node \
+            -v "$PWD/data:/app/data:ro" -v "$PWD/apps/web:/app/apps/web:ro" \
+            giinrecord-etl:ci --import tsx /app/apps/web/scripts/font-subset-check.ts
+
       - name: Open failure Issue (deduped by title)
         if: failure()
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

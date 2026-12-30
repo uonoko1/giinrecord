@@ -32,8 +32,7 @@
  *    **HTML には全員ぶんが入っていない**（実測: `/members` の HTML には 229 名。全体は 1,057 名）。
  *    発言の役職（`.member-position`）は #242 により **HTML に一切焼き込まれない**。
  *
- * `pnpm --filter web test` の `font-subset-coverage.test.ts` が、コミット済みの字の一覧が
- * **`data/` の 2 を全部覆っている**ことを検査する（新しい議員で字が増えたら落ちる）。
+ * コミット済みの字の一覧が `data/` の 2 を全部覆っているかは、日次の ETL の最後に `font-subset-check.ts` が見る。
  * 1 は HTML が要るので、そちらは `smoke` ではなくこのスクリプトの再実行で見る。
  */
 import { spawnSync } from "node:child_process";
