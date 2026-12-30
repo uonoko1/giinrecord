@@ -67,7 +67,7 @@ export const publishedMembers = (pref: LocalPref): LocalMember[] =>
 export const publishedRoster = (pref: LocalPref): LocalMember[] => publishedMembers(pref).filter((m) => m.current);
 
 /** 議員の行に出してよい欄。名簿に載っていても、住所・電話・写真は出さない */
-const MEMBER_FIELDS: readonly string[] = ["asOf", "assemblyId", "counts", "current", "district", "group", "id", "kana", "lastListedOn", "name", "profileUrl", "sourceUrl", "unlistedOn"];
+const MEMBER_FIELDS: readonly string[] = ["asOf", "assemblyId", "counts", "current", "district", "group", "id", "kana", "lastListedOn", "name", "notListedOn", "profileUrl", "rosterId", "sourceUrl", "unlistedOn"];
 export const extraMemberFields = (pref: LocalPref): string[] =>
   [...new Set(publishedMembers(pref).flatMap((m) => Object.keys(m)))].filter((k) => !MEMBER_FIELDS.includes(k));
 

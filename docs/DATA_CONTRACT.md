@@ -352,6 +352,9 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - **地方議会の元職**: 地方の名簿も「いま」の 1 枚だけなので、名簿から消えた人は前回の公開データから引き継いで `current: false` で残す（`packages/etl/src/local-former-members.ts`。衆院の #1045 と同じ考え方）。ページの URL・氏名・会派・選挙区・`asOf` は最後に載っていた名簿のまま。
   - `lastListedOn` はその人が載っている名簿を最後に取得した日、`unlistedOn` は載っていない名簿を最初に取得した日（どちらも JST。`current: false` の人だけが持つ）。**辞めた日ではない。** 辞職・死去・落選のどれかも書かない。
   - 票は、公開済みの票と同じ氏名の表記を手がかりに付け直す。`lastListedOn` までの採決は本人に、そのあと `unlistedOn` の前日までの採決は誰にも寄らなかった票だけを本人に付ける。その間にほかの人へ寄った票は、どちらの票か分からないので `memberId: ""` にする。
+  - **同じ人かの決め方**（`packages/etl/src/local-member-identity.ts`）: 名簿から作る id は人を指すとは限らない（高知は議席番号）。氏名・ふりがな・選挙区が全部同じなら、名簿の id が変わっていても公開済みの id のまま。id が前の人のもので別人なら、新しい人は `{名簿の id}_{取得日}` にする。同じ人か分からなければ、その県だけ書かずに止める。
+  - `rosterId` は、いまの名簿から作った id が `id` と違う人だけが持つ。
+  - `notListedOn` は、公開を始めたあとに名簿へ載った人だけが持つ、その人がまだ載っていない名簿を最後に取得した日（JST）。この日までの採決は、氏名が同じでもその人に付けない。
   - `meta.counts.members` と `sessionRosterCoverage` は、いまの名簿の人だけで数える（元職の票は「名簿に無い氏名」に入る）。
 
 ## 不変条件
