@@ -64,6 +64,11 @@ export function disclosureFor(assemblyId: string): VoteDisclosureRow | undefined
   return VOTE_DISCLOSURE.rows.find((r) => r.assemblyId === assemblyId);
 }
 
+/** 都道府県名（「宮城県」）から、その議会の調査の行。調査表の表記は「宮城」。 */
+export function disclosureForPrefecture(pref: string): VoteDisclosureRow | undefined {
+  return VOTE_DISCLOSURE.rows.find((r) => r.kind === "prefectural" && pref.startsWith(r.label));
+}
+
 export type LocalVoteTone = "yes" | "no" | "none" | "raw";
 
 const MAPPED_TONE = { 賛成: "yes", 反対: "no", 投票なし: "none" } as const;
