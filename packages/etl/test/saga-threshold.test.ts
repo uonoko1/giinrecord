@@ -5,6 +5,7 @@ import { cluster, type Item, readPages } from "../src/sources/local/pdf-table.ts
 import {
   MEMBER_COLUMN_TOLERANCE, memberColumns, parseVotePdf, readRowBands, readVoteCells, splitRowItem, UNKNOWN_CELL,
 } from "../src/sources/local/saga/votes-pdf.ts";
+import "./pdf-once.ts";
 
 /**
  * **佐賀 `MEMBER_COLUMN_TOLERANCE`（±8%）を動かさせないための回帰**（Issue #1004）。

@@ -1,5 +1,5 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import type { Dirent } from "node:fs";
+import { readFileSync, type Dirent } from "node:fs";
 import { join } from "node:path";
 import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, DietSession, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, MisfiledRollCall, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
 import type { Aggregated } from "./aggregate.ts";
@@ -223,7 +223,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
   const v: string[] = [];
   const read = async <T,>(rel: string): Promise<T | undefined> => {
     let text: string;
-    try { text = await readFile(join(dir, rel), "utf-8"); } catch { v.push(`${rel}: missing`); return undefined; }
+    try { text = readFileSync(join(dir, rel), "utf-8"); } catch { v.push(`${rel}: missing`); return undefined; }
     let value: T;
     try { value = JSON.parse(text) as T; } catch { v.push(`${rel}: not JSON`); return undefined; }
     if (text !== stableJson(value)) v.push(`${rel}: not in stableJson form (sorted keys, indent 1, trailing newline)`);

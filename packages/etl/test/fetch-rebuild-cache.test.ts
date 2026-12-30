@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm, readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchText, cacheClosedSessionsEnabled, shouldUseCache, setCacheDirForTest, setLatestSession, latestSession, lastFetchHitNetwork } from "../src/fetch.ts";
+import { fetchText, cacheClosedSessionsEnabled, shouldUseCache, setCacheDirForTest, setFetchDepsForTest, setLatestSession, latestSession, lastFetchHitNetwork } from "../src/fetch.ts";
 
 /**
  * Issue #294: `data/` を消してからの作り直しを、繰り返す dispatch で前進させる。
@@ -47,6 +47,7 @@ let calls: string[];
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), "etl-cache-test-"));
   setCacheDirForTest(dir);
+  setFetchDepsForTest({ sleep: async () => {} });
   calls = [];
   globalThis.fetch = (async (url: string | URL) => {
     calls.push(String(url));
@@ -57,6 +58,7 @@ beforeEach(async () => {
 afterEach(async () => {
   globalThis.fetch = original;
   setCacheDirForTest(undefined);
+  setFetchDepsForTest(undefined);
   setLatestSession(undefined);
   if (originalEnv === undefined) delete process.env.ETL_CACHE_CLOSED_SESSIONS;
   else process.env.ETL_CACHE_CLOSED_SESSIONS = originalEnv;

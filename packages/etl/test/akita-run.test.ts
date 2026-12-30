@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { runAkita, type Fetcher } from "../src/sources/local/akita/index.ts";
 import { buildLocalAssembly, lossyNameMatchesOf, validateLocalAssemblies, writeLocalAssembly, LOCAL_SOURCES } from "../src/local-assemblies.ts";
 import { AKITA_ASSEMBLY, AKITA_HOST, AKITA_HUB_URL, AKITA_ROSTER_URL, AKITA_YEARS_URL } from "../src/sources/local/akita/site.ts";
+import "./pdf-once.ts";
 
 const fixture = (name: string): Buffer => readFileSync(fileURLToPath(new URL(`fixtures/akita/${name}`, import.meta.url)));
 

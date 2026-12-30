@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseVotePdf, readVoteCells, trailingVoteSymbols, legendOf, UNKNOWN_CELL, UNKNOWN_LEGEND, type Grid, type VotePdf } from "../src/sources/local/shiga/votes-pdf.ts";
 import { bandIndex, cluster, readPages, within, type Item } from "../src/sources/local/pdf-table.ts";
 import { nonNameCharacters } from "../src/sources/local/name-match.ts";
+import "./pdf-once.ts";
 
 /**
  * 滋賀県議会「議案等賛否一覧」PDF の表復元（Issue #741）。

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type { LocalMember, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
 import { buildLocalAssembly, rollCallIndexOf, validateLocalAssemblies, writeLocalAssembly, MIYAGI_ASSEMBLY } from "../src/local-assemblies.ts";
@@ -49,8 +50,8 @@ test("#851 公表した rollcalls/index.json は、公表した採決の原本�
   let rows = 0;
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
-    for (const f of (await walk(join(DATA, "assemblies", p, "rollcalls"))).sort(cmp)) rollCalls.push(JSON.parse(await readFile(f, "utf8")));
-    const index = JSON.parse(await readFile(join(DATA, "assemblies", p, "rollcalls", "index.json"), "utf8")) as LocalRollCallSummary[];
+    for (const f of (await walk(join(DATA, "assemblies", p, "rollcalls"))).sort(cmp)) rollCalls.push(JSON.parse(readFileSync(f, "utf8")));
+    const index = JSON.parse(readFileSync(join(DATA, "assemblies", p, "rollcalls", "index.json"), "utf8")) as LocalRollCallSummary[];
     // **行ごとに比べる**（1 行ずれたときに、どの採決かを名指しできるように）
     assert.equal(index.length, rollCalls.length, `${p}: index の件数と原本のファイル数`);
     const expected = rollCallIndexOf(rollCalls);
@@ -78,8 +79,8 @@ test("#851 counts を持つ採決の数は index と原本で一致する（16 �
   const got: Record<string, number> = {};
   for (const p of prefs) {
     const rollCalls: LocalRollCall[] = [];
-    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(await readFile(f, "utf8")));
-    const index = JSON.parse(await readFile(join(DATA, "assemblies", p, "rollcalls", "index.json"), "utf8")) as LocalRollCallSummary[];
+    for (const f of await walk(join(DATA, "assemblies", p, "rollcalls"))) rollCalls.push(JSON.parse(readFileSync(f, "utf8")));
+    const index = JSON.parse(readFileSync(join(DATA, "assemblies", p, "rollcalls", "index.json"), "utf8")) as LocalRollCallSummary[];
     const inIndex = index.filter((s) => s.counts !== undefined).length;
     const inFiles = rollCalls.filter((rc) => rc.counts !== undefined).length;
     assert.equal(inIndex, inFiles, `${p}: counts を持つ採決が index に ${inIndex} 本、原本に ${inFiles} 本`);
@@ -135,7 +136,7 @@ test("#851 無改造: 書いたばかりの data/ は違反 0（否定的対照�
 
 test("#851 index.json の counts を 1 件消すと validateLocalAssemblies が違反にする（本丸）", async () => {
   const dir = await setup();
-  const index = JSON.parse(await readFile(indexPath(dir), "utf8")) as LocalRollCallSummary[];
+  const index = JSON.parse(readFileSync(indexPath(dir), "utf8")) as LocalRollCallSummary[];
   delete index[0].counts;
   await writeFile(indexPath(dir), stableJson(index));
   const v = await validateLocalAssemblies(dir);
@@ -144,7 +145,7 @@ test("#851 index.json の counts を 1 件消すと validateLocalAssemblies が�
 
 test("#851 index.json に原本と違う counts を入れると違反にする", async () => {
   const dir = await setup();
-  const index = JSON.parse(await readFile(indexPath(dir), "utf8")) as LocalRollCallSummary[];
+  const index = JSON.parse(readFileSync(indexPath(dir), "utf8")) as LocalRollCallSummary[];
   index[0].counts = { yes: 99, no: 0 };
   await writeFile(indexPath(dir), stableJson(index));
   const v = await validateLocalAssemblies(dir);
@@ -153,7 +154,7 @@ test("#851 index.json に原本と違う counts を入れると違反にする",
 
 test("#851 index.json の title を原本と変えると違反にする（counts 以外の欄も見ている）", async () => {
   const dir = await setup();
-  const index = JSON.parse(await readFile(indexPath(dir), "utf8")) as LocalRollCallSummary[];
+  const index = JSON.parse(readFileSync(indexPath(dir), "utf8")) as LocalRollCallSummary[];
   index[0].title = "別の件名";
   await writeFile(indexPath(dir), stableJson(index));
   const v = await validateLocalAssemblies(dir);
@@ -163,7 +164,7 @@ test("#851 index.json の title を原本と変えると違反にする（counts
 /** **原本にあるのに index に無い**＝「記録が出ない」側。**index を辿るだけでは見つからない。** */
 test("#851 原本にある採決が index.json から落ちていると違反にする", async () => {
   const dir = await setup();
-  const index = JSON.parse(await readFile(indexPath(dir), "utf8")) as LocalRollCallSummary[];
+  const index = JSON.parse(readFileSync(indexPath(dir), "utf8")) as LocalRollCallSummary[];
   const dropped = index[1].id;
   await writeFile(indexPath(dir), stableJson(index.slice(0, 1)));
   const v = await validateLocalAssemblies(dir);

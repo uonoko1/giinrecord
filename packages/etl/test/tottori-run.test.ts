@@ -9,6 +9,7 @@ import { runTottori, type Fetcher } from "../src/sources/local/tottori/index.ts"
 import { TOTTORI_ASSEMBLY } from "../src/sources/local/tottori/site.ts";
 import { buildLocalAssembly, validateLocalAssemblies, writeLocalAssembly } from "../src/local-assemblies.ts";
 import { stableJson } from "../src/json.ts";
+import "./pdf-once.ts";
 
 // 鳥取県議会 ETL の取得部（Issue #184）: 名簿 → 会期 index → 会期ページ → 議決結果ページ → 賛否 PDF。
 // HTTP は境界なので、フィクスチャ（2026-08-24 取得）を返す Fetcher を差し込む。取得先 URL はすべて県の公式ホスト。

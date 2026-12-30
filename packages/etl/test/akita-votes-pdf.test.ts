@@ -8,6 +8,7 @@ import {
   unrotate, voteRowCore, voteRows, UNKNOWN_CELL, UNKNOWN_LEGEND,
 } from "../src/sources/local/akita/votes-pdf.ts";
 import { readPages, type Item, type PageGeometry } from "../src/sources/local/pdf-table.ts";
+import "./pdf-once.ts";
 
 const pdf = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/akita/${name}.pdf`, import.meta.url)));
 

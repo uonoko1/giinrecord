@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Bill, LocalRollCall, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
@@ -283,7 +284,7 @@ const walkJson = async (dir: string): Promise<string[]> => {
   return out;
 };
 
-const readJson = async <T>(p: string): Promise<T> => JSON.parse(await readFile(p, "utf-8")) as T;
+const readJson = async <T>(p: string): Promise<T> => JSON.parse(readFileSync(p, "utf-8")) as T;
 
 /**
  * **議員ごとの timeline を種別で数える。**

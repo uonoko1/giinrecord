@@ -8,6 +8,7 @@ import { AOMORI_ASSEMBLY, AOMORI_DISTRICT_URL, AOMORI_INDEX_URL, AOMORI_ROSTER_U
 import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import "./pdf-once.ts";
 
 const fixture = (name: string): Buffer => readFileSync(fileURLToPath(new URL(`fixtures/aomori/${name}`, import.meta.url)));
 

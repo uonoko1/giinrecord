@@ -1,4 +1,4 @@
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { getDocument } from "../pdfjs.ts";
 import { CMAP_OPTIONS } from "../local/pdf-cmap.ts";
 
 /**

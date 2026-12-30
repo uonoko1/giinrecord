@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { parseVotePdf, UNKNOWN_CELL } from "../src/sources/local/mie/votes-pdf.ts";
 import { readGlyphPages, readGlyphPageOps } from "../src/sources/local/mie/glyphs.ts";
+import "./pdf-once.ts";
 
 /**
  * # 三重: **1 つの showText に複数のセルが入る本**（Issue #982。#867 / #969 の残り）

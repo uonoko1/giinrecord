@@ -6,6 +6,7 @@ import {
   bottomRun, isVoteSymbol, legendOf, memberColumns, parseHeading, parseLegend, parseVotePdf,
   readRowBands, readVoteCells, splitLeftItem, splitRowItem, UNKNOWN_CELL, UNKNOWN_LEGEND,
 } from "../src/sources/local/saga/votes-pdf.ts";
+import "./pdf-once.ts";
 // **食い違った行を全部並べる**（#826 でここに作り、#844 で 5 県が使う 1 か所に移した）。
 import { countMismatchRows } from "./count-mismatch-rows.ts";
 

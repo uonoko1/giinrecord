@@ -7,6 +7,7 @@ import { parseRoster } from "../src/sources/local/aomori/roster.ts";
 import { mapLegend, parseDateText, resolveDate, toLocalRollCalls, type SessionInfo } from "../src/sources/local/aomori/rollcalls.ts";
 import { unmatchedReason } from "../src/sources/local/name-match.ts";
 import { lossyNameMatchesOf } from "../src/local-assemblies.ts";
+import "./pdf-once.ts";
 
 const fx = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/aomori/${name}`, import.meta.url)), "utf-8");
 const bin = (name: string) => readFileSync(fileURLToPath(new URL(`fixtures/aomori/${name}`, import.meta.url)));

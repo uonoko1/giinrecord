@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { getDocument, OPS } from "../src/sources/pdfjs.ts";
 
 /**
  * pdfjs が返す文字の座標に、丸め誤差ほどのずれを足す（#1024）。

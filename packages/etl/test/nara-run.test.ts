@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { runNara, type Fetcher } from "../src/sources/local/nara/index.ts";
 import { NARA_ASSEMBLY } from "../src/sources/local/nara/site.ts";
 import { buildLocalAssembly, defaultSessionsFor, validateLocalAssemblies, writeLocalAssembly } from "../src/local-assemblies.ts";
+import "./pdf-once.ts";
 
 // 奈良県議会 ETL の取得部（Issue #202）: 名簿（五十音順）→ 会期 index → 会期ページ → 議決日ごとの表決 PDF。
 // HTTP は境界なので、フィクスチャ（2026-08-24 取得）を返す Fetcher を差し込む。取得先 URL はすべて県の公式ホスト。
