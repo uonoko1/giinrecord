@@ -154,6 +154,41 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
   });
 });
 
+describe("RollCallsPage 略称", () => {
+  const laws = [{ lawId: "346AC0000000077", abbreviations: ["給特法"] }];
+  const row = { ...rollcalls[0], title: "公立の義務教育諸学校等の教育職員の給与等に関する特別措置法の一部を改正する法律案", laws };
+  const source = { name: "法令API Version 2（e-Gov法令検索）", url: "https://laws.e-gov.go.jp/api", license: "公共データ利用規約（第1.0版）", licenseUrl: "https://www.digital.go.jp/pdl", note: "議員レコードが作成", fetchedAt: "2026-12-30T17:40:45.056Z" };
+  const renderRow = () =>
+    render(
+      <MemoryRouter>
+        <RollCallsPage rollcalls={[row, ...rollcalls.slice(1)]} session={undefined} onSessionChange={vi.fn()} meta={meta} abbreviations={source} />
+      </MemoryRouter>,
+    );
+
+  it("件名に無い略称で採決と票の無い議案が見つかり、なぜ出たのかと法律のページを示す", async () => {
+    vi.stubGlobal("fetch", respond([{ ...UNRECORDED[0], title: row.title, laws }]));
+    renderRow();
+    await userEvent.type(screen.getByRole("searchbox"), "給特法");
+    const unrecorded = await screen.findByRole("region", { name: "議員ごとの票が無いもの" });
+    expect(within(unrecorded).getByText(/略称「給特法」/)).toBeInTheDocument();
+    const found = screen.getByRole("link", { name: row.title }).closest("li")!;
+    expect(found).toHaveTextContent("略称「給特法」（e-Gov法令検索）");
+    expect(within(found).getByRole("link", { name: "e-Gov法令検索" })).toHaveAttribute("href", "https://laws.e-gov.go.jp/law/346AC0000000077");
+  });
+
+  it("件名の語で見つかった行には、略称を書かない", async () => {
+    renderRow();
+    await userEvent.type(screen.getByRole("searchbox"), "教育職員");
+    expect(screen.getByRole("link", { name: row.title })).toBeInTheDocument();
+    expect(screen.queryByText(/略称「/)).not.toBeInTheDocument();
+  });
+
+  it("略称の出典・利用条件・利用した日・加工したことを、検索しなくても書く", () => {
+    renderRow();
+    expect(screen.getByText(/法律の略称の出典/)).toHaveTextContent("法令API Version 2（e-Gov法令検索）、公共データ利用規約（第1.0版）（2026.12.31 02:40 に利用）。議員レコードが作成。");
+  });
+});
+
 describe("RollCallsPage ほかの回次", () => {
   it("回次の中に無い案件がほかの回次にあれば、件数を出して 1 回で移れる", async () => {
     const onChange = renderPage(220);

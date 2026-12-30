@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesTitle, searchTitles } from "./title-search";
+import { matchedAbbreviations, matchesTitle, searchTitles } from "./title-search";
 
 describe("matchesTitle", () => {
   const title = "令和８年度三重県一般会計予算";
@@ -65,5 +65,38 @@ describe("searchTitles", () => {
 
   it("空の入力は絞り込まない", () => {
     expect(search(" ")).toEqual({ hits: TITLES, split: false });
+  });
+});
+
+describe("略称でさがす", () => {
+  const ROWS = [
+    { title: "公立の義務教育諸学校等の教育職員の給与等に関する特別措置法の一部を改正する法律案", laws: [{ lawId: "346AC0000000077", abbreviations: ["給特法", "教員給与特別措置法"] }] },
+    { title: "人工知能関連技術の研究開発及び活用の推進に関する法律案", laws: [{ lawId: "507AC0000000053", abbreviations: ["ＡＩ法"] }] },
+    { title: "刑事訴訟法の一部を改正する法律案", laws: [{ lawId: "323AC0000000131", abbreviations: ["刑訴法"] }] },
+    { title: "刑訴法という語を件名に含む決議案" },
+  ];
+  const search = (query: string) => searchTitles(ROWS, query, (r) => r.title, (r) => r.laws);
+
+  it.each([
+    ["給特法", [0]],
+    ["給特", [0]],
+    ["給特法改正", [0]],
+    ["給特法改正案", [0]],
+    ["給特法案", [0]],
+    ["AI法", [1]],
+    ["ai法案", [1]],
+    ["刑訴法", [2, 3]],
+    ["給特法 教育職員", [0]],
+    ["給特法 刑訴法", []],
+    ["特法", []],
+    ["再審法", []],
+  ])("「%s」", (query, rows) => {
+    expect(search(query)).toEqual({ hits: rows.map((i) => ROWS[i]), split: false });
+  });
+
+  it("どの略称で見つかったのかを、出典の文字のまま返す", () => {
+    expect(matchedAbbreviations(ROWS[1].laws, "AI法")).toEqual([{ lawId: "507AC0000000053", abbreviation: "ＡＩ法" }]);
+    expect(matchedAbbreviations(ROWS[0].laws, "教育職員")).toEqual([]);
+    expect(matchedAbbreviations(undefined, "給特法")).toEqual([]);
   });
 });

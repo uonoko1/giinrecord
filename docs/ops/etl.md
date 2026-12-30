@@ -161,6 +161,16 @@ git diff --stat data/cabinets
 
 代が増えたときは、先に `packages/etl/src/sources/kantei-cabinet.ts` の `CABINET` を上げる。総選挙のあとは、`packages/etl/src/sources/member-profiles.ts` の総選挙の日付の表にも 1 行足す。
 
+## 法律の略称を取り直すとき
+
+採決一覧は、国が公表している略称（給特法、入管法）でもさがせる。略称は `data/laws/abbreviations.json` から出し、日次の ETL は取りに行かない。
+国会が閉じて新しい法律が公布されたあとに、手元で流して PR にする。古いままでも、新しい法律の略称で見つからないだけで、ほかは変わらない。
+
+```
+pnpm etl:law-abbreviations    # e-Gov の法令API を 3 回読む（1 秒間隔）
+git diff --stat data/laws
+```
+
 ## **取り込む項目を増やしたときの遡り**（#1190。**実装が正しくてもデータには出ない**）
 
 **日次 ETL が取得するのは既定回次（直近 5 回次）だけで、他の回次は前回出力から引き継ぐ**（`carried`。#103）。
