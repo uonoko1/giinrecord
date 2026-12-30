@@ -88,6 +88,10 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     expect(screen.queryByTestId("local-rollcall-legend")).not.toBeInTheDocument();
   });
 
+  it("何への賛否かは、票の数のすぐ後に書く（「不採択・賛成 21」を結果と食い違うと読ませない）", () => {
+    const { container } = renderPage({ ...withCounts, result: "不採択", voteSubject: "委員長報告に対する賛否", committeeReport: "不採択", counts: { yes: 21, no: 12 } });
+    expect(container.querySelector("header")?.textContent).toMatch(/不採択[^、。]*賛成 21 ・ 反対 12委員長報告に対する賛否 ・ 委員長報告 不採択/);
+  });
   /** #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。 */
   it("賛否の対象・委員長報告の原文があれば添える", () => {
     renderPage(withoutCounts);
