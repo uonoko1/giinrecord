@@ -288,7 +288,7 @@ const idsOf = (r: { rollCalls: { id: string }[] }): string[] => r.rollCalls.map(
 
 test("#1273 会期が「過去」へ移っても取り込みは止まらず、採決の id は変わらない", async () => {
   const source = { assembly: SHIMANE_ASSEMBLY, run: (o: { sessions: number; fetchedAt: string }) => runShimane({ ...o, fetcher: movedFetcher(false) }) };
-  const moved = await runKeepingPublished(source, run.sessions.map((s) => s.sessionId), { sessions: 1, fetchedAt });
+  const moved = await runKeepingPublished(source, run.sessions.map((s) => ({ id: s.sessionId, rollcalls: s.rollcalls })), { sessions: 1, fetchedAt });
   assert.deepEqual(moved.sessions.map((s) => s.sourceUrl), [archived0806]);
   assert.equal(idsOf(moved).length, 30);
   assert.deepEqual(idsOf(moved), idsOf(run));
