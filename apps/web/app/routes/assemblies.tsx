@@ -112,7 +112,7 @@ function DisclosureTable({ caption, rows, known }: { caption: string; rows: Vote
         </thead>
         <tbody role="rowgroup">
           {rows.map((r) => (
-            <tr role="row" key={r.assemblyId}>
+            <tr role="row" key={r.assemblyId} id={r.assemblyId}>
               <th role="rowheader" scope="row">{known.has(r.assemblyId) ? <Link to={assemblyPath(r.assemblyId)}>{r.label}</Link> : r.label}</th>
               <td role="cell">
                 <span className="assemblies-status" data-status={r.status}>

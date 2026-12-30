@@ -45,7 +45,7 @@ describe("地方議員の議員ページ（#158）: 表紙と注記", () => {
 
   it("assemblies/index.json に議会が無くても落ちず、assemblyId を議会名の代わりに出す", () => {
     renderPage(null);
-    expect(screen.getByText(/pref-04 ・ 仙台市青葉区/)).toBeInTheDocument();
+    expect(screen.getByText(/pref-04 ・/)).toHaveTextContent("pref-04 ・ 仙台市青葉区");
   });
 
   it("タブは「すべて」と「表決」だけ（国会の採決・提出法案・質問主意書は出さない）", () => {

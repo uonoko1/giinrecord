@@ -8,7 +8,7 @@
 
 ## How to get to it (user POV)
 
-`/` を開く。郵便番号を 7 桁（ハイフン可）で入れて送信すると、その場に選挙区名のリンク（`a.zip__district`）が出る。押すと `/members?district=...` に移り、その選挙区の議員だけが並ぶ。見つからなければ `p.note[role=status]` に文が出る。
+`/` を開く。郵便番号を 7 桁（ハイフン可）で入れて送信すると、その場に参院・衆院の選挙区と現職の氏名（`.zip__members a`、議員ページへ）、比例代表の議員一覧、都道府県議会（収録していなければその旨）が出る。選挙区名のリンク（`a.zip__district`）を押すと `/members?assembly=...&district=...` に移り、その選挙区の議員だけが並ぶ。見つからなければ `p.note[role=status]` に文が出る。
 
 ## Driving it with drive.mjs
 
