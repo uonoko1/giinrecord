@@ -37,11 +37,19 @@ export function voteSearchUrl(session: number, sessionTo = session): string {
 
 const meetingUrl = (issueId: string): string => apiUrl("meeting", { issueID: issueId });
 
-/** 会議録は数日から数週間遅れて載るので、毎回探し直す。 */
-export async function fetchShugiinRollCalls(session: number): Promise<ShugiinRollCall[]> {
+/** 会議録は数日から数週間遅れて載るので、毎回探し直す。読めない会議録は載せずに `onUnread` へ渡し、残りを返す。 */
+export async function fetchShugiinRollCalls(session: number, onUnread: (e: ShugiinVoteParseError) => void): Promise<ShugiinRollCall[]> {
   const issues = parseVoteSearch(await fetchJson(voteSearchUrl(session), session), voteSearchUrl(session));
   const out: ShugiinRollCall[] = [];
-  for (const issue of issues) out.push(...parseMeeting(await fetchJson(meetingUrl(issue), session), meetingUrl(issue)));
+  for (const issue of issues) {
+    const json = await fetchJson(meetingUrl(issue), session);
+    try {
+      out.push(...parseMeeting(json, meetingUrl(issue)));
+    } catch (e) {
+      if (!(e instanceof ShugiinVoteParseError)) throw e;
+      onUnread(e);
+    }
+  }
   return numberByDay(out);
 }
 

@@ -197,11 +197,11 @@ for (const session of targets) {
   }
   console.log(`session ${session}: ${list.length} roll calls (${list.length - standing - failed} with individual votes, ${standing} standing votes skipped, ${failed} parse errors skipped)`);
 }
-// 衆院の記名投票（会議録）。名簿が覆う回次だけ（#997）。読めなければ例外のまま止める: 票の数が議長の報告と合わないまま公開しない。
+// 衆院の記名投票（会議録）。名簿が覆う回次だけ（#997）。読めない会議録（票の数が議長の報告と合わないものを含む）は載せず、公開のあとに session-check-cli が赤にする。
 const shugiinDecisions = new Map<string, { decision: string }>();
 const shugiinSubjects = new Map<string, string[]>();
 for (const session of shugiinCovered.filter((s) => targets.includes(s))) {
-  const found = await fetchShugiinRollCalls(session);
+  const found = await fetchShugiinRollCalls(session, (e) => console.warn(`skip: ${e.message}`));
   for (const { rollCall, decision, subjects } of found) {
     shugiinDecisions.set(rollCall.id, { decision });
     shugiinSubjects.set(rollCall.id, subjects);

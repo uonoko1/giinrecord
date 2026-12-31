@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import type { Bill } from "@seiji-kiroku/shared";
 import { rollCallHouseViolations, votedBillIds } from "../src/link-shugiin-votes.ts";
 import { matchVotes } from "../src/match-votes.ts";
-import { kanjiCount, parseMeeting, parseVoteSearch } from "../src/sources/shugiin-votes.ts";
+import { fetchShugiinRollCalls, kanjiCount, parseMeeting, parseVoteSearch } from "../src/sources/shugiin-votes.ts";
 import { decodeRosterPage, memberListUrl, parseShugiinMemberList } from "../src/sources/shugiin-members.ts";
 
 /** 会議録 API の実物（2026-12-31 取得。採決に関わる発言だけ残した）。 */
@@ -48,7 +48,7 @@ test("無効票は総数にだけ入る", () => {
   assert.deepEqual([vote.rollCall.totals, vote.rollCall.votes.length], [{ total: 452, yes: 130, no: 321 }, 451]);
 });
 
-test("読めない・数が合わない会議録は止める", () => {
+test("読めない・数が合わない会議録は読まない", () => {
   const broken: [name: string, from: string | RegExp, to: string, error: RegExp][] = [
     ["氏名が 1 人欠ける", "赤羽　　一嘉君　　　", "", /可 109・否 351）と氏名の数（可 108/],
     ["報告の総数が違う", "投票総数　四百六十\\", "投票総数　四百六十一\\", /投票総数 461/],
@@ -69,6 +69,22 @@ test("検索は、読み切れていなければ止める。まだ会議録の�
   assert.deepEqual(parseVoteSearch({ numberOfRecords: 0 }, "u"), []);
   assert.deepEqual(parseVoteSearch({ numberOfRecords: 2, speechRecord: [{ issueID: "b" }, { issueID: "b" }] }, "u"), ["b"]);
   assert.throws(() => parseVoteSearch({ numberOfRecords: 101, speechRecord: [{ issueID: "b" }] }, "u"), /101/);
+});
+
+test("読めない会議録があっても、ほかの会議録の採決は返し、読めないほうを知らせる。応答の形が違えば止める", async (t) => {
+  const good = read("20260313");
+  let broken = good.replace("赤羽　　一嘉君　　　", "");
+  t.mock.method(globalThis, "fetch", async (input: string | URL | Request) => {
+    const url = new URL(input instanceof Request ? input.url : input);
+    const search = JSON.stringify({ numberOfRecords: 2, speechRecord: [{ issueID: "a" }, { issueID: "b" }] });
+    return new Response(url.pathname.endsWith("speech") ? search : url.searchParams.get("issueID") === "a" ? broken : good);
+  });
+  const unread: string[] = [];
+  const rows = await fetchShugiinRollCalls(221, (e) => unread.push(e.message));
+  assert.deepEqual([rows.map((r) => r.rollCall.id), unread.length], [["221-0313-h001", "221-0313-h002"], 1]);
+  assert.match(unread[0], /可 109・否 351）と氏名の数（可 108.*kokkai\.ndl\.go\.jp\/txt/);
+  broken = JSON.stringify({ meetingRecord: [{ nameOfHouse: "衆議院", nameOfMeeting: "本会議" }] });
+  await assert.rejects(fetchShugiinRollCalls(221, () => assert.fail("応答の形が違うのは、会議録の書き方の問題ではない")), TypeError);
 });
 
 test("漢数字", () => assert.deepEqual(["十", "百九", "三百五十一", "四百六十", "千二"].map(kanjiCount), [10, 109, 351, 460, 1002]));
