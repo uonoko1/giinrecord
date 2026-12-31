@@ -418,7 +418,7 @@
  {
   "date": "2026-11-04",
   "id": "222-1104-v003",
-  "result": "賛成 230・反対 11",
+  "result": "同意（賛成 230・反対 11）",
   "session": 222,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1104-v003.htm",
   "title": "日程第１　国家公務員等の任命に関する件「公安審査委員会委員（十時希代子君）」",
@@ -1094,7 +1094,7 @@
  {
   "date": "2026-06-12",
   "id": "221-0612-v005",
-  "result": "賛成 227・反対 15",
+  "result": "同意（賛成 227・反対 15）",
   "session": 221,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0612-v005.htm",
   "title": "国家公務員等の任命に関する件「土地鑑定委員会委員（藤澤美惠子君）」",
@@ -1120,7 +1120,7 @@
  {
   "date": "2026-06-12",
   "id": "221-0612-v003",
-  "result": "賛成 234・反対 9",
+  "result": "同意（賛成 234・反対 9）",
   "session": 221,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0612-v003.htm",
   "title": "国家公務員等の任命に関する件「公害等調整委員会委員（大橋洋一君）及び運輸安全委員会委員（伊藤裕康君及び高橋明子君）」",
@@ -1926,7 +1926,7 @@
  {
   "date": "2026-03-23",
   "id": "221-0323-v007",
-  "result": "賛成 228・反対 14",
+  "result": "同意（賛成 228・反対 14）",
   "session": 221,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0323-v007.htm",
   "title": "日程第１　国家公務員等の任命に関する件「社会保険審査会委員長（高橋譲君）」",
@@ -1952,7 +1952,7 @@
  {
   "date": "2026-03-23",
   "id": "221-0323-v005",
-  "result": "賛成 235・反対 7",
+  "result": "同意（賛成 235・反対 7）",
   "session": 221,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0323-v005.htm",
   "title": "日程第１　国家公務員等の任命に関する件「情報公開・個人情報保護審査会委員（大江裕幸君）及び中央社会保険医療協議会公益委員（菅原琢磨君）」",
@@ -2012,6 +2012,34 @@
    "no": 15,
    "total": 241,
    "yes": 226
+  }
+ },
+ {
+  "date": "2026-03-13",
+  "house": "shugiin",
+  "id": "221-0313-h002",
+  "result": "可決（賛成 350・反対 109）",
+  "session": 221,
+  "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105254X00620260313/43",
+  "title": "令和八年度一般会計予算外二案",
+  "totals": {
+   "no": 109,
+   "total": 459,
+   "yes": 350
+  }
+ },
+ {
+  "date": "2026-03-13",
+  "house": "shugiin",
+  "id": "221-0313-h001",
+  "result": "否決（賛成 109・反対 351）",
+  "session": 221,
+  "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105254X00620260313/19",
+  "title": "予算委員長坂本哲志君解任決議案",
+  "totals": {
+   "no": 351,
+   "total": 460,
+   "yes": 109
   }
  },
  {
@@ -2316,7 +2344,7 @@
  {
   "date": "2025-11-28",
   "id": "219-1128-v008",
-  "result": "賛成 214・反対 28",
+  "result": "同意（賛成 214・反対 28）",
   "session": 219,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1128-v008.htm",
   "title": "国家公務員等の任命に関する件「運輸審議会委員（大石美奈子君）」",
@@ -2329,7 +2357,7 @@
  {
   "date": "2025-11-28",
   "id": "219-1128-v007",
-  "result": "賛成 236・反対 9",
+  "result": "同意（賛成 236・反対 9）",
   "session": 219,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1128-v007.htm",
   "title": "国家公務員等の任命に関する件「日本放送協会経営委員会委員（前田香織君及び榊原陽子君）」",
@@ -2381,7 +2409,7 @@
  {
   "date": "2025-11-28",
   "id": "219-1128-v003",
-  "result": "賛成 237・反対 8",
+  "result": "同意（賛成 237・反対 8）",
   "session": 219,
   "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1128-v003.htm",
   "title": "国家公務員等の任命に関する件「個人情報保護委員会委員（新保史生君）」",

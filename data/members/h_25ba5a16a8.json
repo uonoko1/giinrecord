@@ -19,6 +19,26 @@
  ],
  "timeline": [
   {
+   "date": "2026-03-13",
+   "kind": "vote",
+   "result": "可決（賛成 350・反対 109）",
+   "rollCallId": "221-0313-h002",
+   "session": 221,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105254X00620260313/43",
+   "title": "令和八年度一般会計予算外二案",
+   "value": "反対"
+  },
+  {
+   "date": "2026-03-13",
+   "kind": "vote",
+   "result": "否決（賛成 109・反対 351）",
+   "rollCallId": "221-0313-h001",
+   "session": 221,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105254X00620260313/19",
+   "title": "予算委員長坂本哲志君解任決議案",
+   "value": "賛成"
+  },
+  {
    "cabinet": 98,
    "date": "2019-08-28",
    "effectiveDateText": "平成30年10月2日発足",
