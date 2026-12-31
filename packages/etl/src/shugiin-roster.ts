@@ -1,5 +1,6 @@
 import type { Member, MemberDeparture } from "@seiji-kiroku/shared";
 import { mergeRosters, rostersBefore } from "./aggregate.ts";
+import type { ListedSession } from "./sources/diet-sessions.ts";
 
 /** 衆院の名簿 1 枚。`asOf` は一覧の上部の「…現在」の日付。 */
 export interface ShugiinRoster { asOf?: string; members: readonly Member[] }
@@ -28,7 +29,7 @@ const CONFIRMED_DEPARTURES: ReadonlyMap<string, MemberDeparture> = new Map([
  * 今日の名簿を前回出力につなぐ（#1045）。衆院の名簿は「現在」の 1 枚だけなので、外れた人は前回出力にしか残っていない。
  * 外れた人は `current: false` にして、最後に載っていた名簿の日付を持たせる。辞めた日は名簿から分からないので書かない。
  */
-export function continueShugiinRoster(previous: PreviousShugiin, today: ShugiinRoster, session: number): { asOf?: string; members: Member[] } {
+export function continueShugiinRoster(previous: PreviousShugiin, today: ShugiinRoster, session: number, dates?: ListedSession): { asOf?: string; members: Member[] } {
   const before = new Map(previous.members.map((m) => [m.id, m]));
   const seated = previous.members.filter((m) => m.current !== false);
   assertSamePeople(before, today.members);
@@ -38,7 +39,8 @@ export function continueShugiinRoster(previous: PreviousShugiin, today: ShugiinR
   // 初当選の人が前の国会に居たことになる。だから次の国会が来るまで前の名簿のままにする。
   const early = elected && session <= previous.session;
   if (early) console.warn(`::warning::衆院の名簿（${today.asOf ?? "日付なし"}）は総選挙のあとのもの。第${session}回の議員ではないので、次の国会を取り込むまで前の名簿を使う（#1045）`);
-  const roster: ShugiinRoster = early ? { asOf: previous.asOf, members: seated } : today;
+  const listedNow = session <= previous.session && isAfterClosing(dates, previous.asOf, today.asOf) ? keepAtClosing(before, today, session) : today;
+  const roster: ShugiinRoster = early ? { asOf: previous.asOf, members: seated } : listedNow;
 
   const listed = new Set(roster.members.map((m) => m.id));
   const gone = seated.filter((m) => !listed.has(m.id));
@@ -60,6 +62,28 @@ export function continueShugiinRoster(previous: PreviousShugiin, today: ShugiinR
     return { ...m, current: false, ...(lastListedAsOf ? { lastListedAsOf } : {}), ...(departure ? { departure } : {}) };
   });
   return { asOf: roster.asOf, members };
+}
+
+/** 会期中か会期後の名簿を既に当てた回次に、会期が終わったあとの名簿が出たか。 */
+function isAfterClosing(dates: ListedSession | undefined, previousAsOf = "", asOf = ""): boolean {
+  return dates?.closes !== undefined && previousAsOf >= dates.convened && asOf > dates.closes;
+}
+
+/**
+ * 会期のあとの名簿からは、外れた人だけを読む。閉会中に変わった会派と新しく載った人は、次の国会から当てる。
+ * 終わった国会に当てると、その国会の「会派の態度」が、移ったあとの会派のものになるか消える（第221回で 1,339 行。#1643）。
+ */
+function keepAtClosing(before: ReadonlyMap<string, Member>, today: ShugiinRoster, session: number): ShugiinRoster {
+  const members: Member[] = [];
+  const waiting: string[] = [];
+  for (const m of today.members) {
+    const p = before.get(m.id);
+    const seated = p?.terms[0]?.sessionTo === session;
+    if (seated) members.push(p);
+    if (!seated || p.terms[0].group !== m.terms[0].group) waiting.push(`${m.name}（${m.terms[0].group}）`);
+  }
+  if (waiting.length) console.warn(`::warning::衆院の名簿（${today.asOf}）は第${session}回の閉会後のもの。会派が変わった人と新しく載った人 ${waiting.length} 人は、次の国会から当てる: ${waiting.slice(0, 20).join("、")}`);
+  return { asOf: today.asOf, members };
 }
 
 /** 続けて載っている人の過半で当選回数が増えていれば、総選挙のあとの名簿である。 */

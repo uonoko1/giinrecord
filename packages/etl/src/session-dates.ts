@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { DietSession, MisfiledRollCall, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
 import { latestConvened } from "./default-sessions.ts";
-import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
+import { DIET_SESSIONS_URL, fetchDietSessions, type ListedSession } from "./sources/diet-sessions.ts";
 
 /**
  * 採決の日付が、掲載された回次の会期に在るかの照合。
@@ -13,7 +13,7 @@ export const DIET_SESSIONS_FILE = "diet-sessions.json";
 export const MISFILED_FILE = "misfiled-rollcalls.json";
 
 /** 国会会期一覧。読めない日は前回の一覧を使う。どちらも無ければ照合できないので止める。 */
-export async function currentDietSessions(dir: string): Promise<DietSession[]> {
+export async function currentDietSessions(dir: string): Promise<ListedSession[]> {
   try {
     return await fetchDietSessions();
   } catch (err) {

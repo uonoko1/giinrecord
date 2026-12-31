@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import iconv from "iconv-lite";
 import { defaultSessions, overdueSessions, todayInJapan } from "../src/default-sessions.ts";
+import { resetOutageWaitsForTest } from "../src/sources/kokkai-fetch.ts";
+import { speechPageUrl } from "../src/sources/kokkai-speeches.ts";
 import { setCacheDirForTest, setFetchDepsForTest } from "../src/fetch.ts";
 import { DIET_SESSIONS_URL, parseDietSessions } from "../src/sources/diet-sessions.ts";
 import { billListUrl } from "../src/sources/sangiin-bills.ts";
@@ -22,9 +24,10 @@ describe("国会会期一覧", () => {
   test("第1回から第222回までの召集日を読む", () => {
     assert.deepEqual(sessions.map((s) => s.session), Array.from({ length: 222 }, (_, i) => 222 - i));
     assert.deepEqual(sessions.slice(0, 3), [
-      { session: 222, convened: "2026-10-05" }, { session: 221, convened: "2026-02-18" }, { session: 220, convened: "2026-01-23" },
+      { session: 222, convened: "2026-10-05", closes: "2026-12-23" }, { session: 221, convened: "2026-02-18", closes: "2026-07-25" }, { session: 220, convened: "2026-01-23", closes: "2026-01-23" },
     ]);
-    assert.deepEqual(sessions.at(-1), { session: 1, convened: "1947-05-20" });
+    assert.deepEqual(sessions.at(-1), { session: 1, convened: "1947-05-20", closes: "1947-12-09" });
+    assert.deepEqual(parseDietSessions("<table><tr><td>第223回（常会）</td><td>令和9年1月10日</td><td></td></tr></table>"), [{ session: 223, convened: "2027-01-10" }]);
   });
   test("回次が 1 つも読めない・召集日が読めないページは例外にする", () => {
     assert.throws(() => parseDietSessions("<html><body>準備中</body></html>"), /1 つも読めません/);
@@ -40,13 +43,15 @@ const LISTS: Record<string, Buffer> = {
   [shugiinBillListUrl(222)]: fixture("shugiin-kaiji-221"),
   [shugiinQuestionListUrl(222)]: fixture("shugiin-shitsumon-kaiji221_l"),
 };
+const KOKKAI = speechPageUrl(222);
 const EMPTY = Buffer.from("<html><body><table class='list_c'></table></body></html>");
 
 describe("defaultSessions: 回次を指定しない実行で取り込む回次", () => {
   let pages: Record<string, Buffer | number>;
   const warnings: string[] = [];
   beforeEach(() => {
-    pages = { [DIET_SESSIONS_URL]: KAIKI, ...LISTS };
+    pages = { [DIET_SESSIONS_URL]: KAIKI, ...LISTS, [KOKKAI]: Buffer.from('{"numberOfRecords":0}') };
+    resetOutageWaitsForTest();
     warnings.length = 0;
     mock.method(console, "warn", (line: string) => { warnings.push(line); });
     setCacheDirForTest(mkdtempSync(join(tmpdir(), "giinrecord-sessions-")));
@@ -72,11 +77,20 @@ describe("defaultSessions: 回次を指定しない実行で取り込む回次",
         pages[url] = page;
         assert.deepEqual(await defaultSessions([220, 221], "2026-10-06"), [217, 218, 219, 220, 221]);
         assert.equal(warnings.length, 1);
-        assert.match(warnings[0], /^::warning::第222回（2026-10-05 召集）は一覧がまだ揃っていない/);
+        assert.match(warnings[0], /^::warning::第222回（2026-10-05 召集）はまだ取り込めない/);
         assert.ok(warnings[0].includes(url), warnings[0]);
       });
     }
   }
+  test("会議録 API が止まっている日は、新しい回次を始めずに前の回次で続ける。戻った日に始める", async () => {
+    const day = () => defaultSessions([220, 221], "2026-10-06");
+    const healthy = pages[KOKKAI];
+    pages[KOKKAI] = 500;
+    assert.deepEqual(await day(), [217, 218, 219, 220, 221]);
+    assert.match(warnings.at(-1)!, /^::warning::第222回.*国会会議録検索システムが止まっている/);
+    pages[KOKKAI] = healthy;
+    assert.deepEqual(await day(), [218, 219, 220, 221, 222]);
+  });
   for (const [name, page] of [["取れない", 503], ["読めない", EMPTY]] as const) {
     test(`会期一覧が${name}日は、警告して data/ に在る最新の回次で続ける`, async () => {
       pages[DIET_SESSIONS_URL] = page;

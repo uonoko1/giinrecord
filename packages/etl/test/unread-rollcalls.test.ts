@@ -20,10 +20,12 @@ const SITE: Record<string, string> = {
   [url("222-1223-v004")]: page("221-0605-v001"),
 };
 let dir: string;
+const bills = (rows: { session: number; status: string }[]) => writeFile(join(dir, "bills/index.json"), JSON.stringify(rows));
 
 before(async () => {
   dir = await mkdtemp(join(tmpdir(), "giinrecord-unread-"));
   await mkdir(join(dir, "rollcalls"));
+  await mkdir(join(dir, "bills"));
   await writeFile(join(dir, "rollcalls/index.json"), JSON.stringify([{ session: 222, sourceUrl: url("222-1223-v001") }]));
   await writeFile(join(dir, "misfiled-rollcalls.json"), JSON.stringify([{ session: 222, sourceUrl: url("222-1223-v003") }]));
   await writeFile(join(dir, "nominations.json"), JSON.stringify([{ session: 222, sourceUrl: pdf("222-1223-v005") }]));
@@ -41,4 +43,17 @@ test("一覧に在って data/ に無い採決と首相の指名だけを、件�
     { href: pdf("222-1223-v006"), title: "内閣総理大臣の指名　決選投票", dateJa: "令和08年12月23日" },
     { href: url("222-1223-v004"), title: "読めなかった採決", dateJa: "令和08年12月23日" },
   ]);
+});
+
+test("始まったばかりの回次は、投票結果一覧のページがまだ無くても、ほかの回次の照合を続ける", async () => {
+  await bills([{ session: 222, status: "成立" }, { session: 223, status: "衆議院で審議中" }]);
+  assert.deepEqual((await unreadRollCalls(dir, [223, 222])).map((r) => r.href), [pdf("222-1223-v006"), url("222-1223-v004")]);
+});
+
+test("成立した議案か、載せた採決が在る回次の一覧が無ければ、採決の前ではないので失敗にする", async () => {
+  await bills([{ session: 223, status: "成立" }]);
+  await assert.rejects(unreadRollCalls(dir, [223]), /HTTP 404 .*223\/vote_ind/);
+  await bills([]);
+  await writeFile(join(dir, "nominations.json"), JSON.stringify([{ session: 223, sourceUrl: pdf("223-0110-v001") }]));
+  await assert.rejects(unreadRollCalls(dir, [223]), /HTTP 404 .*223\/vote_ind/);
 });
