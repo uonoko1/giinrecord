@@ -191,8 +191,13 @@ jobs:
           # **exit 10 は失敗ではない。** PR は正しく作られていて、**マージしないだけ**である。
           # 理由は門が GITHUB_STEP_SUMMARY に書く（#1056: 黙って止まるのは別の事故）。
           GATE_RC=0
-          bash scripts/ci/etl-auto-merge-gate.sh "$DATA_BRANCH" || GATE_RC=$?
+          bash scripts/ci/etl-auto-merge-gate.sh "$DATA_BRANCH" > gate.log || GATE_RC=$?
+          cat gate.log
           echo "gate=$GATE_RC" >> "$GITHUB_OUTPUT"
+          # 前の回の PR が開いたままだと、その auto-merge が今回の中身にも効く。
+          if [ "$GATE_RC" != "0" ] && [ "$(gh pr view "$NUMBER" --json autoMergeRequest -q '.autoMergeRequest != null')" = "true" ]; then
+            gh pr merge "$NUMBER" --disable-auto
+          fi
           if [ "$GATE_RC" = "0" ]; then
             gh pr merge "$NUMBER" --squash --auto
           elif [ "$GATE_RC" = "10" ]; then
@@ -327,25 +332,36 @@ jobs:
             giinrecord-etl:ci --import tsx /app/apps/web/scripts/font-subset-check.ts
 
       - name: Open failure Issue (deduped by title)
-        if: failure()
+        if: failure() || steps.pr.outputs.gate == '10'
+        env:
+          HELD_PR: ${{ steps.pr.outputs.gate == '10' && steps.pr.outputs.number || '' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const title = process.env.FAILURE_ISSUE_TITLE;
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const fs = require("fs");
+            const gate = fs.existsSync("gate.log") ? fs.readFileSync("gate.log", "utf8") : undefined;
+            const held = process.env.HELD_PR ? ["", `データ PR #${process.env.HELD_PR} は、自動で取り込まずに止めた。人が中身を見るまで、サイトは更新されない。`, "", gate.slice(gate.indexOf("### 判定")).slice(0, 8000)] : [];
+            const log = fs.existsSync("etl.log") ? fs.readFileSync("etl.log", "utf8").replaceAll("`", "'") : "";
+            const refused = log.search(/^.*(since the previous output|lost matched votes|contract violations|Error: ).*$/m);
+            const why = gate !== undefined || refused < 0 ? [] : ["", "ETL が止まった理由（ログの抜粋）:", "```", log.slice(refused, refused + 4000), "```"];
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
             const dup = open.find((i) => i.title === title && !i.pull_request);
             if (dup) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: `再度失敗: ${runUrl}` });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`${held.length ? "公開が止まっている" : "再度失敗"}: ${runUrl}`, ...held, ...why].join("\n") });
               core.info(`commented on existing #${dup.number}`);
               return;
             }
             const { data } = await github.rest.issues.create({
               ...context.repo, title, labels: ["etl", "infra"],
               body: [
-                "ETL ワークフローが失敗しました。",
+                `ETL ワークフロー${held.length ? "の公開が止まっています" : "が失敗しました"}。`,
                 "",
                 `- 実行: ${runUrl}`,
+                ...held,
+                ...why,
+                "",
                 "- 手順と失敗モード: docs/ops/etl.md",
                 "",
                 "原因を直したら Issue を閉じてください（open のままだと次の失敗はこの Issue へのコメントになります）。",
