@@ -214,6 +214,50 @@ test("#1227 門が止めた日は「マージ待ち」を走らせない（30 �
   assert.ok(checked >= 3, `見た step が ${checked} 件しかない（--auto を打つのは ${autoMergeWorkflows.length} 本）`);
 });
 
+/** 失敗 Issue の step の script を、GitHub とファイルを模して実際に流し、書かれる本文を返す。 */
+async function issueBody(w: Workflow, files: Record<string, string>, openIssues: { number: number; title: string }[], HELD_PR = ""): Promise<string> {
+  const mark = "          script: |\n";
+  const bodies: string[] = [];
+  const write = async ({ body }: { body: string }) => { bodies.push(body); return { data: { number: 1 } }; };
+  const github = { paginate: async () => openIssues, rest: { issues: { listForRepo: null, createComment: write, create: write } } };
+  const fs = { existsSync: (f: string) => f in files, readFileSync: (f: string) => files[f] };
+  const AsyncFunction = (async () => {}).constructor as new (...a: string[]) => (...a: unknown[]) => Promise<void>;
+  await new AsyncFunction("github", "context", "core", "require", "process", w.text.slice(w.text.indexOf(mark) + mark.length))(
+    github, { serverUrl: "https://example.test", repo: { owner: "o", repo: "r" }, runId: 7 }, { info: () => {} }, () => fs, { env: { FAILURE_ISSUE_TITLE: "T", HELD_PR } });
+  assert.equal(bodies.length, 1);
+  return bodies[0];
+}
+const NEW_AND_OPEN = [[], [{ number: 5, title: "T" }]];
+const GATE_LOG = "表\n### 判定: **auto-merge を付けない**\n- 減った: 会派の態度（推定） 第221回 103 件（甲野 一 103 → 0）\ngh pr merge <番号> --squash\n";
+
+test("門が止めた日は、何が減ったかと通し方を Issue で知らせる", async () => {
+  for (const w of autoMergeWorkflows) {
+    assert.match(w.code, /if: failure\(\) \|\| steps\.pr\.outputs\.gate == '10'\n\s*env:\n\s*HELD_PR: \$\{\{ steps\.pr\.outputs\.gate == '10' && steps\.pr\.outputs\.number/, `${w.file}: 門が止めた日に Issue の step が走らない`);
+    assert.match(w.code, /etl-auto-merge-gate\.sh "\$DATA_BRANCH" > gate\.log \|\| GATE_RC=\$\?\n\s*cat gate\.log\n/, `${w.file}: 門の出力を gate.log に残していない`);
+    for (const open of NEW_AND_OPEN) {
+      const body = await issueBody(w, { "gate.log": GATE_LOG }, open, "1900");
+      assert.match(body, /データ PR #1900 は[^]*甲野 一 103 → 0[^]*gh pr merge/, w.file);
+      assert.doesNotMatch(body, /失敗しました|再度失敗/, w.file);
+      assert.doesNotMatch(await issueBody(w, { "gate.log": GATE_LOG }, open), /止まって|減った/, `${w.file}: 門が止めていない失敗`);
+    }
+  }
+});
+
+test("ETL が記録の減りで止まった日は、その理由を Issue で知らせる", async () => {
+  const etl = workflows.find((w) => w.file === "etl.yml")!;
+  const log = "members: 772\ntimeline entries lost for a specific session since the previous output (carried entries dropped?): 1\n  diet-shugiin session 221 speeches: 9 -> 3\n";
+  for (const open of NEW_AND_OPEN) {
+    assert.match(await issueBody(etl, { "etl.log": log }, open), /```\ntimeline entries lost[^]*speeches: 9 -> 3/);
+    assert.doesNotMatch(await issueBody(etl, { "etl.log": log, "gate.log": "" }, open), /ログの抜粋/, "公開のあとの失敗に、ETL のログを理由として載せない");
+  }
+});
+
+test("門が止めた日は、前の回の PR に付いた auto-merge を外す", () => {
+  for (const w of autoMergeWorkflows) {
+    assert.match(w.code, /"\$GATE_RC" != "0"[^\n]*autoMergeRequest[^\n]*\n\s*gh pr merge "\$NUMBER" --disable-auto/, w.file);
+  }
+});
+
 test("#1227 門は checkout したツリーの中に在り、実行できる", () => {
   const p = resolve(repoRoot, GATE);
   assert.ok(existsSync(p), `${GATE} が無い（ワークフローが呼ぶのに在らなければ毎晩失敗する）`);

@@ -158,6 +158,135 @@ t_removing_hold_file_arms_again() {
   assert_contains "$out" "auto-merge を付ける" "判定が出ている"
 }
 
+# ---- ファイルの中で減った記録 -----------------------------------------------
+
+# 甲は「会派の態度」が 2 件と、提出者になった議案が 1 件。乙は発言が 2 件。
+setup_records() {
+  setup
+  (
+    cd "$TMP/seed"
+    mkdir -p data/members/h_2 data/bills/221 data/districts
+    cat > data/members/h_1.json <<'J'
+{"id":"h_1","name":"甲野 一","timeline":[
+{"kind":"stance","session":221,"billId":"221-閣法-1"},
+{"kind":"stance","session":221,"billId":"221-閣法-2"},
+{"kind":"bill","session":221,"billId":"221-衆法-3"},
+{"kind":"cabinetRole","role":"大臣"}]}
+J
+    echo '{"id":"h_2","name":"乙野 二","timeline":[]}' > data/members/h_2.json
+    echo '{"id":"h_2","speeches":[{"kind":"speech","session":221},{"kind":"speech","session":221}]}' > data/members/h_2/speeches.json
+    echo '{"shugiinGroupStance":{"date":"2026-04-01"}}' > data/bills/221/221-閣法-1.json
+    echo '{"shugiinGroupStance":{"date":"2026-06-01"}}' > data/bills/221/221-閣法-2.json
+    echo '{"submitterNames":["甲野一","丙野三"]}' > data/bills/221/221-衆法-3.json
+    echo '[]' > data/unmatched-groups.json
+    echo '{"0010000":{},"0010010":{}}' > data/districts/by-zip.json
+    git add -A; git_q commit -qm records; git_q push -q origin main
+  )
+  (cd "$WORK" && git_q pull -q --ff-only origin main)
+}
+
+# $1 の JSON を、$2 の式（j を書き換える）で直す。
+edit() {
+  node -e 'const fs=require("fs");const [f,e]=process.argv.slice(1);const j=JSON.parse(fs.readFileSync(f,"utf8"));new Function("j",e)(j);fs.writeFileSync(f,JSON.stringify(j))' "$WORK/$1" "$2"
+}
+drop_stance() { edit data/members/h_1.json "j.timeline=j.timeline.filter(e=>e.kind!=='stance'||e.billId!=='$1')"; }
+MOVED='j.groupChanges=[{from:"A",to:"B",lastSeen:"2026-05-01",firstSeen:"2026-07-01"}]'
+
+# $1 期待する終了コード、$2 出力に在るはずの文。枝の変更は、呼ぶ側が先に作業ツリーに書く。
+expect_gate() {
+  local want=$1 text=$2 out rc=0
+  branch_with true
+  out=$(run_gate) || rc=$?
+  assert_eq "$want" "$rc" "終了コード"
+  assert_contains "$out" "$text" "出力"
+}
+
+t_stance_loss_withholds() {
+  setup_records
+  drop_stance 221-閣法-1
+  drop_stance 221-閣法-2
+  expect_gate 10 "- 減った: 会派の態度（推定） 第221回 2 件（甲野 一 2 → 0）"
+}
+t_loss_hidden_by_others_gain_withholds() {
+  setup_records
+  edit data/members/h_2/speeches.json 'j.speeches.pop()'
+  edit data/members/h_1.json 'j.timeline.push({kind:"speech",session:221},{kind:"speech",session:221})'
+  expect_gate 10 "減った: 発言 第221回 1 件（乙野 二 2 → 1）"
+}
+t_loss_hidden_by_other_session_withholds() {
+  setup_records
+  edit data/members/h_2/speeches.json 'j.speeches.forEach(e=>{e.session=222})'
+  expect_gate 10 "減った: 発言 第221回 2 件（乙野 二 2 → 0）"
+}
+t_cabinet_role_loss_withholds() {
+  setup_records
+  edit data/members/h_1.json 'j.timeline.pop()'
+  expect_gate 10 "減った: 内閣の役職 1 件（甲野 一 1 → 0）"
+}
+t_zip_loss_withholds() {
+  setup_records
+  edit data/districts/by-zip.json 'delete j["0010010"]'
+  expect_gate 10 "減った: 選挙区の表 data/districts/by-zip.json 1 件（2 → 1）"
+}
+t_gain_arms() {
+  setup_records
+  edit data/members/h_1.json 'j.timeline.push({kind:"stance",session:222,billId:"222-閣法-1"})'
+  edit data/districts/by-zip.json 'j["0010020"]={}'
+  expect_gate 0 "減った記録は 0 件"
+}
+t_move_arms() {
+  setup_records
+  drop_stance 221-閣法-2
+  edit data/members/h_1.json "$MOVED"
+  expect_gate 0 "止めない: 甲野 一 の会派の態度（推定） 第221回 1 件（会派を移ったと分かった）"
+}
+t_loss_before_move_withholds() {
+  setup_records
+  drop_stance 221-閣法-1
+  edit data/members/h_1.json "$MOVED"
+  expect_gate 10 "減った: 会派の態度（推定） 第221回 1 件（甲野 一 2 → 1）"
+}
+t_move_to_unknown_group_withholds() {
+  setup_records
+  drop_stance 221-閣法-2
+  edit data/members/h_1.json "$MOVED"
+  echo '[{"group":"B","memberIds":["h_1"]}]' > "$WORK/data/unmatched-groups.json"
+  expect_gate 10 "減った: 会派の態度（推定） 第221回 1 件"
+}
+t_loss_after_known_move_withholds() {
+  setup_records
+  (cd "$WORK" && edit data/members/h_1.json "$MOVED" && git add -A data && git_q commit -qm moved && git_q push -q origin HEAD:main)
+  branch_with drop_stance 221-閣法-2
+  local rc=0
+  run_gate >/dev/null || rc=$?
+  assert_eq 10 "$rc" "前から分かっていた移籍は、今回の減りの理由にならない"
+}
+t_withdrawn_name_arms() {
+  setup_records
+  edit data/members/h_1.json 'j.timeline=j.timeline.filter(e=>e.kind!=="bill")'
+  edit data/bills/221/221-衆法-3.json 'j.submitterNames.shift()'
+  expect_gate 0 "止めない: 甲野 一 の議案 第221回 1 件（一次資料の提出者・賛成者から氏名が消えた）"
+}
+t_bill_loss_with_name_withholds() {
+  setup_records
+  edit data/members/h_1.json 'j.timeline=j.timeline.filter(e=>e.kind!=="bill")'
+  expect_gate 10 "減った: 議案 第221回 1 件（甲野 一 1 → 0）"
+}
+t_reason_tells_how_to_pass() {
+  setup_records
+  branch_with drop_stance 221-閣法-1
+  local out
+  out=$(run_gate) || true
+  out=${out#*"### 判定"}
+  assert_contains "$out" "減った: 会派の態度（推定） 第221回 1 件（甲野 一 2 → 1）" "判定に、何が何件減ったかが在る"
+  assert_contains "$out" "gh pr merge <番号> --squash" "判定に、正しい減少だったときの通し方が在る"
+}
+t_uncountable_fails_closed() {
+  setup_records
+  echo '{' > "$WORK/data/members/h_1.json"
+  expect_gate 1 "減った記録を数えられなかった"
+}
+
 # ---- 検査が成立しなかったときは armed にしない（#757 / #943） ---------------
 
 t_unresolvable_base_fails_closed() {
@@ -197,6 +326,20 @@ test_case "複数消えたら全件名指しして armed にしない" t_many_de
 test_case "停止ファイルが在れば理由ごと出して armed にしない" t_hold_file_withholds_and_prints_reason
 test_case "main に置いた停止ファイルも効く" t_hold_file_on_main_withholds
 test_case "停止ファイルを消したら armed に戻る" t_removing_hold_file_arms_again
+test_case "1 人の「会派の態度」が減ったら armed にしない" t_stance_loss_withholds
+test_case "1 人の発言の減りを、ほかの人の増加が隠さない" t_loss_hidden_by_others_gain_withholds
+test_case "ある回次の減りを、別の回次の増加が隠さない" t_loss_hidden_by_other_session_withholds
+test_case "回次の無い内閣の役職が減っても armed にしない" t_cabinet_role_loss_withholds
+test_case "郵便番号が減ったら armed にしない" t_zip_loss_withholds
+test_case "記録が増えただけなら armed になる" t_gain_arms
+test_case "会派を移ったと分かった日の態度の減りでは止まらない" t_move_arms
+test_case "移る前の日の態度が減ったら armed にしない" t_loss_before_move_withholds
+test_case "対応表に無い会派へ移ったときの減りでは armed にしない" t_move_to_unknown_group_withholds
+test_case "前から分かっていた移籍では、減りを見逃さない" t_loss_after_known_move_withholds
+test_case "一次資料から氏名が消えた議案では止まらない" t_withdrawn_name_arms
+test_case "氏名が在るのに消えた議案では armed にしない" t_bill_loss_with_name_withholds
+test_case "判定に、減った内容と通し方が在る" t_reason_tells_how_to_pass
+test_case "数えられなければ armed にせず失敗する" t_uncountable_fails_closed
 test_case "土台が解決できなければ armed にせず失敗する" t_unresolvable_base_fails_closed
 test_case "引数が無ければ使い方を出して exit 2" t_usage
 test_case "判定と内訳を GITHUB_STEP_SUMMARY に書く" t_writes_step_summary

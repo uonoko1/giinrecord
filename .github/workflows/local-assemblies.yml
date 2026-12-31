@@ -98,8 +98,13 @@ jobs:
           # .github/workflows/etl.yml の同じ箇所と scripts/ci/etl-auto-merge-gate.sh に書いた。
           # **exit 10 は失敗ではない**（PR は正しく作られていて、マージしないだけ）。
           GATE_RC=0
-          bash scripts/ci/etl-auto-merge-gate.sh "$DATA_BRANCH" || GATE_RC=$?
+          bash scripts/ci/etl-auto-merge-gate.sh "$DATA_BRANCH" > gate.log || GATE_RC=$?
+          cat gate.log
           echo "gate=$GATE_RC" >> "$GITHUB_OUTPUT"
+          # 前の回の PR が開いたままだと、その auto-merge が今回の中身にも効く。
+          if [ "$GATE_RC" != "0" ] && [ "$(gh pr view "$NUMBER" --json autoMergeRequest -q '.autoMergeRequest != null')" = "true" ]; then
+            gh pr merge "$NUMBER" --disable-auto
+          fi
           if [ "$GATE_RC" = "0" ]; then
             gh pr merge "$NUMBER" --squash --auto
           elif [ "$GATE_RC" = "10" ]; then
@@ -212,7 +217,8 @@ jobs:
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const fs = require("fs");
             const failures = fs.existsSync("etl-failures.log") ? fs.readFileSync("etl-failures.log", "utf8").trim().replaceAll("`", "'") : "";
-            const held = process.env.HELD_PR ? ["", `データ PR #${process.env.HELD_PR} は、公開済みのファイルが消えるので自動で取り込まずに止めた。人が中身を見るまで、どの県も更新されない。理由は実行の Summary の「auto-merge の門」に在る。`] : [];
+            const gate = fs.existsSync("gate.log") ? fs.readFileSync("gate.log", "utf8") : "";
+            const held = process.env.HELD_PR ? ["", `データ PR #${process.env.HELD_PR} は、自動で取り込まずに止めた。人が中身を見るまで、どの県も更新されない。`, "", gate.slice(gate.indexOf("### 判定")).slice(0, 8000)] : [];
             const failed = failures === "" ? [] : ["", "失敗した県と理由（ほかの県は更新を続けている。全県が失敗した回は何も更新していない）:", "```", failures, "```"];
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
             const dup = open.find((i) => i.title === title && !i.pull_request);
