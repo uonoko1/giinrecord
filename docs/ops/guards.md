@@ -116,6 +116,7 @@ grep してから起票してください（**今日の 5 件はそこにあり�
 
 | 事故 | 防いでいるもの |
 |---|---|
+| VPS の中の監視が失敗しても・止まっても・古いままでも、誰にも届かない（閲覧数の集計が約 4 か月空だった。#1196） | `deploy/monitor/health.sh` の `publish_status` が結果を公開 URL に置き、`deploy/monitor/vps-status.sh` が外から読む。`deploy/test/monitor-probe.test.sh` の `t_vps_is_wired_and_does_not_turn_the_run_red` が Issue までの経路を、`packages/etl/test/analytics-daily.test.ts` の `見張る health.sh も同じ checkout から入れ直す` が設置の経路を見る |
 | `main` のブランチ保護が弱められる（差分に出ない） | `deploy/monitor/branch-protection.sh`（`required_status_checks` を API から読む）を `.github/workflows/branch-protection.yml` が回す。Issue の開閉は `deploy/monitor/branch-protection-report.sh`（#521/#540） |
 | deploy の Environment の保護設定が黙って変わる（差分に出ない） | `deploy/monitor/environment-protection.sh` の `EXPECTED_RULES` を `.github/workflows/environment-protection.yml` が回す。Issue の開閉は `deploy/monitor/environment-protection-report.sh`（#659/#661） |
 | 必須チェックと実在する job の対応が崩れる | `packages/etl/test/branch-protection-jobs.test.ts` の `REQUIRED_CHECKS`（#541/#601） |

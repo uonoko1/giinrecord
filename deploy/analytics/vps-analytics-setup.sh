@@ -15,6 +15,7 @@
 #      glob under /var/log would rotate their logs too. Kept byte-identical to deploy/analytics/logrotate.conf
 #      (this script is also run piped over stdin, `sudo bash -s`, so it cannot read a file from the checkout);
 #      deploy/test/logrotate.test.sh fails if the two drift apart.
+#   7. runs deploy/monitor/setup.sh, so the health.sh that watches these TSVs is never older than they are (#1196)
 #
 # Deliberately NOT done: adding ubuntu to the adm group. ubuntu is the CI deploy-key user (deploy-site.yml rsync);
 # adm would let a leaked key read every log on the shared VPS (other sites' access logs with IP/UA, auth.log,
@@ -134,6 +135,9 @@ cat > /etc/logrotate.d/giinrecord-analytics <<'LOGROTATE'
 }
 LOGROTATE
 chmod 644 /etc/logrotate.d/giinrecord-analytics
+
+# 集計を見張る health.sh も同じ checkout から入れ直す。片方だけ古いまま残すと、止まっても誰にも届かない（#1196）。
+bash "$HERE/../monitor/setup.sh"
 
 echo "analytics ready. Scripts are root-owned in $TOOLS (the root cron never runs anything $OWNER can edit)."
 echo "Verify the instrument now instead of waiting for tomorrow's cron (#1184 -- 39 days of silent zeros):"

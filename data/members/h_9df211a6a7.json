@@ -131,6 +131,19 @@
    "title": "国会議員の秘書の給与等に関する法律の一部を改正する法律案"
   },
   {
+   "committee": "財務金融委員会農林水産委員会連合審査会",
+   "date": "2026-10-28",
+   "estimated": false,
+   "firstDate": "2026-10-28",
+   "kind": "committeeRole",
+   "lastDate": "2026-10-28",
+   "meetingId": "122205393X00120261028_000",
+   "meetings": 1,
+   "role": "委員",
+   "session": 222,
+   "sourceUrl": "https://kokkai.ndl.go.jp/txt/122205393X00120261028/0"
+  },
+  {
    "committee": "政治改革に関する特別委員会",
    "date": "2026-10-28",
    "estimated": false,

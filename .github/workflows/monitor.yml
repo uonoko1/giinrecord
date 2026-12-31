@@ -142,6 +142,8 @@ jobs:
           MONITOR_ETL_STREAK: "1"
           # #1457: 選挙区・地方議会のデータ PR が merge の手前で詰まっていないか（stuck-data-pr.sh）
           MONITOR_DATA_PRS: "1"
+          # VPS の中の監視（閲覧数の集計を含む）の結果を公開 URL から読む（vps-status.sh）
+          MONITOR_VPS_STATUS: "1"
         run: bash deploy/monitor/run.sh production https://giinrecord.jp
   staging:
     # #1286: **`workflow_run` では staging を見ない。** `deploy-data.yml` の完了で 1 周するのは
