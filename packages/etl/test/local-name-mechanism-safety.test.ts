@@ -154,11 +154,10 @@ test("#722 #711 の sourceConflict は、寄ってしまった 16 件には届�
   // 16 件は matchBySubsequence が先に別人を返すので unmatched に入らない。
   // **これは #711 の欠陥ではない**（#711 は「寄せられなかった氏名」の PBI だった）。
   // ここが変わったら（＝寄る前に見るようになったら）、この test を消してよい。
-  const byAssembly = roster();
-  const miyagi = byAssembly.get("pref-04");
-  assert.ok(miyagi, "宮城の名簿が読めない");
-  const m = matchBySubsequence("高橋克也", miyagi!);
+  // 名簿は 2026-12-31 の宮城の 2 人で固定する。生きた名簿だと、どちらかが議員を辞めただけで赤くなる。
+  const miyagi = [{ id: "p_04_meibo_takahashika", name: "高橋 克也" }, { id: "p_04_syuya", name: "高橋 宗也" }];
+  const m = matchBySubsequence("高橋克也", miyagi);
   assert.notEqual(m.memberId, "", "「高橋克也」は今も誰かに寄る（寄らなくなったら状況が変わった）");
-  assert.equal(unmatchedReason("高橋克也", miyagi!), "sourceConflict",
+  assert.equal(unmatchedReason("高橋克也", miyagi), "sourceConflict",
     "unmatchedReason 自体は食い違いだと判定できる（呼ばれていないだけ）");
 });
