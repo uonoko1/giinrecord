@@ -2,7 +2,6 @@ import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 import { type LoaderFunctionArgs, type MetaArgs, useLoaderData } from "react-router";
 import { CompareAdd } from "../components/CompareAdd";
 import { LocalStamp } from "../components/LocalStamp";
-import { ExternalLink } from "../components/ExternalLink";
 import { MemberNominations } from "../components/MemberNominations";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
@@ -1156,6 +1155,14 @@ function EstStamp({ stance }: { stance: StanceEntry["stance"] }) {
     <span className="member-stamp" data-tone="est" data-estimated="true" role="img" aria-label={`会派の態度（推定）: ${stance}`}>
       {stance}
     </span>
+  );
+}
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
   );
 }
 

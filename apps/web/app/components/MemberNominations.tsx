@@ -1,6 +1,5 @@
 import { formatDate } from "../lib/format";
 import { ballotText, type MemberNomination, nominationPath, nominationSourceName } from "../lib/nominations";
-import { ExternalLink } from "./ExternalLink";
 
 /** 内閣総理大臣の指名での、本人の投票先。賛否ではないので、採決の件数にも表にも入れない。 */
 export function MemberNominations({ nominations }: { nominations: MemberNomination[] }) {
@@ -20,7 +19,10 @@ export function MemberNominations({ nominations }: { nominations: MemberNominati
                 </a>
               </p>
               <p className="member-row-meta">
-                <time dateTime={n.date}>{formatDate(n.date)}</time> ・ {n.title} ・ <ExternalLink href={n.sourceUrl}>{nominationSourceName(n)}</ExternalLink>
+                <time dateTime={n.date}>{formatDate(n.date)}</time> ・ {n.title} ・{" "}
+                <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {nominationSourceName(n)}
+                </a>
               </p>
             </div>
           </li>

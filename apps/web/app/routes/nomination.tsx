@@ -41,7 +41,8 @@ export function meta({ data }: MetaArgs<typeof loader>) {
 }
 
 export default function NominationRoute() {
-  return <NominationPage {...useLoaderData<typeof loader>()} />;
+  const { nomination, districts, sameDay, meta } = useLoaderData<typeof loader>();
+  return <NominationPage nomination={nomination} districts={districts} sameDay={sameDay} meta={meta} />;
 }
 
 const SOURCE_NAME = { sangiin: "参議院 本会議投票結果（PDF）", shugiin: "国会会議録 衆議院本会議" } as const;

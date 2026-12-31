@@ -11,7 +11,7 @@ interface VoteView<V> {
 }
 
 /** 選んだ選挙区はクエリ（?district=）に持つ。議員ページから戻っても、共有しても、同じ選挙区が開く。 */
-export function DistrictSection<V extends CastVote>({ votes, districts, house, what, ...view }: VoteView<V> & { districts: string[]; house: string; what: "採決" | "投票" }) {
+export function DistrictSection<V extends CastVote>({ votes, districts, house, what, mark, note }: VoteView<V> & { districts: string[]; house: string; what: "採決" | "投票" }) {
   const selectId = useId();
   const [params, setParams] = useSearchParams();
   // hydration はプリレンダーの DOM の selected を直さないので、描画には state を使い、マウント後に URL から同期する（/members と同じ）
@@ -40,7 +40,7 @@ export function DistrictSection<V extends CastVote>({ votes, districts, house, w
             </select>
           </label>
           <div role="status">{district && `${district}の議員 ${found.length}名`}</div>
-          <VoteList votes={found} {...view} />
+          <VoteList votes={found} mark={mark} note={note} />
         </>
       )}
     </section>
@@ -62,14 +62,14 @@ function VoteList<V extends CastVote>({ votes, mark, note }: VoteView<V>) {
   );
 }
 
-export function VoteSection<V extends CastVote>({ id, name, children, ...view }: VoteView<V> & { id: string; name: string; children: ReactNode }) {
+export function VoteSection<V extends CastVote>({ id, name, votes, mark, note, children }: VoteView<V> & { id: string; name: string; children: ReactNode }) {
   return (
     <section className="rollcall-group" aria-labelledby={id}>
       <h2 id={id} className="rollcall-group-name">
         {name}
       </h2>
       <p className="rollcall-group-tally num">{children}</p>
-      <VoteList {...view} />
+      <VoteList votes={votes} mark={mark} note={note} />
     </section>
   );
 }
