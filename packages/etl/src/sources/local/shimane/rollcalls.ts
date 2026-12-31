@@ -1,6 +1,6 @@
 import type { LocalMember, LocalRollCall, LocalUnmatchedName, LocalVote, VoteValue } from "@seiji-kiroku/shared";
 import { decisionOf, type DecisionDates } from "./decision-dates.ts";
-import { SHIMANE_ASSEMBLY } from "./site.ts";
+import { isoDate, SHIMANE_ASSEMBLY, warekiYear } from "./site.ts";
 import { CHAIR_REPORT_KIND, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
 // 7 県共通の突き合わせ（#636）のうち完全一致だけを使う。島根の PDF はフルネームで、文字層の欠落も無い。
 import { localNameKey as nameKey, matchByExact as matchName, type NameMatch } from "../name-match.ts";
@@ -73,6 +73,17 @@ export function checkPdfSession(pdfTitle: string, sessionLabel: string, pdfUrl: 
   if (l[2] !== undefined && t[1] !== l[2]) throw new Error(`${pdfUrl}: PDF says 第${t[1]}回, session index says 第${l[2]}回`);
 }
 
+/** 「議決結果一覧」の年は議案の提出年。前の年に出された継続議案を 2月定例会で議決したら、会期の年にする。 */
+function dateInSession(date: string, sessionLabel: string): string {
+  const m = squash(sessionLabel).match(/^(令和|平成)(\d+|元)年(\d+)月/);
+  if (!m) throw new Error(`session label "${sessionLabel}" has no 年月`);
+  const year = warekiYear(m[1], m[2]);
+  const start = isoDate(year, Number(m[3]), 1);
+  const inSession = date < start && date.startsWith(`${year - 1}-`) ? `${year}${date.slice(4)}` : date;
+  if (inSession < start) throw new Error(`議決日 ${date} が ${sessionLabel} より前`);
+  return inSession;
+}
+
 export interface PdfSource {
   pdf: VotePdf;
   pdfUrl: string;
@@ -101,7 +112,8 @@ export function toLocalRollCalls(
     });
     let unnumbered = 0;
     for (const row of pdf.rows) {
-      const { date, result } = decisionOf(row, session.sessionId, dates);
+      const { date: listed, result } = decisionOf(row, session.sessionId, dates);
+      const date = dateInSession(listed, session.sessionLabel);
       if (/[\s/\\]/.test(row.kind + row.number)) throw new Error(`${pdfUrl}: kind/number "${row.kind} ${row.number}" cannot be used in an id`);
       const id = `${SHIMANE_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.kind}-${row.number || `無番号${++unnumbered}`}`;
       const votes = row.cells.map((raw, i) => {
