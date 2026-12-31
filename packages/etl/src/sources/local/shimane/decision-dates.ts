@@ -35,6 +35,15 @@ export const CONFIRMED_DATES: readonly ConfirmedDate[] = [
 /** 片方の PDF だけが中黒なしで書くことがある（第501回 第121号「原案可決認定」と「原案可決・認定」）。突き合わせにだけ使う。 */
 const withoutSeparator = (result: string): string => result.replaceAll("・", "");
 
+/** 「議決結果一覧」の年は議案の提出年。前の年に出された継続議案が 2月定例会で議決されたら、会期の年にする。 */
+function inSession(date: string, sessionId: string, at: string): string {
+  const month = sessionId.slice(0, 7);
+  if (date >= month) return date;
+  const corrected = month.slice(0, 4) + date.slice(4);
+  if (corrected < month) throw new Error(`${at}: 議決日 ${date} が会期 ${sessionId} より前`);
+  return corrected;
+}
+
 /** 採決 1 件の議決日と、県の一覧に書かれた議決結果。日付を確かめられなければ例外。 */
 export function decisionOf(row: VoteRow, sessionId: string, dates: DecisionDates): { date: string; result?: string } {
   const at = `page ${row.page} ${row.kind} ${row.number} ${row.title}`;
@@ -47,7 +56,7 @@ export function decisionOf(row: VoteRow, sessionId: string, dates: DecisionDates
     if (row.kind === "請願" && ![...dates.results.values()].some((r) => r.date === listed.date)) {
       throw new Error(`${at}: 請願の議決日 ${listed.date} はこの会期の議決日ではない`);
     }
-    return listed;
+    return { ...listed, date: inSession(listed.date, sessionId, at) };
   }
   const confirmed = CONFIRMED_DATES.find((c) => c.sessionId === sessionId && c.rows.test(`${row.kind} ${row.title}`.normalize("NFKC")));
   if (!confirmed) throw new Error(`${at}: 議決日が分からない（県の資料で確かめて CONFIRMED_DATES に足す）`);

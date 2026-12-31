@@ -61,6 +61,13 @@ test("請願の議決結果が 2 つの資料で違うか、議決日がその�
   assert.throws(() => decisionOf(row("請願第17号"), "2026-06", listed("2024-10-09", "採択")), /この会期の議決日ではない/);
 });
 
+test("前の年に提出された継続議案が 2月定例会で議決されたら、会期の年にする。それでも会期より前になる日は載せない", () => {
+  const listed = (date: string): DecisionDates => ({ ...dates, results: new Map([["第77号", { date, result: row("第77号").result }]]) });
+  assert.equal(decisionOf(row("第77号"), "2027-02", listed("2026-03-12")).date, "2027-03-12");
+  assert.equal(decisionOf(row("第77号"), "2027-02", listed("2027-03-12")).date, "2027-03-12");
+  assert.throws(() => decisionOf(row("第77号"), "2027-02", listed("2026-01-20")), /会期 2027-02 より前/);
+});
+
 /* ---------- 公表したデータ ---------- */
 
 const published = publishedRollCalls("pref-32");
