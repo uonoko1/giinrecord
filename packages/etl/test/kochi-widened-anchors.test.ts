@@ -103,11 +103,14 @@ function josekiCheck(pdf: VotePdf, rot = 0): { judged: number; mismatch: number 
 
 /** **錨D**: PDF の r 行目 == HTML の r 行目（**並び順**。番号を鍵にして引き当てない）。 */
 const stripTitle = (s: string): string => strip(s).replace(/\[PDF[:：][^\]]*\]/g, "");
+/** 番号の字がある行。県の HTML は、1 つの番号に採決が 2 行あっても 1 行にまとめている。 */
+const numbered = (pdf: VotePdf): VotePdf["rows"] => pdf.rows.filter((r) => r.branch === undefined);
 function htmlCheck(pdf: VotePdf, html: ReturnType<typeof parseHtmlResults>, rot = 0): { judged: number; titleBad: number; numberBad: number } {
   let judged = 0, titleBad = 0, numberBad = 0;
-  const n = pdf.rows.length;
+  const rows = numbered(pdf);
+  const n = rows.length;
   for (let i = 0; i < n; i++) {
-    const p = pdf.rows[(i - rot + n * 1000) % n];
+    const p = rows[(i - rot + n * 1000) % n];
     const q = html[i];
     judged++;
     if (stripTitle(p.title) !== stripTitle(q.title)) titleBad++;
@@ -123,14 +126,14 @@ const jun7 = await parseVotePdf(fx("0706.pdf"));
 /** **本番の 2026-02 の本**。**比較のためだけに読む**（#913 の穴がここに閉じていることを示す）。 */
 const feb8 = await parseVotePdf(fx("0802.pdf"));
 const ADDED: { name: string; pdf: VotePdf; rows: number; members: number }[] = [
-  { name: "0712.pdf（令和7年12月）", pdf: dec7, rows: 75, members: 35 },
-  { name: "0709.pdf（令和7年9月）", pdf: sep7, rows: 18, members: 36 },
+  { name: "0712.pdf（令和7年12月）", pdf: dec7, rows: 76, members: 35 },
+  { name: "0709.pdf（令和7年9月）", pdf: sep7, rows: 19, members: 36 },
   { name: "0706.pdf（令和7年6月）", pdf: jun7, rows: 24, members: 36 },
 ];
 
 /* ============================ 母数を先に固定する（#757） ============================ */
 
-test("#901 増えた 3 本の母数: 117 行 / 4,137 セル（**これが減ったら以降の錨は空回りする**）", () => {
+test("#901 増えた 3 本の母数: 119 行 / 4,208 セル（**これが減ったら以降の錨は空回りする**）", () => {
   for (const b of ADDED) {
     assert.equal(b.pdf.rows.length, b.rows, `${b.name} の行`);
     assert.equal(b.pdf.members.length, b.members, `${b.name} の議員の列`);
@@ -139,13 +142,13 @@ test("#901 増えた 3 本の母数: 117 行 / 4,137 セル（**これが減っ�
   }
   const rows = ADDED.reduce((a, b) => a + b.rows, 0);
   const cells = ADDED.reduce((a, b) => a + b.rows * b.members, 0);
-  assert.equal(rows, 117, "増えた行（104 → 221 の差）");
-  assert.equal(cells, 4_137, "増えた セル（3,744 → 7,881 の差）");
+  assert.equal(rows, 119, "増えた行（107 → 226 の差）");
+  assert.equal(cells, 4_208, "増えた セル（3,852 → 8,060 の差）");
 });
 
 /* ============================ 錨A（x）: 議長 ============================ */
 
-test("#901 錨A: 増えた 117 行すべてで `議` の列が県公表の議長と一致する（**無改造で 0 件**）", () => {
+test("#901 錨A: 増えた 119 行すべてで `議` の列が県公表の議長と一致する（**無改造で 0 件**）", () => {
   for (const b of ADDED) {
     const r = chairCheck(b.pdf, gicho);
     assert.equal(r.judged, b.rows, `${b.name}: **判定できた行**（\`議\` がちょうど 1 つ立つ行）`);
@@ -153,14 +156,14 @@ test("#901 錨A: 増えた 117 行すべてで `議` の列が県公表の議長
   }
   // **`議` が 0 個の行も 2 個以上の行も無い**（母数が満ちている）
   const judged = ADDED.reduce((a, b) => a + chairCheck(b.pdf, gicho).judged, 0);
-  assert.equal(judged, 117);
+  assert.equal(judged, 119);
   // **`chairCheck` は「`議` がちょうど 1 つ」の行だけを判定する。**
-  // **いま 117 行とも 1 つなので、「ちょうど 1 つ」と「1 つ以上」は同じ結果になる**
+  // **いま 119 行とも 1 つなので、「ちょうど 1 つ」と「1 つ以上」は同じ結果になる**
   // （**実測: `idx.length !== 1` を `< 1` に変えても 1 件も落ちない**）。
   // **だから機序のほうを直に固定する**——**この分布が崩れたら、上の 0 件は「見た上での 0」ではなくなる。**
   const perRow = new Map<number, number>();
   for (const b of ADDED) for (const r of b.pdf.rows) { const n = r.cells.filter((c) => c === "議").length; perRow.set(n, (perRow.get(n) ?? 0) + 1); }
-  assert.deepEqual(Object.fromEntries(perRow), { 1: 117 }, "**行ごとの `議` の数**（0 個も 2 個以上も無い）");
+  assert.deepEqual(Object.fromEntries(perRow), { 1: 119 }, "**行ごとの `議` の数**（0 個も 2 個以上も無い）");
 });
 
 test("#901 錨A: 増えた 3 本は **1 本も議長交代の当日ではない** —— だから `−1` の穴が開かない（#913）", () => {
@@ -179,11 +182,11 @@ test("#901 錨A: 増えた 3 本は **1 本も議長交代の当日ではない*
   assert.equal(chairOn(gicho, "2025-12-19")!.dai, 104, "**代で引く**（氏名ではない）");
   // **増えた 4 つの議決日は、104 代の就任日より後で、105 代の就任日より前**（**だから交代当日にならない**）
   for (const d of dates) assert.ok(d > "2025-03-24" && d < "2026-03-24", `${d} が 104 代の在任中`);
-  // **本番の 2026-02 の 81 行は交代当日のまま**（**広げても塞がっていない。#913 は開いたままである**）
-  assert.equal(chairCheck(feb8, gicho).handover, 81, "2026-02 の交代当日の行（**#913 の穴。81 行のまま**）");
-  // **穴の在る行の割合は 81/104（77.9%）→ 81/221（36.7%）に下がった。行数は 81 のまま。**
-  assert.equal(Math.round((81 / 104) * 1000) / 10, 77.9);
-  assert.equal(Math.round((81 / 221) * 1000) / 10, 36.7);
+  // **本番の 2026-02 の 83 行は交代当日のまま**（**広げても塞がっていない。#913 は開いたままである**）
+  assert.equal(chairCheck(feb8, gicho).handover, 83, "2026-02 の交代当日の行（**#913 の穴。83 行のまま**）");
+  // **穴の在る行の割合は 83 / 107（77.6%）→ 83 / 226（36.7%）に下がった。行数は 83 のまま。**
+  assert.equal(Math.round((83 / 107) * 1000) / 10, 77.6);
+  assert.equal(Math.round((83 / 226) * 1000) / 10, 36.7);
 });
 
 test("#901 錨A: 増えた 3 本は **`−1` を含むどの回転でも全行落ちる**（2026-02 とここが違う）", () => {
@@ -194,11 +197,11 @@ test("#901 錨A: 増えた 3 本は **`−1` を含むどの回転でも全行�
       assert.equal(r.mismatch, b.rows, `${b.name} ${rot} 列回転で落ちた行`);
     }
   }
-  // **2026-02 は `−1` だけ 0 / 81 で落ちない**（前任 三石文隆(列19) と後任 明神健夫(列18) が隣の列）。
+  // **2026-02 は `−1` だけ 0 / 83 で落ちない**（前任 三石文隆(列19) と後任 明神健夫(列18) が隣の列）。
   // **これが #913 の言う穴であり、増えた本には無い。**
   assert.equal(chairCheck(feb8, gicho).mismatch, 0, "2026-02 の無改造（**交代当日なので前任も許している**）");
   assert.equal(chairCheck(feb8, gicho, -1).mismatch, 0, "**2026-02 の `−1` は落ちない（穴）**");
-  assert.equal(chairCheck(feb8, gicho, 1).mismatch, 81, "2026-02 の `+1` は落ちる");
+  assert.equal(chairCheck(feb8, gicho, 1).mismatch, 83, "2026-02 の `+1` は落ちる");
   // **穴の機序を数字で固定する**（**「交代当日は前任も許す」という緩めが、そのまま穴である**）。
   // **PDF の `議` は 列19 の 三石文隆（前任）で、`−1` 回すと 列18 の 明神健夫（後任）になる。**
   // **どちらも許されるので落ちない**——**`−1` ずれた表を「正しい」と言ってしまう。**
@@ -208,17 +211,17 @@ test("#901 錨A: 増えた 3 本は **`−1` を含むどの回転でも全行�
   assert.equal(strip(chairOn(gicho, "2026-03-24")!.name), "明神健夫", "その日の議長（後任）");
   assert.equal(strip(chairOn(gicho, "2026-03-23")!.name), "三石文隆", "前日の議長（前任）");
   // **「交代当日は前任も許す」を外すと、増えた 3 本は 1 件も動かず（交代日が無い）、
-  //   2026-02 だけが 81 / 81 落ちる**——**つまりこの緩めは 2026-02 の 81 行にしか効いていない。**
+  //   2026-02 だけが 83 / 83 落ちる**——**つまりこの緩めは 2026-02 の 83 行にしか効いていない。**
   let strictFebMismatch = 0;
   for (const r of feb8.rows) {
     const idx = r.cells.flatMap((c, i) => (c === "議" ? [i] : []));
     if (idx.length !== 1) continue;
     if (strip(febNames[idx[0]]) !== strip(chairOn(gicho, "2026-03-24")!.name)) strictFebMismatch++;
   }
-  assert.equal(strictFebMismatch, 81, "**前任を許さなければ 2026-02 は 81 / 81 落ちる**（緩めの効き先はここだけ）");
+  assert.equal(strictFebMismatch, 83, "**前任を許さなければ 2026-02 は 83 / 83 落ちる**（緩めの効き先はここだけ）");
 });
 
-test("#901 錨A: 錨を「歴代副議長」に取り違えると 増えた 117 行すべてが落ちる（同じページに 2 つの表）", () => {
+test("#901 錨A: 錨を「歴代副議長」に取り違えると 増えた 119 行すべてが落ちる（同じページに 2 つの表）", () => {
   const fuku = parseChairs(txt("chairman.html"), "歴代副議長");
   assert.equal(gicho.length, 105, "歴代議長");
   assert.equal(fuku.length, 110, "歴代副議長");
@@ -242,7 +245,7 @@ test("#901 錨B: 増えた 3 本には `除` が 1 セルも無い —— **母�
   // **件名に（○○議員）がある行も 0 行**（**`除` が無いのではなく、そもそも監査委員の選任議案が無い**）
   const named = ADDED.flatMap((b) => b.pdf.rows).filter((r) => NAMED_IN_TITLE.test(strip(r.title)));
   assert.equal(named.length, 0, "件名が議員を名指しする行");
-  // **`除` は 5 会期 7,881 セルで 1 個だけ**（2026-02 の 下村勝幸）——**広げても増えなかった。**
+  // **`除` は 5 会期 8,060 セルで 2 個だけ**（どちらも 2026-02 の第75号）。
 });
 
 /* ============================ 錨D（y）: 県の HTML ============================ */
@@ -301,7 +304,7 @@ test("#901 錨D は **x を 1 件も捕まえない**（列を回しても番号
 test("#901 錨D を 2025-09 には当てない —— **HTML 43 行 / PDF 18 行で、差の 25 行に説明が付く**", () => {
   const html = parseHtmlResults(txt("decision-2025-09.html"), 1);
   assert.equal(html.length, 43, "HTML の行");
-  assert.equal(sep7.rows.length, 18, "PDF の行");
+  assert.equal(numbered(sep7).length, 18, "PDF の番号の字がある行");
   // **並び順で突き合わせない**（**行数が違うので、突き合わせれば必ず全行ずれる。母数を偽装することになる**）。
   // **差の 25 行は、HTML 側が `継続審査` としている行である**——
   // **この会期では議決されておらず、賛否 PDF に載らない。**

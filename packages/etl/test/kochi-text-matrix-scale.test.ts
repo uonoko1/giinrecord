@@ -42,7 +42,7 @@ test("#1273 実データで確かめた幅を超える拡大・回転・反転�
 test("#1273 0702.pdf: 全行で議長の列が県公表の議長（採決の当日に交代する前の人）と一致し、記号の数が公表の賛成者数・反対者数と一致する", async () => {
   const pdf = await parseVotePdf(fx("0702.pdf"));
   assert.equal(pdf.sessionLabel.normalize("NFKC"), "令和7年2月定例会");
-  assert.deepEqual([pdf.rows.length, pdf.members.length, pdf.unknownCells], [83, 36, 0]);
+  assert.deepEqual([pdf.rows.length, pdf.members.length, pdf.unknownCells], [84, 36, 0]);
   const chairs = parseChairs(fx("chairman.html").toString("utf-8"), "歴代議長");
   const strip = (s: string): string => s.replace(/[\s　]/g, "").normalize("NFKC");
   const chair = strip(chairOn(chairs, "2025-03-23")!.name);

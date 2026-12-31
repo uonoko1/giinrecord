@@ -77,7 +77,7 @@ const jun8 = await parseVotePdf(fx("080710.pdf"));
 test("#901 枝番のある本が読める（直す前は 1 行目の請願で例外になり、会期がまるごと出なかった）", () => {
   assert.equal(dec7.sessionLabel, "令和７年12月定例会");
   assert.equal(dec7.pages, 5);
-  assert.equal(dec7.rows.length, 75, "行");
+  assert.equal(dec7.rows.length, 76, "行");
   assert.equal(dec7.members.length, 35, "議員の列");
   assert.equal(dec7.unknownCells, 0, "**推定せず残した不明セルは 0**");
 });
@@ -109,8 +109,8 @@ test("#901 枝番の 4 行は、別々の採決として別々の id を持つ�
     sessionId: "2025-12",
     sessionLabel: "令和７年12月定例会",
   });
-  assert.equal(rollCalls.length, 75);
-  assert.equal(new Set(rollCalls.map((r) => r.id)).size, 75, "**id が 1 つも衝突しない**");
+  assert.equal(rollCalls.length, 76);
+  assert.equal(new Set(rollCalls.map((r) => r.id)).size, 76, "**id が 1 つも衝突しない**");
   const petitions = rollCalls.filter((r) => r.kind === "請願");
   assert.deepEqual(petitions.map((r) => r.id), [
     "pref-39-2025-12-20251219-請願-請第1-1号",
@@ -142,14 +142,14 @@ test("#901 枝番の 4 行は、別々の採決として別々の id を持つ�
 });
 
 test("#901 枝番の無い本は 1 文字も変わらない（枝を足しただけで既存の番号の読みは動かない）", () => {
-  // **本番に出ている本**（`080710.pdf`）——**`kochi-published-data.test.ts` が固定している 23 行**
-  assert.equal(jun8.rows.length, 23);
-  assert.deepEqual(jun8.rows.map((r) => r.number).slice(0, 3), ["第1号", "第2号", "第3号"]);
+  // **本番に出ている本**（`080710.pdf`）——**`kochi-published-data.test.ts` が固定している行**
+  assert.equal(jun8.rows.length, 24);
+  assert.deepEqual(jun8.rows.map((r) => r.number).slice(0, 3), ["第1号", "第1号", "第2号"]);
   assert.equal(jun8.rows[jun8.rows.length - 1].number, "議発第12号");
   // **枝番の無い本の番号に `-` は 1 つも出ない**
   assert.deepEqual(jun8.rows.filter((r) => r.number.includes("-")), []);
   assert.deepEqual(sep7.rows.filter((r) => r.number.includes("-")), []);
-  assert.equal(sep7.rows.length, 18, "令和7年9月定例会の行");
+  assert.equal(sep7.rows.length, 19, "令和7年9月定例会の行");
 });
 
 test("#901 `N報第N号`（第376回からの継続審査）は原文のまま残る——枝番とは別の形である", () => {

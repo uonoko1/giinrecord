@@ -17,7 +17,8 @@ test("#1273 高知: 公表している最古の会期は、任期で最初の令
   const ids = publishedMeta("pref-39").sessions.map((s) => s.sessionId).sort();
   assert.equal(ids[0], "2023-05-rinji", "これより古ければ選挙の前、新しければ任期の内側が抜けている");
   assert.deepEqual(ids.slice(0, 9), ["2023-05-rinji", "2023-06", "2023-09", "2023-12", "2024-02", "2024-06", "2024-09", "2024-12", "2025-02"]);
-  assert.deepEqual([older.length, older.flatMap((r) => r.votes).length], [440, 16_179]);
+  const then = older.filter((r) => !MEASURED["pref-39"].unreadRowsThen.test(r.id));
+  assert.deepEqual([then.length, then.flatMap((r) => r.votes).length], [440, 16_179]);
 });
 
 test("#1273 高知: 足した会期の全採決で、`議` の列は県が公表する議長と一致する", () => {

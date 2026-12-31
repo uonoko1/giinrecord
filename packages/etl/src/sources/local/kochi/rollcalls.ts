@@ -57,9 +57,8 @@ const DATE = /^R([0-9]+)\.([0-9]+)\.([0-9]+)$/;
 export const DITTO = /^[〃″”]$/;
 
 /**
- * 件名の「同意議案」と、議決結果の「同意」は必ず対になる（16 会期 756 行のうち、原文に結果が書かれた 121 行すべて）。
- * 対にならない「〃」は県の PDF の書き落としなので継がない。令和6年12月の第41号・第42号がそれで、
- * PDF は「原案可決」の続きに「〃」と書き、県の HTML は「同意」と書いている。どちらにも寄せない（#1609）。
+ * 件名の「同意議案」と、議決結果の「同意」は必ず対になる（16 会期 773 行すべて）。
+ * 対にならない「〃」は、上の行を取り違えているので継がない（#1609）。
  */
 const fitsTitle = (result: string, title: string): boolean => (result === "同意") === title.includes("同意議案");
 
@@ -94,7 +93,7 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
       if (!ditto) above = row.result;
       if (above === undefined) throw new Error(`${pdfUrl}: ${row.number}: 議決結果が「${row.result}」だが上の行が無い`);
       if (/[\s/\\]/.test(row.kind + row.number)) throw new Error(`${pdfUrl}: kind/number "${row.kind} ${row.number}" cannot be used in an id`);
-      const id = `${KOCHI_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.kind}-${row.number}`;
+      const id = `${KOCHI_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${row.kind}-${row.number}${row.branch ? `-${row.branch}` : ""}`;
       const votes: LocalRollCall["votes"] = row.cells.map((raw, i) => {
         const value = mapLegend(raw, legendOf(raw, pdf.legend.votes, id));
         const member = pdf.members[i];

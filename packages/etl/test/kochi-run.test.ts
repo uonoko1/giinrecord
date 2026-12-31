@@ -36,9 +36,9 @@ test("runKochi: 会期の PDF を読み、会期ごとに件数・出典を返�
   assert.equal(run.roster.members.length, 36);
   assert.equal(run.roster.asOf, "2026-07-30");
   assert.deepEqual(run.sessions.map((s) => [s.sessionId, s.sessionLabel, s.rollcalls, s.unknownCells, s.pdfUrl]), [
-    ["2026-06", "令和８年６月定例会", 23, 0, `${origin}/_files/00156424/0806.pdf`],
+    ["2026-06", "令和８年６月定例会", 24, 0, `${origin}/_files/00156424/0806.pdf`],
   ]);
-  assert.equal(run.rollCalls.length, 23);
+  assert.equal(run.rollCalls.length, 24);
   assert.deepEqual(run.unmatched, []);
   assert.equal(run.sources[0].name, "高知県議会 議員名簿（会派別）");
   assert.equal(run.sources[0].url, `${origin}/member/categories/`);
@@ -76,7 +76,7 @@ test("runKochi: 会期をまたいで読める（表決時点の会派・顔ぶ�
   const run = await runKochi({ sessions: 2, fetchedAt: "2026-08-24T00:00:00.000Z", fetcher: twoSessionFetcher() });
   assert.equal(run.sessions.length, 2);
   assert.deepEqual(run.sessions.map((s) => s.sessionId), ["2026-06", "2025-06"]);
-  assert.equal(run.rollCalls.length, 23 + 24);
+  assert.equal(run.rollCalls.length, 24 + 24);
   // 令和7年6月の PDF にだけ居る議員（武石利彦・田所裕介・橋本敏男）は今の名簿に無いので unmatched に出る
   const names = run.unmatched.map((u) => u.nameText).sort();
   assert.deepEqual(names, ["武石利彦", "橋本敏男", "田所裕介"].sort());
@@ -90,12 +90,12 @@ test("runKochi + buildLocalAssembly + writeLocalAssembly: 契約どおりに書�
     rosterAsOf: run.roster.asOf, sources: run.sources, sessions: run.sessions, unmatched: run.unmatched,
   });
   assert.equal(built.meta.counts.members, 36);
-  assert.equal(built.meta.counts.rollcalls, 47);
+  assert.equal(built.meta.counts.rollcalls, 48);
   assert.equal(built.meta.counts.unknownCells, 0);
-  assert.deepEqual(built.meta.countChecked, { rows: 47, checked: 47, noCounts: 0, unreadableCells: 0 }, "PDF の賛成者数・反対者数を 47 行とも突き合わせた（#1120）");
+  assert.deepEqual(built.meta.countChecked, { rows: 48, checked: 48, noCounts: 0, unreadableCells: 0 }, "PDF の賛成者数・反対者数を 48 行とも突き合わせた（#1120）");
   assert.equal(built.meta.countMismatches, undefined);
   assert.deepEqual(built.sessions.map((s) => [s.id, s.label, s.date, s.rollcalls]), [
-    ["2026-06", "令和８年６月定例会", "2026-07-10", 23],
+    ["2026-06", "令和８年６月定例会", "2026-07-10", 24],
     ["2025-06", "令和７年６月定例会", "2025-06-27", 24],
   ]);
   const dir = await mkdtemp(join(tmpdir(), "giinrecord-kochi-"));

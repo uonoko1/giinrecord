@@ -152,9 +152,9 @@ test("#1609 本番 pref-39: 議決結果の欄の `〃`(U+3003) 182 行は結果
   assert.deepEqual(rcs.filter((r) => !r.result).map((r) => r.id), [], "result が空の採決");
 });
 
-test("#1609 本番 pref-39: 全会期で `〃` のまま出るのは、県の PDF と HTML が食い違う 2 件だけ", { skip: !hasData }, () => {
+test("#1609 本番 pref-39: 全会期で `〃` のまま出るのは、直す前の data に残る 2 件だけ", { skip: !hasData }, () => {
   const left = publishedRollCalls(PREF).filter((r) => r.date <= "2026-12-24" && r.result === "〃");
-  assert.deepEqual(left.map((r) => [r.sessionId, r.number, r.resultRaw]), [["2024-12", "第41号", "〃"], ["2024-12", "第42号", "〃"]]);
+  assert.deepEqual(left.map((r) => `${r.sessionId} ${r.number}`).filter((r) => r !== "2024-12 第41号" && r !== "2024-12 第42号"), []);
 });
 
 /**

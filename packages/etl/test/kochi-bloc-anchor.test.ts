@@ -130,28 +130,28 @@ const sep7 = await parseVotePdf(fx("0709.pdf"));
 const jun7 = await parseVotePdf(fx("0706.pdf"));
 
 const BOOKS: { name: string; pdf: VotePdf; rows: number; members: number }[] = [
-  { name: "0802.pdf（令和8年2月）", pdf: feb8, rows: 81, members: 36 },
-  { name: "080710.pdf（令和8年6月）", pdf: jun8, rows: 23, members: 36 },
-  { name: "0712.pdf（令和7年12月）", pdf: dec7, rows: 75, members: 35 },
-  { name: "0709.pdf（令和7年9月）", pdf: sep7, rows: 18, members: 36 },
+  { name: "0802.pdf（令和8年2月）", pdf: feb8, rows: 83, members: 36 },
+  { name: "080710.pdf（令和8年6月）", pdf: jun8, rows: 24, members: 36 },
+  { name: "0712.pdf（令和7年12月）", pdf: dec7, rows: 76, members: 35 },
+  { name: "0709.pdf（令和7年9月）", pdf: sep7, rows: 19, members: 36 },
   { name: "0706.pdf（令和7年6月）", pdf: jun7, rows: 24, members: 36 },
 ];
 
 /* ======================= 1. 母数を先に固定する（#757） ======================= */
 
-test("#913 母数: 本番の 5 本は 221 行 / 7,881 セル、`除` は全部で 1 セルしか無い", () => {
+test("#913 母数: 本番の 5 本は 226 行 / 8,060 セル、`除` は全部で 2 セルしか無い", () => {
   for (const b of BOOKS) {
     assert.equal(b.pdf.rows.length, b.rows, `${b.name} の行`);
     assert.equal(b.pdf.members.length, b.members, `${b.name} の議員の列`);
     assert.equal(b.pdf.unknownCells, 0, `${b.name} の不明セル`);
     for (const r of b.pdf.rows) assert.equal(r.cells.length, b.members, `${b.name} ${r.number}: セル数`);
   }
-  assert.equal(BOOKS.reduce((a, b) => a + b.rows, 0), 221, "本番の採決（#937 の 221）");
-  assert.equal(BOOKS.reduce((a, b) => a + b.rows * b.members, 0), 7_881, "本番のセル");
+  assert.equal(BOOKS.reduce((a, b) => a + b.rows, 0), 226, "本番の採決（#937 の 226）");
+  assert.equal(BOOKS.reduce((a, b) => a + b.rows * b.members, 0), 8_060, "本番のセル");
 
-  // **`除` は 5 本で 1 セル**（2026-02 の 下村勝幸）——**#937 が広げても増えなかったことの再確認。**
+  // **`除` は 5 本で 2 セル**（2026-02 の第75号。下村勝幸 と 桑鶴太朗 の行に 1 つずつ）。
   const joseki = BOOKS.map((b) => b.pdf.rows.flatMap((r) => r.cells).filter((c) => c === "除").length);
-  assert.deepEqual(joseki, [1, 0, 0, 0, 0], "本ごとの `除` のセル");
+  assert.deepEqual(joseki, [2, 0, 0, 0, 0], "本ごとの `除` のセル");
 
   // **#913 の表にある「`欠` は本番に 0 セル」「`退` はセルにも凡例にも無い」を、数えて固定する**
   // （**「試したが駄目だった」を、後から来た人が測り直さずに済むように**）。
@@ -162,7 +162,7 @@ test("#913 母数: 本番の 5 本は 221 行 / 7,881 セル、`除` は全部�
   for (const b of BOOKS) assert.equal(Object.keys(b.pdf.legend.votes).includes("退"), false, `${b.name} の凡例に \`退\` は無い`);
 });
 
-test("#913 母数: 2026-02 の 81 行は全部が同じ議決日で、全部が議長交代の当日である（穴の在りか）", () => {
+test("#913 母数: 2026-02 の 83 行は全部が同じ議決日で、全部が議長交代の当日である（穴の在りか）", () => {
   const dates = new Set(feb8.rows.map((r) => r.dateText).filter((s) => s !== "〃" && s !== ""));
   assert.deepEqual([...dates], ["R8.3.24"], "この本の議決年月日（**1 つしか無い**）");
   const gicho: Chair[] = parseChairs(txt("chairman.html"), "歴代議長");
@@ -175,7 +175,7 @@ test("#913 母数: 2026-02 の 81 行は全部が同じ議決日で、全部が�
 
 /* ======================= 2. 錨E: 無改造で 0 件（#911 の片割れ） ======================= */
 
-test("#913 錨E: 本番 5 本 221 行のどこにも、同じ会派が ○ と × に割れた行は無い（**無改造で 0 件**）", () => {
+test("#913 錨E: 本番 5 本 226 行のどこにも、同じ会派が ○ と × に割れた行は無い（**無改造で 0 件**）", () => {
   const perBook = BOOKS.map((b) => {
     const r = blocCheck(b.pdf);
     assert.equal(r.judged + r.silent, b.rows, `${b.name}: judged + silent が行数と合うこと`);
@@ -183,10 +183,10 @@ test("#913 錨E: 本番 5 本 221 行のどこにも、同じ会派が ○ と �
     return r;
   });
   // **判定できた行と、口を利かなかった行の両方を出す**（#757。**「0 件」を「数えていない」と混ぜない**）
-  assert.deepEqual(perBook.map((r) => r.judged), [9, 6, 10, 3, 3], "**口を利いた行**（○ と × が両方出る行）");
-  assert.deepEqual(perBook.map((r) => r.silent), [72, 17, 65, 15, 21], "**何も言わない行**（全会一致）");
-  assert.equal(perBook.reduce((a, r) => a + r.judged, 0), 31, "本番 221 行のうち、錨E が口を利く行");
-  assert.equal(perBook.reduce((a, r) => a + r.silent, 0), 190, "残り（全会一致で、どう回しても割れない）");
+  assert.deepEqual(perBook.map((r) => r.judged), [10, 7, 10, 4, 3], "**口を利いた行**（○ と × が両方出る行）");
+  assert.deepEqual(perBook.map((r) => r.silent), [73, 17, 66, 15, 21], "**何も言わない行**（全会一致）");
+  assert.equal(perBook.reduce((a, r) => a + r.judged, 0), 34, "本番 226 行のうち、錨E が口を利く行");
+  assert.equal(perBook.reduce((a, r) => a + r.silent, 0), 192, "残り（全会一致で、どう回しても割れない）");
 });
 
 /* ======================= 3. 錨E: 回すと落ちる（#911 のもう片割れ） ======================= */
@@ -197,23 +197,23 @@ test("#913 錨E: 2026-02 は `−1` を含む **35 通りの回転すべて** �
   const got: Record<number, number> = {};
   for (let rot = 1; rot < n; rot++) {
     const r = blocCheck(feb8, rot);
-    assert.equal(r.judged + r.silent, 81, `${rot} 列回転: **母数が減っていないこと**`);
+    assert.equal(r.judged + r.silent, 83, `${rot} 列回転: **母数が減っていないこと**`);
     assert.ok(r.split > 0, `${rot} 列回転で落ちた行が 0 件だった（**そこが盲点になる**）`);
     got[rot] = r.split;
   }
   // **落ちた行数をそのまま固定する**（**「> 0」だけだと、分布が崩れても気づけない**）。
   // **`26` と `30` だけ少ないのは、その回転量だと大きい会派の内側に収まる列が増えるからである。**
   assert.deepEqual(got, {
-    1: 9, 2: 9, 3: 9, 4: 9, 5: 9, 6: 9, 7: 9, 8: 9, 9: 9, 10: 9, 11: 9, 12: 9,
-    13: 9, 14: 9, 15: 9, 16: 9, 17: 9, 18: 9, 19: 9, 20: 9, 21: 9, 22: 9, 23: 9,
-    24: 9, 25: 9, 26: 4, 27: 9, 28: 9, 29: 9, 30: 6, 31: 9, 32: 9, 33: 9, 34: 9, 35: 9,
+    1: 10, 2: 10, 3: 10, 4: 10, 5: 10, 6: 10, 7: 10, 8: 10, 9: 10, 10: 10, 11: 10, 12: 10,
+    13: 10, 14: 10, 15: 10, 16: 10, 17: 10, 18: 10, 19: 10, 20: 10, 21: 10, 22: 10, 23: 10,
+    24: 10, 25: 10, 26: 4, 27: 10, 28: 10, 29: 10, 30: 7, 31: 10, 32: 10, 33: 10, 34: 10, 35: 10,
   }, "2026-02: 回転ごとに落ちた行");
-  // **`−1` は `35` 回転と同じもの**（**#906 が見つけた錨A の穴は、ここで 9 行落ちる**）
-  assert.equal(blocCheck(feb8, -1).split, 9, "**`−1` 回転**（#913 の穴。錨A は 0/81 だった）");
+  // **`−1` は `35` 回転と同じもの**（**#906 が見つけた錨A の穴は、ここで 10 行落ちる**）
+  assert.equal(blocCheck(feb8, -1).split, 10, "**`−1` 回転**（#913 の穴。錨A は 0/83 だった）");
   assert.equal(blocCheck(feb8, -1).split, blocCheck(feb8, 35).split, "`−1` と `35` は同じ回転");
-  // **落ちた 9 行が何かを名指しで固定する**（**別の 9 行に入れ替わったら気づける**）
+  // **落ちた 10 行が何かを名指しで固定する**（**別の 10 行に入れ替わったら気づける**）
   assert.deepEqual(blocCheck(feb8, -1).splitRows,
-    ["第1号", "第20号", "第50号", "第54号", "第55号", "第75号", "議発第2号", "議発第3号", "議発第5号"],
+    ["第1号", "第20号", "第50号", "第54号", "第55号", "第75号", "第75号", "議発第2号", "議発第3号", "議発第5号"],
     "`−1` で落ちた行の議案番号");
 });
 
@@ -232,9 +232,9 @@ test("#913 錨E: 本番の残る 4 本も、すべての回転で落ちる（盲
     for (let rot = 1; rot < pdf.members.length; rot++) m = Math.min(m, blocCheck(pdf, rot).split);
     return m;
   };
-  assert.deepEqual(BOOKS.map((b) => minSplit(b.pdf)), [4, 5, 7, 1, 3], "本ごとの **最も落ちにくい回転で落ちた行**");
-  // **`0709.pdf` は最小 1 行**——**18 行のうち 3 行しか口を利かず、その 1 行に乗る回転がある。**
-  // **この本は錨A が 18/18 効いている**（交代当日ではない）**ので、錨E が薄くても穴にならない。**
+  assert.deepEqual(BOOKS.map((b) => minSplit(b.pdf)), [4, 5, 7, 2, 3], "本ごとの **最も落ちにくい回転で落ちた行**");
+  // **`0709.pdf` は最小 2 行**——**19 行のうち 4 行しか口を利かない。**
+  // **この本は錨A が 19/19 効いている**（交代当日ではない）**ので、錨E が薄くても穴にならない。**
 });
 
 /* ======================= 4. 「会派の帯」が記号帯と別物であることを示す ======================= */
@@ -273,28 +273,28 @@ test("#913 錨E: **会派の帯だけを回す** と、記号帯を回したの�
   for (const rot of [1, 2, -1, -2]) {
     assert.ok(blocCheck(rotateGroups(feb8, rot)).split > 0, `会派帯を ${rot} 回した時に落ちること`);
   }
-  assert.equal(blocCheck(rotateGroups(feb8, -1)).split, 9, "会派帯 `−1`（記号帯 `+1` と鏡）");
-  assert.equal(blocCheck(rotateGroups(feb8, 1)).split, 9, "会派帯 `+1`（記号帯 `−1` と鏡）");
+  assert.equal(blocCheck(rotateGroups(feb8, -1)).split, 10, "会派帯 `−1`（記号帯 `+1` と鏡）");
+  assert.equal(blocCheck(rotateGroups(feb8, 1)).split, 10, "会派帯 `+1`（記号帯 `−1` と鏡）");
 });
 
 /* ======================= 5. **この錨が言っていないこと**（#569 / #757） ======================= */
 
-test("#913 錨E は 81 行のうち **9 行しか口を利かない**。残る 72 行は守られていないと書く", () => {
+test("#913 錨E は 83 行のうち **10 行しか口を利かない**。残る 73 行は守られていないと書く", () => {
   const r = blocCheck(feb8);
-  assert.equal(r.judged, 9, "口を利いた行");
-  assert.equal(r.silent, 72, "**全会一致なので何も言わない行**");
-  assert.equal(r.judged + r.silent, 81, "母数");
-  // **「9 行で 81 行を守った」とは書かない。** **記号帯のずれは表ぜんたいに掛かるので、
+  assert.equal(r.judged, 10, "口を利いた行");
+  assert.equal(r.silent, 73, "**全会一致なので何も言わない行**");
+  assert.equal(r.judged + r.silent, 83, "母数");
+  // **「10 行で 83 行を守った」とは書かない。** **記号帯のずれは表ぜんたいに掛かるので、
   //   1 行でも捕まえれば本ごと落ちる**——**だが「どの行も個別に検算された」ではない。**
   // **この区別は #757 の「0 件と数えていないを混ぜない」と同じ種類のことである。**
   //
-  // **72 行が全会一致であることを直に確かめる**（**「口を利かない」の中身**）
+  // **73 行が全会一致であることを直に確かめる**（**「口を利かない」の中身**）
   let unanimous = 0;
   for (const row of feb8.rows) {
     const kinds = new Set(row.cells.filter((c) => c === "○" || c === "×"));
     if (kinds.size < 2) unanimous++;
   }
-  assert.equal(unanimous, 72, "○ だけ（または × だけ）の行");
+  assert.equal(unanimous, 73, "○ だけ（または × だけ）の行");
 });
 
 test("#913 錨E の射程を数え切る: 列の 1 対入れ替え 630 通りのうち、捕まえるのは 353 通り", () => {
@@ -326,13 +326,13 @@ test("#913 錨E の射程を数え切る: 列の 1 対入れ替え 630 通りの
   assert.equal(crossTotal - crossCaught, 62, "**見逃した**（14.9%）");
 
   // **見逃す 62 通りの機序**: **この本では 自由民主党・一燈立志の会・自由の風 の 3 会派が
-  //   81 行すべてで同じ票を投じている**——**だから互いに入れ替えても ○/× が割れない。**
+  //   83 行すべてで同じ票を投じている**——**だから互いに入れ替えても ○/× が割れない。**
   // **「会派が違えば必ず捕まえる」ではない。実測で確かめた通りに書く。**
   const alwaysSame = ["自由民主党", "一燈立志の会", "自由の風"];
   assert.deepEqual([...new Set(missedPairs.map((s) => s.split("/").sort().join("/")))].sort(),
     ["一燈立志の会/自由の風", "一燈立志の会/自由民主党", "自由の風/自由民主党"],
     "見逃す対は、票がまったく同じ 3 会派の組み合わせだけ");
-  // **その 3 会派が 81 行すべてで同票であることを、直に確かめる**（**上の説明が推測でないこと**）
+  // **その 3 会派が 83 行すべてで同票であることを、直に確かめる**（**上の説明が推測でないこと**）
   for (const row of feb8.rows) {
     const marks = new Set(row.cells.flatMap((c, i) => (alwaysSame.includes(groups[i]) && (c === "○" || c === "×") ? [c] : [])));
     assert.equal(marks.size <= 1, true, `${row.number}: 3 会派の票`);
@@ -356,11 +356,11 @@ test("#913 錨E は 会派の **名前** を見ていない —— 名前を総�
   // **(a) 名前を 1 つ後ろにずらす**（区切りはそのまま）
   const shifted = rename(feb8, (g) => order[(order.indexOf(g) + 1) % order.length]);
   assert.equal(blocCheck(shifted).split, 0, "**名前を 1 つずらしても 0 件**（恒真）");
-  assert.equal(blocCheck(shifted, -1).split, 9, "ずらした名前でも `−1` は同じ 9 行で落ちる");
+  assert.equal(blocCheck(shifted, -1).split, 10, "ずらした名前でも `−1` は同じ 10 行で落ちる");
   // **(b) 名前をぜんぶ無意味な記号にする**（区切りだけ残す）
   const anon = rename(feb8, (g) => `#${order.indexOf(g)}`);
   assert.equal(blocCheck(anon).split, 0, "**名前を捨てても 0 件**（恒真）");
-  assert.equal(blocCheck(anon, -1).split, 9, "名前を捨てても `−1` は同じ 9 行で落ちる");
+  assert.equal(blocCheck(anon, -1).split, 10, "名前を捨てても `−1` は同じ 10 行で落ちる");
   // **(c) だが「区切り」を変えれば効く**——**2 つの会派を 1 つに束ねると、無改造でも割れる。**
   const merged = rename(feb8, (g) => (g === "日本共産党" || g === "自由民主党" ? "M" : g));
   assert.ok(blocCheck(merged).split > 0, "区切りを壊すと無改造でも落ちる（見ているのは区切りである）");

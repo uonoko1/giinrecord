@@ -71,7 +71,7 @@ test("toLocalRollCalls: 議決年月日の「〃」は上の行の日付で埋�
   // R8.7.10 の次の行は「〃」。date は同じ日、result の原文は行ごとにそのまま
   const second = converted.rollCalls[1];
   assert.equal(second.date, "2026-07-10");
-  assert.equal(second.result, "原案可決");
+  assert.equal(second.result, "修正案否決");
   for (const rc of converted.rollCalls) assert.equal(rc.date, "2026-07-10");
 });
 
@@ -135,8 +135,7 @@ test("#1609 先頭の行の議決結果が「〃」なら例外（継ぐ元が�
   assert.throws(() => resultsOf(withRows([{ result: "〃" }])), /議決結果が「〃」だが上の行が無い/);
 });
 
-test("#1609 上の行の結果が件名と合わない「〃」は継がない（令和6年12月の第41号・第42号の形）", () => {
-  // 県の PDF は「原案可決」の続きに書いているが、県の HTML（/docs/2024121900030/）の同じ行は「同意」
+test("#1609 上の行の結果が件名と合わない「〃」は継がない（上の行を取り違えている）", () => {
   assert.deepEqual(resultsOf(withRows([
     { result: "原案可決" },
     { result: "〃", title: "高知県公安委員会の委員の任命についての同意議案" },
@@ -160,8 +159,9 @@ test("#1609 継いだ結果は、県が別に出している HTML の議決結�
     let above = "";
     const html = new Map(parseHtmlResults(readFileSync(url(c.html), "utf-8"), c.tables).map((r) => [r.number, (above = r.result === "〃" ? above : r.result)]));
     const { rollCalls } = toLocalRollCalls([{ pdf: await parseVotePdf(readFileSync(url(c.file))), pdfUrl }], roster.members, { sessionId: "x", sessionLabel: c.label });
-    for (const rc of rollCalls) assert.equal(rc.result, html.get(rc.number), `${c.label} ${rc.number}`);
+    // 番号だけの id の行と比べる（県の HTML は 1 つの番号を 1 行にまとめている）
+    for (const rc of rollCalls.filter((r) => r.id.endsWith(r.number))) assert.equal(rc.result, html.get(rc.number), `${c.label} ${rc.number}`);
     ditto += rollCalls.filter((rc) => rc.resultRaw === "〃").length;
   }
-  assert.equal(ditto, 182, "「〃」を継いだ行（母数）");
+  assert.equal(ditto, 185, "「〃」を継いだ行（母数）");
 });

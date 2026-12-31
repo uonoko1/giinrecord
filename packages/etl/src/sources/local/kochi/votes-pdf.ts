@@ -18,6 +18,7 @@ import { legendKey } from "../glyph-variants.ts";
  * 表の横罫線のうち、会派と氏名の境（y≈492.9）は議員の列の幅しか無い（表の右端まで届かない）。
  * そこで縦の目印は「右端まで届く横罫線」＝ 表の上端・本文の上端・各行の境 とし、
  * 会派／氏名の境は議員の列の範囲だけに架かる横罫線から取る。
+ * 番号は結合セルのことがある（監査委員を 2 人選ぶ議案、修正案の出た予算）。採決は 1 行ずつなので、同じ番号の行として全部読む。
  *
  * 方針（宮城・徳島・奈良・三重と同じ）: 文字の位置を推定で並べ替えない。罫線から列と行の境界を取り、
  * 各テキストの中心が入るセルにだけ置く。1 セルに 1 文字が入らなければ UNKNOWN_CELL。
@@ -47,6 +48,8 @@ export interface VotePdfRow {
   kind: string;
   /** 番号の原文（NFKC。「第1号」「議発第12号」） */
   number: string;
+  /** 1 つの番号に採決が何行かある議案の、上から何行目か。番号の字がある行には付けない（その行は番号だけの URL で公開済み） */
+  branch?: number;
   /** 件名の原文（空白を除いて結合。折り返しの行もつながる） */
   title: string;
   /** 議決年月日の原文（「R8.7.10」。同じ日は「〃」のまま。ISO には直さない＝原文主義） */
@@ -241,6 +244,8 @@ interface Grid {
   groups: { x0: number; x1: number; name: string }[];
   /** 本文の行境界（降順。[0] は bodyTop、最後は bottom） */
   rowLines: number[];
+  /** 番号のセルの境界（降順。1 つの番号に採決が 2 行ある議案は、行の境のうち番号の列まで届かないものがある） */
+  numberLines: number[];
   /** 議案種別（結合セル）の境界（降順。表の左端から始まる横罫線） */
   kindLines: number[];
 }
@@ -332,10 +337,11 @@ function buildGrid(page: PageGeometry, pageNo: number): Grid {
   if (Math.abs(kindLines[kindLines.length - 1] - bottom) > EPS) kindLines.push(bottom);
   const rowLines = wide.filter((y) => y <= bodyTop + EPS);
   if (rowLines.length < 2) throw new Error(`${label}: row rules not found`);
+  const numberLines = rowLines.filter((y) => extent.some((e) => e.y === y && e.x0 <= kindRight + GAP));
   return {
     groupBottom, bodyTop, bottom, kindLeft: left, kindRight,
     titleLeft: headerXs[titleIdx], dateLeft: headerXs[dateIdx], resultLeft: headerXs[resultIdx],
-    voteCols, countCols, groups, rowLines, kindLines,
+    voteCols, countCols, groups, rowLines, numberLines, kindLines,
   };
 }
 
@@ -397,8 +403,11 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const inRow = body.filter((i) => within(i.cy, y0, y1));
     if (inRow.length === 0) continue; // 空の行（余白）
     const column = (x0: number, x1: number) => joinText(inRow.filter((i) => within(i.cx, x0, x1)));
-    const numberText = column(grid.kindRight, grid.titleLeft).normalize("NFKC");
-    if (numberText === "") continue; // 番号の無い行は飛ばす
+    const numberTop = grid.numberLines.filter((y) => y >= y1 - EPS).at(-1) ?? grid.bodyTop;
+    const numberBottom = grid.numberLines.find((y) => y <= y0 + EPS) ?? grid.bottom;
+    const numberText = joinText(body.filter((i) => within(i.cx, grid.kindRight, grid.titleLeft) && within(i.cy, numberBottom, numberTop))).normalize("NFKC");
+    const hasNumber = column(grid.kindRight, grid.titleLeft) !== "";
+    const branch = grid.rowLines.filter((y) => y <= numberTop && y >= y1).length;
     const m = numberText.match(NUMBER);
     if (!m) throw new Error(`${label} row ${r + 1}: "${numberText}" does not look like 第N号`);
     const number = m[1];
@@ -435,7 +444,7 @@ function readRows(page: PageGeometry, grid: Grid, pageNo: number, memberCount: n
     const yesText = column(grid.countCols[0], grid.countCols[1]).normalize("NFKC");
     const noText = column(grid.countCols[1], grid.countCols[2]).normalize("NFKC");
     const counts = /^\d+$/.test(yesText) && /^\d+$/.test(noText) ? { yes: Number(yesText), no: Number(noText) } : undefined;
-    rows.push({ page: pageNo, kind: kind.text, number, title, dateText, result, ...(counts ? { counts } : {}), cells });
+    rows.push({ page: pageNo, kind: kind.text, number, ...(hasNumber ? {} : { branch }), title, dateText, result, ...(counts ? { counts } : {}), cells });
   }
   return rows;
 }
