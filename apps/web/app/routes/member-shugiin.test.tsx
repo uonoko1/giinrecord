@@ -27,14 +27,14 @@ describe("衆院議員ページ 表紙（#73）", () => {
     renderPage();
     expect(document.querySelector(".member-affil")).toHaveTextContent("衆議院 ・ 東京1区 ・ 日本共産党");
   });
-  it("ページ冒頭に「衆議院は個人の投票記録が公開されていません。」と /about へのリンクを出す", () => {
+  it("ページ冒頭に議員ごとの賛否が残るのは記名投票だけであることと /about へのリンクを出す", () => {
     renderPage();
-    const note = screen.getByText(/衆議院は個人の投票記録が公開されていません。/);
+    const note = screen.getByText(/衆議院で議員ごとの賛否が残るのは記名投票だけで、まだ載せていません/);
     expect(within(note.closest("p")!).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/about/));
   });
   it("参院ページには冒頭の注記も賛同法案の枠も出ない（回帰なし）", () => {
     render(<MemberPage detail={sangiin as MemberDetail} meta={meta} />);
-    expect(screen.queryByText(/衆議院は個人の投票記録が公開されていません/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/衆議院で議員ごとの賛否が残るのは記名投票だけで、まだ載せていません/)).not.toBeInTheDocument();
     expect(screen.getByText("記名採決")).toBeInTheDocument();
     expect(screen.queryByText("賛同法案")).not.toBeInTheDocument();
   });

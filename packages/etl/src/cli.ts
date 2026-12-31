@@ -108,7 +108,7 @@ const groupsUnknown = unmatchedGroups(members);
 warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
 // 衆院: 公開されているのは「現在」の名簿だけ（Issue #71）。過ぎた回次の分は、その回次が最新だった頃に取った名簿を前回出力から戻す（#1643）。
 // 戻さないと、新しい回次が始まった日に前の回次の衆院の記録（第221回の発言 34,261 件など）が在職未確認で全部落ちる。
-// 個人別投票が公開されていないので採決の突合は参院名簿（members）だけで行い、
+// 衆院の記名投票（会議録に載る）はまだ取り込んでいないので、採決の突合は参院名簿（members）だけで行い、
 // 衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せに使う。公開する index には両院を並べる（house で区別）。
 // 会期の途中で外れた人も、総選挙で外れた人も、元職として残す（#1045）。
 const shugiinToday = await fetchShugiinMembers(memberSession);

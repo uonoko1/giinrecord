@@ -467,7 +467,7 @@ function RosterlessSection({ meta, votes }: { meta: Dataset["meta"]; votes: Sang
   );
 }
 
-/** 「個人票が無い」と「データが無い」は別の事実なので、衆院は個人票を「なし」としつつ議案の範囲を同じ表に出す */
+/** 「個人票を載せていない」と「データが無い」は別の事実なので、衆院は個人票を「まだ載せていません」としつつ議案の範囲を同じ表に出す */
 function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSessions: Coverage["metaSessions"] }) {
   const metaRange = formatSessionRange(metaSessions);
   return (
@@ -501,19 +501,19 @@ function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSession
         </table>
       </div>
       <p className="note">
-        衆議院は本会議の個人別の投票記録を公表していません。議員ページに出る衆議院の会派の態度は、上の議案情報の「賛成会派／反対会派」に
+        衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。議員ページに出る衆議院の会派の態度は、上の議案情報の「賛成会派／反対会派」に
         その議員の所属会派が載っていたことの記録で、<b>推定</b>として個人の賛否（事実）と分けて表示します。
       </p>
     </section>
   );
 }
 
-/** 個人別の投票と議案情報は行を分ける（同じ行だと「個人票が無い＝データが無い」と読める） */
+/** 個人別の投票と議案情報は行を分ける（同じ行だと「個人票を載せていない＝データが無い」と読める） */
 function DietRows({ coverage: d }: { coverage: DietCoverage }) {
   const rows = [
     {
       key: "votes",
-      kind: d.individualVotes ? "個人別の投票（本会議の記名・押しボタン投票）" : "個人別の投票：なし（一次資料に個人票が無い）",
+      kind: d.individualVotes ? "個人別の投票（本会議の記名・押しボタン投票）" : "個人別の投票：まだ載せていません（本会議の記名投票だけ、会議録に名前が載る）",
       range: d.rollcallSessions,
       unit: "記名投票",
       count: d.individualVotes ? d.rollcalls : null,

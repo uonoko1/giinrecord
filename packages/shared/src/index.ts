@@ -137,7 +137,7 @@ export interface Bill {
   result?: { sangiin?: string; shugiin?: string; promulgated?: string; lawNumber?: string };
   /**
    * 【推定】衆議院審議時の会派態度（経過ページ「衆議院審議時会派態度／賛成会派／反対会派」の原文）。
-   * 衆議院は個人別の投票記録を公開していないため、個人の賛否はここから推定するしかない。事実（参院の個人票）とは型で分ける。
+   * 衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、ほかの採決の個人の賛否はここから推定するしかない。事実（参院の個人票）とは型で分ける。
    */
   shugiinGroupStance?: ShugiinGroupStance;
   /** 付託の記録（#1133）。経過ページの「○議院付託年月日／○議院付託委員会」の原文。欄が空なら省略 */
@@ -471,7 +471,7 @@ export type SpeechEntry = {
   sourceUrl: string;
 };
 /**
- * 【推定】所属会派の態度（衆院のみ）。衆議院は個人の投票記録を公開していないので、Bill.shugiinGroupStance（経過ページの
+ * 【推定】所属会派の態度（衆院のみ）。衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、Bill.shugiinGroupStance（経過ページの
  * 「賛成会派／反対会派」の原文）のうち、その議員がその回次に所属していた会派が載っている議案だけを行にする。
  * 記録されるのは会派（group）の態度であり、本人の賛否ではない。`estimated: true` を常に持ち、VoteEntry（事実）とは型で分ける。
  */

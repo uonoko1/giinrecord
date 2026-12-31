@@ -85,7 +85,7 @@
 
 /* 「会派の態度（推定）」ラベル。判の隣に常に出す */
 .member-est-label { display: inline-block; margin-right: 8px; padding: 0 6px; font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--est-fg); border: 1px dashed var(--est-line); vertical-align: 1px; }
-/* 衆院: 個人投票が無い旨の注記（表紙直下） */
+/* 衆院: 議員ごとの賛否が残るのは記名投票だけである旨の注記（表紙直下） */
 .member-notice { margin: 14px 20px 0; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--ink); border: 1px dashed var(--est-line); background: var(--est-bg); }
 .member-tab-note { padding: 12px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 /* 会派の態度の折りたたみ（20 件ごえ）: 「さらに表示」は評価語を含まないただのボタン */

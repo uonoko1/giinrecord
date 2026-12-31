@@ -159,7 +159,7 @@ function Tables({ rows }: { rows: CompareRows }) {
         <section className="compare-section">
           {mixed && <h2 className="compare-kind">事実</h2>}
           <p className="compare-note">
-            参議院本会議の記名投票。{mixed && "衆議院は個人の投票記録が公開されていないため、衆院議員の列は「記録なし」になります。"}
+            参議院本会議の記名投票。{mixed && "衆議院の記名投票はまだ載せていないため、衆院議員の列は「記録なし」になります。"}
             「投票なし」は欠席と棄権を区別しません。
           </p>
           {rows.facts.length === 0 ? (
@@ -187,7 +187,7 @@ function Tables({ rows }: { rows: CompareRows }) {
         <section className="compare-section">
           {mixed && <h2 className="compare-kind">推定</h2>}
           <p className="compare-note compare-note-est">
-            衆議院は個人の投票記録が公開されていません。所属会派が議案情報の賛成会派・反対会派に載っていたことを「会派の態度（推定）」として示します。本人の投票ではありません。
+            衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。所属会派が議案情報の賛成会派・反対会派に載っていたことを「会派の態度（推定）」として示します。本人の投票ではありません。
             <a href="/about#facts-heading">記録の範囲について</a>
           </p>
           {rows.estimated.length === 0 ? (
