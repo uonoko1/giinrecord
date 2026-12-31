@@ -34,6 +34,7 @@ import { pastCabinetRoles, readCabinetHistory } from "./match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "./sources/kantei-past-cabinets.ts";
 import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
 import { continueShugiinRoster } from "./shugiin-roster.ts";
+import { narrowGroupChanges } from "./shugiin-group-changes.ts";
 import { dietAssemblies, readSessionsOnDisk, readShugiinRosterAsOf, validateDataset, writeDataset } from "./dataset.ts";
 import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, formerStances, lostBillFields, lostDecisions, lostMemberFields, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
 import { readMemberIndex } from "./local-assemblies.ts";
@@ -496,7 +497,7 @@ const previousRollCallIndex = await readRollCallIndex(DATA);
 const dataset = {
   // 議会一覧（#156）: 国会の2行。members の assemblyId（diet-sangiin / diet-shugiin）はこの id を指す。
   assemblies: dietAssemblies(memberSession),
-  ...buildDataset([...members, ...shugiin.members], rollCalls, decisions, speeches, proposed.entries, shugiinMatched.bills, questions.questions, attendance, committeeRoles, carriedEntries, cabinetRoles),
+  ...buildDataset([...members, ...narrowGroupChanges(shugiin.members, speeches)], rollCalls, decisions, speeches, proposed.entries, shugiinMatched.bills, questions.questions, attendance, committeeRoles, carriedEntries, cabinetRoles),
   rollCallDetails: rollCalls.map((rc) => {
     const subjects = shugiinSubjects.get(rc.id);
     if (subjects) return { ...rc, billIds: votedBillIds(rc, subjects, shugiinMatched.bills) };

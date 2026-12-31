@@ -33,6 +33,12 @@ export function resolveShugiinGroup(cell: string): string {
   return SHUGIIN_GROUPS[cell] ?? cell;
 }
 
+const CURRENT_NAMES: ReadonlyMap<string, string> = new Map(Object.entries(SHUGIIN_GROUP_FORMER_NAMES).map(([abbreviation, former]) => [former, SHUGIIN_GROUPS[abbreviation]]));
+const currentName = (group: string): string => CURRENT_NAMES.get(resolveShugiinGroup(group)) ?? resolveShugiinGroup(group);
+
+/** 同じ会派か。略称と、対応表にある改称の前後は同じ会派とみなす。 */
+export const isSameShugiinGroup = (a: string, b: string): boolean => currentName(a) === currentName(b);
+
 /** 対応表の正式名称か（略称・未知の文字列は false）。 */
 export function isKnownShugiinGroup(name: string): boolean {
   return FULL_NAMES.has(name);

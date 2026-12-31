@@ -1,5 +1,7 @@
 import type { Member, MemberDeparture } from "@seiji-kiroku/shared";
 import { mergeRosters, rostersBefore } from "./aggregate.ts";
+import { todayInJapan } from "./default-sessions.ts";
+import { groupChangesOf } from "./shugiin-group-changes.ts";
 import type { ListedSession } from "./sources/diet-sessions.ts";
 
 /** 衆院の名簿 1 枚。`asOf` は一覧の上部の「…現在」の日付。 */
@@ -55,7 +57,11 @@ export function continueShugiinRoster(previous: PreviousShugiin, today: ShugiinR
     ...rostersBefore(previous.members, session),
     { session, members: [...roster.members.map((m) => ({ ...m, terms: m.terms.slice(0, 1) })), ...leftDuringSession] },
   ]);
-  const members = merged.map((m): Member => {
+  const seenOn = { previousAsOf: previous.asOf, asOf: today.asOf, today: todayInJapan() };
+  const listedToday = new Map(early ? [] : today.members.map((m) => [m.id, m]));
+  const members = merged.map((merge): Member => {
+    const groupChanges = groupChangesOf(before.get(merge.id), listedToday.get(merge.id), seenOn);
+    const m = { ...merge, ...(groupChanges.length ? { groupChanges } : {}) };
     if (listed.has(m.id)) return { ...m, current: true };
     const lastListedAsOf = m.lastListedAsOf ?? previous.asOf;
     const departure = CONFIRMED_DEPARTURES.get(`${m.id} ${lastListedAsOf}`);
@@ -71,7 +77,7 @@ function isAfterClosing(dates: ListedSession | undefined, previousAsOf = "", asO
 
 /**
  * 会期のあとの名簿からは、外れた人だけを読む。閉会中に変わった会派と新しく載った人は、次の国会から当てる。
- * 終わった国会に当てると、その国会の「会派の態度」が、移ったあとの会派のものになるか消える（第221回で 1,339 行。#1643）。
+ * 終わった国会に当てると、その国会の会派が、その国会には無かった会派になる。変更そのものは `groupChanges` にすぐ記録する。
  */
 function keepAtClosing(before: ReadonlyMap<string, Member>, today: ShugiinRoster, session: number): ShugiinRoster {
   const members: Member[] = [];

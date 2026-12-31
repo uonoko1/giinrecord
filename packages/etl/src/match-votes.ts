@@ -1,5 +1,5 @@
 import type { Member, MemberId, RollCall } from "@seiji-kiroku/shared";
-import { groupAt } from "./group-history.ts";
+import { groupAt, groupsOn } from "./group-history.ts";
 import { matchesGroup } from "./sources/sangiin-groups.ts";
 
 /** 議員ごとの票がある投票。採決（`RollCall`）と、内閣総理大臣の指名（`Nomination`）。 */
@@ -141,7 +141,7 @@ export function resolveMember(index: NameIndex, nameText: string, group: string 
   const candidates = (index.get(normalizeName(nameText)) ?? []).filter((m) => tenureVerified(m, at));
   if (candidates.length === 1) return candidates[0];
   if (candidates.length === 0) return undefined;
-  const byGroup = candidates.filter((m) => inGroupAt(m, group ?? "", at.session));
+  const byGroup = candidates.filter((m) => inGroupAt(m, group ?? "", at));
   if (byGroup.length === 1) return byGroup[0];
   // #320: 会派まで同じ候補が複数残るのは、院を移った議員の 2 行。移る前の行は (b) で残る（参院の `to` は
   // 選挙で決まる任期満了日で、途中で辞職しても消えない）。(a) は直接の記載、(b) は推論なので (a) を採る。
@@ -170,9 +170,8 @@ export function indexByName(members: readonly Member[]): NameIndex {
 }
 
 /** 採決の回次に効いている名簿の会派が voteGroup と同じ会派か。効いている名簿が無ければ false（推定しない）。 */
-function inGroupAt(member: Member, voteGroup: string, session: number): boolean {
-  const term = groupAt(member, session);
-  return term !== undefined && matchesGroup(term.group, voteGroup);
+function inGroupAt(member: Member, voteGroup: string, at: RecordAt): boolean {
+  return groupsOn(member, at.session, at.date).some((group) => matchesGroup(group, voteGroup));
 }
 
 /** いずれかの回次の名簿の会派が voteGroup と同じ会派か。 */

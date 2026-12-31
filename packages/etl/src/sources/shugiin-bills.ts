@@ -109,7 +109,7 @@ export function parseShugiinBill(html: string, sourceUrl: string, list?: { statu
   const result = compact({ shugiin: shugiin.text, sangiin: sangiin.text, promulgated: promulgation.date, lawNumber: promulgation.text });
   // 古い回次のページには会派態度の項目そのものが無い（第142回で確認）。第200回から後は全部に在る。
   const stanceCell = session < 200 ? optional : cell;
-  const stance = groupStance(stanceCell("衆議院審議時会派態度"), stanceCell("衆議院審議時賛成会派"), stanceCell("衆議院審議時反対会派"));
+  const stance = groupStance(stanceCell("衆議院審議時会派態度"), stanceCell("衆議院審議時賛成会派"), stanceCell("衆議院審議時反対会派"), shugiin.date);
   const referral = compactObject({
     shugiinPreliminary: referralEntry("shugiin", cell("衆議院予備付託年月日／衆議院予備付託委員会")),
     shugiin: referralEntry("shugiin", cell("衆議院付託年月日／衆議院付託委員会")),
@@ -168,11 +168,11 @@ function compactObject<T extends object>(obj: T): T | undefined {
 }
 
 /** 未審議・閉会中審査では欄が全部空。unanimous はページが「全会一致」と書いたときだけで、反対会派が空でも推論しない。 */
-function groupStance(stanceText: string, yesText: string, noText: string): ShugiinGroupStance | undefined {
+function groupStance(stanceText: string, yesText: string, noText: string, date?: string): ShugiinGroupStance | undefined {
   const yes = parseGroupList(yesText);
   const no = parseGroupList(noText);
   if (!stanceText && !yes.length && !no.length) return undefined;
-  return { stanceText, yes, no, ...(stanceText === "全会一致" ? { unanimous: true } : {}) };
+  return { stanceText, yes, no, ...(stanceText === "全会一致" ? { unanimous: true } : {}), ...(date ? { date } : {}) };
 }
 
 /** 「A; B；C」→ ["A","B","C"]。会派名そのものは変えない。 */

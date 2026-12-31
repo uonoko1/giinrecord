@@ -14,6 +14,7 @@ import { pastRoleViolations } from "./sources/kantei-past-cabinets.ts";
 import type { GroupMismatch } from "./match-votes.ts";
 import { readUnmatched, writeUnmatched, type UnmatchedRow } from "./unmatched.ts";
 import { toBillSummary } from "./sources/shugiin-bills.ts";
+import { groupChangeViolations } from "./shugiin-group-changes.ts";
 import { DIET_SESSIONS_FILE, MISFILED_FILE, sessionDateViolations } from "./session-dates.ts";
 import type { UnmatchedBill } from "./sources/sangiin-bills.ts";
 import { memberListUrl, type UnmatchedGroup } from "./sources/sangiin-members.ts";
@@ -308,6 +309,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
     checkSource(rel, d);
     if (d.current !== false && (d.lastListedAsOf !== undefined || d.departure !== undefined)) v.push(`${rel}: a current member must not have lastListedAsOf / departure (#1045)`);
     if (d.departure) checkSource(rel, d.departure, " departure");
+    v.push(...groupChangeViolations(rel, d));
     let votes = 0;
     let bills = 0;
     let questions = 0;

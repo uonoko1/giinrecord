@@ -52,6 +52,8 @@ export interface Member {
   assemblyId?: AssemblyId;
   /** Membership periods; a member can move between groups/houses. */
   terms: MemberTerm[];
+  /** 衆院だけ。議員一覧で確かめた会派の変更（新しい順）。`terms` の会派はその回次の最後のものなので、ある日の会派はこれで決める */
+  groupChanges?: GroupChange[];
   /** 最新回次の名簿に載っているか（辞職・任期満了で名簿から消えた人は false）。回次をまたいで統合したときに付く。 */
   current?: boolean;
   /** 衆院の元職だけ。最後に載っていた議員一覧の「…現在」の日付（ISO）。在職の終わりの日ではない（#1045） */
@@ -61,6 +63,16 @@ export interface Member {
   sourceUrl: string;   // 衆参の議員一覧・プロフィール
   /** 本人のページ。国会は参院だけ（名簿の氏名のリンク先）で、元職のページは参院が消すので開けない。個人のページの無い地方議会では名簿の URL（`sourceUrl` と同じ） */
   profileUrl?: string;
+}
+
+/** 会派の変更。変わった日そのものは公表されないので、前後の「確かめた日」を持つ。間の日の会派は決められない。 */
+export interface GroupChange {
+  from: string;
+  to: string;
+  /** `from` に居たと確かめた最後の日（ISO。議員一覧の「…現在」か会議録の発言の日）。確かめた日が無ければ省略 */
+  lastSeen?: string;
+  /** `to` に居たと確かめた最初の日（同上） */
+  firstSeen: string;
 }
 
 /** 名簿から外れた理由と日。`reasonText` は一次資料の語。 */
@@ -208,6 +220,8 @@ export interface ShugiinGroupStance {
   yes: string[];
   no: string[];
   unanimous?: boolean;
+  /** 同じページの「衆議院審議終了年月日」（ISO）。本会議で議決した日。欄が空なら省略 */
+  date?: string;
 }
 
 /** Row of `data/bills/index.json`（議案一覧用）. */
@@ -498,7 +512,7 @@ export type SpeechEntry = {
 };
 /**
  * 【推定】所属会派の態度（衆院のみ）。衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、Bill.shugiinGroupStance（経過ページの
- * 「賛成会派／反対会派」の原文）のうち、その議員がその回次に所属していた会派が載っている議案だけを行にする。
+ * 「賛成会派／反対会派」の原文）のうち、その議員が議決の日に居た会派が載っている議案だけを行にする。
  * 記録されるのは会派（group）の態度であり、本人の賛否ではない。`estimated: true` を常に持ち、VoteEntry（事実）とは型で分ける。
  */
 export type StanceEntry = {
