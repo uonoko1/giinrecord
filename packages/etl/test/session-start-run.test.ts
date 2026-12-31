@@ -21,7 +21,7 @@ const speech = (session: number, id: string, date: string): Speech => ({
 });
 const bill = (session: number): Bill => ({
   id: `${session}-閣法-1`, session, kind: "閣法", number: 1, title: "法案", house: "shugiin", received: { shugiin: session === 222 ? "2026-10-20" : CONVENED },
-  shugiinGroupStance: { stanceText: "多数", yes: ["日本維新の会", "無所属"], no: ["日本共産党"] },
+  shugiinGroupStance: { stanceText: "多数", yes: ["日本維新の会", "無所属"], no: ["日本共産党"], date: session === 222 ? "2026-12-01" : "2027-01-20" },
   sourceUrl: `https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE${session}.htm`,
 });
 const vote = (session: number, date: string): RollCall => {

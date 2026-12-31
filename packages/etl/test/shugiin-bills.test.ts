@@ -82,6 +82,7 @@ describe("実HTML: 経過ページ keika/*.htm", () => {
       stanceText: "多数",
       yes: ["自由民主党・無所属の会", "日本維新の会", "国民民主党・無所属クラブ"],
       no: ["中道改革連合・無所属", "参政党", "チームみらい", "日本共産党"],
+      date: "2026-03-13",
     });
     assert.deepEqual(bill.received, { shugiin: "2026-02-20", sangiin: "2026-03-13" });
     assert.deepEqual(bill.result, { shugiin: "可決", sangiin: "可決", promulgated: "2026-03-31", lawNumber: "12" });

@@ -459,7 +459,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - `kind` は shared の `BillKind`。対応の無い種別は `その他` にし、原文を `kindText` に残す。
 - **事実**（経過ページの原文をそのまま）: `submitterText`（「議案提出者」欄。「落合 貴之君外四名」「内閣」「国土交通委員長」）、`submitterNames` / `supporterNames`（「議案提出者一覧」「議案提出の賛成者」の氏名。「君」だけ除く。衆院の経過ページには参院と違い全員の氏名が載る）、`submitterGroups`（議案提出会派）、`received`（各院の議案受理年月日）、`status`（一覧の審議状況）、`result`（各院の審議結果・公布日・法律番号の原文）。氏名の欄が無い議案（閣法・参法）は省略、欄はあるが空なら `[]`。
 - `submitters` / `supporters`（memberId）は衆院の名簿に名寄せできた人だけ。名寄せするのは名簿が覆う回次（衆院議員の term の `sessionFrom`..`sessionTo`）に提出された議案だけで、衆院は「現在」の名簿しか公開されない（#71）ので、名簿を取り始めた第221回以降の議案に限られる（#1643）。それ以外の回次の議案・名簿が無い間は付かず、氏名は `submitterNames` / `supporterNames` に残る（unmatched.json にも流さない。名簿が覆う回次で紐づかない氏名だけ `kind: "bill"` で unmatched.json に載る）。経過ページに個人の会派は無いので同姓同名は絞れず unmatched に載せる。
-- **推定**: `shugiinGroupStance: { stanceText, yes, no, unanimous? }` は経過ページ「衆議院審議時会派態度／賛成会派／反対会派」の原文（会派名の配列）。衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、**会派の態度から個人の賛否を読み取るのは推定であり、事実（個人票 `RollCall.votes`）とは型で分ける。`RollCall` には入れない。** Web で出すときは「推定（会派の態度）」と明記し、個人の「賛成／反対」とは別の表現にする（色で善悪を示さない）。`unanimous` はページが「全会一致」と書いているときだけ `true`。「多数」で反対会派が空欄のものは全会一致とみなさない（推論しない）。欄が空（未審議・閉会中審査）なら `shugiinGroupStance` は無い。
+- **推定**: `shugiinGroupStance: { stanceText, yes, no, unanimous?, date? }`（`date` は「衆議院審議終了年月日」＝本会議で議決した日）は経過ページ「衆議院審議時会派態度／賛成会派／反対会派」の原文（会派名の配列）。衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、**会派の態度から個人の賛否を読み取るのは推定であり、事実（個人票 `RollCall.votes`）とは型で分ける。`RollCall` には入れない。** Web で出すときは「推定（会派の態度）」と明記し、個人の「賛成／反対」とは別の表現にする（色で善悪を示さない）。`unanimous` はページが「全会一致」と書いているときだけ `true`。「多数」で反対会派が空欄のものは全会一致とみなさない（推論しない）。欄が空（未審議・閉会中審査）なら `shugiinGroupStance` は無い。
 - 不変条件（`validateDataset`）: `bills/index.json` の id は一意で、`mergedIds` とも重ならない、各行に対応する `bills/{session}/{id}.json` があり id・session・house が一致する、`sourceUrl` は衆参・NDL のドメイン、`submitters`/`supporters` の memberId は `members/index.json` に存在する、`unanimous` は `stanceText === "全会一致"` のときだけ、index に無いファイル（前回の残骸）は違反。`bills/` は毎回全部書き直す。
 - **`bills/by-session.json`（#411）**: `bills/index.json` を院・回次ごとに数えた行（`{ house, session, count }`）。`house` 昇順・回次昇順で、**件数が 0 の (house, session) の行は書かない**（行が無い＝0 件）。
   `/coverage` は議案について `house` と `session` しか使わないのに `bills/index.json` 全件（raw 573KB / gzip 55KB）を読んでいたので、この集計（raw 1.5KB / gzip 231B）だけを読むようにした。`bills/index.json` は議員ページ側の紐づけで使うので残る。
@@ -478,11 +478,12 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - 1 つの略称が複数の法律を指すとき（情報公開法、保安四法）は選ばず、どの法律の案件も出す。
 
 ## 会派の態度（timeline の `stance` 行、Issue #73）
-- **推定**。衆議院の本会議はほとんどが起立などによる採決で、議員ごとの賛否は記録されない。記名投票は会議録に氏名が載るので `vote` 行（事実）にする（下の「衆議院の記名投票」）。残りの採決のために、`Bill.shugiinGroupStance` の賛成会派／反対会派に、その議員の**提出回次の所属会派**（`groupAt(member, bill.session)` の `group`。名簿の正式名称＝経過ページの会派名と同じ表記）が載っている議案だけを `stance` 行にする。
+- **推定**。衆議院の本会議はほとんどが起立などによる採決で、議員ごとの賛否は記録されない。記名投票は会議録に氏名が載るので `vote` 行（事実）にする（下の「衆議院の記名投票」）。残りの採決のために、`Bill.shugiinGroupStance` の賛成会派／反対会派に、その議員が**議決の日に居た会派**（`stanceOf`）が載っている議案だけを `stance` 行にする。
 - 行に記録するのは会派（`group`）とその会派が載っていた側（`stance`）、「衆議院審議時会派態度」の原文（`stanceText`: 多数・少数・全会一致）。**本人の賛否は記録しない**。`estimated: true` を常に持ち、Web は `vote`（事実）とは別の判（tokens の `est-*`：破線＋薄地、賛成・反対で色を変えない）と「会派の態度（推定）」ラベルで出す。
 - 会派がどちらにも載らない・`shugiinGroupStance` が無い・`received.shugiin` が無い・提出回次の名簿に term が無い（後の回次の名簿しか無い）議案は行にしない（推論しない）。参院議員には付けない。
 - `date` は衆議院の議案受理年月日、`sourceUrl` は経過ページ。`counts` には数えない（`counts.bills` は `bill` 行だけ）。同日の並びは vote → bill → stance → speech。
-- **回次ずれ（既知の限界、#88）**: 会派は**提出回次**（`bill.session`）の名簿で引いているが、「衆議院審議時会派態度」は**審議回次**（一覧 `kaiji{審議回次}.htm` の回次）の態度である。継続審議の議案では提出回次と審議回次が異なり、その間に会派が変わった議員は、審議時に所属していなかった会派の態度が載り得る。実害が出るのは、名簿が覆う第221回以降に提出され、後の回次で会派態度が付いた議案だけである（2026-12-29 の実測: 第222回の一覧 88 件のうち、前の回次に提出された 36 件に会派態度の付いたものは 0 件）。出始めたら `groupAt(member, 審議回次)` で引くように改める（審議回次は一覧ページ `kaiji{回次}.htm` の回次で、ETL は取得時にだけ知っている。`Bill` には保存していないので、改めるときは保存も併せて要る）。それまでは推定の推定を重ねず、提出回次の会派をそのまま使う。
+- **会期の途中で会派が変わった人**: `terms` の会派はその回次の最後のものなので、ある日の会派は `Member.groupChanges`（新しい順）で引く（`groupsOn`）。衆院だけが持つ。1 件は「`from` に居たと確かめた最後の日 `lastSeen`」と「`to` に居たと確かめた最初の日 `firstSeen`」で、**会派が変わった日ではない**（一次資料が公表していない）。日付は議員一覧の「…現在」で、会議録の発言に付いた会派（`speakerGroup`。その日の会派）でこの 2 つを寄せる（`narrowGroupChanges`）。2 つの間に議決された議案は、どちらの会派か決められないので行にしない。議決の日の欄が無い議案も同じ。名簿が次に更新されるまでは最後の名簿の会派で出し、変わっていたと分かった日に直す。対応表（`shugiin-groups.ts`）にある改称は変更に数えない。
+- **継続審議の議案**: 会派は議決の日で引くので、提出回次より後の国会で議決されても、その日の会派の態度になる（#88）。提出回次の名簿に居ない議員には付けない。
 - 不変条件（`validateDataset`）: `stance` 行は `house === "shugiin"` の議員にだけ付く（参院議員の timeline にあれば違反）、`estimated === true`、`stance` は 賛成/反対、`sourceUrl` は衆院 経過ページ（`gian/keika/`）。`bill` 行の `sourceUrl` は参院 議案ページまたは衆院 経過ページ。
 
 ## 衆議院の記名投票（`house: "shugiin"` の `RollCall`）

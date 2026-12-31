@@ -1,6 +1,6 @@
 import type { Bill, House, Member, MemberDetail, MemberSpeeches, MemberSummary, MemberTerm, Question, RollCall, RollCallSummary, Speech, SpeechEntry, TimelineEntry, VoteValue } from "@seiji-kiroku/shared";
 import { toSummary } from "./sources/sangiin-members.ts";
-import { groupAt } from "./group-history.ts";
+import { stanceOf } from "./shugiin-group-changes.ts";
 import { assemblyIdOf } from "./assemblies.ts";
 import { tenureVerified } from "./match-votes.ts";
 import type { MatchedBill } from "./match-bills.ts";
@@ -119,7 +119,7 @@ export function summarizeRollCall(rc: RollCall, decision?: string): RollCallSumm
  * 名簿と突合済みの記録から、議員ごとの timeline（`members/{id}.json`）・発言（`members/{id}/speeches.json`）・一覧を組み立てる。
  * - memberId が空の票・発言は unmatched.json 側で扱うので入れない。名簿に無い memberId は名寄せの不整合なので例外（黙って捨てない）。
  * - 発言は timeline ではなく speeches に入る（#242）。counts.speeches は役職付きも含めた行数。
- * - 衆院 議案（#73）: submitters / supporters は 提出者 / 賛成者 の bill 行（事実）。提出回次の会派が賛成会派／反対会派に
+ * - 衆院 議案（#73）: submitters / supporters は 提出者 / 賛成者 の bill 行（事実）。議決の日の会派（stanceOf）が賛成会派／反対会派に
  *   載っていれば stance 行（推定。記録するのは会派名であって本人の賛否ではない）。衆院の受理日が無い議案は行にしない。
  *   元職には作らない。議案に採決の日が無く、外れたあとの採決まで付いてしまうため（#1045。前回出力の行を carried で戻す）。
  * - 委員会出席（#109）は出席した発議者だけなので bill 行にせず、counts にも数えない。
@@ -204,11 +204,8 @@ export function buildDataset(
     if (!stance) continue;
     for (const m of members) {
       if (m.house !== "shugiin" || m.current === false) continue;
-      const group = groupAt(m, b.session)?.group;
-      if (!group) continue;
-      const side = stance.yes.includes(group) ? "賛成" : stance.no.includes(group) ? "反対" : undefined;
-      if (!side) continue;
-      slots.get(m.id)!.timeline.push({ kind: "stance", estimated: true, ...base, group, stance: side, stanceText: stance.stanceText });
+      const row = stanceOf(m, b.session, stance);
+      if (row) slots.get(m.id)!.timeline.push({ kind: "stance", estimated: true, ...base, ...row, stanceText: stance.stanceText });
     }
   }
   for (const q of questions) {

@@ -20,3 +20,20 @@ export function groupAt(member: Member, session: number): MemberTerm | undefined
   }
   return latestPast;
 }
+
+/**
+ * その日の会派の候補。1 つなら決まっている。2 つなら、変わる前と後のどちらか決められない日。
+ * 衆院の term は回次の最後の会派しか持たないので、会期の途中で移った人は `groupChanges` の日付で引く。
+ */
+export function groupsOn(member: Member, session: number, date?: string): string[] {
+  const term = groupAt(member, session);
+  if (!term) return [];
+  const changes = member.groupChanges ?? [];
+  if (changes.length === 0) return [term.group];
+  if (date === undefined) return [...new Set(changes.flatMap((c) => [c.to, c.from]))];
+  for (const c of changes) {
+    if (date >= c.firstSeen) return [c.to];
+    if (c.lastSeen === undefined || date > c.lastSeen) return [c.to, c.from];
+  }
+  return [changes[changes.length - 1].from];
+}
