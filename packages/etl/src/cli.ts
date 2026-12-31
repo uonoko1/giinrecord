@@ -1,12 +1,13 @@
 import { fileURLToPath } from "node:url";
 import type { Bill as SharedBill, House, Member, Question, RollCall, Speech } from "@seiji-kiroku/shared";
 import { listRollCalls, parseRollCall, RollCallParseError, standingVoteNote } from "./sources/sangiin-votes.ts";
-import { fetchShugiinRollCalls, voteSearchUrl } from "./sources/shugiin-votes.ts";
+import { voteSearchUrl } from "./sources/shugiin-votes.ts";
 import { votedBillIds } from "./link-shugiin-votes.ts";
 import { fetchMembers, memberListUrl, unmatchedGroups } from "./sources/sangiin-members.ts";
 import { fetchShugiinMembers, memberListUrl as shugiinMemberListUrl, unmatchedShugiinGroups } from "./sources/shugiin-members.ts";
 import { cacheClosedSessionsEnabled, fetchText, setLatestSession } from "./fetch.ts";
-import { fetchSpeeches, speechPageUrl, type SpeechScope } from "./sources/kokkai-speeches.ts";
+import { speechPageUrl, type SpeechScope } from "./sources/kokkai-speeches.ts";
+import { loadKokkai } from "./kokkai.ts";
 import { matchVotes, type GroupMismatch } from "./match-votes.ts";
 import { defaultSessions } from "./default-sessions.ts";
 import { shardUnmatched, type UnmatchedRow } from "./unmatched.ts";
@@ -20,9 +21,9 @@ import { matchShugiinBills } from "./match-shugiin-bills.ts";
 import { fetchShugiinQuestions, shugiinQuestionListUrl } from "./sources/shugiin-questions.ts";
 import { fetchSangiinQuestions, sangiinQuestionListUrl } from "./sources/sangiin-questions.ts";
 import { matchQuestions } from "./match-questions.ts";
-import { attendancePageUrl, fetchCommitteeAttendance } from "./sources/kokkai-attendance.ts";
+import { attendancePageUrl } from "./sources/kokkai-attendance.ts";
 import { matchAttendance, type MatchedAttendance } from "./match-attendance.ts";
-import { committeePageUrl, fetchCommitteeRosters } from "./sources/kokkai-committee.ts";
+import { committeePageUrl } from "./sources/kokkai-committee.ts";
 import { matchCommitteeRoles, type MatchedCommitteeRole } from "./match-committee.ts";
 import { CABINET, fetchCabinetPosts, meiboPageUrl } from "./sources/kantei-cabinet.ts";
 import { matchCabinetPosts, type MatchedCabinetRole } from "./match-cabinet.ts";
@@ -142,11 +143,21 @@ if (uncoveredTargets.length) {
   console.warn("  roll calls ARE still fetched for them (unmatched votes shard by rollCallId and do not reach /coverage)");
 }
 
+// 会議録 API は、ほかの記録より先にまとめて取る。止まっていれば、会議録の記録だけを前回の分にして、ほかの記録の更新は続ける（kokkai.ts）。
+const { records: kokkai, previous: previousKokkai } = await loadKokkai(DATA, targets, {
+  sangiin: nameMatchableTargets, shugiin: shugiinTargets, shugiinVotes: shugiinCovered.filter((s) => targets.includes(s)), scope: SPEECH_SCOPE,
+});
+if (previousKokkai) {
+  carried.rollCalls = carried.rollCalls.concat(previousKokkai.rollCalls);
+  carried.matchedVotes = new Map([...carried.matchedVotes, ...previousKokkai.matchedVotes]);
+  carried.entries = carried.entries.concat(previousKokkai.entries);
+}
+
 const rollCalls: RollCall[] = [];
-const unmatched: UnmatchedRow[] = [];
+const unmatched: UnmatchedRow[] = [...(previousKokkai?.unmatched ?? [])];
 const groupMismatch: GroupMismatch[] = [];
 const dietSessions = await currentDietSessions(DATA);
-const misfiledRollCalls = await carriedMisfiled(DATA, plan.carried);
+const misfiledRollCalls = [...(await carriedMisfiled(DATA, plan.carried)), ...(previousKokkai?.misfiled ?? [])];
 const addRollCall = (rc: RollCall) => {
   const misfiled = misfiledRollCall(rc, dietSessions);
   if (misfiled) {
@@ -200,8 +211,7 @@ for (const session of targets) {
 // 衆院の記名投票（会議録）。名簿が覆う回次だけ（#997）。読めない会議録（票の数が議長の報告と合わないものを含む）は載せず、公開のあとに session-check-cli が赤にする。
 const shugiinDecisions = new Map<string, { decision: string }>();
 const shugiinSubjects = new Map<string, string[]>();
-for (const session of shugiinCovered.filter((s) => targets.includes(s))) {
-  const found = await fetchShugiinRollCalls(session, (e) => console.warn(`skip: ${e.message}`));
+for (const [session, found] of kokkai.shugiinVotes) {
   for (const { rollCall, decision, subjects } of found) {
     shugiinDecisions.set(rollCall.id, { decision });
     shugiinSubjects.set(rollCall.id, subjects);
@@ -328,8 +338,8 @@ unmatched.push(...questions.unmatched);
 const speechMembers = speechRosters(members, shugiin.members);
 const speeches: Speech[] = [];
 // 名簿が覆う回次だけ（#1247。nameMatchableTargets）。覆わない回次は取っても全件 unmatched になる。
-for (const session of nameMatchableTargets) {
-  const matched = matchSpeeches(await fetchSpeeches(session, "sangiin", SPEECH_SCOPE), speechMembers);
+for (const [session, found] of kokkai.speeches.sangiin) {
+  const matched = matchSpeeches(found, speechMembers);
   console.log(`session ${session}: ${matched.speeches.length} sangiin speeches (${speechTally(matched.speeches)})`);
   speeches.push(...matched.speeches);
   unmatched.push(...matched.unmatched);
@@ -340,8 +350,8 @@ for (const session of nameMatchableTargets) {
 // 止める理由だった引き継ぎとの二重行（同じ speechId が2行。validateDataset の duplicate speechId 違反。#103 レビュー）は、
 // 取得をやめる代わりに dropCarriedSpeeches が「取得した speechId の引き継ぎ行を落とす」ことで防ぐ。
 const shugiinSpeeches: Speech[] = [];
-for (const session of shugiinTargets) {
-  const matched = matchSpeeches(await fetchSpeeches(session, "shugiin", SPEECH_SCOPE), speechMembers);
+for (const [session, found] of kokkai.speeches.shugiin) {
+  const matched = matchSpeeches(found, speechMembers);
   console.log(`session ${session}: ${matched.speeches.length} shugiin speeches (${speechTally(matched.speeches)}; ${shugiinCoverage})`);
   shugiinSpeeches.push(...matched.speeches);
   unmatched.push(...matched.unmatched);
@@ -351,8 +361,7 @@ speeches.push(...shugiinSpeeches);
 // timeline の attendance 行（「委員会に発議者として出席」）にする。出席した発議者は発議者全員ではないので Bill.submitters / bill 行には決して入れない。
 const attendance: MatchedAttendance[] = [];
 // 名簿が覆う回次だけ（#1247）。委員会出席の未突合は `meetingId` で回次を引けないので unmatched.json に入る。
-for (const session of nameMatchableTargets) {
-  const meetings = await fetchCommitteeAttendance(session);
+for (const [session, meetings] of kokkai.attendance) {
   const matched = matchAttendance(meetings, members);
   console.log(`session ${session}: ${meetings.length} committee meetings with 参法 proposers in attendance (${matched.entries.length} attendance entries matched, ${matched.unmatched.length} unmatched)`);
   attendance.push(...matched.entries);
@@ -369,15 +378,8 @@ for (const session of nameMatchableTargets) {
 //   - 衆院: 発言と同じ shugiinTargets（名簿が覆う回次だけ）。それより前は `tenureVerified` が候補を落として
 //     全件 unmatched になるだけなので取りに行かない。
 const committeeRoles: MatchedCommitteeRole[] = [];
-const rosterTargets: [number, House, Member[]][] = [
-  // 参院: 名簿が覆う targets の回次だけ（#1247）。「参院名簿は回次ごとに公開がある」のは**第216回以降**で、
-  // それより前の回次を取ると衆院の過去回次と同じ理由で全件 unmatched になる（実測 第204回 117/117）。
-  ...nameMatchableTargets.map((s): [number, House, Member[]] => [s, "sangiin", members]),
-  ...shugiinTargets.map((s): [number, House, Member[]] => [s, "shugiin", shugiin.members]),
-];
-for (const [session, house, roster] of rosterTargets) {
-  const committeeRosters = await fetchCommitteeRosters(session, house, (u) => console.warn(`unread committee roster: ${u.date} ${u.meeting} ${u.sourceUrl}`));
-  const matched = matchCommitteeRoles(committeeRosters, roster);
+for (const [session, house, committeeRosters] of kokkai.rosters) {
+  const matched = matchCommitteeRoles(committeeRosters, house === "sangiin" ? members : shugiin.members);
   const attendees = committeeRosters.reduce((n, r) => n + r.members.length, 0);
   console.log(`session ${session}: ${committeeRosters.length} ${house} committee rosters, ${attendees} attendee names (${matched.entries.length} committeeRole entries matched, ${matched.unmatched.length} unmatched${house === "shugiin" ? `; ${shugiinCoverage}` : ""})`);
   committeeRoles.push(...matched.entries);
@@ -501,12 +503,14 @@ const dataset = {
       ...rosters.map(({ session: s }) => ({ name: `参議院 議員一覧（第${s}回）`, url: memberListUrl(s), fetchedAt, house: "sangiin" as const, kind: "roster" as const })),
       { name: `衆議院 議員一覧（${shugiin.asOf ?? "取得日"}現在）`, url: shugiinMemberListUrl(1), fetchedAt, house: "shugiin" as const, kind: "roster" as const },
       { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
-      { name: "国会会議録検索システム 検索用API（衆議院 本会議の記名投票）", url: voteSearchUrl(Math.min(...shugiinCovered), memberSession), fetchedAt, house: "shugiin" as const, kind: "vote" as const },
-      { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
-      { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(Math.min(...shugiinTargets), 1, "shugiin", SPEECH_SCOPE, memberSession), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
-      { name: "国会会議録検索システム 検索用API（参議院 委員会の出席者欄）", url: attendancePageUrl(memberSession), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
-      { name: "国会会議録検索システム 検索用API（参議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "sangiin"), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
-      { name: "国会会議録検索システム 検索用API（衆議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "shugiin"), fetchedAt, house: "shugiin" as const, kind: "committee" as const },
+      ...(previousKokkai?.sources ?? [
+        { name: "国会会議録検索システム 検索用API（衆議院 本会議の記名投票）", url: voteSearchUrl(Math.min(...shugiinCovered), memberSession), fetchedAt, house: "shugiin" as const, kind: "vote" as const },
+        { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
+        { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(Math.min(...shugiinTargets), 1, "shugiin", SPEECH_SCOPE, memberSession), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
+        { name: "国会会議録検索システム 検索用API（参議院 委員会の出席者欄）", url: attendancePageUrl(memberSession), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
+        { name: "国会会議録検索システム 検索用API（参議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "sangiin"), fetchedAt, house: "sangiin" as const, kind: "committee" as const },
+        { name: "国会会議録検索システム 検索用API（衆議院 委員会の出席委員欄）", url: committeePageUrl(memberSession, "shugiin"), fetchedAt, house: "shugiin" as const, kind: "committee" as const },
+      ]),
       ...targets.map((s) => ({ name: `参議院 議案情報（第${s}回）`, url: billListUrl(s), fetchedAt, house: "sangiin" as const, kind: "bill" as const })),
       ...billSessions.map((s) => ({ name: `衆議院 議案情報（第${s}回）`, url: shugiinBillListUrl(s), fetchedAt, house: "shugiin" as const, kind: "bill" as const })),
       ...targets.map((s) => ({ name: `衆議院 質問答弁情報（第${s}回）`, url: shugiinQuestionListUrl(s), fetchedAt, house: "shugiin" as const, kind: "question" as const })),

@@ -540,6 +540,7 @@ interface DistrictsMeta {
 
 ## 鮮度
 - `meta.fetchedAt` を全ページのフッターに出す。ETL は日次。
+- 会議録 API が止まった日は、会議録の出典（`meta.sources[]` の `https://kokkai.ndl.go.jp/`）の `fetchedAt` だけが `meta.fetchedAt` より古い。会議録の記録は、その日時に取得した分である（`docs/ops/etl.md`「会議録 API が止まった日」）。画面は 2 つの日時を分けて出す（`apps/web/app/lib/fetched-at.ts`）。
 
 ## 一次資料の取得と再公開（#537、2026-09-13 決定）
 

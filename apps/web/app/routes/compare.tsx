@@ -21,7 +21,8 @@ import {
 import { isLocalMember } from "../lib/assemblies";
 import type { DatasetMeta, MemberDetail, StanceEntry } from "../lib/data-contract";
 import { dataset } from "../lib/dataset";
-import { formatDate, formatDateTime } from "../lib/format";
+import { fetchedAtText } from "../lib/fetched-at";
+import { formatDate } from "../lib/format";
 import { membersSources } from "../lib/member-sources";
 import { HOUSE_NAME, voteSourceName } from "../lib/rollcall";
 import { SITE_NAME } from "../lib/seo";
@@ -327,7 +328,7 @@ function Footer({ meta, members }: { meta: DatasetMeta | null; members: MemberDe
           ))}
         </p>
       )}
-      <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>
+      <p className="num">{fetchedAtText(meta)}</p>
       <p>評価はしません。記録をそのまま並べています。</p>
     </footer>
   );

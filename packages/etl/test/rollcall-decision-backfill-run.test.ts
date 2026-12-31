@@ -273,10 +273,11 @@ async function writeLoader(work: string, dataDir: string, bill: { title: string;
   const loader = [
     `const MAP = new Map(${JSON.stringify(map)});`,
     `const CLI = ${JSON.stringify(cliUrl)};`,
+    `const KOKKAI = new URL("kokkai.ts", CLI).href;`,
     `export async function resolve(spec, ctx, next) {`,
     `  const r = await next(spec, ctx);`,
-    //   **`cli.ts` からの import だけ**を差し替える（他から読まれた分は本物のまま）
-    `  if (ctx.parentURL !== CLI) return r;`,
+    //   **`cli.ts` と `kokkai.ts` からの import だけ**を差し替える（他から読まれた分は本物のまま）
+    `  if (ctx.parentURL !== CLI && ctx.parentURL !== KOKKAI) return r;`,
     `  const to = MAP.get(r.url);`,
     `  return to ? { ...r, url: to, shortCircuit: true } : r;`,
     `}`,

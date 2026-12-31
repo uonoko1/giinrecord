@@ -9,6 +9,7 @@ import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects, voteSubjec
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
+import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
 import { memberAssemblyId, membersQueryString } from "../lib/member-search";
 import { voteSourceName } from "../lib/rollcall";
@@ -1166,7 +1167,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 function SourceLine({ meta, detail, speechCount, localSources }: { meta: DatasetMeta | null; detail: MemberDetail; speechCount: number; localSources: PlainSource[] | null }) {
   const sources: PlainSource[] = localSources ?? memberSources(meta?.sources ?? [], detail, speechCount);
   // `meta` は国会の取得日時。県議会は議会ごとに別の日に取得している
-  const fetchedAt = localSources ? localSources[0]?.fetchedAt : meta?.fetchedAt;
+  const localFetchedAt = localSources?.[0]?.fetchedAt;
   return (
     <footer className="member-source">
       <p>
@@ -1178,7 +1179,7 @@ function SourceLine({ meta, detail, speechCount, localSources }: { meta: Dataset
           </span>
         ))}
       </p>
-      <p className="num">{fetchedAt ? `取得 ${formatDateTime(fetchedAt)}` : "データ未取得"}</p>
+      <p className="num">{localFetchedAt ? `取得 ${formatDateTime(localFetchedAt)}` : fetchedAtText(localSources ? null : meta)}</p>
       <p>評価・採点はしません。記録をそのまま並べています。</p>
     </footer>
   );
