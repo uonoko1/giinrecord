@@ -14,6 +14,7 @@
     "etl": "pnpm --filter @seiji-kiroku/etl run etl",
     "etl:districts": "pnpm --filter @seiji-kiroku/etl run etl:districts",
     "etl:cabinet-history": "pnpm --filter @seiji-kiroku/etl run etl:cabinet-history",
+    "etl:bill-links": "pnpm --filter @seiji-kiroku/etl run etl:bill-links",
     "etl:law-abbreviations": "pnpm --filter @seiji-kiroku/etl run etl:law-abbreviations",
     "etl:local": "pnpm --filter @seiji-kiroku/etl run etl:local"
   }

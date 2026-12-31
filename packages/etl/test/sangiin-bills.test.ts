@@ -49,6 +49,17 @@ describe("実HTML: 議案詳細ページ", () => {
     assert.deepEqual(bill.plenary, [{ decision: "同意", rollCallId: "221-0323-v001" }]);
   });
 
+  test("人事案件: 委員ごとに分けて採決した件は、どの採決にも結びつく", () => {
+    const url = "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/217/meisai/m217400217001.htm";
+    const bill = parseBill(fixture("meisai-m217400217001"), url);
+    assert.deepEqual(bill.plenary, [{ decision: "同意", rollCallId: "217-0219-v001" }, { decision: "同意", rollCallId: "217-0219-v002" }]);
+  });
+
+  test("投票結果ページの無い採決（起立）でも、議決は残す", () => {
+    const standing = fixture("meisai-m221080221001").replace(/<a href="[^"]*221-0331-v009\.htm"[^>]*>/, "<a>");
+    assert.deepEqual(parseBill(standing, `${GIAN}/meisai/m221080221001.htm`).plenary, [{ decision: "可決" }]);
+  });
+
   test("国有財産増減等計算書: 議決は原文「是認」", () => {
     const bill = parseBill(fixture("meisai-m221500219001"), `${GIAN}/meisai/m221500219001.htm`);
     assert.deepEqual(bill.plenary, [{ decision: "是認", rollCallId: "221-0708-v003" }]);
