@@ -66,7 +66,7 @@ async function readPrevious(dir: string, targets: readonly number[], outage: Kok
   const sources = meta?.sources.filter((s) => isKokkai(s.url)) ?? [];
   // 取れなかった記録を「無かった」と公開しない
   if (missing.length || sources.length === 0) {
-    throw new Error(`第${missing.join("・")}回は、引き継げる前回の会議録の記録が無いので公開しない。${outage.message}`, { cause: outage });
+    throw new Error(`第${(missing.length ? missing : targets).join("・")}回は、引き継げる前回の会議録の記録が無いので公開しない。${outage.message}`, { cause: outage });
   }
   const { rollCalls, matchedVotes, entries } = await readCarried(dir, targets);
   const votes = rollCalls.filter((rc) => isKokkai(rc.sourceUrl));
