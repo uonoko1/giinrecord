@@ -17,9 +17,14 @@ export interface MiyagiRun {
   summary: { sessionId: string; sessionLabel: string; members: number; rows: number; unknownCells: number; pdfUrl: string }[];
 }
 
-export async function runMiyagi(opts: { sessions: number; fetchedAt: string; log?: (line: string) => void }): Promise<MiyagiRun> {
+export interface Fetcher {
+  text(url: string): Promise<string>;
+  bytes(url: string): Promise<Buffer>;
+}
+
+export async function runMiyagi(opts: { sessions: number; fetchedAt: string; fetcher?: Fetcher; log?: (line: string) => void }): Promise<MiyagiRun> {
   const log = opts.log ?? (() => {});
-  const f = new PoliteFetcher(MIYAGI_HOST);
+  const f: Fetcher = opts.fetcher ?? new PoliteFetcher(MIYAGI_HOST);
   const roster = parseRoster({
     kaiha: await f.text(ROSTER_URLS.kaiha),
     kubetu: await f.text(ROSTER_URLS.kubetu),
@@ -39,6 +44,11 @@ export async function runMiyagi(opts: { sessions: number; fetchedAt: string; log
   const summary: MiyagiRun["summary"] = [];
   for (const s of targets) {
     const pdfUrl = s.kind === "pdf" ? s.url : parseSessionPage(await f.text(s.url), s.url).pdfUrl;
+    if (!pdfUrl) {
+      if (sessions.length > 0) throw new Error(`${s.url}: ${s.sessionLabel} has no 表決 PDF, but a newer session does`);
+      log(`  ${s.sessionLabel}: no 表決 PDF yet (skip)`);
+      continue;
+    }
     const pdf = await parseVotePdf(await f.bytes(pdfUrl));
     if (pdf.sessionId !== s.sessionId) throw new Error(`${s.sessionLabel}: PDF says 第${pdf.sessionId}回`);
     const converted = toLocalRollCalls(pdf, roster.members, { sessionLabel: s.sessionLabel, pdfUrl });

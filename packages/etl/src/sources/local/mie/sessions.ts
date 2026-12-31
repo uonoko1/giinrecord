@@ -44,12 +44,18 @@ function sessionIdOf([, era, eraYear, nth, kind]: RegExpMatchArray): string {
     + (kind === "臨時会" ? "-rinji" : "");
 }
 
-/** h2 の次から次の h2 までにある「議員別の賛否等の状況」直後の ul。節が無ければ undefined（平成19年以前） */
-function voteListOf(h2: HTMLElement, label: string): HTMLElement | undefined {
+/**
+ * h2 の次から次の h2 までにある「議員別の賛否等の状況」直後の ul。節が無ければ undefined（平成19年以前）。
+ * 見出しの後にリンクが 1 本も無ければ "empty"（年が替わって欄だけが先にできた）。
+ */
+function voteListOf(h2: HTMLElement, label: string): HTMLElement | "empty" | undefined {
   for (let el = h2.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
     if (el.tagName !== "H3" || cleanText(el.text) !== PDF_HEADING) continue;
-    const ul = el.nextElementSibling;
-    if (!ul || ul.tagName !== "UL") throw new Error(`${label}: no list after ${PDF_HEADING}`);
+    const rest: HTMLElement[] = [];
+    for (let next = el.nextElementSibling; next && next.tagName !== "H2"; next = next.nextElementSibling) rest.push(next);
+    if (!rest.some((e) => e.tagName === "A" || e.querySelector("a"))) return "empty";
+    const [ul] = rest;
+    if (ul.tagName !== "UL") throw new Error(`${label}: no list after ${PDF_HEADING}`);
     return ul;
   }
   return undefined;
@@ -89,7 +95,9 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     if (seen.has(sessionId)) throw new Error(`${baseUrl}: duplicate session ${sessionId} (${label})`);
     seen.add(sessionId);
     const list = voteListOf(h2, label);
-    if (!list) { tally?.drop(label, "no-vote-link"); continue; }
+    // 票の載った会期より古い欄が空なら、まだ公表していないのではなく読めなくなっている
+    if (list === "empty" && out.length > 0) throw new Error(`${label}: ${PDF_HEADING} has no links`);
+    if (!list || list === "empty") { tally?.drop(label, "no-vote-link"); continue; }
     out.push({ sessionId, sessionLabel: label, year, pdfs: pdfLinksOf(list, label, year, baseUrl) });
     tally?.take();
   }

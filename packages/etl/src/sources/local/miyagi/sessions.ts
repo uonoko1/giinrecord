@@ -1,4 +1,4 @@
-import { parse } from "node-html-parser";
+import { parse, type HTMLElement } from "node-html-parser";
 import { cleanText, MIYAGI_ORIGIN, resolveMiyagiUrl } from "./site.ts";
 import { SessionTally } from "../session-tally.ts";
 
@@ -26,6 +26,16 @@ export interface SessionLink {
  */
 const SESSION_LABEL = /^(令和|平成)(\d+|元)年\d+月(定例会|臨時会)[（(]第(\d+)回[）)]$/;
 
+/** 見出しの下のリンクの一覧。次の見出しまでリンクが 1 本も無ければ undefined（欄だけが先にできた） */
+function linkListOf(h2: HTMLElement, label: string): HTMLElement | undefined {
+  const list = h2.nextElementSibling;
+  if (list?.tagName === "UL") return list;
+  for (let el = list; el && el.tagName !== "H2"; el = el.nextElementSibling) {
+    if (el.tagName === "A" || el.querySelector("a")) throw new Error(`${label}: no link list after heading`);
+  }
+  return undefined;
+}
+
 function voteLinkKind(url: string): SessionLink["kind"] | undefined {
   if (/\.pdf$/i.test(url)) return "pdf";
   if (/\/(site|soshiki)\/kengikai\/[A-Za-z0-9_-]+\.html$/.test(url)) return "page";
@@ -43,9 +53,7 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     const label = cleanText(h2.text);
     const m = label.match(SESSION_LABEL);
     if (!m) { tally?.drop(label, "not-a-session"); continue; }
-    const list = h2.nextElementSibling;
-    if (!list || list.tagName !== "UL") throw new Error(`${label}: no link list after heading`);
-    const links = list.querySelectorAll("a").filter((a) => cleanText(a.text).startsWith("各議員の表決状況"));
+    const links = (linkListOf(h2, label)?.querySelectorAll("a") ?? []).filter((a) => cleanText(a.text).startsWith("各議員の表決状況"));
     if (links.length > 1) throw new Error(`${label}: expected at most one 各議員の表決状況 link, got ${links.length}`);
     const sessionId = m[4];
     if (seen.has(sessionId)) throw new Error(`duplicate session ${sessionId}`);
@@ -64,12 +72,13 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
   return out;
 }
 
-/** 会期ページ（各議員の表決状況）→ 見出しと表決 PDF の URL。PDF リンクが 1 本でなければ例外。 */
-export function parseSessionPage(html: string, baseUrl: string): { title: string; pdfUrl: string } {
+/** 会期ページ（各議員の表決状況）→ 見出しと表決 PDF の URL。まだ 1 本も載っていなければ pdfUrl は無い。2 本以上なら例外。 */
+export function parseSessionPage(html: string, baseUrl: string): { title: string; pdfUrl?: string } {
   const root = parse(html);
   const contents = root.querySelector("#tmp_contents") ?? root;
   const title = cleanText(contents.querySelector("h1")?.text ?? "");
   const pdfs = contents.querySelectorAll("a").map((a) => a.getAttribute("href") ?? "").filter((h) => /\.pdf$/i.test(h));
+  if (pdfs.length === 0 && title.startsWith("各議員の表決状況")) return { title };
   if (pdfs.length !== 1) throw new Error(`${baseUrl}: expected exactly one PDF link, got ${pdfs.length}`);
   return { title, pdfUrl: resolveMiyagiUrl(pdfs[0], baseUrl) };
 }

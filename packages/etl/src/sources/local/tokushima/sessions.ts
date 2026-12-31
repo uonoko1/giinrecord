@@ -66,6 +66,9 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
       continue;
     }
     const links = fig.querySelectorAll("a").filter((a) => cleanText(a.text).startsWith("各議員の表決態度"));
+    // まだ採決していない会期。文言が変わっただけのリンクや、票の載った会期より古い会期は、読めなくなったとみなす
+    const unpublished = sessions.length === 0 && !fig.querySelectorAll("a").some((a) => /表決|採決|賛否|結果/.test(a.text));
+    if (links.length === 0 && unpublished) { tally?.drop(heading, "no-vote-link"); continue; }
     if (links.length !== 1) throw new Error(`${baseUrl} ${heading}: expected exactly one 各議員の表決態度 link, got ${links.length}`);
     const month = Number(m[1]);
     if (month < 1 || month > 12) throw new Error(`${baseUrl} ${heading}: bad month`);
@@ -106,7 +109,7 @@ const H1 = /^(令和|平成)(\d+|元)年(\d+)月(定例会|臨時会)\s*各議�
 /** 括弧は全角と半角、採決日は `閉会日` などの付くものがある（#1273） */
 const PDF_TEXT = /^各議員の表決態度[（(](\d+)月(\d+)日(?:開会日|閉会日)?採決[）)]$/;
 
-/** 会期ページ → 会期の原文と表決 PDF の一覧。表決態度の PDF が 1 本も無ければ例外。 */
+/** 会期ページ → 会期の原文と表決 PDF の一覧。まだ PDF が 1 本も無いページは空。PDF が在るのに表決態度のものが無ければ例外。 */
 export function parseSessionPage(html: string, baseUrl: string): SessionPage {
   const root = parse(html);
   const h1 = cleanText(root.querySelector("h1")?.text ?? "");
@@ -116,6 +119,7 @@ export function parseSessionPage(html: string, baseUrl: string): SessionPage {
   const month = Number(m[3]);
   const sessionLabel = `${m[1]}${m[2]}年${m[3]}月${m[4]}`;
   const pdfs: SessionPdf[] = [];
+  let otherPdfs = 0;
   for (const a of root.querySelectorAll("a")) {
     const href = a.getAttribute("href") ?? "";
     if (!/\.pdf$/i.test(href.trim())) continue;
@@ -123,10 +127,11 @@ export function parseSessionPage(html: string, baseUrl: string): SessionPage {
     const pm = text.match(PDF_TEXT);
     if (!pm) {
       if (text.startsWith("各議員の表決態度")) throw new Error(`${baseUrl}: 採決日の読めない表決態度の PDF "${text}"`);
+      otherPdfs++;
       continue;
     }
     pdfs.push({ text, month: Number(pm[1]), day: Number(pm[2]), url: resolveTokushimaUrl(href, baseUrl) });
   }
-  if (pdfs.length === 0) throw new Error(`${baseUrl}: no 各議員の表決態度 PDF`);
+  if (pdfs.length === 0 && otherPdfs > 0) throw new Error(`${baseUrl}: no 各議員の表決態度 PDF`);
   return { sessionLabel, year, month, pdfs };
 }

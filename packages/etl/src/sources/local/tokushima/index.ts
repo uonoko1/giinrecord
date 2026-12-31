@@ -7,6 +7,11 @@ import { parseSessionIndex, parseSessionPage, sessionIndexUrl, type SessionLink 
 import { parseVotePdf } from "./votes-pdf.ts";
 import { toLocalRollCalls } from "./rollcalls.ts";
 
+export interface Fetcher {
+  text(url: string): Promise<string>;
+  bytes(url: string): Promise<Buffer>;
+}
+
 export interface TokushimaRun {
   roster: Roster;
   rollCalls: LocalRollCall[];
@@ -24,9 +29,9 @@ export const jstDate = (isoDateTime: string): string => new Date(new Date(isoDat
  * PoliteFetcher は PDF をキャッシュし、HTML は毎回取る。
  * 名簿に掲載日が無いので as-of は取得日（JST）。
  */
-export async function runTokushima(opts: { sessions: number; fetchedAt: string; log?: (line: string) => void }): Promise<TokushimaRun> {
+export async function runTokushima(opts: { sessions: number; fetchedAt: string; fetcher?: Fetcher; log?: (line: string) => void }): Promise<TokushimaRun> {
   const log = opts.log ?? (() => {});
-  const f = new PoliteFetcher(TOKUSHIMA_HOST);
+  const f: Fetcher = opts.fetcher ?? new PoliteFetcher(TOKUSHIMA_HOST);
   const roster = parseRoster({ kaihabetu: await f.text(ROSTER_URLS.kaihabetu), senkyoku: await f.text(ROSTER_URLS.senkyoku) }, { asOf: jstDate(opts.fetchedAt) });
   log(`roster: ${roster.members.length} members (定数 ${roster.seats}, as of ${roster.asOf} = fetch date; the page has no 掲載日)`);
 
@@ -41,6 +46,11 @@ export async function runTokushima(opts: { sessions: number; fetchedAt: string; 
     const page = parseSessionPage(await f.text(s.url), s.url);
     const expectedId = `${page.year}-${String(page.month).padStart(2, "0")}`;
     if (expectedId !== s.sessionId) throw new Error(`${s.url}: page says ${page.sessionLabel} (${expectedId}) but index says ${s.sessionId}`);
+    if (page.pdfs.length === 0) {
+      if (sessions.length > 0) throw new Error(`${s.url}: ${page.sessionLabel} has no 各議員の表決態度 PDF, but a newer session does`);
+      log(`  ${page.sessionLabel}: no 各議員の表決態度 PDF yet (skip)`);
+      continue;
+    }
     let rows = 0;
     let unknownCells = 0;
     let members = 0;
@@ -77,7 +87,7 @@ export async function runTokushima(opts: { sessions: number; fetchedAt: string; 
 }
 
 /** 今年の定例会の概要から新しい順に n 会期。足りなければ左ナビの前年ページへ辿る。 */
-async function latestSessions(f: PoliteFetcher, n: number, log: (line: string) => void): Promise<{ targets: SessionLink[]; indexUrls: string[] }> {
+async function latestSessions(f: Fetcher, n: number, log: (line: string) => void): Promise<{ targets: SessionLink[]; indexUrls: string[] }> {
   const indexUrls: string[] = [];
   const targets: SessionLink[] = [];
   const tally = new SessionTally();

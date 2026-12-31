@@ -79,14 +79,15 @@ export function parseYearPage(html: string, url: string, tally: SessionTally): S
   return sessions.sort((a, b) => (a.sessionId < b.sessionId ? 1 : -1));
 }
 
-/** 会期ページ → 賛否 PDF。見出しが無い（まだ公表していない）会期は空 */
+/** 会期ページ → 賛否 PDF。見出しが無いか、見出しの下に何も無い（まだ公表していない）会期は空 */
 export function parseSessionPage(html: string, url: string): VoteLink[] {
   const headings = articleOf(html, url).querySelectorAll("h4, p").filter((el) => cleanText(el.text) === VOTE_HEADING);
   if (headings.length === 0) return [];
   if (headings.length > 1) throw new Error(`${url}: 見出し「${VOTE_HEADING}」が ${headings.length} 個ある`);
   let list = headings[0].nextElementSibling;
   while (list?.tagName === "P" && cleanText(list.text) === "") list = list.nextElementSibling;
-  if (list?.tagName !== "UL") throw new Error(`${url}: 見出し「${VOTE_HEADING}」の後に一覧が無い`);
+  if (!list || /^H[1-3]$/.test(list.tagName)) return [];
+  if (list.tagName !== "UL") throw new Error(`${url}: 見出し「${VOTE_HEADING}」の後に一覧が無い`);
   return list.querySelectorAll("a").map((a) => ({
     url: resolveOkinawaUrl(a.getAttribute("href") ?? "", url),
     kind: KINDS.exec(cleanText(a.text))?.[1] ?? KIND_UNSTATED,

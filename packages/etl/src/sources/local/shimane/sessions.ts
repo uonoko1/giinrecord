@@ -43,11 +43,13 @@ export function linkText(a: HTMLElement): string {
 
 /**
  * gikai_kako の年内の並びは年によって昇順・降順が混ざっているので、新しい順に揃えて返す。
+ * 「最近」は、会期が「過去」へ移ってから次の会期が載るまで空になりうるので、会期らしいリンクが 1 本も無いページは空で返す。
  * `tally` を渡すと母数が入る（#895）。
  */
 export function parseSessionIndex(html: string, baseUrl: string, tally?: SessionTally): SessionLink[] {
   const sessions: SessionLink[] = [];
-  for (const a of pageContent(html, baseUrl).querySelectorAll("a")) {
+  const content = pageContent(html, baseUrl);
+  for (const a of content.querySelectorAll("a")) {
     const text = linkText(a);
     const m = text.match(LINK_TEXT);
     if (!m) { tally?.drop(text, "not-a-session"); continue; }
@@ -67,7 +69,9 @@ export function parseSessionIndex(html: string, baseUrl: string, tally?: Session
     });
     tally?.take();
   }
-  if (sessions.length === 0) throw new Error(`${baseUrl}: no sessions found`);
+  const listed = content.querySelectorAll("h1, h2").some((h) => h.text.includes("定例会の概要"));
+  const unread = content.querySelectorAll("a").some((a) => /定例会|臨時会/.test(a.text));
+  if (sessions.length === 0 && (!listed || unread)) throw new Error(`${baseUrl}: no sessions found`);
   sessions.sort((a, b) => b.year * 100 + b.month - (a.year * 100 + a.month));
   return sessions;
 }
