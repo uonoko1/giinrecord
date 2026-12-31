@@ -19,10 +19,10 @@
  */
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { LocalVote, ZipDistricts } from "@seiji-kiroku/shared";
+import type { House, LocalVote, ZipDistricts } from "@seiji-kiroku/shared";
 import { ARCHIVE_NAME, checkArchive, collectDataFiles } from "../app/lib/archive";
 import type { MemberSummary } from "../app/lib/data-contract";
-import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readMemberDetail, readRollCallIndex } from "../app/lib/data-files";
+import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readMemberDetail, readNominations, readRollCallIndex } from "../app/lib/data-files";
 import { DISTRICTS_DATA_PATH, zipPrefix } from "../app/lib/districts";
 import { checkPageFacts, districtInForce, districtOnRoster, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
 import { checkBrandAssets, checkBuild, checkDistrictData, checkMemberData, checkNoExternalResources, checkNotFoundPage, checkOpsData, checkSitemap, checkSpaFallback, FONTS_CSS, formatReport, NOT_FOUND_FILE, OPS_DATA_FILES, SPA_FALLBACK_FILE, type BuildFiles, type ExpectedData } from "../app/lib/smoke";
@@ -90,7 +90,8 @@ async function readExpected(dataDir: string): Promise<ExpectedData> {
       if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
     }
   }
-  return { memberIds, speechMemberIds, rollCalls, assemblyIds, localRollCalls, districts, opsFiles };
+  const nominationIds = (await readNominations(dataDir)).map((n) => n.id);
+  return { memberIds, speechMemberIds, rollCalls, nominationIds, assemblyIds, localRollCalls, districts, opsFiles };
 }
 
 async function readVotes<V>(file: string): Promise<{ memberId?: string; value: V }[]> {
@@ -104,18 +105,24 @@ async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageF
   const index = JSON.parse(await readFile(path.join(dataDir, "members", "index.json"), "utf8")) as MemberSummary[];
   const terms = new Map(await Promise.all(index.filter((m) => !m.assemblyId?.startsWith("pref-")).map(async (m) => [m.id, (await readMemberDetail(dataDir, m.id))?.terms ?? []] as const)));
   const rollCalls = new Map<string, RollCallRow>();
-  for (const { house, session, id, date, result } of await readRollCallIndex(dataDir)) {
-    const districtOf = (memberId = "") => (house === "shugiin" ? districtOnRoster(terms.get(memberId) ?? [], session) : districtInForce(terms.get(memberId) ?? [], date));
+  const districtOf = ({ house, session, date }: { house?: House; session: number; date: string }, memberId = "") =>
+    house === "shugiin" ? districtOnRoster(terms.get(memberId) ?? [], session) : districtInForce(terms.get(memberId) ?? [], date);
+  for (const summary of await readRollCallIndex(dataDir)) {
+    const { session, id, result } = summary;
     const votes = await readVotes<string>(path.join(dataDir, "rollcalls", String(session), `${id}.json`));
-    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value, district: districtOf(v.memberId) })), result: /^(.+)（賛成/.exec(result)?.[1] });
+    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value, district: districtOf(summary, v.memberId) })), result: /^(.+)（賛成/.exec(result)?.[1] });
   }
+  const nominations = new Map((await readNominations(dataDir)).map((n) => [
+    `nominations/${n.id}/index.html`,
+    n.votes.map((v) => ({ memberId: v.memberId, label: v.ballot, district: [v.group, districtOf(n, v.memberId)].filter(Boolean).join(" ・ ") })),
+  ]));
   for (const a of assemblies) {
     for (const { id, sessionId, result } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {
       const votes = await readVotes<LocalVote>(path.join(dataDir, "assemblies", a.id, "rollcalls", sessionId, `${id}.json`));
       rollCalls.set(`assemblies/${a.id}/rollcalls/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${v.value.legend}）` })), result: result || undefined });
     }
   }
-  return { members: index.map((m) => ({ ...m, assemblyName: names.get(m.assemblyId ?? `diet-${m.house}`) ?? "" })), rollCalls };
+  return { members: index.map((m) => ({ ...m, assemblyName: names.get(m.assemblyId ?? `diet-${m.house}`) ?? "" })), rollCalls, nominations };
 }
 
 const buildDir = process.env.BUILD_DIR ?? path.resolve(process.cwd(), "build/client");
@@ -186,7 +193,7 @@ if (baseUrl) {
 }
 
 const report = { ...pages, failures: [...pages.failures, ...sitemap.failures, ...memberData.failures, ...pageFacts.failures, ...districtData.failures, ...brandAssets.failures, ...opsData.failures, ...external.failures, ...spaFallback.failures, ...notFoundPage.failures, ...archiveFailures, ...servedFailures] };
-console.log(`smoke: build=${buildDir} data=${dataDir} members=${data.memberIds?.length ?? "none"} rollcalls=${data.rollCalls?.length ?? "none"} local-rollcalls=${data.localRollCalls?.length ?? "none"} assemblies=${data.assemblyIds?.length ?? "none"}`);
+console.log(`smoke: build=${buildDir} data=${dataDir} members=${data.memberIds?.length ?? "none"} rollcalls=${data.rollCalls?.length ?? "none"} nominations=${data.nominationIds?.length ?? "none"} local-rollcalls=${data.localRollCalls?.length ?? "none"} assemblies=${data.assemblyIds?.length ?? "none"}`);
 console.log(`smoke: sitemap.xml ${sitemap.checkedUrls} urls checked`);
 console.log(`smoke: data/members ${memberData.checkedFiles} member files checked`);
 console.log(`smoke: page facts: ${pageFacts.checkedMembers} member pages and ${pageFacts.checkedVotes} votes (${pageFacts.checkedDistricts} with a district) compared with data/ (${factsSeconds}s)`);

@@ -31,6 +31,7 @@ export default [
   route("assemblies/:id", "routes/assembly.tsx"),
   ...whenData(dataExists("members", "index.json"), route("members/:id", "routes/member.tsx")),
   ...whenData(dataExists("rollcalls", "index.json"), route("rollcalls/:session?", "routes/rollcalls.tsx"), route("rollcalls/:session/:id", "routes/rollcall.tsx")),
+  ...whenData(dataExists("nominations.json"), route("nominations/:id", "routes/nomination.tsx")),
   // 地方の採決は国会の /rollcalls に混ぜない。あちらは回次の「数」で切り、地方の会期 id は数ではない（docs/DATA_CONTRACT.md「地方議会の採決の URL」）
   ...whenData(
     dataExists("assemblies", "index.json") && hasAnyLocalRollCalls(),

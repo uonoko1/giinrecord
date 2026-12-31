@@ -9,10 +9,12 @@ import { fetchCommitteeAttendance } from "../src/sources/kokkai-attendance.ts";
 import { fetchCommitteeRosters } from "../src/sources/kokkai-committee.ts";
 import { KokkaiOutageError, OUTAGE_WAITS_MS, resetOutageWaitsForTest } from "../src/sources/kokkai-fetch.ts";
 import { fetchSpeeches } from "../src/sources/kokkai-speeches.ts";
+import { fetchShugiinNominations } from "../src/sources/shugiin-nominations.ts";
 import { fetchShugiinRollCalls } from "../src/sources/shugiin-votes.ts";
 
 /** 会議録 API が止まったときの、呼び出し箇所ごとの動き。実ネットワークに出ず、実時間も待たない。 */
 const MEETING = readFileSync(new URL("./fixtures/kokkai-meeting-shugiin-20260313.json", import.meta.url), "utf8");
+const NOMINATION = readFileSync(new URL("./fixtures/kokkai-meeting-shugiin-20260218.json", import.meta.url), "utf8");
 const HEADERS: Record<string, string> = {
   参議院: `　　　出席者は左のとおり。
 　　　　委員長　　　　　　　　　甲　　一郎君
@@ -27,8 +29,9 @@ const HEADERS: Record<string, string> = {
 /** 2 ページ（記名投票は、検索と会議録 1 件）で答える会議録 API。 */
 function answer(url: URL): string {
   const q = url.searchParams;
-  if (url.pathname === "/api/meeting") return MEETING;
+  if (url.pathname === "/api/meeting") return q.get("issueID") === "N" ? NOMINATION : MEETING;
   if (q.get("any") === "記名投票をもって") return JSON.stringify({ numberOfRecords: 1, speechRecord: [{ issueID: "X" }] });
+  if (q.get("any") === "内閣総理大臣の指名を行います") return JSON.stringify({ numberOfRecords: 1, speechRecord: [{ issueID: "N" }] });
   const first = q.get("startRecord") === "1";
   const header = q.get("speaker") === "会議録情報";
   const n = first ? 1 : 2;
@@ -47,6 +50,7 @@ const SITES: Record<string, () => Promise<unknown[]>> = {
   委員会の発議者: () => fetchCommitteeAttendance(221),
   "委員会の役職（参院）": () => fetchCommitteeRosters(221, "sangiin", () => undefined),
   "委員会の役職（衆院）": () => fetchCommitteeRosters(221, "shugiin", () => undefined),
+  衆院の首相の指名: () => fetchShugiinNominations(221, () => undefined),
   衆院の記名投票: () => fetchShugiinRollCalls(221, () => undefined),
 };
 

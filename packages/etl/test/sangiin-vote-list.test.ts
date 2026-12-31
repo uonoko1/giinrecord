@@ -1,7 +1,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseRollCallList } from "../src/sources/sangiin-votes.ts";
+import { parseNominationList, parseRollCallList } from "../src/sources/sangiin-votes.ts";
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/${name}.htm`, import.meta.url), "utf-8");
 const BASE = "https://www.sangiin.go.jp/japanese/touhyoulist";
@@ -57,6 +57,7 @@ describe("parseRollCallList: 旧レイアウト（第200〜216回。日付が th
 
 test("内閣総理大臣の指名（PDF）は返さず、ほかの PDF の行は返す（読めなかったと分かるように）", () => {
   const html = fixture("vote_ind-221");
+  assert.deepEqual(parseNominationList(html, 221).map((n) => n.href), ["v001", "v002"].map((v) => `${BASE}/221/221-0218-${v}.pdf`));
   assert.equal(html.match(/\.pdf">内閣総理大臣の指名/g)?.length, 2);
   const list = parseRollCallList(html.replace(">内閣総理大臣の指名　決選投票", ">決議案"), 221);
   assert.equal(list.length, 121);

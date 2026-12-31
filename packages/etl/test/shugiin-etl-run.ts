@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import type { Bill, DietSession, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
+import type { Bill, DietSession, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, Nomination, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
 import { stableJson } from "../src/json.ts";
 import type { CabinetPost } from "../src/sources/kantei-cabinet.ts";
 import type { CommitteeMeeting } from "../src/sources/kokkai-attendance.ts";
@@ -21,8 +21,10 @@ const repo = fileURLToPath(new URL("../../../", import.meta.url));
 /** 1 回の実行と、そのとき公開されているもの。`dietSessions` の null は会期一覧が読めない日、省略は回次ごとに 1 件の仮の一覧。 */
 export interface EtlRun {
   sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[]; posts?: CabinetPost[];
-  rollCalls?: RollCall[]; shugiinVotes?: ShugiinRollCall[]; dietSessions?: DietSession[] | null;
+  rollCalls?: RollCall[]; nominations?: Nomination[]; shugiinVotes?: ShugiinRollCall[]; dietSessions?: DietSession[] | null;
   attendance?: CommitteeMeeting[]; rosters?: CommitteeRoster[];
+  /** 読めない首相の指名の会議録があるときの、その理由。 */
+  unreadNomination?: string;
   /** 会議録 API が、この回数の取得に答えたあと止まる。 */
   kokkaiStopsAfter?: number;
 }
@@ -50,6 +52,9 @@ const STUBS: Record<string, string> = {
     export const listRollCalls = async (s) => all.filter((r) => r.session === s).map((r) => ({ href: r.sourceUrl, title: r.title, dateJa: "" }));
     export const parseRollCall = (_html, url) => all.find((r) => r.sourceUrl === url); export const standingVoteNote = () => undefined;`,
   "sources/shugiin-votes.ts": `${KOKKAI} export const fetchShugiinRollCalls = async (s) => kokkai(run.shugiinVotes).filter((v) => v.rollCall.session === s);`,
+  "sources/shugiin-nominations.ts": `${KOKKAI} export const fetchShugiinNominations = async (s, onUnread) => (run.unreadNomination && onUnread(new Error(run.unreadNomination)), kokkai(run.nominations)).filter((n) => n.session === s && n.house === "shugiin");`,
+  "sources/sangiin-nominations.ts": `${RUN} export const listNominations = async () => [];
+    export const fetchSangiinNominations = async (s) => (run.nominations ?? []).filter((n) => n.session === s && n.house === "sangiin");`,
   "fetch.ts": `export const fetchText = async () => "";`,
   "sources/diet-sessions.ts": `${RUN} export const fetchDietSessions = async () => {
     if (run.dietSessions === null) throw new Error("会期一覧が読めない");

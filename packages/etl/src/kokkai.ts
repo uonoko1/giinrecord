@@ -1,12 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { DatasetMeta, DatasetSource, House, MisfiledRollCall, Speech } from "@seiji-kiroku/shared";
+import type { DatasetMeta, DatasetSource, House, MisfiledRollCall, Nomination, Speech } from "@seiji-kiroku/shared";
+import { readNominations } from "./nominations.ts";
 import { carriedMisfiled } from "./session-dates.ts";
 import { readCarried, type Carried } from "./sessions.ts";
 import { fetchCommitteeAttendance, type CommitteeMeeting } from "./sources/kokkai-attendance.ts";
 import { fetchCommitteeRosters, type CommitteeRoster } from "./sources/kokkai-committee.ts";
 import { KokkaiOutageError } from "./sources/kokkai-fetch.ts";
 import { fetchSpeeches, type SpeechScope } from "./sources/kokkai-speeches.ts";
+import { fetchShugiinNominations } from "./sources/shugiin-nominations.ts";
 import { fetchShugiinRollCalls, type ShugiinRollCall } from "./sources/shugiin-votes.ts";
 import { readUnmatched, type UnmatchedRow } from "./unmatched.ts";
 
@@ -16,6 +18,7 @@ export interface KokkaiPlan { sangiin: readonly number[]; shugiin: readonly numb
 /** 会議録 API から取った記録。 */
 export interface KokkaiRecords {
   shugiinVotes: [session: number, ShugiinRollCall[]][];
+  nominations: Nomination[];
   speeches: Record<House, [session: number, Speech[]][]>;
   attendance: [session: number, CommitteeMeeting[]][];
   rosters: [session: number, house: House, CommitteeRoster[]][];
@@ -23,16 +26,21 @@ export interface KokkaiRecords {
 
 /** 公開中の記録のうち、会議録から作った分。出典の取得日時も前回のまま。 */
 export interface PreviousKokkai extends Pick<Carried, "rollCalls" | "matchedVotes" | "entries"> {
+  nominations: Nomination[];
   unmatched: UnmatchedRow[];
   misfiled: MisfiledRollCall[];
   sources: DatasetSource[];
 }
 
-const noRecords = (): KokkaiRecords => ({ shugiinVotes: [], speeches: { sangiin: [], shugiin: [] }, attendance: [], rosters: [] });
+const noRecords = (): KokkaiRecords => ({ shugiinVotes: [], nominations: [], speeches: { sangiin: [], shugiin: [] }, attendance: [], rosters: [] });
 
 async function fetchRecords({ sangiin, shugiin, shugiinVotes, scope }: KokkaiPlan): Promise<KokkaiRecords> {
   const out = noRecords();
-  for (const s of shugiinVotes) out.shugiinVotes.push([s, await fetchShugiinRollCalls(s, (e) => console.warn(`skip: ${e.message}`))]);
+  const skip = (e: Error) => console.warn(`skip: ${e.message}`);
+  for (const s of shugiinVotes) {
+    out.shugiinVotes.push([s, await fetchShugiinRollCalls(s, skip)]);
+    out.nominations.push(...(await fetchShugiinNominations(s, skip)));
+  }
   for (const [house, sessions] of [["sangiin", sangiin], ["shugiin", shugiin]] as const) {
     for (const s of sessions) out.speeches[house].push([s, await fetchSpeeches(s, house, scope)]);
   }
@@ -55,7 +63,7 @@ export async function loadKokkai(dir: string, targets: readonly number[], plan: 
   } catch (err) {
     if (!(err instanceof KokkaiOutageError)) throw err;
     const previous = await readPrevious(dir, targets, err);
-    console.warn(`::warning::会議録からの記録（発言・委員会・衆議院の記名投票）は、${previous.sources[0].fetchedAt} に取得した前回の分を引き継ぐ。${err.message}`);
+    console.warn(`::warning::会議録からの記録（発言・委員会・衆議院の記名投票と首相の指名）は、${previous.sources[0].fetchedAt} に取得した前回の分を引き継ぐ。${err.message}`);
     return { records: noRecords(), previous };
   }
 }
@@ -74,6 +82,7 @@ async function readPrevious(dir: string, targets: readonly number[], outage: Kok
     rollCalls: votes,
     matchedVotes: new Map(votes.map((rc) => [rc.id, matchedVotes.get(rc.id) ?? 0])),
     entries: entries.filter((e) => isKokkai(e.entry.sourceUrl)),
+    nominations: (await readNominations(dir)).filter((n) => targets.includes(n.session) && isKokkai(n.sourceUrl)),
     unmatched: (await readUnmatched(dir)).filter((u) => "speechId" in u || "meetingId" in u),
     misfiled: (await carriedMisfiled(dir, targets)).filter((r) => isKokkai(r.sourceUrl)),
     sources,

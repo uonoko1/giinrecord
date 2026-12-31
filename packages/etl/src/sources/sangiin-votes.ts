@@ -7,18 +7,31 @@ const BASE = "https://www.sangiin.go.jp/japanese/touhyoulist";
 export interface RollCallListItem { href: string; title: string; dateJa: string }
 
 /** URL verified 2026-08-22. */
+export const voteListUrl = (session: number): string => `${BASE}/${session}/vote_ind.htm`;
+
 export async function listRollCalls(session: number): Promise<RollCallListItem[]> {
-  return parseRollCallList(await fetchText(`${BASE}/${session}/vote_ind.htm`, "utf-8", { noCache: true, session }), session);
+  return parseRollCallList(await fetchText(voteListUrl(session), "utf-8", { noCache: true, session }), session);
 }
+
+const isNomination = ({ title }: RollCallListItem): boolean => title.startsWith("内閣総理大臣の指名");
 
 /**
  * 採決が1件も無い回次（第218回・第220回のような特別国会・短い臨時国会）は見出しだけのページで、0件を正常に返す。
  * 旧レイアウト（第200〜216回、#103）は日付が `th.touhyo_date` ではなく `td[scope=row]`（rowspan で後続行に日付セルが無い）。
  * コメントアウトされたリンク（第205回に他回次のものが残っている）は node-html-parser が既定で落とすので拾わない。
  * 起立採決のページ（個人票が無い）も一覧には載る。呼び出し側が standingVoteNote で見分ける。
- * 内閣総理大臣の指名は、賛否ではなく指名した人の氏名が PDF に載るので読まない。ほかの行は形を問わず返す。読めなければ unreadRollCalls が知らせる。
+ * 内閣総理大臣の指名は、賛否ではなく指名した人の氏名が PDF に載るので分ける（`parseNominationList`）。ほかの行は形を問わず返す。読めなければ unreadRollCalls が知らせる。
  */
 export function parseRollCallList(html: string, session: number): RollCallListItem[] {
+  return parseVoteList(html, session).filter((item) => !isNomination(item));
+}
+
+/** 同じ一覧に載る、内閣総理大臣の指名の PDF。 */
+export function parseNominationList(html: string, session: number): RollCallListItem[] {
+  return parseVoteList(html, session).filter(isNomination);
+}
+
+function parseVoteList(html: string, session: number): RollCallListItem[] {
   const out: RollCallListItem[] = [];
   let dateJa = "";
   for (const tr of parse(html).querySelectorAll("tr")) {
@@ -26,7 +39,7 @@ export function parseRollCallList(html: string, session: number): RollCallListIt
     if (th) dateJa = squash(th.text);
     const a = tr.querySelector("a[href]");
     const title = a?.text.trim() ?? "";
-    if (!a || !dateJa || title.startsWith("内閣総理大臣の指名")) continue;
+    if (!a || !dateJa) continue;
     out.push({ href: `${BASE}/${session}/${a.getAttribute("href")}`, title, dateJa });
   }
   return out;

@@ -167,13 +167,6 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
     renderPage();
     expect(screen.getByText(/起立採決には議員ごとの票がありません。衆議院はほとんどが起立採決で、.*本人と確かめられる回次のものだけを載せます（いま 0 件）/)).toBeInTheDocument();
   });
-
-  it("議員ごとの記録が公表されているのに載せていない、内閣総理大臣の指名のありかを書く", () => {
-    renderPage();
-    const link = screen.getByRole("link", { name: "参議院の本会議投票結果" });
-    expect(link).toHaveAttribute("href", "https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html");
-    expect(link.parentElement).toHaveTextContent("内閣総理大臣の指名は、賛成か反対かの採決ではないので載せていません。");
-  });
 });
 
 describe("RollCallsPage 略称", () => {

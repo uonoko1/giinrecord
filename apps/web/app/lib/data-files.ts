@@ -5,7 +5,7 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { Assembly, Bill, LawAbbreviations, LocalRollCall, LocalRollCallSummary } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, LawAbbreviations, LocalRollCall, LocalRollCallSummary, Nomination } from "@seiji-kiroku/shared";
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
@@ -97,6 +97,11 @@ export async function rollCallPaths(dataDir: string): Promise<string[]> {
   ];
 }
 
+/** 内閣総理大臣の指名の投票。ファイルが無ければ空。 */
+export async function readNominations(dataDir: string): Promise<Nomination[]> {
+  return (await readJson<Nomination[]>(path.join(dataDir, "nominations.json"))) ?? [];
+}
+
 export async function readRollCallIndex(dataDir: string): Promise<RollCallSummary[]> {
   return (await readJson<RollCallSummary[]>(path.join(dataDir, "rollcalls", "index.json"))) ?? [];
 }
@@ -115,7 +120,9 @@ export async function readRollCall(dataDir: string, session: string, id: string)
 }
 
 export type VoteWithDistrict = RollCall["votes"][number] & { district?: string };
-export type RollCallWithDistricts = Omit<RollCall, "votes"> & { votes: VoteWithDistrict[] };
+/** 議員ごとの票に、投票の日の選挙区を添えたもの。 */
+export type WithDistricts<T extends { votes: unknown[] }> = Omit<T, "votes"> & { votes: (T["votes"][number] & { district?: string })[] };
+export type RollCallWithDistricts = WithDistricts<RollCall>;
 
 const memberTerms = new Map<string, Promise<MemberDetail["terms"]>>();
 
@@ -128,7 +135,7 @@ function readTerms(dataDir: string, id: string): Promise<MemberDetail["terms"]> 
 }
 
 /** 名簿と照合できていない票と、採決の日の選挙区が決まらない票には、`district` を付けない。 */
-export async function withDistricts(dataDir: string, rollCall: RollCall): Promise<RollCallWithDistricts> {
+export async function withDistricts<T extends RollCall | Nomination>(dataDir: string, rollCall: T): Promise<WithDistricts<T>> {
   const districtOf = (terms: MemberDetail["terms"]) => (rollCall.house === "shugiin" ? districtInSession(rollCall.session, terms) : districtOn(rollCall.date, terms));
   const votes = rollCall.votes.map(async (v) => {
     const district = v.memberId ? districtOf(await readTerms(dataDir, v.memberId)) : undefined;

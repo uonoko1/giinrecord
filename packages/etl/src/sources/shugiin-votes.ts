@@ -32,26 +32,32 @@ export class ShugiinVoteParseError extends Error {
 interface ApiSpeech { issueID?: string; speechOrder: number; speech: string; speechURL: string }
 interface ApiMeeting { issueID: string; session: number; nameOfHouse: string; nameOfMeeting: string; date: string; speechRecord: ApiSpeech[] }
 
-export function voteSearchUrl(session: number, sessionTo = session): string {
-  return apiUrl("speech", { nameOfHouse: "衆議院", nameOfMeeting: "本会議", any: PHRASE, sessionFrom: session, sessionTo, maximumRecords: 100 });
+export function voteSearchUrl(session: number, sessionTo = session, phrase = PHRASE): string {
+  return apiUrl("speech", { nameOfHouse: "衆議院", nameOfMeeting: "本会議", any: phrase, sessionFrom: session, sessionTo, maximumRecords: 100 });
 }
 
 const meetingUrl = (issueId: string): string => apiUrl("meeting", { issueID: issueId });
 
 /** 会議録は数日から数週間遅れて載るので、毎回探し直す。読めない会議録は載せずに `onUnread` へ渡し、残りを返す。 */
 export async function fetchShugiinRollCalls(session: number, onUnread: (e: ShugiinVoteParseError) => void): Promise<ShugiinRollCall[]> {
-  const issues = parseVoteSearch(await fetchJson(voteSearchUrl(session), session), voteSearchUrl(session));
-  const out: ShugiinRollCall[] = [];
-  for (const issue of issues) {
+  const found = await readMeetings(session, voteSearchUrl(session), parseMeeting, onUnread);
+  const ids = idsByDay(found.map((r) => r.rollCall), "h");
+  return found.map((r, i) => ({ ...r, rollCall: { ...r.rollCall, id: ids[i] } }));
+}
+
+/** 検索に当たった会議録を 1 つずつ読む。 */
+export async function readMeetings<T>(session: number, searchUrl: string, parse: (json: unknown, sourceUrl: string) => T[], onUnread: (e: ShugiinVoteParseError) => void): Promise<T[]> {
+  const out: T[] = [];
+  for (const issue of parseVoteSearch(await fetchJson(searchUrl, session), searchUrl)) {
     const json = await fetchJson(meetingUrl(issue), session);
     try {
-      out.push(...parseMeeting(json, meetingUrl(issue)));
+      out.push(...parse(json, meetingUrl(issue)));
     } catch (e) {
       if (!(e instanceof ShugiinVoteParseError)) throw e;
       onUnread(e);
     }
   }
-  return numberByDay(out);
+  return out;
 }
 
 async function fetchJson(url: string, session: number): Promise<unknown> {
@@ -67,17 +73,22 @@ export function parseVoteSearch(json: unknown, sourceUrl: string): string[] {
   return [...new Set(speechRecord.map((r) => r.issueID ?? ""))].sort();
 }
 
-/** 1 つの会議録の記名投票すべて。宣言の数と氏名の一覧の数が違えば、読み落としなので例外。 */
+/** 1 つの会議録の記名投票すべて。 */
 export function parseMeeting(json: unknown, sourceUrl: string): ShugiinRollCall[] {
+  return splitVotes(json, sourceUrl, ANNOUNCED, SIDE).map(({ meeting, before, during }) => parseVote(meeting, before, during));
+}
+
+/** 会議録を、宣言から氏名の一覧までの投票 1 回分ずつに分ける。宣言の数と氏名の一覧の数が違えば、読み落としなので例外。 */
+export function splitVotes(json: unknown, sourceUrl: string, announced: RegExp, listHead: RegExp): { meeting: ApiMeeting; before: ApiSpeech[]; during: ApiSpeech[] }[] {
   const meeting = (json as { meetingRecord?: ApiMeeting[] }).meetingRecord?.[0];
   if (meeting?.nameOfHouse !== "衆議院" || meeting.nameOfMeeting !== "本会議") throw new ShugiinVoteParseError("衆議院本会議の会議録ではありません", sourceUrl);
   const speeches = meeting.speechRecord;
-  const starts = indexesOf(speeches, (s) => ANNOUNCED.test(s.speech));
-  const lists = indexesOf(speeches, (s) => linesOf(s.speech).some((l) => SIDE.test(l)));
+  const starts = indexesOf(speeches, (s) => announced.test(s.speech));
+  const lists = indexesOf(speeches, (s) => linesOf(s.speech).some((l) => listHead.test(l)));
   if (starts.length !== lists.length || starts.some((start, i) => start >= lists[i] || (i > 0 && start < lists[i - 1]))) {
     throw new ShugiinVoteParseError(`記名投票の宣言 ${starts.length} 件と、氏名の一覧 ${lists.length} 件が対応しません`, sourceUrl);
   }
-  return starts.map((start, i) => parseVote(meeting, speeches.slice(0, start), speeches.slice(start, lists[i] + 1)));
+  return starts.map((start, i) => ({ meeting, before: speeches.slice(0, start), during: speeches.slice(start, lists[i] + 1) }));
 }
 
 function parseVote({ session, date }: ApiMeeting, before: readonly ApiSpeech[], during: readonly ApiSpeech[]): ShugiinRollCall {
@@ -114,6 +125,8 @@ function parseTally(text: string, fail: (message: string) => never): RollCall["t
 }
 
 /** 「赤羽　　一嘉君　　　有田　　芳生君」。氏名に「君」を含む人（畑野君枝）がいるので、後ろが空白か行末の「君」で切る。 */
+export const namesOf = (line: string): string[] => line.split(/(?<=君)　+/).map((n) => n.replace(/君$/, "").replace(/　+/g, " "));
+
 function parseNames(speech: string): Record<"可" | "否", string[]> {
   const names: Record<"可" | "否", string[]> = { 可: [], 否: [] };
   let side: "可" | "否" | undefined;
@@ -122,7 +135,7 @@ function parseNames(speech: string): Record<"可" | "否", string[]> {
     if (head) { side = head[1] as "可" | "否"; continue; }
     if (!side) continue;
     if (!/君$/.test(line)) break;
-    names[side].push(...line.split(/(?<=君)　+/).map((n) => n.replace(/君$/, "").replace(/　+/g, " ")));
+    names[side].push(...namesOf(line));
   }
   return names;
 }
@@ -141,14 +154,13 @@ function subjectsOf(title: string, before: readonly ApiSpeech[]): string[] {
   return [];
 }
 
-/** 同じ日の採決を会議録の順に数える。参院の `v001` と重ならないよう `h` にする。 */
-function numberByDay(rows: readonly ShugiinRollCall[]): ShugiinRollCall[] {
+/** 同じ日の投票を会議録の順に数えた id。参院の `v001` と重ならない字を付ける。 */
+export function idsByDay(rows: readonly { session: number; date: string }[], letter: string): string[] {
   const seen = new Map<string, number>();
-  return rows.map((r) => {
-    const { session, date } = r.rollCall;
+  return rows.map(({ session, date }) => {
     const n = (seen.get(date) ?? 0) + 1;
     seen.set(date, n);
-    return { ...r, rollCall: { ...r.rollCall, id: `${session}-${date.slice(5).replace("-", "")}-h${String(n).padStart(3, "0")}` } };
+    return `${session}-${date.slice(5).replace("-", "")}-${letter}${String(n).padStart(3, "0")}`;
   });
 }
 
@@ -163,7 +175,7 @@ export function kanjiCount(s: string): number {
   return total + digit;
 }
 
-const linesOf = (speech: string): string[] => speech.split(/\r?\n/).map((l) => l.replace(/^　+|　+$/g, ""));
+export const linesOf = (speech: string): string[] => speech.split(/\r?\n/).map((l) => l.replace(/^　+|　+$/g, ""));
 
 const indexesOf = (speeches: readonly ApiSpeech[], test: (s: ApiSpeech) => boolean): number[] => speeches.flatMap((s, i) => (test(s) ? [i] : []));
 

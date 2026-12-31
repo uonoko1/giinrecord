@@ -234,7 +234,7 @@ test("writeDataset（国会の日次 ETL）は assemblies/index.json の地方�
   }
   const ds = {
     assemblies: dietAssemblies(221), index: [], details: [], speeches: [], rollCalls: [], rollCallDetails: [], bills: [],
-    unmatched: [], unmatchedBills: [], unmatchedGroups: [], groupMismatch: [], dietSessions: [], misfiledRollCalls: [],
+    unmatched: [], unmatchedBills: [], unmatchedGroups: [], groupMismatch: [], dietSessions: [], misfiledRollCalls: [], nominations: [],
     meta: { fetchedAt: "2026-08-24T00:00:00.000Z", sources: [], sessions: [221] },
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -37,6 +37,7 @@ data/
   group-mismatch.json               氏名で1人に紐づいたが、投票結果ページの会派がその議員のどの回次の名簿の会派とも一致しなかった票の一覧 {memberId, nameText, voteGroup, rosterGroup, rollCallId}（運用者が確認する）
   diet-sessions.json                DietSession[]    国会の回次と召集日（衆議院「国会会期一覧」。新しい順）。採決の日付の照合に使う
   misfiled-rollcalls.json           MisfiledRollCall[] 一次資料が載せた回次の会期に日付が無いので、`rollcalls/` に載せない採決。`heldInSession` がその日付の会期の回次
+  nominations.json                  Nomination[]     内閣総理大臣の指名で、各議員がだれに投票したか（新しい順）。1 行が投票 1 回。採決（`rollcalls/`）にも、議員の timeline と件数にも入れない
   cabinets/
     history.json                    CabinetHistory   終わった内閣の役職と、名寄せの内訳（#1141。日次の ETL は読むだけ。`pnpm etl:cabinet-history` が書く）
   laws/
@@ -110,6 +111,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 |---|---|---|
 | 地方議会の表決一覧（議会ごと） | `/assemblies/{assemblyId}/rollcalls` | `routes/local-rollcalls.tsx` |
 | 地方議会の表決 1 件 | `/assemblies/{assemblyId}/rollcalls/{rollCallId}` | `routes/local-rollcall.tsx` |
+| 内閣総理大臣の指名の投票 1 回 | `/nominations/{id}` | `routes/nomination.tsx` |
 | 国会の採決一覧・採決 1 件（**変えない**） | `/rollcalls/{回次}` ・ `/rollcalls/{回次}/{id}` | `routes/rollcalls.tsx` ・ `routes/rollcall.tsx` |
 
 **なぜ国会の `/rollcalls` に混ぜないか**（#791 で最初に決めたこと）:
@@ -495,6 +497,19 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - 名寄せは参院の票と同じ `matchVotes`。同姓同名と名簿に無い氏名は `memberId: ""` で、`unmatched.json` に載せる。
 - 不変条件（`rollCallHouseViolations`）: 票の数が `totals` と一致する。会派が空。出典が会議録の発言。`billIds` が `bills/` に在る。票が、採決の院の議員に付いている。
 
+## 内閣総理大臣の指名（`nominations.json` の `Nomination`）
+- **事実**。賛否ではなく、だれの氏名を書いて投票したかの記録なので、`RollCall`・`timeline`・`counts`・会派との比較のどれにも入れない。議員のページは、組み立てるときにこのファイルからその議員の行だけを引く。
+- **出典**は院で違う。参議院は投票結果一覧（`touhyoulist/{N}/vote_ind.htm`）の PDF（`sources/sangiin-nominations.ts`）。会議録には票数だけがあり、氏名は「本号末尾に掲載」とあって検索用 API には無い。衆議院は会議録（`sources/shugiin-nominations.ts`）で、「〇〇君に投票した者の氏名」の下に全員の氏名が載る。
+- **載せる回次は、名簿が覆う回次だけ**（前の任期の名簿は集めない。https://github.com/uonoko1/giinrecord/issues/997 ）。2026-12-31 の実測では、第200〜222回の投票 17 回（衆 8・参 9。決選投票は別に数える）のうち、参議院の第219回と第221回の 1 回目と決選投票、衆議院の第221回の 5 回・1,448 票が対象で、全員が名簿の 1 人に決まった。残り 12 回は、その時点の名簿が無い。
+- id は参院が PDF の名前（`221-0218-v001`）、衆院が `{回次}-{MMDD}-n{その日の順番}`。URL は `/nominations/{id}`。
+- `tallies` は公表された得票を公表の順に、`votes` は議員ごとの投票先を公表の順に持つ。`ballot` は候補者の氏名（空白なし）か、「無効」「白票」。衆院の決選投票の「決選投票を行うべき二人以外の氏名を記載したもの」は、同じ会議録の得票の一覧が「無効」と書く票なので、「無効」にする。
+- 氏名の載っていない議員は、理由（議長・欠席など）が書かれていないので行を作らない。衆院の `group` は、会議録に会派が無いので `""`。
+- `outcomeText` は結果について書かれた文の原文（参院の 1 回目「以上の結果、投票の過半数を得た者がなかったので、決選投票が行われた。」、衆院「〇〇君を本院において内閣総理大臣に指名することに決まりました。」）。無ければ省略し、得票からは作らない。
+- **載せない条件**（その会議録か PDF の投票だけ載せず、公開のあとの照合 `session-check-cli.ts` が赤にする）: 投票総数と得票の合計、得票と氏名の数、参院の会派ごとの票数と氏名の数のどれかが違う。衆院の宣言の数と氏名の一覧の数が違う。
+- 名寄せは採決と同じ `matchVotes`。決まらない氏名は `memberId: ""` で `unmatched/{session}.json` に、会派の食い違いは `group-mismatch.json` に載せる。どちらも `rollCallId` に投票の id が入る。
+- 取り直さない回次の分は前回の出力を引き継ぎ、いまの名簿で突合し直す。前回あった投票が消えるか、本人と結び付いた票が減れば、ETL は書き出さずに止まる（`lostNominations`）。
+- 不変条件（`nominationViolations`）: 上の数の一致。id が採決とも重ならない。出典がその院の一次資料。同じ議員の票が 1 回に 1 つ。票が、投票した院の議員に付いている。
+
 ## 選挙区（`districts/`、Issue #111）
 - 出典は 日本郵便 KEN_ALL（郵便番号 → 市区町村）と 総務省「衆議院小選挙区の区割りの改定等について」（令和4年改定）の都道府県別 PDF（公職選挙法 別表第一: 市区町村 → 小選挙区）、北海道の振興局所管市町村、東京都支庁設置条例、浜松市の区の再編。調査と as-of は `docs/research/districts.md`。ETL は `pnpm etl:districts`（`.github/workflows/districts.yml`、月 1 回。日次 ETL とは独立で、`data/districts/` だけを書く）。
 - 型（`packages/shared/src/index.ts` の `ZipDistricts` / `DistrictMunicipality` / `DistrictsMeta`、#112）:
@@ -535,7 +550,7 @@ interface DistrictsMeta {
   - 記録は失われない: 外れた氏名は原文の会派つきで未突合に載り、採決ページ・議案ページ・会議録への一次資料リンクは残る（`validateDataset` が「空 `memberId` の票は未突合に載っていること」を検査する）。
   - **引き継ぎ行も確認し直す**（`carriedTenureVerified`）。引き継ぎ（`readCarried`）は前回出力の `memberId` をそのまま戻すので、採決（再突合する）と違って speech / question / attendance / 参法 bill は名寄せがやり直されない。#230 より前の出力の在職未確認の行をそのまま戻さないよう、今の名簿で確認し直して落とす（その回次を取り直せば現行の名寄せで作り直される）。
   - **この変更で外れた件数（2026-08-24 時点のデータで測定、`m_` 空間のみ）**: 計 24,610 行 — 票 18,401 / 発言 4,790 / 質問主意書 1,305 / 参法 114。第200〜215回に分布し、第216回以降は 0（(b) が会期中に名簿から消えた議員を救うため）。影響を受けた議員は 772 人中 304 人で、timeline が空になった議員はいない。衆院（`h_`）は元から名簿の覆う回次しか名寄せしないので 0 行。
-- 投票結果一覧（`touhyoulist/{N}/vote_ind.htm`）には**起立採決**のページ（個人票が無く「起立採決により可決されました」等の 1 行だけ。第200〜216回に多く、第210回・第216回は全件）も載る。個人票が無いので `RollCall` にはせず、ETL は件数をログに出して飛ばす（`standingVoteNote`）。第217回以降の一覧は押しボタン投票だけ。**内閣総理大臣の指名**は、賛否ではなく指名した人の氏名が PDF に載る（第200〜222回の一覧に 9 本）ので `RollCall` にせず、`/rollcalls` に参議院のページへのリンクを書く。
+- 投票結果一覧（`touhyoulist/{N}/vote_ind.htm`）には**起立採決**のページ（個人票が無く「起立採決により可決されました」等の 1 行だけ。第200〜216回に多く、第210回・第216回は全件）も載る。個人票が無いので `RollCall` にはせず、ETL は件数をログに出して飛ばす（`standingVoteNote`）。第217回以降の一覧は押しボタン投票だけ。**内閣総理大臣の指名**は、賛否ではなく指名した人の氏名が PDF に載る（第200〜222回の一覧に 9 本）ので `RollCall` にせず、`nominations.json` に分ける（「内閣総理大臣の指名」の節）。
 - 採決が 0 件の回次（特別国会など）は `rollcalls/{session}/` を作らない。`meta.sessions` には載る。
 
 ## 鮮度

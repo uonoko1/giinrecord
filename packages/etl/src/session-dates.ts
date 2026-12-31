@@ -30,7 +30,7 @@ export async function carriedMisfiled(dir: string, carried: readonly number[]): 
 }
 
 /** 会期に合わない採決なら、載せない理由の記録。その日の回次は「その日までに召集された最新の回次」。会期は延長されるので終了日では見ない。 */
-export function misfiledRollCall(rc: RollCall, sessions: readonly DietSession[]): MisfiledRollCall | undefined {
+export function misfiledRollCall(rc: Pick<RollCall, "id" | "session" | "date" | "title" | "sourceUrl">, sessions: readonly DietSession[]): MisfiledRollCall | undefined {
   const heldInSession = latestConvened(sessions, rc.date)?.session;
   if (heldInSession === rc.session) return undefined;
   return { id: rc.id, session: rc.session, date: rc.date, title: rc.title, sourceUrl: rc.sourceUrl, heldInSession };

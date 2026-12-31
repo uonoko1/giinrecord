@@ -4,6 +4,7 @@ import { OVERDUE_DAYS, overdueSessions, recentSessions, todayInJapan } from "./d
 import { staleKokkaiSince } from "./kokkai.ts";
 import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
 import { fetchCommitteeRosters } from "./sources/kokkai-committee.ts";
+import { fetchShugiinNominations } from "./sources/shugiin-nominations.ts";
 import { fetchShugiinRollCalls } from "./sources/shugiin-votes.ts";
 import { unreadRollCalls } from "./unread-rollcalls.ts";
 
@@ -29,14 +30,16 @@ for (const { title, dateJa, href } of unread) {
 }
 const stale = await staleKokkaiSince(DATA);
 if (stale) {
-  console.error(`::error::国会会議録検索システムが止まっていたので、発言・委員会・衆議院の記名投票は ${stale} に取得した分のまま公開した（ほかの記録は更新した）`);
+  console.error(`::error::国会会議録検索システムが止まっていたので、発言・委員会・衆議院の記名投票と首相の指名は ${stale} に取得した分のまま公開した（ほかの記録は更新した）`);
   process.exitCode = 1;
 }
 for (const session of stale ? [] : recent) {
-  await fetchShugiinRollCalls(session, (e) => {
-    console.error(`::error::衆議院の記名投票が読めず、載せていない: ${e.message}`);
-    process.exitCode = 1;
-  });
+  for (const [what, fetchVotes] of [["記名投票", fetchShugiinRollCalls], ["首相の指名", fetchShugiinNominations]] as const) {
+    await fetchVotes(session, (e) => {
+      console.error(`::error::衆議院の${what}が読めず、載せていない: ${e.message}`);
+      process.exitCode = 1;
+    });
+  }
   for (const house of ["shugiin", "sangiin"] as const) {
     await fetchCommitteeRosters(session, house, (u) => {
       console.error(`::error::会議録の出席委員欄を最後まで読めず、委員会の役職が欠けている: ${u.date} ${u.meeting} ${u.sourceUrl}`);

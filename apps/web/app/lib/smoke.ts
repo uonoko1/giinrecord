@@ -21,6 +21,8 @@ export interface ExpectedData {
   speechMemberIds?: string[] | null;
   /** entries from data/rollcalls/index.json, or null when that file is absent */
   rollCalls: { session: number; id: string }[] | null;
+  /** data/nominations.json の id。ファイルが無ければ省略 */
+  nominationIds?: string[];
   /** data/assemblies/index.json の id。ファイルが無ければ省略／null → 国会の2議会（prerender の fallback と同じ、#158） */
   assemblyIds?: string[] | null;
   /** data/districts/by-zip.json から: 上3桁の一覧と、引き比べる見本の1件。ファイルが無ければ省略／null（#112） */
@@ -128,6 +130,7 @@ export function expectedPages(data: ExpectedData): string[] {
     pages.push("rollcalls/index.html");
     for (const r of data.rollCalls) pages.push(`rollcalls/${r.session}/${r.id}/index.html`);
   }
+  for (const id of data.nominationIds ?? []) pages.push(`nominations/${id}/index.html`);
   // #791: 地方議会の採決は議会ごとの URL 空間に置く。一覧は採決のある議会にだけ要求する
   // （採決を取得していない議会に空の一覧を作らせない。#757）。
   const localRollCalls = data.localRollCalls ?? [];

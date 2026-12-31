@@ -2,17 +2,19 @@ import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 import { type LoaderFunctionArgs, type MetaArgs, useLoaderData } from "react-router";
 import { CompareAdd } from "../components/CompareAdd";
 import { LocalStamp } from "../components/LocalStamp";
+import { MemberNominations } from "../components/MemberNominations";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects, voteSubjectNote } from "../lib/assemblies";
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
-import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta } from "../lib/data-files";
+import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
 import { memberAssemblyId, membersQueryString } from "../lib/member-search";
 import { voteSourceName } from "../lib/rollcall";
+import { type MemberNomination, nominationsOf } from "../lib/nominations";
 import { seoMeta } from "../lib/seo";
 import "../components/stamp.css";
 import "./member.css";
@@ -27,14 +29,14 @@ import { type BillReferralView, billReferralView, type ReferralLine, referralMat
  * 発言は件数（speechCount）だけを載せる。本文まで載せるとプリレンダーが HTML に全件焼き込むので、
  * 本文は発言タブを開いたときに取りに行く。
  */
-export type MemberLoaderData = { detail: MemberDetail; meta: DatasetMeta | null; assembly: Assembly | null; speechCount: number; localSources: PlainSource[] | null; lossyNameMatch: LossyNameMatch | null };
+export type MemberLoaderData = { detail: MemberDetail; meta: DatasetMeta | null; assembly: Assembly | null; speechCount: number; localSources: PlainSource[] | null; lossyNameMatch: LossyNameMatch | null; nominations?: MemberNomination[] };
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<MemberLoaderData> {
   const dir = defaultDataDir();
   const id = params.id ?? "";
   const [detail, meta, speechCount] = await Promise.all([readMemberDetail(dir, id), readMeta(dir), readMemberSpeechCount(dir, id)]);
   if (!detail) throw new Response("Not Found", { status: 404 });
-  if (!isLocalMember(detail)) return { detail, meta, assembly: null, speechCount, localSources: null, lossyNameMatch: null };
+  if (!isLocalMember(detail)) return { detail, meta, assembly: null, speechCount, localSources: null, lossyNameMatch: null, nominations: nominationsOf(await readNominations(dir), id) };
   // 採決行の注記（賛否の対象）は rollcalls/index.json にあるので timeline に結合する。出典はその議会自身の meta.json から取る
   const [assemblies, rollCallIndex, localMeta] = await Promise.all([
     readAssemblies(dir),
@@ -88,7 +90,7 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 
 export default function MemberRoute() {
   const loaderData = useLoaderData<typeof loader>();
-  return <MemberPage detail={loaderData.detail} meta={loaderData.meta} assembly={loaderData.assembly ?? null} speechCount={loaderData.speechCount ?? 0} localSources={loaderData.localSources ?? null} lossyNameMatch={loaderData.lossyNameMatch ?? null} loadSpeeches={fetchSpeeches} />;
+  return <MemberPage detail={loaderData.detail} meta={loaderData.meta} assembly={loaderData.assembly ?? null} speechCount={loaderData.speechCount ?? 0} localSources={loaderData.localSources ?? null} lossyNameMatch={loaderData.lossyNameMatch ?? null} nominations={loaderData.nominations} loadSpeeches={fetchSpeeches} />;
 }
 
 type Tab = "all" | TimelineEntry["kind"];
@@ -228,7 +230,7 @@ type SpeechState = { status: "idle" | "loading" } | { status: "ready"; speeches:
  * 発言だけは `detail.timeline` に無く、発言タブを開いたときに `loadSpeeches` で取りに行く（プリレンダーから外すため）。
  * 件数は `speechCount` で先に分かっている。`loadSpeeches` を引数にしているのはテストが fetch を差し替えるため。
  */
-export function MemberPage({ detail, meta, assembly = null, speechCount = 0, localSources = null, lossyNameMatch = null, loadSpeeches }: { detail: MemberDetail; meta: DatasetMeta | null; assembly?: Assembly | null; speechCount?: number; localSources?: PlainSource[] | null; lossyNameMatch?: LossyNameMatch | null; loadSpeeches?: (id: string) => Promise<SpeechEntry[]> }) {
+export function MemberPage({ detail, meta, assembly = null, speechCount = 0, localSources = null, lossyNameMatch = null, nominations = [], loadSpeeches }: { detail: MemberDetail; meta: DatasetMeta | null; assembly?: Assembly | null; speechCount?: number; localSources?: PlainSource[] | null; lossyNameMatch?: LossyNameMatch | null; nominations?: MemberNomination[]; loadSpeeches?: (id: string) => Promise<SpeechEntry[]> }) {
   const local = isLocalMember(detail);
   const [tab, setTabState] = useState<Tab>("all");
   const [foldExpanded, setFoldExpanded] = useState(false);
@@ -282,6 +284,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
         <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
         <section id="member-records" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          {(tab === "all" || tab === "vote") && <MemberNominations nominations={nominations} />}
           {tab === "vote" && detail.house === "shugiin" && (
             <p className="member-tab-note">
               会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。
@@ -359,7 +362,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
             onExpand={() => setFoldExpanded(true)}
           />
         </section>
-        <SourceLine meta={meta} detail={detail} speechCount={speechCount} localSources={localSources} />
+        <SourceLine meta={meta} detail={detail} speechCount={speechCount} nominations={nominations} localSources={localSources} />
       </main>
       <SiteFooter />
     </>
@@ -1164,8 +1167,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 }
 
 /** 出典はこのページが実際に使ったものだけを出す。引いていない資料を出典として並べない。 */
-function SourceLine({ meta, detail, speechCount, localSources }: { meta: DatasetMeta | null; detail: MemberDetail; speechCount: number; localSources: PlainSource[] | null }) {
-  const sources: PlainSource[] = localSources ?? memberSources(meta?.sources ?? [], detail, speechCount);
+function SourceLine({ meta, detail, speechCount, nominations, localSources }: { meta: DatasetMeta | null; detail: MemberDetail; speechCount: number; nominations: MemberNomination[]; localSources: PlainSource[] | null }) {
+  const sources: PlainSource[] = localSources ?? memberSources(meta?.sources ?? [], detail, speechCount, nominations);
   // `meta` は国会の取得日時。県議会は議会ごとに別の日に取得している
   const localFetchedAt = localSources?.[0]?.fetchedAt;
   return (
