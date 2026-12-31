@@ -95,9 +95,7 @@ const cutsSurname = (nameText: string, name: string): boolean => {
 export function matchBySurnamePrefix(nameText: string, roster: readonly RosterEntry[]): NameMatch {
   const key = localNameKey(nameText).replace(/議員$/, "");
   if (key === "") return { memberId: "", candidates: [] };
-  const hits = roster.filter((m) => localNameKey(m.name).startsWith(key));
-  const whole = hits.filter((m) => !cutsSurname(nameText, m.name));
-  return decide(whole.length > 0 ? whole : hits);
+  return decide(roster.filter((m) => localNameKey(m.name).startsWith(key) && !cutsSurname(nameText, m.name)));
 }
 
 /**
