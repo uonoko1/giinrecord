@@ -597,6 +597,15 @@ describe("writeDataset / validateDataset: docs/DATA_CONTRACT.md の不変条件"
     cleanup();
   });
 
+  test("会派の変更の記録（groupChanges）は、順が崩れていれば違反にする", async () => {
+    const change = { from: "日本共産党", to: "無所属", lastSeen: "2026-07-01", firstSeen: "2026-07-30" };
+    patch<{ house: string }>(dir, "members/m_007006.json", (d) => ({ ...d, house: "shugiin", groupChanges: [change] }));
+    assert.deepEqual(await validateDataset(dir), []);
+    patch<{ house: string }>(dir, "members/m_007006.json", (d) => ({ ...d, groupChanges: [{ ...change, lastSeen: "2026-07-31" }] }));
+    assert.match((await validateDataset(dir)).join("\n"), /m_007006.*groupChanges/);
+    cleanup();
+  });
+
   test("stance 行は house=shugiin の議員にだけ許される（参院議員に会派態度の推定は付けない、#88）", async () => {
     const stance = { kind: "stance", estimated: true, session: 221, date: "2026-07-30", billId: "221-閣法-3", title: "法案", group: "日本共産党", stance: "反対", stanceText: "多数", sourceUrl: `${KEIKA}/1DE14D6.htm` };
     patch<{ timeline: unknown[] }>(dir, "members/m_007006.json", (d) => ({ ...d, timeline: [stance, ...d.timeline] }));

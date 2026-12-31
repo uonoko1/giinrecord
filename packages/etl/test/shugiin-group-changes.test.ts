@@ -54,6 +54,7 @@ test("発言の会派が前後で食い違う・別の会派・別の人のと�
   assert.deepEqual(spokenIn([JIMIN, "2027-02-10"], [KYOSAN, "2027-02-20"]), [CHANGED]);
   assert.deepEqual(spokenIn([JIMIN, "2027-02-10"], [KYOSAN, "2027-02-10"]), [CHANGED]);
   assert.deepEqual(spokenIn([ISHIN, "2027-02-10"], [KYOSAN, "2027-03-20"], [JIMIN, "2027-01-20"]), [CHANGED]);
+  assert.deepEqual(spokenIn([KYOSAN, "2027-01-22"], [JIMIN, "2027-03-20"]), [CHANGED], "確かめた日を外へ広げない");
   const other = { ...speech("残留", KYOSAN, "2027-02-10"), memberId: "h_残留" };
   assert.deepEqual(narrowGroupChanges([member("移籍", JIMIN, { groupChanges: [CHANGED] })], [other])[0].groupChanges, [CHANGED]);
 });

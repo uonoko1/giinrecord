@@ -5,7 +5,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Bill, LocalMember, LocalRollCall, LocalRollCallSummary, LocalUnmatchedName, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
-import { groupsOn } from "../src/group-history.ts";
+import { stanceOf } from "../src/shugiin-group-changes.ts";
 import { sessionField } from "../src/aggregate.ts";
 import { readSessionsOnDisk } from "../src/dataset.ts";
 import { readCabinetHistory } from "../src/match-past-cabinets.ts";
@@ -453,8 +453,8 @@ test("#1061 localVote: 議員ごとの件数が assemblies/*/rollcalls/ の memb
 /**
  * **導出 3: 会派推定の賛否**（`stance`）。**#1059 で 103 件が黙って消えた、まさにその種別。**
  *
- * **`aggregate.ts:214-222` と同じ導出をここで組み直す**——
- * **衆院の議案の `shugiinGroupStance` に、その議員の議決の日の会派（`groupsOn`）が
+ * **`aggregate.ts` と同じ `stanceOf` を、公開中のデータに当て直す**——
+ * **衆院の議案の `shugiinGroupStance` に、その議員の議決の日の会派（`stanceOf`）が
  * 賛成会派／反対会派として載っていれば 1 行。**
  *
  * **これは「実装と同じ式をもう一度書いている」のではない**——
@@ -484,10 +484,7 @@ test("#1061 stance: 議員ごとの件数が bills/ の shugiinGroupStance × te
     if (!stance) continue;
     withStance++;
     for (const m of shugiin) {
-      const [group, undecided] = groupsOn(m as Member, b.session, stance.date);
-      if (!group || undecided) continue;
-      const side = stance.yes.includes(group) ? "賛成" : stance.no.includes(group) ? "反対" : undefined;
-      if (!side) continue;
+      if (!stanceOf(m as Member, b.session, stance)) continue;
       derived[m.id] = (derived[m.id] ?? 0) + 1;
     }
   }
