@@ -326,9 +326,6 @@ export interface Nomination {
   sourceUrl: string;
 }
 
-/** 候補者の氏名ではない `ballot`。 */
-export const NOT_A_NOMINEE: ReadonlySet<string> = new Set(["無効", "白票"]);
-
 export interface Speech {
   id: string;          // NDL speechID
   session: number;     // 会議録の回次（API の session）

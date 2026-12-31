@@ -35,6 +35,8 @@ export interface PageFacts {
   members: MemberRow[];
   /** 採決のページのファイル名 → その採決 */
   rollCalls: Map<string, RollCallRow>;
+  /** 内閣総理大臣の指名のページのファイル名 → 議員ごとの投票先（`label`）。`district` は、氏名の横に出る字（会派と選挙区） */
+  nominations?: Map<string, VoteRow[]>;
 }
 
 export interface PageFactsReport {
@@ -80,6 +82,14 @@ export function districtOnRoster(terms: readonly { district: string; sessionFrom
   return covering.every((t) => t.district === covering[0]!.district) ? covering[0]?.district : undefined;
 }
 
+const BALLOT_SECTION = /<section class="rollcall-group" [^>]*><h2 [^>]*>(.*?)<\/h2>(.*?)<\/section>/gs;
+const NAMED = /<li class="rollcall-vote">(?:<a href="\/members\/([^"]*)"[^>]*>[^<]*<\/a>|<span>[^<]*<\/span>)(?:<span class="rollcall-vote-note">([^<]*)<\/span>)?/g;
+
+/** 指名のページは、投票先ごとの見出しの下に氏名が並ぶ。 */
+function ballotRows(html: string): VoteRow[] {
+  return [...html.matchAll(BALLOT_SECTION)].flatMap(([, ballot, list]) => [...list!.matchAll(NAMED)].map(([, memberId, note]) => ({ label: textOf(ballot!), memberId, district: note })));
+}
+
 function voteKeys(votes: VoteRow[]): string[] {
   return votes.map((v) => `${v.memberId || "（議員ページなし）"} ${v.label}${v.district ? ` ${v.district}` : ""}`).sort();
 }
@@ -97,17 +107,24 @@ export function checkPageFacts(files: BuildFiles, facts: PageFacts): PageFactsRe
       if (shown !== expected) failures.push(`${file}: .${className} が「${shown ?? "なし"}」。members/index.json では「${expected ?? "なし"}」`);
     }
   }
-  for (const [file, { votes, result }] of facts.rollCalls) {
-    const html = files.get(file);
-    if (html === undefined) continue;
-    const shownResult = textIn(html, "rollcall-result");
-    if (shownResult !== result) failures.push(`${file}: 議決の結果が「${shownResult ?? "なし"}」。data/ では「${result ?? "なし"}」`);
-    const shown = voteKeys([...html.matchAll(VOTE)].map(([, label, memberId, district]) => ({ label: textOf(label!), memberId, district })));
+  const compareVotes = (file: string, rows: VoteRow[], votes: VoteRow[]) => {
+    const shown = voteKeys(rows);
     const expected = voteKeys(votes);
     checkedVotes += expected.length;
     checkedDistricts += votes.filter((v) => v.district).length;
     const at = expected.findIndex((v, i) => v !== shown[i]);
     if (at >= 0 || shown.length !== expected.length) failures.push(`${file}: 票が data/ と違う（ページ ${shown.length} 人・data ${expected.length} 人。最初の違い: ページ「${shown[at] ?? "なし"}」、data「${expected[at] ?? "なし"}」）`);
+  };
+  for (const [file, { votes, result }] of facts.rollCalls) {
+    const html = files.get(file);
+    if (html === undefined) continue;
+    const shownResult = textIn(html, "rollcall-result");
+    if (shownResult !== result) failures.push(`${file}: 議決の結果が「${shownResult ?? "なし"}」。data/ では「${result ?? "なし"}」`);
+    compareVotes(file, [...html.matchAll(VOTE)].map(([, label, memberId, district]) => ({ label: textOf(label!), memberId, district })), votes);
+  }
+  for (const [file, votes] of facts.nominations ?? []) {
+    const html = files.get(file);
+    if (html !== undefined) compareVotes(file, ballotRows(html), votes);
   }
   return { checkedMembers: facts.members.length, checkedVotes, checkedDistricts, failures };
 }

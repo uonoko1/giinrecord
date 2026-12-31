@@ -30,7 +30,7 @@ const SOURCE_OF_ENTRY: Record<TimelineEntry["kind"], SourceKind | undefined> = {
  * 院（`both` は常に残す）と、その議員が持つ記録の種別、回次ごとの出典ならその回次の記録の有無で絞る。
  * 議員一覧（roster）は氏名・会派・選挙区の出所なので、記録が 0 件でも残す。
  */
-export function memberSources(sources: DatasetSource[], detail: MemberDetail, speechCount: number): DatasetSource[] {
+export function memberSources(sources: DatasetSource[], detail: MemberDetail, speechCount: number, nominations: readonly { session: number }[] = []): DatasetSource[] {
   // #339 より前の meta.json は house / kind を持たず、絞ると出典が空になる。絞れないときは全件出す方が安全側。
   // ETL が meta.json を書き直せば、この分岐は通らなくなる。
   if (sources.some((s) => !s.house || !s.kind)) return sources;
@@ -40,6 +40,10 @@ export function memberSources(sources: DatasetSource[], detail: MemberDetail, sp
   const kinds = new Set<SourceKind | undefined>(["roster", ...detail.timeline.map((e) => SOURCE_OF_ENTRY[e.kind])]);
   if (speechCount > 0) kinds.add("speech");
   const recorded = new Set(detail.timeline.map((e) => `${SOURCE_OF_ENTRY[e.kind]} ${"session" in e ? e.session : ""}`));
+  for (const { session } of nominations) {
+    kinds.add("nomination");
+    recorded.add(`nomination ${session}`);
+  }
   const hasRecordOf = (s: DatasetSource) => {
     const session = sessionOfSource(s);
     return session === undefined || recorded.has(`${s.kind} ${session}`);

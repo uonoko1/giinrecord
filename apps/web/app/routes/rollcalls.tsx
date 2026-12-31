@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate, useSearchParams } from "react-router";
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
-import { defaultDataDir, readLawAbbreviations, readMeta, readRollCallIndex } from "../lib/data-files";
+import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex } from "../lib/data-files";
 import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
 import { type WithLaws, withLaws } from "../lib/law-names";
+import { type NominationSummary, nominationSummary } from "../lib/nominations";
 import { HOUSE_NAME, houseOf, sessionsDesc, sortByDateDesc } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
+import { NominationLinks } from "../components/NominationLinks";
 import { MoreButton } from "../components/MoreButton";
 import { LawNameSource, MatchedLawNames } from "../components/MatchedLawNames";
 import { TitleSearch } from "../components/TitleSearch";
@@ -25,18 +27,20 @@ export type RollCallsLoaderData = {
   rollcalls: SearchedRollCall[];
   session: number | undefined;
   meta: DatasetMeta | null;
+  /** 内閣総理大臣の指名の投票。採決の一覧と件数には入れない */
+  nominations?: NominationSummary[];
   /** 法律の略称の出典。略称の一覧が無ければ省く */
   abbreviations?: LawAbbreviations["source"];
 };
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<RollCallsLoaderData> {
   const dir = defaultDataDir();
-  const [rollcalls, meta, laws] = await Promise.all([readRollCallIndex(dir), readMeta(dir), readLawAbbreviations(dir)]);
+  const [rollcalls, meta, laws, nominations] = await Promise.all([readRollCallIndex(dir), readMeta(dir), readLawAbbreviations(dir), readNominations(dir)]);
   const session = params.session === undefined ? undefined : Number(params.session);
   if (session !== undefined && !rollcalls.some((r) => r.session === session)) {
     throw new Response("Not Found", { status: 404 });
   }
-  return { rollcalls: withLaws(rollcalls, laws), session, meta, abbreviations: laws?.source };
+  return { rollcalls: withLaws(rollcalls, laws), session, meta, nominations: nominations.map(nominationSummary), abbreviations: laws?.source };
 }
 
 function pageTitle(session: number | undefined): string {
@@ -61,13 +65,14 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 }
 
 export default function RollCallsRoute() {
-  const { rollcalls, session, meta, abbreviations } = useLoaderData<typeof loader>();
+  const { rollcalls, session, meta, nominations, abbreviations } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   return (
     <RollCallsPage
       rollcalls={rollcalls}
       session={session}
       meta={meta}
+      nominations={nominations}
       abbreviations={abbreviations}
       onSessionChange={(s) => navigate(s === undefined ? "/rollcalls" : `/rollcalls/${s}`)}
     />
@@ -97,6 +102,7 @@ export function RollCallsPage({
   session,
   onSessionChange,
   meta,
+  nominations = [],
   abbreviations,
 }: RollCallsLoaderData & { onSessionChange: (session: number | undefined) => void }) {
   const sessions = sessionsDesc(rollcalls);
@@ -124,12 +130,8 @@ export function RollCallsPage({
           </p>
           <h1 className="rollcall-title">{pageTitle(session)}</h1>
           <p className="rollcall-note">本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票がありません。衆議院はほとんどが起立採決で、記名投票のうち、そのときの議員名簿があり本人と確かめられる回次のものだけを載せます（いま {rollcalls.filter((r) => houseOf(r) === "shugiin").length} 件）。衆議院の会議録は、採決の数日から数週間あとに公開されます。</p>
-          <p className="rollcall-note">
-            内閣総理大臣の指名は、賛成か反対かの採決ではないので載せていません。どの議員がだれを指名したかは、
-            <a href="https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html" target="_blank" rel="noopener noreferrer">参議院の本会議投票結果</a>
-            の PDF にあります。
-          </p>
         </header>
+        <NominationSection nominations={nominations.filter((n) => (session === undefined || n.session === session) && (house === "" || n.house === house))} />
 
         <div className="rollcalls-filter">
           <label>
@@ -222,5 +224,18 @@ export function RollCallsPage({
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+function NominationSection({ nominations }: { nominations: NominationSummary[] }) {
+  if (nominations.length === 0) return null;
+  return (
+    <section className="rollcall-bill" aria-labelledby="nominations">
+      <h2 id="nominations" className="rollcalls-nominations">
+        内閣総理大臣の指名
+      </h2>
+      <p className="rollcall-bill-bundle">どの議員がだれに投票したかの記録です。賛成か反対かの採決ではないので、下の一覧と件数には入れていません。そのときの議員名簿があり、本人と確かめられる回次のものだけを載せます。</p>
+      <NominationLinks nominations={nominations} />
+    </section>
   );
 }

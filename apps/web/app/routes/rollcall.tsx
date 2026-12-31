@@ -1,7 +1,7 @@
-import { type ReactNode, useEffect, useId, useState } from "react";
-import { type LoaderFunctionArgs, Link, type MetaArgs, type ShouldRevalidateFunctionArgs, useLoaderData, useSearchParams } from "react-router";
+import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "react-router";
 import { SourceLine, Stamp } from "../components";
 import { SiteFooter } from "../components/SiteFooter";
+import { DistrictSection, VoteSection } from "../components/VoteSections";
 import type { DatasetMeta, RollCall } from "../lib/data-contract";
 import { distinctDistricts } from "../lib/by-district";
 import { referralLabels } from "../lib/bill-referral";
@@ -25,10 +25,7 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<RollCallLo
   return { rollCall: located, districts: distinctDistricts(located.votes.map((v) => v.district)), outcome, meta };
 }
 
-/** 選挙区を選ぶとクエリだけが変わる。読み直しても同じデータなので、取りに行かない。 */
-export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs): boolean {
-  return currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate;
-}
+export { shouldRevalidate } from "../lib/revalidate";
 
 export function meta({ data }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
@@ -92,7 +89,7 @@ export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoa
           <BillSection session={rollCall.session} billUrl={rollCall.billUrl} bill={outcome.bill} />
         )}
 
-        {rollCall.votes.length > 0 && <DistrictSection votes={rollCall.votes} districts={districts} house={HOUSE_NAME[house]} />}
+        {rollCall.votes.length > 0 && <DistrictSection votes={rollCall.votes} districts={districts} house={HOUSE_NAME[house]} what="採決" mark={stampOf} note={(v) => v.group} />}
 
         {house === "shugiin" ? <SideSections votes={rollCall.votes} /> : <GroupSections rollCall={rollCall} />}
 
@@ -103,6 +100,8 @@ export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoa
   );
 }
 
+const stampOf = (v: VoteWithDistrict) => <Stamp value={v.value} />;
+
 /** 会派ごと。groups[] に無い会派の票も落とさず、集計なしとして末尾に出す。 */
 function GroupSections({ rollCall }: { rollCall: RollCallWithDistricts }) {
   const groups = groupsBySize(rollCall.groups);
@@ -112,16 +111,16 @@ function GroupSections({ rollCall }: { rollCall: RollCallWithDistricts }) {
   return (
     <>
       {groups.map((g, gi) => (
-        <GroupSection key={g.group} id={`group-${gi}`} name={g.group} votes={votes.get(g.group) ?? []}>
+        <VoteSection key={g.group} mark={stampOf} note={(v) => v.district} id={`group-${gi}`} name={g.group} votes={votes.get(g.group) ?? []}>
           {g.size}名 ・ 賛成 {g.yes} ・ 反対 {g.no}
-        </GroupSection>
+        </VoteSection>
       ))}
       {unlisted.map((name, ui) => {
         const groupVotes = votes.get(name) ?? [];
         return (
-          <GroupSection key={name} id={`group-unlisted-${ui}`} name={name} votes={groupVotes}>
+          <VoteSection key={name} mark={stampOf} note={(v) => v.district} id={`group-unlisted-${ui}`} name={name} votes={groupVotes}>
             {groupVotes.length}名 ・ 会派別の集計は公表記録にありません
-          </GroupSection>
+          </VoteSection>
         );
       })}
     </>
@@ -138,9 +137,9 @@ function SideSections({ votes }: { votes: VoteWithDistrict[] }) {
   return SIDES.map(([value, recorded]) => {
     const side = votes.filter((v) => v.value === value);
     return (
-      <GroupSection key={value} id={`side-${value === "賛成" ? "yes" : "no"}`} name={value} votes={side}>
+      <VoteSection key={value} mark={stampOf} note={(v) => v.district} id={`side-${value === "賛成" ? "yes" : "no"}`} name={value} votes={side}>
         {side.length}名 ・ 会議録の「{recorded}」
-      </GroupSection>
+      </VoteSection>
     );
   });
 }
@@ -238,68 +237,4 @@ function billFacts({ session, kind, kindText, number, submitterText, referral, r
     ["公布", result?.promulgated && [formatDate(result.promulgated), result.lawNumber && `法律番号 ${result.lawNumber}`].filter(Boolean).join(" ・ ")],
   ];
   return rows.filter((row): row is [string, string] => Boolean(row[1]));
-}
-
-/** 選んだ選挙区はクエリ（?district=）に持つ。議員ページから戻っても、共有しても、同じ選挙区が開く。 */
-function DistrictSection({ votes, districts, house }: { votes: VoteWithDistrict[]; districts: string[]; house: string }) {
-  const selectId = useId();
-  const [params, setParams] = useSearchParams();
-  // hydration はプリレンダーの DOM の selected を直さないので、描画には state を使い、マウント後に URL から同期する（/members と同じ）
-  const [district, setDistrict] = useState("");
-  const queried = params.get("district") ?? "";
-  useEffect(() => setDistrict(districts.includes(queried) ? queried : ""), [queried, districts]);
-  const found = district ? votes.filter((v) => v.district === district) : [];
-  const unplaced = votes.filter((v) => !v.district).length;
-  return (
-    <section className="rollcall-district" aria-labelledby="district">
-      <h2 id="district" className="rollcall-group-name">
-        選挙区でさがす
-      </h2>
-      {districts.length === 0 ? (
-        <p className="rollcall-district-note">この採決には、名簿と照合できた票が無いため、選挙区を載せていません。</p>
-      ) : (
-        <>
-          <p className="rollcall-district-note">氏名の横は、採決の日の選挙区です（{house}の議員名簿による）。{unplaced > 0 && `${unplaced}名は、名簿と照合できず、選挙区を載せていません。`}</p>
-          <label className="rollcall-district-field" htmlFor={selectId}>
-            選挙区
-            <select id={selectId} value={district} onChange={(e) => setParams(e.target.value ? { district: e.target.value } : {}, { replace: true, preventScrollReset: true })}>
-              <option value="">選んでください</option>
-              {districts.map((d) => (
-                <option key={d}>{d}</option>
-              ))}
-            </select>
-          </label>
-          <div role="status">{district && `${district}の議員 ${found.length}名`}</div>
-          <VoteList votes={found} note={(v) => v.group} />
-        </>
-      )}
-    </section>
-  );
-}
-
-function VoteList({ votes, note }: { votes: VoteWithDistrict[]; note: (vote: VoteWithDistrict) => string | undefined }) {
-  if (votes.length === 0) return null;
-  return (
-    <ul className="rollcall-votes">
-      {votes.map((v, i) => (
-        <li key={`${v.memberId || v.nameText}-${i}`} className="rollcall-vote">
-          <Stamp value={v.value} />
-          {v.memberId ? <Link to={`/members/${v.memberId}`}>{v.nameText}</Link> : <span>{v.nameText}</span>}
-          {note(v) && <span className="rollcall-vote-note">{note(v)}</span>}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function GroupSection({ id, name, votes, children }: { id: string; name: string; votes: VoteWithDistrict[]; children: ReactNode }) {
-  return (
-    <section className="rollcall-group" aria-labelledby={id}>
-      <h2 id={id} className="rollcall-group-name">
-        {name}
-      </h2>
-      <p className="rollcall-group-tally num">{children}</p>
-      <VoteList votes={votes} note={(v) => v.district} />
-    </section>
-  );
 }

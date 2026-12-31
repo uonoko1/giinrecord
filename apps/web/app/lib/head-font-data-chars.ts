@@ -16,6 +16,8 @@ export interface HeadFontDataSource {
    * その会派名が黙ってシステム書体になる。
    */
   rollCallGroups?: string[];
+  /** `.rollcall-group-name`：内閣総理大臣の指名のページは、投票先の氏名を見出しにする（議員とは限らない） */
+  ballots?: string[];
   /** `.coverage-assembly__name`：ETL が県議会を足すたびに増える議会名 */
   assemblyNames?: string[];
   /** `.member-stamp`：地方議会の表決の原文 */
@@ -34,6 +36,7 @@ export function dataHeadChars(source: HeadFontDataSource): Set<string> {
     ...(source.members ?? []).flatMap((m) => [m.name, m.group, m.district]),
     ...(source.speakerPositions ?? []),
     ...(source.rollCallGroups ?? []),
+    ...(source.ballots ?? []),
     ...(source.assemblyNames ?? []),
     ...(source.localVoteMarks ?? []),
   ];

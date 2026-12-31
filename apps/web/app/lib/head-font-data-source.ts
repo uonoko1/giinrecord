@@ -57,6 +57,8 @@ export function readHeadFontDataSourceByPath(dataDir: string): HeadFontDataSourc
     }
   }
 
+  const ballots = (readJson<{ tallies: { ballot: string }[] }[]>(at("nominations.json")) ?? []).flatMap((n) => n.tallies.map((t) => t.ballot));
+
   const speakerPositions: string[] = [];
   const localVoteMarks: string[] = [];
   for (const e of listDir(at("members"))) {
@@ -73,5 +75,5 @@ export function readHeadFontDataSourceByPath(dataDir: string): HeadFontDataSourc
 
   const assemblyNames = (readJson<{ name?: string }[]>(at("assemblies", "index.json")) ?? []).flatMap((a) => (a.name ? [a.name] : []));
 
-  return { members, speakerPositions, rollCallGroups: [...rollCallGroupsFromGroups, ...rollCallGroupsFromVotes], localVoteMarks, assemblyNames, rollCallGroupsFromGroups, rollCallGroupsFromVotes };
+  return { members, speakerPositions, rollCallGroups: [...rollCallGroupsFromGroups, ...rollCallGroupsFromVotes], localVoteMarks, ballots, assemblyNames, rollCallGroupsFromGroups, rollCallGroupsFromVotes };
 }
