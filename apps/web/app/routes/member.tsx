@@ -58,7 +58,7 @@ async function fetchSpeeches(id: string): Promise<SpeechEntry[]> {
 
 /**
  * 「{氏名}（{院}・{選挙区}）の投票記録」: 検索語（氏名・院・選挙区）を含め、評価語は入れない。
- * 衆院は個人の投票記録が公開されていないので「投票記録」と言わず「記録」。
+ * 衆院は本人の投票をまだ載せていないので「投票記録」と言わず「記録」。
  */
 export function pageTitle(detail: MemberDetail, assembly: Assembly | null = null): string {
   const term = currentTerm(detail);
@@ -119,7 +119,7 @@ export interface TabDef {
   kind: TimelineEntry["kind"] | null;
 }
 
-/** 参院: 個人の記名採決がある。衆院: 個人投票は公開されていないので採決タブの代わりに「会派の態度」（推定）。 */
+/** 参院: 個人の記名採決がある。衆院: 記名投票をまだ載せていないので採決タブの代わりに「会派の態度」（推定）。 */
 export const TABS: Record<MemberDetail["house"], TabDef[]> = {
   sangiin: [
     { id: "all", label: "すべて", category: "all", kind: null },
@@ -541,11 +541,11 @@ function FormerLocalNotice({ detail, assembly }: { detail: MemberDetail; assembl
   );
 }
 
-/** 衆院は個人の投票記録が公開されていない事実を、冒頭で 1 文だけ示す（評価はしない）。 */
+/** 衆院で議員ごとの賛否が残るのは記名投票だけであることを、冒頭で示す（評価はしない）。 */
 function ShugiinNotice() {
   return (
     <p className="member-notice">
-      衆議院は個人の投票記録が公開されていません。所属会派の態度は「推定」として区別して示します。
+      衆議院で議員ごとの賛否が残るのは記名投票だけで、まだ載せていません。所属会派の態度は「推定」として区別して示します。
       <a href="/about#facts-heading">記録の範囲について</a>
     </p>
   );

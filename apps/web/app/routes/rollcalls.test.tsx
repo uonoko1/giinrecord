@@ -165,7 +165,7 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
 
   it("検索しなくても（JS が無くても）、どの採決を載せているかが読める", () => {
     renderPage();
-    expect(screen.getByText(/起立採決には議員ごとの票が無く、衆議院は個人の投票記録を公開していません/)).toBeInTheDocument();
+    expect(screen.getByText(/起立採決には議員ごとの票がありません。衆議院の記名投票は、会議録に議員の名前が載りますが、まだ載せていません/)).toBeInTheDocument();
   });
 
   it("議員ごとの記録が公表されているのに載せていない、内閣総理大臣の指名のありかを書く", () => {

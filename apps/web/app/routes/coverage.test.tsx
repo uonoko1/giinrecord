@@ -82,12 +82,12 @@ describe("/coverage 収録範囲", () => {
     expect(src.getAttribute("rel")).toMatch(/noopener/);
   });
 
-  it("衆議院は個人票「なし」を書きつつ、持っている議案情報の回次と件数を出す（データが無いとは書かない、#218 レビュー2）", () => {
+  it("衆議院は個人票を載せていないことを書きつつ、持っている議案情報の回次と件数を出す（データが無いとは書かない、#218 レビュー2）", () => {
     renderPage();
     const rows = dietRows();
     const votes = rows[2]!;
     expect(within(votes).getByRole("link", { name: "衆議院" })).toBeInTheDocument();
-    expect(votes).toHaveTextContent("個人別の投票：なし（一次資料に個人票が無い）");
+    expect(votes).toHaveTextContent("個人別の投票：まだ載せていません（本会議の記名投票だけ、会議録に名前が載る）");
     // 個人票の行に参院の件数を流用しない
     expect(votes).not.toHaveTextContent("5 件");
     const bills = rows[3]!;
@@ -95,7 +95,7 @@ describe("/coverage 収録範囲", () => {
     expect(bills).toHaveTextContent("第219—221回");
     expect(bills).toHaveTextContent("3 件");
     const diet = screen.getByRole("region", { name: "国会" });
-    expect(diet).toHaveTextContent("衆議院は本会議の個人別の投票記録を公表していません");
+    expect(diet).toHaveTextContent("記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）");
     expect(diet).toHaveTextContent("推定");
   });
 

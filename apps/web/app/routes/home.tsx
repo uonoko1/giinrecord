@@ -111,7 +111,7 @@ export default function Home({ data = bundled, membersByAssembly = bundledMember
               </div>
             ))}
           </div>
-          <p className="note">衆議院は個人の投票記録が公開されていないため、会派の態度として別に扱います。</p>
+          <p className="note">衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。議員ページでは、所属会派の態度を「推定」として分けて示します。</p>
         </section>
 
         <section className="section" aria-labelledby="sources-heading">

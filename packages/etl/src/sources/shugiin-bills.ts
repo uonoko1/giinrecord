@@ -9,7 +9,7 @@ import { warekiToIso } from "./sangiin-members.ts";
 /**
  * 衆議院 議案情報（#72）。一覧 gian/kaiji{審議回次}.htm と経過 gian/keika/{id}.htm、どちらも Shift_JIS。
  * 一覧には前の回次から継続している議案（提出回次が小さい）も載る。
- * 衆議院は個人別の投票を公開していない。会派態度を個人の賛否に読み替えるのは推定なので、ここでは原文を写すだけにする。
+ * 衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけ（会議録に載る）。会派態度を個人の賛否に読み替えるのは推定なので、ここでは原文を写すだけにする。
  */
 const BASE = "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian";
 
