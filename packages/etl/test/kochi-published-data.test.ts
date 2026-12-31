@@ -4,7 +4,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalAssemblyMeta, LocalRollCall } from "@seiji-kiroku/shared";
 import { KOCHI_HOST } from "../src/sources/local/kochi/site.ts";
-import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, publishedRoster, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
+import { DATA, groupsArePlausible, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatched, personOf, publishedMembers, publishedMeta, publishedRollCalls, rosterRollCalls, publishedRoster, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-39/` に出したものを、出した後から読み直して数える**（Issue #865）。
@@ -257,7 +257,7 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
   }
   assert.equal(matched, 36, "**36 人すべてを名簿と突き合わせた**");
   // **票の `group` が名簿の会派と一致する**（名簿は今の 1 枚なので最新の議決日で見る。会派の異動は 1 割まで）
-  const all = publishedRollCalls(PREF);
+  const all = rosterRollCalls(PREF);
   const last = all.map((r) => r.date).sort().at(-1);
   const latest = all.find((r) => r.date === last)!.votes.filter((v) => v.memberId !== "");
   const bad = latest.filter((v) => v.group !== rosterGroup.get(v.memberId));

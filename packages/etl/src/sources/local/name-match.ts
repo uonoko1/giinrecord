@@ -136,6 +136,12 @@ export function isLossyName(nameText: string, rosterName: string): boolean {
   return [...a].length < [...b].length && isSubsequence(a, b);
 }
 
+/** 票の氏名が、この人のものとも読めるか（姓だけの「○○議員」や、字の落ちた氏名を含む）。 */
+export function mayMean(nameText: string, name: string): boolean {
+  const text = localNameKey(nameText).replace(/議員$/, "");
+  return text === localNameKey(name) || isLossyName(text, name);
+}
+
 /**
  * 名簿の中で、この氏名とちょうど 1 文字だけ違う議員を出た順に返す（#711）。一次資料どうしの氏名の食い違いを名指しする。
  * 実例は佐賀の `猪村理恵子`（理 U+7406。令和8年6月版 PDF）と `猪村利恵子`（利 U+5229。令和6年2月版 PDF・議員一覧）。

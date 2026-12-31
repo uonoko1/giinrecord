@@ -6,6 +6,7 @@ import { join } from "node:path";
 import type { LocalMember, LocalMemberDetail, LocalRollCall } from "@seiji-kiroku/shared";
 import { buildLocalAssembly, MIYAGI_ASSEMBLY, validateLocalAssemblies, writeLocalAssembly } from "../src/local-assemblies.ts";
 import { keepFormerMembers, MAX_ROSTER_SHRINK, publishedRoster } from "../src/local-former-members.ts";
+import { rosterBehind, termChanges } from "../src/local-term.ts";
 import { dietAssemblies } from "../src/dataset.ts";
 
 // 県の名簿は「いま」の 1 枚だけなので、辞めた人は公開済みの data/ にしか残っていない。
@@ -236,6 +237,88 @@ test("辞めたあとに名簿へ戻った人の昔の票は、留守の間に�
   await month(dir, FEBRUARY, [ji], votes("2", "2026-12-17", "2027-01-20"));
   await month(dir, "2027-03-04T20:30:00.000Z", [ichi], votes("1", "2026-12-17", "2027-01-20", "2027-03-20"));
   assert.deepEqual([dates(await detail(dir, "1")), dates(await detail(dir, "2"))], [["2027-03-20", "2026-12-17"], ["2027-01-20"]]);
+});
+
+// 改選: 5 人が落ちて 5 人が入る。票に姓しか書かない県で、落ちた平井一郎と同じ姓の平井二郎が当選する
+const MAY = "2027-05-04T20:30:00.000Z"; // 5 日
+const JUNE = "2027-06-04T20:30:00.000Z"; // 5 日
+const JULY = "2027-07-04T20:30:00.000Z"; // 5 日
+const AUGUST = "2027-08-04T20:30:00.000Z"; // 5 日
+const surnames = (xs: string) => xs.split("").map((c) => member(`${c.codePointAt(0)!.toString(16)}`, `${c}田 ${c}郎`));
+const STAYED = [A, ...surnames("原岡")];
+const BEFORE = [...STAYED, member("old", "平井 一郎"), ...surnames("石上下中")];
+const AFTER = [...STAYED, member("new", "平井 二郎"), ...surnames("東西南北")];
+/** その日の議場に居た人の票。取得部は、手元の名簿 `roster` で姓を引く */
+const votesOf = (date: string, seated: LocalMember[], roster: LocalMember[]) => rollCall(date, Object.fromEntries(seated.map((m) => {
+  const surname = m.name.split(" ")[0];
+  return [`${surname}議員`, roster.find((r) => r.name.startsWith(`${surname} `))?.id.slice(5) ?? ""];
+})));
+const owners = async (dir: string, date: string) => {
+  const { votes } = JSON.parse(await readFile(join(dir, "assemblies", "pref-04", "rollcalls", "398", `${rollCall(date, {}).id}.json`), "utf8")) as LocalRollCall;
+  return votes.map((v) => v.memberId);
+};
+const idsOf = (ms: LocalMember[]) => ms.map((m) => m.id);
+const nobody = (ms: LocalMember[]) => ms.map(() => "");
+
+test("改選のあと名簿が前の任期のままなら、新しい任期の票を誰にも付けない。名簿が直った月に正しい人へ付き、そのあとも変わらない", async () => {
+  const dir = await newDir();
+  const run = (at: string, roster: LocalMember[], days: readonly (readonly [string, LocalMember[]])[]) => month(dir, at, roster, days.map(([d, seated]) => votesOf(d, seated, roster)));
+  const march = ["2027-03-17", BEFORE] as const;
+  const newTerm = [["2027-05-12", AFTER], ["2027-06-28", AFTER]] as const;
+  await run(MAY, BEFORE, [march]);
+  await run(JUNE, BEFORE, [march, newTerm[0]]);
+  assert.deepEqual([await owners(dir, "2027-03-17"), await owners(dir, "2027-05-12")], [idsOf(BEFORE), nobody(AFTER)]);
+  await run(JULY, BEFORE, [march, ...newTerm]);
+  assert.deepEqual([await owners(dir, "2027-05-12"), await owners(dir, "2027-06-28")], [nobody(AFTER), nobody(AFTER)]);
+  for (const at of [AUGUST, "2027-10-04T20:30:00.000Z"]) {
+    await run(at, AFTER, [march, ...newTerm]);
+    assert.deepEqual(await owners(dir, "2027-03-17"), idsOf(BEFORE), at);
+    for (const [d] of newTerm) assert.deepEqual(await owners(dir, d), idsOf(AFTER), `${at} ${d}`);
+  }
+  const old = await detail(dir, "old");
+  assert.deepEqual([old.current, old.lastListedOn, old.unlistedOn, dates(old)], [false, "2027-03-17", "2027-08-05", ["2027-03-17"]]);
+  assert.equal((await detail(dir, "new")).notListedOn, "2027-03-17");
+});
+
+test("名簿が採決と同時に、または先に直っても、新しい任期の票は新しい人に付く", async () => {
+  for (const rosterFirst of [true, false]) {
+    const dir = await newDir();
+    await month(dir, MAY, BEFORE, [votesOf("2027-03-17", BEFORE, BEFORE)]);
+    if (rosterFirst) await month(dir, JUNE, AFTER, [votesOf("2027-03-17", BEFORE, AFTER)]);
+    await month(dir, JULY, AFTER, [votesOf("2027-03-17", BEFORE, AFTER), votesOf("2027-05-12", AFTER, AFTER)]);
+    assert.deepEqual([await owners(dir, "2027-03-17"), await owners(dir, "2027-05-12")], [idsOf(BEFORE), idsOf(AFTER)]);
+    assert.equal((await detail(dir, "old")).lastListedOn, "2027-05-05", "前の任期のうちに取得した名簿の日は、そのまま");
+  }
+});
+
+test("任期の途中で 3 人まで替わっても、補選で 4 人増えても、名簿の直る前の採決を不明にしない", async () => {
+  for (const [stay, joined] of [[BEFORE.slice(0, -3), "東西南"], [BEFORE, "東西南北"]] as const) {
+    const dir = await newDir();
+    await month(dir, MAY, BEFORE, [votesOf("2027-03-17", BEFORE, BEFORE)]);
+    await month(dir, JUNE, BEFORE, [votesOf("2027-03-17", BEFORE, BEFORE), votesOf("2027-05-12", [...stay, ...surnames(joined)], BEFORE)]);
+    assert.deepEqual(await owners(dir, "2027-05-12"), [...idsOf(stay), ...[...joined].map(() => "")]);
+  }
+});
+
+test("2 回目の改選でも、名簿が 1 つ前の任期のままなら、いちばん新しい任期の票だけを付けない", () => {
+  const third = [...STAYED, ...surnames("春夏秋冬雪")];
+  const days = [votesOf("2027-03-17", BEFORE, AFTER), votesOf("2027-05-12", AFTER, AFTER), votesOf("2031-05-14", third, AFTER)];
+  assert.deepEqual(termChanges(days), [{ lastDay: "2027-03-17", firstDay: "2027-05-12" }, { lastDay: "2027-05-12", firstDay: "2031-05-14" }]);
+  assert.equal(rosterBehind(AFTER, days)?.firstDay, "2031-05-14");
+  assert.equal(rosterBehind(third, days), undefined);
+});
+
+test("改選のあとに 1 人が辞めて補選で替わっても、名簿が新しい任期のものなら不明にしない", async () => {
+  const dir = await newDir();
+  const later = [...AFTER.slice(0, -1), ...surnames("谷")];
+  const days = (roster: LocalMember[], all: readonly (readonly [string, LocalMember[]])[]) => all.map(([d, seated]) => votesOf(d, seated, roster));
+  const past = [["2027-03-17", BEFORE], ["2027-05-12", AFTER]] as const;
+  await month(dir, MAY, BEFORE, days(BEFORE, past.slice(0, 1)));
+  await month(dir, JUNE, AFTER, days(AFTER, past));
+  await month(dir, JULY, AFTER, days(AFTER, [...past, ["2027-06-28", later]]));
+  assert.deepEqual(await owners(dir, "2027-06-28"), [...idsOf(AFTER.slice(0, -1)), ""]);
+  await month(dir, AUGUST, later, days(later, [...past, ["2027-06-28", later], ["2027-08-01", later]]));
+  assert.deepEqual([await owners(dir, "2027-05-12"), await owners(dir, "2027-08-01")], [idsOf(AFTER), idsOf(later)]);
 });
 
 test("公開済みの議員を含まないデータは書かない", async () => {

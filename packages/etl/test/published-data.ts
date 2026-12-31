@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { LocalAssemblyMeta, LocalMember, LocalRollCall, LocalUnmatchedName } from "@seiji-kiroku/shared";
 import { countMismatchesOf, lossyNameMatchesOf, sessionRosterCoverageOf } from "../src/local-assemblies.ts";
+import { rosterBehind } from "../src/local-term.ts";
 
 /**
  * 本番 `data/` を読むテストの共有の入口。
@@ -66,6 +67,21 @@ export const publishedMembers = (pref: LocalPref): LocalMember[] =>
 /** いまの名簿に載っている議員 */
 export const publishedRoster = (pref: LocalPref): LocalMember[] => publishedMembers(pref).filter((m) => m.current);
 
+/**
+ * 名簿で読んだ採決。改選のあと県が名簿を直すまでは、新しい任期の採決を誰にも付けないので（`rosterBehind`）、そのあいだだけ全部の採決より少ない。
+ * 誰にも付いていないことは `published-invariants.test.ts` が見る。
+ */
+export const rosterRollCalls = (pref: LocalPref): LocalRollCall[] => {
+  const all = publishedRollCalls(pref);
+  const behind = rosterBehind(publishedRoster(pref), all);
+  return behind ? all.filter((rc) => rc.date < behind.firstDay) : all;
+};
+/** 名簿で読んだ採決に、名簿に寄らなかった票がある氏名 */
+export const rosterUnmatched = (pref: LocalPref): LocalUnmatchedName[] => {
+  const read = new Set(rosterRollCalls(pref).map((rc) => rc.id));
+  return publishedUnmatched(pref).filter((u) => u.rollCallIds.some((id) => read.has(id)));
+};
+
 /** 議員の行に出してよい欄。名簿に載っていても、住所・電話・写真は出さない */
 const MEMBER_FIELDS: readonly string[] = ["asOf", "assemblyId", "counts", "current", "district", "group", "id", "kana", "lastListedOn", "name", "notListedOn", "profileUrl", "rosterId", "sourceUrl", "unlistedOn"];
 export const extraMemberFields = (pref: LocalPref): string[] =>
@@ -127,11 +143,11 @@ export const measuredCoverage = (pref: LocalPref): LocalAssemblyMeta["sessionRos
 };
 
 /**
- * 全会期の `sessionRosterCoverage` を、元職も名簿に居る人として数え直したもの。元職の票は本人に付いているので、分からない氏名に数えない。
+ * 名簿で読んだ全会期の `sessionRosterCoverage` を、元職も名簿に居る人として数え直したもの。元職の票は本人に付いているので、分からない氏名に数えない。
  * これで席が大きく入れ替わっていれば、選挙の前の会期をいまの名簿だけで読んでいる。元職を外して数えると、改選のたびに正しいデータが赤くなる。
  */
 export const coverageWithFormer = (pref: LocalPref): LocalAssemblyMeta["sessionRosterCoverage"] =>
-  sessionRosterCoverageOf(publishedRollCalls(pref), publishedMembers(pref).map(({ id }) => ({ id })));
+  sessionRosterCoverageOf(rosterRollCalls(pref), publishedMembers(pref).map(({ id }) => ({ id })));
 
 /** 測った範囲の採決から数え直した `meta.json`。`meta.json` そのものの一致は `published-invariants.test.ts` が見る */
 export const measuredMeta = (pref: LocalPref): LocalAssemblyMeta => {

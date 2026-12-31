@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { buildLocalAssembly, defaultSessionsFor, describeUnmatched, LOCAL_SOURCES, validateLocalAssemblies, writeLocalAssembly } from "./local-assemblies.ts";
 import { keepFormerMembers, publishedRoster } from "./local-former-members.ts";
+import { rosterBehind } from "./local-term.ts";
 import { publishedSessions, runKeepingPublished } from "./local-published-sessions.ts";
 import { dietAssemblies, readSessionsOnDisk } from "./dataset.ts";
 
@@ -30,6 +31,8 @@ const published = explicitSessions ? [] : await publishedSessions(DATA, source.a
 const fetched = await runKeepingPublished(source, published, { sessions, fetchedAt, log: (line) => console.log(line) });
 const run = keepFormerMembers(await publishedRoster(DATA, source.assembly.id), fetched, fetchedAt);
 for (const m of run.roster.members) if (!m.current) console.log(`${m.id} ${m.name}: not in the roster since ${m.unlistedOn} (last listed on ${m.lastListedOn}); kept as a former member`);
+const behind = rosterBehind(run.roster.members.filter((m) => m.current), run.rollCalls);
+if (behind) console.warn(`the roster still lists the previous term; votes from ${behind.firstDay} on are left unmatched until the assembly updates it`);
 const built = buildLocalAssembly({
   assembly: source.assembly,
   members: run.roster.members,

@@ -6,7 +6,7 @@ import { runShimane, type Fetcher } from "../src/sources/local/shimane/index.ts"
 import { PETITION_INDEX_URL } from "../src/sources/local/shimane/petitions.ts";
 import { DISTRICT_PAGES } from "../src/sources/local/shimane/roster.ts";
 import { parseVotePdf } from "../src/sources/local/shimane/votes-pdf.ts";
-import { MEASURED, measuredCoverage, publishedMeta, publishedRollCalls, publishedUnmatched } from "./published-data.ts";
+import { MEASURED, measuredCoverage, publishedMeta, publishedRollCalls, rosterUnmatched } from "./published-data.ts";
 import { before, on, speakers, vices } from "./shimane-speakers.ts";
 
 /**
@@ -133,7 +133,7 @@ test("#1273 本番 pref-32: いまの名簿に居ない出川桃子の票は、�
   const votes = added.flatMap((r) => r.votes).filter((v) => v.memberId === "");
   assert.deepEqual([...new Set(votes.map((v) => v.nameText))], ["出川桃子"]);
   assert.equal(votes.length, 416);
-  assert.deepEqual(publishedUnmatched("pref-32").map((u) => u.nameText), ["出川桃子"]);
+  assert.deepEqual(rosterUnmatched("pref-32").map((u) => u.nameText), ["出川桃子"]);
 });
 
 test("#1273 本番 pref-32: 任期の内側の会期は、読めたか、読めないと記録されているかのどちらかである", () => {
