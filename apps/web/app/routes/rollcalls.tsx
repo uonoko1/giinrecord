@@ -12,7 +12,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
 import { LawNameSource, MatchedLawNames } from "../components/MatchedLawNames";
 import { TitleSearch } from "../components/TitleSearch";
-import { UnrecordedBills } from "../components/UnrecordedBills";
+import { UnrecordedBills, useUnrecordedHits } from "../components/UnrecordedBills";
 import { searchTitles } from "../lib/title-search";
 
 // `/rollcalls` と `/rollcalls/:session` はどちらも prerender する（app/lib/prerender.ts）。
@@ -87,6 +87,7 @@ export function RollCallsPage({
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
   const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
+  const unrecorded = useUnrecordedHits(query);
   const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf, lawsOf).hits.length - hits.length;
   const folded = session === undefined && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
   const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
@@ -134,6 +135,7 @@ export function RollCallsPage({
             shown={hits.length}
             split={split}
             total={all.length}
+            withoutVotes={unrecorded === "failed" ? 0 : unrecorded.length}
           />
         )}
         {elsewhere > 0 && (
@@ -167,7 +169,7 @@ export function RollCallsPage({
           className="rollcalls"
           onExpand={() => setExpanded(true)}
         />
-        {query.trim() !== "" && <UnrecordedBills query={query} />}
+        <UnrecordedBills query={query} hits={unrecorded} />
 
         <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
           {sessions.map((s) => (

@@ -1,5 +1,7 @@
 import { useId } from "react";
 
+const NOT_FOUND_HINT = "正式な件名で載せているので、ニュースの呼び名では見つからないことがあります。件名に入っていそうな短い語でさがしてください。";
+
 /** 採決・表決の一覧を案件名で絞る欄（国会と地方で共通）。JavaScript が無いと動かないので、その環境では CSS で隠す。 */
 export function TitleSearch({
   label,
@@ -10,6 +12,7 @@ export function TitleSearch({
   shown,
   split,
   total,
+  withoutVotes = 0,
 }: {
   label: string;
   placeholder: string;
@@ -21,6 +24,8 @@ export function TitleSearch({
   /** 入力をそのまま含むものは無く、区切った語をすべて含むものを出している */
   split: boolean;
   total: number;
+  /** 議員ごとの票が無い議案のうち、一致した件数。一覧の下に出している */
+  withoutVotes?: number;
 }) {
   const id = useId();
   const all = `${scope} ${total.toLocaleString("ja-JP")} 件`;
@@ -33,7 +38,7 @@ export function TitleSearch({
       <p className="note" role="status">
         {query.trim() !== "" &&
           (shown === 0
-            ? `${all}に、${label}が「${query}」に一致するものはありません。正式な件名で載せているので、ニュースの呼び名では見つからないことがあります。件名に入っていそうな短い語でさがしてください。`
+            ? `${all}に、${label}が「${query}」に一致するものはありません。${withoutVotes > 0 ? `議員ごとの票が無い議案には ${withoutVotes.toLocaleString("ja-JP")} 件あり、下に出しています。` : NOT_FOUND_HINT}`
             : `${split ? `「${query}」と続けて書いた${label}はありません。語に区切ると一致` : `「${query}」に一致`} ${shown.toLocaleString("ja-JP")} 件（${all}のうち）`)}
       </p>
     </div>

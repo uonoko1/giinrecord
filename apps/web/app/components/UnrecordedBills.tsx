@@ -8,17 +8,19 @@ import { MoreButton } from "./MoreButton";
 const FOLD = 10;
 
 type Loaded = readonly UnrecordedBill[] | "loading" | "failed";
+export type UnrecordedHits = readonly UnrecordedBill[] | "failed";
 
 async function fetchBills(): Promise<Loaded> {
   const url = `/${UNRECORDED_BILLS_PATH}`;
   return (await readJsonOrNull<UnrecordedBill[]>(await fetch(url), url)) ?? "failed";
 }
 
-/** 採決一覧の検索の続き。採決のページが無い議案について、無い理由と公式の経過への道を出す。 */
-export function UnrecordedBills({ query }: { query: string }) {
+/** 採決のページが無い議案のうち、検索に一致するもの。一覧は、はじめて検索したときに読む。 */
+export function useUnrecordedHits(query: string): UnrecordedHits {
   const [bills, setBills] = useState<Loaded>("loading");
-  const [expandedFor, setExpandedFor] = useState<string>();
+  const searching = query.trim() !== "";
   useEffect(() => {
+    if (!searching) return;
     let live = true;
     fetchBills()
       .catch((): Loaded => "failed")
@@ -26,11 +28,16 @@ export function UnrecordedBills({ query }: { query: string }) {
     return () => {
       live = false;
     };
-  }, []);
+  }, [searching]);
 
-  if (bills === "loading") return null;
-  if (bills === "failed") return <p className="rollcalls-unrecorded">議員ごとの票が無い議案の一覧は、取得に失敗しました。</p>;
-  const { hits } = searchTitles(bills, query, (b) => b.title, (b) => b.laws);
+  if (!searching || bills === "loading") return [];
+  return bills === "failed" ? bills : searchTitles(bills, query, (b) => b.title, (b) => b.laws).hits;
+}
+
+/** 採決一覧の検索の続き。採決のページが無い議案について、無い理由と公式の経過への道を出す。 */
+export function UnrecordedBills({ query, hits }: { query: string; hits: UnrecordedHits }) {
+  const [expandedFor, setExpandedFor] = useState<string>();
+  if (hits === "failed") return <p className="rollcalls-unrecorded">議員ごとの票が無い議案の一覧は、取得に失敗しました。</p>;
   if (hits.length === 0) return null;
   const rows = expandedFor === query ? hits : hits.slice(0, FOLD);
   return (
