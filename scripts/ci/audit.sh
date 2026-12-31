@@ -5,6 +5,7 @@
 #
 # Ignore file format (one per line; `#` comments and blank lines ignored):
 #   GHSA-xxxx-xxxx-xxxx  YYYY-MM-DD  why this is acceptable here (issue link)
+# Exit: 0 = no high+ left, 1 = high+ left (or an invalid ignore line), 2 = pnpm audit gave no verdict.
 # The entry stops working after the date, so every exception is revisited. Dependabot (enabled on the repo)
 # opens the fix PRs; this gate only makes sure a new high+ advisory cannot slip into main unnoticed.
 #   Tests: scripts/ci/test/audit.test.sh (pnpm is stubbed; AUDIT_IGNORE_FILE / AUDIT_TODAY are for tests)
@@ -21,8 +22,10 @@ export JSON IGNORE_FILE TODAY
 node - <<'JS'
 const fs = require("fs");
 let data;
-try { data = JSON.parse(process.env.JSON); } catch { console.error("audit: pnpm audit did not return JSON:\n" + process.env.JSON.slice(0, 500)); process.exit(1); }
-const advisories = Object.values(data.advisories ?? {});
+try { data = JSON.parse(process.env.JSON); } catch { /* reported below */ }
+// When the registry is unreachable, pnpm prints {"error": …} — valid JSON without `advisories`.
+if (!data?.advisories) { console.error("audit: pnpm audit gave no verdict:\n" + process.env.JSON.slice(0, 500)); process.exit(2); }
+const advisories = Object.values(data.advisories);
 const today = process.env.TODAY;
 
 const ignores = new Map(); // id → { until, why }

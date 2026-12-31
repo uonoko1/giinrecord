@@ -28,7 +28,7 @@ name: Security alerts
 #   「GitHub の設定・状態を毎日見て Issue を開閉する」列に並べるのが既存の形だと判断した。
 on:
   schedule:
-    - cron: "53 21 * * *"   # 毎日 06:53 JST。branch-protection(06:23) / environment-protection(06:41) とずらす
+    - cron: "53 4 * * *"   # 毎日 13:53 JST。06:00 JST に始まり 2 時間半ほどかかるデータ更新（etl.yml）と重ねない
   pull_request:
     # 検査そのものを触る PR では、その場で走らせて壊れていないことを見る
     paths:
@@ -37,6 +37,9 @@ on:
       - "deploy/monitor/security-alerts-report.sh"
       - "deploy/test/security-alerts.test.sh"
       - "deploy/test/security-alerts-report.test.sh"
+      - "scripts/ci/audit.sh"
+      - "scripts/ci/audit-report.sh"
+      - "scripts/ci/test/audit-report.test.sh"
   workflow_dispatch:
 # **`secret-scanning` も `dependabot-alerts` も、`permissions:` に書けるキーではない。**
 # 実測（actionlint、2026-09-13。GitHub が受け付けるスコープの一覧そのもの）:
@@ -77,6 +80,7 @@ jobs:
         run: |
           bash deploy/test/security-alerts.test.sh
           bash deploy/test/security-alerts-report.test.sh
+          bash scripts/ci/test/audit-report.test.sh
       # App が置かれていなければ**この step ごと飛ぶ**（`steps.app.outputs.token` は空になり、下は PAT に落ちる）。
       # `permission-*` は**この検査に要るものだけ**に絞る: 2 つのフィードを読む
       # `secret-scanning-alerts: read` と `vulnerability-alerts: read`（**Dependabot アラートの
@@ -107,4 +111,19 @@ jobs:
         run: |
           bash deploy/monitor/security-alerts-report.sh \
             "$GITHUB_REPOSITORY" \
+            "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      # data/ だけの PR は audit で赤にならない（scripts/ci/audit-pr.sh）ので、main の脆弱性はここで毎日見る。
+      # 上のアラートが赤でも走らせる。Dependabot のアラートとは別の Issue にする（読む権限が切れても、こちらは動く）。
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        with: { node-version-file: .nvmrc }
+      - name: pnpm audit of main → Issue
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/ci/audit-report.sh \
             "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
