@@ -1,5 +1,6 @@
 import type { RollCall, VoteValue } from "@seiji-kiroku/shared";
-import { fetchText, lastFetchHitNetwork, sleep } from "../fetch.ts";
+import { lastFetchHitNetwork, doSleep } from "../fetch.ts";
+import { fetchKokkaiJson } from "./kokkai-fetch.ts";
 import { REQUEST_INTERVAL_MS } from "./kokkai-speeches.ts";
 
 /**
@@ -54,9 +55,9 @@ export async function fetchShugiinRollCalls(session: number, onUnread: (e: Shugi
 }
 
 async function fetchJson(url: string, session: number): Promise<unknown> {
-  const text = await fetchText(url, "utf-8", { noCache: true, session });
-  if (lastFetchHitNetwork()) await sleep(REQUEST_INTERVAL_MS);
-  return JSON.parse(text);
+  const json = await fetchKokkaiJson(url, session);
+  if (lastFetchHitNetwork()) await doSleep(REQUEST_INTERVAL_MS);
+  return json;
 }
 
 /** 記名投票の宣言がある会議録の id。 */

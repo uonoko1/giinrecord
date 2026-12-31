@@ -77,7 +77,7 @@ async function etl(roster: readonly Member[]): Promise<{ code: number; log: stri
       const CLI = ${JSON.stringify(new URL("cli.ts", src).href)};
       export async function resolve(spec, ctx, next) {
         const r = await next(spec, ctx);
-        const to = ctx.parentURL === CLI ? MAP.get(r.url) : undefined;
+        const to = ctx.parentURL === CLI || ctx.parentURL === new URL("kokkai.ts", CLI).href ? MAP.get(r.url) : undefined;
         return to ? { ...r, url: to, shortCircuit: true } : r;
       }
       export async function load(url, ctx, next) {

@@ -1,4 +1,5 @@
-import { fetchText, sleep, lastFetchHitNetwork } from "../fetch.ts";
+import { doSleep, lastFetchHitNetwork } from "../fetch.ts";
+import { fetchKokkaiJson } from "./kokkai-fetch.ts";
 import { REQUEST_INTERVAL_MS } from "./kokkai-speeches.ts";
 
 /**
@@ -154,11 +155,11 @@ export async function fetchCommitteeAttendance(session: number): Promise<Committ
   const out: CommitteeMeeting[] = [];
   let start: number | null = 1;
   while (start !== null) {
-    const page = parseAttendancePage(JSON.parse(await fetchText(attendancePageUrl(session, start), "utf-8", { noCache: true, session })), session);
+    const page = parseAttendancePage(await fetchKokkaiJson(attendancePageUrl(session, start), session), session);
     out.push(...page.meetings);
     start = page.nextRecordPosition;
     // 間隔を空けるのはリクエストの間。キャッシュ命中（#294）は出していないので待たない
-    if (start !== null && lastFetchHitNetwork()) await sleep(REQUEST_INTERVAL_MS);
+    if (start !== null && lastFetchHitNetwork()) await doSleep(REQUEST_INTERVAL_MS);
   }
   return out;
 }

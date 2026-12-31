@@ -1,5 +1,6 @@
 import type { House, Speech } from "@seiji-kiroku/shared";
-import { NDL_API_INTERVAL_MS, fetchText, sleep, lastFetchHitNetwork } from "../fetch.ts";
+import { NDL_API_INTERVAL_MS, doSleep, lastFetchHitNetwork } from "../fetch.ts";
+import { fetchKokkaiJson } from "./kokkai-fetch.ts";
 
 /**
  * 国会会議録検索システム 検索用API（https://kokkai.ndl.go.jp/api.html）。
@@ -129,10 +130,10 @@ export async function fetchSpeeches(session: number, house: House = "sangiin", s
   const out: Speech[] = [];
   let start: number | null = 1;
   while (start !== null) {
-    const page = parseSpeechPage(JSON.parse(await fetchText(speechPageUrl(session, start, house, scope), "utf-8", { noCache: true, session })), house);
+    const page = parseSpeechPage(await fetchKokkaiJson(speechPageUrl(session, start, house, scope), session), house);
     out.push(...page.speeches);
     start = page.nextRecordPosition;
-    if (start !== null && lastFetchHitNetwork()) await sleep(REQUEST_INTERVAL_MS);
+    if (start !== null && lastFetchHitNetwork()) await doSleep(REQUEST_INTERVAL_MS);
   }
   return out;
 }
