@@ -92,12 +92,14 @@ export interface FetchOpts {
  *   11/12         `Error: HTTP 504 https://www.shugiin.go.jp/.../gian/keika/1DDE08A.htm`
  * `other side closed` は相手が閉じた keep-alive 接続を再利用した典型で、やり直せば通る。間欠的。
  *
- * 再試行しない: 404（「無い」は正常。#103）・他の 4xx・500（相手のバグは繰り返しても変わらない）・
+ * 500 も一時的に返る: 国会会議録 API が 2026-12-31 に 1 度だけ 500 を返し、40 分の取得が止まった（run 52936717285）。
+ * 同じ URL は 1〜2 分後には 200 だった。
+ * 再試行しない: 404（「無い」は正常。#103）・他の 4xx・
  * TypeError 以外の例外（AbortError などの中断は意図されたもの）。
  * 再試行は回数を後で数えられるよう、毎回 stderr に 1 行出す。
  */
 export const FETCH_MAX_ATTEMPTS = 3;
-export const RETRY_STATUSES: ReadonlySet<number> = new Set([502, 503, 504]);
+export const RETRY_STATUSES: ReadonlySet<number> = new Set([500, 502, 503, 504]);
 export const GATEWAY_RETRY_INTERVAL_MS = HTML_INTERVAL_MS * 5;
 
 // 差し替え口を本番経路に出さない: 渡さなかった側は globalThis.fetch と実物の sleep。
@@ -158,7 +160,7 @@ export async function fetchTextOr404(url: string, encoding: "utf-8" | "shift_jis
 }
 
 /**
- * 最後に得た Response を返す（502/503/504 も含む。ステータスの判定は呼び出し側）。
+ * 最後に得た Response を返す（500/502/503/504 も含む。ステータスの判定は呼び出し側）。
  * TypeError 以外の例外と、試し尽くした TypeError は URL と試行回数を付けて投げる。
  */
 export async function fetchWithRetry(url: string): Promise<Response> {
