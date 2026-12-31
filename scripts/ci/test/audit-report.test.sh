@@ -65,7 +65,7 @@ t_lifecycle() {
   is '.[0].comments | length' 0 "同じ件ではコメントも足さない"
   day "$(adv GHSA-aaaa-bbbb-cccc GHSA-dddd-eeee-ffff)"
   is length 1 "別の件が増えても Issue は 1 件"
-  is '.[0].comments[-1].body | contains("GHSA-dddd-eeee-ffff")' true "増えた件はコメントで知らせる"
+  is '.[0].comments[-1].body // "" | contains("GHSA-dddd-eeee-ffff")' true "増えた件はコメントで知らせる"
   day "$DOWN"
   is "$OPEN" "$FOUND|$UNKNOWN" "調べられない日に、見つけた Issue を閉じない"
   day "$(adv)"

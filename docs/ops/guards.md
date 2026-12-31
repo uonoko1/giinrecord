@@ -133,7 +133,7 @@ grep してから起票してください（**今日の 5 件はそこにあり�
 | 利用者本人の個人アドレスが追跡ファイルに入る | `scripts/ci/forbidden-patterns.sh` の `personal-address` 規則（#1111。2026-09-28 に 3 本の PR が計 7 行を入れかけ、3 回ともレビュアーだけが見つけた）。架空アドレスの綴りは `packages/etl/test/fake-addresses.ts` の `FAKE_ADDRESSES` を使う |
 | 変異が「当たりはしたが、狙った箇所ではない」まま測って偽の数字を出す | `scripts/dev/mutate.sh` が当てた差分を毎回標準エラーに出す（何行・どの行）。宣言して止めたいときは `--expect`（違えば exit 5 でコマンドを走らせない。ただし「その文字列が在るか」しか見ないので、止める力は宣言した分だけ——全件に効くのは差分のほう）、式を書きたくないときは `--from` / `--to` の逐語置換。`scripts/dev/test/mutate.test.sh` が両側を測る（#1114。md5 は「変わったか」しか見ないので、`$` がシェルに食われて式が化けても通る——**少なくとも 6 回・4 人以上が踏んだ**（#1100 / #1115 の 2 回 / #1122 / #1124 の 2 回。2026-09-30 時点の記録。**同一の担当者が別 PBI で 2 回踏んだ疑いも在るが確かめていない**）） |
 | 高深刻度の脆弱性を無期限に放置する | `scripts/ci/audit.sh`（`audit-ignore.txt` の例外は必ず期限付き）と `scripts/ci/audit-ignore.txt`（#133）。main は `scripts/ci/audit-report.sh` が毎日見て Issue にする |
-| 依存部品に脆弱性が公表されただけで、毎朝のデータが公開されなくなる | `scripts/ci/audit-pr.sh`（data/ の .json だけを変える PR では、必須の検査 audit を赤にしない。main と比べられないときは赤のまま）。テストは `scripts/ci/test/audit-pr.test.sh` |
+| 依存部品に脆弱性が公表されただけで、毎朝のデータが公開されなくなる | `scripts/ci/audit-pr.sh`（data/ の .json だけを変える PR では、必須の検査 audit を赤にしない。main と比べられないときは `差分を取れない` などの理由を出して赤のまま）。テストは `scripts/ci/test/audit-pr.test.sh` |
 | shellcheck の対象・版が CI と手元でずれる | `scripts/ci/shellcheck.sh`（`--list` の対象と `--pinned-version` の固定版が 1 か所。#154/#552） |
 | ビルド成果物がリポジトリに入る | `apps/web/app/lib/repo-hygiene.test.ts`（`check-ignore` で判定。文字列一致ではなく git の判定） |
 | 測定の作業ゴミが git status に残り、マージ済み worktree が消えず、守りが毎回鳴って本物の取りこぼしと見分けられなくなる | 置き場所は 1 つに決めてある。`apps/web/app/lib/repo-hygiene.test.ts` が check-ignore で両側を測る——`.measure/` が無視されること、および `成果物を黙って捨てない`（名前が似ているだけのものと data/ 配下）が無視されないこと。`scripts/po/worktree-sweep.sh` は `未追跡（?? ）の作業ディレクトリ` だけを守り 1 から外す（#787/#769/#726） |
