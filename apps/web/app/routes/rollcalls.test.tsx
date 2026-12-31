@@ -176,6 +176,23 @@ describe("RollCallsPage 略称", () => {
     expect(within(found).getByRole("link", { name: "e-Gov法令検索" })).toHaveAttribute("href", "https://laws.e-gov.go.jp/law/346AC0000000077");
   });
 
+  it("旧名称の改正案をいまの名称でさがすと、採決にも票の無い議案にも、いまの名称と法律のページを示す", async () => {
+    const renamed = [{ lawId: "354AC0000000049", abbreviations: ["省エネ法"], otherTitles: [{ title: "エネルギーの使用の合理化及び非化石エネルギーへの転換等に関する法律" }] }];
+    const title = "エネルギーの使用の合理化等に関する法律の一部を改正する法律案";
+    vi.stubGlobal("fetch", respond([{ ...UNRECORDED[0], title, laws: renamed }]));
+    render(
+      <MemoryRouter>
+        <RollCallsPage rollcalls={[{ ...rollcalls[0], title, laws: renamed }, ...rollcalls.slice(1)]} session={undefined} onSessionChange={vi.fn()} meta={meta} />
+      </MemoryRouter>,
+    );
+    await userEvent.type(screen.getByRole("searchbox"), "非化石エネルギー");
+    const unrecorded = await screen.findByRole("region", { name: "議員ごとの票が無いもの" });
+    for (const row of [screen.getByRole("link", { name: title }).closest("li")!, within(unrecorded).getByText(title).closest("li")!]) {
+      expect(row).toHaveTextContent("いまの名称「エネルギーの使用の合理化及び非化石エネルギーへの転換等に関する法律」（e-Gov法令検索）");
+      expect(within(row).getByRole("link", { name: "e-Gov法令検索" })).toHaveAttribute("href", "https://laws.e-gov.go.jp/law/354AC0000000049");
+    }
+  });
+
   it("件名の語で見つかった行には、略称を書かない", async () => {
     renderRow();
     await userEvent.type(screen.getByRole("searchbox"), "教育職員");
@@ -185,7 +202,7 @@ describe("RollCallsPage 略称", () => {
 
   it("略称の出典・利用条件・利用した日・加工したことを、検索しなくても書く", () => {
     renderRow();
-    expect(screen.getByText(/法律の略称の出典/)).toHaveTextContent("法令API Version 2（e-Gov法令検索）、公共データ利用規約（第1.0版）（2026.12.31 02:40 に利用）。議員レコードが作成。");
+    expect(screen.getByText(/法律の略称と名称の出典/)).toHaveTextContent("法令API Version 2（e-Gov法令検索）、公共データ利用規約（第1.0版）（2026.12.31 02:40 に利用）。議員レコードが作成。");
   });
 });
 

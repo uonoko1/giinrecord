@@ -3,7 +3,7 @@
 ## Sub-features
 
 - `/rollcalls/` 回次ごとの採決一覧（`ul.rollcalls-list` → `li.rollcalls-item` → `/rollcalls/<回次>/<id>`）、`/rollcalls/<回次>/`
-- `/rollcalls/` の検索（`input[type=search]`）: 件名でさがす。そのまま含む件名が無ければ、2 字以上に区切った語をすべて含むものを出す（「国旗損壊罪」）。一致した「議員ごとの票が無い議案」は下の `.rollcalls-unrecorded` に出る（例: 「政治資金規正法」。`/data/bills/unrecorded.json` を打ったときに取る）。件名の法律の略称（「給特法」「AI法」）でも見つかり、その行に `.matched-abbreviation`「略称「給特法」（e-Gov法令検索）」が付く
+- `/rollcalls/` の検索（`input[type=search]`）: 件名でさがす。そのまま含む件名が無ければ、2 字以上に区切った語をすべて含むものを出す（「国旗損壊罪」）。一致した「議員ごとの票が無い議案」は下の `.rollcalls-unrecorded` に出る（例: 「政治資金規正法」。`/data/bills/unrecorded.json` を打ったときに取る）。件名の法律の略称（「給特法」「AI法」）でも見つかり、その行に `.matched-law-name`「略称「給特法」（e-Gov法令検索）」が付く。名称が変わった法律は、旧名称といまの名称のどちらでも両方の改正案が出る（「非化石エネルギーへの転換」で、いまの名称と違う件名の省エネ法の改正案）
 - `/rollcalls/<回次>/<id>` 1 件の採決: 賛否の表（本人の記録は事実、衆院は会派の態度＝推定）。氏名の横に採決の日の選挙区、「選挙区でさがす」（`.rollcall-district select`）でその選挙区の票だけを出す。選んだ値は `?district=`
 - `/assemblies/` 国会と地方議会 11 県の一覧（`a[href^="/assemblies/pref-"]` が 11。S-09）、`/assemblies/<id>` と `/assemblies/<id>/rollcalls`（地方の表決。#791）。`/assemblies/<id>` の議員は選挙区ごとに並び、JS なしで選挙区から議員に着けるのはここだけ（国会は `details` の中）
 

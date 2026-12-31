@@ -10,7 +10,7 @@ import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
-import { AbbreviationSource, MatchedAbbreviations } from "../components/MatchedAbbreviations";
+import { LawNameSource, MatchedLawNames } from "../components/MatchedLawNames";
 import { TitleSearch } from "../components/TitleSearch";
 import { UnrecordedBills } from "../components/UnrecordedBills";
 import { searchTitles } from "../lib/title-search";
@@ -156,7 +156,7 @@ export function RollCallsPage({
                   {" ・ "}第{r.session}回国会{" ・ "}
                   {r.result}
                 </p>
-                <MatchedAbbreviations laws={r.laws} query={query} />
+                <MatchedLawNames title={r.title} laws={r.laws} query={query} />
               </li>
             ))}
           </ul>
@@ -179,7 +179,7 @@ export function RollCallsPage({
 
         <footer className="rollcall-source">
           <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>
-          {abbreviations && <AbbreviationSource source={abbreviations} />}
+          {abbreviations && <LawNameSource source={abbreviations} />}
           <p>評価・採点はしません。記録をそのまま並べています。</p>
         </footer>
       </main>

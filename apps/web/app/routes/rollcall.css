@@ -65,8 +65,8 @@
 .rollcalls-item a:hover { text-decoration: underline; }
 .rollcalls-meta { font-size: 12px; color: var(--muted); }
 .rollcalls-meta time { color: var(--brass); font-weight: 700; }
-.matched-abbreviation { font-size: 12px; color: var(--muted); }
-.matched-abbreviation a { font-size: inherit; color: inherit; text-decoration: underline; }
+.matched-law-name { font-size: 12px; color: var(--muted); }
+.matched-law-name a { font-size: inherit; color: inherit; text-decoration: underline; }
 
 /* 出典（一覧） */
 .rollcall-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
