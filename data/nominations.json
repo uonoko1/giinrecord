@@ -1,0 +1,8914 @@
+[
+ {
+  "date": "2026-02-18",
+  "house": "sangiin",
+  "id": "221-0218-v001",
+  "outcomeText": "以上の結果、投票の過半数を得た者がなかったので、決選投票が行われた。",
+  "session": 221,
+  "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0218-v001.pdf",
+  "tallies": [
+   {
+    "ballot": "高市早苗",
+    "count": 123
+   },
+   {
+    "ballot": "小川淳也",
+    "count": 58
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "count": 25
+   },
+   {
+    "ballot": "神谷宗幣",
+    "count": 15
+   },
+   {
+    "ballot": "田村智子",
+    "count": 7
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "count": 5
+   },
+   {
+    "ballot": "水岡俊一",
+    "count": 5
+   },
+   {
+    "ballot": "伊波洋一",
+    "count": 2
+   },
+   {
+    "ballot": "百田尚樹",
+    "count": 2
+   },
+   {
+    "ballot": "福島みずほ",
+    "count": 2
+   },
+   {
+    "ballot": "安野貴博",
+    "count": 1
+   },
+   {
+    "ballot": "白票",
+    "count": 1
+   }
+  ],
+  "title": "内閣総理大臣の指名（１回目の投票）",
+  "total": 246,
+  "votes": [
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010001",
+    "nameText": "青木 一彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022003",
+    "nameText": "赤松 健"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998003",
+    "nameText": "浅尾 慶一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016004",
+    "nameText": "朝日 健太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_014002",
+    "nameText": "阿達 雅志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001006",
+    "nameText": "有村 治子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022004",
+    "nameText": "生稲 晃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007007",
+    "nameText": "石井 準一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010005",
+    "nameText": "石井 浩郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013010",
+    "nameText": "石田 昌宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010008",
+    "nameText": "磯崎 仁彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013006",
+    "nameText": "井上 義行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010009",
+    "nameText": "猪口 邦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016010",
+    "nameText": "今井 絵理子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019005",
+    "nameText": "岩本 剛人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025010",
+    "nameText": "いんどう周作"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010013",
+    "nameText": "上野 通子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022007",
+    "nameText": "臼井 正一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013001",
+    "nameText": "江島 潔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010018",
+    "nameText": "大家 敏志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004012",
+    "nameText": "岡田 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016012",
+    "nameText": "小川 克巳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022008",
+    "nameText": "越智 俊之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016013",
+    "nameText": "小野田 紀美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022012",
+    "nameText": "梶原 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019011",
+    "nameText": "加田 裕之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010020",
+    "nameText": "片山 さつき"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022010",
+    "nameText": "加藤 明良"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025017",
+    "nameText": "かまやち 敏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022015",
+    "nameText": "神谷 政幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013019",
+    "nameText": "北村 経夫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013016",
+    "nameText": "木村 義雄"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025021",
+    "nameText": "見坂 茂範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013022",
+    "nameText": "上月 良祐"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013021",
+    "nameText": "古賀 友一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022020",
+    "nameText": "古庄 玄知"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022018",
+    "nameText": "小林 一大"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025026",
+    "nameText": "小林 孝一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016017",
+    "nameText": "こやり 隆史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013024",
+    "nameText": "酒井 庸行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998030",
+    "nameText": "櫻井 充"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016019",
+    "nameText": "佐藤 啓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016021",
+    "nameText": "自見 はなこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019018",
+    "nameText": "清水 真人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016022",
+    "nameText": "進藤 金日子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004033",
+    "nameText": "末松 信介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025034",
+    "nameText": "鈴木 大地"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019023",
+    "nameText": "鈴木 宗男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013030",
+    "nameText": "高橋 克法"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019026",
+    "nameText": "高橋 はるみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013032",
+    "nameText": "滝波 宏文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998036",
+    "nameText": "鶴保 庸介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025037",
+    "nameText": "出川 桃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019030",
+    "nameText": "寺田 静"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022028",
+    "nameText": "友納 理緒"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022030",
+    "nameText": "永井 学"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_986024",
+    "nameText": "中曽根 弘文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010038",
+    "nameText": "中西 祐介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007044",
+    "nameText": "西田 昌司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025043",
+    "nameText": "西田 英範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001037",
+    "nameText": "野上 浩太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004046",
+    "nameText": "野村 哲郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_995054",
+    "nameText": "橋本 聖子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010043",
+    "nameText": "長谷川 岳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022031",
+    "nameText": "長谷川 英晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013044",
+    "nameText": "馬場 成志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025049",
+    "nameText": "東野 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010045",
+    "nameText": "福岡 資麿"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025053",
+    "nameText": "福山 守"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022033",
+    "nameText": "藤井 一博"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010046",
+    "nameText": "藤川 政人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016034",
+    "nameText": "藤木 眞也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022034",
+    "nameText": "船橋 利実"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007053",
+    "nameText": "古川 俊治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022035",
+    "nameText": "星 北斗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013048",
+    "nameText": "堀井 巌"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019034",
+    "nameText": "本田 顕子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013049",
+    "nameText": "舞立 昇治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007054",
+    "nameText": "牧野 たかお"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016035",
+    "nameText": "松川 るい"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004056",
+    "nameText": "松下 新平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004057",
+    "nameText": "松村 祥史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001046",
+    "nameText": "松山 政司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010048",
+    "nameText": "三原じゅん子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010050",
+    "nameText": "宮沢 洋一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025057",
+    "nameText": "宮本 和宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013053",
+    "nameText": "宮本 周司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007061",
+    "nameText": "森 まさこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_992051",
+    "nameText": "山崎 正昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013060",
+    "nameText": "山下 雄平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_012005",
+    "nameText": "山田 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016043",
+    "nameText": "山田 宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004013",
+    "nameText": "山谷 えり子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022040",
+    "nameText": "山本 啓介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022041",
+    "nameText": "山本 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004062",
+    "nameText": "山本 順三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022042",
+    "nameText": "吉井 章"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025062",
+    "nameText": "若井 敦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022043",
+    "nameText": "若林 洋平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025063",
+    "nameText": "脇 雅昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010055",
+    "nameText": "渡辺 猛之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022002",
+    "nameText": "青島 健太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016003",
+    "nameText": "浅田 均"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016009",
+    "nameText": "石井 苗子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025045",
+    "nameText": "石井 めぐみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022005",
+    "nameText": "猪瀬 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025064",
+    "nameText": "上野 ほたる"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025014",
+    "nameText": "岡崎 太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_019012",
+    "nameText": "嘉田 由紀子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016014",
+    "nameText": "片山 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022013",
+    "nameText": "金子 道仁"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022016",
+    "nameText": "串田 誠一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025040",
+    "nameText": "佐々木 りえ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_010029",
+    "nameText": "柴田 巧"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025019",
+    "nameText": "石 平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016026",
+    "nameText": "高木 かおり"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022029",
+    "nameText": "中条 きよし"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025042",
+    "nameText": "新実 彰平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_013050",
+    "nameText": "松沢 成文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022036",
+    "nameText": "松野 明美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_023002",
+    "nameText": "齊藤 健一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_016033",
+    "nameText": "平山 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_025058",
+    "nameText": "望月 良男"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019003",
+    "nameText": "石垣 のりこ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010007",
+    "nameText": "石橋 通宏"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025007",
+    "nameText": "泉 房穂"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019006",
+    "nameText": "打越 さく良"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019008",
+    "nameText": "小沢 雅仁"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022009",
+    "nameText": "鬼木 誠"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019013",
+    "nameText": "勝部 賢志"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019016",
+    "nameText": "岸 真紀子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019017",
+    "nameText": "熊谷 裕人"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025022",
+    "nameText": "郡山 りょう"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022019",
+    "nameText": "古賀 千景"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016018",
+    "nameText": "古賀 之士"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025023",
+    "nameText": "小島 とも子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010024",
+    "nameText": "小西 洋之"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010027",
+    "nameText": "斎藤 嘉隆"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019020",
+    "nameText": "塩村 あやか"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022021",
+    "nameText": "柴 愼一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016023",
+    "nameText": "杉尾 秀哉"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022023",
+    "nameText": "高木 真理"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019024",
+    "nameText": "田島 麻衣子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016025",
+    "nameText": "田名部 匡代"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022025",
+    "nameText": "辻元 清美"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010036",
+    "nameText": "徳永 エリ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007041",
+    "nameText": "長浜 博行"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_004050",
+    "nameText": "広田 一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025052",
+    "nameText": "福士 珠美"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007055",
+    "nameText": "牧山 ひろえ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022037",
+    "nameText": "三上 えり"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_004058",
+    "nameText": "水岡 俊一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022039",
+    "nameText": "村田 享子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_013054",
+    "nameText": "森本 真治"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025059",
+    "nameText": "山内 佳菜子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007071",
+    "nameText": "吉川 沙織"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010053",
+    "nameText": "吉田 忠智"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_004060",
+    "nameText": "蓮 舫"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010003",
+    "nameText": "秋野 公造"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010006",
+    "nameText": "石川 博崇"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016005",
+    "nameText": "伊藤 孝江"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_022006",
+    "nameText": "上田 勇"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025018",
+    "nameText": "川村 雄大"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_022017",
+    "nameText": "窪田 哲也"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025029",
+    "nameText": "佐々木 雅文"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016020",
+    "nameText": "里見 隆治"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_019021",
+    "nameText": "下野 六太"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_013028",
+    "nameText": "杉 久武"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_019027",
+    "nameText": "高橋 光男"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_017001",
+    "nameText": "竹内 真二"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010033",
+    "nameText": "竹谷 とし子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_004036",
+    "nameText": "谷合 正明"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025036",
+    "nameText": "司 隆史"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_004043",
+    "nameText": "西田 実仁"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025047",
+    "nameText": "原田 大二郎"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_013046",
+    "nameText": "平木 大作"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016036",
+    "nameText": "三浦 信祐"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016037",
+    "nameText": "宮崎 勝"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010052",
+    "nameText": "横山 信一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "各派に属しない議員",
+    "memberId": "m_019031",
+    "nameText": "ながえ 孝子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "各派に属しない議員",
+    "memberId": "m_998050",
+    "nameText": "福山 哲郎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025002",
+    "nameText": "足立 康史"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013011",
+    "nameText": "礒崎 哲史"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016006",
+    "nameText": "伊藤 孝恵"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025009",
+    "nameText": "伊藤 辰夫"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019042",
+    "nameText": "上田 清司"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025035",
+    "nameText": "牛田 茉友"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025011",
+    "nameText": "江原 くみ子"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025015",
+    "nameText": "奥村 祥大"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025016",
+    "nameText": "かごしま彰宏"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007022",
+    "nameText": "川合 孝典"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025025",
+    "nameText": "後藤 斎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025041",
+    "nameText": "小林 さやか"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_001027",
+    "nameText": "榛葉 賀津也"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022024",
+    "nameText": "竹詰 仁"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019025",
+    "nameText": "田村 まみ"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022027",
+    "nameText": "堂込 麻紀子"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025044",
+    "nameText": "庭田 幸恵"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019032",
+    "nameText": "芳賀 道也"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016032",
+    "nameText": "浜口 誠"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013045",
+    "nameText": "浜野 喜史"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025048",
+    "nameText": "原田 秀一"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025051",
+    "nameText": "平戸 航太"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007052",
+    "nameText": "舟山 康江"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025055",
+    "nameText": "水野 孝一"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025060",
+    "nameText": "山田 吉彦"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025003",
+    "nameText": "安達 悠司"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025004",
+    "nameText": "安藤 裕"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025038",
+    "nameText": "岩本 麻奈"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_019007",
+    "nameText": "梅村 みずほ"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025013",
+    "nameText": "大津 力"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_022014",
+    "nameText": "神谷 宗幣"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025024",
+    "nameText": "後藤 翔太"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025028",
+    "nameText": "櫻井 祥子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025030",
+    "nameText": "塩入 清香"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025033",
+    "nameText": "杉本 純子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025039",
+    "nameText": "中田 優子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025046",
+    "nameText": "初鹿野 裕樹"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025054",
+    "nameText": "松田 学"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025056",
+    "nameText": "宮出 千慧"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025061",
+    "nameText": "山中 泉"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_016011",
+    "nameText": "岩渕 友"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_013017",
+    "nameText": "吉良 よし子"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_998022",
+    "nameText": "小池 晃"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_025031",
+    "nameText": "白川 容子"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_001001",
+    "nameText": "大門 実紀史"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_004045",
+    "nameText": "仁比 聡平"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_016042",
+    "nameText": "山添 拓"
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "group": "れいわ新選組",
+    "memberId": "m_025008",
+    "nameText": "伊勢崎 賢治"
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "group": "れいわ新選組",
+    "memberId": "m_007017",
+    "nameText": "大島 九州男"
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "group": "れいわ新選組",
+    "memberId": "m_025012",
+    "nameText": "奥田 ふみよ"
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "group": "れいわ新選組",
+    "memberId": "m_019015",
+    "nameText": "木村 英子"
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "group": "れいわ新選組",
+    "memberId": "m_022026",
+    "nameText": "天畠 大輔"
+   },
+   {
+    "ballot": "水岡俊一",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007006",
+    "nameText": "青木 愛"
+   },
+   {
+    "ballot": "水岡俊一",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016015",
+    "nameText": "木戸口 英司"
+   },
+   {
+    "ballot": "水岡俊一",
+    "group": "立憲民主・無所属",
+    "memberId": "m_021002",
+    "nameText": "羽田 次郎"
+   },
+   {
+    "ballot": "水岡俊一",
+    "group": "立憲民主・無所属",
+    "memberId": "m_001047",
+    "nameText": "森 ゆうこ"
+   },
+   {
+    "ballot": "水岡俊一",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019040",
+    "nameText": "横沢 高徳"
+   },
+   {
+    "ballot": "伊波洋一",
+    "group": "沖縄の風",
+    "memberId": "m_016007",
+    "nameText": "伊波 洋一"
+   },
+   {
+    "ballot": "伊波洋一",
+    "group": "沖縄の風",
+    "memberId": "m_025027",
+    "nameText": "高良 沙哉"
+   },
+   {
+    "ballot": "百田尚樹",
+    "group": "日本保守党",
+    "memberId": "m_025020",
+    "nameText": "北村 晴男"
+   },
+   {
+    "ballot": "百田尚樹",
+    "group": "日本保守党",
+    "memberId": "m_025050",
+    "nameText": "百田 尚樹"
+   },
+   {
+    "ballot": "福島みずほ",
+    "group": "社会民主党",
+    "memberId": "m_998049",
+    "nameText": "福島 みずほ"
+   },
+   {
+    "ballot": "福島みずほ",
+    "group": "社会民主党",
+    "memberId": "m_025006",
+    "nameText": "ラサール石井"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "チームみらい・無所属の会",
+    "memberId": "m_025005",
+    "nameText": "安野 貴博"
+   },
+   {
+    "ballot": "白票",
+    "group": "チームみらい・無所属の会",
+    "memberId": "m_025032",
+    "nameText": "尾辻 朋実"
+   }
+  ]
+ },
+ {
+  "date": "2026-02-18",
+  "house": "sangiin",
+  "id": "221-0218-v002",
+  "session": 221,
+  "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0218-v002.pdf",
+  "tallies": [
+   {
+    "ballot": "高市早苗",
+    "count": 125
+   },
+   {
+    "ballot": "小川淳也",
+    "count": 65
+   },
+   {
+    "ballot": "無効",
+    "count": 48
+   },
+   {
+    "ballot": "白票",
+    "count": 8
+   }
+  ],
+  "title": "内閣総理大臣の指名　決選投票",
+  "total": 246,
+  "votes": [
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010001",
+    "nameText": "青木 一彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022003",
+    "nameText": "赤松 健"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998003",
+    "nameText": "浅尾 慶一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016004",
+    "nameText": "朝日 健太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_014002",
+    "nameText": "阿達 雅志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001006",
+    "nameText": "有村 治子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022004",
+    "nameText": "生稲 晃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007007",
+    "nameText": "石井 準一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010005",
+    "nameText": "石井 浩郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013010",
+    "nameText": "石田 昌宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010008",
+    "nameText": "磯崎 仁彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013006",
+    "nameText": "井上 義行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010009",
+    "nameText": "猪口 邦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016010",
+    "nameText": "今井 絵理子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019005",
+    "nameText": "岩本 剛人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025010",
+    "nameText": "いんどう周作"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010013",
+    "nameText": "上野 通子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022007",
+    "nameText": "臼井 正一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013001",
+    "nameText": "江島 潔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010018",
+    "nameText": "大家 敏志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004012",
+    "nameText": "岡田 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016012",
+    "nameText": "小川 克巳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022008",
+    "nameText": "越智 俊之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016013",
+    "nameText": "小野田 紀美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022012",
+    "nameText": "梶原 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019011",
+    "nameText": "加田 裕之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010020",
+    "nameText": "片山 さつき"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022010",
+    "nameText": "加藤 明良"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025017",
+    "nameText": "かまやち 敏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022015",
+    "nameText": "神谷 政幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013019",
+    "nameText": "北村 経夫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013016",
+    "nameText": "木村 義雄"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025021",
+    "nameText": "見坂 茂範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013022",
+    "nameText": "上月 良祐"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013021",
+    "nameText": "古賀 友一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022020",
+    "nameText": "古庄 玄知"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022018",
+    "nameText": "小林 一大"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025026",
+    "nameText": "小林 孝一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016017",
+    "nameText": "こやり 隆史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013024",
+    "nameText": "酒井 庸行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998030",
+    "nameText": "櫻井 充"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016019",
+    "nameText": "佐藤 啓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016021",
+    "nameText": "自見 はなこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019018",
+    "nameText": "清水 真人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016022",
+    "nameText": "進藤 金日子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004033",
+    "nameText": "末松 信介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025034",
+    "nameText": "鈴木 大地"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019023",
+    "nameText": "鈴木 宗男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013030",
+    "nameText": "高橋 克法"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019026",
+    "nameText": "高橋 はるみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013032",
+    "nameText": "滝波 宏文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998036",
+    "nameText": "鶴保 庸介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025037",
+    "nameText": "出川 桃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019030",
+    "nameText": "寺田 静"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022028",
+    "nameText": "友納 理緒"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022030",
+    "nameText": "永井 学"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_986024",
+    "nameText": "中曽根 弘文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010038",
+    "nameText": "中西 祐介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007044",
+    "nameText": "西田 昌司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025043",
+    "nameText": "西田 英範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001037",
+    "nameText": "野上 浩太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004046",
+    "nameText": "野村 哲郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_995054",
+    "nameText": "橋本 聖子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010043",
+    "nameText": "長谷川 岳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022031",
+    "nameText": "長谷川 英晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013044",
+    "nameText": "馬場 成志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025049",
+    "nameText": "東野 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010045",
+    "nameText": "福岡 資麿"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025053",
+    "nameText": "福山 守"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022033",
+    "nameText": "藤井 一博"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010046",
+    "nameText": "藤川 政人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016034",
+    "nameText": "藤木 眞也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022034",
+    "nameText": "船橋 利実"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007053",
+    "nameText": "古川 俊治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022035",
+    "nameText": "星 北斗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013048",
+    "nameText": "堀井 巌"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019034",
+    "nameText": "本田 顕子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013049",
+    "nameText": "舞立 昇治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007054",
+    "nameText": "牧野 たかお"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016035",
+    "nameText": "松川 るい"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004056",
+    "nameText": "松下 新平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004057",
+    "nameText": "松村 祥史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001046",
+    "nameText": "松山 政司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010048",
+    "nameText": "三原じゅん子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010050",
+    "nameText": "宮沢 洋一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025057",
+    "nameText": "宮本 和宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013053",
+    "nameText": "宮本 周司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007061",
+    "nameText": "森 まさこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_992051",
+    "nameText": "山崎 正昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013060",
+    "nameText": "山下 雄平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_012005",
+    "nameText": "山田 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016043",
+    "nameText": "山田 宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004013",
+    "nameText": "山谷 えり子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022040",
+    "nameText": "山本 啓介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022041",
+    "nameText": "山本 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004062",
+    "nameText": "山本 順三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022042",
+    "nameText": "吉井 章"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025062",
+    "nameText": "若井 敦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022043",
+    "nameText": "若林 洋平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025063",
+    "nameText": "脇 雅昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010055",
+    "nameText": "渡辺 猛之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022002",
+    "nameText": "青島 健太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016003",
+    "nameText": "浅田 均"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016009",
+    "nameText": "石井 苗子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025045",
+    "nameText": "石井 めぐみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022005",
+    "nameText": "猪瀬 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025064",
+    "nameText": "上野 ほたる"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025014",
+    "nameText": "岡崎 太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_019012",
+    "nameText": "嘉田 由紀子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016014",
+    "nameText": "片山 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022013",
+    "nameText": "金子 道仁"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022016",
+    "nameText": "串田 誠一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025040",
+    "nameText": "佐々木 りえ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_010029",
+    "nameText": "柴田 巧"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025019",
+    "nameText": "石 平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016026",
+    "nameText": "高木 かおり"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022029",
+    "nameText": "中条 きよし"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025042",
+    "nameText": "新実 彰平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_013050",
+    "nameText": "松沢 成文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022036",
+    "nameText": "松野 明美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本保守党",
+    "memberId": "m_025020",
+    "nameText": "北村 晴男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本保守党",
+    "memberId": "m_025050",
+    "nameText": "百田 尚樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_023002",
+    "nameText": "齊藤 健一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_016033",
+    "nameText": "平山 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_025058",
+    "nameText": "望月 良男"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007006",
+    "nameText": "青木 愛"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019003",
+    "nameText": "石垣 のりこ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010007",
+    "nameText": "石橋 通宏"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025007",
+    "nameText": "泉 房穂"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019006",
+    "nameText": "打越 さく良"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019008",
+    "nameText": "小沢 雅仁"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022009",
+    "nameText": "鬼木 誠"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019013",
+    "nameText": "勝部 賢志"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019016",
+    "nameText": "岸 真紀子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016015",
+    "nameText": "木戸口 英司"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019017",
+    "nameText": "熊谷 裕人"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025022",
+    "nameText": "郡山 りょう"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022019",
+    "nameText": "古賀 千景"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016018",
+    "nameText": "古賀 之士"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025023",
+    "nameText": "小島 とも子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010024",
+    "nameText": "小西 洋之"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010027",
+    "nameText": "斎藤 嘉隆"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019020",
+    "nameText": "塩村 あやか"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022021",
+    "nameText": "柴 愼一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016023",
+    "nameText": "杉尾 秀哉"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022023",
+    "nameText": "高木 真理"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019024",
+    "nameText": "田島 麻衣子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_016025",
+    "nameText": "田名部 匡代"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022025",
+    "nameText": "辻元 清美"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010036",
+    "nameText": "徳永 エリ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007041",
+    "nameText": "長浜 博行"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_021002",
+    "nameText": "羽田 次郎"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_004050",
+    "nameText": "広田 一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025052",
+    "nameText": "福士 珠美"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007055",
+    "nameText": "牧山 ひろえ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022037",
+    "nameText": "三上 えり"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_004058",
+    "nameText": "水岡 俊一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_022039",
+    "nameText": "村田 享子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_001047",
+    "nameText": "森 ゆうこ"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_013054",
+    "nameText": "森本 真治"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_025059",
+    "nameText": "山内 佳菜子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_019040",
+    "nameText": "横沢 高徳"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_007071",
+    "nameText": "吉川 沙織"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_010053",
+    "nameText": "吉田 忠智"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "立憲民主・無所属",
+    "memberId": "m_004060",
+    "nameText": "蓮 舫"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010003",
+    "nameText": "秋野 公造"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010006",
+    "nameText": "石川 博崇"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016005",
+    "nameText": "伊藤 孝江"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_022006",
+    "nameText": "上田 勇"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025018",
+    "nameText": "川村 雄大"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_022017",
+    "nameText": "窪田 哲也"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025029",
+    "nameText": "佐々木 雅文"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016020",
+    "nameText": "里見 隆治"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_019021",
+    "nameText": "下野 六太"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_013028",
+    "nameText": "杉 久武"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_019027",
+    "nameText": "高橋 光男"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_017001",
+    "nameText": "竹内 真二"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010033",
+    "nameText": "竹谷 とし子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_004036",
+    "nameText": "谷合 正明"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025036",
+    "nameText": "司 隆史"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_004043",
+    "nameText": "西田 実仁"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_025047",
+    "nameText": "原田 大二郎"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_013046",
+    "nameText": "平木 大作"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016036",
+    "nameText": "三浦 信祐"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_016037",
+    "nameText": "宮崎 勝"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "公明党",
+    "memberId": "m_010052",
+    "nameText": "横山 信一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "沖縄の風",
+    "memberId": "m_016007",
+    "nameText": "伊波 洋一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "沖縄の風",
+    "memberId": "m_025027",
+    "nameText": "高良 沙哉"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "各派に属しない議員",
+    "memberId": "m_019031",
+    "nameText": "ながえ 孝子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "各派に属しない議員",
+    "memberId": "m_998050",
+    "nameText": "福山 哲郎"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025002",
+    "nameText": "足立 康史"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013011",
+    "nameText": "礒崎 哲史"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016006",
+    "nameText": "伊藤 孝恵"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025009",
+    "nameText": "伊藤 辰夫"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019042",
+    "nameText": "上田 清司"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025035",
+    "nameText": "牛田 茉友"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025011",
+    "nameText": "江原 くみ子"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025015",
+    "nameText": "奥村 祥大"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025016",
+    "nameText": "かごしま彰宏"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007022",
+    "nameText": "川合 孝典"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025025",
+    "nameText": "後藤 斎"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025041",
+    "nameText": "小林 さやか"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_001027",
+    "nameText": "榛葉 賀津也"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022024",
+    "nameText": "竹詰 仁"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019025",
+    "nameText": "田村 まみ"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022027",
+    "nameText": "堂込 麻紀子"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025044",
+    "nameText": "庭田 幸恵"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019032",
+    "nameText": "芳賀 道也"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016032",
+    "nameText": "浜口 誠"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013045",
+    "nameText": "浜野 喜史"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025048",
+    "nameText": "原田 秀一"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025051",
+    "nameText": "平戸 航太"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007052",
+    "nameText": "舟山 康江"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025055",
+    "nameText": "水野 孝一"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025060",
+    "nameText": "山田 吉彦"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025003",
+    "nameText": "安達 悠司"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025004",
+    "nameText": "安藤 裕"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025038",
+    "nameText": "岩本 麻奈"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_019007",
+    "nameText": "梅村 みずほ"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025013",
+    "nameText": "大津 力"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_022014",
+    "nameText": "神谷 宗幣"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025024",
+    "nameText": "後藤 翔太"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025028",
+    "nameText": "櫻井 祥子"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025030",
+    "nameText": "塩入 清香"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025033",
+    "nameText": "杉本 純子"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025039",
+    "nameText": "中田 優子"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025046",
+    "nameText": "初鹿野 裕樹"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025054",
+    "nameText": "松田 学"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025056",
+    "nameText": "宮出 千慧"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025061",
+    "nameText": "山中 泉"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_025008",
+    "nameText": "伊勢崎 賢治"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_007017",
+    "nameText": "大島 九州男"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_025012",
+    "nameText": "奥田 ふみよ"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_019015",
+    "nameText": "木村 英子"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_022026",
+    "nameText": "天畠 大輔"
+   },
+   {
+    "ballot": "無効",
+    "group": "チームみらい・無所属の会",
+    "memberId": "m_025005",
+    "nameText": "安野 貴博"
+   },
+   {
+    "ballot": "無効",
+    "group": "社会民主党",
+    "memberId": "m_998049",
+    "nameText": "福島 みずほ"
+   },
+   {
+    "ballot": "無効",
+    "group": "社会民主党",
+    "memberId": "m_025006",
+    "nameText": "ラサール石井"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_016011",
+    "nameText": "岩渕 友"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_013017",
+    "nameText": "吉良 よし子"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_998022",
+    "nameText": "小池 晃"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_025031",
+    "nameText": "白川 容子"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_001001",
+    "nameText": "大門 実紀史"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_004045",
+    "nameText": "仁比 聡平"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_016042",
+    "nameText": "山添 拓"
+   },
+   {
+    "ballot": "白票",
+    "group": "チームみらい・無所属の会",
+    "memberId": "m_025032",
+    "nameText": "尾辻 朋実"
+   }
+  ]
+ },
+ {
+  "date": "2026-02-18",
+  "house": "shugiin",
+  "id": "221-0218-n001",
+  "outcomeText": "高市早苗君を本院において内閣総理大臣に指名することに決まりました。",
+  "session": 221,
+  "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105254X00120260218/33",
+  "tallies": [
+   {
+    "ballot": "高市早苗",
+    "count": 354
+   },
+   {
+    "ballot": "小川淳也",
+    "count": 50
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "count": 28
+   },
+   {
+    "ballot": "神谷宗幣",
+    "count": 15
+   },
+   {
+    "ballot": "安野貴博",
+    "count": 11
+   },
+   {
+    "ballot": "田村智子",
+    "count": 4
+   },
+   {
+    "ballot": "河村たかし",
+    "count": 1
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "count": 1
+   }
+  ],
+  "title": "内閣総理大臣の指名",
+  "total": 464,
+  "votes": [
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_41f223ac28",
+    "nameText": "逢沢 一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9aeb820ec0",
+    "nameText": "青山 繁晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e98c7a392a",
+    "nameText": "青山 周平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_fee329b052",
+    "nameText": "赤澤 亮正"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_26b77c5931",
+    "nameText": "あかま 二郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2a17a0239c",
+    "nameText": "秋葉 賢也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cd1d5ed538",
+    "nameText": "浅田 眞澄美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e6bb4208cc",
+    "nameText": "東 国幹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8819c308ca",
+    "nameText": "畦元 将吾"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cd2c78ad8d",
+    "nameText": "麻生 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3b2aa7630c",
+    "nameText": "あべ 俊子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_54acd4b2f0",
+    "nameText": "阿部 弘樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e3f302c76e",
+    "nameText": "安藤 たかお"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ac28fee5d4",
+    "nameText": "五十嵐 清"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bb3cb4799d",
+    "nameText": "石井 拓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e84036df4e",
+    "nameText": "石川 昭政"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8344e45389",
+    "nameText": "石坂 太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_11eed3a64d",
+    "nameText": "石田 真敏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_dbb28fe335",
+    "nameText": "石破 茂"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4b7e435584",
+    "nameText": "石橋 林太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e6d9f0da3a",
+    "nameText": "石原 宏高"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_41e2e005ba",
+    "nameText": "石原 正敬"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_90168be527",
+    "nameText": "井出 庸生"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_370d70ccfb",
+    "nameText": "伊藤 聡"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_75ad6d6077",
+    "nameText": "伊藤 信太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_deaceec163",
+    "nameText": "伊藤 忠彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f300b417d7",
+    "nameText": "伊藤 達也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9c96f07fc8",
+    "nameText": "伊東 良孝"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_944983c859",
+    "nameText": "稲田 朋美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_08ce02324a",
+    "nameText": "稲葉 大輔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0ef16ef194",
+    "nameText": "井野 俊郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_44a1758227",
+    "nameText": "井上 信治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_819391ca49",
+    "nameText": "井上 貴博"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_346b099dc1",
+    "nameText": "井林 辰憲"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_68782bd907",
+    "nameText": "井原 巧"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e364dbe888",
+    "nameText": "井原 隆"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_281888d72e",
+    "nameText": "今枝 宗一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6a883dc7be",
+    "nameText": "今岡 植"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ce465f59ec",
+    "nameText": "岩崎 比菜"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2b1a9091f7",
+    "nameText": "岩田 和親"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1e1d63e317",
+    "nameText": "岩屋 毅"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f81124fbb7",
+    "nameText": "上杉 謙太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_33161f6a2b",
+    "nameText": "上田 英俊"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_300d9b8658",
+    "nameText": "上野 賢一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_55e4dc1a55",
+    "nameText": "上野 宏史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0160345d6a",
+    "nameText": "上原 正裕"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9bb558ed04",
+    "nameText": "内山 こう"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7bfa7f0db0",
+    "nameText": "江渡 聡徳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f5cc6f0fde",
+    "nameText": "江藤 拓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1a206b70d3",
+    "nameText": "衛藤 博昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_96f4fb4b33",
+    "nameText": "英利アルフィヤ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_99b8cc1d4c",
+    "nameText": "遠藤 寛明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a7a3570406",
+    "nameText": "大岡 敏孝"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_084be64932",
+    "nameText": "大串 正樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8da6d43cfd",
+    "nameText": "大空 幸星"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7cc3871d43",
+    "nameText": "大塚 拓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c1e12fb65f",
+    "nameText": "大西 洋平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9783242ff2",
+    "nameText": "大野 敬太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a257df5d02",
+    "nameText": "岡本 康宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a37689b16f",
+    "nameText": "尾崎 正直"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bfde3f6f0b",
+    "nameText": "長田 紘一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bda2f958a1",
+    "nameText": "小里 泰弘"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2952f401b0",
+    "nameText": "小田原 潔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0faae804b4",
+    "nameText": "鬼木 誠"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0466cf6b0a",
+    "nameText": "小野寺 五典"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bff1086339",
+    "nameText": "尾花 瑛仁"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f902d3df62",
+    "nameText": "小渕 優子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_35b4733964",
+    "nameText": "尾身 朝子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f17b98d9e4",
+    "nameText": "鹿嶋 祐介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8964ea25b3",
+    "nameText": "梶山 弘志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_db679ccd41",
+    "nameText": "勝俣 孝明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_650ef29525",
+    "nameText": "勝目 康"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1a35460cf9",
+    "nameText": "門 寛子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ce5320e30d",
+    "nameText": "加藤 鮎子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b9b139315f",
+    "nameText": "加藤 勝信"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_512c901868",
+    "nameText": "加藤 貴弘"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d97cc6e446",
+    "nameText": "加藤 大博"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_611071402d",
+    "nameText": "加藤 竜祥"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_22283c2654",
+    "nameText": "門山 宏哲"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3f88c875bd",
+    "nameText": "金澤 結衣"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7ba58c001e",
+    "nameText": "金子 恭之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_86788240ad",
+    "nameText": "金子 容三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_be9c42cc79",
+    "nameText": "上川 陽子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_dcba636ab2",
+    "nameText": "川崎 ひでと"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a552ed2afb",
+    "nameText": "河野 正美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7f09a1277d",
+    "nameText": "川松 真一朗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_18343587f6",
+    "nameText": "菅家 一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_27faa119e4",
+    "nameText": "神田 潤一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4e670d508a",
+    "nameText": "城内 実"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_694ba09336",
+    "nameText": "黄川田 仁志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d688690d90",
+    "nameText": "岸 信千世"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a1bdb53218",
+    "nameText": "岸田 文雄"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5771cd4985",
+    "nameText": "北神 圭朗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b7fa4a469b",
+    "nameText": "木原 誠二"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3ce7c19358",
+    "nameText": "木原 稔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_96e3098796",
+    "nameText": "木村 次郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d85f2e07de",
+    "nameText": "草間 剛"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5e5fe33221",
+    "nameText": "工藤 彰三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7e70d0469a",
+    "nameText": "国定 勇人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1b669c01be",
+    "nameText": "国光 あやの"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c5f07ca028",
+    "nameText": "熊田 裕通"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3ac403d78b",
+    "nameText": "栗原 渉"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7912430061",
+    "nameText": "黒崎 祐一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_905530d5fb",
+    "nameText": "小池 正昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_628e86f515",
+    "nameText": "小泉 進次郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e5ea14caf3",
+    "nameText": "小泉 龍司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f745167222",
+    "nameText": "河野 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1122890b5c",
+    "nameText": "高村 正大"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b4009c3870",
+    "nameText": "こうらい啓一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_28b3771d54",
+    "nameText": "古賀 篤"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9e738763f7",
+    "nameText": "國場 幸之助"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_003da65041",
+    "nameText": "小寺 裕雄"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6a94aa4df1",
+    "nameText": "後藤 茂之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_71f5958d86",
+    "nameText": "小林 茂樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_89589917cc",
+    "nameText": "小林 鷹之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b8dddabe54",
+    "nameText": "小林 史明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cbe06cea7e",
+    "nameText": "小森 卓郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d9c00be51f",
+    "nameText": "今 洋佑"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f2a81a5c12",
+    "nameText": "斉木 武志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_001c80c59a",
+    "nameText": "西條 昌良"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_40934cf100",
+    "nameText": "齋藤 健"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5f0ee1b7d4",
+    "nameText": "斎藤 洋明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8a4da796de",
+    "nameText": "斉藤 りえ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8d9f7f4957",
+    "nameText": "坂井 学"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_618bcfed6b",
+    "nameText": "坂本 哲志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_90e8f1407d",
+    "nameText": "坂本 竜太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ce50e70e12",
+    "nameText": "笹川 博義"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9022d85ce4",
+    "nameText": "佐々木 紀"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a08100d354",
+    "nameText": "佐藤 主迪"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e07fbbcf4e",
+    "nameText": "塩崎 彰久"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bced30ac0c",
+    "nameText": "繁本 護"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9dfc80d8e9",
+    "nameText": "柴山 昌彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5998705fda",
+    "nameText": "島尻 安伊子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ff7fd3a479",
+    "nameText": "島田 智明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e049369aa4",
+    "nameText": "下村 博文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c81186438a",
+    "nameText": "白坂 亜紀"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_51327bfbfd",
+    "nameText": "新谷 正義"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a8e4bfc0dc",
+    "nameText": "新藤 義孝"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d1660618c2",
+    "nameText": "菅原 一秀"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_530ac7ff33",
+    "nameText": "鈴木 英敬"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e23ccff595",
+    "nameText": "鈴木 馨祐"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4f6de87a9a",
+    "nameText": "鈴木 俊一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1a08a6dc2c",
+    "nameText": "鈴木 淳司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7a9adce242",
+    "nameText": "鈴木 貴子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_aa56d12f69",
+    "nameText": "鈴木 拓海"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_936e0a2151",
+    "nameText": "鈴木 憲和"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bf8c1fa951",
+    "nameText": "鈴木 隼人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4526f5e92e",
+    "nameText": "関 芳弘"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8071a72234",
+    "nameText": "世古 万美子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2bd0898a15",
+    "nameText": "世耕 弘成"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9056ddb170",
+    "nameText": "瀬戸 隆一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_eb06a7e7c3",
+    "nameText": "園崎 弘道"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c535272968",
+    "nameText": "平 将明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3fac23c0ce",
+    "nameText": "高市 早苗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8836962c52",
+    "nameText": "高階 恵美子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_28b9a33359",
+    "nameText": "高木 啓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_af97eba999",
+    "nameText": "高木 宏壽"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4325d70993",
+    "nameText": "高鳥 修一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_83486b02c5",
+    "nameText": "高橋 祐介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_82a134a0f1",
+    "nameText": "高見 康裕"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_816f4defab",
+    "nameText": "武井 俊輔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_fef98ee5b1",
+    "nameText": "武田 良太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_be53268934",
+    "nameText": "武部 新"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ea76bf019e",
+    "nameText": "武村 展英"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d4cc2fc8aa",
+    "nameText": "橘 慶一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_78ae1bd78c",
+    "nameText": "田所 嘉徳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0c798613f6",
+    "nameText": "田中 昌史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a2e5eefa74",
+    "nameText": "田中 良生"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_80e75c4a88",
+    "nameText": "棚橋 泰文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6735b2a339",
+    "nameText": "谷 公一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7447742255",
+    "nameText": "谷川 とむ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e4ef6b32f0",
+    "nameText": "田野瀬 太道"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a058b05b67",
+    "nameText": "田畑 裕明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7a659e52be",
+    "nameText": "田宮 寿人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3b78d15d49",
+    "nameText": "田村 憲久"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_df17073ffa",
+    "nameText": "俵田 祐児"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_19b4777ef4",
+    "nameText": "辻 清人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cdad38debb",
+    "nameText": "辻 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5a45734b6d",
+    "nameText": "辻 由布子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b61724f596",
+    "nameText": "津島 淳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5fd84b2b05",
+    "nameText": "土田 慎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ceb5a991db",
+    "nameText": "土屋 品子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9b550dbcb7",
+    "nameText": "寺田 稔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_de1320ac42",
+    "nameText": "土井 亨"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2b4bb79739",
+    "nameText": "渡海 紀三朗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_07e7878861",
+    "nameText": "冨樫 博之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4181051a17",
+    "nameText": "とかしきなおみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_01c5583215",
+    "nameText": "永岡 桂子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5a73b002ff",
+    "nameText": "中川こういち"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7d0ff3b0ee",
+    "nameText": "中川 貴元"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bb9998e4af",
+    "nameText": "長坂 康正"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c30ee7fb8f",
+    "nameText": "長澤 興祐"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_800819d3e0",
+    "nameText": "長島 昭久"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7eb3f26fa7",
+    "nameText": "中曽根 康隆"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cdaa8fb9e3",
+    "nameText": "中田 宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f28a9176ab",
+    "nameText": "永田 磨梨奈"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6f22671d49",
+    "nameText": "中谷 元"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4a616e7829",
+    "nameText": "中谷 真一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3a0628454a",
+    "nameText": "中西 健治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ec0831db1b",
+    "nameText": "中根 一幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ee5e06e5a0",
+    "nameText": "中野 英幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_29a094b481",
+    "nameText": "長野 春信"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_dbfcdd67bc",
+    "nameText": "中村 裕之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ba7907c1bc",
+    "nameText": "中山 展宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_587c411945",
+    "nameText": "中山 泰秀"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_170add292e",
+    "nameText": "仁木 博文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1ec82846d7",
+    "nameText": "西田 昭二"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_172c1751e1",
+    "nameText": "西野 太亮"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0c96e19f37",
+    "nameText": "西村 明宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_934b961097",
+    "nameText": "西村 康稔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a849863231",
+    "nameText": "西銘 恒三郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_689d04c11f",
+    "nameText": "西山 尚利"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f6acae8629",
+    "nameText": "新田 章文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7dddfd3f4c",
+    "nameText": "丹羽 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_63ad266846",
+    "nameText": "額賀 福志郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e4369df944",
+    "nameText": "根本 拓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f6a61cabeb",
+    "nameText": "根本 幸典"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9a904365a0",
+    "nameText": "野田 聖子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_431ecaa9f3",
+    "nameText": "野中 厚"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_49bfe7f929",
+    "nameText": "萩生田 光一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_23bd8892bd",
+    "nameText": "橋本 岳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_84d56a6290",
+    "nameText": "長谷川 淳二"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_813a9182af",
+    "nameText": "鳩山 二郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d9603ac1a4",
+    "nameText": "葉梨 康弘"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2753538164",
+    "nameText": "浜田 靖一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9a0d97c705",
+    "nameText": "林 芳正"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7b67db4839",
+    "nameText": "東田 淳平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_66b70a56a8",
+    "nameText": "平井 卓也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3d690e5a54",
+    "nameText": "平口 洋"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_412e5d1b74",
+    "nameText": "平沢 勝栄"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_64b91f6c06",
+    "nameText": "平沼 正二郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4f2e3a75ee",
+    "nameText": "広瀬 建"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_eecafc15b6",
+    "nameText": "深澤 陽一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_30fffbac07",
+    "nameText": "福田 かおる"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5ad65beebf",
+    "nameText": "福田 達夫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_dd9ae94f7b",
+    "nameText": "福原 淳嗣"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_856f7052d1",
+    "nameText": "藤井 比早之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6fdac4bc60",
+    "nameText": "藤沢 忠盛"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_84b096148c",
+    "nameText": "藤田 ひかる"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_204417af85",
+    "nameText": "藤田 誠"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_69ae4ce57e",
+    "nameText": "藤田 洋司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e1422ebc0c",
+    "nameText": "藤丸 敏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_dd8fb61196",
+    "nameText": "藤原 崇"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ce91c6e5c7",
+    "nameText": "文月 涼"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7772febf97",
+    "nameText": "船田 元"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3543c8c387",
+    "nameText": "古井 康介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_97e64f51a0",
+    "nameText": "古川 直季"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7bc9715909",
+    "nameText": "古川 康"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f82267d707",
+    "nameText": "古川 禎久"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7149123695",
+    "nameText": "古屋 圭司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_49693cfa3b",
+    "nameText": "穂坂 泰"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6c828726e2",
+    "nameText": "星野 剛士"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0698e83f7b",
+    "nameText": "細田 健一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6f8f3795d4",
+    "nameText": "細野 豪志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4bb32c9e9e",
+    "nameText": "堀内 詔子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cc3f4f76fc",
+    "nameText": "本田 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a01e5e09f7",
+    "nameText": "前川 恵"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_75c8a8da4f",
+    "nameText": "牧島 かれん"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_69152e08a9",
+    "nameText": "松下 英樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_10427f59ec",
+    "nameText": "松島 みどり"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a7c83abbb5",
+    "nameText": "松野 博一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b83232144d",
+    "nameText": "松本 泉"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_bd21ef43bd",
+    "nameText": "松本 尚"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_afe72e7f75",
+    "nameText": "松本 洋平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_28a1ad3c3b",
+    "nameText": "丸尾 なつ子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9cd42027c3",
+    "nameText": "丸川 珠代"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3884e241ed",
+    "nameText": "丸田 康一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cbbf8ed784",
+    "nameText": "水野よしひこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c6d8437482",
+    "nameText": "三反園 訓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_629f8a8e0c",
+    "nameText": "三谷 英弘"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a8ce5eb99f",
+    "nameText": "三ッ林 裕巳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ba6b1847f2",
+    "nameText": "御法川 信英"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9cd60c9c6a",
+    "nameText": "三原 朝利"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_61ff7c7391",
+    "nameText": "宮内 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_06b89f3449",
+    "nameText": "宮崎 政久"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1131f8f51b",
+    "nameText": "宮路 拓馬"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_47c1f8a6a0",
+    "nameText": "宮下 一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ee8bb95044",
+    "nameText": "向山 淳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b6b6e64fd1",
+    "nameText": "武藤 容治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4c0f14db30",
+    "nameText": "宗清 皇一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_994706cf25",
+    "nameText": "村井 英樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_7731e1b412",
+    "nameText": "村上 誠一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_31bfd41b27",
+    "nameText": "村木 汀"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_564ce07345",
+    "nameText": "茂木 敏充"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_900000e820",
+    "nameText": "森 英介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c64773e790",
+    "nameText": "森下 千里"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2936efe962",
+    "nameText": "森原 紀代子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6cdeecb0a6",
+    "nameText": "森山 裕"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ededd29141",
+    "nameText": "盛山 正仁"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e38c2c518d",
+    "nameText": "保岡 宏武"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4f93b233af",
+    "nameText": "簗 和生"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_26b4d3be9c",
+    "nameText": "山際 大志郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8f64ac518a",
+    "nameText": "山口 俊一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_313ab4169d",
+    "nameText": "山口 晋"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6db51bc613",
+    "nameText": "山口 壯"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c1c6bd728e",
+    "nameText": "山下 史守朗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_94fa426b0e",
+    "nameText": "山下 貴司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_00eb6be49c",
+    "nameText": "山田 賢司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f2bf4322a1",
+    "nameText": "山田 美樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d1d99e5de7",
+    "nameText": "山田 基靖"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f978685b65",
+    "nameText": "山本 左近"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_dfddcf6a23",
+    "nameText": "山本 深"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1930dde5a9",
+    "nameText": "山本 大地"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_4d4f022bd3",
+    "nameText": "山本 裕三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cd74afc886",
+    "nameText": "吉田 真次"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_5dadc6d314",
+    "nameText": "吉田 有理"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cbdb082681",
+    "nameText": "吉村 悠"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1ee2d30934",
+    "nameText": "米内 紘正"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_b4ab2d8099",
+    "nameText": "若林 健太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0367e4c74c",
+    "nameText": "若宮 健嗣"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_53ca1ef6cf",
+    "nameText": "若山 慎司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_970fb54eef",
+    "nameText": "鷲尾 英一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_563014a18b",
+    "nameText": "和田 義明"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9bee4cd333",
+    "nameText": "渡辺 勝幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_42df80d20e",
+    "nameText": "渡辺 孝一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_39c48f289d",
+    "nameText": "渡辺 博道"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_d14b93ad81",
+    "nameText": "青柳 仁士"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_0e58f8b976",
+    "nameText": "東 徹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f68b28e5d7",
+    "nameText": "阿部 圭史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_663a113188",
+    "nameText": "阿部 司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3a6de426a2",
+    "nameText": "池下 卓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c2d56938a8",
+    "nameText": "池畑 浩太朗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_11a1a6da4d",
+    "nameText": "一谷 勇一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6976314982",
+    "nameText": "市村 浩一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3a5f76c794",
+    "nameText": "伊東 信久"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3cc0fe27ba",
+    "nameText": "井上 英孝"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_8ae8aaa0c1",
+    "nameText": "岩谷 良平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_aab62b628c",
+    "nameText": "梅村 聡"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_99e4752c0e",
+    "nameText": "浦野 靖人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6cb80859b4",
+    "nameText": "うるま 譲司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e65d012291",
+    "nameText": "遠藤 敬"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_cf676ccf68",
+    "nameText": "奥下 剛光"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f7e5abb43e",
+    "nameText": "柏倉 祐司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_df496fed0c",
+    "nameText": "金村 龍那"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e46d5e03da",
+    "nameText": "喜多 義典"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_fdcfff8634",
+    "nameText": "黒田 征樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_050aff36b8",
+    "nameText": "斎藤アレックス"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9df211a6a7",
+    "nameText": "住吉 寛紀"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_05eb1f19fa",
+    "nameText": "関 健一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ac5338dcbc",
+    "nameText": "高見 亮"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_2586cc837b",
+    "nameText": "中司 宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_c7af206593",
+    "nameText": "西田 薫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_6e2374969f",
+    "nameText": "萩原 佳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_1dc3b11111",
+    "nameText": "馬場 伸幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_9aa22454c0",
+    "nameText": "原山 大亮"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_869ea48350",
+    "nameText": "藤田 文武"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_a9dbbbbf8f",
+    "nameText": "前原 誠司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_03359a2ad0",
+    "nameText": "三木 圭恵"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_ea1d9168f8",
+    "nameText": "美延 映夫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_e23cac3638",
+    "nameText": "村上 智信"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f87bb9c6bc",
+    "nameText": "横田 光弘"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_f84fd29cdf",
+    "nameText": "若狹 清史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_3ed7af8a33",
+    "nameText": "中村 はやと"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "",
+    "memberId": "h_83e922d65a",
+    "nameText": "渡辺 真太朗"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_10cea3670d",
+    "nameText": "赤羽 一嘉"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_b7a7966a3d",
+    "nameText": "有田 芳生"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_064d6bc841",
+    "nameText": "伊佐 進一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_25ba5a16a8",
+    "nameText": "石井 啓一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_761d532f90",
+    "nameText": "泉 健太"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_bef5e031ac",
+    "nameText": "犬飼 明佳"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_ba10ec8d65",
+    "nameText": "浮島 智子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_d7c53a303b",
+    "nameText": "大島 敦"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_6dbb7e7200",
+    "nameText": "大森 江里子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_1e39f0232d",
+    "nameText": "岡本 三成"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_2ec72163a5",
+    "nameText": "小川 淳也"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_6149a36aa6",
+    "nameText": "落合 貴之"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_5be55d5f17",
+    "nameText": "河西 宏一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_91a9197df1",
+    "nameText": "金子 恵美"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_392ecbc47c",
+    "nameText": "神谷 裕"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_844a5df0db",
+    "nameText": "河野 義博"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_45d72395e4",
+    "nameText": "菊田 真紀子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_e7eb4eac12",
+    "nameText": "金城 泰邦"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_ba9d324469",
+    "nameText": "國重 徹"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_55b31a24d5",
+    "nameText": "輿水 恵一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_4dce3c1125",
+    "nameText": "後藤 祐一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_68342e9055",
+    "nameText": "近藤 和也"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_3b5c4328a2",
+    "nameText": "斉藤 鉄夫"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_b545d7a577",
+    "nameText": "佐藤 英道"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_1ac7f1e069",
+    "nameText": "重徳 和彦"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_1c0d3a3593",
+    "nameText": "階 猛"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_630a3461e1",
+    "nameText": "庄子 賢一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_df233d889b",
+    "nameText": "田嶋 要"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_9dfa33d4d2",
+    "nameText": "角田 秀穂"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_ac39a6e3b5",
+    "nameText": "中川 宏昌"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_1fdbb4637f",
+    "nameText": "中川 康洋"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_f77d9db55c",
+    "nameText": "長妻 昭"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_7951e87c23",
+    "nameText": "中野 洋昌"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_1a3750bd43",
+    "nameText": "西園 勝秀"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_b177ce7a15",
+    "nameText": "西村 智奈美"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_06e901fbfd",
+    "nameText": "沼崎 満子"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_8b37288147",
+    "nameText": "野田 佳彦"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_160953340c",
+    "nameText": "野間 健"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_a510978531",
+    "nameText": "浜地 雅一"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_e6b17206ba",
+    "nameText": "原田 直樹"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_32e312ebb5",
+    "nameText": "平林 晃"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_f3e072dccb",
+    "nameText": "福重 隆浩"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_9043ec12a9",
+    "nameText": "山岡 達丸"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_48a1e79b6e",
+    "nameText": "山崎 正恭"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_90c8b710d4",
+    "nameText": "山本 香苗"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_96e209a05b",
+    "nameText": "吉田 宣弘"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_e402af3d9c",
+    "nameText": "笠 浩史"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_6dd73a2eb2",
+    "nameText": "早稲田 ゆき"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_828ba83d45",
+    "nameText": "渡辺 創"
+   },
+   {
+    "ballot": "小川淳也",
+    "group": "",
+    "memberId": "h_93effd86cb",
+    "nameText": "緒方 林太郎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_4940347b5c",
+    "nameText": "浅野 哲"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_bfac0fcb97",
+    "nameText": "飯泉 嘉門"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_e00356b4dc",
+    "nameText": "井戸 まさえ"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_cde1d7c281",
+    "nameText": "臼木 秀剛"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_5b2448bc0c",
+    "nameText": "岡野 純子"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_3d166d3c64",
+    "nameText": "小竹 凱"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_1f95c3c042",
+    "nameText": "河井 昭成"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_eb28fb369a",
+    "nameText": "許斐 亮太郎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_82536ac790",
+    "nameText": "近藤 雅彦"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_8503e204ec",
+    "nameText": "佐々木 真琴"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_cdbe6f2a57",
+    "nameText": "鈴木 義弘"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_83d824f47d",
+    "nameText": "高沢 一基"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_d34d19c486",
+    "nameText": "田中 健"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_5d6acca1e0",
+    "nameText": "玉木 雄一郎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_9651aa598b",
+    "nameText": "丹野 みどり"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_0c55ec3056",
+    "nameText": "長友 慎治"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_81171270fa",
+    "nameText": "鍋島 勢理"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_4ed1996422",
+    "nameText": "西岡 秀子"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_1c8b9bbd82",
+    "nameText": "西岡 義高"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_83837008a9",
+    "nameText": "野村 美穂"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_cfd13db923",
+    "nameText": "橋本 幹彦"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_cac9d17034",
+    "nameText": "日野 紗里亜"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_7834c871ee",
+    "nameText": "深作 ヘスス"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_ef1226db31",
+    "nameText": "福田 徹"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_957e477872",
+    "nameText": "古川 元久"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_2cec54106a",
+    "nameText": "向山 好一"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_26a3091825",
+    "nameText": "村岡 敏英"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "",
+    "memberId": "h_fc379c2f81",
+    "nameText": "森 ようすけ"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_dcf5bd65bf",
+    "nameText": "青木 ひとみ"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_a84ac713fc",
+    "nameText": "石川 勝"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_4bf10e257c",
+    "nameText": "伊藤 恵介"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_ff53838a0d",
+    "nameText": "川 裕一郎"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_07c3017bc6",
+    "nameText": "木下 敏之"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_e158c4b2d3",
+    "nameText": "工藤 聖子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_a120a79149",
+    "nameText": "島村 かおる"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_3e22831bd0",
+    "nameText": "鈴木 美香"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_41de0ce0dc",
+    "nameText": "谷 浩一郎"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_f0f56ddbe9",
+    "nameText": "豊田 真由子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_fafdafd533",
+    "nameText": "なかや めぐ"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_3ffb18c711",
+    "nameText": "牧野 俊一"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_e1918e08bd",
+    "nameText": "吉川 里奈"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_3d63b9a7de",
+    "nameText": "和田 政宗"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "",
+    "memberId": "h_c14975273e",
+    "nameText": "渡辺 藍理"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_a0488eecc3",
+    "nameText": "宇佐美 登"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_6f86ad54e2",
+    "nameText": "河合 道雄"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_76c514da96",
+    "nameText": "小林 修平"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_fa266b93af",
+    "nameText": "須田 英太郎"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_eacf7bdbc4",
+    "nameText": "高山 聡史"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_95e327bf89",
+    "nameText": "土橋 章宏"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_eac0d0ee76",
+    "nameText": "林 拓海"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_ddc6faad29",
+    "nameText": "古川 あおい"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_efe003306c",
+    "nameText": "峰島 侑也"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_c7b5ce5fc1",
+    "nameText": "武藤 かず子"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "",
+    "memberId": "h_9ea73c4e3f",
+    "nameText": "山田 瑛理"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "",
+    "memberId": "h_5e0e13398d",
+    "nameText": "塩川 鉄也"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "",
+    "memberId": "h_dc9d9ebb46",
+    "nameText": "辰巳 孝太郎"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "",
+    "memberId": "h_83dd7882b9",
+    "nameText": "田村 智子"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "",
+    "memberId": "h_cbff92df67",
+    "nameText": "畑野 君枝"
+   },
+   {
+    "ballot": "河村たかし",
+    "group": "",
+    "memberId": "h_7e2ca90ea1",
+    "nameText": "河村 たかし"
+   },
+   {
+    "ballot": "奥田ふみよ",
+    "group": "",
+    "memberId": "h_d16bdd88e4",
+    "nameText": "山本ジョージ"
+   }
+  ]
+ },
+ {
+  "date": "2025-10-21",
+  "house": "sangiin",
+  "id": "219-1021-v001",
+  "outcomeText": "以上の結果、投票の過半数を得た者がなかったので、決選投票が行われた。",
+  "session": 219,
+  "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1021-v001.pdf",
+  "tallies": [
+   {
+    "ballot": "高市早苗",
+    "count": 123
+   },
+   {
+    "ballot": "野田佳彦",
+    "count": 44
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "count": 25
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "count": 21
+   },
+   {
+    "ballot": "神谷宗幣",
+    "count": 15
+   },
+   {
+    "ballot": "田村智子",
+    "count": 7
+   },
+   {
+    "ballot": "山本太郎",
+    "count": 6
+   },
+   {
+    "ballot": "安野貴博",
+    "count": 2
+   },
+   {
+    "ballot": "百田尚樹",
+    "count": 1
+   },
+   {
+    "ballot": "福島みずほ",
+    "count": 1
+   },
+   {
+    "ballot": "白票",
+    "count": 1
+   }
+  ],
+  "title": "内閣総理大臣の指名（１回目の投票）",
+  "total": 246,
+  "votes": [
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010001",
+    "nameText": "青木 一彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016002",
+    "nameText": "青山 繁晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022003",
+    "nameText": "赤松 健"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998003",
+    "nameText": "浅尾 慶一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016004",
+    "nameText": "朝日 健太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_014002",
+    "nameText": "阿達 雅志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001006",
+    "nameText": "有村 治子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022004",
+    "nameText": "生稲 晃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007007",
+    "nameText": "石井 準一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010005",
+    "nameText": "石井 浩郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013010",
+    "nameText": "石田 昌宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010008",
+    "nameText": "磯崎 仁彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013006",
+    "nameText": "井上 義行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010009",
+    "nameText": "猪口 邦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016010",
+    "nameText": "今井 絵理子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019005",
+    "nameText": "岩本 剛人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025010",
+    "nameText": "いんどう周作"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010013",
+    "nameText": "上野 通子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022007",
+    "nameText": "臼井 正一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013001",
+    "nameText": "江島 潔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010018",
+    "nameText": "大家 敏志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004012",
+    "nameText": "岡田 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016012",
+    "nameText": "小川 克巳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022008",
+    "nameText": "越智 俊之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016013",
+    "nameText": "小野田 紀美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022012",
+    "nameText": "梶原 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019011",
+    "nameText": "加田 裕之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010020",
+    "nameText": "片山 さつき"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022010",
+    "nameText": "加藤 明良"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025017",
+    "nameText": "かまやち 敏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022015",
+    "nameText": "神谷 政幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013019",
+    "nameText": "北村 経夫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025021",
+    "nameText": "見坂 茂範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013022",
+    "nameText": "上月 良祐"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013021",
+    "nameText": "古賀 友一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022020",
+    "nameText": "古庄 玄知"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022018",
+    "nameText": "小林 一大"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025026",
+    "nameText": "小林 孝一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016017",
+    "nameText": "こやり 隆史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_023002",
+    "nameText": "齊藤 健一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013024",
+    "nameText": "酒井 庸行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998030",
+    "nameText": "櫻井 充"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016019",
+    "nameText": "佐藤 啓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016021",
+    "nameText": "自見 はなこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019018",
+    "nameText": "清水 真人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016022",
+    "nameText": "進藤 金日子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004033",
+    "nameText": "末松 信介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025034",
+    "nameText": "鈴木 大地"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019023",
+    "nameText": "鈴木 宗男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013030",
+    "nameText": "高橋 克法"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019026",
+    "nameText": "高橋 はるみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013032",
+    "nameText": "滝波 宏文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998036",
+    "nameText": "鶴保 庸介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025037",
+    "nameText": "出川 桃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022028",
+    "nameText": "友納 理緒"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022030",
+    "nameText": "永井 学"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_986024",
+    "nameText": "中曽根 弘文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010038",
+    "nameText": "中西 祐介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007044",
+    "nameText": "西田 昌司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025043",
+    "nameText": "西田 英範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001037",
+    "nameText": "野上 浩太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004046",
+    "nameText": "野村 哲郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_995054",
+    "nameText": "橋本 聖子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010043",
+    "nameText": "長谷川 岳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022031",
+    "nameText": "長谷川 英晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013044",
+    "nameText": "馬場 成志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025049",
+    "nameText": "東野 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010045",
+    "nameText": "福岡 資麿"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025053",
+    "nameText": "福山 守"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010046",
+    "nameText": "藤川 政人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016034",
+    "nameText": "藤木 眞也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022034",
+    "nameText": "船橋 利実"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007053",
+    "nameText": "古川 俊治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022035",
+    "nameText": "星 北斗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013048",
+    "nameText": "堀井 巌"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019034",
+    "nameText": "本田 顕子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013049",
+    "nameText": "舞立 昇治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007054",
+    "nameText": "牧野 たかお"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016035",
+    "nameText": "松川 るい"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004056",
+    "nameText": "松下 新平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004057",
+    "nameText": "松村 祥史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001046",
+    "nameText": "松山 政司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010048",
+    "nameText": "三原じゅん子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010050",
+    "nameText": "宮沢 洋一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025057",
+    "nameText": "宮本 和宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013053",
+    "nameText": "宮本 周司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007061",
+    "nameText": "森 まさこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_992051",
+    "nameText": "山崎 正昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013060",
+    "nameText": "山下 雄平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_012005",
+    "nameText": "山田 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016043",
+    "nameText": "山田 宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004013",
+    "nameText": "山谷 えり子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022040",
+    "nameText": "山本 啓介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022041",
+    "nameText": "山本 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004062",
+    "nameText": "山本 順三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022042",
+    "nameText": "吉井 章"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025062",
+    "nameText": "若井 敦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022043",
+    "nameText": "若林 洋平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025063",
+    "nameText": "脇 雅昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010055",
+    "nameText": "渡辺 猛之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022002",
+    "nameText": "青島 健太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016003",
+    "nameText": "浅田 均"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016009",
+    "nameText": "石井 苗子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025045",
+    "nameText": "石井 めぐみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022005",
+    "nameText": "猪瀬 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025064",
+    "nameText": "上野 ほたる"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025014",
+    "nameText": "岡崎 太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_019012",
+    "nameText": "嘉田 由紀子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016014",
+    "nameText": "片山 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022013",
+    "nameText": "金子 道仁"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022016",
+    "nameText": "串田 誠一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025040",
+    "nameText": "佐々木 りえ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_010029",
+    "nameText": "柴田 巧"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025019",
+    "nameText": "石 平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016026",
+    "nameText": "高木 かおり"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022029",
+    "nameText": "中条 きよし"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025042",
+    "nameText": "新実 彰平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_013050",
+    "nameText": "松沢 成文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022036",
+    "nameText": "松野 明美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本保守党",
+    "memberId": "m_025020",
+    "nameText": "北村 晴男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_019030",
+    "nameText": "寺田 静"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_016033",
+    "nameText": "平山 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_025058",
+    "nameText": "望月 良男"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007006",
+    "nameText": "青木 愛"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019003",
+    "nameText": "石垣 のりこ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010007",
+    "nameText": "石橋 通宏"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019006",
+    "nameText": "打越 さく良"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019008",
+    "nameText": "小沢 雅仁"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022009",
+    "nameText": "鬼木 誠"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019013",
+    "nameText": "勝部 賢志"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019016",
+    "nameText": "岸 真紀子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016015",
+    "nameText": "木戸口 英司"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019017",
+    "nameText": "熊谷 裕人"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025022",
+    "nameText": "郡山 りょう"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022019",
+    "nameText": "古賀 千景"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016018",
+    "nameText": "古賀 之士"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025023",
+    "nameText": "小島 とも子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010024",
+    "nameText": "小西 洋之"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010027",
+    "nameText": "斎藤 嘉隆"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019020",
+    "nameText": "塩村 あやか"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022021",
+    "nameText": "柴 愼一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016023",
+    "nameText": "杉尾 秀哉"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022023",
+    "nameText": "高木 真理"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019024",
+    "nameText": "田島 麻衣子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016025",
+    "nameText": "田名部 匡代"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022025",
+    "nameText": "辻元 清美"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010036",
+    "nameText": "徳永 エリ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007041",
+    "nameText": "長浜 博行"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_021002",
+    "nameText": "羽田 次郎"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_004050",
+    "nameText": "広田 一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025052",
+    "nameText": "福士 珠美"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_998049",
+    "nameText": "福島 みずほ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007055",
+    "nameText": "牧山 ひろえ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022037",
+    "nameText": "三上 えり"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_004058",
+    "nameText": "水岡 俊一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022039",
+    "nameText": "村田 享子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_001047",
+    "nameText": "森 ゆうこ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_013054",
+    "nameText": "森本 真治"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025059",
+    "nameText": "山内 佳菜子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019040",
+    "nameText": "横沢 高徳"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007071",
+    "nameText": "吉川 沙織"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010053",
+    "nameText": "吉田 忠智"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_004060",
+    "nameText": "蓮 舫"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "沖縄の風",
+    "memberId": "m_016007",
+    "nameText": "伊波 洋一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "沖縄の風",
+    "memberId": "m_025027",
+    "nameText": "高良 沙哉"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "各派に属しない議員",
+    "memberId": "m_019031",
+    "nameText": "ながえ 孝子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "各派に属しない議員",
+    "memberId": "m_998050",
+    "nameText": "福山 哲郎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025002",
+    "nameText": "足立 康史"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013011",
+    "nameText": "礒崎 哲史"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016006",
+    "nameText": "伊藤 孝恵"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025009",
+    "nameText": "伊藤 辰夫"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019042",
+    "nameText": "上田 清司"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025035",
+    "nameText": "牛田 茉友"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025011",
+    "nameText": "江原 くみ子"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025015",
+    "nameText": "奥村 祥大"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025016",
+    "nameText": "かごしま彰宏"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007022",
+    "nameText": "川合 孝典"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025025",
+    "nameText": "後藤 斎"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025041",
+    "nameText": "小林 さやか"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_001027",
+    "nameText": "榛葉 賀津也"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022024",
+    "nameText": "竹詰 仁"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019025",
+    "nameText": "田村 まみ"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022027",
+    "nameText": "堂込 麻紀子"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025044",
+    "nameText": "庭田 幸恵"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019032",
+    "nameText": "芳賀 道也"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016032",
+    "nameText": "浜口 誠"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013045",
+    "nameText": "浜野 喜史"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025048",
+    "nameText": "原田 秀一"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025051",
+    "nameText": "平戸 航太"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007052",
+    "nameText": "舟山 康江"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025055",
+    "nameText": "水野 孝一"
+   },
+   {
+    "ballot": "玉木雄一郎",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025060",
+    "nameText": "山田 吉彦"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_010003",
+    "nameText": "秋野 公造"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_010006",
+    "nameText": "石川 博崇"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_016005",
+    "nameText": "伊藤 孝江"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_022006",
+    "nameText": "上田 勇"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_025018",
+    "nameText": "川村 雄大"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_022017",
+    "nameText": "窪田 哲也"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_025029",
+    "nameText": "佐々木 雅文"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_016020",
+    "nameText": "里見 隆治"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_019021",
+    "nameText": "下野 六太"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_013028",
+    "nameText": "杉 久武"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_019027",
+    "nameText": "高橋 光男"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_017001",
+    "nameText": "竹内 真二"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_010033",
+    "nameText": "竹谷 とし子"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_004036",
+    "nameText": "谷合 正明"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_025036",
+    "nameText": "司 隆史"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_004043",
+    "nameText": "西田 実仁"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_025047",
+    "nameText": "原田 大二郎"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_013046",
+    "nameText": "平木 大作"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_016036",
+    "nameText": "三浦 信祐"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_016037",
+    "nameText": "宮崎 勝"
+   },
+   {
+    "ballot": "斉藤鉄夫",
+    "group": "公明党",
+    "memberId": "m_010052",
+    "nameText": "横山 信一"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025003",
+    "nameText": "安達 悠司"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025004",
+    "nameText": "安藤 裕"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025038",
+    "nameText": "岩本 麻奈"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_019007",
+    "nameText": "梅村 みずほ"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025013",
+    "nameText": "大津 力"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_022014",
+    "nameText": "神谷 宗幣"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025024",
+    "nameText": "後藤 翔太"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025028",
+    "nameText": "櫻井 祥子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025030",
+    "nameText": "塩入 清香"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025033",
+    "nameText": "杉本 純子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025039",
+    "nameText": "中田 優子"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025046",
+    "nameText": "初鹿野 裕樹"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025054",
+    "nameText": "松田 学"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025056",
+    "nameText": "宮出 千慧"
+   },
+   {
+    "ballot": "神谷宗幣",
+    "group": "参政党",
+    "memberId": "m_025061",
+    "nameText": "山中 泉"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_016011",
+    "nameText": "岩渕 友"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_013017",
+    "nameText": "吉良 よし子"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_998022",
+    "nameText": "小池 晃"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_025031",
+    "nameText": "白川 容子"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_001001",
+    "nameText": "大門 実紀史"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_004045",
+    "nameText": "仁比 聡平"
+   },
+   {
+    "ballot": "田村智子",
+    "group": "日本共産党",
+    "memberId": "m_016042",
+    "nameText": "山添 拓"
+   },
+   {
+    "ballot": "山本太郎",
+    "group": "れいわ新選組",
+    "memberId": "m_025008",
+    "nameText": "伊勢崎 賢治"
+   },
+   {
+    "ballot": "山本太郎",
+    "group": "れいわ新選組",
+    "memberId": "m_007017",
+    "nameText": "大島 九州男"
+   },
+   {
+    "ballot": "山本太郎",
+    "group": "れいわ新選組",
+    "memberId": "m_025012",
+    "nameText": "奥田 ふみよ"
+   },
+   {
+    "ballot": "山本太郎",
+    "group": "れいわ新選組",
+    "memberId": "m_019015",
+    "nameText": "木村 英子"
+   },
+   {
+    "ballot": "山本太郎",
+    "group": "れいわ新選組",
+    "memberId": "m_022026",
+    "nameText": "天畠 大輔"
+   },
+   {
+    "ballot": "山本太郎",
+    "group": "れいわ新選組",
+    "memberId": "m_013062",
+    "nameText": "山本 太郎"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025007",
+    "nameText": "泉 房穂"
+   },
+   {
+    "ballot": "安野貴博",
+    "group": "各派に属しない議員",
+    "memberId": "m_025005",
+    "nameText": "安野 貴博"
+   },
+   {
+    "ballot": "百田尚樹",
+    "group": "日本保守党",
+    "memberId": "m_025050",
+    "nameText": "百田 尚樹"
+   },
+   {
+    "ballot": "福島みずほ",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025006",
+    "nameText": "ラサール石井"
+   },
+   {
+    "ballot": "白票",
+    "group": "各派に属しない議員",
+    "memberId": "m_025032",
+    "nameText": "尾辻 朋実"
+   }
+  ]
+ },
+ {
+  "date": "2025-10-21",
+  "house": "sangiin",
+  "id": "219-1021-v002",
+  "session": 219,
+  "sourceUrl": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1021-v002.pdf",
+  "tallies": [
+   {
+    "ballot": "高市早苗",
+    "count": 125
+   },
+   {
+    "ballot": "野田佳彦",
+    "count": 46
+   },
+   {
+    "ballot": "無効",
+    "count": 47
+   },
+   {
+    "ballot": "白票",
+    "count": 28
+   }
+  ],
+  "title": "内閣総理大臣の指名　決選投票",
+  "total": 246,
+  "votes": [
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010001",
+    "nameText": "青木 一彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016002",
+    "nameText": "青山 繁晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022003",
+    "nameText": "赤松 健"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998003",
+    "nameText": "浅尾 慶一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016004",
+    "nameText": "朝日 健太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_014002",
+    "nameText": "阿達 雅志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001006",
+    "nameText": "有村 治子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022004",
+    "nameText": "生稲 晃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007007",
+    "nameText": "石井 準一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010005",
+    "nameText": "石井 浩郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013010",
+    "nameText": "石田 昌宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010008",
+    "nameText": "磯崎 仁彦"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013006",
+    "nameText": "井上 義行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010009",
+    "nameText": "猪口 邦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016010",
+    "nameText": "今井 絵理子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019005",
+    "nameText": "岩本 剛人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025010",
+    "nameText": "いんどう周作"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010013",
+    "nameText": "上野 通子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022007",
+    "nameText": "臼井 正一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013001",
+    "nameText": "江島 潔"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010018",
+    "nameText": "大家 敏志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004012",
+    "nameText": "岡田 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016012",
+    "nameText": "小川 克巳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022008",
+    "nameText": "越智 俊之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016013",
+    "nameText": "小野田 紀美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022012",
+    "nameText": "梶原 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019011",
+    "nameText": "加田 裕之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010020",
+    "nameText": "片山 さつき"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022010",
+    "nameText": "加藤 明良"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025017",
+    "nameText": "かまやち 敏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022015",
+    "nameText": "神谷 政幸"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013019",
+    "nameText": "北村 経夫"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025021",
+    "nameText": "見坂 茂範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013022",
+    "nameText": "上月 良祐"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013021",
+    "nameText": "古賀 友一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022020",
+    "nameText": "古庄 玄知"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022018",
+    "nameText": "小林 一大"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025026",
+    "nameText": "小林 孝一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016017",
+    "nameText": "こやり 隆史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_023002",
+    "nameText": "齊藤 健一郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013024",
+    "nameText": "酒井 庸行"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998030",
+    "nameText": "櫻井 充"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016019",
+    "nameText": "佐藤 啓"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016021",
+    "nameText": "自見 はなこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019018",
+    "nameText": "清水 真人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016022",
+    "nameText": "進藤 金日子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004033",
+    "nameText": "末松 信介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025034",
+    "nameText": "鈴木 大地"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019023",
+    "nameText": "鈴木 宗男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013030",
+    "nameText": "高橋 克法"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019026",
+    "nameText": "高橋 はるみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013032",
+    "nameText": "滝波 宏文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_998036",
+    "nameText": "鶴保 庸介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025037",
+    "nameText": "出川 桃子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022028",
+    "nameText": "友納 理緒"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022030",
+    "nameText": "永井 学"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_986024",
+    "nameText": "中曽根 弘文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010038",
+    "nameText": "中西 祐介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007044",
+    "nameText": "西田 昌司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025043",
+    "nameText": "西田 英範"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001037",
+    "nameText": "野上 浩太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004046",
+    "nameText": "野村 哲郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_995054",
+    "nameText": "橋本 聖子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010043",
+    "nameText": "長谷川 岳"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022031",
+    "nameText": "長谷川 英晴"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013044",
+    "nameText": "馬場 成志"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025049",
+    "nameText": "東野 秀樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010045",
+    "nameText": "福岡 資麿"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025053",
+    "nameText": "福山 守"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010046",
+    "nameText": "藤川 政人"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016034",
+    "nameText": "藤木 眞也"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022034",
+    "nameText": "船橋 利実"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007053",
+    "nameText": "古川 俊治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022035",
+    "nameText": "星 北斗"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013048",
+    "nameText": "堀井 巌"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_019034",
+    "nameText": "本田 顕子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013049",
+    "nameText": "舞立 昇治"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007054",
+    "nameText": "牧野 たかお"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016035",
+    "nameText": "松川 るい"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004056",
+    "nameText": "松下 新平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004057",
+    "nameText": "松村 祥史"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_001046",
+    "nameText": "松山 政司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010048",
+    "nameText": "三原じゅん子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010050",
+    "nameText": "宮沢 洋一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025057",
+    "nameText": "宮本 和宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013053",
+    "nameText": "宮本 周司"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_007061",
+    "nameText": "森 まさこ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_992051",
+    "nameText": "山崎 正昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_013060",
+    "nameText": "山下 雄平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_012005",
+    "nameText": "山田 太郎"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_016043",
+    "nameText": "山田 宏"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004013",
+    "nameText": "山谷 えり子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022040",
+    "nameText": "山本 啓介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022041",
+    "nameText": "山本 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_004062",
+    "nameText": "山本 順三"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022042",
+    "nameText": "吉井 章"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025062",
+    "nameText": "若井 敦子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_022043",
+    "nameText": "若林 洋平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_025063",
+    "nameText": "脇 雅昭"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "自由民主党・無所属の会",
+    "memberId": "m_010055",
+    "nameText": "渡辺 猛之"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025041",
+    "nameText": "小林 さやか"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022002",
+    "nameText": "青島 健太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016003",
+    "nameText": "浅田 均"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016009",
+    "nameText": "石井 苗子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025045",
+    "nameText": "石井 めぐみ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022005",
+    "nameText": "猪瀬 直樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025064",
+    "nameText": "上野 ほたる"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025014",
+    "nameText": "岡崎 太"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_019012",
+    "nameText": "嘉田 由紀子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016014",
+    "nameText": "片山 大介"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022013",
+    "nameText": "金子 道仁"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022016",
+    "nameText": "串田 誠一"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025040",
+    "nameText": "佐々木 りえ"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_010029",
+    "nameText": "柴田 巧"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025019",
+    "nameText": "石 平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_016026",
+    "nameText": "高木 かおり"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022029",
+    "nameText": "中条 きよし"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_025042",
+    "nameText": "新実 彰平"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_013050",
+    "nameText": "松沢 成文"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本維新の会",
+    "memberId": "m_022036",
+    "nameText": "松野 明美"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本保守党",
+    "memberId": "m_025020",
+    "nameText": "北村 晴男"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "日本保守党",
+    "memberId": "m_025050",
+    "nameText": "百田 尚樹"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_019030",
+    "nameText": "寺田 静"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_016033",
+    "nameText": "平山 佐知子"
+   },
+   {
+    "ballot": "高市早苗",
+    "group": "各派に属しない議員",
+    "memberId": "m_025058",
+    "nameText": "望月 良男"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007006",
+    "nameText": "青木 愛"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019003",
+    "nameText": "石垣 のりこ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010007",
+    "nameText": "石橋 通宏"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025007",
+    "nameText": "泉 房穂"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019006",
+    "nameText": "打越 さく良"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019008",
+    "nameText": "小沢 雅仁"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022009",
+    "nameText": "鬼木 誠"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019013",
+    "nameText": "勝部 賢志"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019016",
+    "nameText": "岸 真紀子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016015",
+    "nameText": "木戸口 英司"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019017",
+    "nameText": "熊谷 裕人"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025022",
+    "nameText": "郡山 りょう"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022019",
+    "nameText": "古賀 千景"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016018",
+    "nameText": "古賀 之士"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025023",
+    "nameText": "小島 とも子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010024",
+    "nameText": "小西 洋之"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010027",
+    "nameText": "斎藤 嘉隆"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019020",
+    "nameText": "塩村 あやか"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022021",
+    "nameText": "柴 愼一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016023",
+    "nameText": "杉尾 秀哉"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022023",
+    "nameText": "高木 真理"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019024",
+    "nameText": "田島 麻衣子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_016025",
+    "nameText": "田名部 匡代"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022025",
+    "nameText": "辻元 清美"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010036",
+    "nameText": "徳永 エリ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007041",
+    "nameText": "長浜 博行"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_021002",
+    "nameText": "羽田 次郎"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_004050",
+    "nameText": "広田 一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025052",
+    "nameText": "福士 珠美"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_998049",
+    "nameText": "福島 みずほ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007055",
+    "nameText": "牧山 ひろえ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022037",
+    "nameText": "三上 えり"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_004058",
+    "nameText": "水岡 俊一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_022039",
+    "nameText": "村田 享子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_001047",
+    "nameText": "森 ゆうこ"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_013054",
+    "nameText": "森本 真治"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025059",
+    "nameText": "山内 佳菜子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_019040",
+    "nameText": "横沢 高徳"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_007071",
+    "nameText": "吉川 沙織"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_010053",
+    "nameText": "吉田 忠智"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_025006",
+    "nameText": "ラサール石井"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "立憲民主・社民・無所属",
+    "memberId": "m_004060",
+    "nameText": "蓮 舫"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "沖縄の風",
+    "memberId": "m_016007",
+    "nameText": "伊波 洋一"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "沖縄の風",
+    "memberId": "m_025027",
+    "nameText": "高良 沙哉"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "各派に属しない議員",
+    "memberId": "m_019031",
+    "nameText": "ながえ 孝子"
+   },
+   {
+    "ballot": "野田佳彦",
+    "group": "各派に属しない議員",
+    "memberId": "m_998050",
+    "nameText": "福山 哲郎"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025002",
+    "nameText": "足立 康史"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013011",
+    "nameText": "礒崎 哲史"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016006",
+    "nameText": "伊藤 孝恵"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025009",
+    "nameText": "伊藤 辰夫"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019042",
+    "nameText": "上田 清司"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025035",
+    "nameText": "牛田 茉友"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025011",
+    "nameText": "江原 くみ子"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025015",
+    "nameText": "奥村 祥大"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025016",
+    "nameText": "かごしま彰宏"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007022",
+    "nameText": "川合 孝典"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025025",
+    "nameText": "後藤 斎"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_001027",
+    "nameText": "榛葉 賀津也"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022024",
+    "nameText": "竹詰 仁"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019025",
+    "nameText": "田村 まみ"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_022027",
+    "nameText": "堂込 麻紀子"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025044",
+    "nameText": "庭田 幸恵"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_019032",
+    "nameText": "芳賀 道也"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_016032",
+    "nameText": "浜口 誠"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_013045",
+    "nameText": "浜野 喜史"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025048",
+    "nameText": "原田 秀一"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025051",
+    "nameText": "平戸 航太"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_007052",
+    "nameText": "舟山 康江"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025055",
+    "nameText": "水野 孝一"
+   },
+   {
+    "ballot": "無効",
+    "group": "国民民主党・新緑風会",
+    "memberId": "m_025060",
+    "nameText": "山田 吉彦"
+   },
+   {
+    "ballot": "無効",
+    "group": "公明党",
+    "memberId": "m_010003",
+    "nameText": "秋野 公造"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025003",
+    "nameText": "安達 悠司"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025004",
+    "nameText": "安藤 裕"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025038",
+    "nameText": "岩本 麻奈"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_019007",
+    "nameText": "梅村 みずほ"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025013",
+    "nameText": "大津 力"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_022014",
+    "nameText": "神谷 宗幣"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025024",
+    "nameText": "後藤 翔太"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025028",
+    "nameText": "櫻井 祥子"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025030",
+    "nameText": "塩入 清香"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025033",
+    "nameText": "杉本 純子"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025039",
+    "nameText": "中田 優子"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025046",
+    "nameText": "初鹿野 裕樹"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025054",
+    "nameText": "松田 学"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025056",
+    "nameText": "宮出 千慧"
+   },
+   {
+    "ballot": "無効",
+    "group": "参政党",
+    "memberId": "m_025061",
+    "nameText": "山中 泉"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_025008",
+    "nameText": "伊勢崎 賢治"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_007017",
+    "nameText": "大島 九州男"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_025012",
+    "nameText": "奥田 ふみよ"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_019015",
+    "nameText": "木村 英子"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_022026",
+    "nameText": "天畠 大輔"
+   },
+   {
+    "ballot": "無効",
+    "group": "れいわ新選組",
+    "memberId": "m_013062",
+    "nameText": "山本 太郎"
+   },
+   {
+    "ballot": "無効",
+    "group": "各派に属しない議員",
+    "memberId": "m_025005",
+    "nameText": "安野 貴博"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_010006",
+    "nameText": "石川 博崇"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_016005",
+    "nameText": "伊藤 孝江"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_022006",
+    "nameText": "上田 勇"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_025018",
+    "nameText": "川村 雄大"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_022017",
+    "nameText": "窪田 哲也"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_025029",
+    "nameText": "佐々木 雅文"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_016020",
+    "nameText": "里見 隆治"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_019021",
+    "nameText": "下野 六太"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_013028",
+    "nameText": "杉 久武"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_019027",
+    "nameText": "高橋 光男"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_017001",
+    "nameText": "竹内 真二"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_010033",
+    "nameText": "竹谷 とし子"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_004036",
+    "nameText": "谷合 正明"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_025036",
+    "nameText": "司 隆史"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_004043",
+    "nameText": "西田 実仁"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_025047",
+    "nameText": "原田 大二郎"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_013046",
+    "nameText": "平木 大作"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_016036",
+    "nameText": "三浦 信祐"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_016037",
+    "nameText": "宮崎 勝"
+   },
+   {
+    "ballot": "白票",
+    "group": "公明党",
+    "memberId": "m_010052",
+    "nameText": "横山 信一"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_016011",
+    "nameText": "岩渕 友"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_013017",
+    "nameText": "吉良 よし子"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_998022",
+    "nameText": "小池 晃"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_025031",
+    "nameText": "白川 容子"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_001001",
+    "nameText": "大門 実紀史"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_004045",
+    "nameText": "仁比 聡平"
+   },
+   {
+    "ballot": "白票",
+    "group": "日本共産党",
+    "memberId": "m_016042",
+    "nameText": "山添 拓"
+   },
+   {
+    "ballot": "白票",
+    "group": "各派に属しない議員",
+    "memberId": "m_025032",
+    "nameText": "尾辻 朋実"
+   }
+  ]
+ }
+]

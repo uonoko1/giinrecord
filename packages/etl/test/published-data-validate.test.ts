@@ -176,7 +176,15 @@ test("#855 母数: コミット済み data/ に 16 議会・8,220 採決・361,1
   assert.equal(members.length, byAssembly.reduce((n, a) => n + a.total, 0), "members/index.json の行数と by-assembly.json の合計");
   assert.equal(seated, LOCAL_PREFS.reduce((n, p) => n + publishedMeta(p).counts.members, 0), "地方議員の現職の行数と各 meta.json の合計");
   assert.ok(rosterSizeIsPlausible(seated, CORPUS.localMemberRows), `地方議員の現職の行数（${seated}）`);
-  assert.ok(rosterSizeIsPlausible(members.length - localRows.length, CORPUS.nationalMemberRows), `国会議員の行数（${members.length - localRows.length}）`);
+  // 国会の行には元職が残るので、選挙のたびに増えて減らない。増え過ぎは、現職が定数を超えるか、同じ人が別の id で 2 行になる形で見る
+  const national = members.filter((m) => m.house !== undefined);
+  assert.ok(national.length >= CORPUS.nationalMemberRows * 0.9, `国会議員の行数（${national.length}）`);
+  for (const [house, seats] of [["sangiin", 248], ["shugiin", 465]] as const) {
+    const now = national.filter((m) => m.house === house && m.current).length;
+    assert.ok(now <= seats, `${house} の現職（${now}）が定数（${seats}）を超えている`);
+  }
+  const people = new Set(national.map((m) => `${m.house} ${m.name} ${m.kana}`));
+  assert.ok(national.length - people.size < 10, `同じ院・氏名・かなの行が ${national.length - people.size} 組ある。議員の id の作り方が変わっていないか`);
   let files = 0;
   let cells = 0;
   // **#1038: `local-rollcall.tsx` の docblock が主張している母数を、このループのついでに数える**（新しい走査を足さない）

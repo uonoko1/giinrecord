@@ -256,11 +256,17 @@ test("#901 本番 pref-39: 寄った 36 人が氏名と 1 対 1、寄らなか�
     matched++;
   }
   assert.equal(matched, 36, "**36 人すべてを名簿と突き合わせた**");
-  // **票の `group` が名簿の会派と一致する**（名簿は今の 1 枚なので最新の議決日で見る。会派の異動は 1 割まで）
+  // **票の `group` が名簿の会派と一致する**（名簿は今の 1 枚なので最新の議決日で見る。会派の異動は 1 割まで）。
+  // 会派が名前を変えると全員が食い違うので、票の会派と名簿の会派が 1 対 1 に対応するかで見る
   const all = rosterRollCalls(PREF);
   const last = all.map((r) => r.date).sort().at(-1);
   const latest = all.find((r) => r.date === last)!.votes.filter((v) => v.memberId !== "");
-  const bad = latest.filter((v) => v.group !== rosterGroup.get(v.memberId));
+  const pairs = latest.map((v) => [v.group, rosterGroup.get(v.memberId)] as const);
+  const size = (from: string, to?: string) => pairs.filter(([f, t]) => f === from && t === to).length;
+  const bad = latest.filter((v) => {
+    const to = rosterGroup.get(v.memberId);
+    return pairs.some(([f, t]) => (f === v.group || t === to) && size(f, t) > size(v.group, to));
+  });
   assert.ok(latest.length > 0 && bad.length <= latest.length * 0.1, `票の会派と名簿の会派: ${bad.map((v) => `${v.nameText}: ${v.group} ≠ ${rosterGroup.get(v.memberId)}`).join(" / ")}`);
   // **会派ごとの票数**。**「人数 × 採決数」の形はもう書けない**——
   // **議員ごとに出る会期が違う**（**3 人は 2026-02 からの就任で 104 件、33 人は 221 件**）

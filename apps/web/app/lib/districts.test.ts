@@ -17,7 +17,11 @@ const byZip = byZipJson as Record<string, ZipDistricts>;
 const meta = metaJson as DistrictsMeta;
 const published = <T,>(file: string): T => JSON.parse(readFileSync(join(import.meta.dirname, "../../../../data", file), "utf8"));
 const publishedByZip = published<Record<string, ZipDistricts>>("districts/by-zip.json");
-const publishedMembers = published<MemberSummary[]>("members/index.json").filter((m) => m.current !== false);
+const publishedRoster = published<MemberSummary[]>("members/index.json");
+const publishedMembers = publishedRoster.filter((m) => m.current !== false);
+/** 議員が亡くなる・辞めると、次の選挙まで現職が 0 人になる。元職の選挙区として残っていれば、表記の食い違いではなく空席 */
+const isVacant = (assemblyId: string, district: string) =>
+  !publishedMembers.some((m) => m.assemblyId === assemblyId && m.district === district) && publishedRoster.some((m) => m.assemblyId === assemblyId && m.district === district);
 const publishedAssemblies = published<Assembly[]>("assemblies/index.json");
 
 describe("normalizeZip", () => {
@@ -81,7 +85,9 @@ describe("membersByDistrictUrl", () => {
     ] as const;
     expect(urls).toHaveLength(45 + 289 + 1 + 11);
     const wrong = urls.filter(([assembly, url]) => {
-      const { assemblyId, district } = membersScopeFromQuery(new URL(url, "https://x").searchParams, publishedAssemblies, publishedMembers);
+      const query = new URL(url, "https://x").searchParams;
+      if (isVacant(assembly, query.get("district")!)) return false;
+      const { assemblyId, district } = membersScopeFromQuery(query, publishedAssemblies, publishedMembers);
       const hits = filterMembers(publishedMembers, { assemblyId, district });
       return district === "" || hits.length === 0 || hits.some((m) => m.assemblyId !== assembly);
     });
@@ -90,10 +96,11 @@ describe("membersByDistrictUrl", () => {
 });
 
 describe("seatMembers", () => {
-  it("公表データの、郵便番号に出る選挙区の現職を過不足なく抜き出し、どの選挙区にも 1 人以上いる", () => {
-    const seats = seatMembers(published<MemberSummary[]>("members/index.json"));
+  it("公表データの、郵便番号に出る選挙区の現職を過不足なく抜き出し、空席でない選挙区には 1 人以上いる", () => {
+    const seats = seatMembers(publishedRoster);
     const inZips = new Set(Object.values(publishedByZip).flatMap((d) => [...d.sangiin, ...d.shugiin]));
-    expect(new Set(seats.map((m) => m.district))).toEqual(inZips);
+    const vacant = [...inZips].filter((d) => isVacant("diet-sangiin", d) || isVacant("diet-shugiin", d));
+    expect(new Set([...seats.map((m) => m.district), ...vacant])).toEqual(inZips);
     const expected = publishedMembers.filter((m) => m.assemblyId === `diet-${m.house}` && inZips.has(m.district));
     expect(seats.map((m) => m.id)).toEqual(expected.map((m) => m.id));
   });

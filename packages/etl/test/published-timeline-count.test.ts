@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 import type { Bill, LocalMember, LocalRollCall, LocalRollCallSummary, LocalUnmatchedName, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
 import { stanceOf } from "../src/shugiin-group-changes.ts";
 import { sessionField } from "../src/aggregate.ts";
-import { readSessionsOnDisk } from "../src/dataset.ts";
 import { readCabinetHistory } from "../src/match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "../src/sources/kantei-past-cabinets.ts";
 import { flatName } from "./published-data.ts";
@@ -265,16 +264,20 @@ const UNDERIVABLE_FLOOR = {
 };
 
 /**
- * **timeline が 1 件も無い議員の数**（#1061）。**「0 件」と「数えていない」を区別するための母数**（#757）。
- *
- * **実測 2026-09-28: 1,222 人中 3 人**。**ここが増えたら、誰かの記録が丸ごと消えている可能性がある**
- * 最新の回次で初めて名簿に載った国会議員は、まだ記録が無いのが普通なので数えない（#1643）。
- * 地方議会の補選などで名簿に載ったばかりの人も同じ。ただし、同じ姓の票が誰にも寄っていなければ、記録が落ちた疑いがあるので数える。
- * **`--sessions` を広げると減る方向にしか動かない**ので、**増えたときだけが疑わしい。**
+ * **timeline が 1 件も無くてよい議員**（#1061）。ここに居ない人が空なら、記録が丸ごと消えている可能性がある。
+ * 数ではなく id で持つので、この人たちに初めての記録が付いても赤くならない。
  */
-const EMPTY_TIMELINE_MEMBERS = 3;
-/** 衆院の記名投票が載ると、ほかに記録の無かった衆院議員 1 人に `vote` 行が付く。 */
-const EMPTY_WITH_SHUGIIN_VOTES = EMPTY_TIMELINE_MEMBERS - 1;
+const KNOWN_EMPTY = new Set(["h_900000e820", "p_02_giin_wada-kanji"]);
+
+/**
+ * 名簿に載った次の回次から後に、同じ院の人には採決か会派の態度の行が付いているか。載った回次のうちは、最後の採決より後に載ったのかもしれない（#1643）。
+ * 会派の態度は無所属の人には付かないので、無所属の人は採決だけで見る。
+ */
+const shouldHaveRecords = (d: MemberDetail, sessions: Record<string, Set<number>>): boolean => {
+  const joined = Math.min(...d.terms.map((t) => t.sessionFrom));
+  return d.terms.some((t) => ["vote", ...(t.group === "無所属" ? [] : ["stance"])]
+    .some((kind) => [...(sessions[`${t.house}|${kind}`] ?? [])].some((s) => s > joined && t.sessionFrom <= s && s <= (t.sessionTo ?? s))));
+};
 
 /** 名簿のこの人と氏名の頭 2 字が同じ票が、誰にも寄らずに残っているか。改選などで新しく載った人では、載る前の票を数えない */
 const hasStrayVotes = async (m: LocalMember): Promise<boolean> => {
@@ -314,7 +317,6 @@ const scanOnce = async () => {
    */
   const meta = await readJson<{ sources?: { kind?: string; house?: string; url?: string }[] }>(join(DATA, "meta.json"));
   const cabinetSourceDeclared = (meta.sources ?? []).some((x) => x.kind === "cabinet");
-  const shugiinVotesDeclared = (meta.sources ?? []).some((x) => x.kind === "vote" && x.house === "shugiin");
   const pastCabinetDeclared = (meta.sources ?? []).some((x) => x.url === PAST_CABINET_INDEX_URL);
   /** `{ 種別: { 議員id: 件数 } }`。**0 件の議員は載せない**（「無い」と「0」を同じ形にする） */
   const byKind: Record<string, Record<string, number>> = {};
@@ -344,16 +346,18 @@ const scanOnce = async () => {
   };
   const pastCabinetRows = new Map<string, number>();
   const details = new Map<string, MemberDetail>();
-  const latestSession = Math.max(...(await readSessionsOnDisk(DATA)));
-  let empty = 0;
+  /** `{ "{院}|{種別}": 行が在る回次 }` */
+  const sessionsWithRows: Record<string, Set<number>> = {};
+  const withoutRecords: string[] = [];
   for (const m of index) {
     const d = await readJson<MemberDetail>(join(DATA, `members/${m.id}.json`));
     details.set(m.id, d);
     const timeline = d.timeline ?? [];
     // 歴代内閣の役職（#1141）は国会の記録とは別の出典なので除いて数える。混ぜると、国会の記録が丸ごと消えた議員が隠れる。
-    if (timeline.every((e) => e.kind === "cabinetRole" && e.past) && !(d.house ? d.terms.every((t) => t.sessionFrom === latestSession) : !(await hasStrayVotes(m as unknown as LocalMember)))) empty++;
+    if (timeline.every((e) => e.kind === "cabinetRole" && e.past)) withoutRecords.push(m.id);
     const seen: Record<string, Set<string>> = {};
     for (const e of timeline) {
+      if (e.kind === "vote" || e.kind === "stance") (sessionsWithRows[`${d.house}|${e.kind}`] ??= new Set()).add(e.session);
       (byKind[e.kind] ??= {})[m.id] = ((byKind[e.kind] ?? {})[m.id] ?? 0) + 1;
       const asm = m.assemblyId ?? "(none)";
       (byKindAssembly[e.kind] ??= {})[asm] = ((byKindAssembly[e.kind] ?? {})[asm] ?? 0) + 1;
@@ -390,7 +394,12 @@ const scanOnce = async () => {
       }
     }
   }
-  return { index, byKind, byKindAssembly, byKindAssemblySession, dupRowKeys, cabinet, cabinetSourceDeclared, pastCabinetRows, pastCabinetDeclared, shugiinVotesDeclared, details, empty };
+  const empty: string[] = [];
+  for (const id of withoutRecords) {
+    const d = details.get(id)!;
+    if (d.house ? shouldHaveRecords(d, sessionsWithRows) : await hasStrayVotes(d as unknown as LocalMember)) empty.push(id);
+  }
+  return { index, byKind, byKindAssembly, byKindAssemblySession, dupRowKeys, cabinet, cabinetSourceDeclared, pastCabinetRows, pastCabinetDeclared, details, empty };
 };
 
 let scan: ReturnType<typeof scanOnce> | undefined;
@@ -840,8 +849,8 @@ test("#1141 歴代内閣の役職: data/members の行が data/cabinets/history.
  * **導き元ごと消えれば、導いた値も 0 になって一致してしまう**（#855 の青森と同じ形）。
  * **ここは「記録が 1 件も無い議員」を直に数えて、増えていないことを言う。**
  */
-test("#1061 母数: timeline が 1 件も無い議員は 3 人、衆院の記名投票が載れば 2 人（増えたら、誰かの記録が丸ごと消えていないか疑うこと）", async () => {
-  const { index, empty, shugiinVotesDeclared } = await countTimelines();
+test("#1061 母数: 採決に出られたのに timeline が 1 件も無い議員は、知っている人だけ", async () => {
+  const { index, empty } = await countTimelines();
   assert.ok(index.length > 0, "members/index.json が空。数えるものが無い");
-  assert.equal(empty, shugiinVotesDeclared ? EMPTY_WITH_SHUGIIN_VOTES : EMPTY_TIMELINE_MEMBERS, "timeline が 1 件も無い議員の数");
+  assert.deepEqual(empty.filter((id) => !KNOWN_EMPTY.has(id)), [], "記録が 1 件も無い議員が新しく出た。丸ごと消えていないか疑うこと");
 });
