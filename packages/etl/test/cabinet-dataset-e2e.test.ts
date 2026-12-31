@@ -48,7 +48,6 @@ import type { MatchedCabinetRole } from "../src/match-cabinet.ts";
 const buildDataset = (members: readonly Member[], cabinetRoles: readonly MatchedCabinetRole[]) =>
   build(members, [], new Map(), [], [], [], [], [], [], [], cabinetRoles);
 
-const DATA = new URL("../../../data/", import.meta.url);
 const fx = (file: string) =>
   readFileSync(new URL(`./fixtures/kantei-meibo-105-20260930-${file.replace(".html", "")}.html`, import.meta.url), "utf-8");
 
@@ -60,16 +59,16 @@ const fakeFetch = async (url: string): Promise<string> => {
   return html;
 };
 
-/** `data/members/` の実物（771 人）。**フィクスチャの名簿ではなく本番の名簿で測る。** */
-const realMembers = (): Member[] => {
-  const index = JSON.parse(readFileSync(new URL("members/index.json", DATA), "utf-8")) as MemberSummary[];
-  const out: Member[] = [];
-  for (const m of index) {
-    if (!m.house) continue; // 地方議員の行（#157）は閣僚等名簿の名寄せ先ではない
-    out.push(JSON.parse(readFileSync(new URL(`members/${m.id}.json`, DATA), "utf-8")) as Member);
-  }
-  return out;
-};
+/**
+ * 2026-12-31 に公開していた国会議員の名簿の写し。固定した官邸の名簿と人数を突き合わせるので、名簿の側も固定する
+ * （生きた `data/` だと、大臣の改姓や同姓同名の新人で赤くなる）。公開データの側は `published-timeline-count.test.ts` が見る。
+ */
+const rosterMembers = (): Member[] =>
+  (JSON.parse(readFileSync(new URL("./fixtures/diet-roster-20261231.json", import.meta.url), "utf-8")) as [string, string, string, Member["house"], string, string, boolean][])
+    .map(([id, name, kana, house, group, district, current]) => ({
+      id, name, kana, house, current, terms: [{ house, group, district, from: "", sessionFrom: 221, sessionTo: 221 }],
+      sourceUrl: house === "sangiin" ? "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giin.htm" : "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/syu/1giin.htm",
+    }));
 
 describe("#1152 cli.ts の配線: 官邸の名簿 3 ページ → data/ の cabinetRole 行", () => {
   test("76 人 / 134 行が出て、母数の内訳が合う（71 + 5 + 0 = 76）", async () => {
@@ -77,8 +76,8 @@ describe("#1152 cli.ts の配線: 官邸の名簿 3 ページ → data/ の cabi
     try {
       const { pages, posts } = await fetchCabinetPosts(CABINET);
       assert.equal(pages.length, 3, "名簿は 3 ページ（1 ページ落とすとその層の全員が消える。#1037）");
-      const members = realMembers();
-      assert.ok(members.length > 700, `data/members が ${members.length} 人。名簿が空では名寄せを測れない`);
+      const members = rosterMembers();
+      assert.ok(members.length > 700, `名簿が ${members.length} 人。名簿が空では名寄せを測れない`);
 
       const matched = matchCabinetPosts(posts, members, { session: 221, cabinet: CABINET });
       const t = matched.tally;
@@ -95,7 +94,7 @@ describe("#1152 cli.ts の配線: 官邸の名簿 3 ページ → data/ の cabi
     setFetchTextForTest(fakeFetch as never);
     try {
       const { posts } = await fetchCabinetPosts(CABINET);
-      const matched = matchCabinetPosts(posts, realMembers(), { session: 221, cabinet: CABINET });
+      const matched = matchCabinetPosts(posts, rosterMembers(), { session: 221, cabinet: CABINET });
       const byHouse: Record<string, number> = {};
       const bySection: Record<string, number> = {};
       for (const e of matched.entries) {
@@ -119,7 +118,7 @@ describe("#1152 cli.ts の配線: 官邸の名簿 3 ページ → data/ の cabi
     const dir = await mkdtemp(join(tmpdir(), "cabinet-e2e-"));
     try {
       const { posts } = await fetchCabinetPosts(CABINET);
-      const members = realMembers();
+      const members = rosterMembers();
       const matched = matchCabinetPosts(posts, members, { session: 221, cabinet: CABINET });
       // **`cli.ts` と同じ引数の並びで呼ぶ**（最後の引数が cabinetRoles）
       const built = buildDataset(members, matched.entries);
@@ -175,7 +174,7 @@ describe("#1152 cli.ts の配線: 官邸の名簿 3 ページ → data/ の cabi
     setFetchTextForTest(fakeFetch as never);
     try {
       const { posts } = await fetchCabinetPosts(CABINET);
-      const members = realMembers();
+      const members = rosterMembers();
       const matched = matchCabinetPosts(posts, members, { session: 221, cabinet: CABINET });
       const built = buildDataset(members, matched.entries);
       const withRole = new Set(matched.entries.map((e) => e.memberId));
