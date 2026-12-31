@@ -30,8 +30,8 @@ import { fetchBytes } from "../src/sources/districts/fetch.ts";
  * ## ここで固定すること
  *
  *  1. ネットワーク層の失敗（`TypeError`）は `HTML_INTERVAL_MS` 待って再試行する（最大 3 回試す）
- *  2. HTTP 502 / 503 / 504 も再試行する（待ちは `HTML_INTERVAL_MS × 5`）
- *  3. 404 は従来どおり 1 回で undefined、他の 4xx と 500 は従来どおり 1 回で例外（再試行しない）
+ *  2. HTTP 500 / 502 / 503 / 504 も再試行する（待ちは `HTML_INTERVAL_MS × 5`）
+ *  3. 404 は従来どおり 1 回で undefined、他の 4xx は従来どおり 1 回で例外（再試行しない）
  *  4. 再試行し尽くしたら、URL・試行回数・cause を含む例外を投げる
  *  5. 再試行のたびに stderr に 1 行出す（黙って通さない。後で数えられるように）
  *
@@ -101,8 +101,8 @@ describe("再試行の回数の定数（#1340）", () => {
   test("最大 3 回試す（= 再試行 2 回）", () => {
     assert.equal(FETCH_MAX_ATTEMPTS, 3);
   });
-  test("再試行する HTTP ステータスは 502 / 503 / 504 だけ", () => {
-    assert.deepEqual([...RETRY_STATUSES].sort(), [502, 503, 504]);
+  test("再試行する HTTP ステータスは 500 / 502 / 503 / 504 だけ", () => {
+    assert.deepEqual([...RETRY_STATUSES].sort(), [500, 502, 503, 504]);
   });
   test("5xx の待ちは接続切断より長い（HTML_INTERVAL_MS × 5）", () => {
     assert.equal(GATEWAY_RETRY_INTERVAL_MS, HTML_INTERVAL_MS * 5);
@@ -158,7 +158,7 @@ describe("ネットワーク層の失敗（TypeError: fetch failed）", () => {
   });
 });
 
-describe("HTTP 5xx のうち一時的なもの（502 / 503 / 504）", () => {
+describe("HTTP 5xx のうち一時的なもの（500 / 502 / 503 / 504）", () => {
   test("1 回目 504 → 2 回目 200: 本文が返る。待ちは GATEWAY_RETRY_INTERVAL_MS", async () => {
     script = [status(504), ok("<html>keika</html>")];
     assert.equal(await run(), "<html>keika</html>");
@@ -177,7 +177,7 @@ describe("HTTP 5xx のうち一時的なもの（502 / 503 / 504）", () => {
     assert.equal(retryLines().length, 2);
   });
 
-  for (const s of [502, 503]) {
+  for (const s of [500, 502, 503]) {
     test(`${s} も再試行する（1 回目 ${s} → 2 回目 200）`, async () => {
       script = [status(s), ok("b")];
       assert.equal(await run(), "b");
@@ -187,9 +187,9 @@ describe("HTTP 5xx のうち一時的なもの（502 / 503 / 504）", () => {
 });
 
 describe("再試行しないもの（従来どおり）", () => {
-  test("500 は 1 回で例外（相手のバグは繰り返しても変わらない）", async () => {
-    script = [status(500)];
-    await assert.rejects(run, /HTTP 500/);
+  test("501 は 1 回で例外", async () => {
+    script = [status(501)];
+    await assert.rejects(run, /HTTP 501/);
     assert.equal(calls.length, 1, "fetch は 1 回だけ");
     assert.equal(retryLines().length, 0, "retry 行を出さない");
     assert.deepEqual(sleeps, [], "待たない");
