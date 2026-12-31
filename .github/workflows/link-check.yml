@@ -39,6 +39,8 @@ name: Link check (weekly)
 #     一時的な障害と恒久的な移動は HTTP のステータスだけでは区別できない。
 #
 # 落ちたら Issue（タイトルで重複排除、etl.yml / local-assemblies.yml と同じ形）。
+# リンク切れ・サイトの停止・確認が終わらなかった、の 3 つは別の Issue にする（#1297: 1 つに混ぜると、
+# 直ったリンク切れと新しいサイトの停止が見分けられなかった）。
 #   スクリプト: scripts/ci/link-check.sh   テスト: scripts/ci/test/link-check.test.sh
 on:
   schedule:
@@ -46,12 +48,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  issues: write        # 落ちたら Issue を立てる／直ったら閉じる
+  issues: write        # 落ちたら Issue を立てる（閉じるのは人）
 concurrency:
   group: link-check    # 1 ラウンドが数分かかるので、手動実行と定期実行を並走させない
   cancel-in-progress: false
-env:
-  FAILURE_ISSUE_TITLE: "一次資料リンクが 404 を返している（link-check.yml）"
 jobs:
   link-check:
     runs-on: ubuntu-latest
@@ -59,12 +59,13 @@ jobs:
     #   = 1 ラウンド 83 件 × 1 秒 + 再試行の待ち 60 秒 + 落ちた 3 件の叩き直し。
     # **CI の実測はこれより遅い**（#1056。叩く先が他人のサーバーなので、手元の数は下限として読むこと。
     #  **CI の実測値は packages/etl/test/workflow-timeout.test.ts の表が 1 か所で持つ**）。
-    # 相手が全部詰まった最悪（83 × 30 秒のタイムアウト × 2 ラウンド ≒ 83 分）は切りたいので 20 分。
-    timeout-minutes: 20
+    # 上限の根拠も同じ表にある。job が時間切れになると失敗 Issue の step が動かないので、下の step を先に切る。
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check every primary-source URL in data/assemblies (1 req/s, named UA, twice on failure)
         id: check
+        timeout-minutes: 55
         run: |
           set -euo pipefail
           set +e
@@ -81,14 +82,22 @@ jobs:
             grep '^summary:' link-check.log 2>/dev/null || echo "(スクリプトが summary を出す前に落ちた)"
             echo '```'
             echo
-            if grep -q '^fail ' link-check.log 2>/dev/null; then
-              echo "### 2回続けて落ちた URL"
+            if grep -q '^fail .* broken$' link-check.log 2>/dev/null; then
+              echo "### リンク切れ（サイトは答えているが、資料が開けない）"
               echo
               echo '```'
-              grep '^fail ' link-check.log
+              grep '^fail .* broken$' link-check.log
               echo '```'
               echo
               echo "移動先を確かめてから ETL を回して直してください（data/ を手で書き換えないこと）。"
+              echo
+            fi
+            if grep -q '^fail .* down$' link-check.log 2>/dev/null; then
+              echo "### サイトの停止（5xx か、届かない）"
+              echo
+              echo '```'
+              grep '^fail .* down$' link-check.log
+              echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail the job when a URL was dead twice in a row
@@ -97,35 +106,64 @@ jobs:
       - name: Open failure Issue (deduped by title)
         if: failure()
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          FAILURE_ISSUE_TITLE: ${{ env.FAILURE_ISSUE_TITLE }}
         with:
           script: |
             const fs = require("node:fs");
-            const title = process.env.FAILURE_ISSUE_TITLE;
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             let dead = [];
             try {
               dead = fs.readFileSync("link-check.log", "utf8").split("\n").filter((l) => l.startsWith("fail "));
-            } catch { /* ログが無い＝スクリプト自体が落ちた。run へのリンクだけ出す */ }
-            const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
-            const dup = open.find((i) => i.title === title && !i.pull_request);
-            const list = dead.length ? ["```", ...dead.slice(0, 50), "```"] : ["(fail 行なし: スクリプト自体が落ちた可能性)"];
-            const body = [
-              "`data/assemblies/` の一次資料 URL のうち、**2回続けて**（60 秒あけて）2xx/3xx を返さなかったものがあります。",
-              "",
-              ...list,
-              "",
-              `- 実行: ${runUrl}`,
-              "- 直し方: 移動先を確かめてから ETL を回す（`pnpm etl:local <name>`）。**`data/` を手で書き換えないこと**",
-              "- このワークフローは `data/` を読むだけで、書き換えません（移動先が正しいかの判断は ETL か人間の仕事）",
-              "",
-              "直ったら次の週次実行で緑になります。Issue はこちらで閉じてください。",
-            ].join("\n");
-            if (dup) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: `再度失敗: ${runUrl}\n\n${list.join("\n")}` });
-              core.info(`commented on existing #${dup.number}`);
-              return;
+            } catch { /* ログが無い＝スクリプト自体が落ちた */ }
+            const down = dead.filter((l) => l.endsWith(" down"));
+            const broken = dead.filter((l) => !l.endsWith(" down"));
+            const fence = (lines) => ["```", ...lines.slice(0, 50), "```", ...(lines.length > 50 ? [`ほか ${lines.length - 50} 件（全件は実行の Summary）`] : [])];
+            const downHosts = new Map();
+            for (const l of down) {
+              const { host } = new URL(l.split(" ")[1]);
+              downHosts.set(host, (downHosts.get(host) ?? 0) + 1);
             }
-            const { data } = await github.rest.issues.create({ ...context.repo, title, labels: ["etl", "infra"], body });
-            core.info(`created #${data.number}`);
+            const reports = [
+              {
+                title: "一次資料リンクが 404 を返している（link-check.yml）",
+                found: broken.length > 0,
+                lead: "`data/assemblies/` の一次資料 URL のうち、サイトは答えているのに資料が開けないものがあります（**2回続けて**、60 秒あけて確認）。",
+                list: fence(broken),
+                fix: "移動先を確かめてから ETL を回す（`pnpm etl:local <name>`）。**`data/` を手で書き換えないこと**",
+              },
+              {
+                title: "一次資料のサイトが止まっていて、リンクが開けない（link-check.yml）",
+                found: down.length > 0,
+                lead: "`data/assemblies/` の一次資料 URL のうち、サイトが 5xx を返すか、届かないものがあります（**2回続けて**、60 秒あけて確認）。",
+                list: [...[...downHosts].map(([host, n]) => `- ${host}: ${n} 件`), "", ...fence(down)],
+                fix: "サイトの復旧を待つ。止まっている間は、その中にリンク切れがあっても見分けられない。何週も続くなら、サイトが移転していないかを確かめる",
+              },
+              {
+                title: "一次資料リンクの確認が最後まで終わらなかった（link-check.yml）",
+                found: dead.length === 0,
+                lead: "落ちた URL の一覧が出る前に、確認そのものが失敗したか、時間切れになりました。**この週のリンクは確かめられていません。**",
+                list: [],
+                fix: "実行のログで、止まった場所を確かめる",
+              },
+            ].filter((r) => r.found);
+            const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
+            for (const { title, lead, list, fix } of reports) {
+              const dup = open.find((i) => i.title === title && !i.pull_request);
+              if (dup) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: `再度失敗: ${runUrl}\n\n${list.join("\n")}` });
+                core.info(`commented on existing #${dup.number}`);
+                continue;
+              }
+              const body = [
+                lead,
+                "",
+                ...list,
+                "",
+                `- 実行: ${runUrl}`,
+                `- 直し方: ${fix}`,
+                "- このワークフローは `data/` を読むだけで、書き換えません（移動先が正しいかの判断は ETL か人間の仕事）",
+                "",
+                "次の週次実行でこの Issue に追記が無ければ、直っています。Issue はこちらで閉じてください。",
+              ].join("\n");
+              const { data } = await github.rest.issues.create({ ...context.repo, title, labels: ["etl", "infra"], body });
+              core.info(`created #${data.number}`);
+            }

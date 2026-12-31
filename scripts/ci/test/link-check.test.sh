@@ -144,6 +144,20 @@ t_a_blip_does_not_report() {
   assert_contains "$OUT" "summary: checked=1 failed=0" ""
 }
 
+t_separates_a_dead_link_from_a_stopped_site() {
+  local forbidden=https://www.pref.shimane.lg.jp/gikai/a unreachable=https://www.pref.shimane.lg.jp/gikai/b blip=https://www.pref.shimane.lg.jp/gikai/c
+  urls "$OK_URL" "$GONE_URL" "$GONE_PDF" "$forbidden" "$unreachable" "$blip"
+  codes "$OK_URL 503" "$GONE_URL 404" "$GONE_PDF 410" "$forbidden 403" "$unreachable 200 28" "$blip 503" "$blip#2 200"
+  run "$TMP/urls"
+  assert_eq 1 "$STATUS" "どちらの種類でも非0で終わる"
+  assert_contains "$OUT" "fail $OK_URL 503 down" "5xx はサイトの停止"
+  assert_contains "$OUT" "fail $unreachable 000 down" "届かないのもサイトの停止"
+  assert_contains "$OUT" "fail $GONE_URL 404 broken" "404 はリンク切れ"
+  assert_contains "$OUT" "fail $GONE_PDF 410 broken" "410 はリンク切れ"
+  assert_contains "$OUT" "fail $forbidden 403 broken" "サイトが答えて断ったものはリンク切れの側"
+  assert_contains "$OUT" "summary: checked=6 failed=5 broken=3 down=2 recovered=1" "種類ごとの件数"
+}
+
 t_two_failures_in_a_row_report() {
   urls "$OK_URL"
   codes "$OK_URL 404"
@@ -311,6 +325,7 @@ test_case "否定的対照: 3xx は失敗にしない"                          
 test_case "否定的対照: 大きい PDF（curl 63 = サイズ超過）は失敗にしない"              t_large_pdf_curl_63_is_not_a_failure
 test_case "curl が届かなかった（終了コード 6 等）は 000 として失敗にする"                 t_transport_failure_is_a_failure_not_a_pass
 test_case "1回だけの失敗（1回目 503 → 2回目 200）は報告しない"                       t_a_blip_does_not_report
+test_case "リンク切れ（404・410・403）とサイトの停止（5xx・届かない）を分ける（#1297）" t_separates_a_dead_link_from_a_stopped_site
 test_case "2回続けて落ちたものだけ報告する"                                          t_two_failures_in_a_row_report
 test_case "叩き直すのは落ちた URL だけ（生きている分は1回）"                          t_retry_probes_only_the_failed_urls
 test_case "全部生きていれば2回目のラウンド自体が走らない"                            t_no_retry_round_when_everything_is_alive

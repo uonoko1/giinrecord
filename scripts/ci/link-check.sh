@@ -10,7 +10,9 @@
 # 3件出たまま、次の ETL（翌月5日）まで誰も気づかなかった。ETL 自体は落ちるが、
 # 「走らないと落ちない」。monitor.yml はサイトの死活を見るが、一次資料の URL は見ていない。
 #
-# 出力: 1 URL 1行、`ok <url> <code>` / `fail <url> <code>`（末尾に summary 行）。何か落ちたら exit 1。
+# 出力: 1 URL 1行、`ok <url> <code>` / `fail <url> <code> <broken|down>`（末尾に summary 行）。何か落ちたら exit 1。
+#   down   = 5xx か、届かなかった（000）。サイトが止まっている
+#   broken = それ以外の全部（404・410・403 …）。サイトは答えているのに資料が開けない
 #
 # ── 設計上、意図的にやらないこと ──────────────────────────────────────────────
 #   * **data/ を書き換えない。** 404 の移動先が正しいかを判断するのは ETL か人間の仕事で、
@@ -163,10 +165,15 @@ fi
 
 # ---- 報告 -----------------------------------------------------------------------------------
 FAILED=0
+NDOWN=0
 while IFS= read -r url; do
   [ -n "$url" ] || continue
   if [ -n "$CONFIRMED" ] && grep -qxF -- "$url" <<< "$CONFIRMED"; then
-    echo "fail $url ${FINAL_CODE[$url]}"
+    case "${FINAL_CODE[$url]}" in
+      5??|000) kind=down; NDOWN=$((NDOWN+1)) ;;
+      *) kind=broken ;;
+    esac
+    echo "fail $url ${FINAL_CODE[$url]} $kind"
     FAILED=1
   else
     echo "ok $url ${FINAL_CODE[$url]}"
@@ -174,5 +181,6 @@ while IFS= read -r url; do
 done <<< "$URLS"
 
 NFAIL=$(printf '%s' "$CONFIRMED" | sed '/^$/d' | wc -l | tr -d ' ')
-echo "summary: checked=$TOTAL failed=$NFAIL"
+NBAD1=$(printf '%s\n' "$BAD1" | sed '/^$/d' | wc -l | tr -d ' ')
+echo "summary: checked=$TOTAL failed=$NFAIL broken=$((NFAIL-NDOWN)) down=$NDOWN recovered=$((NBAD1-NFAIL))"
 exit $FAILED
