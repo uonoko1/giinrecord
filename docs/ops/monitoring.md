@@ -13,11 +13,12 @@ VPS  root cron 5分  /usr/local/lib/giinrecord-monitor/health.sh                
        → site/.well-known/giinrecord-monitor.json（check の名前だけ） ◀── monitor.yml が外から読む → Issue "[monitor] production: vps"
        → curl で Issues API（/etc/giinrecord/monitor.token が在るときだけ） ──────┘ Issue "[monitor] vps: <check>"
 
-GitHub Actions  security-alerts.yml ──毎日 06:53 JST──▶ GitHub 自身の security アラート（#786）
+GitHub Actions  security-alerts.yml ──毎日 13:53 JST──▶ GitHub 自身の security アラート（#786）
        secret scanning / Dependabot の open アラートを読む                       ┐ deploy/monitor/security-alerts.sh
        **PAT が要る**（GITHUB_TOKEN では 403。下記）                              │  → security-alerts-report.sh → report.sh
                                                                                  │ open あり → "[monitor] repo: security アラート"
                                                                                  ┘ 読めない  → "…security アラートを読めない"
+       main の pnpm audit（high 以上）  scripts/ci/audit-report.sh → report.sh     → "[monitor] repo: audit で high 以上の脆弱性"（下記）
 ```
 
 > **監視は「見ている」だけでは足りず、「読んでいる」必要がある。**
@@ -239,7 +240,7 @@ VPS の cron は自前のマシンなので間引かれない。実測（`/var/l
 - **トークンが無い・API が失敗しても監視は止まらない**（ログに `note:` を 1 行書くだけ。終了コードは check の結果のみ）。
 - Issue 本文は check 名と時刻のみ。ホスト名・IP・ユーザー名・パスは書かない。
 
-### GitHub の security アラート（`.github/workflows/security-alerts.yml`、毎日 06:53 JST）
+### GitHub の security アラート（`.github/workflows/security-alerts.yml`、毎日 13:53 JST）
 
 **GitHub 自身が出しているアラートを、毎日誰かが読むようにしたもの**（#786）。
 
@@ -318,6 +319,17 @@ App の登録と、この 2 つの置き方は **software-factory の `provision
 2. secret scanning なら: **まず鍵を失効させる**（リポジトリから消すだけでは、履歴に残るし既に漏れている）。そのうえでリポジトリ側の発生源を消す（#785 の徳島のフィクスチャがこの形）。
 3. Dependabot なら: Dependabot が出している PR を取り込む。取り込めない事情があるなら `scripts/ci/audit-ignore.txt` に**期限と理由を付けて**書く（`scripts/ci/audit.sh`）。
 4. アラートが 0 件になれば、**次の実行で Issue は自動で閉じる**。手で閉じなくてよい。
+
+### main の依存部品の脆弱性（同じ `security-alerts.yml`、毎日 13:53 JST）
+
+毎朝のデータ PR は `data/` しか変えないので、依存部品に脆弱性が公表されても必須の検査 `audit` を赤にしない（`scripts/ci/audit-pr.sh`）。その代わり、`main` の `scripts/ci/audit.sh` を毎日流して Issue にする（`scripts/ci/audit-report.sh`）。
+
+| Issue | 意味 | やること |
+|---|---|---|
+| `[monitor] repo: audit で high 以上の脆弱性` | 期限内の例外の無い high 以上が在る。ほかの PR は `audit` が赤で入らない | 部品を直った版に上げる。直した版が無いときだけ `scripts/ci/audit-ignore.txt` に期限と理由を書く |
+| `[monitor] repo: audit で脆弱性を調べられない` | 公表の一覧を取れなかった。有無は分からない | 次の日も続くなら run のログを見る |
+
+どちらも 1 件だけ立つ。中身が変わった日だけコメントが増え、直ると自動で閉じる。同じ脆弱性で上の「security アラート」も立つことがある（あちらは GitHub の Dependabot を読む）。
 
 ### スクラムボード（Projects v2）
 

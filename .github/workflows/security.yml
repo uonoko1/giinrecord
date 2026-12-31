@@ -10,6 +10,8 @@ name: Security
 #                       実測 2026-09-20: VPS の IP が Issue 2 件とコメント 1 件に 1 か月以上公開されていた）
 #   pnpm audit          scripts/ci/audit.sh — high/critical advisories fail unless listed (with expiry + reason)
 #                       in scripts/ci/audit-ignore.txt. Dependabot opens the upgrade PRs.
+#                       A PR that only changes data/ is not failed by it (scripts/ci/audit-pr.sh); main itself is
+#                       audited every day by security-alerts.yml.
 # Reporting a vulnerability: SECURITY.md
 on:
   pull_request:
@@ -87,9 +89,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 2 }   # audit-pr.sh compares the merge commit with its first parent (main)
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version-file: .nvmrc }   # no `cache: pnpm`: nothing is installed, so there is no store to cache
       # no install: `pnpm audit` works from pnpm-lock.yaml alone
-      - name: pnpm audit high+ (scripts/ci/audit.sh, exceptions in scripts/ci/audit-ignore.txt)
-        run: bash scripts/ci/audit.sh
+      - name: pnpm audit high+ (scripts/ci/audit-pr.sh → audit.sh, exceptions in scripts/ci/audit-ignore.txt)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/ci/audit-pr.sh

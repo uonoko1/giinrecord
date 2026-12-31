@@ -106,7 +106,7 @@ ETL そのものが `data/` を書かずに止まったとき（`… lost since 
 | `Run ETL` で `HTTP 5xx` / timeout / `fetch failed after 3 attempt(s)` | 参議院・衆議院・国会会議録の障害。**500 / 502 / 503 / 504 と接続切断（`other side closed`）は `fetch.ts` が最大 3 回試してから落ちる**（#1340。ログに `fetch: retry n/2 <url> (<reason>)` が出る。4xx は 1 回で落ちる） | 会議録 API だけが止まったのなら、`Run ETL` は止まらない（上の「会議録 API が止まった日」）。ほかは翌日の schedule で自動再試行。急ぐなら手動 dispatch（取得済みページはキャッシュから復元される）。`fetch: retry` の行数で相手側の不安定さを数えられる |
 | データ PR が作られない／Summary で「なし」 | 本当に差分が無い（ETL は `fetchedAt` を meta.json に書くので通常は毎回差分が出る） | `meta.json` まで変わらないなら ETL が data/ を書いていない。ログの `done` を確認 |
 | `test -n "$NUMBER"` で失敗 | `gh pr create` 失敗（label `etl` が無い、権限不足） | 手元で `gh pr list --head data/refresh`。label が無ければ作る |
-| 15 分待っても MERGED にならない | ブランチ保護の required check が走らない。`GITHUB_TOKEN` の push は `pull_request` イベントを起こさないため、CI を required にすると auto-merge が永遠に待つ | required check を外すか、push に PAT / GitHub App token を使う（`secrets.GITHUB_TOKEN` から差し替える）。手動で PR をマージすれば staging は `push: main` で走るが production は走らない点に注意 → `gh workflow run deploy-data.yml` |
+| 30 分待っても取り込まれない | 必須の検査が赤い、終わっていない、または始まっていない | 失敗 Issue と Summary に、赤い検査の名前と URL が出る（`scripts/ci/data-pr-red-checks.sh`）。その検査を直す。直ると auto-merge が PR を取り込むが、公開は始まらないので `gh workflow run deploy-data.yml --ref main` を流す |
 | `action_required` の run が出る | fork 由来ではないので通常は出ない。出た場合はワークフローが `actions/runs/{id}/approve` を試みる | 承認できない（権限）なら Actions UI で承認 |
 | Deploy が `waiting` のまま | environment に required reviewers が設定された（**いまは 3 つとも置いていない**ので通常は起きない。#659） | `gh api repos/uonoko1/giinrecord/environments` で `protection_rules` を見る。ETL 側からは承認しない（人が判断する） |
 | `召集された国会が data/ に入っているか` で赤 | 召集から 7 日たった国会が入っていない、または国会会期一覧が読めない（#1643）。その日のデータは公開済み | `Run ETL` のログの `::warning::第N回` が、揃っていない一覧の URL を名指しする。公開されているのに読めないならパーサーを直す |

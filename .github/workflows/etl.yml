@@ -288,7 +288,7 @@ jobs:
             echo "[$i] PR #$PR state=$STATE"
             case "$STATE" in
               MERGED) gh workflow run deploy-data.yml --ref main; echo "deploy-data.yml を起動した（staging + production）" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
-              CLOSED) echo "PR #$PR はマージされずに閉じられた" >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+              CLOSED) echo "PR #$PR はマージされずに閉じられた" | tee stopped.md >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
             esac
             # main が進んで BEHIND になっていたら追従させる（strict status checks のため auto-merge が止まる）
             if [ "$(gh pr view "$PR" --json mergeStateStatus -q .mergeStateStatus)" = "BEHIND" ]; then
@@ -302,7 +302,7 @@ jobs:
             done
             sleep 20
           done
-          echo "PR #$PR が 30 分以内にマージされなかった（required check が走っていない／失敗？）" >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/ci/data-pr-red-checks.sh "$PR" | tee stopped.md >> "$GITHUB_STEP_SUMMARY"
           exit 1
 
       # 第222回は、日次が毎日成功したまま 85 日間 1 件も入らなかった（#1643）。召集から 7 日たっても data/ に無い国会が在れば赤にする。
@@ -346,10 +346,11 @@ jobs:
             const log = fs.existsSync("etl.log") ? fs.readFileSync("etl.log", "utf8").replaceAll("`", "'") : "";
             const refused = log.search(/^.*(since the previous output|lost matched votes|contract violations|Error: ).*$/m);
             const why = gate !== undefined || refused < 0 ? [] : ["", "ETL が止まった理由（ログの抜粋）:", "```", log.slice(refused, refused + 4000), "```"];
+            const stopped = fs.existsSync("stopped.md") ? ["", fs.readFileSync("stopped.md", "utf8").trim()] : [];
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
             const dup = open.find((i) => i.title === title && !i.pull_request);
             if (dup) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`${held.length ? "公開が止まっている" : "再度失敗"}: ${runUrl}`, ...held, ...why].join("\n") });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`${held.length ? "公開が止まっている" : "再度失敗"}: ${runUrl}`, ...held, ...stopped, ...why].join("\n") });
               core.info(`commented on existing #${dup.number}`);
               return;
             }
@@ -360,6 +361,7 @@ jobs:
                 "",
                 `- 実行: ${runUrl}`,
                 ...held,
+                ...stopped,
                 ...why,
                 "",
                 "- 手順と失敗モード: docs/ops/etl.md",

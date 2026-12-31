@@ -243,6 +243,18 @@ test("門が止めた日は、何が減ったかと通し方を Issue で知ら�
   }
 });
 
+test("#1278 公開待ちが時間切れになった日は、赤い検査の名前と URL を Issue で知らせる", async () => {
+  const stopped = "データ PR #7 が時間内に取り込まれず\n\n赤い検査:\n- `audit`（failure）: https://example.test/job/9\n";
+  for (const w of autoMergeWorkflows) {
+    assert.match(w.code, /\n {10}done\n {10}bash scripts\/ci\/data-pr-red-checks\.sh "\$PR" \| tee stopped\.md >> "\$GITHUB_STEP_SUMMARY"\n {10}exit 1\n/, w.file);
+    assert.match(w.text, /CLOSED\) echo [^\n]*\| tee stopped\.md/, w.file);
+    for (const open of NEW_AND_OPEN) {
+      assert.match(await issueBody(w, { "gate.log": "", "stopped.md": stopped }, open), /失敗[^]*データ PR #7[^]*`audit`（failure）: https:\/\/example\.test\/job\/9/, w.file);
+      assert.doesNotMatch(await issueBody(w, { "gate.log": "" }, open), /赤い検査/, w.file);
+    }
+  }
+});
+
 test("ETL が記録の減りで止まった日は、その理由を Issue で知らせる", async () => {
   const etl = workflows.find((w) => w.file === "etl.yml")!;
   const log = "members: 772\ntimeline entries lost for a specific session since the previous output (carried entries dropped?): 1\n  diet-shugiin session 221 speeches: 9 -> 3\n";

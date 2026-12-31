@@ -34,7 +34,7 @@
 ### 予防策（このリポジトリで行っていること）
 
 - `SECURITY.md`（このファイル）と `docs/WORKING_AGREEMENT.md` の「セキュリティレビュー」節を毎 PR で適用
-- CI（`.github/workflows/security.yml`）: gitleaks（PR の差分と週次の全履歴）、禁止パターン検査（`scripts/ci/forbidden-patterns.sh`）、`pnpm audit`（high 以上で失敗）。Dependabot 有効
+- CI（`.github/workflows/security.yml`）: gitleaks（PR の差分と週次の全履歴）、禁止パターン検査（`scripts/ci/forbidden-patterns.sh`）、`pnpm audit`（high 以上で失敗。`data/` だけの PR は除き、`main` を毎日見る）。Dependabot 有効
 - サーバーの IP アドレス・他サイトの名前はリポジトリに書かない（ドメイン名または変数で表す）
 
 ---

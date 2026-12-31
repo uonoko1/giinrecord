@@ -107,7 +107,10 @@ t_missing_ignore_file_is_fine() {
 
 t_pnpm_failure_without_json_fails() {
   echo "not json" > "$TMP/audit.json"; ignore; run 1
-  assert_eq 1 "$STATUS" "exit (registry down etc. must not pass silently)"
+  assert_eq 2 "$STATUS" "exit (registry down etc. must not pass silently)"
+  # what pnpm 11 prints when the registry is unreachable
+  echo '{"error":{"code":"pnpm","message":"fetch failed"}}' > "$TMP/audit.json"; run 1
+  assert_eq 2 "$STATUS" "exit (JSON without advisories is not clean)"
 }
 
 test_case "audit.sh: bash -n" bash -n "$SCRIPT"
@@ -120,7 +123,7 @@ test_case "expired ignore → fail" t_expired_ignore_fails
 test_case "ignore line without justification → fail" t_ignore_without_justification_is_invalid
 test_case "one ignored, one not → fail on the remaining one" t_partial_ignore_still_fails_on_the_rest
 test_case "no ignore file → fine" t_missing_ignore_file_is_fine
-test_case "pnpm output not JSON → fail" t_pnpm_failure_without_json_fails
+test_case "pnpm output not JSON, or JSON without advisories → exit 2" t_pnpm_failure_without_json_fails
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL == 0 ]]

@@ -181,7 +181,7 @@ jobs:
             echo "[$i] PR #$PR state=$STATE"
             case "$STATE" in
               MERGED) gh workflow run deploy-data.yml --ref main; echo "deploy-data.yml を起動した（staging + production）" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
-              CLOSED) echo "PR #$PR はマージされずに閉じられた" >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+              CLOSED) echo "PR #$PR はマージされずに閉じられた" | tee stopped.md >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
             esac
             if [ "$(gh pr view "$PR" --json mergeStateStatus -q .mergeStateStatus)" = "BEHIND" ]; then
               echo "PR #$PR is BEHIND main; updating branch"
@@ -193,7 +193,7 @@ jobs:
             done
             sleep 20
           done
-          echo "PR #$PR が 30 分以内にマージされなかった（required check が走っていない／失敗？）" >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/ci/data-pr-red-checks.sh "$PR" | tee stopped.md >> "$GITHUB_STEP_SUMMARY"
           exit 1
 
       # 成功した県を公開し終えてから job を失敗にする（黙って緑にしない）。
@@ -220,10 +220,11 @@ jobs:
             const gate = fs.existsSync("gate.log") ? fs.readFileSync("gate.log", "utf8") : "";
             const held = process.env.HELD_PR ? ["", `データ PR #${process.env.HELD_PR} は、自動で取り込まずに止めた。人が中身を見るまで、どの県も更新されない。`, "", gate.slice(gate.indexOf("### 判定")).slice(0, 8000)] : [];
             const failed = failures === "" ? [] : ["", "失敗した県と理由（ほかの県は更新を続けている。全県が失敗した回は何も更新していない）:", "```", failures, "```"];
+            const stopped = fs.existsSync("stopped.md") ? ["", fs.readFileSync("stopped.md", "utf8").trim()] : [];
             const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: "open", labels: "etl", per_page: 100 });
             const dup = open.find((i) => i.title === title && !i.pull_request);
             if (dup) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`${held.length ? "公開が止まっている" : "再度失敗"}: ${runUrl}`, ...held, ...failed].join("\n") });
+              await github.rest.issues.createComment({ ...context.repo, issue_number: dup.number, body: [`${held.length ? "公開が止まっている" : "再度失敗"}: ${runUrl}`, ...held, ...stopped, ...failed].join("\n") });
               core.info(`commented on existing #${dup.number}`);
               return;
             }
@@ -234,6 +235,7 @@ jobs:
                 "",
                 `- 実行: ${runUrl}`,
                 ...held,
+                ...stopped,
                 ...failed,
                 "",
                 "- 手順と失敗モード: docs/ops/etl.md（地方議会 ETL の節）",
