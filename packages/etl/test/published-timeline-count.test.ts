@@ -216,7 +216,7 @@ const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
  *
  * 1. **表に無い（議会, 回次）が黙って現れたら落ちること**——「0 件」と「数えていない」が区別できる。
  *    表より後の回次だけは通す。国会が始まるたびに表へ手で足す形は、日次のデータ PR を止めるため（#1643）
- * 2. **行の同一性 `(議員id, 回次, 委員会名, meetingId)` が重複しないこと**——
+ * 2. **行の同一性 `(議員id, 回次, 委員会名, 役職, meetingId)` が重複しないこと**——
  *    **固定値を 1 つも使わない導出である。** **実測 2026-10-04: 7,370 行で重複 0 件。**
  *    下限だけなら「同じ行を 2 回書いて数を増やす」形が通るが、ここで落ちる
  *
@@ -327,7 +327,8 @@ const scanOnce = async () => {
   const byKindAssemblySession: Record<string, Record<string, number>> = {};
   /**
    * **行の同一性の鍵の重複数**（#1175）。**固定値を使わない検算。**
-   * 鍵は `(議員id, 回次, 委員会名/会議名, meetingId)`。**実測 2026-10-04: 7,370 行で重複 0 件。**
+   * 鍵は `(議員id, 回次, 委員会名/会議名, 役職, meetingId)`。連合審査会では、1 人が同じ会議に 2 つの役職で載る
+   * （第221回の 122105390X00120260422 で、保岡 宏武は法務委員会の委員で安全保障委員会の理事）。
    */
   const dupRowKeys: Record<string, string[]> = {};
   /** **閣僚等の役職の母数**（#1152）。**回次が無い種別なので、回次以外の軸で数える。** */
@@ -361,7 +362,7 @@ const scanOnce = async () => {
       (byKindAssemblySession[e.kind] ??= {})[key] = ((byKindAssemblySession[e.kind] ?? {})[key] ?? 0) + 1;
       if (e.kind === "committeeRole" || e.kind === "attendance") {
         const what = e.kind === "committeeRole" ? e.committee : e.meeting;
-        const rowKey = `${m.id}|${session}|${what}|${e.meetingId}`;
+        const rowKey = `${m.id}|${session}|${what}|${e.role}|${e.meetingId}`;
         if ((seen[e.kind] ??= new Set()).has(rowKey)) (dupRowKeys[e.kind] ??= []).push(rowKey);
         seen[e.kind].add(rowKey);
       }
@@ -576,18 +577,18 @@ test("#1061/#1175 committeeRole / attendance: 導き元が data/ に無い種別
  * **導けない種別の行が重複していないこと**（#1175）。**固定値を 1 つも使わない検算。**
  *
  * **上の下限は「減っていないこと」しか言わない**——**同じ行を 2 回書いて数を増やす形は下限を通る。**
- * **行の同一性 `(議員id, 回次, 委員会名/会議名, meetingId)` は一次資料そのものの鍵なので、
+ * **行の同一性 `(議員id, 回次, 委員会名/会議名, 役職, meetingId)` は一次資料そのものの鍵なので、
  * 重複は「同じ会議録を 2 回数えた」ということである。**
  *
  * **実測 2026-10-04: `committeeRole` 7,370 行・`attendance` 24 行で重複 0 件。**
  *
- * ## **鍵の 4 要素のうち、いま効いているのは `meetingId` だけである**（#1179 のレビューの指摘）
+ * ## **鍵に役職が無かった頃、4 要素のうち効いていたのは `meetingId` だけだった**（#1179 のレビューの指摘）
  *
  * **鍵の各要素を 1 つずつ落として、実データの重複数を数えた**（実測 2026-10-04、基点 `53e121fe`）:
  *
  * | 鍵 | `committeeRole` の重複 | `attendance` の重複 |
  * |---|---|---|
- * | `(議員id, 回次, 委員会名, meetingId)`（いまの形） | **0** | 0 |
+ * | `(議員id, 回次, 委員会名, meetingId)`（当時の形） | **0** | 0 |
  * | **`meetingId` を落とす** | **28** | 0 |
  * | **`回次` を落とす** | **0** | 0 |
  * | **`委員会名` を落とす** | **0** | 0 |
@@ -610,7 +611,7 @@ test("#1061/#1175 committeeRole / attendance: 導き元が data/ に無い種別
  * （`(no session)` のキーに落ちるので `diet-shugiin|221` が 2,047 → 2,046 になり下限を割る）。
  * **#1179 の初版の本文は、この 2 つを「重複テストが落ちる」と書き違えていた。**
  */
-test("#1175 committeeRole / attendance: 行の同一性（議員id × 回次 × 委員会名 × meetingId）が重複していない（固定値を使わない検算。下限だけだと二重計上が通る）", async () => {
+test("#1175 committeeRole / attendance: 行の同一性（議員id × 回次 × 委員会名 × 役職 × meetingId）が重複していない（固定値を使わない検算。下限だけだと二重計上が通る）", async () => {
   const { dupRowKeys, byKindAssemblySession } = await countTimelines();
   for (const kind of ["committeeRole", "attendance"] as const) {
     const total = Object.values(byKindAssemblySession[kind] ?? {}).reduce((s, n) => s + n, 0);
