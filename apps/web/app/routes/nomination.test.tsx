@@ -104,7 +104,7 @@ describe("議員のページ", () => {
   });
   it("「◯◯ に投票」と日付・件名・一次資料を出し、指名のページへ送る", () => {
     render(<MemberPage detail={member} meta={meta} nominations={mine} />);
-    expect(rows("内閣総理大臣の指名")).toEqual(["候補甲 に投票2026.02.18 ・ 内閣総理大臣の指名　決選投票 ・ 参院投票結果（PDF）", "無効2026.02.18 ・ 内閣総理大臣の指名　決選投票 ・ 参院投票結果（PDF）", "候補乙 に投票2026.02.18 ・ 内閣総理大臣の指名 ・ 会議録"]);
+    expect(rows("内閣総理大臣の指名")).toEqual(["候補甲 に投票2026.02.18 ・ 内閣総理大臣の指名　決選投票 ・ 参院投票結果", "無効2026.02.18 ・ 内閣総理大臣の指名　決選投票 ・ 参院投票結果", "候補乙 に投票2026.02.18 ・ 内閣総理大臣の指名 ・ 会議録"]);
     expect(screen.getByRole("link", { name: "候補乙 に投票" })).toHaveAttribute("href", "/nominations/221-0218-n001");
     expect(screen.getByRole("link", { name: "会議録" })).toHaveAttribute("href", RECORD);
   });

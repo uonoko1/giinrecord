@@ -5,9 +5,10 @@ import { readFileSync } from "node:fs";
 import type { Member, Nomination } from "@seiji-kiroku/shared";
 import { matchVotes } from "../src/match-votes.ts";
 import { mergeRosters } from "../src/aggregate.ts";
-import { lostNominations, nominationViolations, tallyMismatch } from "../src/nominations.ts";
+import { lostNominations, nominationViolations, sortNominations, tallyMismatch } from "../src/nominations.ts";
 import { parseMemberList } from "../src/sources/sangiin-members.ts";
-import { parseNominationPdf } from "../src/sources/sangiin-nominations.ts";
+import { readPages } from "../src/sources/local/pdf-table.ts";
+import { parseNominationPages, parseNominationPdf } from "../src/sources/sangiin-nominations.ts";
 import { decodeRosterPage, memberListUrl, parseShugiinMemberList } from "../src/sources/shugiin-members.ts";
 import { parseNominations } from "../src/sources/shugiin-nominations.ts";
 
@@ -52,6 +53,21 @@ test("参院: 1 つの文字列で入っている氏名も、氏と名が分か�
 
 test("参院: 別の回次の PDF は読まない", async () => {
   await assert.rejects(parseNominationPdf(read("sangiin-nomination-219-1021-v001.pdf"), pdfUrl("219-1021-v001"), 221), /第221回国会の PDF ではありません/);
+});
+
+test("参院: 会派ごとの票数・得票・総数が氏名の数と合わない PDF、欄の読めない PDF は読まない", async () => {
+  const id = "219-1021-v002";
+  const pages = await readPages(read(`sangiin-nomination-${id}.pdf`));
+  const items = pages.flatMap((p) => p.items);
+  const parse = (change: (str: string, at: number) => string) =>
+    parseNominationPages(pages.map((p) => ({ items: p.items.map((i) => ({ ...i, str: change(i.str, items.indexOf(i)) })) })), pdfUrl(id), 219);
+  assert.equal(parse((s) => s).votes.length, 246);
+  const groupCounts = items.flatMap(({ str }, at) => (/^[０-９]+票）$/.test(str) ? [at] : []));
+  for (const changed of [groupCounts[0], groupCounts.at(-1)]) {
+    assert.throws(() => parse((s, at) => (at === changed ? "９９票）" : s)), /会派「.+」の票数と氏名の数が違います/);
+  }
+  assert.throws(() => parse((s) => s.replace("投票総数", "総数")), /投票総数が取得できません/);
+  assert.throws(() => parse((s) => s.replace("内閣総理大臣の指名", "指名")), /見出しが取得できません/);
 });
 
 test("衆院 第221回: 得票と全員の投票先を読み、全員がその日の名簿の 1 人に結び付く", () => {
@@ -118,5 +134,13 @@ test("公開データの不変条件", () => {
 
 test("前回あった投票が消えるか、結び付いた票が減れば知らせ、増えたときは知らせない", () => {
   const fewer = { ...row, votes: [{ ...row.votes[0], memberId: "" }, row.votes[1]] };
+  const unlinked = { ...row, votes: row.votes.map((v) => ({ ...v, memberId: "" })) };
+  assert.deepEqual(lostNominations([unlinked], []), ["221-0218-n001: 0 -> 0"]);
   assert.deepEqual([lostNominations([row], []), lostNominations([row], [fewer]), lostNominations([fewer], [row]), lostNominations([], [row])], [["221-0218-n001: 2 -> 0"], ["221-0218-n001: 2 -> 1"], [], []]);
+});
+
+test("新しい日から並べる。同じ日は参院、1 回目の順", () => {
+  const at = (id: string, date: string, house: Nomination["house"]) => ({ ...row, id, date, house });
+  const rows = [at("219-1021-v001", "2025-10-21", "sangiin"), at("221-0218-n001", "2026-02-18", "shugiin"), at("221-0218-v002", "2026-02-18", "sangiin"), at("221-0218-v001", "2026-02-18", "sangiin")];
+  assert.deepEqual(sortNominations(rows).map((n) => n.id), ["221-0218-v001", "221-0218-v002", "221-0218-n001", "219-1021-v001"]);
 });

@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import iconv from "iconv-lite";
-import type { Assembly, Bill, BillSessionCount, BillSummary, MemberAssemblyCount, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
+import type { Nomination, Assembly, Bill, BillSessionCount, BillSummary, MemberAssemblyCount, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
 import { buildDataset } from "../src/aggregate.ts";
 import type { DatasetMeta } from "@seiji-kiroku/shared";
 import { DIET_ASSEMBLY_IDS, billUnmatchedViolations, billsBySession, dietAssemblies, membersByAssembly, readSessionsOnDisk, writeDataset, validateDataset, type Dataset } from "../src/dataset.ts";
@@ -239,6 +239,23 @@ describe("writeDataset / validateDataset: docs/DATA_CONTRACT.md の不変条件"
   test("group-mismatch.json の memberId が members/index.json に無ければ違反", async () => {
     patch<unknown[]>(dir, "group-mismatch.json", () => [{ ...MISMATCH, memberId: "m_999999" }]);
     assert.match((await validateDataset(dir)).join("\n"), /group-mismatch\.json\[0\].*m_999999/);
+    cleanup();
+  });
+
+  test("nominations.json: 首相の指名の投票も検査し、group-mismatch.json から指せる。無ければ 0 件", async () => {
+    const id = "221-0218-v001";
+    const nomination: Nomination = {
+      id, house: "sangiin", session: 221, date: "2026-02-18", title: "内閣総理大臣の指名", total: 1, tallies: [{ ballot: "候補", count: 1 }],
+      votes: [{ memberId: MISMATCH.memberId, nameText: "候補", group: "会派", ballot: "候補" }], sourceUrl: `${BASE}/${id}.pdf`,
+    };
+    assert.deepEqual(readJson(dir, "nominations.json"), []);
+    writeFileSync(join(dir, "nominations.json"), stableJson([nomination]));
+    patch<unknown[]>(dir, "group-mismatch.json", () => [{ ...MISMATCH, rollCallId: id }]);
+    assert.deepEqual(await validateDataset(dir), []);
+    writeFileSync(join(dir, "nominations.json"), stableJson([{ ...nomination, total: 2 }]));
+    assert.match((await validateDataset(dir)).join("\n"), /nominations\.json 221-0218-v001: 投票総数 2/);
+    rmSync(join(dir, "nominations.json"));
+    assert.match((await validateDataset(dir)).join("\n"), /group-mismatch\.json\[0\].*221-0218-v001/);
     cleanup();
   });
 

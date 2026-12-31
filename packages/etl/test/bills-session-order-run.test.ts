@@ -73,6 +73,7 @@ export const fetchText = async (u) => { if (!(u in PAGES)) throw new Error("fixt
   "sources/shugiin-members.ts": `export const fetchShugiinMembers = async () => ({ members: [], asOf: "2026-10-01" });`,
   "sources/sangiin-votes.ts": `export const listRollCalls = async () => []; export const standingVoteNote = () => undefined;`,
   "sources/sangiin-bills.ts": `export const fetchBills = async () => [];`,
+  "sources/sangiin-nominations.ts": `export const fetchSangiinNominations = async () => [];`,
   "sources/kokkai-speeches.ts": `export const fetchSpeeches = async () => [];`,
   "sources/shugiin-questions.ts": `export const fetchShugiinQuestions = async () => [];`,
   "sources/sangiin-questions.ts": `export const fetchSangiinQuestions = async () => [];`,

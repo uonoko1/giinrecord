@@ -6,7 +6,7 @@ const CACHE_DIR = new URL("../../../.cache/", import.meta.url);
 
 /**
  * zip・PDF を取る。UA・再試行・取得間隔は `fetchText` と同じ。置き場は本番の `.cache/` 固定で、`setCacheDirForTest` では動かない。
- * キャッシュが効くのは URL が固定の総務省の PDF だけで、月次で変わる KEN_ALL の zip は呼び手が `noCache` で毎回取る。
+ * キャッシュが効くのは URL が固定の PDF（総務省の区割りと、参議院の首相の指名の投票結果）だけで、月次で変わる KEN_ALL の zip は呼び手が `noCache` で毎回取る。
  */
 export async function fetchBytes(url: string, opts: { noCache?: boolean } = {}): Promise<Buffer> {
   await mkdir(CACHE_DIR, { recursive: true });

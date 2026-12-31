@@ -186,6 +186,7 @@ function stubs(): Stub[] {
       `export const standingVoteNote = () => undefined;`,
     ].join("\n") },
     { spec: "./sources/sangiin-bills.ts", source: [`export * from REAL;`, `export const fetchBills = async () => [];`].join("\n") },
+    { spec: "./sources/sangiin-nominations.ts", source: [`export * from REAL;`, `export const fetchSangiinNominations = async () => [];`].join("\n") },
     { spec: "./sources/kokkai-speeches.ts", source: [`export * from REAL;`, `export const fetchSpeeches = async () => [];`].join("\n") },
     { spec: "./sources/shugiin-questions.ts", source: [`export * from REAL;`, `export const fetchShugiinQuestions = async () => [];`].join("\n") },
     { spec: "./sources/sangiin-questions.ts", source: [`export * from REAL;`, `export const fetchSangiinQuestions = async () => [];`].join("\n") },

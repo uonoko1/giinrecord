@@ -48,6 +48,7 @@ const stubs = (roster: readonly Member[]): Record<string, string> => ({
   "sources/sangiin-votes.ts": `export const listRollCalls = async () => [];`,
   "sources/sangiin-bills.ts": `export const fetchBills = async () => [];`,
   "sources/shugiin-bills.ts": `export const fetchShugiinBills = async () => [];`,
+  "sources/sangiin-nominations.ts": `export const fetchSangiinNominations = async () => [];`,
   "sources/kokkai-speeches.ts": `export const fetchSpeeches = async () => [];`,
   "sources/shugiin-questions.ts": `export const fetchShugiinQuestions = async () => [];`,
   "sources/sangiin-questions.ts": `export const fetchSangiinQuestions = async () => [];`,

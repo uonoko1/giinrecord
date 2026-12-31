@@ -210,6 +210,7 @@ function stubsFor(bill: { title: string; decision: string }): Stub[] {
       `export * from REAL;`,
       `export const fetchBills = async () => [{ id: "209-閣法-1", session: 209, kind: "閣法", house: "sangiin", title: ${JSON.stringify(bill.title)}, submitterText: "内閣", plenary: [{ decision: ${JSON.stringify(bill.decision)}, date: "2025-11-28" }], sourceUrl: ${JSON.stringify(BILL_PAGE)} }];`,
     ].join("\n") },
+    { spec: "./sources/sangiin-nominations.ts", source: [`export * from REAL;`, `export const fetchSangiinNominations = async () => [];`].join("\n") },
     { spec: "./sources/kokkai-speeches.ts", source: [`export * from REAL;`, `export const fetchSpeeches = async () => [];`].join("\n") },
     { spec: "./sources/shugiin-bills.ts", source: [`export * from REAL;`, `export const fetchShugiinBills = async () => [];`].join("\n") },
     { spec: "./sources/shugiin-questions.ts", source: [`export * from REAL;`, `export const fetchShugiinQuestions = async () => [];`].join("\n") },
@@ -295,7 +296,7 @@ async function writeLoader(work: string, dataDir: string, bill: { title: string;
   ].join("\n");
   await writeFile(join(work, "loader.mjs"), loader);
   // **差し替えの表が空でないこと**（空のまま走ると本物の取得が全部走る。#514 / #757 の母数）
-  assert.equal(map.length, breakRestore ? 14 : 13, "差し替えの表の件数が意図と食い違っている");
+  assert.equal(map.length, breakRestore ? 15 : 14, "差し替えの表の件数が意図と食い違っている");
   return loader;
 }
 

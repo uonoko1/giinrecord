@@ -126,6 +126,9 @@ test("公開のあとの照合は、会議録の記録が古い日だけ赤に�
   assert.match(stale.log, /照合: data\/ の最新は第221回/);
   const fresh = await checkAfter([first], day({ rollCalls: [] }));
   assert.deepEqual([fresh.code, /::error::/.test(fresh.log)], [0, false]);
+  const unread = await checkAfter([first], day({ rollCalls: [], unreadNomination: "票数が違う: https://example.com/" }));
+  assert.equal(unread.code, 1);
+  assert.match(unread.log, /::error::衆議院の首相の指名が読めず、載せていない: 票数が違う/);
 });
 
 test("首相の指名: 取り直さない回次の分も残る。載っていた投票が消えるなら、公開せずに止める", async () => {

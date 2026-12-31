@@ -18,7 +18,7 @@ export async function fetchSangiinNominations(session: number, onUnread: (e: Rol
   const out: Nomination[] = [];
   for (const { href } of await listNominations(session)) {
     try {
-      out.push(await parseNominationPdf(await fetchBytes(href, { noCache: true }), href, session));
+      out.push(await parseNominationPdf(await fetchBytes(href), href, session));
     } catch (e) {
       if (!(e instanceof RollCallParseError)) throw e;
       onUnread(e);
@@ -38,7 +38,11 @@ const TALLY = /^(?:(.+)君|(無効|白票))([０-９]+)票$/;
 const DATE = /^([０-９]{4})年([０-９]{1,2})月([０-９]{1,2})日$/;
 
 export async function parseNominationPdf(bytes: Buffer, sourceUrl: string, session: number): Promise<Nomination> {
-  const rows = (await readPages(bytes)).flatMap((page) => rowsOf(page.items));
+  return parseNominationPages(await readPages(bytes), sourceUrl, session);
+}
+
+export function parseNominationPages(pages: readonly { items: readonly Item[] }[], sourceUrl: string, session: number): Nomination {
+  const rows = pages.flatMap((page) => rowsOf(page.items));
   const texts = rows.map((row) => row.map((i) => i.str.trim()).join(""));
   const fail = (message: string): never => { throw new RollCallParseError(message, sourceUrl); };
   const find = (re: RegExp) => texts.map((t) => re.exec(t)).find((m) => m !== null);

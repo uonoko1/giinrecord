@@ -22,4 +22,4 @@ export const nominationPath = ({ id }: Pick<Nomination, "id">): string => `/nomi
 /** 「高市早苗 に投票」。無効と白票は、一次資料の言葉のまま。 */
 export const ballotText = (ballot: string): string => (NOT_A_NOMINEE.has(ballot) ? ballot : `${ballot} に投票`);
 
-export const nominationSourceName = ({ house }: Pick<Nomination, "house">): string => (house === "shugiin" ? "会議録" : "参院投票結果（PDF）");
+export const nominationSourceName = ({ house }: Pick<Nomination, "house">): string => (house === "shugiin" ? "会議録" : "参院投票結果");
