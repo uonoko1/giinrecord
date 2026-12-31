@@ -104,6 +104,9 @@ describe("parseSpeechPage: 実レスポンス（第221回 参院本会議）", (
     assert.throws(() => parseSpeechPage({ numberOfRecords: 1 }), /speechRecord/);
     assert.throws(() => parseSpeechPage("oops"), /speechRecord/);
   });
+  test("会議録がまだ 1 つも無い回次の実レスポンス（第223回、2027-01-01。speechRecord キー自体が無い）は 0 件", () => {
+    assert.deepEqual(parseSpeechPage({ numberOfRecords: 0, numberOfReturn: 0, startRecord: 1, nextRecordPosition: null }), { numberOfRecords: 0, nextRecordPosition: null, speeches: [] });
+  });
 
   test("必須項目（speechID・date・speaker）が欠けたレコードは例外", () => {
     assert.throws(() => parseSpeechPage({ numberOfRecords: 1, nextRecordPosition: null, speechRecord: [{ speechID: "x", speechOrder: 1 }] }), /x/);
