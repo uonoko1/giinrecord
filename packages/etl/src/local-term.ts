@@ -7,7 +7,7 @@ export interface TermChange { lastDay: string; firstDay: string }
 /**
  * 続く 2 つの議決日で、消えた氏名と現れた氏名がどちらもこの数以上なら、任期が替わったとみなす。
  * 公開中の 16 県 464 の議決日（2026-12-31）で、任期の途中の最大は 3（滋賀の氏名の表記替え。人の入れ替わりでは 2）。
- * 2023 年の選挙で測れた 8 県の最小は 4（佐賀。`SEATS_CHANGED_FLAG` の表）。
+ * 2023 年の選挙で測れた 8 県の最小は 4（佐賀。`local-assemblies.ts` の「16 県の境」の表）。
  * 途中の表記替えなどで超えても、名簿が新しいほうの議決日に合っていれば `rosterBehind` は何も言わない。
  */
 const MIN_TURNOVER = 4;
