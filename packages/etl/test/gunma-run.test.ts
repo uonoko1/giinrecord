@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { runGunma, type Fetcher } from "../src/sources/local/gunma/index.ts";
+import { keepFormerMembers, type PublishedRoster } from "../src/local-former-members.ts";
+import { runGunma, type Fetcher, type GunmaRun } from "../src/sources/local/gunma/index.ts";
 import { parseRoster } from "../src/sources/local/gunma/roster.ts";
 import { parseIndex, parseSessionPage, parseYearPage } from "../src/sources/local/gunma/sessions.ts";
 import { GUNMA_INDEX_URL, GUNMA_ROSTER_URL, resolveGunmaUrl } from "../src/sources/local/gunma/site.ts";
@@ -88,7 +89,35 @@ test("群馬: 議決日の無い PDF は日付を推測せず、理由を残す�
   assert.ok(!fetcher.fetched.includes(page("s2")), "選挙の前の会期へ下りない");
 });
 
-test("群馬: いまの任期より前の採決には、いまの名簿を当てない", async () => {
-  const later = html("roster.html").replace("議員の任期は、令和5年4月30日", "議員の任期は、令和9年4月30日");
-  await assert.rejects(run(stub({ "令和8年第3回定例会": [722330] }, later), 1), /任期（2027-04-30 から）より前/);
+/** 改選のあとの名簿。1 人が落ちて、同じ姓の新人に替わった */
+const elected = (): string => {
+  const swap = (s: string, from: string, to: string): string => { assert.ok(s.includes(from), from); return s.replaceAll(from, to); };
+  return [["令和5年4月30日", "令和9年4月30日"], ["202690", "902690"], ["水野　喜徳", "水野　花"], ["よしのり", "はな"]].reduce((s, [from, to]) => swap(s, from, to), html("roster.html"));
+};
+const published = (run: GunmaRun, fetchedOn: string): PublishedRoster => ({
+  fetchedOn,
+  firstVoteOn: run.rollCalls.map((rc) => rc.date).sort()[0],
+  members: run.roster.members.map((row) => ({ row, texts: new Set(run.rollCalls.flatMap((rc) => rc.votes.filter((v) => v.memberId === row.id).map((v) => v.nameText))) })),
+});
+const JUNE_2027 = "2027-06-04T20:30:00.000Z";
+
+test("群馬: 初めて取り込むとき、いまの任期より前の採決には、いまの名簿を当てない", async () => {
+  const run2026 = await run(stub({ "令和8年第3回定例会": [722330] }, elected()), 1);
+  assert.throws(() => keepFormerMembers(undefined, run2026, JUNE_2027), /任期（2027-04-30 から）より前/);
+});
+
+test("群馬: 改選のあとも、公開済みの採決は残る。前の任期の票は、落ちた人に残り、新人には付かない", async () => {
+  const before = await run(stub({ "令和8年第3回定例会": [722330] }), 1);
+  const after = await run(stub({ "令和8年第3回定例会": [722330] }, elected()), 1);
+  const now = keepFormerMembers(published(before, "2027-04-05"), after, JUNE_2027);
+  const owners = (rcs: typeof before.rollCalls) => rcs.map((rc) => rc.votes.map((v) => v.memberId));
+  assert.notDeepEqual(owners(after.rollCalls), owners(before.rollCalls), "取得部だけでは、落ちた人の票が分からなくなる");
+  assert.deepEqual(owners(now.rollCalls), owners(before.rollCalls));
+  assert.deepEqual(now.roster.members.filter((m) => m.district === "吾妻郡" && m.name.startsWith("水野")).map((m) => [m.id, m.name, m.current]), [["p_10_902690", "水野 花", true], ["p_10_202690", "水野 喜徳", false]]);
+});
+
+test("群馬: 改選のあとも、公開済みの最古より前の採決は新しく集めない", async () => {
+  const before = await run(stub({ "令和8年第3回定例会": [722330] }), 1);
+  const deeper = await run(stub({ "令和8年第3回定例会": [722330], "令和7年第3回定例会": [680222] }, elected()), 2);
+  assert.throws(() => keepFormerMembers(published(before, "2027-04-05"), deeper, JUNE_2027), /任期（2027-04-30 から）より前/);
 });

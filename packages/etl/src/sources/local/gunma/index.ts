@@ -60,8 +60,6 @@ export async function runGunma(opts: { sessions: number; fetchedAt: string; fetc
       }
     }
     if (found.length === 0) { log(`  ${sessionLabel}: 使える賛否 PDF が無い（飛ばす）`); continue; }
-    const early = found.find((rc) => rc.date < roster.termStart);
-    if (early) throw new Error(`${early.id}: いまの議員の任期（${roster.termStart} から）より前の採決に、いまの名簿は当てられない`);
     const unknownCells = found.flatMap((rc) => rc.votes).filter((v) => v.value.raw === UNKNOWN_CELL).length;
     run.rollCalls.push(...found);
     run.sessions.push({ sessionId, sessionLabel, sourceUrl: pageUrls[0], pdfUrl: pdfUrls[0], pdfUrls, rollcalls: found.length, unknownCells });

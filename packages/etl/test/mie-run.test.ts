@@ -103,3 +103,16 @@ test("runMie + buildLocalAssembly + writeLocalAssembly: 契約どおりに書け
   assert.equal(detail.timeline.length, 110);
   assert.equal(detail.timeline[0].sessionLabel, "令和８年定例会");
 });
+
+// 令和5年は 1 月から「第１回定例会」だった。改選の年の見出しが「定例会」から変わっても、公開済みの会期の id は変えない
+test("runMie: 年の途中で「定例会」が「第１回定例会」に改名されても、会期と採決の id は変わらない", async () => {
+  const f = fakeFetcher();
+  const renamed: Fetcher = { ...f, text: async (url) => (await f.text(url)).replace("<h2>令和８年定例会</h2>", "<h2>令和８年第２回定例会</h2><h2>令和８年第１回定例会</h2>") };
+  const opts = { sessions: 1, fetchedAt: "2026-08-24T00:00:00.000Z" };
+  const [before, after] = [await runMie({ ...opts, fetcher: fakeFetcher() }), await runMie({ ...opts, fetcher: renamed })];
+  assert.deepEqual(after.sessions.map((s) => [s.sessionId, s.sessionLabel]), [["r08", "令和８年第１回定例会"]]);
+  assert.deepEqual(after.rollCalls.map((rc) => rc.id), before.rollCalls.map((rc) => rc.id));
+  // 第２回の欄に第１回の PDF が混ざっていれば、これまでどおり止める
+  const mixed: Fetcher = { ...f, text: async (url) => (await f.text(url)).replace("<h2>令和８年定例会</h2>", "<h2>令和８年第２回定例会</h2>") };
+  await assert.rejects(runMie({ ...opts, fetcher: mixed }), /令和８年第２回定例会/);
+});

@@ -7,7 +7,7 @@ import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import {
   buildLocalAssembly, LOCAL_TERM_DAYS, MIYAGI_ASSEMBLY, oldestRosterOn, rosterWindowOf, validateLocalAssemblies, writeLocalAssembly,
 } from "../src/local-assemblies.ts";
-import { DATA, MEASURED, measuredRollCalls, publishedMembers, publishedMeta, publishedRollCalls } from "./published-data.ts";
+import { DATA, MEASURED, measuredRollCalls, publishedMembers, publishedMeta, publishedRollCalls, rosterRollCalls } from "./published-data.ts";
 import type { LocalPref } from "./published-data.ts";
 
 /**
@@ -89,7 +89,7 @@ const publishedSlackOf = (p: LocalPref): number => {
   const { rosterAsOf } = publishedMeta(p);
   const rcs = publishedRollCalls(p);
   const { daysBefore } = rosterWindowOf(oldestRosterOn(rosterAsOf, publishedMembers(p)), rcs);
-  return LOCAL_TERM_DAYS - Math.max(rosterWindowOf(rosterAsOf, rcs).daysAfter, daysBefore);
+  return LOCAL_TERM_DAYS - Math.max(rosterWindowOf(rosterAsOf, rosterRollCalls(p)).daysAfter, daysBefore);
 };
 
 /* ==================== 1. 本番 data/ の実測値を固定する ==================== */
@@ -250,14 +250,14 @@ const rollCall = (id: string, date: string, memberId: string, nameText: string):
   votes: [{ memberId, nameText, group: "会派", value: { raw: "○", legend: "賛成", mapped: "賛成" } }],
 });
 
-/** `rosterAsOf` と採決日を指定して 1 議会ぶんを書き出し、`validateLocalAssemblies` に掛ける。`former` を足すと元職も居る。 */
-const writeAndValidate = async (rosterAsOf: string, dates: readonly string[], former: LocalMember[] = []): Promise<string[]> => {
+/** `rosterAsOf` と採決日を指定して 1 議会ぶんを書き出し、`validateLocalAssemblies` に掛ける。`former` を足すと元職も居る。`unread` は、誰にも付けなかった採決の日付。 */
+const writeAndValidate = async (rosterAsOf: string, dates: readonly string[], former: LocalMember[] = [], unread: readonly string[] = []): Promise<string[]> => {
   const dir = await mkdtemp(join(tmpdir(), "gikailog-928-"));
   const built = buildLocalAssembly({
     assembly: MIYAGI_ASSEMBLY, fetchedAt: `${rosterAsOf}T00:00:00.000Z`, rosterAsOf, sources: [],
-    sessions: [{ sessionId: "398", sessionLabel: "令和7年11月定例会（第398回）", sourceUrl: "https://www.pref.miyagi.jp/site/kengikai/hyoketu071217.html", pdfUrl: PDF, rollcalls: dates.length, unknownCells: 0 }],
+    sessions: [{ sessionId: "398", sessionLabel: "令和7年11月定例会（第398回）", sourceUrl: "https://www.pref.miyagi.jp/site/kengikai/hyoketu071217.html", pdfUrl: PDF, rollcalls: dates.length + unread.length, unknownCells: 0 }],
     members: [member("p_04_a", "山田太郎", rosterAsOf), ...former],
-    rollCalls: dates.map((d, i) => rollCall(`pref-04-${i}`, d, "p_04_a", "山田太郎")),
+    rollCalls: [...dates.map((d, i) => rollCall(`pref-04-${i}`, d, "p_04_a", "山田太郎")), ...unread.map((d, i) => rollCall(`pref-04-u${i}`, d, "", "山田太郎"))],
   });
   await writeLocalAssembly(dir, built);
   return validateLocalAssemblies(dir);
@@ -291,6 +291,11 @@ test("#928 名簿が古いまま採決だけ新しくなると落ちる（鳥取
   const over = await writeAndValidate("2023-04-30", ["2027-05-01"]);
   assert.equal(over.length, 1, `違反はちょうど 1 件（got ${JSON.stringify(over)}）`);
   assert.match(over[0], /最新の採決 2027-05-01 が rosterAsOf 2023-04-30 の 1462 日後/);
+});
+
+test("改選のあと名簿が前の任期のままの月は、誰にも付けていない新しい採決では鳴らない。1 票でも付けていれば鳴る", async () => {
+  assert.deepEqual(await writeAndValidate("2023-04-30", ["2026-12-17"], [], ["2027-06-29"]), []);
+  assert.equal((await writeAndValidate("2023-04-30", ["2026-12-17", "2027-06-29"], [], ["2027-06-30"])).length, 1);
 });
 
 /** 改選で名簿の日付が次の任期へ進んでも、前の任期の採決は、そのとき名簿に居た人（元職）を含めて読んである。 */

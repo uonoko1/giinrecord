@@ -203,6 +203,32 @@ test("改選の前の票は、氏名や姓が同じ新人に付けない。誰�
   }
 });
 
+test("姓しか書かない県で、居続ける人と同じ姓の新人が入っても、公開済みの票は居続ける人に残る", async () => {
+  const dir = await newDir();
+  const [stays, fresh] = [member("old", "平井 一郎"), member("new", "平井 二郎")];
+  await month(dir, DECEMBER, [A, stays], [rollCall("2026-12-17", { "平井議員": "old" })]);
+  // 取得部は、同じ姓が 2 人居るので「平井議員」を選ばない。新人が載ったあとの票は、いまの 2 人のどちらか分からない
+  const rcs = ["2026-12-17", "2027-01-20"].map((d) => rollCall(d, { "平井議員": "" }));
+  for (const at of [JANUARY, FEBRUARY]) {
+    await month(dir, at, [A, stays, fresh], rcs);
+    assert.deepEqual([dates(await detail(dir, "old")), dates(await detail(dir, "new"))], [["2026-12-17"], []]);
+  }
+});
+
+test("新人と同じ姓でも、公開済みの票から誰のものか分からない票は、居続ける人に付けない", async () => {
+  const [ichi, ji, fresh] = [member("1", "平井 一郎"), member("2", "平井 二郎"), member("3", "平井 三郎")];
+  const [june, dec] = ["2026-06-17", "2026-12-17"];
+  const owner = async (before: LocalMember[], published: string, after: LocalMember[]) => {
+    const dir = await newDir();
+    await month(dir, DECEMBER, before, [rollCall(june, { "平井議員": published }), rollCall(dec, { "平井議員": "" })]);
+    await month(dir, JANUARY, after, [june, dec].map((d) => rollCall(d, { "平井議員": "" })));
+    return (await owners(dir, dec))[0];
+  };
+  assert.equal(await owner([A, ichi], "", [A, ichi, fresh]), "", "公開済みの票に、その人の「平井議員」が無い");
+  assert.equal(await owner([ichi, ji], "1", [ichi, fresh]), "", "辞めた人も同じ姓");
+  assert.equal(await owner([A, ichi], "1", [A, ichi]), "", "新人が居ないのに取得部が決めなかった票");
+});
+
 test("同姓の 2 人のどちらか分からなかった票は、1 人が辞めても残った人に付けない。辞めたあとの票は付ける", async () => {
   const dir = await newDir();
   const [ichi, ji] = [member("1", "平井 一郎"), member("2", "平井 二郎")];
@@ -280,6 +306,17 @@ test("改選のあと名簿が前の任期のままなら、新しい任期の�
   assert.equal((await detail(dir, "new")).notListedOn, "2027-03-17");
 });
 
+test("名簿が前の任期のままなら、同じ姓の人があとから名簿に載っていても、新しい任期の票を前の人に付けない", async () => {
+  const dir = await newDir();
+  const added = [...BEFORE, member("third", "平井 三郎")];
+  const [march, late] = [votesOf("2027-03-17", BEFORE, BEFORE), votesOf("2027-05-02", AFTER, BEFORE)];
+  const unread = (rc: LocalRollCall) => ({ ...rc, votes: rc.votes.map((v) => (v.nameText === "平井議員" ? { ...v, memberId: "" } : v)) });
+  await month(dir, MAY, BEFORE, [march]);
+  await month(dir, JUNE, added, [unread(march)]);
+  await month(dir, JULY, added, [unread(march), unread(late)]);
+  assert.deepEqual([await owners(dir, "2027-03-17"), await owners(dir, "2027-05-02")], [idsOf(BEFORE), nobody(AFTER)]);
+});
+
 test("名簿が採決と同時に、または先に直っても、新しい任期の票は新しい人に付く", async () => {
   for (const rosterFirst of [true, false]) {
     const dir = await newDir();
@@ -349,6 +386,12 @@ test("検査: id と同じ rosterId と、日付でない notListedOn を違反�
     assert.match(e.message, /rosterId は id と違うときだけ持つ/);
     assert.match(e.message, /notListedOn must be ISO date/);
   });
+});
+
+test("公開済みのいちばん古い議決日を data/ から読む", async () => {
+  const dir = await newDir();
+  await month(dir, DECEMBER, [A], ["2026-12-17", "2026-06-17"].map((d) => rollCall(d, { "青葉太郎": "a" })));
+  assert.equal((await publishedRoster(dir, "pref-04"))!.firstVoteOn, "2026-06-17");
 });
 
 test("まだ公開していない議会は、そのまま通す", async () => {

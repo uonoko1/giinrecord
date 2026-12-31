@@ -1,5 +1,6 @@
 import type { LocalMember, LocalRollCall, LocalUnmatchedName, LocalVote, VoteValue } from "@seiji-kiroku/shared";
 import { MIE_ASSEMBLY } from "./site.ts";
+import { sessionNameKey } from "./sessions.ts";
 import { UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
 // 三重の PDF はフルネームで、異体字セレクタ付きの「辻󠄀内」が実データに出る（名簿側は付かない）。
 import { localNameKey as nameKey, matchBySubsequence as matchName } from "../name-match.ts";
@@ -43,11 +44,9 @@ export interface SessionInfo {
  * 三重は通年議会で 1 年 1 会期、賛否 PDF は月ごとに 1 本で、h2 の下に月別のリンクが並ぶだけ。
  * 別の年の PDF が一覧に混ざると、令和7年の票に令和8年の会期名が付き、利用者からは検出できない（#569）。
  * 月はリンク文言にしか無いので index.ts が照合する。数字の全角・半角は PDF と h2 で揺れるので NFKC で寄せる。
- * index.ts にも同じ突合があるが、toLocalRollCalls を index.ts を通さず呼んでも抜けられないようにここにも置く。
  */
 export function checkPdfSession(pdfSessionName: string, sessionLabel: string, pdfUrl: string): void {
-  const key = (s: string) => s.normalize("NFKC").replace(/[\s　]/g, "");
-  if (key(pdfSessionName) !== key(sessionLabel)) throw new Error(`${pdfUrl}: PDF says ${pdfSessionName}, session index says ${sessionLabel}`);
+  if (sessionNameKey(pdfSessionName) !== sessionNameKey(sessionLabel)) throw new Error(`${pdfUrl}: PDF says ${pdfSessionName}, session index says ${sessionLabel}`);
 }
 
 /** 議決月日（M/D）→ ISO 日付。月は表題の月と一致しなければ失敗する（月別 PDF なので年またぎは無い）。年は表題の和暦年。 */

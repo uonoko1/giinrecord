@@ -83,11 +83,19 @@ export function matchBySubsequence(nameText: string, roster: readonly RosterEntr
   return decide(roster.filter((m) => isSubsequence(key, localNameKey(m.name))));
 }
 
+/** 「○○議員」が、この人の姓の途中までか（「森議員」と「森山 二郎」）。姓は途中で切って書かれないので、この人を指さない。 */
+const cutsSurname = (nameText: string, name: string): boolean => {
+  const text = localNameKey(nameText);
+  const surname = localNameKey(name.trim().split(/[\s　]/)[0]);
+  const written = text.replace(/議員$/, "");
+  return written !== text && surname !== localNameKey(name) && written !== surname && surname.startsWith(written);
+};
+
 /** PDF の「○○議員」（同姓は「浜田一議員」のように名の 1 文字付き）を前方一致で引く（鳥取 #184。理由はファイル冒頭）。 */
 export function matchBySurnamePrefix(nameText: string, roster: readonly RosterEntry[]): NameMatch {
   const key = localNameKey(nameText).replace(/議員$/, "");
   if (key === "") return { memberId: "", candidates: [] };
-  return decide(roster.filter((m) => localNameKey(m.name).startsWith(key)));
+  return decide(roster.filter((m) => localNameKey(m.name).startsWith(key) && !cutsSurname(nameText, m.name)));
 }
 
 /**
@@ -138,6 +146,7 @@ export function isLossyName(nameText: string, rosterName: string): boolean {
 
 /** 票の氏名が、この人のものとも読めるか（姓だけの「○○議員」や、字の落ちた氏名を含む）。 */
 export function mayMean(nameText: string, name: string): boolean {
+  if (cutsSurname(nameText, name)) return false;
   const text = localNameKey(nameText).replace(/議員$/, "");
   return text === localNameKey(name) || isLossyName(text, name);
 }
