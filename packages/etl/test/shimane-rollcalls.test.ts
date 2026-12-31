@@ -167,6 +167,17 @@ test("#695 toLocalRollCalls: 別の会期の PDF を渡せば例外（令和8年
   );
 });
 
+test("前の年に提出された継続議案（一覧の年は提出年）を 2月定例会で議決したら、会期の年の採決にする", () => {
+  const votedIn = (year: string) => toLocalRollCalls(
+    [{ pdf: { ...feb, title: feb.title.normalize("NFKC").replace("令和8年", `令和${year}年`) }, pdfUrl }],
+    roster.members, { sessionId: "502", sessionLabel: `令和${year}年2月定例会` }, { results: febResults, petitions },
+  ).rollCalls.map((r) => r.date);
+  const listed = votedIn("8");
+  assert.ok(listed.every((d) => d.startsWith("2026-")));
+  assert.deepEqual(votedIn("9"), listed.map((d) => d.replace("2026-", "2027-")));
+  assert.throws(() => votedIn("10"), /より前/, "2 年前の日付は、別の会期の一覧とみなす");
+});
+
 test("#695 checkPdfSession: 年月の会期名が合っていても回次が違えば例外（回次と年月の両方を見る）", () => {
   assert.throws(
     () => checkPdfSession("第４９８回島根県議会（令和８年６月定例会）採決結果", "令和8年6月定例会（第499回）", pdfUrl),
