@@ -3,6 +3,8 @@ import { fetchText } from "./fetch.ts";
 import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
 import { billListUrl, parseBillList } from "./sources/sangiin-bills.ts";
 import { memberListUrl, parseMemberList } from "./sources/sangiin-members.ts";
+import { fetchKokkaiJson } from "./sources/kokkai-fetch.ts";
+import { speechPageUrl } from "./sources/kokkai-speeches.ts";
 import { parseSangiinQuestionList, sangiinQuestionListUrl } from "./sources/sangiin-questions.ts";
 import { parseShugiinBillList, shugiinBillListUrl } from "./sources/shugiin-bills.ts";
 import { parseShugiinQuestionList, shugiinQuestionListUrl } from "./sources/shugiin-questions.ts";
@@ -51,13 +53,16 @@ export async function defaultSessions(onDisk: readonly number[], today = todayIn
   if (latest.session <= known) return recentSessions(known);
   const missing = await unreadableLists(latest.session);
   if (missing.length && onDisk.length) {
-    console.warn(`::warning::第${latest.session}回（${latest.convened} 召集）は一覧がまだ揃っていないので、第${known}回までを取り込む: ${missing.join(" / ")}`);
+    console.warn(`::warning::第${latest.session}回（${latest.convened} 召集）はまだ取り込めないので、第${known}回までを取り込む: ${missing.join(" / ")}`);
     return recentSessions(known);
   }
   return recentSessions(latest.session);
 }
 
-/** その回次の取り込みに要る一覧のうち、まだ読めないもの。どれか 1 つでも 404 や 0 件だと、日次が途中で止まる。 */
+/**
+ * その回次の取り込みに要るもののうち、まだ読めないもの。一覧はどれか 1 つでも 404 や 0 件だと、日次が途中で止まる。
+ * 会議録 API が止まっている日も始めない。初めての回次には引き継げる前回の記録が無く、ほかの記録の更新まで止まるため（kokkai.ts）。
+ */
 async function unreadableLists(session: number): Promise<string[]> {
   const lists: [url: string, encoding: "utf-8" | "shift_jis", parse: (html: string, url: string) => unknown][] = [
     [memberListUrl(session), "utf-8", (html, url) => parseMemberList(html, url, session)],
@@ -69,6 +74,9 @@ async function unreadableLists(session: number): Promise<string[]> {
   const missing: string[] = [];
   for (const [url, encoding, parse] of lists) {
     try { parse(await fetchText(url, encoding, { noCache: true }), url); } catch (err) { missing.push(messageOf(err)); }
+  }
+  if (missing.length === 0) {
+    try { await fetchKokkaiJson(speechPageUrl(session), session); } catch (err) { missing.push(messageOf(err)); }
   }
   return missing;
 }

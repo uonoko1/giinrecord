@@ -75,12 +75,14 @@ interface SpeechRecord {
  * 形が違う・必須項目が無いレスポンスは黙って空にせず例外にする。
  */
 export function parseSpeechPage(json: unknown, house: House = "sangiin"): SpeechPage {
-  if (!isObject(json) || !Array.isArray(json.speechRecord)) throw new SpeechParseError("speechRecord がありません（API レスポンスの形が想定と違います）");
+  if (!isObject(json)) throw new SpeechParseError("speechRecord がありません（API レスポンスがオブジェクトではありません）");
   const numberOfRecords = num(json.numberOfRecords) ?? fail("numberOfRecords がありません");
+  // 会議録がまだ 1 つも無い回次では、API は speechRecord キー自体を返さない（始まる前の第223回で 2027-01-01 確認）
+  const records = Array.isArray(json.speechRecord) ? (json.speechRecord as SpeechRecord[]) : numberOfRecords === 0 ? [] : fail("speechRecord がありません（API レスポンスの形が想定と違います）");
   const next = json.nextRecordPosition;
   const nextRecordPosition = num(next) ?? (next == null ? null : fail(`nextRecordPosition を解釈できません: ${String(next)}`));
   const speeches: Speech[] = [];
-  for (const rec of json.speechRecord as SpeechRecord[]) if (rec.speechOrder !== 0) speeches.push(toSpeech(rec, house));
+  for (const rec of records) if (rec.speechOrder !== 0) speeches.push(toSpeech(rec, house));
   return { numberOfRecords, nextRecordPosition, speeches };
 }
 

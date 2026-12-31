@@ -116,11 +116,13 @@ warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
 // 戻さないと、新しい回次が始まった日に前の回次の衆院の記録（第221回の発言 34,261 件など）が在職未確認で全部落ちる。
 // 参院の採決は参院名簿（members）、衆院の記名投票は衆院名簿に突合する。衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せにも使う。公開する index には両院を並べる（house で区別）。
 // 会期の途中で外れた人も、総選挙で外れた人も、元職として残す（#1045）。
+const listedSessions = await currentDietSessions(DATA);
+const dietSessions = listedSessions.map(({ session, convened }) => ({ session, convened }));
 const shugiinToday = await fetchShugiinMembers(memberSession);
 const shugiinPrevious = carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => ({
   ...m, terms: m.terms.map((t) => ({ ...t, group: resolveShugiinGroup(t.group) })),
 }));
-const shugiin = continueShugiinRoster({ asOf: await readShugiinRosterAsOf(DATA), session: Math.max(...onDisk), members: shugiinPrevious }, shugiinToday, memberSession);
+const shugiin = continueShugiinRoster({ asOf: await readShugiinRosterAsOf(DATA), session: Math.max(...onDisk), members: shugiinPrevious }, shugiinToday, memberSession, listedSessions.find((s) => s.session === memberSession));
 const shugiinCovered = rosterCoveredSessions(shugiin.members);
 // 衆院の発言と委員会を取る回次。targets のうち名簿が覆う回次と、常に memberSession（#236）。
 const shugiinTargets = shugiinCovered.filter((s) => s === memberSession || targets.includes(s));
@@ -159,7 +161,6 @@ if (previousKokkai) {
 const rollCalls: RollCall[] = [];
 const unmatched: UnmatchedRow[] = [...(previousKokkai?.unmatched ?? [])];
 const groupMismatch: GroupMismatch[] = [];
-const dietSessions = await currentDietSessions(DATA);
 const misfiledRollCalls = [...(await carriedMisfiled(DATA, plan.carried)), ...(previousKokkai?.misfiled ?? [])];
 const nominations: Nomination[] = [];
 const link = <T extends RollCall | Nomination>(rc: T, linked: T[]): void => {
@@ -247,7 +248,9 @@ if (lostMatches.length) {
 // 内閣総理大臣の指名（賛否ではないので採決に混ぜない）。本人と確かめられる、名簿が覆う回次だけ。引き継ぐ回次の分も名簿と突合し直す。
 const previousNominations = await readNominations(DATA);
 const fetchedNominations = [...kokkai.nominations, ...(previousKokkai?.nominations ?? [])];
-for (const session of nameMatchableTargets) fetchedNominations.push(...(await fetchSangiinNominations(session, (e) => console.warn(`skip: ${e.message}`))));
+// 指名は採決と同じ一覧に載る。一覧がまだ無い回次は、上で飛ばしている。
+const listedTargets = nameMatchableTargets.filter((s) => !sessionFailures.some((f) => f.session === s));
+for (const session of listedTargets) fetchedNominations.push(...(await fetchSangiinNominations(session, (e) => console.warn(`skip: ${e.message}`))));
 for (const n of [...fetchedNominations, ...previousNominations.filter((p) => !targets.includes(p.session))]) link(n, nominations);
 for (const n of nominations) console.log(`nomination ${n.id}: ${n.votes.length} votes, ${n.votes.filter((v) => v.memberId).length} matched`);
 const goneNominations = lostNominations(previousNominations, nominations);
