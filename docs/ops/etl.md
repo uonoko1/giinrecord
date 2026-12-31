@@ -30,6 +30,7 @@
 | `NDL_API_INTERVAL_MS` | 2 秒 | 国会会議録検索システム 検索用API（`kokkai-speeches.ts`・`kokkai-attendance.ts` の `REQUEST_INTERVAL_MS`） | API の利用条件が「**データを取得し終えてから数秒程度空けて**次のリクエストを行うように」と明示 |
 | `MIN_INTERVAL_MS`（`sources/local/polite-fetch.ts`） | `POLITENESS_FLOOR_MS` | 地方議会 | 同上（robots.txt 遵守・host アローリストは従来どおり） |
 | `GATEWAY_RETRY_INTERVAL_MS` | `HTML_INTERVAL_MS` × 5（5 秒） | HTTP 500 / 502 / 503 / 504 を受けたあとの再試行までの待ち（#1340。最大 `FETCH_MAX_ATTEMPTS` = 3 回試す。ネットワーク層の失敗 `TypeError: fetch failed` の再試行は `HTML_INTERVAL_MS`） | ゲートウェイ側の一時失敗は接続切断より回復に時間がかかるので、礼儀の間隔より長く空ける |
+| `OUTAGE_WAITS_MS`（`sources/kokkai-fetch.ts`） | 1・2・4・8 分 | 会議録 API が上の 3 回とも失敗したあと、次に試すまでの待ち。1 回の実行の合計で 15 分まで | 停止は数分で戻ることも、30 分以上続くこともある（2026-12-31 実測）。長い停止は待たずに、下の「会議録 API が止まった日」の動きにする |
 
 - #231 以前は国会 HTML が 0.5 秒・地方議会が 1 秒という**二重基準**で、経緯で別々に実装されたもの。1 秒に揃えた。
 - 会議録 API だけ 2 秒にしたのは、**提供元自身が明示的に要求している**唯一のケースだから。以前の 1 秒はこの要求を満たしていなかった。
@@ -51,6 +52,21 @@
 
 - 06:30 JST の `deploy-data.yml` schedule は安全網。通常は 6 で起動された Deploy data が先に走る（`deploy-site.yml` の `concurrency: deploy-<dir>` で重複は直列化）。
 
+## 会議録 API が止まった日
+
+会議録 API（`kokkai.ndl.go.jp`）が 500/502/503/504 か接続の失敗を返し続け、合計 15 分待っても戻らなければ、ETL は次のように動く（`packages/etl/src/kokkai.ts`）。
+
+- 会議録から作る記録（発言・委員会の役職と発議者・衆議院の記名投票）は、今回取り直す回次の**全部**を、公開中の前回の分にする。途中まで取れた分は捨てる。新旧を混ぜると、二重行や欠けが出るため。
+- 参議院の採決・議案・名簿・質問主意書は、ふだんどおり更新して公開する。
+- `data/meta.json` の会議録の出典は、前回の取得日時のままにする。サイトの取得日時にも「会議録からの記録は …」と分けて出る。
+- 公開のあとの照合（`session-check-cli.ts`）が赤になり、失敗 Issue が立つ。次の実行で API が戻っていれば、会議録の記録も追いつき、緑に戻る。照合の途中で API が止まったときも `国会会議録検索システムが止まっている` で赤になるが、公開した記録は新しい。
+
+次のときは、これまでどおり `Run ETL` で止まり、`data/` は変わらない。
+
+- 前回の会議録の記録が無い回次がある（新しい国会を初めて取り込む日、`data/` を消した作り直し）。0 件と公開しないため。急ぐなら、`data/` に在る回次だけを `sessions` に渡して手動実行する。
+- 4xx や、読めない応答が返った。待っても直らないため。
+- 前回より記録が減る。引き継ぎにも、減ったデータを公開しない検査がそのまま掛かる。
+
 ## 確認の仕方（PO チェックリスト）
 `scripts/po/etl-verify.sh` が 1〜3 を 3 行にまとめて出す（`docs/ops/board.md`）。手で見るなら：
 1. Actions → ETL (daily) → 最新 run の **Summary** を見る。「データ PR」が `#N` か「なし」か、unmatched 件数が前日から急増していないか。
@@ -64,7 +80,7 @@
 | `Run ETL` で非0終了、`data contract violations` | 上流 HTML の構造変化・表記ゆれで不変条件違反 | data/ は触られない。ログの違反行をもとにパーサー／フィクスチャを修正 |
 | `docker/build-push-action` で失敗 | `pnpm install --frozen-lockfile` が lockfile と不一致、または Docker Hub 障害 | `docker build -f packages/etl/Dockerfile .` を手元で再現。lockfile を更新した PR は必ずイメージもビルドされる（etl.yml は毎回ビルド） |
 | `Run ETL` 後に `git add data` が permission denied | コンテナが runner と別の uid で書いた | `docker run --user "$(id -u):$(id -g)"` が外れていないか確認。`.cache` の mkdir が先に走っているか |
-| `Run ETL` で `HTTP 5xx` / timeout / `fetch failed after 3 attempt(s)` | 参議院・衆議院・国会会議録の障害。**500 / 502 / 503 / 504 と接続切断（`other side closed`）は `fetch.ts` が最大 3 回試してから落ちる**（#1340。ログに `fetch: retry n/2 <url> (<reason>)` が出る。4xx は 1 回で落ちる） | 翌日の schedule で自動再試行。急ぐなら手動 dispatch（取得済みページはキャッシュから復元される）。`fetch: retry` の行数で相手側の不安定さを数えられる |
+| `Run ETL` で `HTTP 5xx` / timeout / `fetch failed after 3 attempt(s)` | 参議院・衆議院・国会会議録の障害。**500 / 502 / 503 / 504 と接続切断（`other side closed`）は `fetch.ts` が最大 3 回試してから落ちる**（#1340。ログに `fetch: retry n/2 <url> (<reason>)` が出る。4xx は 1 回で落ちる） | 会議録 API だけが止まったのなら、`Run ETL` は止まらない（上の「会議録 API が止まった日」）。ほかは翌日の schedule で自動再試行。急ぐなら手動 dispatch（取得済みページはキャッシュから復元される）。`fetch: retry` の行数で相手側の不安定さを数えられる |
 | データ PR が作られない／Summary で「なし」 | 本当に差分が無い（ETL は `fetchedAt` を meta.json に書くので通常は毎回差分が出る） | `meta.json` まで変わらないなら ETL が data/ を書いていない。ログの `done` を確認 |
 | `test -n "$NUMBER"` で失敗 | `gh pr create` 失敗（label `etl` が無い、権限不足） | 手元で `gh pr list --head data/refresh`。label が無ければ作る |
 | 15 分待っても MERGED にならない | ブランチ保護の required check が走らない。`GITHUB_TOKEN` の push は `pull_request` イベントを起こさないため、CI を required にすると auto-merge が永遠に待つ | required check を外すか、push に PAT / GitHub App token を使う（`secrets.GITHUB_TOKEN` から差し替える）。手動で PR をマージすれば staging は `push: main` で走るが production は走らない点に注意 → `gh workflow run deploy-data.yml` |
@@ -74,6 +90,7 @@
 | 同じステップで `参議院の投票結果一覧に在る採決が data/ に無い` | 直近 5 回次の一覧に在る採決のページが読めず、飛ばしたまま公開した。ほかのデータは公開済み | メッセージの URL のページを実 HTML のフィクスチャにして、`sources/sangiin-votes.ts` を直す |
 | `Run ETL` が `…の欄がありません` で止まる | 議案のページの項目名が変わった。値を空欄として公開しないように止めている（第221回の委員会の結果の欄は「議決・継続結果」から「議決」に変わり、審議状況が 3 か月消えていた） | メッセージの URL のページで新しい項目名を確かめ、`sources/sangiin-bills.ts` か `sources/shugiin-bills.ts` に足す |
 | 公開のあとの照合（`session-check-cli`）が `衆議院の記名投票が読めず、載せていない` で赤 | 衆議院の記名投票の会議録を読めない、または議長の報告した票数と氏名の数が合わない。間違った賛否を出さないように、その会議録の採決だけ載せていない。ほかのデータは公開済み。公開済みの採決が読めなくなったときは、減ったデータを公開しない門が `Run ETL` を止める | メッセージの URL の会議録を開き、票数と氏名の並びを確かめる。書き方が変わったのなら `sources/shugiin-votes.ts` を、その会議録をフィクスチャにして直す |
+| 同じ照合が `国会会議録検索システムが止まっていたので、… 取得した分のまま公開した` で赤 | 会議録 API が止まっていた。会議録の記録だけが前回のまま（上の「会議録 API が止まった日」） | 次の実行を待つ。何日も続くなら、API の応答とログの `kokkai:` の行を見る |
 | `見出しのフォントに無い字が data/ に無いか` で赤 | 新しい議員の氏名などに、見出しのフォントに無い字が入った。データは公開済みで、その字は端末の書体で出ている | `docs/ops/fonts.md` の手順 B でフォントを作り直す PR を出す |
 | 失敗 Issue が作られない | `issues: write` 権限・`etl`/`infra` label の欠落 | run ログの `Open failure Issue` ステップを見る。label は存在しないと API が 422 を返すので事前に作っておく |
 | 同じ失敗で Issue が増える | タイトルが変わった／前の Issue を close していた | タイトルは `FAILURE_ISSUE_TITLE` で固定。直したら close、直るまで open のままにする |

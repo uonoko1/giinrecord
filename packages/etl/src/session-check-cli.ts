@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { readSessionsOnDisk } from "./dataset.ts";
 import { OVERDUE_DAYS, overdueSessions, recentSessions, todayInJapan } from "./default-sessions.ts";
+import { staleKokkaiSince } from "./kokkai.ts";
 import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
 import { fetchCommitteeRosters } from "./sources/kokkai-committee.ts";
 import { fetchShugiinRollCalls } from "./sources/shugiin-votes.ts";
@@ -26,7 +27,12 @@ for (const { title, dateJa, href } of unread) {
   console.error(`::error::参議院の投票結果一覧に在る採決が data/ に無い: ${dateJa} ${title} ${href}`);
   process.exitCode = 1;
 }
-for (const session of recent) {
+const stale = await staleKokkaiSince(DATA);
+if (stale) {
+  console.error(`::error::国会会議録検索システムが止まっていたので、発言・委員会・衆議院の記名投票は ${stale} に取得した分のまま公開した（ほかの記録は更新した）`);
+  process.exitCode = 1;
+}
+for (const session of stale ? [] : recent) {
   await fetchShugiinRollCalls(session, (e) => {
     console.error(`::error::衆議院の記名投票が読めず、載せていない: ${e.message}`);
     process.exitCode = 1;

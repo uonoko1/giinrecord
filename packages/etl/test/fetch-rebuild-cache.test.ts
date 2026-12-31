@@ -263,7 +263,7 @@ describe("会議録 API のページングは命中時に待たない（#294）"
     const files = ["kokkai-speeches.ts", "kokkai-attendance.ts", "kokkai-committee.ts"];
     for (const name of files) {
       const src = await readFile(new URL(name, dirUrl), "utf-8");
-      const line = src.split("\n").find((l) => l.includes("sleep(REQUEST_INTERVAL_MS)")) ?? "";
+      const line = src.split("\n").find((l) => l.includes("doSleep(REQUEST_INTERVAL_MS)")) ?? "";
       assert.match(line, /lastFetchHitNetwork\(\)/, `${name}: キャッシュ命中でも待ってしまう（前進量が落ちる）`);
     }
   });

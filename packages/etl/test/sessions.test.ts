@@ -584,7 +584,8 @@ describe("#236 回帰: 最新回次が carried の実行でも衆院の発言は
   test("cli.ts は衆院発言の取得を条件分岐で囲まない（取得を丸ごとスキップする述語を復活させない）", async () => {
     const src = await readFile(new URL("../src/cli.ts", import.meta.url), "utf8");
     // #1643 で取る回次が複数になった。memberSession が carried でも取ることは shugiin-session-rollover-run.test.ts が実行して確かめる
-    assert.ok(/^for \(const session of shugiinTargets\) \{\n  const matched = matchSpeeches\(await fetchSpeeches\(session, "shugiin"[^)]*\)/m.test(src), "衆院の発言を shugiinTargets の全回次で無条件に取得している");
+    // 取得は kokkai.ts。渡した回次を全部回すことは roster-covered-sessions.test.ts が見る
+    assert.ok(/^const \{ [^}]+\} = await loadKokkai\(DATA, targets, \{\n  sangiin: \w+, shugiin: shugiinTargets, /m.test(src), "衆院の発言を shugiinTargets の全回次で無条件に取得している");
     assert.ok(!/shouldFetchShugiinSpeeches/.test(src), "取得を丸ごとスキップする条件が cli.ts に残っている（#236）");
     assert.ok(/dropCarriedSpeeches\(/.test(src), "二重行は dropCarriedSpeeches で防ぐ");
   });

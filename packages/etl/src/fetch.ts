@@ -107,7 +107,7 @@ interface FetchDeps { fetch?: typeof fetch; sleep?: (ms: number) => Promise<unkn
 let depsOverride: FetchDeps | undefined;
 export function setFetchDepsForTest(deps: FetchDeps | undefined): void { depsOverride = deps; }
 const doFetch = (url: string, init: RequestInit): Promise<Response> => (depsOverride?.fetch ?? globalThis.fetch)(url, init);
-const doSleep = (ms: number): Promise<unknown> => (depsOverride?.sleep ?? sleep)(ms);
+export const doSleep = (ms: number): Promise<unknown> => (depsOverride?.sleep ?? sleep)(ms);
 
 /** undici の `fetch failed` は本当の理由を cause に持つので連ねる。 */
 const describeError = (e: unknown): string => {
@@ -116,6 +116,9 @@ const describeError = (e: unknown): string => {
   const causeText = cause instanceof Error ? `: ${cause.message}` : cause !== undefined ? `: ${String(cause)}` : "";
   return `${e.name}: ${e.message}${causeText}`;
 };
+
+/** 相手の一時的な失敗（500/502/503/504・接続の切断）が、試し直しても続いた。 */
+export class TemporaryFetchError extends Error {}
 
 export async function fetchText(url: string, encoding: "utf-8" | "shift_jis" = "utf-8", opts: FetchOpts = {}): Promise<string> {
   const text = await fetchTextOr404(url, encoding, opts);
@@ -150,8 +153,10 @@ export async function fetchTextOr404(url: string, encoding: "utf-8" | "shift_jis
     await doSleep(HTML_INTERVAL_MS);
     return undefined;
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  if (!res.ok) throw new (RETRY_STATUSES.has(res.status) ? TemporaryFetchError : Error)(`HTTP ${res.status} ${url}`);
+  const buf = Buffer.from(await res.arrayBuffer().catch((e: unknown) => {
+    throw new TemporaryFetchError(`body cut off: ${url} (${describeError(e)})`, { cause: e });
+  }));
   const text = encoding === "shift_jis" ? iconv.decode(buf, "Shift_JIS") : buf.toString("utf-8");
   // noCache でも書く: 書き控えると、フラグ無しの実行の取得結果を次の作り直しが読めない。
   await writeFile(file, text, "utf-8");
@@ -179,7 +184,7 @@ export async function fetchWithRetry(url: string): Promise<Response> {
         await doSleep(HTML_INTERVAL_MS);
         continue;
       }
-      throw new Error(`fetch failed after ${attempt} attempt(s): ${url} (${reason})`, { cause: e });
+      throw new (e instanceof TypeError ? TemporaryFetchError : Error)(`fetch failed after ${attempt} attempt(s): ${url} (${reason})`, { cause: e });
     }
     if (RETRY_STATUSES.has(res.status) && attempt < FETCH_MAX_ATTEMPTS) {
       note(attempt, `HTTP ${res.status}`);

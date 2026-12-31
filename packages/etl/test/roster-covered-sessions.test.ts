@@ -254,6 +254,14 @@ describe("本番 meta.json の計測: 名簿の出典が無い回次で氏名を
 
 describe("cli.ts の結線: 名簿が覆わない回次へ氏名の突合を行かせない（#1247）", () => {
   const src = readFileSync(new URL("../src/cli.ts", import.meta.url), "utf8");
+  /** 会議録 API の取得は kokkai.ts にまとまっていて、cli.ts は院ごとの回次を渡す。 */
+  const kokkai = readFileSync(new URL("../src/kokkai.ts", import.meta.url), "utf8");
+  const perHouse = '\\["sangiin", sangiin\\], \\["shugiin", shugiin\\]\\] as const\\) \\{\\n    for \\(const s of sessions\\) ';
+
+  test("cli.ts は、参院の会議録の回次に nameMatchableTargets を渡している（targets ではない）", () => {
+    assert.match(src, /loadKokkai\(DATA, targets, \{\n  sangiin: nameMatchableTargets, /,
+      "参院の会議録を targets の全回次で取りに行っている（名簿が覆わない回次は全件 unmatched になる。#1247）");
+  });
 
   test("sessionsWithoutRoster の結果から nameMatchableTargets を作っている", () => {
     assert.ok(/const uncoveredTargets = sessionsWithoutRoster\(targets, members\);/.test(src),
@@ -262,18 +270,18 @@ describe("cli.ts の結線: 名簿が覆わない回次へ氏名の突合を行�
       "nameMatchableTargets を uncoveredTargets から作っていない");
   });
 
-  test("参院の発言のループが nameMatchableTargets を回している（targets ではない）", () => {
-    assert.ok(/for \(const session of nameMatchableTargets\) \{\n  const matched = matchSpeeches\(await fetchSpeeches\(session, "sangiin"/.test(src),
+  test("参院の発言のループが、渡された参院の回次を回している", () => {
+    assert.ok(new RegExp(`${perHouse}out\\.speeches\\[house\\]\\.push\\(\\[s, await fetchSpeeches\\(s, house, scope\\)`).test(kokkai),
       "参院の発言を targets の全回次で取りに行っている（名簿が覆わない回次は全件 unmatched になる。#1247）");
   });
 
-  test("委員会出席のループが nameMatchableTargets を回している", () => {
-    assert.ok(/for \(const session of nameMatchableTargets\) \{\n  const meetings = await fetchCommitteeAttendance\(session\);/.test(src),
+  test("委員会出席のループが、渡された参院の回次を回している", () => {
+    assert.ok(/for \(const s of sangiin\) out\.attendance\.push\(\[s, await fetchCommitteeAttendance\(s\)\]\);/.test(kokkai),
       "委員会出席を targets の全回次で取りに行っている（#1247）");
   });
 
-  test("委員会の役職の参院側が nameMatchableTargets から作られている", () => {
-    assert.ok(/\.\.\.nameMatchableTargets\.map\(\(s\): \[number, House, Member\[\]\] => \[s, "sangiin", members\]\)/.test(src),
+  test("委員会の役職の参院側が、渡された参院の回次から作られている", () => {
+    assert.ok(new RegExp(`${perHouse}\\{\\n      out\\.rosters\\.push\\(\\[s, house, await fetchCommitteeRosters\\(s, house,`).test(kokkai),
       "委員会の役職の参院側を targets の全回次で取りに行っている（#1247）");
   });
 

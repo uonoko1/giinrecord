@@ -290,7 +290,7 @@ describe("cli.ts: 発言の突合には両院の名簿を渡す（Issue #313）"
   test("参院・衆院どちらの発言も speechRosters が作った名簿に突合している", () => {
     assert.ok(/const speechMembers = speechRosters\(members, shugiin\.members\);/.test(src),
       "両院の名簿を speechRosters で 1 つにしていない");
-    const calls = [...src.matchAll(/matchSpeeches\(await fetchSpeeches\([^)]*\), ([A-Za-z.]+)\)/g)].map((m) => m[1]);
+    const calls = [...src.matchAll(/matchSpeeches\(found, ([A-Za-z.]+)\)/g)].map((m) => m[1]);
     assert.deepEqual(calls, ["speechMembers", "speechMembers"],
       "発言の突合に片院の名簿を渡している（参院の会議録に出た衆院議員が落ちる。#313）");
   });

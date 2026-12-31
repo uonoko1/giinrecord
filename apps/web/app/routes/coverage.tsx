@@ -14,6 +14,7 @@ import { defaultDataDir, readLinkedRecordCounts, readLocalAssemblyMetas, readSan
 import { type Dataset, dataset as bundled } from "../lib/dataset";
 import { membersByAssembly as bundledMembersByAssembly } from "../lib/members-by-assembly";
 import { SHUGIIN_VOTES_NOTE } from "../lib/shugiin-votes-note";
+import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate, formatDateTime } from "../lib/format";
 import { seoMeta } from "../lib/seo";
 import "../styles/pages.css";
@@ -115,7 +116,7 @@ export function CoveragePage({
           <CoverBrand to="/" />
           <h1 className="cover__title">収録範囲</h1>
           <p className="cover__lead">{DESCRIPTION}</p>
-          {data.meta && <p className="note">取得 {formatDateTime(data.meta.fetchedAt)}</p>}
+          {data.meta && <p className="note">{fetchedAtText(data.meta)}</p>}
         </header>
 
         <TotalsSection coverage={coverage} />
