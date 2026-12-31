@@ -180,6 +180,7 @@ J
     echo '{"submitterNames":["甲野一","丙野三"]}' > data/bills/221/221-衆法-3.json
     echo '[]' > data/unmatched-groups.json
     echo '{"0010000":{},"0010010":{}}' > data/districts/by-zip.json
+    echo '[{"code":"01101"},{"code":"01102"}]' > data/districts/municipalities.json
     git add -A; git_q commit -qm records; git_q push -q origin main
   )
   (cd "$WORK" && git_q pull -q --ff-only origin main)
@@ -228,6 +229,11 @@ t_zip_loss_withholds() {
   edit data/districts/by-zip.json 'delete j["0010010"]'
   expect_gate 10 "減った: 選挙区の表 data/districts/by-zip.json 1 件（2 → 1）"
 }
+t_municipality_loss_withholds() {
+  setup_records
+  edit data/districts/municipalities.json 'j.pop()'
+  expect_gate 10 "減った: 選挙区の表 data/districts/municipalities.json 1 件（2 → 1）"
+}
 t_gain_arms() {
   setup_records
   edit data/members/h_1.json 'j.timeline.push({kind:"stance",session:222,billId:"222-閣法-1"})'
@@ -239,6 +245,20 @@ t_move_arms() {
   drop_stance 221-閣法-2
   edit data/members/h_1.json "$MOVED"
   expect_gate 0 "止めない: 甲野 一 の会派の態度（推定） 第221回 1 件（会派を移ったと分かった）"
+}
+t_move_with_undated_bill_arms() {
+  setup_records
+  drop_stance 221-閣法-1
+  edit data/bills/221/221-閣法-1.json 'delete j.shugiinGroupStance.date'
+  edit data/members/h_1.json "$MOVED"
+  expect_gate 0 "止めない: 甲野 一 の会派の態度（推定） 第221回 1 件"
+}
+t_move_with_lost_bill_withholds() {
+  setup_records
+  drop_stance 221-閣法-2
+  edit data/bills/221/221-閣法-2.json 'delete j.shugiinGroupStance'
+  edit data/members/h_1.json "$MOVED"
+  expect_gate 10 "減った: 会派の態度（推定） 第221回 1 件"
 }
 t_loss_before_move_withholds() {
   setup_records
@@ -331,8 +351,11 @@ test_case "1 人の発言の減りを、ほかの人の増加が隠さない" t_
 test_case "ある回次の減りを、別の回次の増加が隠さない" t_loss_hidden_by_other_session_withholds
 test_case "回次の無い内閣の役職が減っても armed にしない" t_cabinet_role_loss_withholds
 test_case "郵便番号が減ったら armed にしない" t_zip_loss_withholds
+test_case "市区町村が減ったら armed にしない" t_municipality_loss_withholds
 test_case "記録が増えただけなら armed になる" t_gain_arms
 test_case "会派を移ったと分かった日の態度の減りでは止まらない" t_move_arms
+test_case "議決の日の無い議案も、移った人では止まらない" t_move_with_undated_bill_arms
+test_case "移った人でも、議案の側の態度ごと消えたら armed にしない" t_move_with_lost_bill_withholds
 test_case "移る前の日の態度が減ったら armed にしない" t_loss_before_move_withholds
 test_case "対応表に無い会派へ移ったときの減りでは armed にしない" t_move_to_unknown_group_withholds
 test_case "前から分かっていた移籍では、減りを見逃さない" t_loss_after_known_move_withholds
