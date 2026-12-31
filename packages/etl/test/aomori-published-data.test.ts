@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalRollCall } from "@seiji-kiroku/shared";
-import { DATA, measuredMeta, measuredRollCalls, personOf, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, wasUnmatched } from "./published-data.ts";
+import { DATA, measuredMeta, measuredRollCalls, personOf, publishedMeta, publishedRollCalls, rosterSizeIsPlausible, rosterUnmatched, wasUnmatched } from "./published-data.ts";
 
 /**
  * **本番 `data/assemblies/pref-02/` に出したものを、出した後から読み直して数える**（Issue #750）。
@@ -116,7 +116,7 @@ test("#750 本番 pref-02: 会期ごとに票数が一定（静かな欠落な�
  * **票は `memberId` を空にしたまま残す**（#529。**「記録が出ない」にしない**）。
  */
 test("#750 本番 pref-02: unmatched 6 行の内訳（どちらが正しいかは決めていない）", { skip: !hasData }, () => {
-  const um = JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")) as { nameText: string; group: string; reason?: string; candidates?: unknown[] }[];
+  const um = rosterUnmatched("pref-02");
   assert.equal(um.length, 6);
   // **(理由, 氏名) の組で数える**——**機序ごとに分けて固定する**（混ぜると片方が消えても気づかない）
   const byReason = new Map<string, Set<string>>();
@@ -214,7 +214,7 @@ test("#750 本番 pref-02: 読めなかった一次資料は 0 本（出典は�
  * **このテストは、その状態が崩れたら知らせる。**
  */
 test("#901 本番 pref-02: unmatched 6 行とも候補 0 人（別人に寄る余地が無い）", { skip: !hasData }, () => {
-  const um = JSON.parse(readFileSync(join(DIR, "unmatched.json"), "utf-8")) as { nameText: string; candidates?: { id: string; name: string }[] }[];
+  const um = rosterUnmatched("pref-02");
   assert.equal(um.length, 6, "母数（#757）");
   assert.deepEqual(
     um.filter((u) => (u.candidates?.length ?? 0) > 0).map((u) => `${u.nameText}: ${u.candidates!.map((c) => c.name).join("/")}`),

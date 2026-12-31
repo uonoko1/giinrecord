@@ -4,9 +4,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AssemblySession, LocalMemberDetail, LocalRollCall } from "@seiji-kiroku/shared";
 import { countMismatchesOf } from "../src/local-assemblies.ts";
+import { leftBeforeTerm, termChanges } from "../src/local-term.ts";
 import { localNameKey, matchByExact, matchBySubsequence, matchBySurnamePrefix } from "../src/sources/local/name-match.ts";
 import {
-  DATA, flatName, LOCAL_PREFS, MEASURED, publishedMembers, publishedMeta, publishedRollCalls, publishedRoster, publishedUnmatched, rosterSizeIsPlausible,
+  DATA, flatName, LOCAL_PREFS, MEASURED, publishedMembers, publishedMeta, publishedRollCalls, publishedRoster, publishedUnmatched, rosterRollCalls, rosterSizeIsPlausible,
 } from "./published-data.ts";
 import type { LocalPref } from "./published-data.ts";
 
@@ -99,7 +100,8 @@ test("全会期: 同じ議決日の採決には同じ議員が 1 回ずつ並ぶ
 
 /** 退いた議員は名簿からも消える。名簿に残っているのに列ごと減ったら、読み落としか名簿の取り残し */
 test("新しい会期: いまの名簿に居る議員が、前の議決日から列ごと消えていない", () => {
-  assert.deepEqual(violations((pref, rcs) => {
+  assert.deepEqual(violations((pref) => {
+    const rcs = rosterRollCalls(pref);
     const roster = new Map<string, string>(publishedRoster(pref).map((m) => [m.id, m.name]));
     const days = [...groupBy(rcs, (r) => r.date).values()].map((rs) => rs[0]).sort((a, b) => (a.date < b.date ? -1 : 1));
     return days.flatMap((day, i) => {
@@ -148,7 +150,7 @@ test("新しい会期: 不明・凡例の引けない記号・未突合の割合
     for (const [label, f] of [["不明", (v) => v.value.raw === "不明"], ["凡例の引けない記号", (v) => v.value.legend === "抽出不能"]] as [string, (v: LocalRollCall["votes"][number]) => boolean][])
       if (rate(fresh, f) > rate(known, f) + 0.01) out.push(`${label}: ${(100 * rate(fresh, f)).toFixed(2)}%（測った範囲は ${(100 * rate(known, f)).toFixed(2)}%）`);
     // 任期中の辞職・補選は 1 会期に数人。1 割を超えたら、名簿か氏名の読み取りが壊れている
-    for (const [date, rs] of groupBy(fresh, (r) => r.date))
+    for (const [date, rs] of groupBy(rosterRollCalls(pref).filter((r) => isNew(pref, r)), (r) => r.date))
       if (rate(rs, (v) => v.memberId === "") > 0.1) out.push(`${date} の未突合が 1 割を超えた: ${at(rs[0])}`);
     return out;
   }), []);
@@ -158,13 +160,15 @@ test("新しい会期: 不明・凡例の引けない記号・未突合の割合
 const MATCHER: Partial<Record<LocalPref, typeof matchByExact>> = { "pref-31": matchBySurnamePrefix, "pref-32": matchByExact };
 
 test("全会期: 票の memberId は、氏名を名簿から引き直した相手と一致する", () => {
-  assert.deepEqual(violations((pref, rcs) => {
+  assert.deepEqual(violations((pref) => {
+    const rcs = rosterRollCalls(pref);
     const members = publishedMembers(pref);
     const match = MATCHER[pref] ?? matchBySubsequence;
-    // 改選などで新しく載った人は、まだ名簿に居なかった日までの採決では引かない
-    const seatedOn = (date: string) => members.filter((m) => date > (m.notListedOn ?? ""));
+    const changes = termChanges(publishedRollCalls(pref));
+    // 改選などで新しく載った人は、まだ名簿に居なかった日までの採決では引かない。前の任期までの人は、新しい任期の採決では引かない
+    const seatedOn = (date: string) => members.filter((m) => date > (m.notListedOn ?? "") && !(m.lastListedOn && leftBeforeTerm(m.lastListedOn, date, changes)));
     const pairs = new Map(rcs.flatMap((r) => {
-      const seated = seatedOn(r.date).length;
+      const seated = seatedOn(r.date).map((m) => m.id).join();
       return r.votes.map((v) => [`${v.nameText}\t${v.memberId}\t${seated}`, r] as const);
     }));
     return [...pairs].flatMap(([k, r]) => {
@@ -179,17 +183,25 @@ test("全会期: 票の memberId は、氏名を名簿から引き直した相�
   }), []);
 });
 
+test("名簿が前の任期のままの県: 新しい任期の票が誰にも付いていない", () => {
+  assert.deepEqual(violations((pref, rcs) => {
+    const read = new Set(rosterRollCalls(pref));
+    return rcs.filter((r) => !read.has(r) && r.votes.some((v) => v.memberId !== "")).map(at);
+  }), []);
+});
+
 /** 「小川 泰江」が名簿で「小川 やすえ」に変わると、在職の議員から過去の票がまとめて外れる */
 test("全会期: 名簿がかな書きにした在職議員から票が外れていない", () => {
-  assert.deepEqual(violations((pref, rcs) => {
+  assert.deepEqual(violations((pref) => {
+    const rcs = rosterRollCalls(pref);
     const lost = publishedUnmatched(pref).filter((u) => /\p{Script=Han}$/u.test(flatName(u.nameText)));
     const dateOf = new Map(rcs.map((r) => [r.id, r.date]));
     return publishedMembers(pref).flatMap((m) => {
       const parts = /^(\p{Script=Han}+)[\s　]*(\p{Script=Hiragana}+)$/u.exec(m.name);
       if (!parts) return [];
       const surname = localNameKey(parts[1]);
-      return lost.filter((u) => localNameKey(u.nameText).startsWith(surname) && u.rollCallIds.some((id) => dateOf.get(id)! > (m.notListedOn ?? ""))).map((u) =>
-        `${m.id} ${m.name}（${m.counts.rollcalls} 票）に「${u.nameText}」の ${u.rollCallIds.length} 票が寄っていない: ${at(rcs.find((r) => r.id === u.rollCallIds[0])!)} 名簿 ${m.profileUrl}`);
+      return lost.filter((u) => localNameKey(u.nameText).startsWith(surname) && u.rollCallIds.some((id) => (dateOf.get(id) ?? "") > (m.notListedOn ?? ""))).map((u) =>
+        `${m.id} ${m.name}（${m.counts.rollcalls} 票）に「${u.nameText}」の ${u.rollCallIds.length} 票が寄っていない: ${at(rcs.find((r) => u.rollCallIds.includes(r.id))!)} 名簿 ${m.profileUrl}`);
     });
   }), []);
 });

@@ -643,6 +643,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/data:/app/data" -v "$PWD/pac
 - 失敗モード（どの県でも。名簿）: 辞職などで名簿から消えた人は元職として残るので、ふつうは止まらない（`docs/DATA_CONTRACT.md`「地方議会の元職」）。次の 2 つは、その県だけ書かずに止まり、ほかの県は公開へ進む。
   - 「名簿が一度に N 人減った」＝人数が 6 人以上減った。名簿の読み落としを疑い、ログの人数を県の名簿と見比べる。改選では、消えた人数だけ新しい人が載るので止まらない。
   - 「公開済みの議員と同じ人か分からない人が N 組いる」＝氏名・ふりがな・選挙区の一部だけが、公開済みの議員と同じ人が載った。改姓、選挙区の変更、氏名の表記の変更、同姓同名の別人のどれか。県の発表で確かめ、同じ人なら公開済みの id を引き継ぐ直しを、別人なら別の id にする直しを `packages/etl/src/local-member-identity.ts` に入れる。はっきり別人と分かる人が前の人の id（高知は議席番号）で載ったときは、新しい id が付くので止まらない。
+- 改選のあと、ログに「the roster still lists the previous term」と出た県: 県の名簿のページがまだ前の任期のまま。新しい任期の票は誰にも付けずに公開する。県が名簿を直せば次の月次で付くので、何もしなくてよい。何か月も続くなら、県の名簿を見る。表決 PDF が一度に 4 人以上の氏名の表記を変え、名簿が古い表記のままのときにも出る。
 - 門（`scripts/ci/etl-auto-merge-gate.sh`）が PR を止めた回は job が緑のままなので、失敗と同じ Issue に「公開が止まっている」と PR の番号を書く。人が見るまで、どの県も更新されない。
 - 失敗モード（鳥取）: 「no 議決結果 link yet (skip)」は会期中で正常。「has no vote PDF links」＝議決結果ページはあるが PDF がまだ無い、「content differs between PDFs」＝同じ議案の複製 PDF の内容が食い違う（どちらが正しいか推定しないので止める。県に確認）、「does not end with 議員」「expected N columns left/right of the vote area」「group headings are not contiguous」＝PDF のレイアウト変化、「会派 … must be exactly one」＝名簿のカテゴリ変化、「PDF says … session index says …」＝会期 index と PDF 見出しの不一致。
 - 失敗モード（奈良）: 「no 議員別の議案等に対する表決結果 PDF yet (skip)」は会期中で正常。「expected exactly one 議決結果 header cell」「does not start with 議第/報第/第N号」「種別 rules do not start at the body top」＝PDF のレイアウト変化、「h1 … does not match the index link」＝会期 index と会期ページの不一致、「名簿の掲載日（（令和N年M月D日現在））not found」「roster table header is not …」＝名簿ページの変化。いずれも data/ は書かれない。
