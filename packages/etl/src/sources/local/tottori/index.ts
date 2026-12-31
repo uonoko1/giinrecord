@@ -56,8 +56,13 @@ export async function runTottori(opts: { sessions: number; fetchedAt: string; fe
   ];
   const summary: TottoriRun["summary"] = [];
   for (const { session: { sessionId, sessionLabel }, resultsUrl } of targets) {
-    const { pdfUrls } = parseResultsPage(await f.text(resultsUrl), resultsUrl);
-    if (pdfUrls.length === 0) throw new Error(`${sessionLabel}: 議決結果 page ${resultsUrl} has no vote PDF links`);
+    const { pdfUrls, undated } = parseResultsPage(await f.text(resultsUrl), resultsUrl);
+    if (pdfUrls.length === 0) {
+      if (undated) throw new Error(`${resultsUrl}: 議決結果のリンク "${undated}" に議決日が無い`);
+      if (sessions.length > 0) throw new Error(`${sessionLabel}: 議決結果 page ${resultsUrl} has no vote PDF links, but a newer session does`);
+      log(`  ${sessionLabel}: no vote PDF on the 議決結果 page yet (skip)`);
+      continue;
+    }
     const pdfs: PdfSource[] = [];
     for (const pdfUrl of pdfUrls) pdfs.push({ pdf: await parseVotePdf(await f.bytes(pdfUrl)), pdfUrl });
     const converted = toLocalRollCalls(pdfs, roster.members, { sessionId, sessionLabel });

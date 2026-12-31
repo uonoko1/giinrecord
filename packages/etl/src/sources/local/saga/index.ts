@@ -120,7 +120,8 @@ export async function runSaga(opts: { sessions: number; fetchedAt: string; fetch
     targets.sort((a, b) => yearMonth(b) - yearMonth(a) || (a.sessionId < b.sessionId ? 1 : -1));
     return targets.length - before;
   };
-  await nextYear();
+  // 年が替わって最初の会期までは、今年のページに会期が無い
+  while (targets.length === 0 && yearCursor < yearPages.length) await nextYear();
   if (targets.length === 0) throw new Error("会期が 1 つも見つからない");
 
   const rollCalls: LocalRollCall[] = [];

@@ -96,9 +96,13 @@ export function parseIndex(html: string): string[] {
   return out;
 }
 
-/** 年ページ → 種別ページ。 */
+/** 年ページ → 種別ページ。まだ何も載っていない年は空。本文が無いか、本文のリンクに種別が 1 つも無ければ例外。 */
 export function parseYearPage(html: string, baseUrl: string): string[] {
-  return linksWhere(html, baseUrl, (text) => CATEGORIES.has(text));
+  const categories = linksWhere(html, baseUrl, (text) => CATEGORIES.has(text));
+  if (!mainArea(html) || (categories.length === 0 && mainLinks(html, baseUrl).length > 0)) {
+    throw new Error(`${baseUrl}: 種別ページへのリンクが読めない`);
+  }
+  return categories;
 }
 
 /** 種別ページ → 会期。`tally` に母数を数える（#895）。 */

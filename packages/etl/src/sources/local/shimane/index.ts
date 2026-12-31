@@ -64,6 +64,7 @@ export async function runShimane(opts: { sessions: number; fetchedAt: string; fe
   const recent = parseSessionIndex(await f.text(SESSION_INDEX_URL), SESSION_INDEX_URL, indexTally);
   const archived = parseSessionIndex(await f.text(SESSION_ARCHIVE_URL), SESSION_ARCHIVE_URL, indexTally);
   log(`session index: ${indexTally.line()}`);
+  if (archived.length === 0) throw new Error(`${SESSION_ARCHIVE_URL}: no sessions found`);
   const index = [...recent];
   for (const s of archived) if (!index.some((x) => x.sessionId === s.sessionId)) index.push(s);
   index.sort((a, b) => b.year * 100 + b.month - (a.year * 100 + a.month));
