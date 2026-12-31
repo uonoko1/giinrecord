@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, DietSession, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, MisfiledRollCall, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
 import type { Aggregated } from "./aggregate.ts";
 import { billReferralViolations } from "./bill-referral-check.ts";
+import { shugiinRollCallViolations, voteHouseViolations } from "./link-shugiin-votes.ts";
 import { DIET_ASSEMBLY_IDS } from "./assemblies.ts";
 import { isDietMemberRow, kanaNameRatioExceeds, membersByAssembly, mergeAssemblies, mergeMemberIndex, readMemberIndex, validateLocalAssemblies } from "./local-assemblies.ts";
 export { membersByAssembly } from "./local-assemblies.ts";
@@ -293,6 +294,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
     v.push("members/by-assembly.json: does not match members/index.json (recount by assembly: current = current !== false, total = all rows)");
   }
   const voteCounts = new Map<string, number>();
+  const voters: [rel: string, d: MemberDetail][] = [];
   for (const m of index) {
     if (!isDietMemberRow(m)) continue;
     const d = await read<MemberDetail>(`members/${m.id}.json`);
@@ -318,6 +320,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
       if (i > 0 && d.timeline[i - 1].date < e.date) v.push(`${rel}: timeline not in descending date order at [${i}]`);
     }
     voteCounts.set(m.id, votes);
+    voters.push([rel, d]);
     if (m.counts.rollcalls !== votes) v.push(`members/index.json ${m.id}: counts.rollcalls ${m.counts.rollcalls} !== timeline votes ${votes}`);
     if (m.counts.bills !== bills) v.push(`members/index.json ${m.id}: counts.bills ${m.counts.bills} !== timeline bills ${bills}`);
     if (m.counts.questions !== questions) v.push(`members/index.json ${m.id}: counts.questions ${m.counts.questions} !== timeline questions ${questions}`);
@@ -339,6 +342,7 @@ export async function validateDataset(dir: string): Promise<string[]> {
   if (dietSessions) v.push(...sessionDateViolations(summaries, dietSessions));
   await read<MisfiledRollCall[]>(MISFILED_FILE);
   let matchedVotes = 0;
+  const shugiinRollCalls: [rel: string, rc: RollCall][] = [];
   for (let i = 0; i < summaries.length; i++) {
     const s = summaries[i];
     checkSource("rollcalls/index.json", s, `[${i}]`);
@@ -348,9 +352,11 @@ export async function validateDataset(dir: string): Promise<string[]> {
     const rc = await read<RollCall>(rel);
     if (!rc) continue;
     checkSource(rel, rc);
+    if (s.house !== rc.house) v.push(`${rel}: house ${rc.house} !== index ${s.house}`);
+    if (rc.house) shugiinRollCalls.push([rel, rc]);
     if (rc.billUrl !== undefined && !BILL_SOURCE.test(rc.billUrl)) v.push(`${rel}: billUrl must be a 参院 議案ページ (kousei/gian/{session}/meisai/), got ${rc.billUrl}`);
     const size = rc.groups.reduce((a, g) => a + g.size, 0);
-    if (size !== rc.votes.length) v.push(`${rel}: Σ groups[].size ${size} !== votes.length ${rc.votes.length}`);
+    if (!rc.house && size !== rc.votes.length) v.push(`${rel}: Σ groups[].size ${size} !== votes.length ${rc.votes.length}`);
     for (const vote of rc.votes) {
       if (!VOTE_VALUES.has(vote.value)) v.push(`${rel}: vote value must be 賛成/反対/投票なし, got ${vote.value} (${vote.nameText})`);
       if (vote.memberId === "") {
@@ -388,6 +394,9 @@ export async function validateDataset(dir: string): Promise<string[]> {
     v.push(...billReferralViolations(rel, `bills/index.json[${i}]`, b, s));
     v.push(...billUnmatchedViolations(rel, b, unmatchedBillNameKeys));
   }
+  v.push(...shugiinRollCalls.flatMap(([rel, rc]) => shugiinRollCallViolations(rel, rc, billIds)));
+  const shugiinIds = new Set(shugiinRollCalls.map(([, rc]) => rc.id));
+  v.push(...voters.flatMap(([rel, d]) => voteHouseViolations(rel, d, shugiinIds)));
   // bills/by-session.json（#411）は index.json から機械的に導ける集計。食い違えば /coverage が違う件数を出すので止める
   const bySession = await read<BillSessionCount[]>("bills/by-session.json");
   if (bySession === undefined) v.push("bills/by-session.json: missing (/coverage reads it instead of bills/index.json)");

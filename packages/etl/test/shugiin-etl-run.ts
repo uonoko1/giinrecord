@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import type { Bill, DietSession, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
 import { stableJson } from "../src/json.ts";
 import type { CabinetPost } from "../src/sources/kantei-cabinet.ts";
+import type { ShugiinRollCall } from "../src/sources/shugiin-votes.ts";
 
 /**
  * `cli.ts` を子プロセスで続けて走らせ、最後の `members/` を見る（#1643 / #1045）。
@@ -18,7 +19,7 @@ const repo = fileURLToPath(new URL("../../../", import.meta.url));
 /** 1 回の実行と、そのとき公開されているもの。`dietSessions` の null は会期一覧が読めない日、省略は回次ごとに 1 件の仮の一覧。 */
 export interface EtlRun {
   sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[]; posts?: CabinetPost[];
-  rollCalls?: RollCall[]; dietSessions?: DietSession[] | null;
+  rollCalls?: RollCall[]; shugiinVotes?: ShugiinRollCall[]; dietSessions?: DietSession[] | null;
 }
 
 const SANGIIN: Member = {
@@ -35,6 +36,7 @@ const STUBS: Record<string, string> = {
   "sources/sangiin-votes.ts": `${RUN} const all = run.rollCalls ?? [];
     export const listRollCalls = async (s) => all.filter((r) => r.session === s).map((r) => ({ href: r.sourceUrl, title: r.title, dateJa: "" }));
     export const parseRollCall = (_html, url) => all.find((r) => r.sourceUrl === url); export const standingVoteNote = () => undefined;`,
+  "sources/shugiin-votes.ts": `${RUN} export const fetchShugiinRollCalls = async (s) => (run.shugiinVotes ?? []).filter((v) => v.rollCall.session === s);`,
   "fetch.ts": `export const fetchText = async () => "";`,
   "sources/diet-sessions.ts": `${RUN} export const fetchDietSessions = async () => {
     if (run.dietSessions === null) throw new Error("会期一覧が読めない");

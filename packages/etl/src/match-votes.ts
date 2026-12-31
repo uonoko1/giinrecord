@@ -65,7 +65,8 @@ export function matchVotes(
     const prev = seen.get(member.id);
     if (prev !== undefined) throw new Error(`duplicate memberId ${member.id} in ${rollCall.id}: "${prev}" and "${vote.nameText}"`);
     seen.set(member.id, vote.nameText);
-    if (!inAnyTerm(member, vote.group)) {
+    // 衆院の会議録に会派は無い
+    if (vote.group && !inAnyTerm(member, vote.group)) {
       groupMismatch.push({
         memberId: member.id, nameText: vote.nameText, voteGroup: vote.group,
         rosterGroup: groupAt(member, rollCall.session)?.group ?? [...new Set(member.terms.map((t) => t.group))].join("/"),
