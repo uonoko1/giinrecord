@@ -429,8 +429,8 @@ export function dropCarriedSpeeches(carried: readonly CarriedEntry[], fetched: r
 
 /**
  * 取得し直した委員会の役職と同じ行の引き継ぎを落とす（#1190）。dropCarriedSpeeches と同じ理由で、遡りでは
- * 取得分がまるごと二重になっていた（2026-10-04 に 9,417 行中 2,047 行）。同じ会議録に複数の委員会・委員が載るので、
- * 行の同一性は published-timeline-count.test.ts（#1175）と同じ (memberId, session, committee, meetingId)。
+ * 取得分がまるごと二重になっていた（2026-10-04 に 9,417 行中 2,047 行）。取得し直した会議録には、その人の役職が全部載っているので、
+ * 役職を見ずに (memberId, session, committee, meetingId) で落とす。
  * attendance は targets の回次しか取らないので carried とぶつからない。
  */
 export function dropCarriedCommitteeRoles(

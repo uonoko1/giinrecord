@@ -47,4 +47,11 @@ describe("実HTML: 詳細ページ meisai/m221001.htm", () => {
   test("提出日が無ければ例外（日付を推定しない）", () => {
     assert.throws(() => parseSangiinQuestion(fixture("sangiin-syuisyo-m221001").replace("令和8年2月20日", ""), url, {}), /提出日/);
   });
+
+  test("欄の名前が変わったら、空欄とみなさずに止める", () => {
+    for (const label of ["提出者", "答弁書受領日"]) {
+      const renamed = fixture("sangiin-syuisyo-m221001").replace(`>${label}<`, `>新${label}<`);
+      assert.throws(() => parseSangiinQuestion(renamed, url, {}), new RegExp(`「${label}」の欄がありません`));
+    }
+  });
 });

@@ -101,12 +101,12 @@ const PROPOSER = /^　+発議者　+(.+?)君\s*$/;
 const SANPOU = /^○(.+?)（参第([〇一二三四五六七八九十百]+)号）/;
 
 /**
- * 採る発議者は、見出しより前か「委員以外の議員」の下にいる者だけ。「衆議院議員」の下は衆法の発議者。
+ * 採る発議者は、見出しより前か「委員以外の議員」の下、連合審査会の委員会名の下にいる者だけ。「衆議院議員」の下は衆法の発議者。
  * 他の見出し（国務大臣・政府参考人 …）の下に発議者は載らないが、載っても採らない（出席者欄の構造を信用しない）。
  */
 export function parseMeetingHeader(speech: string, session: number): { attendees: Attendee[]; bills: CommitteeMeeting["bills"] } {
   const attendees: Attendee[] = [];
-  const bills: CommitteeMeeting["bills"] = [];
+  const agenda: string[] = [];
   let where: "before" | "attendees" | "agenda" = "before";
   let section: string | undefined;
   for (const line of speech.split(/\r?\n/)) {
@@ -123,13 +123,18 @@ export function parseMeetingHeader(speech: string, session: number): { attendees
       if (isSangiinSection(section)) attendees.push({ role: "発議者", nameText: m[1].replace(/[\s　]+/g, "") });
       continue;
     }
-    const b = SANPOU.exec(line);
-    if (b) bills.push({ billId: `${session}-参法-${kanjiNumber(b[2])}`, title: b[1].trim() });
+    // 第216回の会議録は案件の途中で改行していて、続きの行は全角空白 1 つで始まる。
+    if (/^　[^　]/.test(line) && agenda.length > 0) agenda[agenda.length - 1] += line.slice(1);
+    else agenda.push(line);
   }
+  const bills = agenda.flatMap((item) => {
+    const b = SANPOU.exec(item);
+    return b ? [{ billId: `${session}-参法-${kanjiNumber(b[2])}`, title: b[1].trim() }] : [];
+  });
   return { attendees, bills };
 }
 
-const isSangiinSection = (section: string | undefined): boolean => section === undefined || section === "委員以外の議員";
+const isSangiinSection = (section: string | undefined): boolean => section === undefined || section === "委員以外の議員" || section.endsWith("会");
 
 const DIGITS = "〇一二三四五六七八九";
 

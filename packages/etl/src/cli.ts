@@ -376,7 +376,7 @@ const rosterTargets: [number, House, Member[]][] = [
   ...shugiinTargets.map((s): [number, House, Member[]] => [s, "shugiin", shugiin.members]),
 ];
 for (const [session, house, roster] of rosterTargets) {
-  const committeeRosters = await fetchCommitteeRosters(session, house);
+  const committeeRosters = await fetchCommitteeRosters(session, house, (u) => console.warn(`unread committee roster: ${u.date} ${u.meeting} ${u.sourceUrl}`));
   const matched = matchCommitteeRoles(committeeRosters, roster);
   const attendees = committeeRosters.reduce((n, r) => n + r.members.length, 0);
   console.log(`session ${session}: ${committeeRosters.length} ${house} committee rosters, ${attendees} attendee names (${matched.entries.length} committeeRole entries matched, ${matched.unmatched.length} unmatched${house === "shugiin" ? `; ${shugiinCoverage}` : ""})`);

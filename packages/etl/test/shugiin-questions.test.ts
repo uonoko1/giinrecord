@@ -69,4 +69,11 @@ describe("実HTML: 経過ページ 221001.htm", () => {
     const broken = fixture("shugiin-shitsumon-221001").replace("令和 8年 2月19日", "");
     assert.throws(() => parseShugiinQuestion(broken, url, {}), /提出年月日/);
   });
+
+  test("欄の名前が変わったら、空欄とみなさずに止める", () => {
+    for (const label of ["提出者名", "会派名", "答弁書受領年月日", "経過状況"]) {
+      const renamed = fixture("shugiin-shitsumon-221001").replace(label, `新${label}`);
+      assert.throws(() => parseShugiinQuestion(renamed, url, {}), new RegExp(`「${label}」の欄がありません`));
+    }
+  });
 });

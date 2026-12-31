@@ -142,3 +142,17 @@ describe("parseAttendancePage: 異常系", () => {
     assert.deepEqual(parseAttendancePage(json, 221).meetings, []);
   });
 });
+
+test("案件の途中で改行している会議録でも、参法を全部読む（第216回 政治改革に関する特別委員会。参第一号と参第二号）", () => {
+  const { meetings: [m] } = parseAttendancePage(fixture("kokkai-committee-sangiin-216-wrapped-agenda"), 216);
+  assert.deepEqual(m.attendees.map((a) => a.nameText), ["井上哲士"]);
+  assert.deepEqual(m.bills, [
+    { billId: "216-参法-1", title: "政治資金規正法の一部を改正する法律案" },
+    { billId: "216-参法-2", title: "政党助成法を廃止する法律案" },
+  ]);
+});
+
+test("連合審査会では、委員会名の見出しの下の発議者も採る（第221回。衆議院議員の発議者は採らない）", () => {
+  const { meetings: [m] } = parseAttendancePage(fixture("kokkai-committee-sangiin-221-rengo"), 221);
+  assert.deepEqual(m.attendees.map((a) => a.nameText), ["奥村祥大", "平戸航太", "秋野公造"]);
+});

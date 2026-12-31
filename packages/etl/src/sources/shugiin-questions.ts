@@ -66,7 +66,7 @@ export function parseShugiinQuestionList(html: string, sourceUrl: string): Shugi
  * 構造（2026-08-23 確認）: table.table > tr > td[headers=KOMOKU]（項目）/ td[headers=NAIYO]（内容）。
  * 項目: 国会回次 / 国会区別 / 質問番号 / 質問件名 / 提出者名 / 会派名 / 質問主意書提出年月日 / 内閣転送年月日 / 答弁延期通知受領年月日 /
  *       答弁延期期限年月日 / 答弁書受領年月日 / 撤回年月日 / 撤回通知年月日 / 経過状況
- * 空欄（<br>）は「未定または無し」なので省略する（推定しない）。
+ * 空欄（<br>）は「未定または無し」なので省略する（推定しない）。欄そのものが無ければ、名前が変わって読めていないので止める。
  * 一覧の答弁リンクは受領より先に張られうるので、答弁書受領年月日が空なら answerUrl も付けない。
  */
 export function parseShugiinQuestion(
@@ -75,7 +75,11 @@ export function parseShugiinQuestion(
   links: Pick<ShugiinQuestionListItem, "questionUrl" | "answerUrl">,
 ): Question {
   const root = parse(html);
-  const value = (label: string) => squash(valueNextTo(root, label) ?? "");
+  const value = (label: string) => {
+    const text = valueNextTo(root, label);
+    if (text === undefined) throw new ShugiinQuestionParseError(`「${label}」の欄がありません`, sourceUrl);
+    return squash(text);
+  };
   const session = toInt(value("国会回次"));
   const number = toInt(value("質問番号"));
   if (session === undefined || number === undefined) throw new ShugiinQuestionParseError("国会回次・質問番号が読めません", sourceUrl);

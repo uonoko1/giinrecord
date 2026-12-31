@@ -62,7 +62,11 @@ export interface CommitteeRosterPage {
   numberOfRecords: number;
   nextRecordPosition: number | null;
   rosters: CommitteeRoster[];
+  unread: UnreadRoster[];
 }
+
+/** 出席委員欄を読めないか、途中までしか読めなかった会議録。 */
+export type UnreadRoster = Pick<CommitteeRoster, "meeting" | "date" | "sourceUrl">;
 
 export class CommitteeParseError extends Error {
   constructor(message: string) {
@@ -83,7 +87,7 @@ interface SpeechRecord {
 
 /**
  * speech API の 1 ページを CommitteeRoster[] に変換する純粋関数。
- * speechOrder 0（会議録情報）だけを見る。出席委員欄が無い会議録（本会議など）は残さない。
+ * speechOrder 0（会議録情報）だけを見る。出席委員欄が無いのは本会議だけで、ほかの会議で読めなければ `unread` に入れる。
  */
 export function parseCommitteeRosterPage(json: unknown, session: number, house: House): CommitteeRosterPage {
   if (!isObject(json)) throw new CommitteeParseError("API レスポンスがオブジェクトではありません");
@@ -93,40 +97,50 @@ export function parseCommitteeRosterPage(json: unknown, session: number, house: 
   // 0 件のとき API は speechRecord キー自体を返さない（kokkai-attendance.ts と同じ）。
   const records = Array.isArray(json.speechRecord) ? (json.speechRecord as SpeechRecord[]) : numberOfRecords === 0 ? [] : fail("speechRecord がありません（API レスポンスの形が想定と違います）");
   const rosters: CommitteeRoster[] = [];
+  const unread: UnreadRoster[] = [];
   for (const rec of records) {
     if (rec.speechOrder !== 0) continue;
     const id = str(rec.speechID) ?? fail("speechID がありません");
     const need = (v: unknown, what: string) => str(v) ?? fail(`${id}: ${what} がありません`);
-    const members = parseRosterHeader(need(rec.speech, "speech"), house);
-    if (members.length === 0) continue;
-    rosters.push({
-      id, session, house,
-      meeting: [need(rec.nameOfMeeting, "nameOfMeeting"), str(rec.issue)].filter(Boolean).join(" "),
-      date: need(rec.date, "date"),
-      members,
-      sourceUrl: need(rec.speechURL, "speechURL"),
-    });
+    const nameOfMeeting = need(rec.nameOfMeeting, "nameOfMeeting");
+    const meeting = [nameOfMeeting, str(rec.issue)].filter(Boolean).join(" ");
+    const [date, sourceUrl] = [need(rec.date, "date"), need(rec.speechURL, "speechURL")];
+    let complete = true;
+    const members = oncePerRole(parseRosterHeader(need(rec.speech, "speech"), house, () => { complete = false; }));
+    if (nameOfMeeting !== "本会議" && (members.length === 0 || !complete)) unread.push({ meeting, date, sourceUrl });
+    if (members.length > 0) rosters.push({ id, session, house, meeting, date, members, sourceUrl });
   }
-  return { numberOfRecords, nextRecordPosition, rosters };
+  return { numberOfRecords, nextRecordPosition, rosters, unread };
 }
 
-/** 会議録の冒頭情報から出席委員欄を取り出す。院で書式が違うので分ける。 */
-export function parseRosterHeader(speech: string, house: House): RosterMember[] {
-  return house === "shugiin" ? parseShugiinRoster(speech) : parseSangiinRoster(speech);
+/** 連合審査会は委員会ごとに名簿が並び、2 つの委員会の委員を兼ねる人は 2 度載る。出席は 1 回。 */
+function oncePerRole(members: readonly RosterMember[]): RosterMember[] {
+  return [...new Map(members.map((m) => [`${m.role} ${m.nameText}`, m])).values()];
+}
+
+/** 会議録の冒頭情報から出席委員欄を取り出す。院で書式が違うので分ける。知らない形の行があれば `onUnknownLine` を呼ぶ。 */
+export function parseRosterHeader(speech: string, house: House, onUnknownLine: () => void = () => undefined): RosterMember[] {
+  return house === "shugiin" ? parseShugiinRoster(speech, onUnknownLine) : parseSangiinRoster(speech, onUnknownLine);
 }
 
 /* ---------------- 衆議院 ---------------- */
 
 /**
- * 衆議院の出席委員欄。「　出席委員」「　出席小委員」（分科会・小委員会）の次の行から、氏名行（末尾が「君」）が続くあいだ。
- * 氏名行でない行（「…………」の区切り・「委員の異動」・「本日の会議に付した案件」）で欄が終わる。
+ * 衆議院の出席委員欄。「　出席委員」「　出席小委員」「　出席分科員」の次の行から、「…………」か「―――」の区切りまで。
  * 1 行に 2 名（2 段組）で、役職は氏名の前に付く（「理事　黄川田仁志君　理事　國場幸之助君」）。
+ * 連合審査会は「　　内閣委員会」のような委員会名の見出しごとに名簿が並ぶ。
+ * 第196〜222回の 600 件（分科会 124 件・連合審査会 27 件を含む）はすべてこの形（2026-12-31 実測）。
  */
-function parseShugiinRoster(speech: string): RosterMember[] {
+function parseShugiinRoster(speech: string, onUnknownLine: () => void): RosterMember[] {
   const out: RosterMember[] = [];
-  for (const line of linesAfter(speech, (l) => /^　出席(小)?委員$/.test(l))) {
-    if (!line.endsWith("君")) break;
-    out.push(...parseShugiinLine(line));
+  const plainRole = /^　出席分科員$/m.test(speech) ? "分科員" : "委員";
+  for (const line of linesAfter(speech, (l) => /^　出席(小委員|委員|分科員)$/.test(l))) {
+    if (/^　{2}[^　].*会$/.test(line)) continue;
+    if (!line.endsWith("君")) {
+      if (!/^　+(…+|―+)$/.test(line)) onUnknownLine();
+      break;
+    }
+    out.push(...parseShugiinLine(line, plainRole));
   }
   return out;
 }
@@ -140,14 +154,14 @@ function parseShugiinRoster(speech: string): RosterMember[] {
  * こうすると氏名に「君」を含む議員（`畑野　君枝君`）を 2 名に割らない（`君枝` の `君` の次は `枝`）。
  * 役職（`理事`）は氏名の前に付き、空白を挟まないこともある（`理事おおつき紅葉君`）。
  */
-export function parseShugiinLine(line: string): RosterMember[] {
+export function parseShugiinLine(line: string, plainRole = "委員"): RosterMember[] {
   const out: RosterMember[] = [];
   const s = trimEnd(line);
   let i = 0;
   while (i < s.length) {
     while (isSpace(s[i])) i++;
     if (i >= s.length) break;
-    let role = "委員";
+    let role = plainRole;
     for (const r of INLINE_ROLES) if (s.startsWith(r, i)) { role = r; i += r.length; break; }
     while (isSpace(s[i])) i++;
     let j = i, end = -1;
@@ -166,11 +180,11 @@ export function parseShugiinLine(line: string): RosterMember[] {
 
 /**
  * 氏名の前に付きうる役職の原文（長いものから先に試す）。
- * 第204回・第217回の衆参で出現したのはこの 6 種。
+ * 主査と兼務は分科会だけに出る。
  * ここに無い役職が付いた行は役職ごと氏名として読むので、`matchCommitteeRoles` の名寄せで落ちて
  * unmatched に出る（推測で役職を切らない）。
  */
-const INLINE_ROLES = ["委員長代理理事", "小委員長", "委員長", "理事", "幹事", "会長"] as const;
+const INLINE_ROLES = ["委員長代理理事", "小委員長", "委員長", "理事", "幹事", "会長", "主査", "兼務"] as const;
 
 /* ---------------- 参議院 ---------------- */
 
@@ -185,7 +199,7 @@ const INLINE_ROLES = ["委員長代理理事", "小委員長", "委員長", "理
  * 「委　員」の並びの後に「─────」の区切りを挟んで議長・副議長が続く会議録（議院運営委員会）があり、
  * 区切り行では見出しが変わらないので、見出しだけでなくインデントでも切る。
  */
-function parseSangiinRoster(speech: string): RosterMember[] {
+function parseSangiinRoster(speech: string, onUnknownLine: () => void): RosterMember[] {
   const out: RosterMember[] = [];
   let memberRole: string | undefined;
   for (const line of linesAfter(speech, (l) => l.includes("出席者は左のとおり"))) {
@@ -194,12 +208,14 @@ function parseSangiinRoster(speech: string): RosterMember[] {
     if (body === "") continue;
     const indent = line.length - body.length;
     if (!line.endsWith("君")) {
-      if (!/^[─―—-]+$/.test(body)) memberRole = indent === 4 ? memberRoleOf(body) : undefined;
+      if (/^[─―—-]+$/.test(body)) continue;
+      memberRole = indent === 4 ? memberRoleOf(body) : undefined;
+      if (indent === 4 && memberRole === undefined) onUnknownLine();
       continue;
     }
     if (indent === 4) {
       const m = /^(.+?)　{2,}(.+)君$/.exec(body);
-      if (!m) continue;
+      if (!m) { onUnknownLine(); continue; }
       out.push({ role: stripSpaces(m[1]), nameText: stripSpaces(m[2]) });
       memberRole = undefined;
       continue;
@@ -237,13 +253,14 @@ const MEMBER_NAME_INDENT = 15;
  * 会議録は追加公開されるのでキャッシュしない。
  * 1 回次あたり 3〜4 ページ（第217回は衆院 439 件・参院 4xx 件＝開会日数×会議体。2026-08-25 実測）。
  */
-export async function fetchCommitteeRosters(session: number, house: House): Promise<CommitteeRoster[]> {
+export async function fetchCommitteeRosters(session: number, house: House, onUnread: (roster: UnreadRoster) => void): Promise<CommitteeRoster[]> {
   const out: CommitteeRoster[] = [];
   let start: number | null = 1;
   while (start !== null) {
     const url = committeePageUrl(session, house, start);
     const page = parseCommitteeRosterPage(JSON.parse(await fetchText(url, "utf-8", { noCache: true, session })), session, house);
     out.push(...page.rosters);
+    page.unread.forEach(onUnread);
     start = page.nextRecordPosition;
     // キャッシュ命中（#294）ではリクエストを出していないので待たない。間隔が律速するのはリクエスト。
     if (start !== null && lastFetchHitNetwork()) await sleep(REQUEST_INTERVAL_MS);
