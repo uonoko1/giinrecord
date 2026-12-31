@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { localNameKey, matchByExact, matchBySubsequence, matchBySurnamePrefix } from "../src/sources/local/name-match.ts";
+import { localNameKey, matchByExact, matchBySubsequence, matchBySurnamePrefix, mayMean } from "../src/sources/local/name-match.ts";
 
 /**
  * 地方議会の氏名突き合わせ（Issue #636）。7 県に 4 通りあった実装を 1 か所にまとめたもの。
@@ -112,6 +112,15 @@ test("#636 鳥取に部分列は使えない: 「森議員」は 1 文字の姓�
   const r = roster("森 雅幹", "島谷 龍司");
   assert.equal(matchBySurnamePrefix("森議員", r).memberId, "m1");
   assert.equal(matchBySubsequence("森議員", r).memberId, "");
+});
+
+test("鳥取: 「森議員」は、姓が森の人だけを指す。森山さんが入っても決まる", () => {
+  const r = roster("森 雅幹", "森山 二郎");
+  assert.equal(matchBySurnamePrefix("森議員", r).memberId, "m1");
+  assert.equal(matchBySurnamePrefix("森山議員", r).memberId, "m2");
+  // 名の 1 文字が付いた形とも読めるなら、これまでどおり選ばない
+  assert.equal(matchBySurnamePrefix("森山議員", roster("森 山太郎", "森山 二郎")).memberId, "");
+  assert.deepEqual([mayMean("森議員", "森 雅幹"), mayMean("森雅議員", "森 雅幹"), mayMean("森議員", "森山 二郎")], [true, true, false]);
 });
 
 test("#636 候補は名簿の並び順のまま返す（ETL は選ばない。運用者が見る）", () => {

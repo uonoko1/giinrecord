@@ -35,14 +35,18 @@ const fullWidthNumber = (s: string): number => Number(s.normalize("NFKC"));
 
 /**
  * 令和8年定例会 → r08、令和5年第2回定例会 → r05-2、平成21年第1回臨時会 → h21-1-rinji。
+ * 第1回定例会は、回の無い定例会と同じ id にする。改選の年に「定例会」が「第１回定例会」へ改名されても、公開済みの会期と採決の id を変えないため。
  * 西暦にしないのは、平成31年と令和元年がどちらも 2019 年で一意にならないため。
  */
 function sessionIdOf([, era, eraYear, nth, kind]: RegExpMatchArray): string {
   const n = eraYear === "元" ? 1 : fullWidthNumber(eraYear);
   return `${era === "令和" ? "r" : "h"}${String(n).padStart(2, "0")}`
-    + (nth ? `-${fullWidthNumber(nth)}` : "")
+    + (nth && !(kind === "定例会" && fullWidthNumber(nth) === 1) ? `-${fullWidthNumber(nth)}` : "")
     + (kind === "臨時会" ? "-rinji" : "");
 }
+
+/** 会期名の突き合わせに使う形。全角・半角と空白を寄せ、「第1回定例会」は「定例会」と同じにする（`sessionIdOf` と同じ理由）。 */
+export const sessionNameKey = (name: string): string => name.normalize("NFKC").replace(/\s/g, "").replace(/年第1回定例会/, "年定例会");
 
 /**
  * h2 の次から次の h2 までにある「議員別の賛否等の状況」直後の ul。節が無ければ undefined（平成19年以前）。

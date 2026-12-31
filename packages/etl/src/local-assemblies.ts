@@ -46,7 +46,8 @@ export { MIYAGI_ASSEMBLY, TOKUSHIMA_ASSEMBLY, TOTTORI_ASSEMBLY, MIE_ASSEMBLY, NA
 
 /** 議会ごとの取得部が返す形（buildLocalAssembly の入力になる部分）。 */
 export interface LocalSourceRun {
-  roster: { members: LocalMember[]; asOf: string };
+  /** `termStart` は、名簿に書いてある任期の始まり（群馬） */
+  roster: { members: LocalMember[]; asOf: string; termStart?: string };
   rollCalls: LocalRollCall[];
   sessions: LocalAssemblyMeta["sessions"];
   sources: LocalAssemblyMeta["sources"];
@@ -919,10 +920,12 @@ export async function validateLocalAssemblies(dir: string): Promise<string[]> {
       if (stableJson(meta.countMismatches ?? []) !== stableJson(counted.mismatches)) v.push(`assemblies/${a.id}/meta.json: countMismatches (${(meta.countMismatches ?? []).length} rows) !== ${counted.mismatches.length} rows from rollcalls/`);
       // **名簿の掲載日から 1 任期より遠い採決に、その名簿を当てていないこと**（#928。理由は `rosterWindowOf`）。
       // **`rollcalls/` のほうを正とする**（採決の日付が一次資料に最も近い形だから）。
+      // 新しい側は、名簿の人に付けた採決だけで測る。改選のあと名簿が前の任期のままの月は、新しい採決を誰にも付けていない（`rosterBehind`）。
       const w = rosterWindowOf(meta.rosterAsOf, rollCallsOnDisk);
+      const { last, daysAfter } = rosterWindowOf(meta.rosterAsOf, rollCallsOnDisk.filter((rc) => rc.votes.some((x) => x.memberId !== "")));
       const oldest = oldestRosterOn(meta.rosterAsOf, index);
       const { daysBefore } = rosterWindowOf(oldest, rollCallsOnDisk);
-      if (w.daysAfter > LOCAL_TERM_DAYS) v.push(`assemblies/${a.id}/meta.json: 最新の採決 ${String(w.last)} が rosterAsOf ${meta.rosterAsOf} の ${w.daysAfter} 日後で、1 任期（${LOCAL_TERM_DAYS} 日）を超えている（間に必ず選挙がある。#928）`);
+      if (daysAfter > LOCAL_TERM_DAYS) v.push(`assemblies/${a.id}/meta.json: 最新の採決 ${String(last)} が rosterAsOf ${meta.rosterAsOf} の ${daysAfter} 日後で、1 任期（${LOCAL_TERM_DAYS} 日）を超えている（間に必ず選挙がある。#928）`);
       if (daysBefore > LOCAL_TERM_DAYS) v.push(`assemblies/${a.id}/meta.json: 最古の採決 ${String(w.first)} が、手元のいちばん古い名簿 ${oldest} の ${daysBefore} 日前で、1 任期（${LOCAL_TERM_DAYS} 日）を超えている（間に必ず選挙がある。#928）`);
       // **会期ごとの名簿の写り方が、公表した票と食い違っていないこと**（#951。`countChecked` と同じ理由）。
       // **`rollcalls/` と `members/index.json` のほうを正とする**（どちらも一次資料に近い側）。

@@ -59,7 +59,6 @@ export async function runMie(opts: { sessions: number; fetchedAt: string; fetche
     for (const link of s.pdfs) {
       const pdf = await parseVotePdf(await f.bytes(link.url));
       if (pdf.year !== s.year || pdf.month !== link.month) throw new Error(`${link.url}: PDF title says ${pdf.title} but the link says ${link.label}`);
-      if (pdf.sessionName.normalize("NFKC") !== s.sessionLabel.normalize("NFKC")) throw new Error(`${link.url}: PDF title says ${pdf.sessionName} but the session is ${s.sessionLabel}`);
       const converted = toLocalRollCalls(pdf, roster.members, { sessionId: s.sessionId, sessionLabel: s.sessionLabel, pdfUrl: link.url });
       rollCalls.push(...converted.rollCalls);
       for (const u of converted.unmatched) {

@@ -33,7 +33,7 @@ test("matchName: 名簿の氏名が PDF の姓（＋名の 1 文字）で始ま�
   assert.deepEqual(matchName("入江議員", members), { memberId: "e", candidates: [{ id: "e", name: "入江 誠" }] });
   assert.deepEqual(matchName("浜田一議員", members), { memberId: "a", candidates: [{ id: "a", name: "浜田 一哉" }] });
   assert.deepEqual(matchName("浜田議員", members), { memberId: "", candidates: [{ id: "a", name: "浜田 一哉" }, { id: "b", name: "浜田 妙子" }] });
-  assert.deepEqual(matchName("森議員", members), { memberId: "", candidates: [{ id: "c", name: "森 由美子" }, { id: "d", name: "森山 太郎" }] });
+  assert.deepEqual(matchName("森議員", members), { memberId: "c", candidates: [{ id: "c", name: "森 由美子" }] }, "姓は途中で切って書かれないので、森山さんではない");
   assert.deepEqual(matchName("森山議員", members), { memberId: "d", candidates: [{ id: "d", name: "森山 太郎" }] });
   assert.deepEqual(matchName("高橋議員", members), { memberId: "", candidates: [] });
   // 「議員」が無い・空は名寄せしない

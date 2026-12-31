@@ -189,8 +189,11 @@ export const measuredMeta = (pref: LocalPref): LocalAssemblyMeta => {
   };
 };
 
-/** 名簿は選挙・辞職で正当に動く。1 割を超えて動いたら、名簿の読み落としか一般選挙なので見直す */
-export const rosterSizeIsPlausible = (now: number, measured: number): boolean => Math.abs(now - measured) <= measured * 0.1;
+/**
+ * 名簿は選挙・辞職で正当に動く。1 割を超えて減ったら、名簿の読み落としか一般選挙なので見直す。
+ * 増えるほうは 5 人まで通す。選挙で欠員が埋まる（群馬は定数 50 に、測ったとき 45 人）。
+ */
+export const rosterSizeIsPlausible = (now: number, measured: number): boolean => measured - now <= measured * 0.1 && now - measured <= Math.max(measured * 0.1, 5);
 
 /** 会派欄が崩れていないこと。会派の異動・改称は正当なので、測ったときの会派に属す人が過半いればよい */
 export const groupsArePlausible = (members: readonly { group: string }[], measured: readonly string[]): boolean =>

@@ -31,7 +31,7 @@ test("parseSessionIndex: 会期（h2）を新しい順に、会期ごとの月�
   const r5 = sessions.filter((s) => s.year === 2023);
   assert.deepEqual(r5.map((s) => [s.sessionId, s.sessionLabel]), [
     ["r05-2", "令和５年第２回定例会"],
-    ["r05-1", "令和５年第１回定例会"],
+    ["r05", "令和５年第１回定例会"],
   ]);
   // 平成31年と令和元年はどちらも 2019 年（改元）。和暦ベースの id で一意になる
   assert.ok(sessions.some((s) => s.sessionId === "r01" && s.sessionLabel === "令和元年定例会" && s.year === 2019));
