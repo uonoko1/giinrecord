@@ -43,6 +43,8 @@ if [ -n "$DATA_COMMIT_AT" ]; then CHECKS+=(deploy); fi
 if [ "${MONITOR_ETL_STREAK:-0}" = 1 ]; then CHECKS+=(etl); fi
 # #1457: merge の手前で詰まったデータ PR。production だけ
 if [ "${MONITOR_DATA_PRS:-0}" = 1 ]; then CHECKS+=(datapr); fi
+# VPS の中の監視の結果。production だけ
+if [ "${MONITOR_VPS_STATUS:-0}" = 1 ]; then CHECKS+=(vps); fi
 
 if [ "${MONITOR_REQUIRE_CF_ACCESS:-0}" = 1 ] && { [ -z "${CF_ACCESS_CLIENT_ID:-}" ] || [ -z "${CF_ACCESS_CLIENT_SECRET:-}" ]; }; then
   echo "::warning::$ENV_NAME is behind Cloudflare Access but CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET are not set; probe skipped (docs/ops/staging-access.md)"
@@ -77,6 +79,9 @@ one_round() {
   if [ "${MONITOR_DATA_PRS:-0}" = 1 ]; then
     bash "$HERE/stuck-data-pr.sh" >> "$out" || true
   fi
+  if [ "${MONITOR_VPS_STATUS:-0}" = 1 ]; then
+    bash "$HERE/vps-status.sh" "$ORIGIN" >> "$out" || true
+  fi
 }
 
 one_round "$TMP/r1"
@@ -97,6 +102,10 @@ fi
 EXIT=0
 for check in "${CHECKS[@]}"; do
   title="[monitor] $ENV_NAME: $check"
+  # vps を直すのは人が VPS で行う作業で、日単位で続く。毎回のコメントと、赤い run の通知メールを出さない
+  red=1; quiet=0
+  if [ "$check" = vps ]; then red=0; quiet=1; fi
+  export MONITOR_QUIET_REPEAT=$quiet
   r1=$(grep "^fail $check " "$TMP/r1" || true)
   r2=$(grep "^fail $check " "$TMP/r2" || true)
   # **どちらか一方のラウンドでも 1 行も出なかった check は「測れていない」。**
@@ -124,7 +133,7 @@ BODY
     continue
   fi
   if [ -n "$r1" ] && [ -n "$r2" ]; then
-    EXIT=1
+    [ "$red" = 0 ] || EXIT=1
     reason=${r2#fail "$check" }
     cat > "$TMP/body.$check" <<BODY
 External check **${check}** of **${ENV_NAME}** (${ORIGIN}) failed twice in a row, ${RETRY_SLEEP}s apart.

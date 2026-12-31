@@ -103,10 +103,37 @@ elapsed_hours() {
   echo $(( ($(date +%s) - ep) / 3600 ))
 }
 
+# 題に書いた経過の 2 倍になったか（理由は下の改題の所）。OLD_H に題の数字を残す
+elapsed_doubled() {
+  OLD_H=''
+  case "$TITLE_FULL" in
+    *"$SUFFIX_SEP"*) OLD_H=${TITLE_FULL##*"$SUFFIX_SEP"}; OLD_H=${OLD_H%%h 継続} ;;
+  esac
+  [ -n "$HOURS" ] && [[ "$OLD_H" =~ ^[0-9]+$ ]] && [ "$((OLD_H * 2))" -le "$HOURS" ]
+}
+
+# MONITOR_QUIET_REPEAT=1（人の作業を日単位で待つ check。run.sh が決める）では、次のどれかのときだけ書く:
+# 経過が節目に来た / 理由が前の報告から変わった / 前の報告を読めない
+worth_repeating() {
+  local last reason
+  case ",$LABELS," in
+    *",$ESC_LABEL,"*) elapsed_doubled && return 0 ;;
+    *) [ -n "$HOURS" ] && [ "$HOURS" -ge "$ESC_HOURS" ] && return 0 ;;
+  esac
+  last=$(gh issue view "$NUM" --json body,comments \
+    --jq '[.body, .comments[].body] | map(select(contains("- reason: "))) | last // ""') || return 0
+  reason=$(sed -n '/^- reason: /{p;q;}' "$BODY")
+  [[ "$last" != *"$reason"* ]]
+}
+
 case "$STATUS" in
   fail)
     if [ -n "$NUM" ]; then
       HOURS=$(elapsed_hours "$CREATED")
+      if [ "${MONITOR_QUIET_REPEAT:-0}" = 1 ] && ! worth_repeating; then
+        echo "report: #$NUM still failing for '$TITLE' (同じ理由。コメントしない)"
+        exit 0
+      fi
       # **+1**: このラウンドも報告なので、本文に出す回数は「これまでのコメント数 + 1」ではなく
       # 「round は少なくとも N 回目」と書く。**正確な連続回数は Issue 側に無い**ので、
       # **コメント数を下限として書き、下限であることを明示する**（#757: 数には母数が要る）。
@@ -160,12 +187,8 @@ case "$STATUS" in
           #   → 改題の回数は経過に対して **log2** で増える。6h から始めて 1 年続いても
           #     **6→12→24→48→96→192→384→768→1536h の 8 回**で、**10 分ごとなら 52,560 回**である。
           #   **「凍る」と「毎回鳴る」の間を、回数の上限が言える形で取る。**
-          OLD_H=''
-          case "$TITLE_FULL" in
-            *"$SUFFIX_SEP"*) OLD_H=${TITLE_FULL##*"$SUFFIX_SEP"}; OLD_H=${OLD_H%%h 継続} ;;
-          esac
           # **数字として読めなければ更新しない**（人が題を編集した形で暴れない）。
-          if [ -n "$HOURS" ] && [[ "$OLD_H" =~ ^[0-9]+$ ]] && [ "$((OLD_H * 2))" -le "$HOURS" ]; then
+          if elapsed_doubled; then
             gh issue edit "$NUM" --title "${TITLE}${SUFFIX_SEP}${HOURS}h 継続"
             echo "report: #$NUM title refreshed (${OLD_H}h → ${HOURS}h)"
           fi ;;

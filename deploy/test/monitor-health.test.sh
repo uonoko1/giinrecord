@@ -312,12 +312,60 @@ t_analytics_missing_tsv_is_a_failure() {
   assert_not_contains "$log" "0 page views" "TSV が無いのを「0 件」と言ってはいけない"
 }
 
-t_analytics_absent_dir_says_nothing() {
+# 「無い構成もある」と黙っていたので、設置が外れても緑だった。VPS は 1 台で、集計はそこに在るはずのもの
+t_analytics_not_installed_is_a_failure() {
   fresh anabsent
   rm -rf "$P/analytics"
-  # 集計を置いていない構成（staging など）では何も言わない。checkout-owner と同じ扱い。
+  run_health && fail "集計の置き場が無いのを成功として扱ってはいけない"
+  assert_contains "$(cat "$P/monitor.log")" "analytics: not installed" "置き場が無い"
+  fresh anempty
+  rm -f "$P/analytics"/*.tsv
+  run_health && fail "TSV が 1 度も作られていないのを成功として扱ってはいけない"
+  assert_contains "$(cat "$P/monitor.log")" "analytics: not installed" "TSV が 1 つも無い"
+}
+
+published() { jq -r "$1" "$P/site/.well-known/giinrecord-monitor.json"; }
+
+# 公開するのは check の名前と時刻だけ。2 回続くまで載せない（Issue と同じ基準）
+t_publishes_names_only_after_two_failures() {
+  fresh pub
+  H_WEB=unhealthy H_DISK=91 run_health || true
+  assert_eq "" "$(published '.failures|join(",")')" "1 回だけの失敗は載せない"
+  H_WEB=unhealthy H_DISK=91 run_health || true
+  assert_eq "container-web,disk" "$(published '.failures|join(",")')" "2 回目で載る"
+  assert_eq "analytics,checkedAt,failures" "$(published 'keys|join(",")')" "ほかの項目を足さない"
+  assert_not_contains "$(cat "$P/site/.well-known/giinrecord-monitor.json")" "91" "測った値を公開しない"
+  assert_eq "644" "$(stat -c %a "$P/site/.well-known/giinrecord-monitor.json")" "web のコンテナが読める"
   run_health || fail "exit $? $(cat "$P/out")"
-  assert_contains "$(cat "$P/monitor.log")" " OK" "集計ディレクトリが無い構成では黙る"
+  assert_eq "" "$(published '.failures|join(",")')" "直ったら消える"
+}
+
+t_publishes_which_kind_of_analytics_stop() {
+  fresh pubkind
+  run_health || fail "exit $? $(cat "$P/out")"
+  assert_eq ok "$(published .analytics)" "動いている"
+  analytics_days 0 0 0; run_health || true
+  assert_eq zero "$(published .analytics)" "動いたが 0 件"
+  analytics_days - - - - 5; run_health || true
+  assert_eq stale "$(published .analytics)" "昔の TSV だけ在る"
+  rm -f "$P/analytics"/*.tsv; run_health || true
+  assert_eq missing "$(published .analytics)" "1 つも無い"
+}
+
+# 改名前の daily.sh が書き続けている形（見出しの 1 行だけ。要約行が無い）
+t_analytics_header_only_tsv_is_zero() {
+  fresh anheader
+  local i
+  for i in 0 1 2; do printf 'date\tpage\treferrer\tpv\n' > "$P/analytics/$(date -u -d "$i days ago" +%F).tsv"; done
+  run_health && fail "見出しだけの TSV を成功として扱ってはいけない"
+  assert_eq zero "$(published .analytics)" "0 件として出る"
+}
+
+t_refuses_symlinked_well_known() {
+  fresh pubsymlink
+  mkdir -p "$P/elsewhere"; ln -s "$P/elsewhere" "$P/site/.well-known"
+  run_health && fail "expected non-zero"
+  assert_missing "$P/elsewhere/giinrecord-monitor.json" "リンクの先に書かない"
 }
 
 # **「開くはず」ではなく、実際に開いた証拠を出す。** 人工的に連続 0 行を作り、
@@ -380,7 +428,11 @@ test_case "analytics: 1 日だけの 0 は異常にしない（静かな日は�
 test_case "analytics: 窓を広げる変異（3 → 30）が黙る形を鳴らす（#1192。7 日連続 0 ＋ 8 日前だけ PV）" t_analytics_widening_the_window_hides_the_39_day_outage
 test_case "analytics: 既定の日数は health.sh が正で、docs 2 か所が同じ数を言う（#1192）" t_analytics_days_default_matches_the_docs
 test_case "analytics: TSV が 1 つも無い（cron が走っていない）も異常" t_analytics_missing_tsv_is_a_failure
-test_case "analytics: 集計を置かない構成では何も言わない" t_analytics_absent_dir_says_nothing
+test_case "analytics: 未設置（置き場が無い・TSV が 1 つも無い）は異常 (#1196)" t_analytics_not_installed_is_a_failure
+test_case "analytics: 見出しだけの TSV は 0 件として異常 (#1196)" t_analytics_header_only_tsv_is_zero
+test_case "公開: 2 回続いた check の名前だけを .well-known に出す (#1196)" t_publishes_names_only_after_two_failures
+test_case "公開: 集計の未設置・古い・0 件を区別して出す (#1196)" t_publishes_which_kind_of_analytics_stop
+test_case "公開: .well-known がシンボリックリンクなら書かない" t_refuses_symlinked_well_known
 test_case "analytics: 連続 0 行で Issue が実際に開く（開いた証拠）" t_analytics_zero_actually_opens_an_issue
 test_case "analytics: PV が戻れば Issue を close する" t_analytics_recovers_and_closes
 test_case "analytics: 判定は pv の値。行数（ヘッダ＋要約で常に 2 行）ではない" t_analytics_reads_pv_not_line_count

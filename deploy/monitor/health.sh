@@ -9,11 +9,13 @@
 #   disk                                    filesystem of the web root is used more than MONITOR_DISK_MAX % (85)
 #   site-production / site-staging          rsync target missing, or its data/meta.json older than MONITOR_STALE_HOURS (48)
 #   checkout-owner                          /opt/giinrecord に root 以外が所有するファイルがある（#333 の前提が崩れた）
-#   analytics                               直近 MONITOR_ANALYTICS_DAYS 日ぶんの PV 集計が、ぜんぶ 0 か、1 つも無い（#1184）
+#   analytics                               PV 集計が未設置 / 古い（直近 MONITOR_ANALYTICS_DAYS 日ぶんが無い）/ ぜんぶ 0（#1184）
 #
 # Outputs:
 #   $MONITOR_LOG (/var/log/giinrecord-monitor.log, root 600): one line per run, "<UTC time> OK" or "<UTC time> FAIL <check>: <why>; …"
 #   $MONITOR_LATEST_DIR/latest.json (~ubuntu/monitor/latest.json, owner ubuntu, 600): {"checkedAt","ok","failures"}
+#   $MONITOR_SITE_DIR/.well-known/giinrecord-monitor.json (public, 644): {"checkedAt","failures","analytics"} — check
+#     names only. monitor.yml reads it from outside (vps-status.sh) and opens the Issue, so no token is needed here.
 #   GitHub Issue "[monitor] vps: <check>" (label monitor) after 2 consecutive failing runs; closed again on recovery.
 #   Dedup: the issue number is kept in $MONITOR_STATE_DIR (root); if that is lost, open issues with the same title
 #   are adopted instead of duplicated.
@@ -90,12 +92,15 @@ check_checkout_owner() {
 # 騒がしい監視は読まれなくなる。逆に $ANALYTICS_DAYS 日ぜんぶ 0 なら、それは静かな日ではない。
 # （この check 自体も 2 回連続で初めて Issue になるので、実際には日数×2 回ぶんの余裕が在る。）
 #
-# TSV が 1 つも無いのも異常にする: cron が走っていない／daily.sh が exit 3 している状態で、
-# 「0 件」ではなく「測れていない」。**どちらも黙らせない**が、集計を置かない構成
-# （staging など）では何も言わない（checkout-owner と同じ扱い）。
+# 3 つを分ける: missing（置き場か TSV が 1 つも無い）/ stale（昔の TSV は在るが直近が無い）/ zero。
+# 本当に 0 の日と取り違えない根拠: 外からの監視（probe.sh）が毎日 / と /members/ を取りに来て、それも数えるので、
+# サイトが見えていれば 0 にならない。壊れていた 39 日を元のログから数え直しても、0 の日は無かった（#1178）。
+ANALYTICS_STATE=ok
 check_analytics() {
   local day tsv pv found=0 nonzero=0 i=0
-  [ -d "$ANALYTICS_DIR" ] || return 0   # 集計を置かない構成なら何も言わない
+  if ! compgen -G "$ANALYTICS_DIR/*.tsv" >/dev/null; then
+    ANALYTICS_STATE=missing; failure analytics "not installed (no TSV at all)"; return
+  fi
   while [ "$i" -lt "$ANALYTICS_DAYS" ]; do
     day=$(date -u -d "$i days ago" +%F); i=$((i + 1))
     tsv="$ANALYTICS_DIR/$day.tsv"
@@ -110,9 +115,9 @@ check_analytics() {
     [ "$pv" -gt 0 ] && nonzero=$((nonzero + 1))
   done
   if [ "$found" = 0 ]; then
-    failure analytics "no TSV in the last ${ANALYTICS_DAYS}d"
+    ANALYTICS_STATE=stale; failure analytics "no TSV in the last ${ANALYTICS_DAYS}d"
   elif [ "$nonzero" = 0 ]; then
-    failure analytics "0 page views in ${found}/${ANALYTICS_DAYS} measured days"
+    ANALYTICS_STATE=zero; failure analytics "0 page views in ${found}/${ANALYTICS_DAYS} measured days"
   fi
 }
 check_site() { # check_site <check> <dir>
@@ -211,15 +216,29 @@ close_issue() { # close_issue <check> <number>
   rm -f "$tmp"
 }
 
+REPORTED=""   # JSON strings: checks that failed often enough to report
 for check in "${ALL_CHECKS[@]}"; do
   fails_file="$STATE_DIR/fails.$check"; issue_file="$STATE_DIR/issue.$check"
   if [[ " ${FAILED[*]+"${FAILED[*]}"} " == *" $check "* ]]; then
     n=$(( $(cat "$fails_file" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$fails_file"
+    if [ "$n" -ge "$FAILS_BEFORE_REPORT" ]; then REPORTED+="${REPORTED:+, }\"$check\""; fi
     if [ "$n" -ge "$FAILS_BEFORE_REPORT" ] && [ ! -f "$issue_file" ] && [ -n "$TOKEN" ]; then open_issue "$check"; fi
   else
     rm -f "$fails_file"
     if [ -f "$issue_file" ] && [ -n "$TOKEN" ]; then close_issue "$check" "$(tr -d '[:space:]' < "$issue_file")"; fi
   fi
 done
+
+# deploy の rsync は .well-known を消さない（deploy-site.yml の --exclude）。
+publish_status() {
+  local dir="$SITE_DIR/.well-known" tmp
+  if [ -L "$dir" ]; then log "note: refusing symlinked $dir"; return 1; fi
+  [ -d "$dir" ] || install -d -m 755 "$dir" || return 1
+  tmp=$(mktemp)
+  printf '{"checkedAt": "%s", "failures": [%s], "analytics": "%s"}\n' "$NOW_ISO" "$REPORTED" "$ANALYTICS_STATE" > "$tmp"
+  install -m 644 "$tmp" "$dir/giinrecord-monitor.json" || { rm -f "$tmp"; return 1; }
+  rm -f "$tmp"
+}
+if [ -d "$SITE_DIR" ]; then publish_status || LATEST_OK=1; fi
 
 [ "$LATEST_OK" = 0 ] && [ ${#FAILED[@]} -eq 0 ]

@@ -94,6 +94,7 @@ case "$cmd" in
       # #1185: main's own data/meta.json, read over https from the repository host. It is a DIFFERENT origin from
       # the site, so it gets its own case — matched before the site's /data/meta.json below.
       *main-meta*)      printf '%s' "${H_MAIN_META-$(printf '{"fetchedAt": "%s"}' "$(date -u +%Y-%m-%dT%H:%M:%SZ)")}" > "$out"; printf '%s' "${H_MAIN_CODE:-200}" ;;
+      */.well-known/giinrecord-monitor.json) printf '%s\n%s' "${H_VPS:-}" "${H_VPS_CODE:-200}" ;;
       */data/meta.json) printf '{\n "fetchedAt": "%s",\n "sources": [{"fetchedAt": "2020-01-01T00:00:00Z"}]\n}\n' "${H_FETCHED_AT:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}" > "$out"; printf '%s' "${H_CODE_META:-200}" ;;
       */assemblies/)    assembly_list_html > "$out"; printf '%s' "${H_CODE_ASSEMBLIES:-200}" ;;
       */assemblies/*)   # a real assembly page names itself and carries the site name in its <title>
@@ -131,6 +132,10 @@ case "$cmd" in
             | jq -r "$jqexpr"
         fi ;;
       "issue edit")   ;;
+      "issue view")   # 本物の jq に report.sh の式を通す（issue list と同じ理由）
+        [ -n "${H_ISSUE_EXIT:-}" ] && exit "$H_ISSUE_EXIT"
+        for ((i=1;i<=$#;i++)); do [[ "${!i}" == "--jq" ]] && { j=$((i+1)); jqexpr=${!j}; }; done
+        printf '%s' "${H_ISSUE:-{\"body\":\"\",\"comments\":[]\}}" | jq -r "$jqexpr" ;;
       "run list")     # run history: deploy-data.yml (#1185) と etl.yml (#1286) で**別の fixture**
         # **`--workflow` を本物と同じようにサーバ側の絞り込みとして効かせる**（#1230 の `--head` と同じ理由）。
         # ここで workflow を見ずに 1 つの fixture を返すと、**`etl-streak.sh` が
@@ -219,6 +224,7 @@ fresh() {
   # #1286: etl.yml の run 一覧と step の fixture、および N のしきい値
   unset H_ETL_RUNS H_ETL_RUNS_EXIT H_STEPS H_RUN_VIEW_EXIT PROBE_ETL_FAIL_STREAK PROBE_ETL_RUN_LIMIT
   unset MONITOR_ETL_STREAK MONITOR_DATA_PRS PROBE_DATA_PR_MAX_HOURS
+  unset MONITOR_VPS_STATUS MONITOR_QUIET_REPEAT H_VPS H_VPS_CODE H_ISSUE H_ISSUE_EXIT PROBE_VPS_MAX_MINUTES
   # `H_STEPS_<run id>` は run ごとに置くので、名前で総なめして消す（残ると次のテストに漏れる）
   while IFS= read -r v; do unset "$v"; done < <(compgen -v | grep '^H_STEPS_' || true)
   unset CF_ACCESS_CLIENT_ID CF_ACCESS_CLIENT_SECRET MONITOR_REQUIRE_CF_ACCESS
@@ -229,6 +235,7 @@ run_run()    { PATH="$BIN:$PATH" bash "$MON/run.sh" "$@" > "$P/out" 2>&1; }
 run_deploy_started() { PATH="$BIN:$PATH" bash "$MON/deploy-started.sh" "$@" > "$P/out" 2>&1; }
 # `etl-streak.sh` は引数を取らない（env と gh だけで決まる）ので `"$@"` を渡さない。
 run_etl_streak() { PATH="$BIN:$PATH" bash "$MON/etl-streak.sh" > "$P/out" 2>&1; }
+run_vps() { PATH="$BIN:$PATH" bash "$MON/vps-status.sh" https://x.test > "$P/out" 2>&1; }
 run_datapr() { PATH="$BIN:$PATH" bash "$MON/stuck-data-pr.sh" > "$P/out" 2>&1; }
 
 test_case() {
@@ -237,7 +244,7 @@ test_case() {
   if [[ $CURRENT_FAILED == 0 ]]; then PASS=$((PASS+1)); echo "ok   $name"; else FAIL=$((FAIL+1)); echo "FAIL $name"; fi
 }
 
-t_syntax() { for s in probe report run deploy-started etl-streak stuck-data-pr; do bash -n "$MON/$s.sh" || fail "bash -n $s"; done; }
+t_syntax() { for s in probe report run deploy-started etl-streak stuck-data-pr vps-status; do bash -n "$MON/$s.sh" || fail "bash -n $s"; done; }
 
 # ---- probe.sh ----
 t_probe_ok() {
@@ -2051,6 +2058,100 @@ test_case "datapr: 2 系統とも、しきい値を超えたら番号と経過�
 test_case "datapr: 読めなければ『測れなかった』（ok にしない・#1056）" t_datapr_unreadable_is_unmeasured
 test_case "datapr: 見る枝が workflow の DATA_BRANCH と一致する (#1457)" t_datapr_branches_match_the_workflows
 test_case "datapr: monitor.yml → run.sh → Issue までつながっている (#1457)" t_datapr_is_wired
+
+# ---- vps-status.sh: VPS の中の監視の結果を外から読む (#1196) ----
+# vps_json <何分前> <failures の JSON> <analytics>
+vps_json() { jq -nc --argjson ago "$1" --argjson f "$2" --arg a "$3" '{checkedAt: (now - $ago * 60 | todate), failures: $f, analytics: $a}'; }
+t_vps_ok() {
+  fresh vps_ok
+  H_VPS=$(vps_json 6 '[]' ok) run_vps || fail "動いていれば鳴らない: $(cat "$P/out")"
+  assert_eq "ok vps" "$(cat "$P/out")" "1 行だけ"
+  # 初めての失敗（まだ 2 回続いていない）は failures に載らない
+  H_VPS=$(vps_json 59 '[]' zero) run_vps || fail "failures に無ければ鳴らない: $(cat "$P/out")"
+}
+t_vps_names_each_state() {
+  local state want
+  while IFS='|' read -r state want; do
+    fresh "vps_$state"
+    H_VPS=$(vps_json 1 '["disk","analytics"]' "$state") run_vps && fail "$state で鳴らない"
+    assert_eq "fail vps VPS の check が失敗: disk, analytics($want)" "$(cat "$P/out")" "$state"
+  done <<'STATES'
+missing|未設置
+stale|集計が古い
+zero|動いたが 0 件
+STATES
+}
+t_vps_absent_or_stopped() {
+  fresh vps_absent
+  H_VPS_CODE=404 run_vps && fail "ファイルが無ければ鳴る"
+  assert_contains "$(cat "$P/out")" "fail vps VPS の監視が未設置か古い" "404"
+  H_VPS=$(vps_json 61 '[]' ok) run_vps && fail "最後の結果が古ければ鳴る（cron が止まった形）"
+  assert_contains "$(cat "$P/out")" "fail vps VPS の監視が止まっている" "61 分前"
+}
+t_vps_unreadable_is_unmeasured() {
+  local body
+  fresh vps_unreadable
+  H_VPS_CODE=503 run_vps && fail "503 を ok にしない"
+  assert_contains "$(cat "$P/out")" "fail vps 測れなかった (HTTP 503)" "503"
+  H_CURL_EXIT=7 run_vps && fail "接続できないのを ok にしない"
+  assert_contains "$(cat "$P/out")" "fail vps 測れなかった (接続できない)" "curl が落ちた"
+  for body in '' '<html>' '{}' '[]' "$(vps_json 1 '[]' other)" "$(vps_json 1 '["a`b"]' ok)" "$(vps_json 1 null ok)"; do
+    H_VPS=$body run_vps && fail "[$body] を ok にしない"
+    assert_eq "fail vps 測れなかった (結果を解釈できない)" "$(cat "$P/out")" "[$body]"
+  done
+}
+vps_open() { jq -nc --argjson ago "$1" --arg t "[monitor] production: vps$2" --arg l "$3" \
+  '[{number: 7, title: $t, createdAt: (now - $ago * 3600 | todate), labels: (if $l == "" then [] else [{name: $l}] end), comments: []}]'; }
+vps_round() { H_VPS_CODE=404 MONITOR_VPS_STATUS=1 run_run production https://x.test; }
+# shellcheck disable=SC2016  # バッククォートは本文の Markdown
+VPS_404_REPORT='{"body":"- reason: `VPS の監視が未設置か古い (結果のファイルが無い)`","comments":[{"body":"人のコメント"}]}'
+t_vps_is_wired_and_does_not_turn_the_run_red() {
+  assert_eq 1 "$(grep -c 'MONITOR_VPS_STATUS: "1"' "$ROOT_WF/monitor.yml")" "monitor.yml の production だけが渡す"
+  fresh vps_wired
+  vps_round || fail "run を赤にしない（10 分ごとに失敗の通知が飛ぶ）: $(cat "$P/out")"
+  assert_contains "$(cat "$LOG")" "gh issue create --title [monitor] production: vps" "Issue は開く"
+  fresh vps_other_check_still_red
+  H_CODE_ROOT=500 vps_round && fail "ほかの check の失敗まで緑にしない"
+  assert_contains "$(cat "$LOG")" "gh issue create --title [monitor] production: http" "http も報告する"
+}
+t_vps_same_reason_is_not_repeated() {
+  fresh vps_quiet
+  H_OPEN=$(vps_open 3 "" "") H_ISSUE=$VPS_404_REPORT vps_round || fail "$(cat "$P/out")"
+  assert_not_contains "$(cat "$LOG")" "gh issue comment" "同じ理由なら書かない"
+  assert_not_contains "$(cat "$LOG")" "gh issue create" "2 つ目を作らない"
+  fresh vps_quiet_escalated
+  H_OPEN=$(vps_open 90 " — 48h 継続" escalated) H_ISSUE=$VPS_404_REPORT vps_round || fail "$(cat "$P/out")"
+  assert_not_contains "$(cat "$LOG")" "gh issue comment" "2 倍に届くまで書かない"
+}
+t_vps_speaks_on_change_or_milestone() {
+  fresh vps_changed
+  # shellcheck disable=SC2016  # 同上
+  H_OPEN=$(vps_open 3 "" "") H_ISSUE='{"body":"- reason: `VPS の check が失敗: disk`","comments":[]}' vps_round || true
+  assert_contains "$(cat "$LOG")" "gh issue comment 7" "理由が変わったら書く"
+  fresh vps_milestone
+  H_OPEN=$(vps_open 97 " — 48h 継続" escalated) H_ISSUE=$VPS_404_REPORT vps_round || true
+  assert_contains "$(cat "$LOG")" "gh issue comment 7" "2 倍になったら書く（忘れられない）"
+  fresh vps_first_escalation
+  H_OPEN=$(vps_open 6 "" "") H_ISSUE=$VPS_404_REPORT vps_round || true
+  assert_contains "$(cat "$LOG")" "--add-label escalated" "6 時間で扱いが変わる"
+  fresh vps_view_fails
+  H_OPEN=$(vps_open 3 "" "") H_ISSUE_EXIT=1 vps_round || true
+  assert_contains "$(cat "$LOG")" "gh issue comment 7" "前の報告を読めなければ黙らない"
+}
+t_vps_closes_on_recovery() {
+  fresh vps_recover
+  H_OPEN=$(vps_open 90 " — 48h 継続" escalated) H_VPS=$(vps_json 1 '[]' ok) MONITOR_VPS_STATUS=1 \
+    run_run production https://x.test || fail "$(cat "$P/out")"
+  assert_contains "$(cat "$LOG")" "gh issue close 7" "直ったら閉じる"
+}
+test_case "vps: 動いていれば鳴らない (#1196)" t_vps_ok
+test_case "vps: 未設置・古い・0 件を別の言葉で言う (#1196)" t_vps_names_each_state
+test_case "vps: 結果のファイルが無い・更新が止まったら鳴る (#1196)" t_vps_absent_or_stopped
+test_case "vps: 読めなければ『測れなかった』（ok にしない・#1056）" t_vps_unreadable_is_unmeasured
+test_case "vps: monitor.yml → run.sh → Issue まで届き、run は赤にしない (#1196)" t_vps_is_wired_and_does_not_turn_the_run_red
+test_case "vps: 同じ理由のあいだはコメントも Issue も増やさない (#1196)" t_vps_same_reason_is_not_repeated
+test_case "vps: 理由が変わったとき・経過が 2 倍になったときは書く (#1196)" t_vps_speaks_on_change_or_milestone
+test_case "vps: 直ったら閉じる (#1196)" t_vps_closes_on_recovery
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL == 0 ]]
