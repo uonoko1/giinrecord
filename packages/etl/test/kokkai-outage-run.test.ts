@@ -35,13 +35,15 @@ const vote = (n: number): ShugiinRollCall => ({
   },
   decision: "可決", subjects: [],
 });
+/** 会期に日付が無いので、載せずに `misfiled-rollcalls.json` に理由を残す採決。 */
+const misfiledVote: ShugiinRollCall = { ...vote(9), rollCall: { ...vote(9).rollCall, id: "221-0110-h001", date: "2026-01-10" } };
 const sangiinVote = (n: number): RollCall => ({
   id: `221-0313-v00${n}`, session: 221, date: DATE, title: `参院の採決${n}`, totals: { total: 1, yes: 1, no: 0 },
   groups: [{ group: "自由民主党・無所属の会", size: 1, yes: 1, no: 0 }],
   votes: [{ memberId: "", nameText: "一 郎", group: "自由民主党・無所属の会", value: "賛成" }], sourceUrl: `https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0313-v00${n}.htm`,
 });
 const before = {
-  shugiinVotes: [vote(1)],
+  shugiinVotes: [vote(1), misfiledVote],
   speeches: [speech(1, "sangiin", "一郎"), speech(2, "sangiin", "甲"), speech(3, "shugiin", "乙"), speech(4, "shugiin", "名簿に無い人")],
   attendance: [attended(1, "一郎"), attended(2, "名簿に無い人")],
   rosters: [sat(1, "sangiin", "委員長", "一郎"), sat(2, "shugiin", "理事", "甲"), sat(3, "shugiin", "委員", "名簿に無い人")],
@@ -66,6 +68,7 @@ async function published(runs: EtlRun[]) {
   const kokkai = {
     timeline: Object.values(members).map((m) => [m.name, m.speeches, m.timeline.filter((e) => e.sourceUrl.startsWith("https://kokkai.ndl.go.jp/"))]),
     rollCalls: await Promise.all(rollCalls.filter((r) => r.house === "shugiin").map(async (r) => [r, await json(`rollcalls/221/${r.id}.json`)])),
+    misfiled: await json("misfiled-rollcalls.json"),
     unmatched: [await json("unmatched.json"), await json("unmatched/221.json")],
   };
   const meta = (await json("meta.json")) as DatasetMeta;
@@ -76,6 +79,9 @@ async function published(runs: EtlRun[]) {
 for (const answered of [...Array(CALLS).keys()]) {
   test(`${answered} 回答えたあと止まった日: 会議録の記録は前の日と一致し、参院の採決は増え、取得日時を分けて書く`, async () => {
     const [old, now] = [await published([first]), await published([first, day({ ...next, kokkaiStopsAfter: answered })])];
+    // 比べる記録が空でないこと
+    for (const kind of ["speech", "vote", "attendance", "committeeRole"]) assert.ok(JSON.stringify(old.kokkai.timeline).includes(`"kind":"${kind}"`), kind);
+    assert.equal((old.kokkai.misfiled as unknown[]).length, 1);
     assert.deepEqual(now.kokkai, old.kokkai);
     assert.deepEqual(now.sangiin, ["221-0313-v001", "221-0313-v002"]);
     assert.notEqual(now.meta.fetchedAt, old.meta.fetchedAt);
