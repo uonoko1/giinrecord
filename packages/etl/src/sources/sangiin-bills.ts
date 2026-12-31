@@ -85,7 +85,7 @@ export function parseBillList(html: string, sourceUrl: string): BillListItem[] {
  * meisai/mNNN.htm は table[summary] ごとに th と td が並ぶ（2026-08-22 確認）。未議決の議決欄は &nbsp;。
  * 発議者欄は「筆頭者君 外N名」で、外N名の氏名はこのページにも提出法律案 PDF にも載らない。
  * 委員会発議の参法は発議者欄が無く、「提出者」欄に委員長名が載る（#64）。
- * plenary を参院の議決に限るのは、参院の採決に紐づけるため。
+ * plenary を参院の議決に限るのは、参院の採決に紐づけるため。人事案件は 1 つの議決を委員ごとに分けて採決することがあり、採決方法の行が並ぶ。
  */
 export function parseBill(html: string, sourceUrl: string): Bill {
   const root = parse(html);
@@ -107,9 +107,8 @@ export function parseBill(html: string, sourceUrl: string): Bill {
   for (const table of root.querySelectorAll('table[summary="参議院本会議経過情報"]')) {
     const decision = squash(cellAfter(table, "議決") ?? "");
     if (!decision) continue;
-    const href = rowOf(table, "採決方法")?.querySelector("a[href]")?.getAttribute("href") ?? "";
-    const m = href.match(/\/(\d+-\d{4}-v\d+)\.htm$/i);
-    plenary.push(m ? { decision, rollCallId: m[1] } : { decision });
+    const rollCallIds = rowsOf(table, "採決方法").flatMap((tr) => tr.querySelector("a[href]")?.getAttribute("href")?.match(/\/(\d+-\d{4}-v\d+)\.htm$/i)?.[1] ?? []);
+    plenary.push(...(rollCallIds.length > 0 ? rollCallIds.map((rollCallId) => ({ decision, rollCallId })) : [{ decision }]));
   }
   return {
     id: `${session}-${kind}-${number ?? numberText}`, session, kind, ...(number !== undefined ? { number } : {}),
@@ -166,11 +165,11 @@ function statusOf(root: HTMLElement): string | undefined {
 }
 
 /** 議案ページは審議が進むと書き換わる（未議決→可決）ので、投票結果ページと違ってディスクキャッシュを読まない。 */
-export async function fetchBills(session: number): Promise<Bill[]> {
+export async function fetchBills(session: number, pick: (items: BillListItem[]) => BillListItem[] = (items) => items): Promise<Bill[]> {
   const listUrl = billListUrl(session);
   const items = parseBillList(await fetchText(listUrl, "utf-8", { noCache: true, session }), listUrl);
   const out: Bill[] = [];
-  for (const item of items) out.push(parseBill(await fetchText(item.href, "utf-8", { noCache: true, session }), item.href));
+  for (const item of pick(items)) out.push(parseBill(await fetchText(item.href, "utf-8", { noCache: true, session }), item.href));
   return out;
 }
 
@@ -226,8 +225,8 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
   else map.set(key, [value]);
 }
 
-function rowOf(scope: HTMLElement, header: string): HTMLElement | undefined {
-  return scope.querySelectorAll("tr").find((tr) => squash(tr.querySelector("th")?.text ?? "") === header);
+function rowsOf(scope: HTMLElement, header: string): HTMLElement[] {
+  return scope.querySelectorAll("tr").filter((tr) => squash(tr.querySelector("th")?.text ?? "") === header);
 }
 
 /** 「提出回次 / 提出番号」のように 1 行に th と td が 2 組並ぶので、行ではなく th の後ろの td を読む。 */
