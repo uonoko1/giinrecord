@@ -2113,6 +2113,14 @@ t_vps_is_wired_and_does_not_turn_the_run_red() {
   fresh vps_other_check_still_red
   H_CODE_ROOT=500 vps_round && fail "ほかの check の失敗まで緑にしない"
   assert_contains "$(cat "$LOG")" "gh issue create --title [monitor] production: http" "http も報告する"
+  # 静かにするのは vps だけ。ほかの check は毎回経過を書く（#1185）
+  local same; same=$(sed -n '/^- reason: .*500/{p;q;}' "$LOG.body")
+  [ -n "$same" ] || fail "http の理由を読めない"
+  fresh vps_other_check_still_repeats
+  H_OPEN='[{"number": 8, "title": "[monitor] production: http", "labels": [], "comments": []}]' \
+    H_ISSUE=$(jq -nc --arg b "$same" '{body: $b, comments: []}') H_CODE_ROOT=500 vps_round && fail "http の失敗で赤にならない"
+  assert_contains "$(cat "$P/out")" "report: #8 still failing" "8 番に報告する"
+  assert_contains "$(cat "$LOG")" "gh issue comment 8" "http は同じ理由でも書く"
 }
 t_vps_same_reason_is_not_repeated() {
   fresh vps_quiet

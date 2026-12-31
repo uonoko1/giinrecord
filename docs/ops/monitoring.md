@@ -10,7 +10,8 @@ GitHub Actions  monitor.yml ──10分おき(名目。実測は約1/15)──�
 VPS  root cron 5分  /usr/local/lib/giinrecord-monitor/health.sh                 │ 復旧 → 自動 close
        コンテナ healthy・ディスク・nginx・rsync 先の鮮度                        │
        → /var/log/giinrecord-monitor.log, ~ubuntu/monitor/latest.json           │
-       → curl で Issues API（/etc/giinrecord/monitor.token、無ければ通知なし） ──┘ Issue "[monitor] vps: <check>"
+       → site/.well-known/giinrecord-monitor.json（check の名前だけ） ◀── monitor.yml が外から読む → Issue "[monitor] production: vps"
+       → curl で Issues API（/etc/giinrecord/monitor.token が在るときだけ） ──────┘ Issue "[monitor] vps: <check>"
 
 GitHub Actions  security-alerts.yml ──毎日 06:53 JST──▶ GitHub 自身の security アラート（#786）
        secret scanning / Dependabot の open アラートを読む                       ┐ deploy/monitor/security-alerts.sh
@@ -33,6 +34,7 @@ GitHub Actions  security-alerts.yml ──毎日 06:53 JST──▶ GitHub 自�
 | `tls` | 証明書の残り 14 日以上 | certbot の自動更新が止まっている（`sudo certbot renew --dry-run`） |
 | `deploy` | **production のみ。** main に `data/` が入ってから **30 分**以内に `deploy-data.yml` の run が始まったか（#1185） | ETL が落ちて dispatch が起きず、`on: push` も GITHUB_TOKEN のマージでは発火しない窓 |
 | `etl` | **production のみ。** `etl.yml` の**毎晩の run（`event = schedule`）が N 晩連続で失敗**していないか（#1286、下記）。**`fetchedAt` の古さとは独立**——こちらは**症状ではなく機構**を見る | 理由に出る**失敗した step 名**で分かれる。`Run ETL` → **本物の取得失敗**（取得元・ネットワーク） / `Wait for data PR merge, then deploy` → **待ち合わせの時間切れ**（データ PR が緑にならない。**ETL 自体は成功している**） / `測れなかった` → **まだ分かっていない** |
+| `vps` | **production のみ。** VPS の中の監視（下の表）が動いていて、失敗した check が無い。`/.well-known/giinrecord-monitor.json` を読む（#1196、下記） | 理由に check の名前が出る。`未設置か古い` / `止まっている` → 下の「初回セットアップ」の 1〜2 を流し直す |
 
 - production は**すべての firing で**、staging は毎時 7 分と手動のときだけ（#1286。下の「鳴り止んでも閉じなかった」）。
 - staging は Cloudflare Access の裏（#163）：repo secrets `CF_ACCESS_CLIENT_ID` / `CF_ACCESS_CLIENT_SECRET`（Service Token）でヘッダを付けて
@@ -220,7 +222,17 @@ VPS の cron は自前のマシンなので間引かれない。実測（`/var/l
 
 - 判定は TSV の **`pv` の値**で、行数ではない。`pv=0` の日の TSV もヘッダ＋要約行で**必ず 2 行**在るので、行数で見ると永遠に 0 にならない（それが 39 日の片方の原因そのもの）。
 - **連続**で見るのは、小さなサイトの静かな 1 日に `pv=0` が在りうるから。1 日で Issue を開けば騒がしくなり、騒がしい監視は読まれなくなる。3 日ぜんぶ 0 なら静かな日ではない（この check 自体も 2 回連続で初めて Issue になる）。
-- `~ubuntu/analytics/` が無いホスト（集計を置かない構成）では**何も言わない**。
+- 止まり方を 3 つに分ける: **未設置**（TSV が 1 つも無い）/ **集計が古い**（直近 3 日ぶんが無い）/ **動いたが 0 件**。
+- **本当に閲覧が 0 の日とは取り違えない。** 外からの監視（`probe.sh`）が毎日 `/` と `/members/` を取りに来て、それも閲覧として数えられるので、
+  サイトが見えていて集計が動いていれば 0 にはならない。壊れていた 39 日を元のログから数え直しても、0 の日は 1 日も無かった（#1178）。
+
+**トークン無しで知らせる経路（#1196）**: `health.sh` が Issue を開くにはトークン（下の手順 3）が要るが、置いた記録が無く（#155）、`[monitor] vps:` の Issue は 1 度も開いていない。
+トークンが無ければ、集計が止まっても、ほかの 7 つの check が失敗しても、root のログに 1 行増えるだけになる。だから結果を公開 URL に置き、`monitor.yml` が読む。
+
+- 公開するのは `{"checkedAt","failures":[check の名前],"analytics":"ok|zero|stale|missing"}` だけ。測った値・閲覧数・パスは出さない。
+- ファイルが無い、60 分より古い、読めない、も失敗にする。**監視そのものが止まったことも、ここで分かる。**
+- 直すのは VPS での人の作業なので、**同じ理由のあいだは Issue にコメントを足さず、run も赤くしない**（赤いと 10 分ごとに失敗の通知が飛ぶ）。
+  書くのは、最初の 1 回、理由が変わったとき、経過が 6 時間・以後 2 倍になったとき（`report.sh` の `MONITOR_QUIET_REPEAT`）。
 
 - 結果は毎回 `/var/log/giinrecord-monitor.log`（root 600）に 1 行（`<UTC> OK` / `<UTC> FAIL <check>: <理由>; …`）。このログは `/etc/logrotate.d/giinrecord-monitor`（monthly・12 世代・`maxsize 32M`、#288）で回る。肥大の確認手順は `docs/ops/log-rotation.md`。最新の結果は `~ubuntu/monitor/latest.json`（owner ubuntu、600）にも置く（`{"checkedAt","ok","failures":[…]}`）。
 - 2 回連続（10 分）で失敗した check は Issue `[monitor] vps: <check>`。Issue 番号は `/var/lib/giinrecord-monitor/issue.<check>`（root）に覚え、消えていても同名の open Issue を採用して重複させない。復旧でコメント＋close。
@@ -330,7 +342,7 @@ VPS_SSH_HOST="${VPS_SSH_HOST:-sakura-vps}"
 ssh "$VPS_SSH_HOST" 'cd /opt/giinrecord && sudo git pull --ff-only'
 # 2. 冪等セットアップ（root 所有の health.sh、/etc/giinrecord（700）、log、state、~ubuntu/monitor、cron.d）
 ssh "$VPS_SSH_HOST" 'sudo bash /opt/giinrecord/deploy/monitor/setup.sh'
-# 3. fine-grained PAT を置く（root 600）。GitHub → Settings → Developer settings → Fine-grained tokens:
+# 3. （任意。置かなくても `[monitor] production: vps` で届く）fine-grained PAT を置く（root 600）。GitHub → Settings → Developer settings → Fine-grained tokens:
 #    Repository access = このリポジトリのみ、Permissions = Issues: Read and write のみ、期限は 1 年以内
 ssh -t "$VPS_SSH_HOST"                    # VPS のシェルで（トークンをコマンド行・履歴に残さない）:
 #   sudo sh -c 'umask 077; read -r t; printf "%s\n" "$t" > /etc/giinrecord/monitor.token'   ← 空行のプロンプトに貼り付けて Enter
@@ -339,7 +351,7 @@ ssh "$VPS_SSH_HOST" 'sudo /usr/local/lib/giinrecord-monitor/health.sh; sudo tail
 ssh "$VPS_SSH_HOST" 'cat ~/monitor/latest.json'   # ubuntu として読める
 ```
 
-`setup.sh` はパッケージを入れず、nginx・docker・sudoers に触れない。`health.sh` は `/opt/giinrecord` の checkout から root 所有の `/usr/local/lib/giinrecord-monitor/` に**コピー**される（root の cron が他ユーザーの書ける場所を実行しないため。analytics と同じ設計）。`health.sh` を変えたら `setup.sh` をもう一度走らせる。
+`setup.sh` はパッケージを入れず、nginx・docker・sudoers に触れない。`health.sh` は `/opt/giinrecord` の checkout から root 所有の `/usr/local/lib/giinrecord-monitor/` に**コピー**される（root の cron が他ユーザーの書ける場所を実行しないため。analytics と同じ設計）。`health.sh` を変えたら `setup.sh` をもう一度走らせる（`deploy/analytics/vps-analytics-setup.sh` も最後にこれを呼ぶ）。
 
 トークンのローテーション：新しい PAT を同じ手順 3 で上書きするだけ。古い PAT は GitHub 側で revoke。
 
@@ -379,7 +391,8 @@ ssh "$VPS_SSH_HOST" 'sudo mv /etc/cron.d/giinrecord-monitor /root/giinrecord-mon
 | `health.sh: refusing symlinked …` | `~ubuntu/monitor` がシンボリックリンク | 消して `setup.sh` を再実行 |
 | 同じ check で Issue が 2 つ | 人が title を編集した／label を外した | 片方を close。title は触らない |
 | `[monitor] vps: disk` | 共用 VPS の他サイト・docker ログ・journal | `df -h`、`docker system df`、`journalctl --disk-usage`。他サイトの資産は触らない |
-| `[monitor] vps: analytics` | 直近 3 日の PV 集計がぜんぶ 0、または TSV が無い | **設置済みの `daily.sh` が古くないか**を最初に見る（#1184 の実例）。`docs/ops/analytics.md` の「セットアップ／設置し直し」と失敗モード |
+| `[monitor] production: vps` | VPS の中の check が失敗したか、監視そのものが未設置・停止 | 理由の check 名を上の表で引く。直れば次の run で閉じる |
+| `[monitor] vps: analytics` / `production: vps` の理由に `analytics(…)` | 直近 3 日の PV 集計がぜんぶ 0、または TSV が無い | **設置済みの `daily.sh` が古くないか**を最初に見る（#1184 の実例）。`docs/ops/analytics.md` の「セットアップ／設置し直し」と失敗モード |
 
 ## やらないこと
 
@@ -400,6 +413,7 @@ ssh "$VPS_SSH_HOST" 'sudo mv /etc/cron.d/giinrecord-monitor /root/giinrecord-mon
 - セットアップは `deploy/monitor/setup.sh` と `deploy/test/monitor-setup.test.sh`（`MONITOR_SETUP_PREFIX`）。
 - `deploy` check は `deploy/monitor/deploy-started.sh`（同じ `monitor-probe.test.sh` が守る）。**N = 30 分の根拠は
   そのファイルの冒頭に実測（母数つき）で在る。** 変えるなら測り直してそこを書き換える。
+- `vps` check は `deploy/monitor/vps-status.sh`（同じ `monitor-probe.test.sh` が守る）。
 - `datapr` check は `deploy/monitor/stuck-data-pr.sh`（同じ `monitor-probe.test.sh` が守る）。選挙区・地方議会のデータ PR が
   merge されないまま残ると鳴る。**PR の `check` が赤なら、データの欠落かテストの期待値の古さかを先に見分ける。** 緑なのに
   残っているなら base の遅れなので `gh pr update-branch` する。しきい値と根拠はファイルの冒頭に在る（#1457）。

@@ -2,8 +2,8 @@
 # VPS の中の監視（health.sh）の結果を、公開 URL から読む。
 #   vps-status.sh <origin>   → `ok vps …` / `fail vps <理由>` を 1 行。fail なら exit 1（stuck-data-pr.sh と同じ形式）
 #
-# health.sh が自分で Issue を開くには VPS にトークンが要り、それは置かれていない（#155）。
-# 置かれるまで health.sh の 8 つの check は root のログに書くだけで、誰にも届かなかった。
+# health.sh が自分で Issue を開くには VPS にトークンが要るが、置いた記録が無く（#155）、`[monitor] vps:` の Issue は
+# 1 度も開いていない。トークンが無ければ 8 つの check は root のログに書くだけで、誰にも届かない。
 # 理由に数や時刻を入れない: report.sh が「理由が変わったか」を文字列で見る。
 #   Tests: deploy/test/monitor-probe.test.sh
 set -euo pipefail
