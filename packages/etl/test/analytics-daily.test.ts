@@ -215,7 +215,7 @@ test("#1184: setup が install するのは自分の隣のスクリプト（chec
 });
 
 test("#1196: 集計の設置は、それを見張る health.sh も同じ checkout から入れ直す", () => {
-  // 集計だけを入れ直す手順だったので、見張る側に足した検査が VPS に届く経路が無かった
+  // 運営者への依頼（#1196 と human-tasks.sh）は集計だけを入れ直すもので、見張る側に足した検査の設置が抜けていた
   assert.match(setup, /^bash "\$HERE\/\.\.\/monitor\/setup\.sh"$/m);
 });
 
