@@ -484,7 +484,7 @@ const dataset = {
     sources: [
       ...rosters.map(({ session: s }) => ({ name: `参議院 議員一覧（第${s}回）`, url: memberListUrl(s), fetchedAt, house: "sangiin" as const, kind: "roster" as const })),
       { name: `衆議院 議員一覧（${shugiin.asOf ?? "取得日"}現在）`, url: shugiinMemberListUrl(1), fetchedAt, house: "shugiin" as const, kind: "roster" as const },
-      { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/japanese/touhyoulist/", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
+      { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
       { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
       { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(Math.min(...shugiinTargets), 1, "shugiin", SPEECH_SCOPE, memberSession), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
       { name: "国会会議録検索システム 検索用API（参議院 委員会の出席者欄）", url: attendancePageUrl(memberSession), fetchedAt, house: "sangiin" as const, kind: "committee" as const },

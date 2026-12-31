@@ -16,6 +16,7 @@ export async function listRollCalls(session: number): Promise<RollCallListItem[]
  * 旧レイアウト（第200〜216回、#103）は日付が `th.touhyo_date` ではなく `td[scope=row]`（rowspan で後続行に日付セルが無い）。
  * コメントアウトされたリンク（第205回に他回次のものが残っている）は node-html-parser が既定で落とすので拾わない。
  * 起立採決のページ（個人票が無い）も一覧には載る。呼び出し側が standingVoteNote で見分ける。
+ * 内閣総理大臣の指名は、賛否ではなく指名した人の氏名が PDF に載るので読まない。ほかの行は形を問わず返す。読めなければ unreadRollCalls が知らせる。
  */
 export function parseRollCallList(html: string, session: number): RollCallListItem[] {
   const out: RollCallListItem[] = [];
@@ -24,9 +25,9 @@ export function parseRollCallList(html: string, session: number): RollCallListIt
     const th = tr.querySelector("th.touhyo_date") ?? tr.querySelector("td[scope=row]");
     if (th) dateJa = squash(th.text);
     const a = tr.querySelector("a[href]");
-    if (a && /-v\d+\.htm$/i.test(a.getAttribute("href") ?? "")) {
-      out.push({ href: `${BASE}/${session}/${a.getAttribute("href")}`, title: a.text.trim(), dateJa });
-    }
+    const title = a?.text.trim() ?? "";
+    if (!a || !dateJa || title.startsWith("内閣総理大臣の指名")) continue;
+    out.push({ href: `${BASE}/${session}/${a.getAttribute("href")}`, title, dateJa });
   }
   return out;
 }

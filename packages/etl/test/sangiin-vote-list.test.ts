@@ -54,3 +54,11 @@ describe("parseRollCallList: 旧レイアウト（第200〜216回。日付が th
     assert.equal(list[0].dateJa, "令和06年12月24日");
   });
 });
+
+test("内閣総理大臣の指名（PDF）は返さず、ほかの PDF の行は返す（読めなかったと分かるように）", () => {
+  const html = fixture("vote_ind-221");
+  assert.equal(html.match(/\.pdf">内閣総理大臣の指名/g)?.length, 2);
+  const list = parseRollCallList(html.replace(">内閣総理大臣の指名　決選投票", ">決議案"), 221);
+  assert.equal(list.length, 121);
+  assert.deepEqual(list.at(-1), { href: `${BASE}/221/221-0218-v002.pdf`, title: "決議案（PDF）", dateJa: "令和08年2月18日" });
+});

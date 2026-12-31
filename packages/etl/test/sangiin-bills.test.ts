@@ -114,6 +114,20 @@ describe("実HTML: 参法の議案詳細ページ（発議者）", () => {
     assert.equal(bill.status, "参議院 沖縄・北方問題及び地方に関する特別委員会 未了");
   });
 
+  test("委員会の結果の欄が「議決」に変わったあとのページ（2026-12-31 取得）でも、同じ審議状況が取れる", () => {
+    const bill = parseBill(fixture("meisai-m221100221020-20261231"), `${GIAN}/meisai/m221100221020.htm`);
+    assert.equal(bill.status, "参議院 沖縄・北方問題及び地方に関する特別委員会 未了");
+  });
+
+  test("議決の欄の名前がまた変わったら、「審議状況なし」にせず、どのページの何が無いかを言って止まる", () => {
+    const html = fixture("meisai-m221100221020-20261231");
+    for (const [summary, message] of [["参議院委員会等経過情報", "「議決・継続結果」「議決」"], ["参議院本会議経過情報", "「議決」"]]) {
+      const [before, after] = html.split(`summary="${summary}"`);
+      const renamed = `${before}summary="${summary}"${after.replace(/>議決<\/th>/, ">議決等</th>")}`;
+      assert.throws(() => parseBill(renamed, `${GIAN}/meisai/m221100221020.htm`), (e: Error) => e.message.includes(`${summary}に${message}の欄がありません`) && e.message.includes("m221100221020.htm"));
+    }
+  });
+
   test("衆法の発議者（衆議院議員）も原文のまま取れる（名寄せ側で参法だけを使う）", () => {
     const bill = parseBill(fixture("meisai-m221090221025"), `${GIAN}/meisai/m221090221025.htm`);
     assert.equal(bill.id, "221-衆法-25");
