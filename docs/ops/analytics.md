@@ -67,7 +67,7 @@ PV として数える行：`GET` かつ `200`/`304` かつ HTML ページ（`/as
 
 ## セットアップ／設置し直し
 
-**スクリプトの設置は setup がやる**（#1184 以降）。`vps-analytics-setup.sh` は**自分の隣の `aggregate.sh` / `daily.sh` を `/usr/local/lib/giinrecord-analytics/` に install する**ので、**checkout から実行すること**。手で `scp` する手順は無くなった。
+**スクリプトの設置は setup がやる**（#1184 以降）。`vps-analytics-setup.sh` は**自分の隣の `aggregate.sh` / `daily.sh` を `/usr/local/lib/giinrecord-analytics/` に install する**ので、**checkout から実行すること**。手で `scp` する手順は無くなった。集計を見張る `health.sh` も同時に入れ直す（#1196）。
 
 ```sh
 VPS_SSH_HOST="${VPS_SSH_HOST:-sakura-vps}"   # ssh alias of the VPS (your ~/.ssh/config; the IP is not in the repo, #133)
@@ -118,7 +118,7 @@ ssh "$VPS_SSH_HOST" 'cat ~/analytics/2026-09-*.tsv | awk -F"\t" "!/^#/ && \$1!=\
 | `test -x …/daily.sh` で何も起きない | スクリプトが `/usr/local/lib/giinrecord-analytics/` に無い（`~/giinrecord-analytics` に置いた） | 手順 2 の `sudo install` をやり直す |
 | TSV が要約行まで（`pv=0`）だけ | その日のアクセスが無い／`access_log … noip` が効いていない | `nginx -T \| grep giinrecord.access.log`。`sites-available` を書き直した場合（vps-setup.sh 再実行）は setup も再実行 |
 | `daily.sh: no such log to read` で exit 3 | 読む先のログが無い。**設置済みのスクリプトが古く、改名前のログ名を読んでいる**のが #1184 の実例 | 上の「セットアップ／設置し直し」を checkout から実行して設置し直す。`md5sum` で checkout と `/usr/local/lib/giinrecord-analytics/daily.sh` を突き合わせる |
-| `[monitor] vps: analytics` の Issue が開いた | 直近 3 日の TSV がぜんぶ `pv=0`、または 1 つも無い | `docs/ops/monitoring.md` の `analytics`。まず設置済みスクリプトの新しさを疑う（#1184） |
+| `[monitor] production: vps` の理由に `analytics(…)` が出た（トークンを置いてあれば `[monitor] vps: analytics` も開く） | 直近 3 日の TSV がぜんぶ `pv=0`、または 1 つも無い | `docs/ops/monitoring.md` の `analytics`。まず設置済みスクリプトの新しさを疑う（#1184） |
 | 行頭に IP が出ている | `log_format noip` が読み込まれていない（`conf.d` が include されていない） | `nginx -T \| grep noip`。無ければ `nginx.conf` の `include /etc/nginx/conf.d/*.conf;` を確認 |
 | `gawk: not found` | mawk しか無い | `sudo apt-get install gawk`（setup に含まれる） |
 

@@ -214,6 +214,11 @@ test("#1184: setup が install するのは自分の隣のスクリプト（chec
     assert.match(l, /\$HERE/, `checkout の現物を指していない: ${l}`);
 });
 
+test("#1196: 集計の設置は、それを見張る health.sh も同じ checkout から入れ直す", () => {
+  // 運営者への依頼（#1196 と human-tasks.sh）は集計だけを入れ直すもので、見張る側に足した検査の設置が抜けていた
+  assert.match(setup, /^bash "\$HERE\/\.\.\/monitor\/setup\.sh"$/m);
+});
+
 test("#1184: go-live.sh が mv する root 所有コピーは、どれかの setup が設置し直す（母数 3）", () => {
   const goLive = readFileSync(resolve(root, "deploy/go-live.sh"), "utf8");
   // go-live.sh が /usr/local/lib 配下を mv している対象を**実装から拾う**（手で数えない）
