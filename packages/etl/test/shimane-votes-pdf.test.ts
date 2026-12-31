@@ -530,6 +530,13 @@ test("#866 splitTitleCells: 高いセルは行を跨いでも 1 つの議案に�
   assert.equal(splitTitleCells(lines, []), undefined, "議案が 0");
 });
 
+test("splitTitleCells: 中心のずれた長い件名が、離れて書かれた次の件名の 1 行目を取り込まない（第501回 請願第32号・第33号の実測の y）", () => {
+  const ys = [465.2, 454.2, 443.2, 432.1, 421.1, 410.0, 399.0, 388.0, 376.9, 365.9, 354.8, 343.8, 332.8, 321.7, 310.7, 299.6, 288.6, 277.6, 266.5, 255.5, 223.1, 212.0];
+  const lines = ys.map((y, i): Item[] => [{ str: `${i}`, x: 104.2, y, w: 165, h: 11, cx: 186.7, cy: y }]);
+  const out = splitTitleCells(lines, [349.9, 217.1])!;
+  assert.deepEqual([out.get(349.9)!.length, out.get(217.1)!.map((i) => i.str)], [20, ["20", "21"]]);
+});
+
 /**
  * ## **`MAX_TITLE_OFFSET` の見張りが、実際に落ちることを見る**（Issue #866）
  *

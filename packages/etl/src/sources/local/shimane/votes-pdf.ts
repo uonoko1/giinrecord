@@ -273,9 +273,15 @@ export function nearestAnchor(anchors: readonly number[], y: number): number | u
 /**
  * 上から並んだ行（lines）を anchors の数の連続した塊に切り、各塊の中心と行の中心のずれの和を最小にする。
  * 件名・付託委員会は行の高さを越えて書かれるので、1 行ずつ近い行へ入れると隣の行に漏れる（#866 / #896）。
- * 切れなければ undefined（呼ぶ側が 1 行ずつの置き方に戻る）。
+ * 行間の 2 倍を超える空きは塊の境目とみなす。中心のずれだけで比べると、長い件名が中心から 10pt ずれた行で、次の件名の 1 行目を取り込む（第501回 請願第32号）。
+ * その空きで切れなければ中心のずれだけで切り、それでも切れなければ undefined（呼ぶ側が 1 行ずつの置き方に戻る）。
  */
 export function splitTitleCells(lines: Item[][], anchors: number[]): Map<number, Item[]> | undefined {
+  const gaps = lines.slice(1).map((line, i) => lines[i][0].y - line[0].y);
+  return nearestCells(lines, anchors, 2 * Math.min(...gaps)) ?? nearestCells(lines, anchors, Number.POSITIVE_INFINITY);
+}
+
+function nearestCells(lines: Item[][], anchors: number[], maxGap: number): Map<number, Item[]> | undefined {
   const n = lines.length;
   const m = anchors.length;
   if (m === 0 || n < m) return undefined;
@@ -285,10 +291,11 @@ export function splitTitleCells(lines: Item[][], anchors: number[]): Map<number,
   dp[0][0] = 0;
   for (let j = 1; j <= m; j++) {
     for (let i = j; i <= n; i++) {
-      for (let k = j - 1; k < i; k++) {
+      for (let k = i - 1; k >= j - 1; k--) {
+        if (k < i - 1 && lines[k][0].y - lines[k + 1][0].y > maxGap) break;
         if (dp[j - 1][k] === INF) continue;
         const cost = dp[j - 1][k] + Math.abs((lines[k][0].y + lines[i - 1][0].y) / 2 - anchors[j - 1]);
-        if (cost < dp[j][i]) { dp[j][i] = cost; back[j][i] = k; }
+        if (cost <= dp[j][i]) { dp[j][i] = cost; back[j][i] = k; }
       }
     }
   }
