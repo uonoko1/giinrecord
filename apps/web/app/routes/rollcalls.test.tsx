@@ -133,6 +133,21 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
     expect(within(await section()).getAllByRole("listitem")).toHaveLength(12);
   });
 
+  it("採決が 0 件でも票の無い議案に在れば、見つからないとは言わず、下に在る件数を書く", async () => {
+    renderPage();
+    await type("民法");
+    await section();
+    expect(screen.getByRole("status")).toHaveTextContent("一致するものはありません。議員ごとの票が無い議案には 1 件あり、下に出しています。");
+    expect(screen.getByRole("status")).not.toHaveTextContent("ニュースの呼び名では");
+  });
+
+  it("どこにも無ければ、さがし方を書く", async () => {
+    renderPage();
+    await type("存在しない件名");
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+    expect(screen.getByRole("status")).toHaveTextContent("一致するものはありません。正式な件名で載せているので");
+  });
+
   it("打つまで一覧を取りに行かず、打ち続けても 1 回だけ取る", async () => {
     renderPage();
     expect(fetch).not.toHaveBeenCalled();
