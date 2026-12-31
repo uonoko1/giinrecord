@@ -11,6 +11,7 @@ import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCal
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
 import { memberAssemblyId, membersQueryString } from "../lib/member-search";
+import { voteSourceName } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "../components/stamp.css";
 import "./member.css";
@@ -58,7 +59,7 @@ async function fetchSpeeches(id: string): Promise<SpeechEntry[]> {
 
 /**
  * 「{氏名}（{院}・{選挙区}）の投票記録」: 検索語（氏名・院・選挙区）を含め、評価語は入れない。
- * 衆院は本人の投票をまだ載せていないので「投票記録」と言わず「記録」。
+ * 衆院は本人の投票が残る採決が少ないので「投票記録」と言わず「記録」。
  */
 export function pageTitle(detail: MemberDetail, assembly: Assembly | null = null): string {
   const term = currentTerm(detail);
@@ -76,7 +77,7 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
     description: isLocalMember(detail)
       ? `${detail.name}（${affiliation(detail, assembly)}）の本会議の議案ごとの賛否（表決）を、議会の公表（凡例付きの原文）から出典付きで並べます。`
       : detail.house === "shugiin"
-        ? `${detail.name}（${affiliation(detail)}）の提出法案・賛同法案・質問主意書・本会議と委員会の発言と、所属会派の態度（推定）を公式記録から出典付きで並べます。`
+        ? `${detail.name}（${affiliation(detail)}）の${detail.timeline.some((e) => e.kind === "vote") ? "本会議の記名投票の賛否・" : ""}提出法案・賛同法案・質問主意書・本会議と委員会の発言と、所属会派の態度（推定）を公式記録から出典付きで並べます。`
         : `${detail.name}（${affiliation(detail)}）の本会議の採決ごとの賛否・提出法案・質問主意書・本会議と委員会の発言を公式記録から出典付きで並べます。`,
     pathname: location.pathname,
     type: "article",
@@ -119,7 +120,7 @@ export interface TabDef {
   kind: TimelineEntry["kind"] | null;
 }
 
-/** 参院: 個人の記名採決がある。衆院: 記名投票をまだ載せていないので採決タブの代わりに「会派の態度」（推定）。 */
+/** 衆院で本人の賛否が残るのは記名投票だけなので、ほかの採決は「会派の態度」（推定）を別の区分に置く。 */
 export const TABS: Record<MemberDetail["house"], TabDef[]> = {
   sangiin: [
     { id: "all", label: "すべて", category: "all", kind: null },
@@ -132,6 +133,7 @@ export const TABS: Record<MemberDetail["house"], TabDef[]> = {
   ],
   shugiin: [
     { id: "all", label: "すべて", category: "all", kind: null },
+    { id: "vote", label: "採決", category: "self", kind: "vote" },
     { id: "bill", label: "提出法案", category: "self", kind: "bill" },
     { id: "question", label: "質問主意書", category: "self", kind: "question" },
     { id: "speech", label: "発言", category: "self", kind: "speech" },
@@ -279,6 +281,11 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
         <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
         <section id="member-records" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          {tab === "vote" && detail.house === "shugiin" && (
+            <p className="member-tab-note">
+              会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。
+            </p>
+          )}
           {tab === "stance" && <p className="member-tab-note">所属会派が議案情報の賛成会派・反対会派に載っていた記録です。会派の態度であり、本人の投票ではありません。</p>}
           {tab === "speech" && speechCount > 0 && <p className="member-tab-note">本会議と委員会の発言です。会議名は会議録の原文をそのまま出します。</p>}
           {tab === "bill" && billView.chips.length > 0 && (
@@ -545,7 +552,7 @@ function FormerLocalNotice({ detail, assembly }: { detail: MemberDetail; assembl
 function ShugiinNotice() {
   return (
     <p className="member-notice">
-      衆議院で議員ごとの賛否が残るのは記名投票だけで、まだ載せていません。所属会派の態度は「推定」として区別して示します。
+      衆議院で議員ごとの賛否が残るのは記名投票だけです。所属会派の態度は「推定」として区別して示します。
       <a href="/about#facts-heading">記録の範囲について</a>
     </p>
   );
@@ -587,8 +594,9 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <Count n={counts.localVote} label="表決" />
         </dl>
       ) : detail.house === "shugiin" ? (
-        /* 衆院: 記名採決は存在しないので枠を出さない。提出者と賛成者を分けて数える（どちらも事実） */
+        /* 提出者と賛成者を分けて数える（どちらも事実） */
         <dl className="member-counts">
+          {counts.vote > 0 && <Count n={counts.vote} label="記名採決" />}
           <Count n={counts.submitted} label="提出法案" />
           <Count n={counts.supported} label="賛同法案" />
           <Count n={counts.question} label="質問主意書" />
@@ -743,7 +751,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
             entry.groupValue && entry.groupValue !== entry.value ? `会派は${entry.groupValue}` : null,
           ]}
         >
-          <ExternalLink href={entry.sourceUrl}>参院投票結果</ExternalLink>
+          <ExternalLink href={entry.sourceUrl}>{voteSourceName(entry.sourceUrl)}</ExternalLink>
         </RecordRow>
       );
     case "bill":
@@ -854,6 +862,8 @@ function MetaLine({ parts }: { parts: (string | null | undefined)[] }) {
 /* ---------- 採決 table ---------- */
 
 export function VoteTable({ votes }: { votes: VoteEntry[] }) {
+  // 会議録には会派が無いので、衆議院の表には会派の列を作らない
+  const withGroup = votes.some((v) => voteSourceName(v.sourceUrl) !== "会議録");
   return (
     <div className="member-table-wrap">
       <table className="member-table" data-sp-keep="title stance">
@@ -862,7 +872,7 @@ export function VoteTable({ votes }: { votes: VoteEntry[] }) {
             <th scope="col" data-col="date">日付</th>
             <th scope="col" data-col="title">案件</th>
             <th scope="col" data-col="stance">本人</th>
-            <th scope="col" data-col="group">会派</th>
+            {withGroup && <th scope="col" data-col="group">会派</th>}
             <th scope="col" data-col="result">結果</th>
             <th scope="col" data-col="source">出典</th>
           </tr>
@@ -876,17 +886,17 @@ export function VoteTable({ votes }: { votes: VoteEntry[] }) {
               <td data-col="title">
                 <RollCallLink entry={v} />
                 <FoldLine parts={[formatDate(v.date), v.groupValue ? `会派は${v.groupValue}` : null, v.result]}>
-                  <ExternalLink href={v.sourceUrl}>参院投票結果</ExternalLink>
+                  <ExternalLink href={v.sourceUrl}>{voteSourceName(v.sourceUrl)}</ExternalLink>
                 </FoldLine>
               </td>
               <td data-col="stance">
                 <Stamp value={v.value} />
                 {v.value === "投票なし" && <span className="member-note">理由は記録されない</span>}
               </td>
-              <td data-col="group">{v.groupValue ?? "—"}</td>
+              {withGroup && <td data-col="group">{v.groupValue ?? "—"}</td>}
               <td data-col="result">{v.result}</td>
               <td data-col="source">
-                <ExternalLink href={v.sourceUrl}>参院投票結果</ExternalLink>
+                <ExternalLink href={v.sourceUrl}>{voteSourceName(v.sourceUrl)}</ExternalLink>
               </td>
             </tr>
           ))}

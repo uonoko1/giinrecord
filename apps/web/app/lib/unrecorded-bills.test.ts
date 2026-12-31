@@ -29,6 +29,11 @@ describe("unrecordedBills", () => {
     expect(unrecordedBills([bill({}), rejected], [rollCall({ title: "甲法案" })])).toHaveLength(1);
   });
 
+  it("衆議院の記名投票があっても、参議院で起立採決だった議案は出す", () => {
+    const shugiin = rollCall({ id: "221-0313-h001", house: "shugiin", title: "甲法案" });
+    expect(unrecordedBills([bill({})], [shugiin])).toHaveLength(1);
+  });
+
   it("決算は照合できないので出さない", () => {
     expect(unrecordedBills([bill({ kind: "その他", title: "令和六年度決算" })], [])).toEqual([]);
   });

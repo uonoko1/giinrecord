@@ -2,6 +2,16 @@
 import type { Bill, MemberTerm } from "@seiji-kiroku/shared";
 import type { RollCall, RollCallSummary } from "./data-contract";
 
+/** 院の印が付くのは衆議院の記名投票だけ（docs/DATA_CONTRACT.md）。 */
+export const houseOf = ({ house }: Pick<RollCallSummary, "house">): "sangiin" | "shugiin" => house ?? "sangiin";
+
+export const HOUSE_NAME = { sangiin: "参議院", shugiin: "衆議院" } as const;
+
+/** 票の出典の呼び名。衆議院の記名投票は会議録に載る。 */
+export function voteSourceName(sourceUrl: string): string {
+  return sourceUrl.startsWith("https://kokkai.ndl.go.jp/") ? "会議録" : "参院投票結果";
+}
+
 type Group = RollCall["groups"][number];
 type Vote = RollCall["votes"][number];
 
@@ -40,6 +50,12 @@ function termCovers(date: string, to: string): boolean {
  */
 export function districtOn(date: string, terms: readonly Pick<MemberTerm, "district" | "to">[]): string | undefined {
   const districts = new Set(terms.filter((t) => t.to !== undefined && termCovers(date, t.to)).map((t) => t.district));
+  return districts.size === 1 ? [...districts][0] : undefined;
+}
+
+/** 衆議院の選挙区は、採決の回次の名簿で引く（任期は総選挙で終わるので、満了日は無い）。1 つに決まらなければ undefined。 */
+export function districtInSession(session: number, terms: readonly Pick<MemberTerm, "district" | "sessionFrom" | "sessionTo">[]): string | undefined {
+  const districts = new Set(terms.filter((t) => t.sessionFrom <= session && session <= (t.sessionTo ?? t.sessionFrom)).map((t) => t.district));
   return districts.size === 1 ? [...districts][0] : undefined;
 }
 

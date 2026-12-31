@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Bill } from "@seiji-kiroku/shared";
-import { shugiinRollCallViolations, votedBillIds } from "../src/link-shugiin-votes.ts";
+import { rollCallHouseViolations, votedBillIds } from "../src/link-shugiin-votes.ts";
 import { matchVotes } from "../src/match-votes.ts";
 import { kanjiCount, parseMeeting, parseVoteSearch } from "../src/sources/shugiin-votes.ts";
 import { decodeRosterPage, memberListUrl, parseShugiinMemberList } from "../src/sources/shugiin-members.ts";
@@ -90,11 +90,12 @@ test("「外二案」は、一括して議題とした 3 議案に結び付け�
 
 test("公開前の検査は、票の数・会派・院・出典・議案の食い違いを見つける", () => {
   const rc = { ...matchVotes(budget.rollCall, roster).rollCall, billIds: ["221-予算-1"] };
-  const check = (change: object) => shugiinRollCallViolations("x", { ...rc, ...change }, new Set(["221-予算-1"])).length;
+  const check = (change: object) => rollCallHouseViolations("x", { ...rc, ...change }, new Set(["221-予算-1"])).length;
   assert.equal(check({}), 0);
   assert.equal(check({ votes: rc.votes.map((v, i) => (i ? v : { ...v, value: "反対" as const })) }), 1);
   assert.equal(check({ votes: rc.votes.map((v, i) => (i ? v : { ...v, group: "自由民主党" })) }), 1);
   assert.equal(check({ votes: rc.votes.map((v, i) => (i ? v : { ...v, memberId: "m_1" })) }), 1);
+  assert.equal(check({ house: undefined }), 1, "参院の採決に衆院議員の票");
   assert.equal(check({ totals: { ...rc.totals, total: 400 } }), 1);
   assert.equal(check({ sourceUrl: "https://www.shugiin.go.jp/" }), 1);
   assert.equal(check({ billIds: ["221-予算-2"] }), 1);

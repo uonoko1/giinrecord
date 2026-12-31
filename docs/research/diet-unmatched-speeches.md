@@ -305,7 +305,7 @@ if (!s.position) unmatched.push({ nameText: s.speakerText, group: s.group ?? "",
 
 **採決に紐づいた 69,966 票は、すべて参院議員のものである**（衆院議員は 0 件）。
 `cli.ts` は `matchVotes(rc, members)` を呼んでおり、`members` は `mergeRosters(rosters)`＝**参院名簿だけ**である。
-衆院の記名投票（会議録に載る）はまだ取り込んでいないので、**衆院名簿の回次の狭さは採決側には届かない。**
+**衆院名簿の回次の狭さは採決側には届かない。** 2026-12-31 から衆院の記名投票も取り込むが、名簿が覆う回次だけを取るので、これは変わらない。
 
 ### **`group-mismatch.json` の 211 件は別の機序で、この件とは無関係**
 

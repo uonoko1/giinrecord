@@ -237,22 +237,27 @@ describe("buildCoverage: 国会", () => {
     expect(buildCoverage(withLocal, sessions, billsBySession, byAssembly).metaSessions).toEqual({ from: 220, to: 221, count: 2 });
   });
 
-  it("参議院は rollcalls/index.json の件数と回次の範囲を持ち、個人票あり", () => {
+  it("参議院は rollcalls/index.json の件数と回次の範囲を持つ", () => {
     const sangiin = buildCoverage(withLocal, sessions, billsBySession, byAssembly).diet.find((d) => d.assemblyId === "diet-sangiin")!;
     expect(sangiin.name).toBe("参議院");
     expect(sangiin.house).toBe("sangiin");
-    expect(sangiin.individualVotes).toBe(true);
     expect(sangiin.rollcalls).toBe(dataset.rollcalls.length);
     expect(sangiin.rollcallSessions).toEqual({ from: 220, to: 221, count: 2 });
     expect(sangiin.members).toBe(3);
     expect(sangiin.sourceUrl).toBe(assemblies[0]!.sourceUrl);
   });
 
-  it("衆議院は個人票を取り込んでいないので採決 0 件・回次の範囲なし（参院の件数を流用しない）", () => {
+  it("衆議院の記名投票がまだ無ければ採決 0 件・回次の範囲なし（参院の件数を流用しない）", () => {
     const shugiin = buildCoverage(withLocal, sessions, billsBySession, byAssembly).diet.find((d) => d.assemblyId === "diet-shugiin")!;
-    expect(shugiin.individualVotes).toBe(false);
     expect(shugiin.rollcalls).toBe(0);
     expect(shugiin.rollcallSessions).toBeNull();
+  });
+
+  it("衆議院の記名投票は、参議院に足さず、衆議院の件数と回次に数える", () => {
+    const data = { ...withLocal, rollcalls: [...withLocal.rollcalls, { ...withLocal.rollcalls[0]!, id: "221-0313-h001", house: "shugiin" as const }] };
+    const { diet, totals } = buildCoverage(data, sessions, billsBySession, byAssembly);
+    expect(diet.map((d) => [d.house, d.rollcalls, d.rollcallSessions?.count])).toEqual([["sangiin", dataset.rollcalls.length, 2], ["shugiin", 1, 1]]);
+    expect(totals.dietRollcalls).toBe(dataset.rollcalls.length + 1);
   });
 
   it("議案は house ごとに数える（by-session.json の count の合計）。衆院は個人票が無くても議案の収録範囲を持つ", () => {

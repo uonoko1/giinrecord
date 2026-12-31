@@ -21,6 +21,8 @@ export interface MemberSummary {
 
 export interface RollCallSummary {
   id: string;
+  /** 衆議院の記名投票だけに付く。無ければ参議院 */
+  house?: "shugiin";
   session: number;
   date: string;
   title: string;

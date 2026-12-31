@@ -5,7 +5,7 @@
 import type { Bill } from "@seiji-kiroku/shared";
 import type { RollCallSummary } from "./data-contract";
 import type { WithLaws } from "./law-names";
-import { billOfRollCall, billTitle, proposerAgrees } from "./rollcall";
+import { billOfRollCall, billTitle, houseOf, proposerAgrees } from "./rollcall";
 
 export const UNRECORDED_BILLS_PATH = "data/bills/unrecorded.json";
 
@@ -34,7 +34,8 @@ function mayBeVotedOn(bill: Bill, rollCall: RollCallSummary): boolean {
 }
 
 /** 参議院本会議で議決された議案を先に、それぞれ `bills` の順（新しい提出回次から）で返す。 */
-export function unrecordedBills(bills: readonly Bill[], rollCalls: readonly RollCallSummary[]): UnrecordedBill[] {
+export function unrecordedBills(bills: readonly Bill[], allRollCalls: readonly RollCallSummary[]): UnrecordedBill[] {
+  const rollCalls = allRollCalls.filter((r) => houseOf(r) === "sangiin");
   const recorded = new Set(rollCalls.map((r) => billOfRollCall(r, bills)?.id));
   return bills
     .filter((b) => SEARCHED_KINDS.includes(b.kind) && !recorded.has(b.id) && !rollCalls.some((r) => mayBeVotedOn(b, r)))

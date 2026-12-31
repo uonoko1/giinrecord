@@ -24,7 +24,7 @@ import { ARCHIVE_NAME, checkArchive, collectDataFiles } from "../app/lib/archive
 import type { MemberSummary } from "../app/lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readMemberDetail, readRollCallIndex } from "../app/lib/data-files";
 import { DISTRICTS_DATA_PATH, zipPrefix } from "../app/lib/districts";
-import { checkPageFacts, districtInForce, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
+import { checkPageFacts, districtInForce, districtOnRoster, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
 import { checkBrandAssets, checkBuild, checkDistrictData, checkMemberData, checkNoExternalResources, checkNotFoundPage, checkOpsData, checkSitemap, checkSpaFallback, FONTS_CSS, formatReport, NOT_FOUND_FILE, OPS_DATA_FILES, SPA_FALLBACK_FILE, type BuildFiles, type ExpectedData } from "../app/lib/smoke";
 import { checkServed, urlSmokeTargets, type ServedResponse } from "../app/lib/smoke-url";
 
@@ -102,11 +102,12 @@ async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageF
   const assemblies = (await readAssemblies(dataDir)) ?? [];
   const names = new Map(assemblies.map((a) => [a.id, a.name]));
   const index = JSON.parse(await readFile(path.join(dataDir, "members", "index.json"), "utf8")) as MemberSummary[];
-  const terms = new Map(await Promise.all(index.filter((m) => m.house === "sangiin").map(async (m) => [m.id, (await readMemberDetail(dataDir, m.id))?.terms ?? []] as const)));
+  const terms = new Map(await Promise.all(index.filter((m) => !m.assemblyId?.startsWith("pref-")).map(async (m) => [m.id, (await readMemberDetail(dataDir, m.id))?.terms ?? []] as const)));
   const rollCalls = new Map<string, RollCallRow>();
-  for (const { session, id, date, result } of await readRollCallIndex(dataDir)) {
+  for (const { house, session, id, date, result } of await readRollCallIndex(dataDir)) {
+    const districtOf = (memberId = "") => (house === "shugiin" ? districtOnRoster(terms.get(memberId) ?? [], session) : districtInForce(terms.get(memberId) ?? [], date));
     const votes = await readVotes<string>(path.join(dataDir, "rollcalls", String(session), `${id}.json`));
-    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value, district: districtInForce(terms.get(v.memberId ?? "") ?? [], date) })), result: /^(.+)（賛成/.exec(result)?.[1] });
+    rollCalls.set(`rollcalls/${session}/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: v.value, district: districtOf(v.memberId) })), result: /^(.+)（賛成/.exec(result)?.[1] });
   }
   for (const a of assemblies) {
     for (const { id, sessionId, result } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {

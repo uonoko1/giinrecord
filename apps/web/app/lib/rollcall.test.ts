@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Bill } from "@seiji-kiroku/shared";
-import { billOfRollCall, decisionOf, districtOn, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
+import { billOfRollCall, decisionOf, districtInSession, districtOn, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
 
 describe("groupsBySize", () => {
   it("人数の多い順。同数は原文の順を保つ", () => {
@@ -118,6 +118,14 @@ const moved = [
   { district: "比例", to: "2031-07-28" },
   { district: "鳥取・島根", to: "2025-07-28" },
 ];
+
+describe("districtInSession 衆議院の採決の回次の選挙区", () => {
+  const terms = [{ district: "東京2", sessionFrom: 223 }, { district: "東京1", sessionFrom: 221, sessionTo: 222 }];
+  it("その回次を覆う名簿の選挙区。覆う名簿が無い・割れているときは出さない", () => {
+    expect([220, 221, 222, 223, 224].map((s) => districtInSession(s, terms))).toEqual([undefined, "東京1", "東京1", "東京2", undefined]);
+    expect(districtInSession(222, [...terms, { district: "大阪1", sessionFrom: 222 }])).toBeUndefined();
+  });
+});
 
 describe("districtOn 採決の日の選挙区", () => {
   it("選挙で選挙区が替わった人は、採決の日の任期の選挙区になる", () => {
