@@ -1,6 +1,14 @@
 {
  "assemblyId": "diet-shugiin",
  "current": true,
+ "groupChanges": [
+  {
+   "firstSeen": "2026-09-28",
+   "from": "無所属",
+   "lastSeen": "2026-09-24",
+   "to": "志士の会"
+  }
+ ],
  "house": "shugiin",
  "id": "h_93effd86cb",
  "kana": "おがた りんたろう",

@@ -1,6 +1,14 @@
 {
  "assemblyId": "diet-shugiin",
  "current": true,
+ "groupChanges": [
+  {
+   "firstSeen": "2026-12-28",
+   "from": "中道改革連合・無所属",
+   "lastSeen": "2026-10-28",
+   "to": "立憲"
+  }
+ ],
  "house": "shugiin",
  "id": "h_f77d9db55c",
  "kana": "ながつま あきら",
