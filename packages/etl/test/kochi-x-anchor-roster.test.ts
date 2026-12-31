@@ -238,17 +238,17 @@ test("#906 錨A の `−1` の穴を塞いでいるのは、錨C ではなく錨
   const c = colsOf(feb);
   const cells = feb.rows.map((r) => r.cells.slice());
   // **無改造**
-  assert.deepEqual(anchorA(feb, c, cells, "2026-03-24"), { judged: 81, mismatch: 0 });
-  assert.deepEqual(anchorB(feb, c, cells), { judged: 1, mismatch: 0 });
-  // **`−1` 列回転: 錨A は 0/81 で落ちない**（前任と後任が隣の列に居るため）
+  assert.deepEqual(anchorA(feb, c, cells, "2026-03-24"), { judged: 83, mismatch: 0 });
+  assert.deepEqual(anchorB(feb, c, cells), { judged: 2, mismatch: 0 });
+  // **`−1` 列回転: 錨A は 0/83 で落ちない**（前任と後任が隣の列に居るため）
   const minus1 = cells.map((r) => rot(r, -1));
   assert.equal(anchorA(feb, c, minus1, "2026-03-24").mismatch, 0, "**錨A は −1 を捕まえない**");
   // **錨B は 1/1 落ちる**
-  assert.equal(anchorB(feb, c, minus1).mismatch, 1, "錨B は −1 を捕まえる");
+  assert.equal(anchorB(feb, c, minus1).mismatch, 2, "錨B は −1 を捕まえる");
   // **錨C は 0/36 のまま**——**塞いでいない**
   assert.equal(anchorC(c).mismatch, 0, "**錨C は −1 を捕まえない**");
   // **`+1` では錨A も落ちる**
-  assert.equal(anchorA(feb, c, cells.map((r) => rot(r, 1)), "2026-03-24").mismatch, 81);
+  assert.equal(anchorA(feb, c, cells.map((r) => rot(r, 1)), "2026-03-24").mismatch, 83);
 });
 
 /**
@@ -319,8 +319,8 @@ test("#906 **3 本とも捕まえられない形が残る**: 氏名・会派・�
   assert.equal(anchorB(feb, shifted, cells).mismatch, 0, "**錨B も捕まえない**");
   assert.equal(anchorC(shifted).mismatch, 0, "**錨C も捕まえない**");
   // **母数は 3 本とも減っていない**（「判定できなかった」ではなく「判定して緑だった」）
-  assert.equal(anchorA(feb, shifted, cells, "2026-03-24").judged, 81);
-  assert.equal(anchorB(feb, shifted, cells).judged, 1);
+  assert.equal(anchorA(feb, shifted, cells, "2026-03-24").judged, 83);
+  assert.equal(anchorB(feb, shifted, cells).judged, 2);
   assert.equal(anchorC(shifted).judged, 36);
 });
 
@@ -390,12 +390,12 @@ test("#906 錨C の要: 名簿の氏名を 1 つ書き換えると落ちる（�
  *
  * **だから「交代当日は前任も後任も許す」を続ける。** **推定で決めない**（#569 / #796）。
  */
-test("#906 609 行を減らせない根拠①: PDF の 81 行は議決日が全部同じで、議事の順を書いていない", () => {
+test("#906 609 行を減らせない根拠①: PDF の 83 行は議決日が全部同じで、議事の順を書いていない", () => {
   const dates = new Map<string, number>();
   for (const r of feb.rows) dates.set(r.dateText, (dates.get(r.dateText) ?? 0) + 1);
-  // **5 行が `R8.3.24` の原文、76 行が `〃`**——**どれも同じ 1 日である**
-  assert.deepEqual(Object.fromEntries(dates), { "R8.3.24": 5, "〃": 76 });
-  assert.equal(feb.rows.length, 81);
+  // **5 行が `R8.3.24` の原文、78 行が `〃`**——**どれも同じ 1 日である**
+  assert.deepEqual(Object.fromEntries(dates), { "R8.3.24": 5, "〃": 78 });
+  assert.equal(feb.rows.length, 83);
   // **件名に「議長」「選挙」を含む行が 1 つも無い**——**議長選挙は賛否 PDF に載らない**
   assert.equal(feb.rows.filter((r) => /議[長⾧]|選挙/.test(r.title)).length, 0, "議長選挙の行");
 });
@@ -405,10 +405,10 @@ test("#906 609 行を減らせない根拠②: 議長ページは就任日まで
   const prev = chairOn(gicho, "2026-03-23");
   assert.equal(norm(cur!.name), "明神健夫", "当日就任した議長");
   assert.equal(norm(prev!.name), "三石文隆", "前日の議長");
-  // **PDF の `議` は 81 行すべて 三石文隆**（前任）である
+  // **PDF の `議` は 83 行すべて 三石文隆**（前任）である
   const names = feb.members.map((m) => m.nameText);
   const cols = new Set(feb.rows.map((r) => r.cells.findIndex((c) => c === "議")));
-  assert.equal(cols.size, 1, "`議` の列は 81 行とも同じ");
+  assert.equal(cols.size, 1, "`議` の列は 83 行とも同じ");
   assert.equal(norm(names[[...cols][0]]), "三石文隆");
   // **どちらが「正しい」かは、どちらの一次資料にも書かれていない。だから決めない**（#569）
   assert.notEqual(norm(cur!.name), norm(prev!.name), "2 人は別人である");

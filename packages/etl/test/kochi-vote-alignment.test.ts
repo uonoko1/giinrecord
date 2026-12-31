@@ -116,11 +116,11 @@ function chairCheck(pdf: VotePdf, chairs: readonly Chair[], rot = 0): { judged: 
   return { judged, mismatch, handover };
 }
 
-test("#876 錨A: `議` の列の議員が、県が公表しているその議決日の議長と一致する（23 / 23 行）", () => {
+test("#876 錨A: `議` の列の議員が、県が公表しているその議決日の議長と一致する（24 / 24 行）", () => {
   // **母数を先に書く**（#757。母数を書かない「全部一致」は意味が無い）
-  assert.equal(june8.rows.length, 23, "この本の行");
+  assert.equal(june8.rows.length, 24, "この本の行");
   const base = chairCheck(june8, gicho);
-  assert.equal(base.judged, 23, "**判定できた行**（`議` がちょうど 1 つ立つ行）");
+  assert.equal(base.judged, 24, "**判定できた行**（`議` がちょうど 1 つ立つ行）");
   assert.equal(base.mismatch, 0, "県公表の議長と食い違った行");
   // **この本は交代日ではない**（2026-07-10 の議決、明神健夫は 2026-03-24 就任）
   assert.equal(base.handover, 0, "交代当日の行");
@@ -136,27 +136,27 @@ test("#876 錨A: `議` の列の議員が、県が公表しているその議決
   assert.equal(strip(chairOn(gicho, "2014-03-19")!.name), "浜田英宏");
 });
 
-test("#876 錨A: 記号帯を 1 列 回すと 23 / 23 行が落ちる（ずらしではなく回転）", () => {
+test("#876 錨A: 記号帯を 1 列 回すと 24 / 24 行が落ちる（ずらしではなく回転）", () => {
   for (const rot of [1, 2, -1, -2, 7, 17]) {
     const r = chairCheck(june8, gicho, rot);
-    assert.equal(r.judged, 23, `${rot} 列回転: 母数が減っていないこと（減ったら検算が空回りしている）`);
-    assert.equal(r.mismatch, 23, `${rot} 列回転で落ちた行`);
+    assert.equal(r.judged, 24, `${rot} 列回転: 母数が減っていないこと（減ったら検算が空回りしている）`);
+    assert.equal(r.mismatch, 24, `${rot} 列回転で落ちた行`);
   }
 });
 
-test("#876 錨A: 錨を「歴代副議長」に取り違えると 23 / 23 行が落ちる（同じページに 2 つの表がある）", () => {
+test("#876 錨A: 錨を「歴代副議長」に取り違えると 24 / 24 行が落ちる（同じページに 2 つの表がある）", () => {
   // **同じページの左右に 議長 と 副議長 の表が並んでおり、代の番号も氏名も違う。**
   // **取り違えると錨そのものが嘘になるので、見出しで表を選んでいる**（位置で決め打ちにしない）。
   assert.equal(gicho.length, 105, "歴代議長");
   assert.equal(fukugicho.length, 110, "歴代副議長");
   assert.notEqual(strip(gicho[gicho.length - 1].name), strip(fukugicho[fukugicho.length - 1].name));
   const wrong = chairCheck(june8, fukugicho);
-  assert.equal(wrong.judged, 23, "母数");
-  assert.equal(wrong.mismatch, 23, "副議長の表を錨にすると全行落ちる");
+  assert.equal(wrong.judged, 24, "母数");
+  assert.equal(wrong.mismatch, 24, "副議長の表を錨にすると全行落ちる");
 });
 
 test("#876 錨A の弱さ: 交代の当日は前任も許すので、錨がその日は緩む（**確かめていないことを書く**）", () => {
-  // **2026-03-24 は 明神健夫（105 代）の就任日であり、その日の 81 件の議決で PDF は 三石文隆 を `議` にしている。**
+  // **2026-03-24 は 明神健夫（105 代）の就任日であり、その日の 83 件の議決で PDF は 三石文隆 を `議` にしている。**
   // **どちらが正しいかは PDF にも県の公表にも書かれていない**（議決が交代の前か後か）。**推定しない。**
   const cur = chairOn(gicho, "2026-03-24")!;
   const prev = chairOn(gicho, dayBefore("2026-03-24"))!;
@@ -221,9 +221,9 @@ function countsCheck(rows: readonly VotePdfRow[], rotX = 0, rotY = 0): { judged:
   return { judged, mismatch, noCounts };
 }
 
-test("#876 錨C: 公表数（賛成者数・反対者数）が記号の数と 23 / 23 行で一致する", () => {
+test("#876 錨C: 公表数（賛成者数・反対者数）が記号の数と 24 / 24 行で一致する", () => {
   const base = countsCheck(june8.rows);
-  assert.equal(base.judged, 23, "**母数**（`counts` のある行）");
+  assert.equal(base.judged, 24, "**母数**（`counts` のある行）");
   assert.equal(base.noCounts, 0, "`counts` の無い行");
   assert.equal(base.mismatch, 0);
 });
@@ -231,7 +231,7 @@ test("#876 錨C: 公表数（賛成者数・反対者数）が記号の数と 23
 test("#876 錨C は **x を 1 件も捕まえない**（記号帯を回しても `○` と `×` の個数は変わらない）", () => {
   for (const rot of [1, 2, -1, 7, 17]) {
     const r = countsCheck(june8.rows, rot, 0);
-    assert.equal(r.judged, 23, "母数");
+    assert.equal(r.judged, 24, "母数");
     assert.equal(r.mismatch, 0, `${rot} 列回転（x）で落ちた行 —— **0 件が正しい**。x は錨A/B の仕事`);
   }
 });
@@ -239,12 +239,12 @@ test("#876 錨C は **x を 1 件も捕まえない**（記号帯を回しても
 test("#876 錨C は **y を捕まえる**（記号帯だけを 1 行回すと落ちる）", () => {
   for (const rot of [1, -1, 2]) {
     const r = countsCheck(june8.rows, 0, rot);
-    assert.equal(r.judged, 23, "母数");
+    assert.equal(r.judged, 24, "母数");
     assert.ok(r.mismatch > 0, `${rot} 行回転（y）で落ちた行: ${r.mismatch}`);
   }
-  // **この本では 1 行回転で 6 / 23 しか落ちない**——**全会一致の行が続くと、回しても数が変わらない。**
-  // **だから錨C だけでは y は足りない**（錨D が 23 / 23 落とす）。
-  assert.equal(countsCheck(june8.rows, 0, 1).mismatch, 6, "1 行回転で落ちた行（**弱い**）");
+  // **この本では 1 行回転で 7 / 24 しか落ちない**——**全会一致の行が続くと、回しても数が変わらない。**
+  // **だから錨C だけでは y は足りない**（錨D が 24 / 24 落とす）。
+  assert.equal(countsCheck(june8.rows, 0, 1).mismatch, 7, "1 行回転で落ちた行（**弱い**）");
 });
 
 /* ============================ 錨 D: 会期詳細ページの HTML（y を捕まえる） ============================ */
@@ -257,11 +257,14 @@ const htmlJune8 = parseHtmlResults(text("decision-2026-06.html"));
 /** HTML 側だけに付く「[PDF：78.3KB]」を落とす（**PDF 本文には無い**。突き合わせのためだけ）。 */
 const stripTitle = (s: string) => strip(s).replace(/\[PDF[:：][^\]]*\]/g, "");
 
+/** 番号の字がある行。県の HTML は、1 つの番号に採決が 2 行あっても 1 行にまとめている。 */
+const numbered = (pdf: VotePdf): VotePdf["rows"] => pdf.rows.filter((r) => r.branch === undefined);
 function htmlCheck(pdf: VotePdf, html: ReturnType<typeof parseHtmlResults>, rot = 0): { judged: number; titleBad: number; numberBad: number } {
   let judged = 0, titleBad = 0, numberBad = 0;
-  const n = pdf.rows.length;
+  const rows = numbered(pdf);
+  const n = rows.length;
   for (let i = 0; i < n; i++) {
-    const p = pdf.rows[(i - rot + n * 1000) % n];
+    const p = rows[(i - rot + n * 1000) % n];
     const q = html[i];
     judged++;
     if (stripTitle(p.title) !== stripTitle(q.title)) titleBad++;
@@ -272,7 +275,7 @@ function htmlCheck(pdf: VotePdf, html: ReturnType<typeof parseHtmlResults>, rot 
 
 test("#876 錨D: PDF の 23 行が、県の HTML「議決結果一覧」の 23 行と並び順で対応する", () => {
   assert.equal(htmlJune8.length, 23, "HTML の行");
-  assert.equal(june8.rows.length, 23, "PDF の行");
+  assert.equal(numbered(june8).length, 23, "PDF の番号の字がある行");
   const base = htmlCheck(june8, htmlJune8);
   assert.equal(base.judged, 23, "母数");
   assert.equal(base.numberBad, 0, "番号が食い違った行");
@@ -307,7 +310,7 @@ test("#876 4 本の錨は互いの代わりにならない —— x を捕まえ
   const xChair = chairCheck(june8, gicho, 1);
   const xCounts = countsCheck(june8.rows, 1, 0);
   const xHtml = htmlCheck({ ...june8, rows: june8.rows.map((r) => ({ ...r, cells: rotateCols(r.cells, 1) })) }, htmlJune8);
-  assert.equal(xChair.mismatch, 23, "錨A は x を捕まえる");
+  assert.equal(xChair.mismatch, 24, "錨A は x を捕まえる");
   assert.equal(xCounts.mismatch, 0, "**錨C は x を 1 件も捕まえない**");
   assert.equal(xHtml.numberBad + xHtml.titleBad, 1, "**錨D は x を捕まえない**（無改造と同じ 1 件のまま）");
   // **y（1 行回転）**
@@ -316,7 +319,7 @@ test("#876 4 本の錨は互いの代わりにならない —— x を捕まえ
   const yCounts = countsCheck(june8.rows, 0, 1);
   const yHtml = htmlCheck(june8, htmlJune8, 1);
   assert.equal(yChair.mismatch, 0, "**錨A は y を 1 件も捕まえない**（議長は毎行同じ人なので回しても動かない）");
-  assert.equal(yCounts.mismatch, 6, "錨C は y を捕まえる");
+  assert.equal(yCounts.mismatch, 7, "錨C は y を捕まえる");
   assert.equal(yHtml.numberBad, 23, "錨D は y を捕まえる");
 });
 
@@ -326,8 +329,8 @@ test("#876 凡例は 7 種類あるが、この本に出るのは 3 種類だけ
   assert.deepEqual(Object.keys(june8.legend.votes), ["○", "×", "議", "副", "欠", "除", "－"]);
   const tally = new Map<string, number>();
   for (const r of june8.rows) for (const c of r.cells) tally.set(c, (tally.get(c) ?? 0) + 1);
-  assert.equal([...tally.values()].reduce((a, b) => a + b, 0), 23 * 36, "**母数 828 セル**");
-  assert.deepEqual(Object.fromEntries([...tally].sort()), { "×": 122, "○": 683, "議": 23 });
+  assert.equal([...tally.values()].reduce((a, b) => a + b, 0), 24 * 36, "**母数 864 セル**");
+  assert.deepEqual(Object.fromEntries([...tally].sort()), { "×": 151, "○": 689, "議": 24 });
   // **全数測定（読めた 31 本・46,860 セル）でも `副` は 1 度も出ない**（`.measure/`、2026-09-16）:
   //   ○ 43,762 ／ × 1,634 ／ 議 1,282 ／ 欠 172 ／ 除 9 ／ － 1 ／ **副 0**
   for (const absent of ["副", "欠", "除", "－"]) assert.equal(tally.get(absent), undefined, `${absent} はこの本に出ない`);
@@ -343,34 +346,31 @@ test("#876 凡例は 7 種類あるが、この本に出るのは 3 種類だけ
 const feb = await parseVotePdf(fixture("0802.pdf"));
 const htmlFeb = parseHtmlResults(text("decision-2026-02.html"));
 
-test("#876 錨B（除斥）: `除` の列の議員が、同じ行の件名の（下村議員）と一致する（1 / 1 行）", () => {
-  const joseki = feb.rows.flatMap((r, i) => r.cells.flatMap((c, j) => (c === "除" ? [{ i, j, row: r }] : [])));
-  assert.equal(joseki.length, 1, "**母数**（この本の `除` のセル）");
-  assert.equal(feb.members[joseki[0].j].nameText, "下村勝幸");
-  assert.equal(joseki[0].row.number, "第75号");
-  assert.ok(strip(joseki[0].row.title).includes("（下村議員）".replace(/[（）]/g, (c) => c)) || /下村議員/.test(strip(joseki[0].row.title)), `件名: ${joseki[0].row.title}`);
+test("#876 錨B（除斥）: `除` の列の議員が、同じ行の件名の（○○議員）と一致する（2 / 2 行）", () => {
+  const joseki = feb.rows.flatMap((r) => r.cells.flatMap((c, j) => (c === "除" ? [[r.number, strip(r.title).match(NAMED_IN_TITLE)?.[1], feb.members[j].nameText]] : [])));
+  assert.deepEqual(joseki, [["第75号", "下村", "下村勝幸"], ["第75号", "桑鶴", "桑鶴太朗"]]);
   const base = josekiCheck(feb);
-  assert.equal(base.judged, 1, "判定できた行");
+  assert.equal(base.judged, 2, "判定できた行");
   assert.equal(base.mismatch, 0);
 });
 
-test("#876 錨B: **どの列回転でも 1 / 1 落ちる** —— 錨A の「交代当日」の穴を塞ぐ", () => {
-  // **錨A はこの本では 81 行すべてが交代当日で、前任も後任も許してしまう**（下）。
+test("#876 錨B: **どの列回転でも 2 / 2 落ちる** —— 錨A の「交代当日」の穴を塞ぐ", () => {
+  // **錨A はこの本では 83 行すべてが交代当日で、前任も後任も許してしまう**（下）。
   // **錨B は件名と同じ行の中で完結するので、交代とは無関係に落ちる。**
   for (const rot of [1, 2, -1, -2, 7, 17]) {
     const r = josekiCheck(feb, rot);
-    assert.equal(r.judged, 1, `${rot} 列回転: 母数`);
-    assert.equal(r.mismatch, 1, `${rot} 列回転で落ちた行`);
+    assert.equal(r.judged, 2, `${rot} 列回転: 母数`);
+    assert.equal(r.mismatch, 2, `${rot} 列回転で落ちた行`);
   }
 });
 
-test("#876 錨A の穴を数字で固定する: この本の 81 行は **全部が議長交代の当日**（2026-03-24）", () => {
+test("#876 錨A の穴を数字で固定する: この本の 83 行は **全部が議長交代の当日**（2026-03-24）", () => {
   const base = chairCheck(feb, gicho);
-  assert.equal(feb.rows.length, 81, "この本の行");
-  assert.equal(base.judged, 81, "判定できた行");
+  assert.equal(feb.rows.length, 83, "この本の行");
+  assert.equal(base.judged, 83, "判定できた行");
   assert.equal(base.mismatch, 0, "食い違った行");
-  assert.equal(base.handover, 81, "**交代当日の行 —— 81 行すべて**");
-  // **前任も許さないと 81 / 81 が落ちる**——**PDF は 三石文隆、県の公表は 明神健夫（当日就任）。**
+  assert.equal(base.handover, 83, "**交代当日の行 —— 83 行すべて**");
+  // **前任も許さないと 83 / 83 が落ちる**——**PDF は 三石文隆、県の公表は 明神健夫（当日就任）。**
   // **どちらが正しいかは PDF にも県の公表にも書かれていない。推定しない。**
   const names = feb.members.map((m) => m.nameText);
   const gi = feb.rows[0].cells.flatMap((c, i) => (c === "議" ? [i] : []));
@@ -381,20 +381,21 @@ test("#876 錨A の穴を数字で固定する: この本の 81 行は **全部�
   // **ここが錨A のいちばん重い穴である**——
   // **前任 三石文隆 は列 19、後任 明神健夫 は列 18 で、隣り合っている。**
   // **だから `-1` 列 回転すると `議` が 三石文隆 から 明神健夫 に移るだけで、
-  //   「交代当日はどちらも許す」ので錨A は 81 行すべて緑のままになる。**
+  //   「交代当日はどちらも許す」ので錨A は 83 行すべて緑のままになる。**
   // **1 列ずれた表を、錨A は「正しい」と言う。**
   assert.equal(strip(names[18]), "明神健夫", "列 18");
   assert.equal(strip(names[19]), "三石文隆", "列 19（隣）");
-  assert.equal(chairCheck(feb, gicho, -1).mismatch, 0, "**-1 列回転で 0 / 81 —— 錨A はこのずれを捕まえない**");
+  assert.equal(chairCheck(feb, gicho, -1).mismatch, 0, "**-1 列回転で 0 / 83 —— 錨A はこのずれを捕まえない**");
   // **ほかの回転では落ちる**（隣が「許される 2 人」でなくなるから）
-  for (const rot of [1, 2, -2, 7]) assert.equal(chairCheck(feb, gicho, rot).mismatch, 81, `${rot} 列回転`);
+  for (const rot of [1, 2, -2, 7]) assert.equal(chairCheck(feb, gicho, rot).mismatch, 83, `${rot} 列回転`);
   // **この穴を塞いでいるのが錨B（除斥）である**——**上のテストで -1 列回転でも 1 / 1 落ちている。**
-  assert.equal(josekiCheck(feb, -1).mismatch, 1, "**錨B は -1 列回転を捕まえる**");
+  assert.equal(josekiCheck(feb, -1).mismatch, 2, "**錨B は -1 列回転を捕まえる**");
 });
 
 test("#876 錨D（HTML）: 81 行が並び順で対応し、**県の 2 つの一次資料が 3 か所で食い違う**", () => {
   assert.equal(htmlFeb.length, 81, "HTML の行");
-  assert.equal(feb.rows.length, 81, "PDF の行");
+  const febRows = numbered(feb);
+  assert.equal(febRows.length, 81, "PDF の番号の字がある行");
   const base = htmlCheck(feb, htmlFeb);
   assert.equal(base.judged, 81, "母数");
   assert.equal(base.numberBad, 0, "番号が食い違った行");
@@ -402,21 +403,21 @@ test("#876 錨D（HTML）: 81 行が並び順で対応し、**県の 2 つの一
   assert.equal(base.titleBad, 3, "件名が食い違った行");
   // 1. **県の HTML に `算` が 1 文字多い**（`…特別会計予算算`）
   assert.ok(stripTitle(htmlFeb[18].title).endsWith("予算算"), `HTML: ${htmlFeb[18].title}`);
-  assert.ok(stripTitle(feb.rows[18].title).endsWith("予算"), `PDF: ${feb.rows[18].title}`);
+  assert.ok(stripTitle(febRows[18].title).endsWith("予算"), `PDF: ${febRows[18].title}`);
   // 2/3. **PDF は監査委員の氏名を（○○議員）で添えるが、HTML は添えない**
   //    **同じ会期に同じ件名が 2 行あり、PDF 側だけが区別している**（#72 と #74）
   // **PDF は 2 行とも氏名を添えるが、片方は `（奥村氏）`（議員ではない外部の委員）、
-  //   もう片方は `（下村議員）`（議員）である**——**だから錨B（除斥）の母数は 2 ではなく 1。**
-  assert.match(feb.rows[72].title, /（奥村氏）/, `PDF 72: ${feb.rows[72].title}`);
-  assert.match(feb.rows[74].title, /（下村議員）/, `PDF 74: ${feb.rows[74].title}`);
+  //   もう片方は `（下村議員）`（議員）である**。
+  assert.match(febRows[72].title, /（奥村氏）/, `PDF 72: ${febRows[72].title}`);
+  assert.match(febRows[74].title, /（下村議員）/, `PDF 74: ${febRows[74].title}`);
   for (const i of [72, 74]) assert.ok(!/[（(][^（）()]*[氏員][）)]/.test(htmlFeb[i].title), `HTML ${i}: ${htmlFeb[i].title}`);
   // **`除` が立つのは議員の行だけ**（外部の委員は議員ではないので除斥されない）
-  assert.equal(feb.rows[72].cells.filter((c) => c === "除").length, 0, "奥村氏の行に `除` は無い");
-  assert.equal(feb.rows[74].cells.filter((c) => c === "除").length, 1, "下村議員の行に `除` が 1 つ");
+  assert.equal(febRows[72].cells.filter((c) => c === "除").length, 0, "奥村氏の行に `除` は無い");
+  assert.equal(febRows[74].cells.filter((c) => c === "除").length, 1, "下村議員の行に `除` が 1 つ");
   assert.equal(stripTitle(htmlFeb[72].title), stripTitle(htmlFeb[74].title), "**HTML では 2 行が同じ件名**");
-  assert.notEqual(stripTitle(feb.rows[72].title), stripTitle(feb.rows[74].title), "**PDF では区別されている**");
+  assert.notEqual(stripTitle(febRows[72].title), stripTitle(febRows[74].title), "**PDF では区別されている**");
   // **番号が違うので採決 id は衝突しない**（実測: 読めた 31 本・1,282 行で id の重複 0）
-  assert.notEqual(feb.rows[72].number, feb.rows[74].number);
+  assert.notEqual(febRows[72].number, febRows[74].number);
 });
 
 test("#876 錨D: 81 行を 1 行 回すと番号が 81 / 81 落ちる", () => {
@@ -461,7 +462,7 @@ test("#876 欠陥②（**#901 で直した**）: 番号の正規表現が `請�
   // （**上の `BEFORE` のような写しを assert すると「写しが写しと一致する」しか言えない**）。
   const dec7 = kochiDec7;
   assert.deepEqual(dec7.rows.filter((r) => r.kind === "請願").map((r) => r.number), ["請第1-1号", "請第1-2号", "請第2-1号", "請第2-2号"]);
-  assert.equal(dec7.rows.length, 75, "**この本が丸ごと読めるようになった**");
+  assert.equal(dec7.rows.length, 76, "**この本が丸ごと読めるようになった**");
   // **残る 6 本の 12月定例会は別の理由で落ちる**（`setDash` 2 / text matrix 4。**#901 でも直っていない**）
 });
 
