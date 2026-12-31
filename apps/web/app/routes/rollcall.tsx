@@ -6,6 +6,7 @@ import type { DatasetMeta, RollCall } from "../lib/data-contract";
 import { distinctDistricts } from "../lib/by-district";
 import { referralLabels } from "../lib/bill-referral";
 import { defaultDataDir, readMeta, readRollCall, readRollCallOutcome, type RollCallBill, type RollCallOutcome, type RollCallWithDistricts, type VotedBill, type VoteWithDistrict, withDistricts } from "../lib/data-files";
+import { kokkaiFetchedAt } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
 import { groupsBySize, HOUSE_NAME, houseOf, unlistedGroups, votesByGroup } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
@@ -59,6 +60,7 @@ function tallyText(rc: Pick<RollCall, "house" | "totals">): string {
 
 export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoaderData) {
   const house = houseOf(rollCall);
+  const fetchedAt = meta && (house === "shugiin" ? kokkaiFetchedAt(meta) : meta.fetchedAt);
   return (
     <>
       <main className="rollcall">
@@ -94,7 +96,7 @@ export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoa
 
         {house === "shugiin" ? <SideSections votes={rollCall.votes} /> : <GroupSections rollCall={rollCall} />}
 
-        <SourceLine sourceUrl={rollCall.sourceUrl} sourceName={SOURCE_NAME[house]} fetchedAt={meta?.fetchedAt ?? "未取得"} />
+        <SourceLine sourceUrl={rollCall.sourceUrl} sourceName={SOURCE_NAME[house]} fetchedAt={fetchedAt ?? "未取得"} />
       </main>
       <SiteFooter />
     </>

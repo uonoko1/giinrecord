@@ -3,7 +3,8 @@ import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigat
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readLawAbbreviations, readMeta, readRollCallIndex } from "../lib/data-files";
-import { formatDate, formatDateTime } from "../lib/format";
+import { fetchedAtText } from "../lib/fetched-at";
+import { formatDate } from "../lib/format";
 import { type WithLaws, withLaws } from "../lib/law-names";
 import { HOUSE_NAME, houseOf, sessionsDesc, sortByDateDesc } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
@@ -214,7 +215,7 @@ export function RollCallsPage({
         </nav>
 
         <footer className="rollcall-source">
-          <p className="num">{meta ? `取得 ${formatDateTime(meta.fetchedAt)}` : "データ未取得"}</p>
+          <p className="num">{fetchedAtText(meta)}</p>
           {abbreviations && <LawNameSource source={abbreviations} />}
           <p>評価・採点はしません。記録をそのまま並べています。</p>
         </footer>

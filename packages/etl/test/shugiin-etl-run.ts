@@ -7,6 +7,8 @@ import { promisify } from "node:util";
 import type { Bill, DietSession, Member, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, RollCall, RollCallSummary, Speech } from "@seiji-kiroku/shared";
 import { stableJson } from "../src/json.ts";
 import type { CabinetPost } from "../src/sources/kantei-cabinet.ts";
+import type { CommitteeMeeting } from "../src/sources/kokkai-attendance.ts";
+import type { CommitteeRoster } from "../src/sources/kokkai-committee.ts";
 import type { ShugiinRollCall } from "../src/sources/shugiin-votes.ts";
 
 /**
@@ -20,6 +22,9 @@ const repo = fileURLToPath(new URL("../../../", import.meta.url));
 export interface EtlRun {
   sessions: number[]; roster: Member[]; asOf: string; speeches: Speech[]; bills?: Bill[]; posts?: CabinetPost[];
   rollCalls?: RollCall[]; shugiinVotes?: ShugiinRollCall[]; dietSessions?: DietSession[] | null;
+  attendance?: CommitteeMeeting[]; rosters?: CommitteeRoster[];
+  /** 会議録 API が、この回数の取得に答えたあと止まる。 */
+  kokkaiStopsAfter?: number;
 }
 
 const SANGIIN: Member = {
@@ -29,14 +34,22 @@ const SANGIIN: Member = {
 };
 const RUN = `import { readFileSync } from "node:fs"; const run = JSON.parse(readFileSync(process.env.ETL_RUN_FIXTURE, "utf8"));`;
 
+/** 会議録の取得。`kokkaiStopsAfter` 回答えたら、停止とみなされた例外にする。 */
+const KOKKAI = `${RUN} import { KokkaiOutageError } from ${JSON.stringify(new URL("../src/sources/kokkai-fetch.ts", import.meta.url).href)};
+  const kokkai = (rows) => {
+    globalThis.kokkaiCalls = (globalThis.kokkaiCalls ?? 0) + 1;
+    if (globalThis.kokkaiCalls > (run.kokkaiStopsAfter ?? Infinity)) throw new KokkaiOutageError("HTTP 500");
+    return rows ?? [];
+  };`;
+
 const STUBS: Record<string, string> = {
   "sources/sangiin-members.ts": `export const fetchMembers = async () => ${JSON.stringify([SANGIIN])};`,
   "sources/shugiin-members.ts": `${RUN} export const fetchShugiinMembers = async () => ({ members: run.roster, asOf: run.asOf });`,
-  "sources/kokkai-speeches.ts": `${RUN} export const fetchSpeeches = async (s, house) => house === "shugiin" ? run.speeches.filter((x) => x.session === s) : [];`,
+  "sources/kokkai-speeches.ts": `${KOKKAI} export const fetchSpeeches = async (s, house) => kokkai(run.speeches).filter((x) => x.session === s && x.house === house);`,
   "sources/sangiin-votes.ts": `${RUN} const all = run.rollCalls ?? [];
     export const listRollCalls = async (s) => all.filter((r) => r.session === s).map((r) => ({ href: r.sourceUrl, title: r.title, dateJa: "" }));
     export const parseRollCall = (_html, url) => all.find((r) => r.sourceUrl === url); export const standingVoteNote = () => undefined;`,
-  "sources/shugiin-votes.ts": `${RUN} export const fetchShugiinRollCalls = async (s) => (run.shugiinVotes ?? []).filter((v) => v.rollCall.session === s);`,
+  "sources/shugiin-votes.ts": `${KOKKAI} export const fetchShugiinRollCalls = async (s) => kokkai(run.shugiinVotes).filter((v) => v.rollCall.session === s);`,
   "fetch.ts": `export const fetchText = async () => "";`,
   "sources/diet-sessions.ts": `${RUN} export const fetchDietSessions = async () => {
     if (run.dietSessions === null) throw new Error("会期一覧が読めない");
@@ -46,8 +59,8 @@ const STUBS: Record<string, string> = {
   "sources/shugiin-bills.ts": `${RUN} export const fetchShugiinBills = async (s) => (run.bills ?? []).filter((b) => b.session === s);`,
   "sources/shugiin-questions.ts": `export const fetchShugiinQuestions = async () => [];`,
   "sources/sangiin-questions.ts": `export const fetchSangiinQuestions = async () => [];`,
-  "sources/kokkai-attendance.ts": `export const fetchCommitteeAttendance = async () => [];`,
-  "sources/kokkai-committee.ts": `export const fetchCommitteeRosters = async () => [];`,
+  "sources/kokkai-attendance.ts": `${KOKKAI} export const fetchCommitteeAttendance = async (s) => kokkai(run.attendance).filter((m) => m.session === s);`,
+  "sources/kokkai-committee.ts": `${KOKKAI} export const fetchCommitteeRosters = async (s, house) => kokkai(run.rosters).filter((r) => r.session === s && r.house === house);`,
   "sources/kantei-cabinet.ts": `${RUN} export const fetchCabinetPosts = async () => ({ pages: [], posts: run.posts ?? [] });`,
 };
 
@@ -71,10 +84,10 @@ export async function resolve(spec, ctx, next) {
 }
 export async function load(url, ctx, next) {
   const r = await next(url, ctx);
-  if (url !== ${JSON.stringify(new URL("cli.ts", src).href)}) return r;
+  if (!${JSON.stringify(["cli.ts", "session-check-cli.ts"].map((f) => new URL(f, src).href))}.includes(url)) return r;
   const before = r.source.toString();
   const source = before.replace(/new URL\\(\\s*"\\.\\.\\/\\.\\.\\/\\.\\.\\/data\\/"\\s*,\\s*import\\.meta\\.url\\s*\\)/, ${JSON.stringify(JSON.stringify(dataUrl))});
-  if (source === before) throw new Error("cli.ts の DATA を差し替えられなかった");
+  if (source === before) throw new Error(url + " の DATA を差し替えられなかった");
   return { ...r, source };
 }
 `);
@@ -118,6 +131,21 @@ async function runOnce(before: readonly EtlRun[], last: EtlRun): Promise<Publish
   const { stdout, stderr } = await run(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/cli.ts"), ...last.sessions.map(String)],
     { cwd: join(repo, "packages/etl"), env: { ...process.env, ETL_RUN_FIXTURE: fixture }, timeout: 180_000, maxBuffer: 32 * 1024 * 1024 });
   return { data, log: stdout + stderr };
+}
+
+/** `runs` のあとの公開データに、日次の最後の照合（`session-check-cli.ts`）を流した結果。`day` はそのときの相手のサイト。 */
+export async function checkAfter(runs: readonly EtlRun[], day: EtlRun): Promise<{ code: number; log: string }> {
+  const { data } = await publishedAfter(runs);
+  const work = await mkdtemp(join(tmpdir(), "giinrecord-etl-check-"));
+  await cp(data, join(work, "data"), { recursive: true });
+  const hook = await writeHook(work);
+  const fixture = join(work, "run.json");
+  await writeFile(fixture, JSON.stringify(day));
+  return new Promise((done) => {
+    execFile(process.execPath, ["--import", "tsx", "--import", hook, join(repo, "packages/etl/src/session-check-cli.ts")],
+      { cwd: join(repo, "packages/etl"), env: { ...process.env, ETL_RUN_FIXTURE: fixture }, timeout: 180_000 },
+      (err, stdout, stderr) => done({ code: err ? 1 : 0, log: stdout + stderr }));
+  });
 }
 
 /** 空の `data/` から順に走らせる。どれかの実行が止まれば、その出力を持つ例外になる。返す `data` は呼び出しごとの写し。 */
