@@ -102,10 +102,10 @@ export function parseBill(html: string, sourceUrl: string): Bill {
   const proposerText = cell("発議者") || undefined;
   const submitterText = cell("提出者") || undefined;
   const submitterKind = cell("提出者区分") || undefined;
-  const status = statusOf(root);
+  const status = statusOf(root, sourceUrl);
   const plenary: Bill["plenary"] = [];
   for (const table of root.querySelectorAll('table[summary="参議院本会議経過情報"]')) {
-    const decision = squash(cellAfter(table, "議決") ?? "");
+    const decision = resultCell(table, ["議決"], sourceUrl);
     if (!decision) continue;
     const rollCallIds = rowsOf(table, "採決方法").flatMap((tr) => tr.querySelector("a[href]")?.getAttribute("href")?.match(/\/(\d+-\d{4}-v\d+)\.htm$/i)?.[1] ?? []);
     plenary.push(...(rollCallIds.length > 0 ? rollCallIds.map((rollCallId) => ({ decision, rollCallId })) : [{ decision }]));
@@ -141,18 +141,28 @@ export function parseProposers(text: string): string[] {
     .filter(Boolean);
 }
 
+/** 委員会の結果の欄の名前。第221回のページは 2026-09 から「議決」、第220回までは「議決・継続結果」（2026-12-31 確認）。 */
+const COMMITTEE_RESULT = ["議決・継続結果", "議決"];
+
+/** 欄はあって空なら ""（未議決）。欄そのものが無ければ、名前が変わって読めていないので止める。 */
+function resultCell(table: HTMLElement, headers: readonly string[], sourceUrl: string): string {
+  const text = headers.map((h) => cellAfter(table, h)).find((t) => t !== undefined);
+  if (text === undefined) throw new BillParseError(`${table.getAttribute("summary")}に「${headers.join("」「")}」の欄がありません`, sourceUrl);
+  return squash(text);
+}
+
 /** 同じ日付なら後に並ぶブロック（より後の段階）を採る。 */
-function statusOf(root: HTMLElement): string | undefined {
+function statusOf(root: HTMLElement, sourceUrl: string): string | undefined {
   const stages: { label: string; date: string; text: string }[] = [];
   const add = (label: string, date: string | undefined, text: string) => { if (date && text) stages.push({ label, date, text }); };
   for (const house of ["参議院", "衆議院"]) {
     for (const table of root.querySelectorAll(`table[summary="${house}委員会等経過情報"]`)) {
       const committee = squash(cellAfter(table, "付託委員会等") ?? "");
       const date = warekiToIso(cellAfter(table, "議決日") ?? "") ?? warekiToIso(cellAfter(table, "本付託日") ?? "");
-      add(`${house} ${committee}`.trim(), date, squash(cellAfter(table, "議決・継続結果") ?? ""));
+      add(`${house} ${committee}`.trim(), date, resultCell(table, COMMITTEE_RESULT, sourceUrl));
     }
     for (const table of root.querySelectorAll(`table[summary="${house}本会議経過情報"]`)) {
-      add(`${house}本会議`, warekiToIso(cellAfter(table, "議決日") ?? ""), squash(cellAfter(table, "議決") ?? ""));
+      add(`${house}本会議`, warekiToIso(cellAfter(table, "議決日") ?? ""), resultCell(table, ["議決"], sourceUrl));
     }
   }
   for (const table of root.querySelectorAll('table[summary="その他の情報"]')) {

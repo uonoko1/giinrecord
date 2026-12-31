@@ -104,6 +104,11 @@ export function RollCallsPage({
           </p>
           <h1 className="rollcall-title">{pageTitle(session)}</h1>
           <p className="rollcall-note">参議院本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票が無く、衆議院は個人の投票記録を公開していません。</p>
+          <p className="rollcall-note">
+            内閣総理大臣の指名は、賛成か反対かの採決ではないので載せていません。どの議員がだれを指名したかは、
+            <a href="https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html" target="_blank" rel="noopener noreferrer">参議院の本会議投票結果</a>
+            の PDF にあります。
+          </p>
         </header>
 
         <div className="rollcalls-filter">

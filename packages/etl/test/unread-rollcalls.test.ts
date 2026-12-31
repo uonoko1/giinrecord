@@ -1,0 +1,38 @@
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setCacheDirForTest, setFetchDepsForTest } from "../src/fetch.ts";
+import { unreadRollCalls } from "../src/unread-rollcalls.ts";
+
+const page = (name: string) => readFileSync(new URL(`./fixtures/${name}.htm`, import.meta.url), "utf-8");
+const url = (id: string) => `https://www.sangiin.go.jp/japanese/touhyoulist/${id.split("-")[0]}/${id}.htm`;
+const LIST = `<table><tr><th class="touhyo_date">令和08年12月23日</th><td><a href="222-1223-v001.htm">載っている採決</a></td></tr>
+  <tr><td><a href="222-1223-v002.htm">起立採決</a></td></tr><tr><td><a href="222-1223-v003.htm">会期に合わない採決</a></td></tr>
+  <tr><td><a href="222-1223-v004.htm">読めなかった採決</a></td></tr></table>`;
+const SITE: Record<string, string> = {
+  "https://www.sangiin.go.jp/japanese/touhyoulist/222/vote_ind.htm": LIST,
+  [url("222-1223-v002")]: page("216-1224-v001"),
+  [url("222-1223-v004")]: page("221-0605-v001"),
+};
+let dir: string;
+
+before(async () => {
+  dir = await mkdtemp(join(tmpdir(), "giinrecord-unread-"));
+  await mkdir(join(dir, "rollcalls"));
+  await writeFile(join(dir, "rollcalls/index.json"), JSON.stringify([{ session: 222, sourceUrl: url("222-1223-v001") }]));
+  await writeFile(join(dir, "misfiled-rollcalls.json"), JSON.stringify([{ session: 222, sourceUrl: url("222-1223-v003") }]));
+  setCacheDirForTest(join(dir, "cache"));
+  setFetchDepsForTest({ sleep: async () => undefined, fetch: async (u) => new Response(SITE[String(u)], { status: SITE[String(u)] ? 200 : 404 }) });
+});
+after(async () => {
+  setCacheDirForTest(undefined);
+  setFetchDepsForTest(undefined);
+  await rm(dir, { recursive: true });
+});
+
+test("一覧に在って data/ に無い採決だけを、件名と URL つきで返す（起立採決と、会期に合わず載せない採決は数えない）", async () => {
+  assert.deepEqual(await unreadRollCalls(dir, [222]), [{ href: url("222-1223-v004"), title: "読めなかった採決", dateJa: "令和08年12月23日" }]);
+});

@@ -81,7 +81,13 @@ export function toBillKind(kindText: string): BillKind {
 export function parseShugiinBill(html: string, sourceUrl: string, list?: { status?: string }): Bill {
   // 空欄のセルは span が閉じないまま </TD> になっており、そのままでは parser が内容セルを落として次の行の項目名を拾う。
   const root = parse(html.replace(/(<span[^>]*>[^<]*)<\/TD>/gi, "$1</span></TD>"));
-  const cell = (label: string) => squash(valueCell(root, label) ?? "");
+  // どの議案のページにも項目名は在り、値が無ければ空欄になっている。項目名が無いのは、名前が変わって読めていないとき。
+  const cell = (label: string): string => {
+    const text = valueCell(root, label);
+    if (text === undefined) throw new ShugiinBillParseError(`「${label}」の欄がありません`, sourceUrl);
+    return squash(text);
+  };
+  const optional = (label: string): string => squash(valueCell(root, label) ?? "");
   const title = cell("議案件名");
   if (!title) throw new ShugiinBillParseError("議案件名が取得できません", sourceUrl);
   const kindText = cell("議案種類");
@@ -93,7 +99,7 @@ export function parseShugiinBill(html: string, sourceUrl: string, list?: { statu
   const kind = toBillKind(kindText);
 
   const submitterText = cell("議案提出者");
-  const submitterGroups = parseGroupList(cell("議案提出会派"));
+  const submitterGroups = parseGroupList(optional("議案提出会派"));
   const submitterNames = valueCell(root, "議案提出者一覧");
   const supporterNames = valueCell(root, "議案提出の賛成者");
   const shugiin = splitDateResult(cell("衆議院審議終了年月日／衆議院審議結果"));
@@ -101,7 +107,9 @@ export function parseShugiinBill(html: string, sourceUrl: string, list?: { statu
   const promulgation = splitDateResult(cell("公布年月日／法律番号"));
   const received = compact({ shugiin: warekiToIso(cell("衆議院議案受理年月日")), sangiin: warekiToIso(cell("参議院議案受理年月日")) });
   const result = compact({ shugiin: shugiin.text, sangiin: sangiin.text, promulgated: promulgation.date, lawNumber: promulgation.text });
-  const stance = groupStance(cell("衆議院審議時会派態度"), cell("衆議院審議時賛成会派"), cell("衆議院審議時反対会派"));
+  // 古い回次のページには会派態度の項目そのものが無い（第142回で確認）。第200回から後は全部に在る。
+  const stanceCell = session < 200 ? optional : cell;
+  const stance = groupStance(stanceCell("衆議院審議時会派態度"), stanceCell("衆議院審議時賛成会派"), stanceCell("衆議院審議時反対会派"));
   const referral = compactObject({
     shugiinPreliminary: referralEntry("shugiin", cell("衆議院予備付託年月日／衆議院予備付託委員会")),
     shugiin: referralEntry("shugiin", cell("衆議院付託年月日／衆議院付託委員会")),

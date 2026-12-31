@@ -149,6 +149,22 @@ describe("実HTML: 経過ページ keika/*.htm", () => {
   });
 });
 
+test("経過ページの項目名が変わったら、空欄と同じに扱わず、どのページの何が無いかを言って止まる", () => {
+  const html = fixture("shugiin-keika-1DE0296");
+  parseShugiinBill(html, keika("1DE0296"));
+  for (const label of ["参議院審議終了年月日／参議院審議結果", "衆議院付託年月日／衆議院付託委員会", "衆議院審議時賛成会派"]) {
+    assert.equal(html.split(label).length, 2, label);
+    assert.throws(() => parseShugiinBill(html.replace(label, "新しい項目名"), keika("1DE0296")), (e: Error) => e.message.includes(`「${label}」の欄がありません`) && e.message.includes("1DE0296"));
+  }
+});
+
+test("会派態度の項目がもともと無い古い回次のページは、態度の無い議案として読む", () => {
+  const html = fixture("shugiin-keika-1DE0296").replace(/衆議院審議時/g, "").replace(/(議案提出回次[\s\S]*?<span[^>]*>)\d+/, "$1142");
+  const bill = parseShugiinBill(html, keika("1DE0296"));
+  assert.equal(bill.session, 142);
+  assert.equal(bill.shugiinGroupStance, undefined);
+});
+
 describe("会派名の表記ゆれ（テーブル駆動）", () => {
   const table: [string, string[]][] = [
     ["自由民主党・無所属の会; 日本維新の会", ["自由民主党・無所属の会", "日本維新の会"]],

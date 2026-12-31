@@ -71,6 +71,8 @@
 | `action_required` の run が出る | fork 由来ではないので通常は出ない。出た場合はワークフローが `actions/runs/{id}/approve` を試みる | 承認できない（権限）なら Actions UI で承認 |
 | Deploy が `waiting` のまま | environment に required reviewers が設定された（**いまは 3 つとも置いていない**ので通常は起きない。#659） | `gh api repos/uonoko1/giinrecord/environments` で `protection_rules` を見る。ETL 側からは承認しない（人が判断する） |
 | `召集された国会が data/ に入っているか` で赤 | 召集から 7 日たった国会が入っていない、または国会会期一覧が読めない（#1643）。その日のデータは公開済み | `Run ETL` のログの `::warning::第N回` が、揃っていない一覧の URL を名指しする。公開されているのに読めないならパーサーを直す |
+| 同じステップで `参議院の投票結果一覧に在る採決が data/ に無い` | 直近 5 回次の一覧に在る採決のページが読めず、飛ばしたまま公開した。ほかのデータは公開済み | メッセージの URL のページを実 HTML のフィクスチャにして、`sources/sangiin-votes.ts` を直す |
+| `Run ETL` が `…の欄がありません` で止まる | 議案のページの項目名が変わった。値を空欄として公開しないように止めている（第221回の委員会の結果の欄は「議決・継続結果」から「議決」に変わり、審議状況が 3 か月消えていた） | メッセージの URL のページで新しい項目名を確かめ、`sources/sangiin-bills.ts` か `sources/shugiin-bills.ts` に足す |
 | `見出しのフォントに無い字が data/ に無いか` で赤 | 新しい議員の氏名などに、見出しのフォントに無い字が入った。データは公開済みで、その字は端末の書体で出ている | `docs/ops/fonts.md` の手順 B でフォントを作り直す PR を出す |
 | 失敗 Issue が作られない | `issues: write` 権限・`etl`/`infra` label の欠落 | run ログの `Open failure Issue` ステップを見る。label は存在しないと API が 422 を返すので事前に作っておく |
 | 同じ失敗で Issue が増える | タイトルが変わった／前の Issue を close していた | タイトルは `FAILURE_ISSUE_TITLE` で固定。直したら close、直るまで open のままにする |
