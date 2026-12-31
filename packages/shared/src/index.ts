@@ -305,6 +305,30 @@ export interface RollCall {
   sourceUrl: string;
 }
 
+/**
+ * 内閣総理大臣の指名の投票 1 回分（`nominations.json` の 1 行）。決選投票は別の 1 回。
+ * 賛否ではなく、だれの氏名を書いたかの記録なので、`RollCall` にも賛否の集計にも入れない。
+ */
+export interface Nomination {
+  id: string;          // 参院は投票結果 PDF の名前 "221-0218-v001"、衆院 "221-0218-n001"
+  house: House;
+  session: number;
+  date: string;        // ISO date
+  title: string;       // 原文（例「内閣総理大臣の指名（１回目の投票）」）
+  /** 投票総数 */
+  total: number;
+  /** 公表された得票（事実。公表の順）。`ballot` は氏名、または「無効」「白票」 */
+  tallies: { ballot: string; count: number }[];
+  /** 議員ごとの投票（事実。公表の順）。氏名の載っていない議員は、理由が書かれていないので行を作らない。衆院の `group` は空文字 */
+  votes: { memberId: MemberId; nameText: string; group: string; ballot: string }[];
+  /** 結果について一次資料に書かれた文（原文）。書かれていなければ省略 */
+  outcomeText?: string;
+  sourceUrl: string;
+}
+
+/** 候補者の氏名ではない `ballot`。 */
+export const NOT_A_NOMINEE: ReadonlySet<string> = new Set(["無効", "白票"]);
+
 export interface Speech {
   id: string;          // NDL speechID
   session: number;     // 会議録の回次（API の session）
@@ -364,9 +388,9 @@ export interface Question {
 export type SourceHouse = "sangiin" | "shugiin" | "both";
 /**
  * roster=議員一覧 / vote=投票結果 / speech=会議録(発言) / committee=会議録(委員会) /
- * bill=議案情報 / question=質問主意書 / cabinet=官邸の閣僚等名簿（#1152）
+ * bill=議案情報 / question=質問主意書 / cabinet=官邸の閣僚等名簿（#1152） / nomination=内閣総理大臣の指名の投票
  */
-export type SourceKind = "roster" | "vote" | "speech" | "committee" | "bill" | "question" | "cabinet";
+export type SourceKind = "roster" | "vote" | "speech" | "committee" | "bill" | "question" | "cabinet" | "nomination";
 
 export interface DatasetSource {
   name: string;

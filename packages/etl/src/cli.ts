@@ -1,7 +1,10 @@
 import { fileURLToPath } from "node:url";
-import type { Bill as SharedBill, House, Member, Question, RollCall, Speech } from "@seiji-kiroku/shared";
-import { listRollCalls, parseRollCall, RollCallParseError, standingVoteNote } from "./sources/sangiin-votes.ts";
+import type { Bill as SharedBill, House, Member, Nomination, Question, RollCall, Speech } from "@seiji-kiroku/shared";
+import { listRollCalls, parseRollCall, RollCallParseError, standingVoteNote, voteListUrl } from "./sources/sangiin-votes.ts";
 import { voteSearchUrl } from "./sources/shugiin-votes.ts";
+import { fetchSangiinNominations } from "./sources/sangiin-nominations.ts";
+import { nominationSearchUrl } from "./sources/shugiin-nominations.ts";
+import { lostNominations, readNominations } from "./nominations.ts";
 import { votedBillIds } from "./link-shugiin-votes.ts";
 import { fetchMembers, memberListUrl, unmatchedGroups } from "./sources/sangiin-members.ts";
 import { fetchShugiinMembers, memberListUrl as shugiinMemberListUrl, unmatchedShugiinGroups } from "./sources/shugiin-members.ts";
@@ -158,7 +161,8 @@ const unmatched: UnmatchedRow[] = [...(previousKokkai?.unmatched ?? [])];
 const groupMismatch: GroupMismatch[] = [];
 const dietSessions = await currentDietSessions(DATA);
 const misfiledRollCalls = [...(await carriedMisfiled(DATA, plan.carried)), ...(previousKokkai?.misfiled ?? [])];
-const addRollCall = (rc: RollCall) => {
+const nominations: Nomination[] = [];
+const link = <T extends RollCall | Nomination>(rc: T, linked: T[]): void => {
   const misfiled = misfiledRollCall(rc, dietSessions);
   if (misfiled) {
     misfiledRollCalls.push(misfiled);
@@ -166,10 +170,11 @@ const addRollCall = (rc: RollCall) => {
     return;
   }
   const matched = matchVotes(rc, rc.house === "shugiin" ? shugiin.members : members);
-  rollCalls.push(matched.rollCall);
+  linked.push(matched.rollCall);
   unmatched.push(...matched.unmatched);
   groupMismatch.push(...matched.groupMismatch);
 };
+const addRollCall = (rc: RollCall) => link(rc, rollCalls);
 // パースできなかったページ（未知のレイアウト等）。回次ごとに件数を出し、最後にまとめて再掲する（#219 のバックフィルで
 // どの回次が取れなかったかを運用者が特定できるように）。推定で埋めることはしない。
 const parseFailures: { session: number; sourceUrl: string; message: string }[] = [];
@@ -239,6 +244,14 @@ if (lostMatches.length) {
   refuseToPublish(`carried roll calls lost matched votes after re-matching (missing roster session?): ${lostMatches.length} roll calls, ${votes} votes`,
     lostMatches.map((l) => `${l.id}: ${l.before} -> ${l.after} votes with memberId`));
 }
+// 内閣総理大臣の指名（賛否ではないので採決に混ぜない）。本人と確かめられる、名簿が覆う回次だけ。引き継ぐ回次の分も名簿と突合し直す。
+const previousNominations = await readNominations(DATA);
+const fetchedNominations = [...kokkai.nominations, ...(previousKokkai?.nominations ?? [])];
+for (const session of nameMatchableTargets) fetchedNominations.push(...(await fetchSangiinNominations(session, (e) => console.warn(`skip: ${e.message}`))));
+for (const n of [...fetchedNominations, ...previousNominations.filter((p) => !targets.includes(p.session))]) link(n, nominations);
+for (const n of nominations) console.log(`nomination ${n.id}: ${n.votes.length} votes, ${n.votes.filter((v) => v.memberId).length} matched`);
+const goneNominations = lostNominations(previousNominations, nominations);
+if (goneNominations.length) refuseToPublish("prime minister nominations lost since the previous output (matched votes)", goneNominations, "data/ is unchanged.");
 // 可決/否決は投票結果ページに無いので、参院 議案情報（事実）から取り、採決に紐づける（Issue #26）。引き継ぐ回次の分は前回出力の result から戻す。
 const allBills: Bill[] = [];
 for (const session of targets) {
@@ -488,6 +501,7 @@ const dataset = {
     return billUrl ? { ...rc, billUrl } : rc;
   }),
   bills: shugiinMatched.bills,
+  nominations,
   unmatched,
   unmatchedBills,
   unmatchedGroups: [...groupsUnknown, ...shugiinGroupsUnknown],
@@ -503,8 +517,11 @@ const dataset = {
       ...rosters.map(({ session: s }) => ({ name: `参議院 議員一覧（第${s}回）`, url: memberListUrl(s), fetchedAt, house: "sangiin" as const, kind: "roster" as const })),
       { name: `衆議院 議員一覧（${shugiin.asOf ?? "取得日"}現在）`, url: shugiinMemberListUrl(1), fetchedAt, house: "shugiin" as const, kind: "roster" as const },
       { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
+      ...nameMatchableTargets.filter((s) => nominations.some((n) => n.house === "sangiin" && n.session === s))
+        .map((s) => ({ name: `参議院 内閣総理大臣の指名 投票結果（第${s}回）`, url: voteListUrl(s), fetchedAt, house: "sangiin" as const, kind: "nomination" as const })),
       ...(previousKokkai?.sources ?? [
         { name: "国会会議録検索システム 検索用API（衆議院 本会議の記名投票）", url: voteSearchUrl(Math.min(...shugiinCovered), memberSession), fetchedAt, house: "shugiin" as const, kind: "vote" as const },
+        { name: "国会会議録検索システム 検索用API（衆議院 内閣総理大臣の指名）", url: nominationSearchUrl(Math.min(...shugiinCovered), memberSession), fetchedAt, house: "shugiin" as const, kind: "nomination" as const },
         { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
         { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(Math.min(...shugiinTargets), 1, "shugiin", SPEECH_SCOPE, memberSession), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
         { name: "国会会議録検索システム 検索用API（参議院 委員会の出席者欄）", url: attendancePageUrl(memberSession), fetchedAt, house: "sangiin" as const, kind: "committee" as const },

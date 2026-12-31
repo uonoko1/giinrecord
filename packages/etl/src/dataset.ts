@@ -1,10 +1,11 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { readFileSync, type Dirent } from "node:fs";
 import { join } from "node:path";
-import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, DietSession, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, MisfiledRollCall, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, BillSessionCount, BillSummary, DatasetMeta, DietSession, MemberAssemblyCount, MemberDetail, MemberSpeeches, MemberSummary, MisfiledRollCall, Nomination, RollCall, RollCallSummary } from "@seiji-kiroku/shared";
 import type { Aggregated } from "./aggregate.ts";
 import { billReferralViolations } from "./bill-referral-check.ts";
 import { rollCallHouseViolations } from "./link-shugiin-votes.ts";
+import { NOMINATIONS_FILE, nominationViolations, readNominations, sortNominations } from "./nominations.ts";
 import { DIET_ASSEMBLY_IDS } from "./assemblies.ts";
 import { isDietMemberRow, kanaNameRatioExceeds, membersByAssembly, mergeAssemblies, mergeMemberIndex, readMemberIndex, validateLocalAssemblies } from "./local-assemblies.ts";
 export { membersByAssembly } from "./local-assemblies.ts";
@@ -38,6 +39,8 @@ export interface Dataset extends Aggregated {
   rollCallDetails: RollCall[];
   /** 議案（衆院 議案情報から。Issue #72）。`bills/{提出回次}/{id}.json` と `bills/index.json` になる。 */
   bills: Bill[];
+  /** 内閣総理大臣の指名の投票。 */
+  nominations: Nomination[];
   /**
    * 名寄せできなかった票（rollCallId）・発言（speechId）・参法の発議者 / 衆院 議案の提出者・賛成者（billId）・
    * 質問主意書の提出者（questionId）・委員会出席の発議者（meetingId）。
@@ -118,6 +121,7 @@ export async function writeDataset(dir: string, ds: Dataset): Promise<void> {
   for (const b of bills) await put(`bills/${b.session}/${b.id}.json`, b);
   // 未突合は回次別に分ける（#219。第142〜199回は全票が未突合で単一ファイルだと百万行規模になる）
   await writeUnmatched(dir, ds.unmatched);
+  await put(NOMINATIONS_FILE, sortNominations(ds.nominations));
   await put("unmatched-bills.json", ds.unmatchedBills);
   await put("unmatched-groups.json", ds.unmatchedGroups);
   await put("group-mismatch.json", ds.groupMismatch);
@@ -155,7 +159,7 @@ const KEIKA_SOURCE = /^https:\/\/www\.shugiin\.go\.jp\/internet\/itdb_gian\.nsf\
 const BILL_SOURCE = /^https:\/\/www\.sangiin\.go\.jp\/japanese\/joho1\/kousei\/gian\/\d+\/meisai\/m\d+\.htm$/;
 const SOURCE_HOUSES = new Set(["sangiin", "shugiin", "both"]);
 /** `meta.sources[].kind`。議員ページの出典の絞り込み（#339）が読む。`cabinet` は閣僚等名簿（#1152。house は `both`）。 */
-const SOURCE_KINDS = new Set(["roster", "vote", "speech", "committee", "bill", "question", "cabinet"]);
+const SOURCE_KINDS = new Set(["roster", "vote", "speech", "committee", "bill", "question", "cabinet", "nomination"]);
 const STANCE_VALUES = new Set(["賛成", "反対"]);
 /** question 行の sourceUrl は衆院 質問答弁情報の経過ページか参院 質問主意書の詳細ページ（提出日・提出者の一次資料、#106）。 */
 const QUESTION_SOURCE = /^https:\/\/(?:www\.shugiin\.go\.jp\/internet\/itdb_shitsumon\.nsf\/html\/shitsumon\/\d+\.htm|www\.sangiin\.go\.jp\/japanese\/joho1\/kousei\/syuisyo\/\d+\/meisai\/m\d+\.htm)$/;
@@ -339,6 +343,9 @@ export async function validateDataset(dir: string): Promise<string[]> {
   const dietSessions = await read<DietSession[]>(DIET_SESSIONS_FILE);
   if (dietSessions) v.push(...sessionDateViolations(summaries, dietSessions));
   await read<MisfiledRollCall[]>(MISFILED_FILE);
+  const nominations = await readNominations(dir);
+  if (nominations.length) await read(NOMINATIONS_FILE);
+  v.push(...nominationViolations(nominations, ids, new Set(summaries.map((s) => s.id)), (id, name) => unmatchedVoteKeys.has(`${id}\t${name}`)));
   let matchedVotes = 0;
   const readRollCalls: [rel: string, rc: RollCall][] = [];
   for (let i = 0; i < summaries.length; i++) {
@@ -411,14 +418,14 @@ export async function validateDataset(dir: string): Promise<string[]> {
   if (mismatch !== undefined) {
     if (!Array.isArray(mismatch)) v.push("group-mismatch.json: must be an array");
     else {
-      const rollCallIds = new Set(summaries.map((s) => s.id));
+      const rollCallIds = new Set([...summaries, ...nominations].map((s) => s.id));
       mismatch.forEach((row: unknown, i) => {
         const rec = (row && typeof row === "object" ? row : {}) as Record<string, unknown>;
         for (const key of MISMATCH_KEYS) {
           if (typeof rec[key] !== "string" || rec[key] === "") v.push(`group-mismatch.json[${i}]: ${key} must be a non-empty string`);
         }
         if (typeof rec.memberId === "string" && rec.memberId && !ids.has(rec.memberId)) v.push(`group-mismatch.json[${i}]: memberId ${rec.memberId} not in members/index.json`);
-        if (typeof rec.rollCallId === "string" && rec.rollCallId && !rollCallIds.has(rec.rollCallId)) v.push(`group-mismatch.json[${i}]: rollCallId ${rec.rollCallId} not in rollcalls/index.json`);
+        if (typeof rec.rollCallId === "string" && rec.rollCallId && !rollCallIds.has(rec.rollCallId)) v.push(`group-mismatch.json[${i}]: rollCallId ${rec.rollCallId} not in rollcalls/index.json or ${NOMINATIONS_FILE}`);
       });
     }
   }

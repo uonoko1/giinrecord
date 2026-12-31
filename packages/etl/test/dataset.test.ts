@@ -46,6 +46,7 @@ function realDataset(): Dataset {
     assemblies: dietAssemblies(221),
     rollCallDetails: rollCalls,
     bills: [realBill("1DE153E", "衆議院で閉会中審査"), realBill("1DE14D6", "成立"), realBill("1DE115E", "衆議院で閉会中審査")],
+    nominations: [],
     unmatched: [],
     unmatchedBills: [{ rollCallId: "221-0724-v001", title: rollCalls[1].title, sourceUrl: rollCalls[1].sourceUrl }],
     unmatchedGroups: [{ group: "新党", memberIds: ["m_000001"], sourceUrl: ROSTER }],

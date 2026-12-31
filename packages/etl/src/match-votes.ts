@@ -2,7 +2,10 @@ import type { Member, MemberId, RollCall } from "@seiji-kiroku/shared";
 import { groupAt } from "./group-history.ts";
 import { matchesGroup } from "./sources/sangiin-groups.ts";
 
-/** 名寄せできなかった氏名表記。`data/unmatched.json` の1行（運用者が確認する）。 */
+/** 議員ごとの票がある投票。採決（`RollCall`）と、内閣総理大臣の指名（`Nomination`）。 */
+type Ballot = Pick<RollCall, "id" | "session" | "date"> & { votes: { memberId: MemberId; nameText: string; group: string }[] };
+
+/** 名寄せできなかった氏名表記。`data/unmatched.json` の1行（運用者が確認する）。`rollCallId` は採決か指名の投票の id。 */
 export interface Unmatched {
   nameText: string;
   group: string;
@@ -47,10 +50,10 @@ export function normalizeName(s: string): string {
  * 同じ形で現れるので、運用者は data/group-mismatch.json を確認する。
  * 同じ memberId が1採決内に2回出るのはデータ異常なので例外。
  */
-export function matchVotes(
-  rollCall: RollCall,
+export function matchVotes<T extends Ballot>(
+  rollCall: T,
   members: readonly Member[],
-): { rollCall: RollCall; unmatched: Unmatched[]; groupMismatch: GroupMismatch[] } {
+): { rollCall: T; unmatched: Unmatched[]; groupMismatch: GroupMismatch[] } {
   const byName = indexByName(members);
   const unmatched: Unmatched[] = [];
   const groupMismatch: GroupMismatch[] = [];
