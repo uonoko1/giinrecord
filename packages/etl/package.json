@@ -7,6 +7,7 @@
     "etl": "tsx src/cli.ts",
     "etl:districts": "tsx src/districts-cli.ts",
     "etl:cabinet-history": "tsx src/cabinet-history-cli.ts",
+    "etl:bill-links": "tsx src/bill-links-cli.ts",
     "etl:law-abbreviations": "tsx src/law-abbreviations-cli.ts",
     "etl:local": "tsx src/local-cli.ts",
     "typecheck": "tsc --noEmit",
