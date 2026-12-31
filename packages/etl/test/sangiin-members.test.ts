@@ -46,6 +46,12 @@ test("プロフィールリンクの無い行はスキップされ、議員が1�
   assert.throws(() => parseMemberList(h, SRC, 221), /no members parsed/);
 });
 
+test("議員の行を 1 つでも読み落としたら例外（名簿から外れた人と区別がつかない）", () => {
+  const row = (pid: string, cells: string) => `<tr><td><a href="../profile/${pid}.htm">甲 乙</a></td>${cells}</tr>`;
+  const html = `<table>${row("7000001", "<td>こう おつ</td><td>自民</td><td>比例</td><td>令和10年7月25日</td>")}${row("7000002", "<td>こう おつ</td><td>自民</td>")}</table>`;
+  assert.throws(() => parseMemberList(html, SRC, 221), /parsed 1 members but found 2 profile links/);
+});
+
 test("同じ永続IDに解決する行が2つあれば例外（衝突を黙って通さない）", () => {
   const row = (pid: string) => `<tr><td><a href="../profile/${pid}.htm">甲 乙</a></td><td>こう おつ</td><td>自民</td><td>比例</td><td>令和10年7月25日</td><td></td></tr>`;
   assert.throws(() => parseMemberList(`<table>${row("7000001")}${row("5000001")}</table>`, SRC, 221), /duplicate member id/);

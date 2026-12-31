@@ -55,6 +55,9 @@ export function parseMemberList(html: string, sourceUrl: string, session: number
   }
   // 0 名は表が無いかリンク形式が変わったときにしか起きない。[] を返すと cli.ts がコミット済みの index.json を空で上書きする。
   if (out.length === 0) throw new Error(`no members parsed from ${sourceUrl} (session ${session}): page layout may have changed`);
+  // 読み落とした行は「名簿から外れた人」と区別がつかない（衆院の名簿と同じ検査）。
+  const links = html.match(/profile\/\d+\.htm/g)?.length ?? 0;
+  if (links !== out.length) throw new Error(`parsed ${out.length} members but found ${links} profile links in ${sourceUrl}: page layout may have changed`);
   const seen = new Set<string>();
   for (const { id } of out) {
     if (seen.has(id)) throw new Error(`duplicate member id: ${id}`);

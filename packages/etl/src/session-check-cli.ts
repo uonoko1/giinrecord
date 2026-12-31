@@ -2,11 +2,12 @@ import { fileURLToPath } from "node:url";
 import { readSessionsOnDisk } from "./dataset.ts";
 import { OVERDUE_DAYS, overdueSessions, recentSessions, todayInJapan } from "./default-sessions.ts";
 import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
+import { fetchCommitteeRosters } from "./sources/kokkai-committee.ts";
 import { fetchShugiinRollCalls } from "./sources/shugiin-votes.ts";
 import { unreadRollCalls } from "./unread-rollcalls.ts";
 
 /**
- * 召集された国会と、参院の投票結果一覧に在る採決が `data/` に入っているかを、公式の一覧と照合し、衆院の記名投票の会議録が読めるかも見る（#1643）。日次の最後に走る。
+ * 召集された国会と、参院の投票結果一覧に在る採決が `data/` に入っているかを、公式の一覧と照合し、衆院の記名投票の会議録と、衆参の委員会の出席委員欄が読めるかも見る（#1643）。日次の最後に走る。
  * 第222回は、日次が毎日成功したまま 85 日間 1 件も取り込まれなかった。一覧が読めないときも、確かめられていないので失敗にする。
  */
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
@@ -30,5 +31,11 @@ for (const session of recent) {
     console.error(`::error::衆議院の記名投票が読めず、載せていない: ${e.message}`);
     process.exitCode = 1;
   });
+  for (const house of ["shugiin", "sangiin"] as const) {
+    await fetchCommitteeRosters(session, house, (u) => {
+      console.error(`::error::会議録の出席委員欄を最後まで読めず、委員会の役職が欠けている: ${u.date} ${u.meeting} ${u.sourceUrl}`);
+      process.exitCode = 1;
+    });
+  }
 }
 console.log(`国会会期一覧の ${sessions.length} 回次と照合: data/ の最新は第${latest}回、取り込めていない回次は ${overdue.length}、直近の回次で読めていない採決は ${unread.length}`);

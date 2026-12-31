@@ -247,3 +247,67 @@ describe("parseRosterHeader: 出席委員欄が無い本文は空を返す（例
     assert.deepEqual(parseRosterHeader("", "sangiin"), []);
   });
 });
+
+describe("連合審査会: 委員会ごとに名簿が並ぶ会議録", () => {
+  const roster = (name: string, house: "shugiin" | "sangiin") => {
+    const page = parseCommitteeRosterPage(fixture(name), 221, house);
+    assert.deepEqual(page.unread, []);
+    return page.rosters[0].members;
+  };
+  const rolesOf = (members: { role: string; nameText: string }[], name: string) => members.filter((m) => m.nameText === name).map((m) => m.role);
+
+  test("衆議院（第221回 内閣・法務・外務・安全保障）は、4 つの委員会の委員長・理事・委員を全員読む", () => {
+    const members = roster("kokkai-committee-shugiin-221-rengo", "shugiin");
+    assert.deepEqual(members.filter((m) => m.role === "委員長").map((m) => m.nameText), ["山下貴司", "井上英孝", "國場幸之助", "西村明宏"]);
+    assert.equal(members.filter((m) => m.role === "理事").length, 32);
+    assert.equal(members.at(-1)?.nameText, "田村智子");
+    assert.deepEqual(rolesOf(members, "保岡宏武"), ["委員", "理事"]);
+    assert.deepEqual(rolesOf(members, "平口洋"), [], "区切りの下の大臣は委員ではない");
+  });
+
+  test("2 つの委員会の委員を兼ねる人の出席は、1 つの会議で 1 回と数える（衆 井出庸生・参 足立康史）", () => {
+    assert.deepEqual(rolesOf(roster("kokkai-committee-shugiin-221-rengo", "shugiin"), "井出庸生"), ["委員"]);
+    assert.deepEqual(rolesOf(roster("kokkai-committee-sangiin-221-rengo", "sangiin"), "足立康史"), ["委員"]);
+  });
+});
+
+test("衆議院の分科会は「出席分科員」の欄から、主査・兼務・分科員を読む（第204回 予算委員会第一分科会）", () => {
+  const page = parseCommitteeRosterPage(fixture("kokkai-speech-shugiin-204-bunkakai-p1"), 204, "shugiin");
+  assert.deepEqual(page.unread, []);
+  const [{ meeting, members }] = page.rosters;
+  assert.equal(meeting, "予算委員会第一分科会 第2号");
+  assert.equal(members.length, 19);
+  assert.deepEqual(members[0], { role: "主査", nameText: "藤原崇" });
+  assert.deepEqual(members[1], { role: "分科員", nameText: "石川昭政" });
+  assert.deepEqual(members.filter((m) => m.role === "兼務").map((m) => m.nameText), ["安藤裕", "鈴木貴子"]);
+});
+
+describe("出席委員欄を最後まで読めない会議録は、止めずに unread で知らせる", () => {
+  const page = (house: "shugiin" | "sangiin", nameOfMeeting: string, lines: string[]) => parseCommitteeRosterPage({
+    numberOfRecords: 1, nextRecordPosition: null,
+    speechRecord: [{ speechID: "x_000", speechOrder: 0, nameOfMeeting, issue: "第1号", date: "2026-12-31", speech: lines.join("\r\n"), speechURL: "https://kokkai.ndl.go.jp/txt/x/0" }],
+  }, 222, house);
+  const unread = [{ meeting: "内閣委員会 第1号", date: "2026-12-31", sourceUrl: "https://kokkai.ndl.go.jp/txt/x/0" }];
+
+  test("欄の見出しが変わって 1 人も読めない", () => {
+    const p = page("shugiin", "内閣委員会", ["　出席した委員", "　　　理事　安藤たかお君"]);
+    assert.deepEqual([p.rosters, p.unread], [[], unread]);
+  });
+
+  test("衆議院: 知らない行で欄が切れたら、読めた人を残して知らせる", () => {
+    const p = page("shugiin", "内閣委員会", ["　出席委員", "　　　理事　安藤たかお君", "　　　〔オンライン〕", "　　　　　　長妻　　昭君"]);
+    assert.deepEqual([p.rosters[0].members.length, p.unread], [1, unread]);
+  });
+
+  test("参議院: 知らない役職の見出し・行があれば知らせる", () => {
+    const head = ["　　出席者は左のとおり。", "　　　　委員長　　　　　　　　　横沢　高徳君"];
+    const name = "　　　　　　　　　　　　　　　　井上　義行君";
+    assert.deepEqual(page("sangiin", "内閣委員会", [...head, "　　　　委　員", name]).unread, []);
+    assert.deepEqual(page("sangiin", "内閣委員会", [...head, "　　　　副委員長", name]).unread, unread);
+    assert.deepEqual(page("sangiin", "内閣委員会", [...head, "　　　　副委員長　井上　義行君"]).unread, unread);
+  });
+
+  test("本会議には出席委員欄が無いので知らせない", () => {
+    assert.deepEqual(parseCommitteeRosterPage(fixture("kokkai-committee-shugiin-221-plenary"), 221, "shugiin").unread, []);
+  });
+});

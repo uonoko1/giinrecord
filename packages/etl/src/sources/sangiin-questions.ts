@@ -68,11 +68,15 @@ export function parseSangiinQuestionList(html: string, sourceUrl: string): Sangi
 
 /**
  * 詳細ページ。構造（2026-08-23 確認）: table.list_c[summary="質問主意書情報"] が複数あり、
- * th は 件名 / 提出回次 / 提出番号 / 提出日 / 提出者 / 備考 / 転送日 / 答弁書受領日。
+ * th は 件名 / 提出回次 / 提出番号 / 提出日 / 提出者 / 備考 / 転送日 / 答弁書受領日。答弁の前も欄は在って空なので、欄が無ければ止める。
  */
 export function parseSangiinQuestion(html: string, sourceUrl: string, links: QuestionLinks): Question {
   const root = parse(html);
-  const value = (header: string) => squash(cellAfter(root, header) ?? "");
+  const value = (header: string) => {
+    const text = cellAfter(root, header);
+    if (text === undefined) throw new SangiinQuestionParseError(`「${header}」の欄がありません`, sourceUrl);
+    return squash(text);
+  };
   const title = value("件名");
   if (!title) throw new SangiinQuestionParseError("件名が取得できません", sourceUrl);
   const session = toInt(value("提出回次").replace(/\D/g, ""));
