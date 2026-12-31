@@ -5,6 +5,8 @@ import { ZipLookup } from "../components/ZipLookup";
 import { localAssemblies } from "../lib/assemblies";
 import { type Dataset, dataset as bundled, formatSessions, REPO_URL } from "../lib/dataset";
 import { formatDateTime } from "../lib/format";
+import { SHUGIIN_VOTES_NOTE } from "../lib/shugiin-votes-note";
+import { HOUSE_NAME, houseOf } from "../lib/rollcall";
 import { seoMeta, siteNameJsonLd } from "../lib/seo";
 import "../styles/pages.css";
 import { currentMembersOfHouse, membersByAssembly as bundledMembersByAssembly } from "../lib/members-by-assembly";
@@ -85,7 +87,7 @@ export default function Home({ data = bundled, membersByAssembly = bundledMember
                   <Link to={`/rollcalls/${rc.session}/${rc.id}`}>{rc.title}</Link>
                   <div className="list__meta">
                     <b>{formatDateTime(rc.date)}</b>
-                    {" ・ "}第{rc.session}回国会{" ・ "}
+                    {" ・ "}第{rc.session}回国会 {HOUSE_NAME[houseOf(rc)]}{" ・ "}
                     {rc.result}
                     {" ・ "}
                     {rc.totals.yes}–{rc.totals.no}
@@ -111,7 +113,7 @@ export default function Home({ data = bundled, membersByAssembly = bundledMember
               </div>
             ))}
           </div>
-          <p className="note">衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。議員ページでは、所属会派の態度を「推定」として分けて示します。</p>
+          <p className="note">{SHUGIIN_VOTES_NOTE}ほかの採決は、議員ページで、所属会派の態度を「推定」として分けて示します。</p>
         </section>
 
         <section className="section" aria-labelledby="sources-heading">

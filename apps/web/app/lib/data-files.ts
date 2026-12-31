@@ -9,7 +9,7 @@ import type { Assembly, Bill, LawAbbreviations, LocalRollCall, LocalRollCallSumm
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
-import { billOfRollCall, billTitle, decisionOf, districtOn } from "./rollcall";
+import { billOfRollCall, billTitle, decisionOf, districtInSession, districtOn } from "./rollcall";
 import { MOVED_DIET_ROLL_CALLS, MOVED_ROLL_CALLS } from "./moved-roll-calls";
 import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary } from "./data-contract";
 
@@ -129,8 +129,9 @@ function readTerms(dataDir: string, id: string): Promise<MemberDetail["terms"]> 
 
 /** 名簿と照合できていない票と、採決の日の選挙区が決まらない票には、`district` を付けない。 */
 export async function withDistricts(dataDir: string, rollCall: RollCall): Promise<RollCallWithDistricts> {
+  const districtOf = (terms: MemberDetail["terms"]) => (rollCall.house === "shugiin" ? districtInSession(rollCall.session, terms) : districtOn(rollCall.date, terms));
   const votes = rollCall.votes.map(async (v) => {
-    const district = v.memberId ? districtOn(rollCall.date, await readTerms(dataDir, v.memberId)) : undefined;
+    const district = v.memberId ? districtOf(await readTerms(dataDir, v.memberId)) : undefined;
     return district ? { ...v, district } : v;
   });
   return { ...rollCall, votes: await Promise.all(votes) };
@@ -142,11 +143,19 @@ export type RollCallBill = Pick<Bill, "session" | "kind" | "kindText" | "number"
 export interface RollCallOutcome {
   decision?: string;
   bill?: RollCallBill;
+  /** 衆議院の記名投票にかかった議案。まとめて採決することがある */
+  votedBills?: VotedBill[];
 }
+
+export type VotedBill = RollCallBill & Pick<Bill, "title">;
 
 export async function readRollCallOutcome(dataDir: string, rollCall: RollCall): Promise<RollCallOutcome> {
   const summary = (await readRollCallIndex(dataDir)).find((r) => r.id === rollCall.id);
   if (!summary) return {};
+  if (rollCall.house === "shugiin") {
+    const bills = await Promise.all((rollCall.billIds ?? []).map((id) => readJson<Bill>(path.join(dataDir, "bills", String(rollCall.session), `${id}.json`))));
+    return { decision: decisionOf(summary.result), votedBills: bills.filter((b) => b !== null).map((b) => ({ title: b.title, ...forPage(b) })) };
+  }
   const title = billTitle(summary.title);
   const index = (await readJson<Bill[]>(path.join(dataDir, "bills", "index.json"))) ?? [];
   const sameTitle = await Promise.all(index.filter((b) => b.title.trim() === title).map((b) => readJson<Bill>(path.join(dataDir, "bills", String(b.session), `${b.id}.json`))));
@@ -362,7 +371,7 @@ export async function readShugiinBillNameStats(dataDir: string): Promise<Shugiin
   };
 }
 
-type RollCallVotes = { session?: number; votes?: { memberId?: string }[] };
+type RollCallVotes = { house?: "shugiin"; session?: number; votes?: { memberId?: string }[] };
 
 /**
  * Sangiin votes linked to a member, per session (#274), read from each `rollcalls/{session}/{id}.json`.
@@ -376,7 +385,7 @@ export async function readSangiinVoteLinkStats(dataDir: string): Promise<Sangiin
   let linked = 0;
   const bySession = new Map<number, { votes: number; linked: number }>();
   for (const rollCall of rollCalls) {
-    if (!rollCall || typeof rollCall.session !== "number") continue;
+    if (!rollCall || rollCall.house === "shugiin" || typeof rollCall.session !== "number") continue;
     const rows = rollCall.votes ?? [];
     const hit = rows.filter((v) => !!v.memberId).length;
     votes += rows.length;

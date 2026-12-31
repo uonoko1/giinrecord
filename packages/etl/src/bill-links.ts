@@ -19,7 +19,8 @@ function pagesFor(rollCalls: readonly RollCall[], items: readonly BillListItem[]
  */
 export async function linkBillPages(dataDir: string, session: number, fetch: typeof fetchBills = fetchBills): Promise<{ rollCalls: number; linked: number }> {
   const dir = join(dataDir, "rollcalls", String(session));
-  const files = (await readdir(dir)).map((name) => join(dir, name));
+  // `h` は衆議院の記名投票（会議録）。参院の議案ページは付かない
+  const files = (await readdir(dir)).filter((name) => /-v\d+\.json$/.test(name)).map((name) => join(dir, name));
   const rollCalls = await Promise.all(files.map(async (file) => JSON.parse(await readFile(file, "utf8")) as RollCall));
   const bills = await fetch(session, (items) => pagesFor(rollCalls, items));
   const { results } = matchBillResults(rollCalls, toBillDecisions(bills));

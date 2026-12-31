@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate, useSearchParams } from "react-router";
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readLawAbbreviations, readMeta, readRollCallIndex } from "../lib/data-files";
 import { formatDate, formatDateTime } from "../lib/format";
 import { type WithLaws, withLaws } from "../lib/law-names";
-import { sessionsDesc, sortByDateDesc } from "../lib/rollcall";
+import { HOUSE_NAME, houseOf, sessionsDesc, sortByDateDesc } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
 import { SiteFooter } from "../components/SiteFooter";
@@ -42,12 +42,19 @@ function pageTitle(session: number | undefined): string {
   return session === undefined ? "本会議採決" : `第${session}回国会の採決`;
 }
 
+/** 見出しと説明に出す院。衆議院の記名投票が無い回次は、参議院だけ。 */
+function plenaryName(rollcalls: readonly Pick<RollCallSummary, "house" | "session">[], session: number | undefined): string {
+  const houses = new Set(rollcalls.filter((r) => session === undefined || r.session === session).map(houseOf));
+  return houses.size === 2 ? "衆参の本会議" : `${HOUSE_NAME[houses.has("shugiin") ? "shugiin" : "sangiin"]}本会議`;
+}
+
 export function meta({ data, location }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
+  const plenary = plenaryName(data.rollcalls, data.session);
   const sessionLabel = data.session === undefined ? "" : `第${data.session}回国会 `;
   return seoMeta({
-    title: `${sessionLabel}参議院本会議の採決と議員ごとの賛否`,
-    description: `${sessionLabel}参議院本会議の記名投票を日付順に並べます。各採決で全議員の賛否を会派ごとに見られます。`,
+    title: `${sessionLabel}${plenary}の採決と議員ごとの賛否`,
+    description: `${sessionLabel}${plenary}の記名投票を日付順に並べます。各採決で議員ごとの賛否を見られます。`,
     pathname: location.pathname,
   });
 }
@@ -75,6 +82,15 @@ const lawsOf = (r: SearchedRollCall) => r.laws;
  */
 export const ROLLCALLS_FOLD = 200;
 
+/** 選んだ院はクエリ（?house=）に持ち、議会のページから院を選んだ状態で開ける。プリレンダーの DOM と食い違わないよう、マウント後に読む。 */
+function useHouse(): ["" | "sangiin" | "shugiin", (house: string) => void] {
+  const [params, setParams] = useSearchParams();
+  const [house, setHouse] = useState<"" | "sangiin" | "shugiin">("");
+  const queried = params.get("house");
+  useEffect(() => setHouse(queried === "sangiin" || queried === "shugiin" ? queried : ""), [queried]);
+  return [house, (next) => setParams(next ? { house: next } : {}, { replace: true, preventScrollReset: true })];
+}
+
 export function RollCallsPage({
   rollcalls,
   session,
@@ -83,13 +99,16 @@ export function RollCallsPage({
   abbreviations,
 }: RollCallsLoaderData & { onSessionChange: (session: number | undefined) => void }) {
   const sessions = sessionsDesc(rollcalls);
-  const all = sortByDateDesc(session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session));
+  const inSession = session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session);
+  const [house, setHouse] = useHouse();
+  const all = sortByDateDesc(house === "" ? inSession : inSession.filter((r) => houseOf(r) === house));
+  const plenary = house === "" ? plenaryName(rollcalls, session) : `${HOUSE_NAME[house]}本会議`;
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
   const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
   const unrecorded = useUnrecordedHits(query);
   const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf, lawsOf).hits.length - hits.length;
-  const folded = session === undefined && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
+  const folded = session === undefined && house === "" && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
   const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
 
   return (
@@ -100,10 +119,10 @@ export function RollCallsPage({
             <Link to="/">← 議員レコード</Link>
           </div>
           <p className="rollcall-date">
-            <span>参議院本会議 ・ 記名投票</span>
+            <span>{plenaryName(rollcalls, session)} ・ 記名投票</span>
           </p>
           <h1 className="rollcall-title">{pageTitle(session)}</h1>
-          <p className="rollcall-note">参議院本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票がありません。衆議院の記名投票は、会議録に議員の名前が載りますが、まだ載せていません。</p>
+          <p className="rollcall-note">本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票がありません。衆議院はほとんどが起立採決で、記名投票のうち、そのときの議員名簿があり本人と確かめられる回次のものだけを載せます（いま {rollcalls.filter((r) => houseOf(r) === "shugiin").length} 件）。衆議院の会議録は、採決の数日から数週間あとに公開されます。</p>
           <p className="rollcall-note">
             内閣総理大臣の指名は、賛成か反対かの採決ではないので載せていません。どの議員がだれを指名したかは、
             <a href="https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html" target="_blank" rel="noopener noreferrer">参議院の本会議投票結果</a>
@@ -127,6 +146,16 @@ export function RollCallsPage({
               ))}
             </select>
           </label>
+          {rollcalls.some((r) => houseOf(r) === "shugiin") && (
+            <label>
+              院
+              <select value={house} onChange={(e) => setHouse(e.target.value)}>
+                <option value="">すべて</option>
+                <option value="shugiin">衆議院</option>
+                <option value="sangiin">参議院</option>
+              </select>
+            </label>
+          )}
           <span className="rollcalls-count num">{all.length}件</span>
         </div>
 
@@ -134,7 +163,7 @@ export function RollCallsPage({
           <TitleSearch
             label="案件名"
             placeholder="例：予算"
-            scope={session === undefined ? "参議院本会議の記名投票" : `第${session}回国会の採決`}
+            scope={session === undefined ? `${plenary}の記名投票` : house === "" ? `第${session}回国会の採決` : `第${session}回国会の${plenary}の採決`}
             query={query}
             onQuery={setQuery}
             shown={hits.length}
@@ -160,7 +189,7 @@ export function RollCallsPage({
                 <Link to={`/rollcalls/${r.session}/${r.id}`}>{r.title}</Link>
                 <p className="rollcalls-meta num">
                   <time dateTime={r.date}>{formatDate(r.date)}</time>
-                  {" ・ "}第{r.session}回国会{" ・ "}
+                  {" ・ "}第{r.session}回 {HOUSE_NAME[houseOf(r)]}{" ・ "}
                   {r.result}
                 </p>
                 <MatchedLawNames title={r.title} laws={r.laws} query={query} />

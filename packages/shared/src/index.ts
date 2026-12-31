@@ -284,18 +284,23 @@ export interface LocalVote {
   mapped?: VoteValue;
 }
 
-/** One roll-call vote in the House of Councillors plenary. */
+/** 本会議の採決のうち、議員ごとの票が公表されたもの 1 件。 */
 export interface RollCall {
-  id: string;          // e.g. "221-0724-v001"
+  id: string;          // 参院 "221-0724-v001"、衆院 "221-0313-h001"
+  /** 衆議院の記名投票（会議録から）だけに付く。無ければ参議院 */
+  house?: "shugiin";
   session: number;
   date: string;        // ISO date
   title: string;       // 案件名（原文）
   /** 参院 議案情報の議案ページ（議案要旨・提出法律案・経過）。ETL がその回次の議案情報を取得した採決で、1 件に決まるものだけ */
   billUrl?: string;
+  /** 衆院だけ。採決にかかった議案（`Bill.id`）。件名・回次・受理日で 1 件に決まるものだけ */
+  billIds?: string[];
+  /** 衆院は無効票を含む総数なので、yes + no より多いことがある */
   totals: { total: number; yes: number; no: number };
-  /** Per-group tallies as published (事実). */
+  /** Per-group tallies as published (事実). 衆院の会議録には会派が無いので空 */
   groups: { group: string; size: number; yes: number; no: number }[];
-  /** Per-member votes (事実). */
+  /** Per-member votes (事実). 衆院の `group` は空文字（会議録に会派が無い） */
   votes: { memberId: MemberId; nameText: string; group: string; value: VoteValue }[];
   sourceUrl: string;
 }
@@ -653,6 +658,8 @@ export interface DistrictsMeta {
 
 export interface RollCallSummary {
   id: string;
+  /** 衆議院の記名投票だけに付く。無ければ参議院 */
+  house?: "shugiin";
   session: number;
   date: string;
   title: string;

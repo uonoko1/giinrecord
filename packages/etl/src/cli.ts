@@ -1,6 +1,8 @@
 import { fileURLToPath } from "node:url";
 import type { Bill as SharedBill, House, Member, Question, RollCall, Speech } from "@seiji-kiroku/shared";
 import { listRollCalls, parseRollCall, RollCallParseError, standingVoteNote } from "./sources/sangiin-votes.ts";
+import { fetchShugiinRollCalls, voteSearchUrl } from "./sources/shugiin-votes.ts";
+import { votedBillIds } from "./link-shugiin-votes.ts";
 import { fetchMembers, memberListUrl, unmatchedGroups } from "./sources/sangiin-members.ts";
 import { fetchShugiinMembers, memberListUrl as shugiinMemberListUrl, unmatchedShugiinGroups } from "./sources/shugiin-members.ts";
 import { cacheClosedSessionsEnabled, fetchText, setLatestSession } from "./fetch.ts";
@@ -108,8 +110,7 @@ const groupsUnknown = unmatchedGroups(members);
 warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
 // 衆院: 公開されているのは「現在」の名簿だけ（Issue #71）。過ぎた回次の分は、その回次が最新だった頃に取った名簿を前回出力から戻す（#1643）。
 // 戻さないと、新しい回次が始まった日に前の回次の衆院の記録（第221回の発言 34,261 件など）が在職未確認で全部落ちる。
-// 衆院の記名投票（会議録に載る）はまだ取り込んでいないので、採決の突合は参院名簿（members）だけで行い、
-// 衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せに使う。公開する index には両院を並べる（house で区別）。
+// 参院の採決は参院名簿（members）、衆院の記名投票は衆院名簿に突合する。衆院名簿は 衆院 議案の提出者・賛成者（matchShugiinBills）と衆院本会議の発言（matchSpeeches）の名寄せにも使う。公開する index には両院を並べる（house で区別）。
 // 会期の途中で外れた人も、総選挙で外れた人も、元職として残す（#1045）。
 const shugiinToday = await fetchShugiinMembers(memberSession);
 const shugiinPrevious = carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => ({
@@ -153,7 +154,7 @@ const addRollCall = (rc: RollCall) => {
     console.warn(`::warning::会期に合わない採決を載せない: ${rc.id}（${rc.date} は第${misfiled.heldInSession ?? "?"}回国会。${rc.sourceUrl}）`);
     return;
   }
-  const matched = matchVotes(rc, members);
+  const matched = matchVotes(rc, rc.house === "shugiin" ? shugiin.members : members);
   rollCalls.push(matched.rollCall);
   unmatched.push(...matched.unmatched);
   groupMismatch.push(...matched.groupMismatch);
@@ -196,6 +197,19 @@ for (const session of targets) {
   }
   console.log(`session ${session}: ${list.length} roll calls (${list.length - standing - failed} with individual votes, ${standing} standing votes skipped, ${failed} parse errors skipped)`);
 }
+// 衆院の記名投票（会議録）。名簿が覆う回次だけ（#997）。読めない会議録（票の数が議長の報告と合わないものを含む）は載せず、公開のあとに session-check-cli が赤にする。
+const shugiinDecisions = new Map<string, { decision: string }>();
+const shugiinSubjects = new Map<string, string[]>();
+for (const session of shugiinCovered.filter((s) => targets.includes(s))) {
+  const found = await fetchShugiinRollCalls(session, (e) => console.warn(`skip: ${e.message}`));
+  for (const { rollCall, decision, subjects } of found) {
+    shugiinDecisions.set(rollCall.id, { decision });
+    shugiinSubjects.set(rollCall.id, subjects);
+    addRollCall(rollCall);
+  }
+  const votes = rollCalls.filter((rc) => rc.house === "shugiin" && rc.session === session).flatMap((rc) => rc.votes);
+  console.log(`session ${session}: ${found.length} shugiin recorded votes (${votes.length} votes, ${votes.filter((v) => v.memberId).length} matched)`);
+}
 if (sessionFailures.length) {
   console.warn(`sessions skipped (roll call list not published, 404): ${sessionFailures.map((f) => f.session).join(" ")}`);
 }
@@ -233,7 +247,7 @@ const bills = matchBillResults(rollCalls.filter((rc) => !carriedIds.has(rc.id)),
 // 日次 cron は既定 5 回次しか触らないので発火しない——**遡りでだけ出る壊れ方の 3 件目**（#1190 / #1205）。
 // 復元元は `rollcalls/index.json` だけである（個票は result を持たない。参院 議案情報は data/ に残らない）。
 // 今回の突合が当たった採決は今回の語を採る（議案情報の訂正で古い語を残さない。restoreDecisions）。
-const restored = restoreDecisions(new Map([...bills.results].map(([id, r]) => [id, r.decision])), carried.previousDecisions, rollCalls);
+const restored = restoreDecisions(new Map([...bills.results, ...shugiinDecisions].map(([id, r]) => [id, r.decision])), carried.previousDecisions, rollCalls);
 const decisions = restored.decisions;
 // 語が 1 つも付かなかった採決だけを unmatched-bills.json に出す（`bills.unmatched` は今回の突合だけを見ているので、
 // 復元で語が付いた採決がそこに残る。stillMissing から作り直して二重に数えない）。
@@ -466,6 +480,8 @@ const dataset = {
   assemblies: dietAssemblies(memberSession),
   ...buildDataset([...members, ...shugiin.members], rollCalls, decisions, speeches, proposed.entries, shugiinMatched.bills, questions.questions, attendance, committeeRoles, carriedEntries, cabinetRoles),
   rollCallDetails: rollCalls.map((rc) => {
+    const subjects = shugiinSubjects.get(rc.id);
+    if (subjects) return { ...rc, billIds: votedBillIds(rc, subjects, shugiinMatched.bills) };
     const billUrl = bills.results.get(rc.id)?.billUrl;
     return billUrl ? { ...rc, billUrl } : rc;
   }),
@@ -485,6 +501,7 @@ const dataset = {
       ...rosters.map(({ session: s }) => ({ name: `参議院 議員一覧（第${s}回）`, url: memberListUrl(s), fetchedAt, house: "sangiin" as const, kind: "roster" as const })),
       { name: `衆議院 議員一覧（${shugiin.asOf ?? "取得日"}現在）`, url: shugiinMemberListUrl(1), fetchedAt, house: "shugiin" as const, kind: "roster" as const },
       { name: "参議院 本会議投票結果", url: "https://www.sangiin.go.jp/jpn/gikai/touhyou_index.html", fetchedAt, house: "sangiin" as const, kind: "vote" as const },
+      { name: "国会会議録検索システム 検索用API（衆議院 本会議の記名投票）", url: voteSearchUrl(Math.min(...shugiinCovered), memberSession), fetchedAt, house: "shugiin" as const, kind: "vote" as const },
       { name: "国会会議録検索システム 検索用API（参議院 本会議・委員会）", url: speechPageUrl(memberSession, 1, "sangiin", SPEECH_SCOPE), fetchedAt, house: "sangiin" as const, kind: "speech" as const },
       { name: "国会会議録検索システム 検索用API（衆議院 本会議・委員会）", url: speechPageUrl(Math.min(...shugiinTargets), 1, "shugiin", SPEECH_SCOPE, memberSession), fetchedAt, house: "shugiin" as const, kind: "speech" as const },
       { name: "国会会議録検索システム 検索用API（参議院 委員会の出席者欄）", url: attendancePageUrl(memberSession), fetchedAt, house: "sangiin" as const, kind: "committee" as const },

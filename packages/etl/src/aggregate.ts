@@ -110,7 +110,7 @@ export function groupMajority(rollCall: RollCall, group: string): VoteValue | un
 export function summarizeRollCall(rc: RollCall, decision?: string): RollCallSummary {
   const tally = `賛成 ${rc.totals.yes}・反対 ${rc.totals.no}`;
   return {
-    id: rc.id, session: rc.session, date: rc.date, title: rc.title,
+    id: rc.id, ...(rc.house ? { house: rc.house } : {}), session: rc.session, date: rc.date, title: rc.title,
     totals: rc.totals, result: decision ? `${decision}（${tally}）` : tally, sourceUrl: rc.sourceUrl,
   };
 }

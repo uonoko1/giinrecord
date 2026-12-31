@@ -13,6 +13,7 @@ import { SEATS_CHANGED_FLAG, sessionRosterCoverageSummary } from "../lib/session
 import { defaultDataDir, readLinkedRecordCounts, readLocalAssemblyMetas, readSangiinVoteLinkStats, readShugiinBillNameStats, readUnmatchedSpeechStats } from "../lib/data-files";
 import { type Dataset, dataset as bundled } from "../lib/dataset";
 import { membersByAssembly as bundledMembersByAssembly } from "../lib/members-by-assembly";
+import { SHUGIIN_VOTES_NOTE } from "../lib/shugiin-votes-note";
 import { formatDate, formatDateTime } from "../lib/format";
 import { seoMeta } from "../lib/seo";
 import "../styles/pages.css";
@@ -467,7 +468,6 @@ function RosterlessSection({ meta, votes }: { meta: Dataset["meta"]; votes: Sang
   );
 }
 
-/** 「個人票を載せていない」と「データが無い」は別の事実なので、衆院は個人票を「まだ載せていません」としつつ議案の範囲を同じ表に出す */
 function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSessions: Coverage["metaSessions"] }) {
   const metaRange = formatSessionRange(metaSessions);
   return (
@@ -501,22 +501,23 @@ function DietSection({ diet, metaSessions }: { diet: DietCoverage[]; metaSession
         </table>
       </div>
       <p className="note">
-        衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。議員ページに出る衆議院の会派の態度は、上の議案情報の「賛成会派／反対会派」に
+        {SHUGIIN_VOTES_NOTE}
+        議員ページに出る衆議院の会派の態度は、上の議案情報の「賛成会派／反対会派」に
         その議員の所属会派が載っていたことの記録で、<b>推定</b>として個人の賛否（事実）と分けて表示します。
       </p>
     </section>
   );
 }
 
-/** 個人別の投票と議案情報は行を分ける（同じ行だと「個人票を載せていない＝データが無い」と読める） */
+/** 個人別の投票と議案情報は行を分ける（衆議院は個人別の投票が少なく、同じ行だと議案も少ないと読める） */
 function DietRows({ coverage: d }: { coverage: DietCoverage }) {
   const rows = [
     {
       key: "votes",
-      kind: d.individualVotes ? "個人別の投票（本会議の記名・押しボタン投票）" : "個人別の投票：まだ載せていません（本会議の記名投票だけ、会議録に名前が載る）",
+      kind: d.house === "sangiin" ? "個人別の投票（本会議の記名・押しボタン投票）" : "個人別の投票（本会議の記名投票だけ。会議録に載った氏名）",
       range: d.rollcallSessions,
       unit: "記名投票",
-      count: d.individualVotes ? d.rollcalls : null,
+      count: d.rollcalls,
     },
     { key: "bills", kind: "議案情報（提出者・賛成者・各院の結果）", range: d.billSessions, unit: "議案", count: d.bills > 0 ? d.bills : null },
   ];

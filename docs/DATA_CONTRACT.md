@@ -60,7 +60,7 @@ type TimelineEntry =
   | { kind: "question"; session: number; date: string; questionId: string; title: string; submitterText?: string; status?: string; answerDate?: string; answerUrl?: string; sourceUrl: string } // 質問主意書（事実）
   | { kind: "attendance"; estimated: false; session: number; date: string; meetingId: string; meeting: string; role: "発議者"; bills: { billId: string; title: string }[]; sourceUrl: string } // 委員会に発議者として出席（事実。提出者ではない）
   | { kind: "committeeRole"; estimated: false; session: number; date: string; committee: string; role: string; meetings: number; firstDate: string; lastDate: string; meetingId: string; sourceUrl: string }; // 委員会の委員長・理事・委員として出席（事実。在任期間ではない）
-interface RollCallSummary { id: string; session: number; date: string; title: string; totals: { total: number; yes: number; no: number }; result: string }
+interface RollCallSummary { id: string; house?: "shugiin"; session: number; date: string; title: string; totals: { total: number; yes: number; no: number }; result: string }
 ```
 
 ## 議会（`assemblies/`、Issue #156。`docs/research/local-assemblies.md`「DATA_CONTRACT 拡張の素案」を正式化）
@@ -455,7 +455,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - `kind` は shared の `BillKind`。対応の無い種別は `その他` にし、原文を `kindText` に残す。
 - **事実**（経過ページの原文をそのまま）: `submitterText`（「議案提出者」欄。「落合 貴之君外四名」「内閣」「国土交通委員長」）、`submitterNames` / `supporterNames`（「議案提出者一覧」「議案提出の賛成者」の氏名。「君」だけ除く。衆院の経過ページには参院と違い全員の氏名が載る）、`submitterGroups`（議案提出会派）、`received`（各院の議案受理年月日）、`status`（一覧の審議状況）、`result`（各院の審議結果・公布日・法律番号の原文）。氏名の欄が無い議案（閣法・参法）は省略、欄はあるが空なら `[]`。
 - `submitters` / `supporters`（memberId）は衆院の名簿に名寄せできた人だけ。名寄せするのは名簿が覆う回次（衆院議員の term の `sessionFrom`..`sessionTo`）に提出された議案だけで、衆院は「現在」の名簿しか公開されない（#71）ので、名簿を取り始めた第221回以降の議案に限られる（#1643）。それ以外の回次の議案・名簿が無い間は付かず、氏名は `submitterNames` / `supporterNames` に残る（unmatched.json にも流さない。名簿が覆う回次で紐づかない氏名だけ `kind: "bill"` で unmatched.json に載る）。経過ページに個人の会派は無いので同姓同名は絞れず unmatched に載せる。
-- **推定**: `shugiinGroupStance: { stanceText, yes, no, unanimous? }` は経過ページ「衆議院審議時会派態度／賛成会派／反対会派」の原文（会派名の配列）。衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、**会派の態度から個人の賛否を読み取るのは推定であり、事実（参院の個人票 `RollCall.votes`）とは型で分ける。`RollCall` には入れない。** Web で出すときは「推定（会派の態度）」と明記し、個人の「賛成／反対」とは別の表現にする（色で善悪を示さない）。`unanimous` はページが「全会一致」と書いているときだけ `true`。「多数」で反対会派が空欄のものは全会一致とみなさない（推論しない）。欄が空（未審議・閉会中審査）なら `shugiinGroupStance` は無い。
+- **推定**: `shugiinGroupStance: { stanceText, yes, no, unanimous? }` は経過ページ「衆議院審議時会派態度／賛成会派／反対会派」の原文（会派名の配列）。衆議院の本会議で議員ごとの賛否が記録されるのは記名投票だけなので、**会派の態度から個人の賛否を読み取るのは推定であり、事実（個人票 `RollCall.votes`）とは型で分ける。`RollCall` には入れない。** Web で出すときは「推定（会派の態度）」と明記し、個人の「賛成／反対」とは別の表現にする（色で善悪を示さない）。`unanimous` はページが「全会一致」と書いているときだけ `true`。「多数」で反対会派が空欄のものは全会一致とみなさない（推論しない）。欄が空（未審議・閉会中審査）なら `shugiinGroupStance` は無い。
 - 不変条件（`validateDataset`）: `bills/index.json` の id は一意で、`mergedIds` とも重ならない、各行に対応する `bills/{session}/{id}.json` があり id・session・house が一致する、`sourceUrl` は衆参・NDL のドメイン、`submitters`/`supporters` の memberId は `members/index.json` に存在する、`unanimous` は `stanceText === "全会一致"` のときだけ、index に無いファイル（前回の残骸）は違反。`bills/` は毎回全部書き直す。
 - **`bills/by-session.json`（#411）**: `bills/index.json` を院・回次ごとに数えた行（`{ house, session, count }`）。`house` 昇順・回次昇順で、**件数が 0 の (house, session) の行は書かない**（行が無い＝0 件）。
   `/coverage` は議案について `house` と `session` しか使わないのに `bills/index.json` 全件（raw 573KB / gzip 55KB）を読んでいたので、この集計（raw 1.5KB / gzip 231B）だけを読むようにした。`bills/index.json` は議員ページ側の紐づけで使うので残る。
@@ -474,12 +474,24 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - 1 つの略称が複数の法律を指すとき（情報公開法、保安四法）は選ばず、どの法律の案件も出す。
 
 ## 会派の態度（timeline の `stance` 行、Issue #73）
-- **推定**。衆議院の本会議はほとんどが起立などによる採決で、議員ごとの賛否は記録されない。記名投票のときだけ会議録に議員の名前が載るが、まだ取り込んでいないので、衆院議員の timeline には `vote` 行が無い。代わりに `Bill.shugiinGroupStance` の賛成会派／反対会派に、その議員の**提出回次の所属会派**（`groupAt(member, bill.session)` の `group`。名簿の正式名称＝経過ページの会派名と同じ表記）が載っている議案だけを `stance` 行にする。
+- **推定**。衆議院の本会議はほとんどが起立などによる採決で、議員ごとの賛否は記録されない。記名投票は会議録に氏名が載るので `vote` 行（事実）にする（下の「衆議院の記名投票」）。残りの採決のために、`Bill.shugiinGroupStance` の賛成会派／反対会派に、その議員の**提出回次の所属会派**（`groupAt(member, bill.session)` の `group`。名簿の正式名称＝経過ページの会派名と同じ表記）が載っている議案だけを `stance` 行にする。
 - 行に記録するのは会派（`group`）とその会派が載っていた側（`stance`）、「衆議院審議時会派態度」の原文（`stanceText`: 多数・少数・全会一致）。**本人の賛否は記録しない**。`estimated: true` を常に持ち、Web は `vote`（事実）とは別の判（tokens の `est-*`：破線＋薄地、賛成・反対で色を変えない）と「会派の態度（推定）」ラベルで出す。
 - 会派がどちらにも載らない・`shugiinGroupStance` が無い・`received.shugiin` が無い・提出回次の名簿に term が無い（後の回次の名簿しか無い）議案は行にしない（推論しない）。参院議員には付けない。
 - `date` は衆議院の議案受理年月日、`sourceUrl` は経過ページ。`counts` には数えない（`counts.bills` は `bill` 行だけ）。同日の並びは vote → bill → stance → speech。
 - **回次ずれ（既知の限界、#88）**: 会派は**提出回次**（`bill.session`）の名簿で引いているが、「衆議院審議時会派態度」は**審議回次**（一覧 `kaiji{審議回次}.htm` の回次）の態度である。継続審議の議案では提出回次と審議回次が異なり、その間に会派が変わった議員は、審議時に所属していなかった会派の態度が載り得る。実害が出るのは、名簿が覆う第221回以降に提出され、後の回次で会派態度が付いた議案だけである（2026-12-29 の実測: 第222回の一覧 88 件のうち、前の回次に提出された 36 件に会派態度の付いたものは 0 件）。出始めたら `groupAt(member, 審議回次)` で引くように改める（審議回次は一覧ページ `kaiji{回次}.htm` の回次で、ETL は取得時にだけ知っている。`Bill` には保存していないので、改めるときは保存も併せて要る）。それまでは推定の推定を重ねず、提出回次の会派をそのまま使う。
 - 不変条件（`validateDataset`）: `stance` 行は `house === "shugiin"` の議員にだけ付く（参院議員の timeline にあれば違反）、`estimated === true`、`stance` は 賛成/反対、`sourceUrl` は衆院 経過ページ（`gian/keika/`）。`bill` 行の `sourceUrl` は参院 議案ページまたは衆院 経過ページ。
+
+## 衆議院の記名投票（`house: "shugiin"` の `RollCall`）
+- **事実**。出典は国会会議録（検索用 API）。衆議院本会議の会議録には、記名投票のときだけ「…を可とする議員の氏名」「…を否とする議員の氏名」が載る。可を「賛成」、否を「反対」として転記する。起立採決と異議なし採決には氏名が無い。
+- **載せる回次は、衆院の名簿が覆う回次だけ**（第221回から。前の任期の名簿は集めない。https://github.com/uonoko1/giinrecord/issues/997 ）。2026-12-31 の実測では、第200〜222回の記名投票 24 件のうち第221回の 2 件・919 票が対象で、全員が名簿の 1 人に決まった。残り 22 件は会議録に氏名があるが、その時点の名簿が無い。
+- `house` は衆院の行にだけ付く。参院の行は省略し、形も id も変えない。id は `{回次}-{MMDD}-h{その日の順番}`（参院は `v`）。URL は同じ `/rollcalls/{回次}/{id}`。
+- `groups` は `[]`、`votes[].group` は `""`。会議録に会派が無く、名簿の会派はその回次の最後のものなので、採決の日の会派とは限らない。`votes[].value` は「賛成」「反対」だけ。氏名の無い議員（議長・欠席・棄権など）は、理由が書かれていないので行を作らない。
+- `totals.total` は議長が報告した投票総数。無効票を含むので `yes + no` より多いことがある（第204回 2021-04-01 に 1 票）。
+- `title` と議決の語は、議長の宣言「右の結果、（件名）は（委員長報告のとおり）（可決・否決・議決）されました」の原文。
+- 「外二案」のようにまとめた採決は、**1 件の採決**として原文の件名で載せる。投票は 1 回で、票を議案ごとに分けると、していない投票を作ることになる。`billIds` には、直前に議長が一括して議題とした件名のうち、回次と件名が一致し、採決の日までに衆院が受理した議案が 1 件に決まるものだけを入れる。件数が「外N」と合わなければ 1 つも結ばない。
+- **載せない条件**（`packages/etl/src/sources/shugiin-votes.ts`。その会議録の採決だけ載せず、公開のあとの照合 `session-check-cli.ts` が赤にする。公開済みの採決が読めなくなったときは、減ったデータを公開しない門が ETL を止める）: 投票総数が可・否・無効の合計と違う。可・否の数と氏名の数が違う。「記名投票をもって行います」の数と氏名の一覧の数が違う。件名か議決の語が読めない。委員長の報告が可決・修正・承認でないのに「報告のとおり」を採決している（賛否が議案と逆になる）。
+- 名寄せは参院の票と同じ `matchVotes`。同姓同名と名簿に無い氏名は `memberId: ""` で、`unmatched.json` に載せる。
+- 不変条件（`rollCallHouseViolations`）: 票の数が `totals` と一致する。会派が空。出典が会議録の発言。`billIds` が `bills/` に在る。票が、採決の院の議員に付いている。
 
 ## 選挙区（`districts/`、Issue #111）
 - 出典は 日本郵便 KEN_ALL（郵便番号 → 市区町村）と 総務省「衆議院小選挙区の区割りの改定等について」（令和4年改定）の都道府県別 PDF（公職選挙法 別表第一: 市区町村 → 小選挙区）、北海道の振興局所管市町村、東京都支庁設置条例、浜松市の区の再編。調査と as-of は `docs/research/districts.md`。ETL は `pnpm etl:districts`（`.github/workflows/districts.yml`、月 1 回。日次 ETL とは独立で、`data/districts/` だけを書く）。

@@ -345,6 +345,10 @@ describe("readSangiinVoteLinkStats（#274）", () => {
       JSON.stringify({ id: "200-1115-v002", session: 200, date: "2019-11-15", votes: [{ nameText: "宇都 隆史", group: "自民", value: "反対", memberId: "" }] }),
     );
     await writeFile(
+      path.join(dir, "rollcalls", "221", "221-0313-h001.json"),
+      JSON.stringify({ id: "221-0313-h001", house: "shugiin", session: 221, date: "2026-03-13", votes: [{ nameText: "衆院 太郎", group: "", value: "反対", memberId: "h_1" }] }),
+    );
+    await writeFile(
       path.join(dir, "rollcalls", "221", "221-0605-v001.json"),
       JSON.stringify({ id: "221-0605-v001", session: 221, date: "2026-06-05", votes: [{ nameText: "阿達 雅志", group: "自民", value: "賛成", memberId: "m_014002" }] }),
     );

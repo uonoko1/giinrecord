@@ -74,6 +74,12 @@ export function districtInForce(terms: readonly { district: string; to?: string 
   return districts.size === 1 ? [...districts][0] : undefined;
 }
 
+/** 衆議院の票。採決の回次を覆う名簿の行の選挙区。ページ側（rollcall.ts の districtInSession）とは別の引き方で確かめる。 */
+export function districtOnRoster(terms: readonly { district: string; sessionFrom: number; sessionTo?: number }[], session: number): string | undefined {
+  const covering = terms.filter(({ sessionFrom, sessionTo = sessionFrom }) => Math.min(Math.max(session, sessionFrom), sessionTo) === session);
+  return covering.every((t) => t.district === covering[0]!.district) ? covering[0]?.district : undefined;
+}
+
 function voteKeys(votes: VoteRow[]): string[] {
   return votes.map((v) => `${v.memberId || "（議員ページなし）"} ${v.label}${v.district ? ` ${v.district}` : ""}`).sort();
 }

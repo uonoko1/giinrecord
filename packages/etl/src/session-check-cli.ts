@@ -2,10 +2,11 @@ import { fileURLToPath } from "node:url";
 import { readSessionsOnDisk } from "./dataset.ts";
 import { OVERDUE_DAYS, overdueSessions, recentSessions, todayInJapan } from "./default-sessions.ts";
 import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts";
+import { fetchShugiinRollCalls } from "./sources/shugiin-votes.ts";
 import { unreadRollCalls } from "./unread-rollcalls.ts";
 
 /**
- * 召集された国会と、参院の投票結果一覧に在る採決が `data/` に入っているかを、公式の一覧と照合する（#1643）。日次の最後に走る。
+ * 召集された国会と、参院の投票結果一覧に在る採決が `data/` に入っているかを、公式の一覧と照合し、衆院の記名投票の会議録が読めるかも見る（#1643）。日次の最後に走る。
  * 第222回は、日次が毎日成功したまま 85 日間 1 件も取り込まれなかった。一覧が読めないときも、確かめられていないので失敗にする。
  */
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
@@ -18,9 +19,16 @@ if (overdue.length) {
   console.error(`::error::召集から ${OVERDUE_DAYS} 日を過ぎた国会が data/ に無い: ${overdue.map((s) => `第${s.session}回（${s.convened} 召集）`).join("・")}。${DIET_SESSIONS_URL}`);
   process.exitCode = 1;
 }
-const unread = await unreadRollCalls(DATA, recentSessions(latest).filter((s) => onDisk.includes(s)));
+const recent = recentSessions(latest).filter((s) => onDisk.includes(s));
+const unread = await unreadRollCalls(DATA, recent);
 for (const { title, dateJa, href } of unread) {
   console.error(`::error::参議院の投票結果一覧に在る採決が data/ に無い: ${dateJa} ${title} ${href}`);
   process.exitCode = 1;
+}
+for (const session of recent) {
+  await fetchShugiinRollCalls(session, (e) => {
+    console.error(`::error::衆議院の記名投票が読めず、載せていない: ${e.message}`);
+    process.exitCode = 1;
+  });
 }
 console.log(`国会会期一覧の ${sessions.length} 回次と照合: data/ の最新は第${latest}回、取り込めていない回次は ${overdue.length}、直近の回次で読めていない採決は ${unread.length}`);

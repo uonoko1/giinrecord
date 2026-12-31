@@ -75,3 +75,11 @@ test("採決の無い法律案のページは読まない。人事案件など�
   await linkBillPages(dir, 200, fetch);
   assert.deepEqual(titlesRead, ["甲法の一部を改正する法律案"]);
 });
+
+test("同じ回次の衆議院の記名投票には、参議院の議案ページを付けない", async () => {
+  await seed(["200-1101-v001"]);
+  const shugiin = stableJson({ id: "200-1101-h001", house: "shugiin", session: 200, title: "甲法の一部を改正する法律案", votes: [] });
+  await writeFile(file("200-1101-h001"), shugiin);
+  assert.deepEqual(await linkBillPages(dir, 200, fetch), { rollCalls: 1, linked: 1 });
+  assert.equal(await readFile(file("200-1101-h001"), "utf8"), shugiin);
+});

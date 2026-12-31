@@ -23,6 +23,7 @@ import type { DatasetMeta, MemberDetail, StanceEntry } from "../lib/data-contrac
 import { dataset } from "../lib/dataset";
 import { formatDate, formatDateTime } from "../lib/format";
 import { membersSources } from "../lib/member-sources";
+import { HOUSE_NAME, voteSourceName } from "../lib/rollcall";
 import { SITE_NAME } from "../lib/seo";
 import "./compare.css";
 
@@ -56,7 +57,7 @@ export default function CompareRoute() {
   return <ComparePage ids={ids} load={fetchMemberDetail} meta={dataset.meta ?? null} />;
 }
 
-/** `local` は県議会の議員。並べる表（参院の記名投票・衆院の会派の態度）に載る記録を持たない。 */
+/** `local` は県議会の議員。並べる表（本会議の記名投票・衆院の会派の態度）に載る記録を持たない。 */
 type Loaded = { members: MemberDetail[]; local: MemberDetail[]; missing: string[] };
 type State = { status: "loading" } | { status: "error"; message: string } | ({ status: "ready" } & Loaded);
 
@@ -147,45 +148,43 @@ function Body({ members, local, missing }: Loaded) {
   );
 }
 
-const HOUSE_LABEL = { sangiin: "参議院", shugiin: "衆議院" } as const;
-
 function Tables({ rows }: { rows: CompareRows }) {
   const hasSangiin = rows.columns.some((c) => c.house === "sangiin");
   const hasShugiin = rows.columns.some((c) => c.house === "shugiin");
-  const mixed = hasSangiin && hasShugiin;
+  const houses = [hasShugiin && HOUSE_NAME.shugiin, hasSangiin && HOUSE_NAME.sangiin].filter(Boolean).join("と");
   return (
     <>
-      {hasSangiin && (
-        <section className="compare-section">
-          {mixed && <h2 className="compare-kind">事実</h2>}
-          <p className="compare-note">
-            参議院本会議の記名投票。{mixed && "衆議院の記名投票はまだ載せていないため、衆院議員の列は「記録なし」になります。"}
-            「投票なし」は欠席と棄権を区別しません。
-          </p>
-          {rows.facts.length === 0 ? (
-            <p className="compare-empty">2名以上に記録のある採決はありません。</p>
-          ) : (
-            <RowTable
-              label="採決（事実）"
-              caseHeading="案件"
-              sourceLabel="参院投票結果"
-              columns={rows.columns}
-              rows={rows.facts}
-              caption={(r) => <span className="compare-result">{r.result}</span>}
-              cell={(c) => (
-                <>
-                  <Stamp value={c.value} />
-                  {c.groupValue && c.groupValue !== c.value && <span className="compare-cell-note">会派は{c.groupValue}</span>}
-                </>
-              )}
-            />
-          )}
-          <UnsharedNote rows={rows} />
-        </section>
-      )}
+      <section className="compare-section">
+        {hasShugiin && <h2 className="compare-kind">事実</h2>}
+        <p className="compare-note">
+          {houses}の本会議の記名投票。
+          {hasSangiin && hasShugiin && "もう一方の院の採決は「記録なし」になります。"}
+          {hasSangiin && "「投票なし」は欠席と棄権を区別しません。"}
+          {hasShugiin && "衆議院の会議録に氏名が載っていない議員も「記録なし」です（理由は書かれていません）。"}
+        </p>
+        {rows.facts.length === 0 ? (
+          <p className="compare-empty">2名以上に記録のある採決はありません。</p>
+        ) : (
+          <RowTable
+            label="採決（事実）"
+            caseHeading="案件"
+            sourceLabel={voteSourceName}
+            columns={rows.columns}
+            rows={rows.facts}
+            caption={(r) => <span className="compare-result">{r.result}</span>}
+            cell={(c) => (
+              <>
+                <Stamp value={c.value} />
+                {c.groupValue && c.groupValue !== c.value && <span className="compare-cell-note">会派は{c.groupValue}</span>}
+              </>
+            )}
+          />
+        )}
+        <UnsharedNote rows={rows} />
+      </section>
       {hasShugiin && (
         <section className="compare-section">
-          {mixed && <h2 className="compare-kind">推定</h2>}
+          <h2 className="compare-kind">推定</h2>
           <p className="compare-note compare-note-est">
             衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。所属会派が議案情報の賛成会派・反対会派に載っていたことを「会派の態度（推定）」として示します。本人の投票ではありません。
             <a href="/about#facts-heading">記録の範囲について</a>
@@ -196,7 +195,7 @@ function Tables({ rows }: { rows: CompareRows }) {
             <RowTable
               label="会派の態度（推定）"
               caseHeading="議案"
-              sourceLabel="議案情報"
+              sourceLabel={() => "議案情報"}
               columns={rows.columns}
               rows={rows.estimated}
               cell={(c) => (
@@ -228,7 +227,7 @@ function RowTable<R extends AlignedRow>({
 }: {
   label: string;
   caseHeading: string;
-  sourceLabel: string;
+  sourceLabel: (sourceUrl: string) => string;
   columns: CompareColumn[];
   rows: R[];
   caption?: (row: R) => ReactNode;
@@ -243,7 +242,7 @@ function RowTable<R extends AlignedRow>({
             {columns.map((c) => (
               <th key={c.id} scope="col">
                 <Link to={`/members/${c.id}`}>{c.name}</Link>
-                <span className="compare-house">{HOUSE_LABEL[c.house]}</span>
+                <span className="compare-house">{HOUSE_NAME[c.house]}</span>
               </th>
             ))}
             <th scope="col">出典</th>
@@ -264,7 +263,7 @@ function RowTable<R extends AlignedRow>({
                 {r.cells.map((c, i) => (
                   <td key={columns[i]!.id}>{c ? cell(c as CellOf<R>) : <span className="compare-none">記録なし</span>}</td>
                 ))}
-                <td>{source && <ExternalLink href={source}>{sourceLabel}</ExternalLink>}</td>
+                <td>{source && <ExternalLink href={source}>{sourceLabel(source)}</ExternalLink>}</td>
               </tr>
             );
           })}
@@ -278,7 +277,7 @@ function RowTable<R extends AlignedRow>({
 function UnsharedNote({ rows }: { rows: CompareRows }) {
   const parts = rows.columns
     .map((c, i) => ({ c, n: rows.unsharedVotes[i] ?? 0 }))
-    .filter(({ c, n }) => c.house === "sangiin" && n > 0);
+    .filter(({ n }) => n > 0);
   if (parts.length === 0) return null;
   return (
     <ul className="compare-unshared">

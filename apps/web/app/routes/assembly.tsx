@@ -10,6 +10,8 @@ import { formatDate, formatDateTime } from "../lib/format";
 import { memberAssemblyId } from "../lib/member-search";
 import { isCurrentMember } from "../lib/members-count";
 import { groupByDistrict } from "../lib/by-district";
+import { SHUGIIN_VOTES_NOTE } from "../lib/shugiin-votes-note";
+import { houseOf } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "../styles/pages.css";
 import "./assemblies.css";
@@ -104,20 +106,21 @@ function AssembliesLink() {
 const FORMER = "元職";
 
 function DietSections({ assembly, members, data }: { assembly: Assembly; members: readonly MemberSummary[]; data: Dataset }) {
-  const sangiin = assembly.id === "diet-sangiin";
+  const house = assembly.id === "diet-sangiin" ? "sangiin" : "shugiin";
+  const rollcallCount = data.rollcalls.filter((r) => houseOf(r) === house).length;
   return (
     <section className="section entry" aria-label="さがす">
       <Link className="entry__link" to={`/members?assembly=${assembly.id}`}>
         {assembly.name}の議員一覧
         <span className="entry__sub">　名前・ふりがな・会派・選挙区でさがす</span>
       </Link>
-      {sangiin && data.rollcalls.length > 0 && (
-        <Link className="entry__link" to="/rollcalls">
+      {rollcallCount > 0 && (
+        <Link className="entry__link" to={`/rollcalls?house=${house}`}>
           本会議採決
-          <span className="entry__sub">　{data.rollcalls.length.toLocaleString("ja-JP")} 件</span>
+          <span className="entry__sub">　{rollcallCount.toLocaleString("ja-JP")} 件</span>
         </Link>
       )}
-      {!sangiin && <p className="note">衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。所属会派の態度は「推定」として区別して示します。</p>}
+      {house === "shugiin" && <p className="note">{SHUGIIN_VOTES_NOTE}所属会派の態度は「推定」として区別して示します。</p>}
       {/* /members の一覧は 200 名で折りたたむので（#340）、JS 無しで全員のページへ着ける道はここだけ */}
       <details>
         <summary>選挙区ごとの氏名の一覧（元職を含む {members.length.toLocaleString("ja-JP")} 名）</summary>

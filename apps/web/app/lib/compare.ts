@@ -57,7 +57,7 @@ export interface EstimatedRow {
 
 export interface CompareRows {
   columns: CompareColumn[];
-  /** 事実: 参院の記名投票。 */
+  /** 事実: 本会議の記名投票。 */
   facts: FactRow[];
   /** 推定: 衆院の会派の態度。 */
   estimated: EstimatedRow[];

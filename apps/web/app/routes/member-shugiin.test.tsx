@@ -14,7 +14,7 @@ const speechCount = shugiinSpeeches.speeches.length;
 const renderPage = () => render(<MemberPage detail={detail} meta={meta} speechCount={speechCount} />);
 
 describe("衆院議員ページ 表紙（#73）", () => {
-  it("件数帯は 提出法案 / 賛同法案 / 質問主意書 / 発言 で、記名採決の枠を出さない（#242 で委員会も入るので「本会議発言」とは言わない）", () => {
+  it("記名投票の記録が無ければ、件数帯は 提出法案 / 賛同法案 / 質問主意書 / 発言 で、記名採決の枠を出さない（#242 で委員会も入るので「本会議発言」とは言わない）", () => {
     renderPage();
     const counts = screen.getByRole("heading", { level: 1 }).closest("header")!;
     const terms = within(counts).getAllByRole("term").map((t) => t.textContent);
@@ -29,12 +29,12 @@ describe("衆院議員ページ 表紙（#73）", () => {
   });
   it("ページ冒頭に議員ごとの賛否が残るのは記名投票だけであることと /about へのリンクを出す", () => {
     renderPage();
-    const note = screen.getByText(/衆議院で議員ごとの賛否が残るのは記名投票だけで、まだ載せていません/);
+    const note = screen.getByText(/衆議院で議員ごとの賛否が残るのは記名投票だけです/);
     expect(within(note.closest("p")!).getByRole("link")).toHaveAttribute("href", expect.stringMatching(/^\/about/));
   });
   it("参院ページには冒頭の注記も賛同法案の枠も出ない（回帰なし）", () => {
     render(<MemberPage detail={sangiin as MemberDetail} meta={meta} />);
-    expect(screen.queryByText(/衆議院で議員ごとの賛否が残るのは記名投票だけで、まだ載せていません/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/衆議院で議員ごとの賛否が残るのは記名投票だけです/)).not.toBeInTheDocument();
     expect(screen.getByText("記名採決")).toBeInTheDocument();
     expect(screen.queryByText("賛同法案")).not.toBeInTheDocument();
   });
@@ -90,10 +90,11 @@ describe("衆院議員ページ 会派の態度（推定）", () => {
     renderPage();
     expect(document.querySelectorAll('[data-tone="yes"], [data-tone="no"]')).toHaveLength(0);
   });
-  it("タブは 本人の記録（すべて / 提出法案 / 質問主意書 / 発言 / 委員会の役職 / 役職）と 所属会派の記録（会派の態度）に分かれ、採決タブは無い（#238 / #244 / #1152）", () => {
+  it("タブは 本人の記録（すべて / 採決 / 提出法案 / 質問主意書 / 発言 / 委員会の役職 / 役職）と 所属会派の記録（会派の態度）に分かれる（#238 / #244 / #1152）", () => {
     renderPage();
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual([
       "すべて5件",   // 発言は timeline に無い（#242）
+      "採決0件",
       "提出法案2件",
       "質問主意書1件",
       "発言1件",
@@ -101,7 +102,6 @@ describe("衆院議員ページ 会派の態度（推定）", () => {
       "役職0件",
       "会派の態度2件",
     ]);
-    expect(screen.queryByRole("tab", { name: /^採決/ })).not.toBeInTheDocument();
   });
   it("衆院の question 行は経過状況の原文（答弁受理）を出し、出典は衆院 経過ページ", () => {
     renderPage();

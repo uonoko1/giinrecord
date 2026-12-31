@@ -3,6 +3,7 @@
  * 数はここで数え、ページにも定数にも書かない（データが増えたら再ビルドで追随する）。
  * ブラウザでも動かすので Node API は使わない。
  */
+import { houseOf } from "./rollcall";
 import type { Assembly, BillSessionCount, DatasetMeta, House, MemberAssemblyCount } from "@seiji-kiroku/shared";
 import { isDietAssemblyId } from "./assemblies";
 import { DIET_ASSEMBLIES, type AssemblySession } from "./data-contract";
@@ -259,11 +260,9 @@ export interface DietCoverage {
   /** 議員一覧（公式）。assemblies/index.json の sourceUrl */
   sourceUrl: string;
   members: number;
-  /** 個人別の記名投票の件数。衆議院は 0（会議録に載る記名投票をまだ取り込んでいない） */
+  /** 個人別の記名投票の件数 */
   rollcalls: number;
   rollcallSessions: SessionRange | null;
-  /** 個人別の投票記録を収録しているか（参議院のみ true） */
-  individualVotes: boolean;
   /** bills/by-session.json の count の合計。衆院の会派態度（推定）の裏づけになる資料 */
   bills: number;
   billSessions: SessionRange | null;
@@ -322,13 +321,11 @@ export function buildCoverage(
   const assemblies: readonly Assembly[] = data.assemblies ?? DIET_ASSEMBLIES;
   const memberCount = new Map<string, number>(membersByAssembly.map((r) => [r.assemblyId, r.total]));
 
-  const rollcallSessions = sessionRange(data.rollcalls.map((r) => r.session));
   const diet: DietCoverage[] = assemblies
     .filter((a) => isDietAssemblyId(a.id))
     .map((a) => {
-      // rollcalls/index.json は参議院の本会議記名投票。衆議院の記名投票（会議録に載る）はまだ取り込んでいない
-      const individualVotes = a.id === "diet-sangiin";
       const house = HOUSE_OF[a.id] ?? "sangiin";
+      const rollcalls = data.rollcalls.filter((r) => houseOf(r) === house);
       const houseBills = billsBySession.filter((b) => b.house === house);
       return {
         assemblyId: a.id,
@@ -336,9 +333,8 @@ export function buildCoverage(
         name: a.name,
         sourceUrl: a.sourceUrl,
         members: memberCount.get(a.id) ?? 0,
-        rollcalls: individualVotes ? data.rollcalls.length : 0,
-        rollcallSessions: individualVotes ? rollcallSessions : null,
-        individualVotes,
+        rollcalls: rollcalls.length,
+        rollcallSessions: sessionRange(rollcalls.map((r) => r.session)),
         bills: sum(houseBills, (b) => b.count),
         billSessions: sessionRange(houseBills.map((b) => b.session)),
       };

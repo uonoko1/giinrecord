@@ -37,7 +37,7 @@ describe("議員ページのタブのカテゴリ（#238）: 衆院", () => {
     render(<MemberPage detail={shugiin} meta={meta} speechCount={shugiinSpeechCount} />);
     const selfList = screen.getByRole("tablist", { name: "本人の記録" });
     const groupList = screen.getByRole("tablist", { name: /所属会派の記録（推定）/ });
-    expect(within(selfList).getAllByRole("tab").map((t) => t.textContent)).toEqual(["提出法案2件", "質問主意書1件", "発言1件", "委員会の役職0件", "役職0件"]);
+    expect(within(selfList).getAllByRole("tab").map((t) => t.textContent)).toEqual(["採決0件", "提出法案2件", "質問主意書1件", "発言1件", "委員会の役職0件", "役職0件"]);
     expect(within(groupList).getAllByRole("tab").map((t) => t.textContent)).toEqual(["会派の態度2件"]);
     // 推定のタブ列は判・冒頭の注記と同じ est の見た目で、本人の記録と地続きに見えない
     expect(groupList.closest(".member-tabgroup")).toHaveAttribute("data-category", "group");
@@ -158,7 +158,7 @@ describe("議員ページのタブのキーボード操作（#238）", () => {
     render(<MemberPage detail={shugiin} meta={meta} speechCount={shugiinSpeechCount} />);
     tabByLabel("役職").focus(); // 「本人の記録」の最後のタブ（#1152 で 委員会の役職 の後ろに増えた）
     await userEvent.keyboard("{ArrowRight}");
-    expect(tabByLabel("提出法案")).toHaveAttribute("aria-selected", "true"); // 同じカテゴリの先頭に回る
+    expect(tabByLabel("採決")).toHaveAttribute("aria-selected", "true"); // 同じカテゴリの先頭に回る
     expect(tabByLabel("会派の態度")).toHaveAttribute("aria-selected", "false");
   });
 });

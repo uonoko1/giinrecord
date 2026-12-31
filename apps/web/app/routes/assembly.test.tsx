@@ -108,11 +108,11 @@ describe("/assemblies/{id} 地方議会", () => {
 });
 
 describe("/assemblies/{id} 国会", () => {
-  it("参議院: 議員一覧は /members?assembly=diet-sangiin へ、採決は /rollcalls へリンクし、氏名の一覧は閉じておく", () => {
+  it("参議院: 議員一覧は /members?assembly=diet-sangiin へ、採決は参議院に絞った /rollcalls へリンクし、氏名の一覧は閉じておく", () => {
     renderPage("diet-sangiin");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("参議院");
     expect(screen.getByRole("link", { name: /議員一覧/ })).toHaveAttribute("href", "/members?assembly=diet-sangiin");
-    expect(screen.getByRole("link", { name: /本会議採決/ })).toHaveAttribute("href", "/rollcalls");
+    expect(screen.getByRole("link", { name: /本会議採決/ })).toHaveAttribute("href", "/rollcalls?house=sangiin");
     expect(screen.getByText(/^選挙区ごとの氏名の一覧/).closest("details")).not.toHaveAttribute("open");
     expect(screen.getByText("3 名")).toBeInTheDocument();
   });
@@ -134,11 +134,17 @@ describe("/assemblies/{id} 国会", () => {
       ["渡辺 元（元職）", "/members/h_2"],
     ]);
   });
-  it("衆議院: 議員ごとの賛否が記録されるのは記名投票だけであることを示し、採決へのリンクは出さない", () => {
+  it("衆議院: 議員ごとの賛否が記録されるのは記名投票だけであることを示し、記名投票がまだ無ければ採決へのリンクは出さない", () => {
     renderPage("diet-shugiin");
     expect(screen.getByRole("link", { name: /議員一覧/ })).toHaveAttribute("href", "/members?assembly=diet-shugiin");
     expect(screen.queryByRole("link", { name: /本会議採決/ })).toBeNull();
     expect(screen.getByText(/記名投票のときだけ、会議録に議員の名前が載ります/)).toBeInTheDocument();
+  });
+  it("衆議院: 記名投票があれば、その件数だけを書いて、衆議院に絞った一覧へリンクする", () => {
+    renderPage("diet-shugiin", { ...withLocal, rollcalls: [...withLocal.rollcalls, { ...withLocal.rollcalls[0]!, id: "221-0313-h001", house: "shugiin" }] });
+    const link = screen.getByRole("link", { name: /本会議採決/ });
+    expect(link).toHaveAttribute("href", "/rollcalls?house=shugiin");
+    expect(link).toHaveTextContent("本会議採決 1 件");
   });
   it("assemblies/index.json が無い古いデータでも国会の2議会は表示できる", () => {
     renderPage("diet-shugiin", dataset, new Map());
