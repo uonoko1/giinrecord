@@ -138,7 +138,7 @@ describe("Home", () => {
     renderHome(dataset, [...membersByAssembly, { assemblyId: "diet-shugiin", current: 2, total: 2 }]);
     expect(figures()).toContain("3 参議院議員");
     expect(figures()).toContain("2 衆議院議員");
-    expect(screen.getByRole("region", { name: "このサイトにあるもの" })).toHaveTextContent("衆議院は個人の投票記録が公開されていないため、会派の態度として別に扱います");
+    expect(screen.getByRole("region", { name: "このサイトにあるもの" })).toHaveTextContent("記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。議員ページでは、所属会派の態度を「推定」として分けて示します");
   });
 
   /*

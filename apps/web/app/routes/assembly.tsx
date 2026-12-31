@@ -117,7 +117,7 @@ function DietSections({ assembly, members, data }: { assembly: Assembly; members
           <span className="entry__sub">　{data.rollcalls.length.toLocaleString("ja-JP")} 件</span>
         </Link>
       )}
-      {!sangiin && <p className="note">衆議院は本会議の個人別の投票記録を公表していません。所属会派の態度は「推定」として区別して示します。</p>}
+      {!sangiin && <p className="note">衆議院の本会議は、ほとんどが起立などによる採決で、議員ごとの賛否は記録されません。記名投票のときだけ、会議録に議員の名前が載ります（このサイトにはまだ載せていません）。所属会派の態度は「推定」として区別して示します。</p>}
       {/* /members の一覧は 200 名で折りたたむので（#340）、JS 無しで全員のページへ着ける道はここだけ */}
       <details>
         <summary>選挙区ごとの氏名の一覧（元職を含む {members.length.toLocaleString("ja-JP")} 名）</summary>

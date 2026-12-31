@@ -248,7 +248,7 @@ describe("buildCoverage: 国会", () => {
     expect(sangiin.sourceUrl).toBe(assemblies[0]!.sourceUrl);
   });
 
-  it("衆議院は個人票が無いので採決 0 件・回次の範囲なし（参院の件数を流用しない）", () => {
+  it("衆議院は個人票を取り込んでいないので採決 0 件・回次の範囲なし（参院の件数を流用しない）", () => {
     const shugiin = buildCoverage(withLocal, sessions, billsBySession, byAssembly).diet.find((d) => d.assemblyId === "diet-shugiin")!;
     expect(shugiin.individualVotes).toBe(false);
     expect(shugiin.rollcalls).toBe(0);

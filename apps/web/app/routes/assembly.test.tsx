@@ -134,11 +134,11 @@ describe("/assemblies/{id} 国会", () => {
       ["渡辺 元（元職）", "/members/h_2"],
     ]);
   });
-  it("衆議院: 個人の投票記録が公開されていない事実を1文で示し、採決へのリンクは出さない", () => {
+  it("衆議院: 議員ごとの賛否が記録されるのは記名投票だけであることを示し、採決へのリンクは出さない", () => {
     renderPage("diet-shugiin");
     expect(screen.getByRole("link", { name: /議員一覧/ })).toHaveAttribute("href", "/members?assembly=diet-shugiin");
     expect(screen.queryByRole("link", { name: /本会議採決/ })).toBeNull();
-    expect(screen.getByText(/本会議の個人別の投票記録を公表していません/)).toBeInTheDocument();
+    expect(screen.getByText(/記名投票のときだけ、会議録に議員の名前が載ります/)).toBeInTheDocument();
   });
   it("assemblies/index.json が無い古いデータでも国会の2議会は表示できる", () => {
     renderPage("diet-shugiin", dataset, new Map());
