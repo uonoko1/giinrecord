@@ -1,0 +1,2779 @@
+{
+ "billIds": [
+  "221-決議-1"
+ ],
+ "date": "2026-03-13",
+ "groups": [],
+ "house": "shugiin",
+ "id": "221-0313-h001",
+ "session": 221,
+ "sourceUrl": "https://kokkai.ndl.go.jp/txt/122105254X00620260313/19",
+ "title": "予算委員長坂本哲志君解任決議案",
+ "totals": {
+  "no": 351,
+  "total": 460,
+  "yes": 109
+ },
+ "votes": [
+  {
+   "group": "",
+   "memberId": "h_10cea3670d",
+   "nameText": "赤羽 一嘉",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_b7a7966a3d",
+   "nameText": "有田 芳生",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_064d6bc841",
+   "nameText": "伊佐 進一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_761d532f90",
+   "nameText": "泉 健太",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_bef5e031ac",
+   "nameText": "犬飼 明佳",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_ba10ec8d65",
+   "nameText": "浮島 智子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_d7c53a303b",
+   "nameText": "大島 敦",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_6dbb7e7200",
+   "nameText": "大森 江里子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1e39f0232d",
+   "nameText": "岡本 三成",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_2ec72163a5",
+   "nameText": "小川 淳也",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_6149a36aa6",
+   "nameText": "落合 貴之",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_5be55d5f17",
+   "nameText": "河西 宏一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_91a9197df1",
+   "nameText": "金子 恵美",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_392ecbc47c",
+   "nameText": "神谷 裕",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_844a5df0db",
+   "nameText": "河野 義博",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_45d72395e4",
+   "nameText": "菊田 真紀子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_e7eb4eac12",
+   "nameText": "金城 泰邦",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_ba9d324469",
+   "nameText": "國重 徹",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_55b31a24d5",
+   "nameText": "輿水 恵一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_4dce3c1125",
+   "nameText": "後藤 祐一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_68342e9055",
+   "nameText": "近藤 和也",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_3b5c4328a2",
+   "nameText": "斉藤 鉄夫",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1ac7f1e069",
+   "nameText": "重徳 和彦",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1c0d3a3593",
+   "nameText": "階 猛",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_630a3461e1",
+   "nameText": "庄子 賢一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_df233d889b",
+   "nameText": "田嶋 要",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_9dfa33d4d2",
+   "nameText": "角田 秀穂",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_ac39a6e3b5",
+   "nameText": "中川 宏昌",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1fdbb4637f",
+   "nameText": "中川 康洋",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_f77d9db55c",
+   "nameText": "長妻 昭",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_7951e87c23",
+   "nameText": "中野 洋昌",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1a3750bd43",
+   "nameText": "西園 勝秀",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_b177ce7a15",
+   "nameText": "西村 智奈美",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_06e901fbfd",
+   "nameText": "沼崎 満子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_8b37288147",
+   "nameText": "野田 佳彦",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_160953340c",
+   "nameText": "野間 健",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_a510978531",
+   "nameText": "浜地 雅一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_e6b17206ba",
+   "nameText": "原田 直樹",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_32e312ebb5",
+   "nameText": "平林 晃",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_f3e072dccb",
+   "nameText": "福重 隆浩",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_9043ec12a9",
+   "nameText": "山岡 達丸",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_48a1e79b6e",
+   "nameText": "山崎 正恭",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_90c8b710d4",
+   "nameText": "山本 香苗",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_96e209a05b",
+   "nameText": "吉田 宣弘",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_e402af3d9c",
+   "nameText": "笠 浩史",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_6dd73a2eb2",
+   "nameText": "早稲田 ゆき",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_828ba83d45",
+   "nameText": "渡辺 創",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_4940347b5c",
+   "nameText": "浅野 哲",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_bfac0fcb97",
+   "nameText": "飯泉 嘉門",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_e00356b4dc",
+   "nameText": "井戸 まさえ",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_cde1d7c281",
+   "nameText": "臼木 秀剛",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_5b2448bc0c",
+   "nameText": "岡野 純子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_3d166d3c64",
+   "nameText": "小竹 凱",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1f95c3c042",
+   "nameText": "河井 昭成",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_eb28fb369a",
+   "nameText": "許斐 亮太郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_82536ac790",
+   "nameText": "近藤 雅彦",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_8503e204ec",
+   "nameText": "佐々木 真琴",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_cdbe6f2a57",
+   "nameText": "鈴木 義弘",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_83d824f47d",
+   "nameText": "高沢 一基",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_d34d19c486",
+   "nameText": "田中 健",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_5d6acca1e0",
+   "nameText": "玉木 雄一郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_9651aa598b",
+   "nameText": "丹野 みどり",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_0c55ec3056",
+   "nameText": "長友 慎治",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_81171270fa",
+   "nameText": "鍋島 勢理",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_4ed1996422",
+   "nameText": "西岡 秀子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_1c8b9bbd82",
+   "nameText": "西岡 義高",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_83837008a9",
+   "nameText": "野村 美穂",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_cfd13db923",
+   "nameText": "橋本 幹彦",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_cac9d17034",
+   "nameText": "日野 紗里亜",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_7834c871ee",
+   "nameText": "深作 ヘスス",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_ef1226db31",
+   "nameText": "福田 徹",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_957e477872",
+   "nameText": "古川 元久",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_2cec54106a",
+   "nameText": "向山 好一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_26a3091825",
+   "nameText": "村岡 敏英",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_fc379c2f81",
+   "nameText": "森 ようすけ",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_dcf5bd65bf",
+   "nameText": "青木 ひとみ",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_a84ac713fc",
+   "nameText": "石川 勝",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_4bf10e257c",
+   "nameText": "伊藤 恵介",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_ff53838a0d",
+   "nameText": "川 裕一郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_07c3017bc6",
+   "nameText": "木下 敏之",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_e158c4b2d3",
+   "nameText": "工藤 聖子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_a120a79149",
+   "nameText": "島村 かおる",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_3e22831bd0",
+   "nameText": "鈴木 美香",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_41de0ce0dc",
+   "nameText": "谷 浩一郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_f0f56ddbe9",
+   "nameText": "豊田 真由子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_fafdafd533",
+   "nameText": "なかや めぐ",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_3ffb18c711",
+   "nameText": "牧野 俊一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_e1918e08bd",
+   "nameText": "吉川 里奈",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_3d63b9a7de",
+   "nameText": "和田 政宗",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_c14975273e",
+   "nameText": "渡辺 藍理",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_a0488eecc3",
+   "nameText": "宇佐美 登",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_6f86ad54e2",
+   "nameText": "河合 道雄",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_76c514da96",
+   "nameText": "小林 修平",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_fa266b93af",
+   "nameText": "須田 英太郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_eacf7bdbc4",
+   "nameText": "高山 聡史",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_95e327bf89",
+   "nameText": "土橋 章宏",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_eac0d0ee76",
+   "nameText": "林 拓海",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_ddc6faad29",
+   "nameText": "古川 あおい",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_efe003306c",
+   "nameText": "峰島 侑也",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_c7b5ce5fc1",
+   "nameText": "武藤 かず子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_9ea73c4e3f",
+   "nameText": "山田 瑛理",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_5e0e13398d",
+   "nameText": "塩川 鉄也",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_dc9d9ebb46",
+   "nameText": "辰巳 孝太郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_83dd7882b9",
+   "nameText": "田村 智子",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_cbff92df67",
+   "nameText": "畑野 君枝",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_25ba5a16a8",
+   "nameText": "石井 啓一",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_93effd86cb",
+   "nameText": "緒方 林太郎",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_7e2ca90ea1",
+   "nameText": "河村 たかし",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_d16bdd88e4",
+   "nameText": "山本ジョージ",
+   "value": "賛成"
+  },
+  {
+   "group": "",
+   "memberId": "h_41f223ac28",
+   "nameText": "逢沢 一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9aeb820ec0",
+   "nameText": "青山 繁晴",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e98c7a392a",
+   "nameText": "青山 周平",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_fee329b052",
+   "nameText": "赤澤 亮正",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_26b77c5931",
+   "nameText": "あかま 二郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2a17a0239c",
+   "nameText": "秋葉 賢也",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cd1d5ed538",
+   "nameText": "浅田 眞澄美",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e6bb4208cc",
+   "nameText": "東 国幹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8819c308ca",
+   "nameText": "畦元 将吾",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cd2c78ad8d",
+   "nameText": "麻生 太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3b2aa7630c",
+   "nameText": "あべ 俊子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_54acd4b2f0",
+   "nameText": "阿部 弘樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e3f302c76e",
+   "nameText": "安藤 たかお",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ac28fee5d4",
+   "nameText": "五十嵐 清",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bb3cb4799d",
+   "nameText": "石井 拓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e84036df4e",
+   "nameText": "石川 昭政",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8344e45389",
+   "nameText": "石坂 太",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_11eed3a64d",
+   "nameText": "石田 真敏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_dbb28fe335",
+   "nameText": "石破 茂",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4b7e435584",
+   "nameText": "石橋 林太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e6d9f0da3a",
+   "nameText": "石原 宏高",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_41e2e005ba",
+   "nameText": "石原 正敬",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_90168be527",
+   "nameText": "井出 庸生",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_370d70ccfb",
+   "nameText": "伊藤 聡",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_75ad6d6077",
+   "nameText": "伊藤 信太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_deaceec163",
+   "nameText": "伊藤 忠彦",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f300b417d7",
+   "nameText": "伊藤 達也",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9c96f07fc8",
+   "nameText": "伊東 良孝",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_944983c859",
+   "nameText": "稲田 朋美",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_08ce02324a",
+   "nameText": "稲葉 大輔",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0ef16ef194",
+   "nameText": "井野 俊郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_44a1758227",
+   "nameText": "井上 信治",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_819391ca49",
+   "nameText": "井上 貴博",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_346b099dc1",
+   "nameText": "井林 辰憲",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_68782bd907",
+   "nameText": "井原 巧",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e364dbe888",
+   "nameText": "井原 隆",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_281888d72e",
+   "nameText": "今枝 宗一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6a883dc7be",
+   "nameText": "今岡 植",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ce465f59ec",
+   "nameText": "岩崎 比菜",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2b1a9091f7",
+   "nameText": "岩田 和親",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1e1d63e317",
+   "nameText": "岩屋 毅",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f81124fbb7",
+   "nameText": "上杉 謙太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_33161f6a2b",
+   "nameText": "上田 英俊",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_300d9b8658",
+   "nameText": "上野 賢一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_55e4dc1a55",
+   "nameText": "上野 宏史",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0160345d6a",
+   "nameText": "上原 正裕",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9bb558ed04",
+   "nameText": "内山 こう",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7bfa7f0db0",
+   "nameText": "江渡 聡徳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f5cc6f0fde",
+   "nameText": "江藤 拓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1a206b70d3",
+   "nameText": "衛藤 博昭",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_96f4fb4b33",
+   "nameText": "英利アルフィヤ",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_99b8cc1d4c",
+   "nameText": "遠藤 寛明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a7a3570406",
+   "nameText": "大岡 敏孝",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_084be64932",
+   "nameText": "大串 正樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8da6d43cfd",
+   "nameText": "大空 幸星",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7cc3871d43",
+   "nameText": "大塚 拓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c1e12fb65f",
+   "nameText": "大西 洋平",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9783242ff2",
+   "nameText": "大野 敬太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a257df5d02",
+   "nameText": "岡本 康宏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a37689b16f",
+   "nameText": "尾崎 正直",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bfde3f6f0b",
+   "nameText": "長田 紘一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bda2f958a1",
+   "nameText": "小里 泰弘",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2952f401b0",
+   "nameText": "小田原 潔",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0faae804b4",
+   "nameText": "鬼木 誠",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0466cf6b0a",
+   "nameText": "小野寺 五典",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bff1086339",
+   "nameText": "尾花 瑛仁",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f902d3df62",
+   "nameText": "小渕 優子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_35b4733964",
+   "nameText": "尾身 朝子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f17b98d9e4",
+   "nameText": "鹿嶋 祐介",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8964ea25b3",
+   "nameText": "梶山 弘志",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_db679ccd41",
+   "nameText": "勝俣 孝明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_650ef29525",
+   "nameText": "勝目 康",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1a35460cf9",
+   "nameText": "門 寛子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ce5320e30d",
+   "nameText": "加藤 鮎子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b9b139315f",
+   "nameText": "加藤 勝信",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_512c901868",
+   "nameText": "加藤 貴弘",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d97cc6e446",
+   "nameText": "加藤 大博",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_611071402d",
+   "nameText": "加藤 竜祥",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_22283c2654",
+   "nameText": "門山 宏哲",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3f88c875bd",
+   "nameText": "金澤 結衣",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7ba58c001e",
+   "nameText": "金子 恭之",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_86788240ad",
+   "nameText": "金子 容三",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_be9c42cc79",
+   "nameText": "上川 陽子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_dcba636ab2",
+   "nameText": "川崎 ひでと",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a552ed2afb",
+   "nameText": "河野 正美",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7f09a1277d",
+   "nameText": "川松 真一朗",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_18343587f6",
+   "nameText": "菅家 一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_27faa119e4",
+   "nameText": "神田 潤一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4e670d508a",
+   "nameText": "城内 実",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_694ba09336",
+   "nameText": "黄川田 仁志",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d688690d90",
+   "nameText": "岸 信千世",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a1bdb53218",
+   "nameText": "岸田 文雄",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5771cd4985",
+   "nameText": "北神 圭朗",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b7fa4a469b",
+   "nameText": "木原 誠二",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3ce7c19358",
+   "nameText": "木原 稔",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_96e3098796",
+   "nameText": "木村 次郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d85f2e07de",
+   "nameText": "草間 剛",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5e5fe33221",
+   "nameText": "工藤 彰三",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7e70d0469a",
+   "nameText": "国定 勇人",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1b669c01be",
+   "nameText": "国光 あやの",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c5f07ca028",
+   "nameText": "熊田 裕通",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3ac403d78b",
+   "nameText": "栗原 渉",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7912430061",
+   "nameText": "黒崎 祐一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_905530d5fb",
+   "nameText": "小池 正昭",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_628e86f515",
+   "nameText": "小泉 進次郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e5ea14caf3",
+   "nameText": "小泉 龍司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f745167222",
+   "nameText": "河野 太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1122890b5c",
+   "nameText": "高村 正大",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b4009c3870",
+   "nameText": "こうらい啓一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_28b3771d54",
+   "nameText": "古賀 篤",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9e738763f7",
+   "nameText": "國場 幸之助",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_003da65041",
+   "nameText": "小寺 裕雄",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6a94aa4df1",
+   "nameText": "後藤 茂之",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_71f5958d86",
+   "nameText": "小林 茂樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_89589917cc",
+   "nameText": "小林 鷹之",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b8dddabe54",
+   "nameText": "小林 史明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cbe06cea7e",
+   "nameText": "小森 卓郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d9c00be51f",
+   "nameText": "今 洋佑",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f2a81a5c12",
+   "nameText": "斉木 武志",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_001c80c59a",
+   "nameText": "西條 昌良",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_40934cf100",
+   "nameText": "齋藤 健",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5f0ee1b7d4",
+   "nameText": "斎藤 洋明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8a4da796de",
+   "nameText": "斉藤 りえ",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8d9f7f4957",
+   "nameText": "坂井 学",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_618bcfed6b",
+   "nameText": "坂本 哲志",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_90e8f1407d",
+   "nameText": "坂本 竜太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ce50e70e12",
+   "nameText": "笹川 博義",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9022d85ce4",
+   "nameText": "佐々木 紀",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a08100d354",
+   "nameText": "佐藤 主迪",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e07fbbcf4e",
+   "nameText": "塩崎 彰久",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bced30ac0c",
+   "nameText": "繁本 護",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9dfc80d8e9",
+   "nameText": "柴山 昌彦",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5998705fda",
+   "nameText": "島尻 安伊子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ff7fd3a479",
+   "nameText": "島田 智明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e049369aa4",
+   "nameText": "下村 博文",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c81186438a",
+   "nameText": "白坂 亜紀",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_51327bfbfd",
+   "nameText": "新谷 正義",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a8e4bfc0dc",
+   "nameText": "新藤 義孝",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d1660618c2",
+   "nameText": "菅原 一秀",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_530ac7ff33",
+   "nameText": "鈴木 英敬",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e23ccff595",
+   "nameText": "鈴木 馨祐",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4f6de87a9a",
+   "nameText": "鈴木 俊一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1a08a6dc2c",
+   "nameText": "鈴木 淳司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7a9adce242",
+   "nameText": "鈴木 貴子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_aa56d12f69",
+   "nameText": "鈴木 拓海",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_936e0a2151",
+   "nameText": "鈴木 憲和",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bf8c1fa951",
+   "nameText": "鈴木 隼人",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4526f5e92e",
+   "nameText": "関 芳弘",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8071a72234",
+   "nameText": "世古 万美子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2bd0898a15",
+   "nameText": "世耕 弘成",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9056ddb170",
+   "nameText": "瀬戸 隆一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_eb06a7e7c3",
+   "nameText": "園崎 弘道",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c535272968",
+   "nameText": "平 将明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3fac23c0ce",
+   "nameText": "高市 早苗",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8836962c52",
+   "nameText": "高階 恵美子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_28b9a33359",
+   "nameText": "高木 啓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_af97eba999",
+   "nameText": "高木 宏壽",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4325d70993",
+   "nameText": "高鳥 修一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_83486b02c5",
+   "nameText": "高橋 祐介",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_82a134a0f1",
+   "nameText": "高見 康裕",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_816f4defab",
+   "nameText": "武井 俊輔",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_fef98ee5b1",
+   "nameText": "武田 良太",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_be53268934",
+   "nameText": "武部 新",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ea76bf019e",
+   "nameText": "武村 展英",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d4cc2fc8aa",
+   "nameText": "橘 慶一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_78ae1bd78c",
+   "nameText": "田所 嘉徳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0c798613f6",
+   "nameText": "田中 昌史",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a2e5eefa74",
+   "nameText": "田中 良生",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_80e75c4a88",
+   "nameText": "棚橋 泰文",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6735b2a339",
+   "nameText": "谷 公一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7447742255",
+   "nameText": "谷川 とむ",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e4ef6b32f0",
+   "nameText": "田野瀬 太道",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a058b05b67",
+   "nameText": "田畑 裕明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7a659e52be",
+   "nameText": "田宮 寿人",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3b78d15d49",
+   "nameText": "田村 憲久",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_df17073ffa",
+   "nameText": "俵田 祐児",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_19b4777ef4",
+   "nameText": "辻 清人",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cdad38debb",
+   "nameText": "辻 秀樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5a45734b6d",
+   "nameText": "辻 由布子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b61724f596",
+   "nameText": "津島 淳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5fd84b2b05",
+   "nameText": "土田 慎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ceb5a991db",
+   "nameText": "土屋 品子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9b550dbcb7",
+   "nameText": "寺田 稔",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_de1320ac42",
+   "nameText": "土井 亨",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2b4bb79739",
+   "nameText": "渡海 紀三朗",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_07e7878861",
+   "nameText": "冨樫 博之",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4181051a17",
+   "nameText": "とかしきなおみ",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_01c5583215",
+   "nameText": "永岡 桂子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5a73b002ff",
+   "nameText": "中川こういち",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7d0ff3b0ee",
+   "nameText": "中川 貴元",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bb9998e4af",
+   "nameText": "長坂 康正",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c30ee7fb8f",
+   "nameText": "長澤 興祐",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_800819d3e0",
+   "nameText": "長島 昭久",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7eb3f26fa7",
+   "nameText": "中曽根 康隆",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cdaa8fb9e3",
+   "nameText": "中田 宏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f28a9176ab",
+   "nameText": "永田 磨梨奈",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6f22671d49",
+   "nameText": "中谷 元",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4a616e7829",
+   "nameText": "中谷 真一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3a0628454a",
+   "nameText": "中西 健治",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ec0831db1b",
+   "nameText": "中根 一幸",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ee5e06e5a0",
+   "nameText": "中野 英幸",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_29a094b481",
+   "nameText": "長野 春信",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_dbfcdd67bc",
+   "nameText": "中村 裕之",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ba7907c1bc",
+   "nameText": "中山 展宏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_587c411945",
+   "nameText": "中山 泰秀",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_170add292e",
+   "nameText": "仁木 博文",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1ec82846d7",
+   "nameText": "西田 昭二",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_172c1751e1",
+   "nameText": "西野 太亮",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0c96e19f37",
+   "nameText": "西村 明宏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_934b961097",
+   "nameText": "西村 康稔",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a849863231",
+   "nameText": "西銘 恒三郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_689d04c11f",
+   "nameText": "西山 尚利",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f6acae8629",
+   "nameText": "新田 章文",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7dddfd3f4c",
+   "nameText": "丹羽 秀樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_63ad266846",
+   "nameText": "額賀 福志郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e4369df944",
+   "nameText": "根本 拓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f6a61cabeb",
+   "nameText": "根本 幸典",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9a904365a0",
+   "nameText": "野田 聖子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_431ecaa9f3",
+   "nameText": "野中 厚",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_49bfe7f929",
+   "nameText": "萩生田 光一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_23bd8892bd",
+   "nameText": "橋本 岳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_84d56a6290",
+   "nameText": "長谷川 淳二",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_813a9182af",
+   "nameText": "鳩山 二郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d9603ac1a4",
+   "nameText": "葉梨 康弘",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2753538164",
+   "nameText": "浜田 靖一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9a0d97c705",
+   "nameText": "林 芳正",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7b67db4839",
+   "nameText": "東田 淳平",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_66b70a56a8",
+   "nameText": "平井 卓也",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3d690e5a54",
+   "nameText": "平口 洋",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_412e5d1b74",
+   "nameText": "平沢 勝栄",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_64b91f6c06",
+   "nameText": "平沼 正二郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4f2e3a75ee",
+   "nameText": "広瀬 建",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_eecafc15b6",
+   "nameText": "深澤 陽一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_30fffbac07",
+   "nameText": "福田 かおる",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5ad65beebf",
+   "nameText": "福田 達夫",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_dd9ae94f7b",
+   "nameText": "福原 淳嗣",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_856f7052d1",
+   "nameText": "藤井 比早之",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6fdac4bc60",
+   "nameText": "藤沢 忠盛",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_84b096148c",
+   "nameText": "藤田 ひかる",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_204417af85",
+   "nameText": "藤田 誠",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_69ae4ce57e",
+   "nameText": "藤田 洋司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e1422ebc0c",
+   "nameText": "藤丸 敏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_dd8fb61196",
+   "nameText": "藤原 崇",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ce91c6e5c7",
+   "nameText": "文月 涼",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7772febf97",
+   "nameText": "船田 元",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3543c8c387",
+   "nameText": "古井 康介",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_97e64f51a0",
+   "nameText": "古川 直季",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7bc9715909",
+   "nameText": "古川 康",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f82267d707",
+   "nameText": "古川 禎久",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7149123695",
+   "nameText": "古屋 圭司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_49693cfa3b",
+   "nameText": "穂坂 泰",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6c828726e2",
+   "nameText": "星野 剛士",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0698e83f7b",
+   "nameText": "細田 健一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6f8f3795d4",
+   "nameText": "細野 豪志",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4bb32c9e9e",
+   "nameText": "堀内 詔子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cc3f4f76fc",
+   "nameText": "本田 太郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a01e5e09f7",
+   "nameText": "前川 恵",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_75c8a8da4f",
+   "nameText": "牧島 かれん",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_69152e08a9",
+   "nameText": "松下 英樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a7c83abbb5",
+   "nameText": "松野 博一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b83232144d",
+   "nameText": "松本 泉",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_bd21ef43bd",
+   "nameText": "松本 尚",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_afe72e7f75",
+   "nameText": "松本 洋平",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_28a1ad3c3b",
+   "nameText": "丸尾 なつ子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9cd42027c3",
+   "nameText": "丸川 珠代",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3884e241ed",
+   "nameText": "丸田 康一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cbbf8ed784",
+   "nameText": "水野よしひこ",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c6d8437482",
+   "nameText": "三反園 訓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_629f8a8e0c",
+   "nameText": "三谷 英弘",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a8ce5eb99f",
+   "nameText": "三ッ林 裕巳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ba6b1847f2",
+   "nameText": "御法川 信英",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9cd60c9c6a",
+   "nameText": "三原 朝利",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_61ff7c7391",
+   "nameText": "宮内 秀樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_06b89f3449",
+   "nameText": "宮崎 政久",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1131f8f51b",
+   "nameText": "宮路 拓馬",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_47c1f8a6a0",
+   "nameText": "宮下 一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ee8bb95044",
+   "nameText": "向山 淳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b6b6e64fd1",
+   "nameText": "武藤 容治",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4c0f14db30",
+   "nameText": "宗清 皇一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_994706cf25",
+   "nameText": "村井 英樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_7731e1b412",
+   "nameText": "村上 誠一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_31bfd41b27",
+   "nameText": "村木 汀",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_564ce07345",
+   "nameText": "茂木 敏充",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c64773e790",
+   "nameText": "森下 千里",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2936efe962",
+   "nameText": "森原 紀代子",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ededd29141",
+   "nameText": "盛山 正仁",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e38c2c518d",
+   "nameText": "保岡 宏武",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4f93b233af",
+   "nameText": "簗 和生",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_26b4d3be9c",
+   "nameText": "山際 大志郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8f64ac518a",
+   "nameText": "山口 俊一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_313ab4169d",
+   "nameText": "山口 晋",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6db51bc613",
+   "nameText": "山口 壯",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c1c6bd728e",
+   "nameText": "山下 史守朗",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_94fa426b0e",
+   "nameText": "山下 貴司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_00eb6be49c",
+   "nameText": "山田 賢司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f2bf4322a1",
+   "nameText": "山田 美樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d1d99e5de7",
+   "nameText": "山田 基靖",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f978685b65",
+   "nameText": "山本 左近",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_dfddcf6a23",
+   "nameText": "山本 深",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1930dde5a9",
+   "nameText": "山本 大地",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_4d4f022bd3",
+   "nameText": "山本 裕三",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cd74afc886",
+   "nameText": "吉田 真次",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_5dadc6d314",
+   "nameText": "吉田 有理",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cbdb082681",
+   "nameText": "吉村 悠",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1ee2d30934",
+   "nameText": "米内 紘正",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_b4ab2d8099",
+   "nameText": "若林 健太",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0367e4c74c",
+   "nameText": "若宮 健嗣",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_53ca1ef6cf",
+   "nameText": "若山 慎司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_970fb54eef",
+   "nameText": "鷲尾 英一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_563014a18b",
+   "nameText": "和田 義明",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9bee4cd333",
+   "nameText": "渡辺 勝幸",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_42df80d20e",
+   "nameText": "渡辺 孝一",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_39c48f289d",
+   "nameText": "渡辺 博道",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_d14b93ad81",
+   "nameText": "青柳 仁士",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_0e58f8b976",
+   "nameText": "東 徹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f68b28e5d7",
+   "nameText": "阿部 圭史",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_663a113188",
+   "nameText": "阿部 司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3a6de426a2",
+   "nameText": "池下 卓",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c2d56938a8",
+   "nameText": "池畑 浩太朗",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_11a1a6da4d",
+   "nameText": "一谷 勇一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6976314982",
+   "nameText": "市村 浩一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3a5f76c794",
+   "nameText": "伊東 信久",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3cc0fe27ba",
+   "nameText": "井上 英孝",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_8ae8aaa0c1",
+   "nameText": "岩谷 良平",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_aab62b628c",
+   "nameText": "梅村 聡",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_99e4752c0e",
+   "nameText": "浦野 靖人",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6cb80859b4",
+   "nameText": "うるま 譲司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e65d012291",
+   "nameText": "遠藤 敬",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_cf676ccf68",
+   "nameText": "奥下 剛光",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f7e5abb43e",
+   "nameText": "柏倉 祐司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_df496fed0c",
+   "nameText": "金村 龍那",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e46d5e03da",
+   "nameText": "喜多 義典",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_fdcfff8634",
+   "nameText": "黒田 征樹",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_050aff36b8",
+   "nameText": "斎藤アレックス",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9df211a6a7",
+   "nameText": "住吉 寛紀",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_05eb1f19fa",
+   "nameText": "関 健一郎",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ac5338dcbc",
+   "nameText": "高見 亮",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_2586cc837b",
+   "nameText": "中司 宏",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_c7af206593",
+   "nameText": "西田 薫",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_6e2374969f",
+   "nameText": "萩原 佳",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_1dc3b11111",
+   "nameText": "馬場 伸幸",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_9aa22454c0",
+   "nameText": "原山 大亮",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_869ea48350",
+   "nameText": "藤田 文武",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_a9dbbbbf8f",
+   "nameText": "前原 誠司",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_03359a2ad0",
+   "nameText": "三木 圭恵",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_ea1d9168f8",
+   "nameText": "美延 映夫",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_e23cac3638",
+   "nameText": "村上 智信",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f87bb9c6bc",
+   "nameText": "横田 光弘",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_f84fd29cdf",
+   "nameText": "若狹 清史",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_3ed7af8a33",
+   "nameText": "中村 はやと",
+   "value": "反対"
+  },
+  {
+   "group": "",
+   "memberId": "h_83e922d65a",
+   "nameText": "渡辺 真太朗",
+   "value": "反対"
+  }
+ ]
+}
