@@ -84,8 +84,11 @@ test("「外二案」は、一括して議題とした 3 議案に結び付け�
   assert.deepEqual(link([bill("221-予算-9", "令和八年度一般会計予算"), ...BUDGETS]), ["221-予算-2", "221-予算-3"], "同じ件名が 2 件");
   assert.deepEqual(link([bill("220-予算-1", "令和八年度一般会計予算", "2026-01-20", 220)]), [], "別の回次");
   assert.deepEqual(link([bill("221-予算-1", "令和八年度一般会計予算", "2026-03-14")]), [], "採決より後に受理");
-  const [other] = parse(read("20260313").replace("右三案を一括して議題といたします", "右を議題といたします")).slice(1);
-  assert.deepEqual(other.subjects, [], "開けない「外二案」は、先頭の議案にも結び付けない");
+  for (const [from, to, name] of [["右三案を一括して議題といたします", "右を議題といたします", "一括の宣言が無い"], ["、令和八年度政府関係機関予算、右三案", "、右三案", "件数が「外二」と合わない"]]) {
+    const changed = read("20260313").replace(from, to);
+    assert.notEqual(changed, read("20260313"));
+    assert.deepEqual(parse(changed)[1].subjects, [], `${name}なら、先頭の議案にも結び付けない`);
+  }
 });
 
 test("公開前の検査は、票の数・会派・院・出典・議案の食い違いを見つける", () => {

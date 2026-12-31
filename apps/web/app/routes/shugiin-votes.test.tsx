@@ -65,6 +65,7 @@ describe("採決のページ", () => {
     expect(screen.getByText("賛成 2 ・ 反対 1 ・ 無効 1 ・ 投票総数 4")).toBeInTheDocument();
     const rows = (name: string) => within(screen.getByRole("region", { name })).getAllByRole("listitem").map((r) => r.textContent);
     expect([rows("賛成"), rows("反対")]).toEqual([["賛成逢沢 一郎岡山1", "賛成名簿 に無い"], ["反対畑野 君枝（比）南関東"]]);
+    expect(screen.getByRole("region", { name: "賛成" })).toHaveTextContent("2名 ・ 会議録の「可とする議員」");
     expect(screen.getByRole("link", { name: "逢沢 一郎" })).toHaveAttribute("href", "/members/h_1");
     expect(screen.queryByRole("link", { name: "名簿 に無い" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "出典：国会会議録 衆議院本会議" })).toHaveAttribute("href", RECORD);
@@ -100,8 +101,8 @@ describe("採決の一覧", () => {
   it("両院を並べ、どの行にも院を書く", () => {
     show();
     expect(titles()).toHaveLength(5);
-    expect(screen.getByRole("link", { name: TITLE }).closest("li")).toHaveTextContent("第221回国会 衆議院 ・ 可決（賛成 2・反対 1）");
-    expect(screen.getAllByText(/第22\d回国会 参議院/)).toHaveLength(4);
+    expect(screen.getByRole("link", { name: TITLE }).closest("li")).toHaveTextContent("第221回 衆議院 ・ 可決（賛成 2・反対 1）");
+    expect(screen.getAllByText(/第22\d回 参議院/)).toHaveLength(4);
     expect(screen.getByText("衆参の本会議 ・ 記名投票")).toBeInTheDocument();
     expect(screen.getByText(/いま 1 件/)).toBeInTheDocument();
   });

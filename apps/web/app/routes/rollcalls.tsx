@@ -189,7 +189,7 @@ export function RollCallsPage({
                 <Link to={`/rollcalls/${r.session}/${r.id}`}>{r.title}</Link>
                 <p className="rollcalls-meta num">
                   <time dateTime={r.date}>{formatDate(r.date)}</time>
-                  {" ・ "}第{r.session}回国会 {HOUSE_NAME[houseOf(r)]}{" ・ "}
+                  {" ・ "}第{r.session}回 {HOUSE_NAME[houseOf(r)]}{" ・ "}
                   {r.result}
                 </p>
                 <MatchedLawNames title={r.title} laws={r.laws} query={query} />

@@ -26,6 +26,7 @@
 .rollcall-bill-links { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; line-height: 1.6; }
 .rollcall-bill-links a { display: inline-block; padding-block: 4px; margin-right: 0.5em; }
 .rollcall-bill-links span { color: var(--muted); }
+.rollcall-bill-bundle { margin-top: 6px; font-size: 13px; line-height: 1.6; }
 .rollcall-voted-bill h3 { margin: 12px 0 0; font-family: var(--font-body); font-size: 14px; font-weight: 400; }
 
 /* 選挙区 */
@@ -64,7 +65,7 @@
    （実測 888 → 1,190 KB）。検査は rollcalls-bill-weight.test.ts。 */
 .rollcalls-item a { color: var(--ink); font-size: 14.5px; line-height: 1.5; text-decoration: none; }
 .rollcalls-item a:hover { text-decoration: underline; }
-.rollcalls-meta { font-size: 12px; color: var(--muted); }
+.rollcalls-meta { font-size: 12px; line-height: 1.5; color: var(--muted); }
 .rollcalls-meta time { color: var(--brass); font-weight: 700; }
 .matched-law-name { font-size: 12px; color: var(--muted); }
 .matched-law-name a { font-size: inherit; color: inherit; text-decoration: underline; }

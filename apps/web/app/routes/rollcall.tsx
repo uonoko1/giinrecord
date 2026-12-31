@@ -158,7 +158,7 @@ function VotedBillsSection({ rollCall: { session, title }, bills }: { rollCall: 
       <h2 id="bill" className="rollcall-group-name">
         審議の記録
       </h2>
-      {/外[一二三四五六七八九十]+[案件]$/.test(title) && <p>複数の議案をまとめて 1 回で採決したものです。賛否は、まとめた全体に対するものです。</p>}
+      {/外[一二三四五六七八九十]+[案件]$/.test(title) && <p className="rollcall-bill-bundle">複数の議案をまとめて 1 回で採決したものです。賛否は、まとめた全体に対するものです。</p>}
       {bills.map((bill) => (
         <div key={bill.sourceUrl} className="rollcall-voted-bill">
           {bill.title !== title && <h3>{bill.title}</h3>}

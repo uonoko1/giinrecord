@@ -239,7 +239,7 @@ for (const session of targets) {
 // 突合は今回取得した回次の議案情報（allBills）に対してだけ行う。carried の回次の議案情報は取っていないので
 // 当たるはずがなく、unmatched に落ちるだけになる。
 const carriedIds = new Set(carried.rollCalls.map((rc) => rc.id));
-const bills = matchBillResults(rollCalls.filter((rc) => rc.house !== "shugiin" && !carriedIds.has(rc.id)), toBillDecisions(allBills));
+const bills = matchBillResults(rollCalls.filter((rc) => !carriedIds.has(rc.id)), toBillDecisions(allBills));
 // **前回出力の語は、carried だけでなく targets の回次にも戻す**（#1206）。
 // かつてこのループは `carried.rollCalls` だけを回していた。遡り（`pnpm etl 200 … 216`）では対象の回次が
 // targets に入って carried から出るので、**復元が一切効かず前回は出ていた語が消えた**
