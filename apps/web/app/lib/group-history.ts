@@ -11,10 +11,10 @@ export interface GroupStep {
 function datedSteps(changes: NonNullable<MemberDetail["groupChanges"]>): GroupStep[] {
   return changes.flatMap(({ from, to, lastSeen, firstSeen }, i) => {
     const until = changes[i - 1]?.lastSeen;
-    const seen = until && until !== firstSeen ? `${formatDate(firstSeen)} と ${formatDate(until)}` : formatDate(firstSeen);
-    const latest = { group: to, when: i === 0 ? `${formatDate(firstSeen)} から` : seen };
+    const seen = [firstSeen, until].filter((d, j, days) => d && days.indexOf(d) === j).map((d) => formatDate(d!));
+    const later = { group: to, when: `${seen.join(" と ")} の時点` };
     const isOldest = i === changes.length - 1;
-    return isOldest ? [latest, { group: from, when: lastSeen ? `${formatDate(lastSeen)} まで` : "その前" }] : [latest];
+    return isOldest ? [later, { group: from, when: lastSeen ? `${formatDate(lastSeen)} の時点` : "その前" }] : [later];
   });
 }
 
