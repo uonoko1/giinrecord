@@ -1,4 +1,4 @@
-import type { Browser } from "playwright";
+import type { Browser, Page } from "playwright";
 import { READY, samplePages } from "./early-actions-check";
 
 /**
@@ -30,6 +30,14 @@ const REMOVE_NEWER_FEATURES = String.raw`{
   ]) for (const name of names.split(" ")) delete owner[name];
 }`;
 
+/** iPhone の Safari は、16px 未満の欄を押すと画面ごと拡大し、入力が終わっても戻さない。拡大は実機でしか起きないので、字の大きさを見る。 */
+const smallFields = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=hidden]), textarea, select")]
+      .map((el) => ({ name: `${el.tagName.toLowerCase()}#${el.id}.${el.className}`, size: parseFloat(getComputedStyle(el).fontSize) }))
+      .filter(({ size }) => size < 16),
+  );
+
 /** 失敗の一覧と、開いたページの数を返す。 */
 export async function checkOldSafari(browser: Browser, origin: string): Promise<{ failures: string[]; pages: number }> {
   const failures: string[] = [];
@@ -43,6 +51,7 @@ export async function checkOldSafari(browser: Browser, origin: string): Promise<
     await page.goto(origin + path);
     const ready = await page.locator(READY).first().waitFor({ state: "attached", timeout: 10_000 }).then(() => true, () => false);
     if (!ready || errors.length > 0) failures.push(`${path}: ${ready ? "エラーが出る" : "画面の準備が終わらず、検索やボタンが効かない"}（${errors.join(" / ") || "エラーの表示なし"}）`);
+    for (const { name, size } of await smallFields(page)) failures.push(`${path} ${name}: 字が ${size}px（16px 未満の欄は、iPhone で押すと画面が拡大する）`);
     await page.close();
   }
   await context.close();
