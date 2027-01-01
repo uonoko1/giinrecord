@@ -6,7 +6,7 @@ import type { MemberSummary } from "../lib/data-contract";
 import Members from "../routes/members";
 import { dataset } from "../test-fixtures/dataset";
 import { places } from "../test-fixtures/places";
-import type { PlacesLoader } from "./PlaceMatches";
+import { type PlacesLoader, fetchPlaces } from "./PlaceMatches";
 
 const person = (id: string, name: string, assemblyId: string, district: string, current = true) =>
   ({ id, name, kana: "", house: assemblyId === "diet-shugiin" ? "shugiin" : "sangiin", assemblyId, district, group: "会派A", current, counts: { rollcalls: 0, bills: 0, speeches: 0, questions: 0 } }) as MemberSummary;
@@ -29,6 +29,11 @@ function renderMembers(loadPlaces: PlacesLoader = async () => places) {
 }
 const box = () => screen.getByRole("searchbox", { name: /市区町村名/ });
 const area = () => screen.findByRole("region", { name: "市区町村名の一致" });
+/** 開いた 1 か所の結果。部品は後から読み込まれる */
+const opened = async (name: string) => {
+  await screen.findByRole("heading", { name: `${name}の選挙区` });
+  return area();
+};
 const status = () => screen.getByRole("status");
 
 describe("議員一覧に市区町村名を入れたとき", () => {
@@ -37,8 +42,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
   it("1 か所に決まれば、選挙区の現職を出す。複数の小選挙区に分かれる区は、候補を全部と区割りの資料を出す", async () => {
     const user = renderMembers();
     await user.type(box(), "世田谷区");
-    const result = await area();
-    expect(within(result).getByRole("heading", { name: "東京都世田谷区の選挙区" })).toBeInTheDocument();
+    const result = await opened("東京都世田谷区");
     expect(within(result).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["参院 一会派A", "衆院 五会派A", "衆院 六会派A"]);
     expect(result).toHaveTextContent("世田谷区は、町名によって衆議院の小選挙区が違います。市区町村名や郵便番号からは 1 つに決められない");
     expect(within(result).getByRole("link", { name: "東京都の小選挙区の区域（総務省）" })).toBeInTheDocument();
@@ -58,6 +62,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     expect(within(result).queryByRole("heading")).not.toBeInTheDocument();
     await user.click(buttons[1]!);
     expect(buttons[1]).toHaveAttribute("aria-expanded", "true");
+    await opened("東京都中央区");
     expect(within(result).getByRole("link", { name: "衆院 二" })).toHaveAttribute("href", "/members/h_2");
     await user.click(buttons[1]!);
     expect(within(result).queryByRole("heading")).not.toBeInTheDocument();
@@ -66,7 +71,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
   it("政令市の名前なら、選挙区ごとに入る区を書く", async () => {
     const user = renderMembers();
     await user.type(box(), "横浜市");
-    const result = await area();
+    const result = await opened("神奈川県横浜市");
     expect(result).toHaveTextContent("神奈川1鶴見区大田 太郎");
     expect(result).toHaveTextContent("神奈川8青葉区の一部");
     expect(result).toHaveTextContent("衆議院の小選挙区は、区ごとに違います");
@@ -84,7 +89,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
   it("選挙区へ進むと、入れた語が消えてその選挙区の一覧になり、見出しへ移る", async () => {
     const user = renderMembers();
     await user.type(box(), "世田谷区");
-    await user.click(within(await area()).getByRole("link", { name: "東京5" }));
+    await user.click(within(await opened("東京都世田谷区")).getByRole("link", { name: "東京5" }));
     expect(box()).toHaveValue("");
     expect(screen.getByText("1 名")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "衆院 五" })).toBeInTheDocument();
@@ -121,12 +126,11 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     expect(await screen.findByText(/対応表を読み込めませんでした/)).toBeInTheDocument();
     expect(screen.queryByText("0 名")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "もう一度読み込む" }));
-    expect(await area()).toHaveTextContent("東京都世田谷区の選挙区");
+    expect(await opened("東京都世田谷区")).toBeInTheDocument();
   });
 
   it("対応表が無い応答（トップの HTML が返る）も、読み込めなかったとして扱う", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<!DOCTYPE html>", { headers: { "content-type": "text/html" } })));
-    const { fetchPlaces } = await import("./PlaceMatches");
     const user = renderMembers(fetchPlaces);
     await user.type(box(), "世田谷区");
     await waitFor(() => expect(screen.getByText(/対応表を読み込めませんでした/)).toBeInTheDocument());

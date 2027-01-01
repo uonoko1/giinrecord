@@ -11,8 +11,8 @@ import byZipJson from "../test-fixtures/districts/by-zip.json";
 import metaJson from "../test-fixtures/districts/meta.json";
 import type { Assembly } from "@seiji-kiroku/shared";
 import type { MemberSummary } from "../lib/data-contract";
-import { seatMembers } from "../lib/districts";
-import { ZipLookup, fetchDistrictMembers, fetchDistrictsMeta, fetchZipDistricts } from "./ZipLookup";
+import { fetchDistrictsMeta, seatMembers } from "../lib/districts";
+import { ZipLookup, fetchDistrictMembers, fetchZipDistricts } from "./ZipLookup";
 
 const byZip = byZipJson as Record<string, ZipDistricts>;
 const meta = metaJson as DistrictsMeta;

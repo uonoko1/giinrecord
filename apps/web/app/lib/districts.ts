@@ -138,3 +138,7 @@ export async function readJsonOrNull<T>(res: Response, url: string): Promise<T |
     return null;
   }
 }
+
+export async function fetchDistrictsMeta(): Promise<DistrictsMeta | null> {
+  return readJsonOrNull<DistrictsMeta>(await fetch(DISTRICTS_META_URL), DISTRICTS_META_URL);
+}

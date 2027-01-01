@@ -7,7 +7,6 @@ import { MoreButton } from "../components/MoreButton";
 import { fetchPlaces, PlaceMatches, type PlacesLoader, usePlaces } from "../components/PlaceMatches";
 import { DIET_ASSEMBLIES } from "../lib/data-contract";
 import { type Dataset, dataset as bundled, type MemberSummary } from "../lib/dataset";
-import { seatMembers } from "../lib/districts";
 import { members as bundledMembers } from "../lib/members";
 import { formatDateTime } from "../lib/format";
 import {
@@ -160,7 +159,6 @@ export default function Members({ data = bundled, members = bundledMembers, load
   const honorificNote = nameOnly ? `敬称や役職を除いた「${nameOnly}」でさがしました。` : "";
   const placeSearch = usePlaces(query, loadPlaces);
   const places = placeSearch.status === "done" ? placeSearch.places : [];
-  const seats = useMemo(() => seatMembers(members), [members]);
   const nothing = query !== "" && hits.length === 0 && !hasOthers && placeSearch.status !== "loading" && places.length === 0;
   // 市区町村名の一致があるか、まだ分からないのに「0 名」とだけ書かない。
   const nameOnlyZero = !fieldMatch && hits.length === 0 && (placeSearch.status !== "done" || places.length > 0);
@@ -319,7 +317,7 @@ export default function Members({ data = bundled, members = bundledMembers, load
               )}
             </section>
 
-            <PlaceMatches key={query} search={placeSearch} query={query} alone={hits.length === 0} members={seats} assemblies={assemblies} />
+            <PlaceMatches key={query} search={placeSearch} query={query} alone={hits.length === 0} members={members} assemblies={assemblies} />
 
             <section className="section" aria-label="議員一覧" id={listId}>
               {fold.groups.length === 0 ? (
