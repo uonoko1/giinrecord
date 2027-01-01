@@ -188,7 +188,7 @@ if (baseUrl) {
     all.filter((f) => !f.endsWith(".html")),
   );
   // #746: targets.internal（/__not-found の 3 つの綴り）も取りに行く。**取らなければ "no response" で落ちる**
-  const urls = [...targets.pages, ...targets.spa, ...targets.internal, targets.unknown, targets.asset, targets.data].filter((u): u is string => u !== null);
+  const urls = [...targets.pages, ...targets.spa, ...targets.internal, targets.unknown, targets.asset, targets.data, targets.loaderData].filter((u): u is string => u !== null);
   const served = checkServed(await fetchAll(baseUrl, urls), targets);
   servedFailures = served.failures;
   console.log(`smoke: url=${baseUrl} ${served.checked} urls fetched`);

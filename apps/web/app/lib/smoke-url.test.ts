@@ -23,15 +23,17 @@ describe("urlSmokeTargets", () => {
     const t = urlSmokeTargets(["index.html"], []);
     expect(t.asset).toBeNull();
     expect(t.data).toBeNull();
+    expect(t.loaderData).toBeNull();
   });
   it("必須ページ・未知パス・assets・data を、ページ一覧から組み立てる", () => {
     const t = urlSmokeTargets(
       ["index.html", "about/index.html", "members/m_1/index.html"],
-      ["robots.txt", "assets/entry-abc.js", "data/data-archive.zip"],
+      ["robots.txt", "assets/entry-abc.js", "data/data-archive.zip", "rollcalls/221.data"],
     );
     expect(t.pages).toEqual(["/", "/about/", "/members/m_1/"]);
     expect(t.asset).toBe("/assets/entry-abc.js");
     expect(t.data).toBe("/data/data-archive.zip");
+    expect(t.loaderData).toBe("/rollcalls/221.data");
     expect(t.unknown).toBe("/__smoke-no-such-page__/");
   });
   // #325: プリレンダー済みページ一覧に /compare は入らない（クエリ依存で HTML ファイルが無い）。
@@ -67,6 +69,7 @@ describe("checkServed", () => {
     internal: [] as string[],
     asset: "/assets/a.js",
     data: "/data/members/index.json",
+    loaderData: null as string | null,
   };
 
   it("全部そろっていれば失敗なし", () => {
@@ -180,6 +183,13 @@ describe("checkServed", () => {
     expect(r.failures).toContain('/assets/a.js: header x-content-type-options missing (expected "nosniff")');
     expect(r.failures).toContain('/assets/a.js: header permissions-policy missing (expected "' + sec["permissions-policy"] + '")');
     expect(r.failures).toContain('/data/members/index.json: header x-frame-options missing (expected "DENY")');
+  });
+
+  it("画面の移動で読む .data が圧縮されずに届いたら失敗", () => {
+    const check = (headers: Record<string, string>) =>
+      checkServed(new Map([["/r.data", res({ headers: { ...sec, ...headers } })]]), { ...base, pages: [], unknown: null, asset: null, data: null, loaderData: "/r.data" }).failures;
+    expect(check({})).toEqual(['/r.data: header content-encoding missing (expected "gzip")']);
+    expect(check({ "content-encoding": "gzip" })).toEqual([]);
   });
 
   it("取得できなかった URL は失敗として報告する", () => {

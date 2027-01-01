@@ -351,7 +351,7 @@ test("site.conf: プリレンダー済みは try_files、未知のパスは =404
     "#746: 完全一致の location に戻すと /__not-found と /__not-found/ が 200 に戻る",
   );
   assert.match(code, /location = \/__spa-fallback\.html \{[^}]*internal;/, "/compare 専用の SPA shell も直接取得させない");
-  assert.match(code, /gzip_types text\/css application\/javascript application\/json image\/svg\+xml;/);
+  assert.match(code, /gzip_types text\/css application\/javascript application\/json image\/svg\+xml application\/octet-stream;/);
 });
 
 // Issue #104: /compare はクエリ依存でプリレンダーしない。#325 で未知パスを 404 にしたので、
