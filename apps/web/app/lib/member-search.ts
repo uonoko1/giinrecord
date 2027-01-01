@@ -5,6 +5,7 @@
 import type { Assembly, AssemblyId } from "@seiji-kiroku/shared";
 import { DIET_ASSEMBLY_IDS, type MemberSummary } from "./data-contract";
 import { foldGlyphs } from "./glyph-fold";
+import { romajiKey, romajiPattern } from "./romaji";
 
 /** 議員の所属議会。assemblyId が無い（#156 より前の）データは国会の院から `diet-{house}` を補う。 */
 export function memberAssemblyId(m: Pick<MemberSummary, "house" | "assemblyId">): AssemblyId {
@@ -95,33 +96,93 @@ export function normalizeForSearch(s: string): string {
   return katakanaToHiragana(s.normalize("NFKC")).replace(/[\s\p{Variation_Selector}]+/gu, "");
 }
 
-const searchKey = (s: string): string => foldGlyphs(normalizeForSearch(s));
+const plainKey = (s: string): string => normalizeForSearch(s).toLowerCase();
+const searchKey = (s: string): string => foldGlyphs(plainKey(s));
 
-export function filterMembers(members: MemberSummary[], filter: MemberFilter): MemberSummary[] {
-  const q = searchKey(filter.query ?? "");
-  return members.filter(
-    (m) =>
-      inAssembly(m, filter.assemblyId) &&
-      (!filter.group || m.group === filter.group) &&
-      (!filter.district || m.district === filter.district) &&
-      (q === "" || searchKey(m.name).includes(q) || searchKey(m.kana).includes(q)),
+interface MemberText {
+  /** 氏名とふりがな */
+  names: string[];
+  /** 姓と名の片方だけをかなにしたもの */
+  mixed: string[];
+  romaji: string;
+}
+
+const textCache = new WeakMap<MemberSummary, MemberText>();
+
+/** 議員 1 人の照合する文字。打つたびに全員ぶんを作り直さない。 */
+function foldedTexts(m: MemberSummary): MemberText {
+  const cached = textCache.get(m);
+  if (cached) return cached;
+  const [name, kana] = [m.name, m.kana].map((s) => s.split(/\s+/));
+  const mixed = name.length === 2 && kana.length === 2 ? [name[0] + kana[1], kana[0] + name[1]] : [];
+  const text = { names: [m.name, m.kana].map(searchKey), mixed: mixed.map(searchKey), romaji: romajiKey(katakanaToHiragana(m.kana.normalize("NFKC"))) };
+  textCache.set(m, text);
+  return text;
+}
+
+const HONORIFIC = /^(.+?)(?:さん|様|氏|先生|(?:衆議院|参議院|衆院|参院|国会|県議会|県会)?議員|県議|総理|首相|(?:総理|副)?大臣|政務官)$/u;
+/** 日本語入力の途中で、かなになる前のローマ字（「ふじk」の k）。 */
+const UNCONVERTED = /(?<=[ぁ-んー\p{Script=Han}])[a-z]{1,3}$/u;
+
+/** 敬称を外した語。付いていなければ undefined。 */
+export const withoutHonorific = (query: string): string | undefined => HONORIFIC.exec(normalizeForSearch(query))?.[1];
+
+const hasTerm = (m: MemberSummary, term: string): boolean => foldedTexts(m).names.some((name) => name.includes(term));
+
+/** 入力そのままでは 1 人も一致しないときの読み方: ローマ字、変換の途中、敬称付き、姓と名の片方だけがかな。 */
+function widerMatcher(query: string): (m: MemberSummary) => boolean {
+  const romaji = romajiPattern(query.normalize("NFKC"));
+  if (romaji) return (m) => romaji.test(foldedTexts(m).romaji);
+  const term = searchKey(withoutHonorific(query) ?? query).replace(UNCONVERTED, "");
+  return (m) => hasTerm(m, term) || foldedTexts(m).mixed.some((name) => name.startsWith(term));
+}
+
+/**
+ * 入力どおりに一致する人が `roster` にいれば、その一致だけを返す。いなければ読み方を広げる。
+ * 現職と元職を分けて数える画面では、両方を含む名簿を渡す（別々に決めると、元職を足したときに現職が消える）。
+ */
+export function filterMembers(members: readonly MemberSummary[], filter: MemberFilter, roster = members): MemberSummary[] {
+  const scoped = members.filter(
+    (m) => inAssembly(m, filter.assemblyId) && (!filter.group || m.group === filter.group) && (!filter.district || m.district === filter.district),
   );
+  const query = filter.query ?? "";
+  const asTyped = (m: MemberSummary) => hasTerm(m, searchKey(query));
+  return scoped.filter(roster.some(asTyped) ? asTyped : widerMatcher(query));
 }
 
 /** 氏名で見つかった人のうち、入力どおりの字では一致せず、字体を寄せて初めて一致した人数。 */
 export function countGlyphVariants(hits: readonly MemberSummary[], query: string): number {
-  const q = normalizeForSearch(query);
-  return hits.filter((m) => !normalizeForSearch(m.name).includes(q) && !normalizeForSearch(m.kana).includes(q)).length;
+  const typed = plainKey(withoutHonorific(query) ?? query);
+  return hits.filter((m) => hasTerm(m, foldGlyphs(typed)) && ![m.name, m.kana].some((s) => plainKey(s).includes(typed))).length;
+}
+
+/** 1 字の打ち間違い（別の字・抜け・余分）までなら true。 */
+function withinOneEdit(a: string, b: string): boolean {
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  let i = 0;
+  while (i < short.length && short[i] === long[i]) i++;
+  return short.slice(long.length === short.length ? i + 1 : i) === long.slice(i + 1);
+}
+
+/**
+ * 氏名かふりがなの全体が、入力と 1 字だけちがう人。本人とは限らないので、一致が 1 人も無いときに限り、一致とは分けて出す。
+ * 短い語は、ちがう姓まで並ぶので出さない（漢字まじりで 3 字、かなだけで 4 字から）。
+ */
+export function nearMembers(members: readonly MemberSummary[], query: string): MemberSummary[] {
+  const q = searchKey(withoutHonorific(query) ?? query);
+  return q.length < (/\p{Script=Han}/u.test(q) ? 3 : 4) ? [] : members.filter((m) => [...foldedTexts(m).names, ...foldedTexts(m).mixed].some((name) => withinOneEdit(name, q)));
 }
 
 /** 氏名の欄に入れた語を、氏名でない欄で照合したもの。`term` は実際に照合した語（入力そのものとは限らない）。 */
 export interface FieldMatch {
   field: "assembly" | "district" | "group";
   term: string;
+  /** 含む、ではなく、その名前の選挙区だけ（「東京1」に「東京10」を入れない） */
+  exact?: boolean;
 }
 
-export const fieldMatchLabel = ({ field, term }: FieldMatch): string =>
-  `${{ assembly: "議会名", district: "選挙区名", group: "会派名" }[field]}に「${term}」を含む`;
+export const fieldMatchLabel = ({ field, term, exact }: FieldMatch): string =>
+  exact ? `選挙区「${term}」` : `${{ assembly: "議会名", district: "選挙区名", group: "会派名" }[field]}に「${term}」を含む`;
 
 /** 名簿の会派名には使われない党の略称・正式名 → 会派名に使われる語。 */
 const GROUP_TERMS: Readonly<Record<string, string>> = {
@@ -134,9 +195,46 @@ const GROUP_TERMS: Readonly<Record<string, string>> = {
   社民党: "社会民主党",
 };
 
-export function filterByField(members: readonly MemberSummary[], { field, term }: FieldMatch, assemblyNames: ReadonlyMap<string, string>): MemberSummary[] {
+/** 選挙区名・会派名・議会名は種類が少ないので、1 度だけ揃える。 */
+const fieldKeys = new Map<string, string>();
+function fieldKey(s: string): string {
+  const known = fieldKeys.get(s) ?? searchKey(s);
+  fieldKeys.set(s, known);
+  return known;
+}
+
+/** 「郡山市」で「大和郡山市」を出さない。市区町村の名前は、選挙区名の区切りから始まるものだけを一致とする。 */
+function includesPlace(district: string, place: string): boolean {
+  const at = district.indexOf(place);
+  return at === 0 || (at > 0 && (!/[市町村郡]$/.test(place) || "・市町村郡".includes(district[at - 1])));
+}
+
+export function filterByField(members: readonly MemberSummary[], { field, term, exact }: FieldMatch, assemblyNames: ReadonlyMap<string, string>): MemberSummary[] {
   const q = searchKey(term);
-  return members.filter((m) => searchKey(field === "assembly" ? (assemblyNames.get(memberAssemblyId(m)) ?? "") : m[field]).includes(q));
+  const matches: Record<FieldMatch["field"], (m: MemberSummary) => boolean> = {
+    assembly: (m) => fieldKey(assemblyNames.get(memberAssemblyId(m)) ?? "").includes(q),
+    district: (m) => (exact ? fieldKey(m.district) === q : includesPlace(fieldKey(m.district), q)),
+    group: (m) => fieldKey(m.group).includes(q),
+  };
+  return members.filter(matches[field]);
+}
+
+const KANJI_DIGITS = "〇一二三四五六七八九";
+
+/** 一〜九十九。算用数字はそのまま。 */
+function districtNumber(s: string): number {
+  if (/^\d+$/.test(s)) return Number(s);
+  const [ones, tens = "〇"] = s.split("十").reverse();
+  return KANJI_DIGITS.indexOf(tens || "一") * 10 + KANJI_DIGITS.indexOf(ones || "〇");
+}
+
+/** 衆議院の選挙区の言い方（東京都第5区、東京五区、比例東京ブロック）を、名簿の書き方（東京5、（比）東京）にする。 */
+function shugiinDistrict(query: string): string | undefined {
+  const q = query.replace(/^(?:衆議院|衆院)/, "");
+  const single = /^(北海道|.{2,3}?)[都府県]?第?(\d{1,2}|[一二三四五六七八九十]{1,3}(?=区))区?$/.exec(q);
+  if (single) return `${single[1]}${districtNumber(single[2])}`;
+  const block = /^比例(?:代表|区)?(.+?)都?(?:ぶろっく)?$/.exec(q) ?? /^(.+?)都?(?:比例(?:代表|区)?|ぶろっく)$/.exec(q);
+  return block ? `（比）${block[1]}` : undefined;
 }
 
 /**
@@ -150,18 +248,20 @@ export function otherFieldMatches(
 ): (FieldMatch & { count: number })[] {
   const q = normalizeForSearch(query);
   if ([...q].length < 2) return [];
-  // 名簿の選挙区名は「東京」「東京1」で、「東京都」「東京1区」とは書かない。
+  const district = shugiinDistrict(q);
+  // 名簿の選挙区名は「東京」「比例」で、「東京都」「東京選挙区」「比例代表」とは書かない。
   const candidates: FieldMatch[] = [
     { field: "assembly", term: q },
     { field: "district", term: q },
-    { field: "district", term: q.replace(/^(.{2,})[都府県区]$/, "$1") },
+    ...(district ? [{ field: "district", term: district, exact: true } as const] : []),
+    { field: "district", term: q.replace(/^(.{2,}?)[都府県]?(?:選挙区)?$/, "$1") },
+    ...(/^比例(?:代表|区)?$/.test(q) ? (["比例", "（比）"] as const).map((term) => ({ field: "district", term }) as const) : []),
     { field: "group", term: q },
     { field: "group", term: GROUP_TERMS[q] ?? q },
   ];
-  return candidates
-    .filter((c, i) => !candidates.slice(0, i).some((d) => d.field === c.field && d.term === c.term))
-    .map((c) => ({ ...c, count: filterByField(members, c, assemblyNames).length }))
-    .filter((c) => c.count > 0);
+  const found = candidates.map((c) => ({ ...c, count: filterByField(members, c, assemblyNames).length })).filter((c) => c.count > 0);
+  // 末尾を外した語は元の語の人を全員含むので、人数が同じなら同じ一覧になる。
+  return found.filter((c, i) => !found.slice(0, i).some((d) => d.field === c.field && d.count === c.count && d.term.includes(c.term)));
 }
 
 /** 2028-07-25 → 〜2028.07 */

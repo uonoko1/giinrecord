@@ -24,8 +24,10 @@ import {
   type MembersScope,
   membersQueryString,
   membersScopeFromQuery,
+  nearMembers,
   normalizeForSearch,
   otherFieldMatches,
+  withoutHonorific,
 } from "../lib/member-search";
 import { metaIdentity, seoMeta, staleHeadTags } from "../lib/seo";
 import "../styles/pages.css";
@@ -61,7 +63,7 @@ function useSingleHeadMeta(key: string) {
 const count = (n: number) => n.toLocaleString("ja-JP");
 
 const PREFECTURES = 47;
-const sameField = (a: FieldMatch | null, b: FieldMatch) => a?.field === b.field && a.term === b.term;
+const sameField = (a: FieldMatch | null, b: FieldMatch) => a?.field === b.field && a.term === b.term && a.exact === b.exact;
 const otherLabel = (o: FieldMatch & { count: number; formerOnly: boolean }) => `${fieldMatchLabel(o)}${o.formerOnly ? "元職" : ""} ${count(o.count)} 名`;
 
 /**
@@ -80,6 +82,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const groupId = useId();
   const assemblyFieldId = useId();
   const districtId = useId();
+  const nearId = useId();
 
   // assemblies/index.json が無い古いデータは国会の 2 議会として扱う。
   const assemblies: readonly Assembly[] = data.assemblies ?? DIET_ASSEMBLIES;
@@ -120,10 +123,11 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const groups = useMemo(() => distinctSorted(all.map((m) => m.group)), [all]);
   const districts = useMemo(() => distinctSorted(all.map((m) => m.district)), [all]);
   const inScope = useMemo(() => filterMembers(all, { group, district }), [all, group, district]);
-  const formerInScope = useMemo(() => filterMembers(inAssembly, { group, district }).filter((m) => m.current === false), [inAssembly, group, district]);
+  const roster = useMemo(() => filterMembers(inAssembly, { group, district }), [inAssembly, group, district]);
+  const formerInScope = useMemo(() => roster.filter((m) => m.current === false), [roster]);
   const search = useCallback(
-    (list: MemberSummary[]) => (fieldMatch ? filterByField(list, fieldMatch, assemblyName) : filterMembers(list, { query })),
-    [query, fieldMatch, assemblyName],
+    (list: MemberSummary[]) => (fieldMatch ? filterByField(list, fieldMatch, assemblyName) : filterMembers(list, { query }, roster)),
+    [query, fieldMatch, assemblyName, roster],
   );
   const hits = useMemo(() => search(inScope), [search, inScope]);
   // 現職に一致が無い語（現職のいない会派など）は、元職の一致を出す。
@@ -138,6 +142,11 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const unseen = [...(fieldMatch ? [] : others.map(otherLabel)), ...(formerHits > 0 && !includeFormer ? [formerLabel] : [])];
   const variants = fieldMatch ? 0 : countGlyphVariants(hits, query);
   const variantNote = variants > 0 ? `うち ${count(variants)} 名は、入力と字体のちがう氏名です。` : "";
+  const nameOnly = fieldMatch || hits.length === 0 ? undefined : withoutHonorific(query);
+  const honorificNote = nameOnly ? `敬称や役職を除いた「${nameOnly}」でさがしました。` : "";
+  const nothing = query !== "" && hits.length === 0 && !hasOthers;
+  const near = useMemo(() => (nothing ? nearMembers(roster, query) : []), [nothing, roster, query]);
+  const withoutKana = useMemo(() => inScope.filter((m) => m.kana === "").length, [inScope]);
   const allSections = useMemo(() => groupByKanaRow(hits), [hits]);
   // 絞り込んでいる間は折りたたまない。絞った結果が 200 名を超えるのは稀で、さらに「さらに表示」を押させない。
   const filtering = query !== "" || group !== "" || district !== "";
@@ -168,7 +177,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
           <>
             <section className="section members-controls" aria-label="絞り込み">
               <label className="members-field" htmlFor={searchId}>
-                <span className="members-field__label">氏名・ふりがな</span>
+                <span className="members-field__label">氏名・ふりがな・ローマ字</span>
                 <input
                   id={searchId}
                   type="search"
@@ -244,6 +253,8 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                 {heading}　{fieldMatch && `${fieldMatchLabel(fieldMatch)} `}
                 {count(hits.length)} 名{fold.hidden > 0 && `（うち ${count(hits.length - fold.hidden)} 名を表示中）`}
                 {variantNote && `　${variantNote}`}
+                {honorificNote && `　${honorificNote}`}
+                {near.length > 0 && `　1 字ちがいの氏名 ${count(near.length)} 名`}
                 {unseen.length > 0 && `　ほかの一致：${unseen.join("、")}`}
               </p>
               <p className="members-count" aria-hidden="true">
@@ -253,6 +264,11 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
               {variantNote && (
                 <p className="note" aria-hidden="true">
                   {variantNote}
+                </p>
+              )}
+              {honorificNote && (
+                <p className="note" aria-hidden="true">
+                  {honorificNote}
                 </p>
               )}
               {hasOthers && (
@@ -281,7 +297,23 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                   <p className="note">
                     {query === "" || fieldMatch ? "該当する議員はいません。" : `${heading}に、氏名・ふりがなが「${query}」に一致する人はいません。`}
                   </p>
-                  {query !== "" && !hasOthers && (
+                  {near.length > 0 && (
+                    <div className="members-row-group">
+                      <h2 className="members-row-heading members-near" id={nearId}>
+                        1 字ちがいの氏名
+                      </h2>
+                      <p className="note">「{query}」とは、氏名かふりがなが 1 字ちがいます。さがしている人とは限りません。</p>
+                      <ul className="members-list" aria-labelledby={nearId}>
+                        {near.map((m) => (
+                          <MemberRow key={m.id} member={m} assemblyName={assemblyId === "" ? assemblyName : undefined} />
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {nothing && withoutKana > 0 && !/\p{Script=Han}/u.test(query) && (
+                    <p className="note">このサイトにふりがなの無い議員が {count(withoutKana)} 名います。その人は、漢字の氏名でさがしてください。</p>
+                  )}
+                  {nothing && near.length === 0 && (
                     <p className="note">
                       この欄は、住所や郵便番号ではさがせません。住所からは、<Link to="/">トップの郵便番号の欄</Link>でさがせます。
                     </p>

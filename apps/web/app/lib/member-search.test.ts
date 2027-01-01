@@ -12,7 +12,9 @@ import {
   membersHeading,
   membersQueryString,
   membersScopeFromQuery,
+  nearMembers,
   otherFieldMatches,
+  withoutHonorific,
 } from "./member-search";
 import { members } from "../test-fixtures/members-index";
 
@@ -143,6 +145,59 @@ describe("filterMembers の字体", () => {
   });
 });
 
+describe("filterMembers: 入力どおりでは 1 人も一致しない打ち方", () => {
+  const names = (query: string) => filterMembers(members, { query }).map((m) => m.name);
+
+  it.each([
+    ["Fujikawa Masahito", "藤川 政人"],
+    ["ｆｕｊｉｋａｗａ", "藤川 政人"],
+    ["藤川議員", "藤川 政人"],
+    ["藤川 政人 参議院議員", "藤川 政人"],
+    ["ふじかわさん", "藤川 政人"],
+    ["渡邊猛之氏", "渡辺 猛之"],
+    ["藤川大臣", "藤川 政人"],
+    ["藤川まさひと", "藤川 政人"],
+    ["ふじかわ政人", "藤川 政人"],
+    ["ふじk", "藤川 政人"],
+    ["藤川ｍ", "藤川 政人"],
+  ])("%s → %s", (query, name) => expect(names(query)).toEqual([name]));
+
+  it("入力どおりに一致する人がいれば、広げた読み方の人を足さない", () => {
+    const extra = [...members, { ...members[3], id: "x1", name: "山田 たろう", kana: "やまだ たろう" }];
+    expect(filterMembers(extra, { query: "山田たろう" }).map((m) => m.id)).toEqual(["x1"]);
+  });
+
+  it("敬称だけの語は、全員に一致させない", () => {
+    for (const q of ["さん", "議員", "大臣"]) expect(names(q)).toEqual([]);
+  });
+
+  it("姓と名の境をまたぐ切れ端では、片方だけかなの一致をしない", () => {
+    expect(names("田たろ")).toEqual([]);
+  });
+
+  it("敬称で外した語を返す", () => {
+    expect(withoutHonorific("藤川 先生")).toBe("藤川");
+    expect(withoutHonorific("藤川")).toBeUndefined();
+  });
+});
+
+describe("nearMembers: 1 字ちがいの氏名", () => {
+  const names = (query: string) => nearMembers(members, query).map((m) => m.name);
+
+  it.each([
+    ["山田太朗", "山田 太郎"],
+    ["山田 大郎さん", "山田 太郎"],
+    ["ふしかわまさひと", "藤川 政人"],
+    ["ふじかまさひと", "藤川 政人"],
+    ["ふじかわままさひと", "藤川 政人"],
+    ["青木会", "青木 愛"],
+  ])("%s → %s", (query, name) => expect(names(query)).toEqual([name]));
+
+  it("2 字ちがい、姓だけ、短い語では出さない", () => {
+    for (const q of ["山口太朗", "山太", "田中", "あおき", "蓮", ""]) expect(names(q)).toEqual([]);
+  });
+});
+
 describe("otherFieldMatches", () => {
   const names = new Map([
     ["diet-sangiin", "参議院"],
@@ -181,6 +236,43 @@ describe("otherFieldMatches", () => {
 
   it("1 文字では返さない（氏名の打ちはじめに毎回出さない）", () => {
     expect(labels("三")).toEqual([]);
+  });
+});
+
+describe("otherFieldMatches: 選挙区の言い方", () => {
+  const seats = (["東京1", "東京10", "東京23", "京都5", "北海道1", "（比）東京", "（比）北関東", "中央市", "大和郡山市", "能代市山本郡", "鹿島"] as const).map((district, i) => ({
+    ...members[0],
+    id: `s${i}`,
+    district,
+  }));
+  const found = (query: string) =>
+    otherFieldMatches([...seats, { ...members[0], id: "sangiin", district: "比例" }], query, new Map()).map((o) => `${o.exact ? "=" : ""}${o.term}:${o.count}`);
+
+  it.each([
+    ["東京1区", ["=東京1:1"]],
+    ["東京都第１区", ["=東京1:1"]],
+    ["東京一区", ["=東京1:1"]],
+    ["東京十区", ["=東京10:1"]],
+    ["東京二十三区", ["=東京23:1"]],
+    ["衆院京都5区", ["=京都5:1"]],
+    ["京都府第五区", ["=京都5:1"]],
+    ["北海道第1区", ["=北海道1:1"]],
+    ["東京1", ["東京1:2", "=東京1:1"]],
+    ["東京99区", []],
+    ["比例東京", ["=（比）東京:1"]],
+    ["比例代表東京都ブロック", ["=（比）東京:1"]],
+    ["北関東ブロック", ["=（比）北関東:1"]],
+    ["北関東比例", ["=（比）北関東:1"]],
+    ["比例代表", ["比例:1", "（比）:2"]],
+    ["東京都選挙区", ["東京:4"]],
+    ["鹿島選挙区", ["鹿島:1"]],
+  ])("%s → %j", (query, expected) => expect(found(query)).toEqual(expected));
+
+  it("名前の似た別の場所を出さない", () => {
+    expect(found("中央区")).toEqual([]);
+    expect(found("郡山市")).toEqual([]);
+    expect(found("大和郡山市")).toEqual(["大和郡山市:1"]);
+    expect(found("山本郡")).toEqual(["山本郡:1"]);
   });
 });
 
