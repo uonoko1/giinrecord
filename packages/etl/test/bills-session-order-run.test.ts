@@ -70,6 +70,7 @@ const STUBS: Record<string, string> = {
   "fetch.ts": `const PAGES = ${JSON.stringify(PAGES)};
 export const fetchText = async (u) => { if (!(u in PAGES)) throw new Error("fixture に無い取得: " + u); console.log("GET " + u); return PAGES[u]; };`,
   "sources/sangiin-members.ts": `export const fetchMembers = async () => ${JSON.stringify([MEMBER])};`,
+  "sources/shugiin-groups.ts": `export const fetchOfficialGroupNames = async () => new Map();`,
   "sources/shugiin-members.ts": `export const fetchShugiinMembers = async () => ({ members: [], asOf: "2026-10-01" });`,
   "sources/sangiin-votes.ts": `export const listRollCalls = async () => []; export const standingVoteNote = () => undefined;`,
   "sources/sangiin-bills.ts": `export const fetchBills = async () => [];`,

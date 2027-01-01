@@ -179,6 +179,7 @@ function stubs(): Stub[] {
       `const MEMBERS = ${JSON.stringify([MEMBER])};`,
       `export const fetchMembers = async (s) => (s === 215 || s === 221 ? MEMBERS : undefined);`,
     ].join("\n") },
+    { spec: "./sources/shugiin-groups.ts", source: [`export * from REAL;`, `export const fetchOfficialGroupNames = async () => new Map();`].join("\n") },
     { spec: "./sources/shugiin-members.ts", source: [`export * from REAL;`, `export const fetchShugiinMembers = async () => ({ members: [], asOf: "2026-10-01" });`].join("\n") },
     { spec: "./sources/sangiin-votes.ts", source: [
       `export * from REAL;`,

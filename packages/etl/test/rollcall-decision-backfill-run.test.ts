@@ -232,6 +232,7 @@ function stubsFor(bill: { title: string; decision: string }): Stub[] {
       `  throw new Error("fixture が塞いでいない取得: " + u);`,
       `};`,
     ].join("\n") },
+    { spec: "./sources/shugiin-groups.ts", source: [`export * from REAL;`, `export const fetchOfficialGroupNames = async () => new Map();`].join("\n") },
   ];
 }
 
@@ -296,7 +297,7 @@ async function writeLoader(work: string, dataDir: string, bill: { title: string;
   ].join("\n");
   await writeFile(join(work, "loader.mjs"), loader);
   // **差し替えの表が空でないこと**（空のまま走ると本物の取得が全部走る。#514 / #757 の母数）
-  assert.equal(map.length, breakRestore ? 15 : 14, "差し替えの表の件数が意図と食い違っている");
+  assert.equal(map.length, breakRestore ? 16 : 15, "差し替えの表の件数が意図と食い違っている");
   return loader;
 }
 

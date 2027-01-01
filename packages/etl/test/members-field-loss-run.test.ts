@@ -44,6 +44,7 @@ async function seed(data: string): Promise<void> {
 /** `cli.ts` からの import だけを差し替える。塞ぎ漏れた取得は `fetchText` の例外で落ちる。 */
 const stubs = (roster: readonly Member[]): Record<string, string> => ({
   "sources/sangiin-members.ts": `export const fetchMembers = async (s) => (s === 221 ? ${JSON.stringify(roster)} : undefined);`,
+  "sources/shugiin-groups.ts": `export const fetchOfficialGroupNames = async () => new Map();`,
   "sources/shugiin-members.ts": `export const fetchShugiinMembers = async () => ({ members: [], asOf: "2026-12-01" });`,
   "sources/sangiin-votes.ts": `export const listRollCalls = async () => [];`,
   "sources/sangiin-bills.ts": `export const fetchBills = async () => [];`,
