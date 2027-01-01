@@ -11,7 +11,7 @@ Issue #168。Google Fonts は訪問者の IP を Google に送るため、Shippo
 | woff2（unicode-range 分割、**372 ファイル**） | `apps/web/public/fonts/<family>-<weight>.<slice>.woff2` |
 | **明朝700 の実測サブセット（1 ファイル）** | `apps/web/public/fonts/shippori-mincho-700.subset.woff2`（#477。下の「明朝700 のサブセット」） |
 | **サブセットが収録する字の一覧** | `apps/web/public/fonts/shippori-mincho-700.subset.txt`（コミットする。検査が読む） |
-| `@font-face` 一覧（`font-display: swap`） | `apps/web/public/fonts/fonts.css`（`root.tsx` が body の末尾に `<link rel=stylesheet href=/fonts/fonts.css>`。head に置くと届くまで本文が描かれない） |
+| `@font-face` 一覧（`font-display: swap`） | `apps/web/public/fonts/fonts.css`（`WebFonts.tsx` が body の末尾に置く。下の「読む順序」） |
 | ライセンス（SIL OFL 1.1、両ファミリー分） | `apps/web/public/fonts/OFL.txt` |
 | 生成スクリプト（122 面の取得） | `apps/web/scripts/fonts.ts`（`pnpm --filter web fonts`、手動実行。ビルドでは動かない） |
 | 生成スクリプト（明朝700 のサブセット） | `apps/web/scripts/font-subset.ts`（`pnpm --filter web font-subset`、手動実行。**`pyftsubset` が要る**） |
@@ -23,6 +23,16 @@ Issue #168。Google Fonts は訪問者の IP を Google に送るため、Shippo
 | **サブセットが `data/` を覆っているかの検査** | `apps/web/scripts/font-subset-check.ts`（日次の ETL が公開のあとに流す。手元では `pnpm --filter web font-subset-check`） |
 | サブセットが壊れていないかの検査 | `apps/web/app/lib/font-subset-coverage.test.ts`（`pnpm test` で毎回走る） |
 | nginx | `deploy/nginx/site.conf`: `/fonts/` は `Cache-Control: public, max-age=604800`（ファイル名にハッシュが無いので immutable にしない） |
+
+## 読む順序
+
+1. 本文は端末の書体で先に出す。一覧（`fonts.css`）を head に置くと、届くまで本文が描かれない。
+2. 一覧は `media="print"` で読む。このあいだ、書体のファイルは読まれない。
+3. 画面の準備（ハイドレーション）が終わったら、画面に出ている字のファイルをまとめて読む。
+4. 全部そろったら、1 度で替える。`swap` のまま 1 個ずつ替えると、60〜70 回、画面全体を計算し直す。その計算が準備と操作を待たせる。
+
+準備が終わらないときは、ページを読み終えて 5 秒後に一覧を使う。JavaScript が無ければ `<noscript>` の link で読む。
+順序は `apps/web/app/root-fonts.browser.test.tsx` と、CI の `browser-check`（`apps/web/app/lib/web-fonts-check.ts`）が見る。
 
 ## 分割方式
 
