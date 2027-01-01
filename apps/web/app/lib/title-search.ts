@@ -17,6 +17,14 @@ function eraYearToDigits(s: string): string {
 
 const searchKey = (s: string): string => eraYearToDigits(foldGlyphs(normalizeForSearch(s))).replace(/([衆参])院/g, "$1議院");
 
+/** 1 万件の件名を打つたびに作り直すと、携帯で入力が引っかかる。 */
+const titleKeys = new Map<string, string>();
+function titleKey(title: string): string {
+  const key = titleKeys.get(title) ?? searchKey(title);
+  titleKeys.set(title, key);
+  return key;
+}
+
 const wordsOf = (query: string): string[] => query.split(/\s+/).map(searchKey).filter((w) => w !== "");
 
 const includesAll = (title: string, words: readonly string[]): boolean => words.every((w) => title.includes(w));
@@ -81,7 +89,7 @@ export function searchTitles<T>(
   lawsOf: (row: T) => readonly NamedLaw[] | undefined = () => undefined,
 ): TitleHits<T> {
   const words = wordsOf(query);
-  const titled = rows.map((row) => ({ row, title: searchKey(textOf(row)) }));
+  const titled = rows.map((row) => ({ row, title: titleKey(textOf(row)) }));
   const rowsWhere = (each: readonly string[], inTitle: (title: string, word: string) => boolean, ofLaw: (law: NamedLaw, word: string) => boolean): T[] =>
     titled.filter(({ row, title }) => each.every((w) => inTitle(title, w) || lawsOf(row)?.some((law) => ofLaw(law, w)))).map((t) => t.row);
   const contains = (title: string, w: string): boolean => title.includes(w);

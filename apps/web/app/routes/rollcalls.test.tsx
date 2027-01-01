@@ -248,6 +248,15 @@ describe("RollCallsPage 地方議会の表決", () => {
     expect(screen.getByText("地方議会の表決をさがしています。")).toBeInTheDocument();
   });
 
+  it("一致する表決が無ければ、欄を出さず、さがし方を書く", async () => {
+    vi.stubGlobal("fetch", respond([], 200, LOCAL));
+    renderPage();
+    await type("存在しない件名");
+    await vi.waitFor(() => expect(screen.queryByText("地方議会の表決をさがしています。")).not.toBeInTheDocument());
+    expect(screen.queryByRole("region", { name: "地方議会の表決" })).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("正式な件名で載せているので");
+  });
+
   it("取得に失敗したら、地方議会に無いかのように黙らない", async () => {
     vi.stubGlobal("fetch", respond(null, 500));
     renderPage();
