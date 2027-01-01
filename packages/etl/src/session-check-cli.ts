@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { readSessionsOnDisk } from "./dataset.ts";
 import { OVERDUE_DAYS, overdueSessions, recentSessions, todayInJapan } from "./default-sessions.ts";
@@ -6,10 +7,11 @@ import { DIET_SESSIONS_URL, fetchDietSessions } from "./sources/diet-sessions.ts
 import { fetchCommitteeRosters } from "./sources/kokkai-committee.ts";
 import { fetchShugiinNominations } from "./sources/shugiin-nominations.ts";
 import { fetchShugiinRollCalls } from "./sources/shugiin-votes.ts";
+import { fetchOfficialGroupNames, groupsToRecord } from "./sources/shugiin-groups.ts";
 import { unreadRollCalls } from "./unread-rollcalls.ts";
 
 /**
- * 召集された国会と、参院の投票結果一覧に在る採決が `data/` に入っているかを、公式の一覧と照合し、衆院の記名投票の会議録と、衆参の委員会の出席委員欄が読めるかも見る（#1643）。日次の最後に走る。
+ * 召集された国会と、参院の投票結果一覧に在る採決が `data/` に入っているかを、公式の一覧と照合し、衆院の記名投票の会議録と、衆参の委員会の出席委員欄が読めるか、会派名が正式名称になっているかも見る（#1643）。日次の最後に走る。
  * 第222回は、日次が毎日成功したまま 85 日間 1 件も取り込まれなかった。一覧が読めないときも、確かめられていないので失敗にする。
  */
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
@@ -26,6 +28,18 @@ const recent = recentSessions(latest).filter((s) => onDisk.includes(s));
 const unread = await unreadRollCalls(DATA, recent);
 for (const { title, dateJa, href } of unread) {
   console.error(`::error::参議院の投票結果一覧に在る採決が data/ に無い: ${dateJa} ${title} ${href}`);
+  process.exitCode = 1;
+}
+const abbreviated = JSON.parse(await readFile(`${DATA}unmatched-groups.json`, "utf8")) as { group: string; sourceUrl: string }[];
+for (const { group, sourceUrl } of abbreviated) {
+  console.error(`::error::正式名称の分からない会派を、名簿の略称のまま公開した: ${group} ${sourceUrl}`);
+  process.exitCode = 1;
+}
+try {
+  const missing = groupsToRecord(await fetchOfficialGroupNames());
+  if (missing.length) throw new Error(`対応表に無いか、名前が違う会派がある: ${missing.join("・")}。shugiin-groups.ts を直す`);
+} catch (e) {
+  console.error(`::error::衆院の会派の一覧と対応表の照合: ${(e as Error).message}`);
   process.exitCode = 1;
 }
 const stale = await staleKokkaiSince(DATA);

@@ -33,7 +33,7 @@ data/
   unmatched/
     {session}.json                  名寄せできなかった氏名表記のうち**回次が引ける行**（票: rollCallId / 参法の発議者・衆院議案の提出者と賛成者: billId（後者は kind: "bill" 付き）/ 質問主意書の提出者: questionId（kind: "question"））。回次別に分ける（#219）
   unmatched-bills.json              議案情報の審議結果と紐づかなかった採決の一覧（人事案件・決議など。得票のみの result になる）
-  unmatched-groups.json             名簿の会派略称のうち対応表（sangiin-groups.ts）に無いものの一覧（group は原文のまま公開され、運用者が対応表に追記する）
+  unmatched-groups.json             名簿の会派略称のうち対応表（sangiin-groups.ts / shugiin-groups.ts）にも、衆院の公式の会派の一覧にも無いものの一覧（group は原文のまま公開され、運用者が対応表に追記する）
   group-mismatch.json               氏名で1人に紐づいたが、投票結果ページの会派がその議員のどの回次の名簿の会派とも一致しなかった票の一覧 {memberId, nameText, voteGroup, rosterGroup, rollCallId}（運用者が確認する）
   diet-sessions.json                DietSession[]    国会の回次と召集日（衆議院「国会会期一覧」。新しい順）。採決の日付の照合に使う
   misfiled-rollcalls.json           MisfiledRollCall[] 一次資料が載せた回次の会期に日付が無いので、`rollcalls/` に載せない採決。`heldInSession` がその日付の会期の回次

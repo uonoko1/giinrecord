@@ -5,7 +5,7 @@ import iconv from "iconv-lite";
 import {
   decodeRosterPage, memberIdFromName, memberListUrl, parseAsOf, parseShugiinMemberList, ROSTER_PAGES, setFetchTextForTest, unmatchedShugiinGroups, fetchShugiinMembers,
 } from "../src/sources/shugiin-members.ts";
-import { isKnownShugiinGroup, resolveShugiinGroup, SHUGIIN_GROUP_FORMER_NAMES, SHUGIIN_GROUPS } from "../src/sources/shugiin-groups.ts";
+import { groupsToRecord, isKnownShugiinGroup, parseOfficialGroupNames, resolveShugiinGroup, SHUGIIN_GROUP_FORMER_NAMES, SHUGIIN_GROUPS } from "../src/sources/shugiin-groups.ts";
 import { parseMemberList } from "../src/sources/sangiin-members.ts";
 import { buildDataset } from "../src/aggregate.ts";
 import { stableJson } from "../src/json.ts";
@@ -147,6 +147,25 @@ test("会派略称の対応表は会派名及び会派別所属議員数ペー�
   assert.equal(resolveShugiinGroup("中道"), "中道", "第222回の経過ページの会派名と同じ表記（違うと会派態度の行が付かない）");
   assert.equal(resolveShugiinGroup("無"), "無所属");
   assert.equal(resolveShugiinGroup("未知"), "未知");
+});
+
+const GROUP_LIST = iconv.decode(readFileSync(new URL("./fixtures/shugiin-kaiha_m-20261228.htm", import.meta.url)), "Shift_JIS");
+
+test("公式の会派の一覧（令和8年12月28日現在）から正式名称を読み、対応表と食い違わない", () => {
+  const official = parseOfficialGroupNames(GROUP_LIST);
+  assert.deepEqual([...official], [
+    ["自民", "自由民主党・無所属の会"], ["維新", "日本維新の会"], ["中道", "中道"], ["国民", "国民民主党・無所属クラブ"], ["参政", "参政党"],
+    ["みらい", "チームみらい"], ["立憲", "立憲民主党・無所属"], ["共産", "日本共産党"], ["志士", "志士の会"],
+  ]);
+  assert.deepEqual(groupsToRecord(official), []);
+  assert.deepEqual(groupsToRecord(new Map([["中道", "中道の会"], ["新党", "新党クラブ"]])), ["中道＝中道の会", "新党＝新党クラブ"]);
+});
+
+test("会派の一覧に読めない行があるか、会派が 1 つも無ければ例外", () => {
+  assert.throws(() => parseOfficialGroupNames(GROUP_LIST.replace(">立憲<", "><")), /読めない行/);
+  assert.throws(() => parseOfficialGroupNames(GROUP_LIST.replace(">11（4）<", "><")), /読めない行/);
+  assert.throws(() => parseOfficialGroupNames(GROUP_LIST.replace(">志士<", ">立憲<")), /読めない行/);
+  assert.throws(() => parseOfficialGroupNames(""), /会派が無い/);
 });
 
 test("参院名簿と同じ index に統合: 参院側の index 行・詳細は衆院を足しても byte 単位で同じ。衆院行は house=shugiin・current=true・counts 0・termEnd 無し", () => {

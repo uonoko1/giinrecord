@@ -28,6 +28,8 @@ export interface EtlRun {
   noVoteList?: number[];
   /** 読めない首相の指名の会議録があるときの、その理由。 */
   unreadNomination?: string;
+  /** 公式の一覧の、会派略称 → 会派名。null は読めない日、省略は対応表と同じ。 */
+  groupNames?: Record<string, string> | null;
   /** 会議録 API が、この回数の取得に答えたあと止まる。 */
   kokkaiStopsAfter?: number;
 }
@@ -53,6 +55,11 @@ const VOTE_LIST = `${RUN} const listed = (s) => { if (run.noVoteList?.includes(s
 const STUBS: Record<string, string> = {
   "sources/sangiin-members.ts": `export const fetchMembers = async () => ${JSON.stringify([SANGIIN])};`,
   "sources/shugiin-members.ts": `${RUN} export const fetchShugiinMembers = async () => ({ members: run.roster, asOf: run.asOf });`,
+  "sources/shugiin-groups.ts": `${RUN} import { SHUGIIN_GROUPS as TABLE } from ${JSON.stringify(new URL("../src/sources/shugiin-groups.ts", import.meta.url).href)};
+    export const fetchOfficialGroupNames = async () => {
+      if (run.groupNames === null) throw new Error("会派の一覧が読めない");
+      return new Map(Object.entries(run.groupNames ?? TABLE).filter(([abbreviation]) => abbreviation !== "無"));
+    };`,
   "sources/kokkai-speeches.ts": `${KOKKAI} export const fetchSpeeches = async (s, house) => kokkai(run.speeches).filter((x) => x.session === s && x.house === house);`,
   "sources/sangiin-votes.ts": `${VOTE_LIST} const all = run.rollCalls ?? [];
     export const listRollCalls = async (s) => (listed(s), all).filter((r) => r.session === s).map((r) => ({ href: r.sourceUrl, title: r.title, dateJa: "" }));
