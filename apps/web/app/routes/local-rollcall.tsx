@@ -2,11 +2,14 @@ import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "rea
 import { SourceLine } from "../components";
 import { LocalStamp } from "../components/LocalStamp";
 import { SiteFooter } from "../components/SiteFooter";
+import { VoteLists, VoteSummary } from "../components/VoteSections";
 import { findAssembly } from "../lib/assemblies";
 import type { Assembly, LocalAssemblyMeta, LocalRollCall } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCall } from "../lib/data-files";
 import { formatDate } from "../lib/format";
 import { seoMeta } from "../lib/seo";
+import { breakdown } from "../lib/vote-breakdown";
+import { legendOf, markOf } from "../lib/vote-filter";
 import { votedReport, voteSubjectOf } from "../lib/vote-subject";
 import "./rollcall.css";
 
@@ -64,7 +67,8 @@ export default function LocalRollCallRoute() {
  */
 export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: LocalRollCall; assembly: Assembly | undefined; meta: LocalAssemblyMeta | null }) {
   const name = assembly?.name ?? rollCall.assemblyId;
-  const groups = groupVotes(rollCall.votes);
+  const grouped = groupsRecorded(rollCall.votes);
+  const view = breakdownOf(rollCall.votes, grouped);
   return (
     <>
       <main className="rollcall">
@@ -101,12 +105,15 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           )}
         </header>
 
-        {groups.length === 0 ? (
+        {rollCall.votes.length === 0 ? (
           <p className="rollcall-empty">個人別の表決はありません。</p>
         ) : (
-          groups.map((g, gi) => (
-            <GroupSection key={`${g.name}-${gi}`} id={`group-${gi}`} name={g.name} votes={g.votes} />
-          ))
+          <>
+            <VoteSummary breakdown={view}>
+              <p className="rollcall-summary-note">下の一覧の記号を数えた人数です。議会が公表した人数ではありません。{!grouped && groupNote(rollCall.votes)}</p>
+            </VoteSummary>
+            <VoteLists breakdown={view} mark={(v) => <LocalStamp vote={v.value} />} note={(v) => (grouped ? undefined : v.group)} />
+          </>
         )}
 
         <SourceLine sourceUrl={rollCall.sourceUrl} sourceName={`${name} 表決結果（${rollCall.page} ページ目）`} fetchedAt={meta?.fetchedAt ?? "未取得"} />
@@ -200,38 +207,17 @@ function Legend({ votes }: { votes: readonly Vote[] }) {
   );
 }
 
-/** 人数で並べ替えない。公表記録の順を変えない。 */
-export function groupVotes(votes: readonly Vote[]): { name: string; votes: Vote[] }[] {
-  const out: { name: string; votes: Vote[] }[] = [];
-  const byName = new Map<string, { name: string; votes: Vote[] }>();
-  for (const v of votes) {
-    const name = v.group || "会派の記載がありません";
-    let g = byName.get(name);
-    if (!g) {
-      g = { name, votes: [] };
-      byName.set(name, g);
-      out.push(g);
-    }
-    g.votes.push(v);
-  }
-  return out;
-}
+/** 秋田の PDF は会派名を 1 人の欄にだけ書く。それで会派の人数を数えると、どの会派も 1 名になる。 */
+const groupsRecorded = (votes: readonly Vote[]) => new Set(votes.map((v) => v.group)).size > 1 && votes.filter((v) => v.group).length * 2 > votes.length;
 
-function GroupSection({ id, name, votes }: { id: string; name: string; votes: Vote[] }) {
-  return (
-    <section className="rollcall-group" aria-labelledby={id}>
-      <h2 id={id} className="rollcall-group-name">
-        {name}
-      </h2>
-      <p className="rollcall-group-tally num">{votes.length}名</p>
-      <ul className="rollcall-votes">
-        {votes.map((v, i) => (
-          <li key={`${v.memberId || v.nameText}-${i}`} className="rollcall-vote">
-            <LocalStamp vote={v.value} />
-            {v.memberId ? <Link to={`/members/${v.memberId}`}>{v.nameText}</Link> : <span>{v.nameText}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+const groupNote = (votes: readonly Vote[]) => (votes.some((v) => v.group) ? "会派は、表決結果に書かれている人だけ、氏名の横に出しています。" : "表決結果に会派の記載がありません。");
+
+/** 表の列は、どの議会でもこの順を先にする。ほかの記号は記録に出てくる順。 */
+const COLUMNS = ["○", "×", "●"];
+const columnOf = ({ value }: Vote) => [...COLUMNS, markOf(value)].indexOf(markOf(value));
+
+/** 会派は人数で並べ替えない。公表記録の順を変えない。 */
+function breakdownOf(votes: readonly Vote[], grouped: boolean) {
+  const kindOf = ({ value }: Vote) => ({ mark: markOf(value), name: legendOf(value), meaning: value.legend, ranked: value.mapped !== "投票なし" && value.legend !== "抽出不能" });
+  return breakdown([...votes].sort((a, b) => columnOf(a) - columnOf(b)), kindOf, grouped ? [...new Set(votes.map((v) => v.group ?? ""))] : []);
 }
