@@ -3,7 +3,7 @@
  * ビルドスクリプト（scripts/local-titles.ts）が書き、ブラウザは検索したときだけ取りに行く。
  */
 import type { Assembly, LocalRollCallSummary } from "@seiji-kiroku/shared";
-import { voteSubjectNote } from "./vote-subject";
+import { voteSubjectNote, voteSubjectOf } from "./vote-subject";
 
 export const LOCAL_TITLES_PATH = "data/assemblies/rollcall-titles.json";
 
@@ -25,7 +25,7 @@ export interface LocalTitle {
 
 function titleRow(r: LocalRollCallSummary): TitleRow {
   const row: TitleRow = [r.id, r.title, r.date, r.kind, r.resultAbsent ? "結果は一次資料に記載がありません" : r.result];
-  const note = voteSubjectNote(r);
+  const note = voteSubjectNote(voteSubjectOf(r));
   if (note !== null) row[5] = note;
   return row;
 }

@@ -7,6 +7,7 @@ import type { Assembly, LocalAssemblyMeta, LocalRollCall } from "../lib/data-con
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCall } from "../lib/data-files";
 import { formatDate } from "../lib/format";
 import { seoMeta } from "../lib/seo";
+import { votedReport, voteSubjectOf } from "../lib/vote-subject";
 import "./rollcall.css";
 
 type Vote = LocalRollCall["votes"][number];
@@ -89,10 +90,8 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           {rollCall.referredCommittees && rollCall.referredCommittees.length > 0 && <p className="rollcall-note">付託委員会 {rollCall.referredCommittees.join(" ・ ")}</p>}
           {rollCall.result && <p className="rollcall-result">{rollCall.result}</p>}
           <Counts counts={rollCall.counts} countsRaw={rollCall.countsRaw} />
-          {/* #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。票の数から離すと、「不採択・賛成 21」が食い違って見える */}
-          {(rollCall.voteSubject || rollCall.committeeReport) && (
-            <p className="rollcall-note">{[rollCall.voteSubject, rollCall.committeeReport && `委員長報告 ${rollCall.committeeReport}`].filter(Boolean).join(" ・ ")}</p>
-          )}
+          {/* #204: 票の数から離すと、「不採択・賛成 21」が食い違って見える */}
+          <SubjectNote rollCall={rollCall} />
           <Legend votes={rollCall.votes} />
           <p className="rollcall-note">判の文字は表決結果の原文です。凡例で意味の読めない記号は、賛成・反対に置き換えません。</p>
           {assembly && (
@@ -176,6 +175,15 @@ function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw
       {parts.join(" ・ ")}
     </p>
   );
+}
+
+/** 何への賛否か。委員会の報告に賛否を問う採決の ○ を、件名の請願・陳情への賛成と読ませない。 */
+function SubjectNote({ rollCall }: { rollCall: LocalRollCall }) {
+  const report = votedReport(voteSubjectOf(rollCall));
+  const text = report?.result
+    ? `賛否は、この案件そのものではなく、${report.name}「${report.result}」に対するものです。`
+    : [rollCall.voteSubject, rollCall.committeeReport && `委員長報告 ${rollCall.committeeReport}`].filter(Boolean).join(" ・ ");
+  return text ? <p className="rollcall-note">{text}</p> : null;
 }
 
 /** このページの判に出る記号と、その議会の凡例での意味の原文。票に出ない記号は並べない。 */
