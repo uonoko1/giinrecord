@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import type { MemberDetail, VoteEntry } from "../lib/data-contract";
+import type { LocalVoteEntry, MemberDetail, VoteEntry } from "../lib/data-contract";
 import type { MemberNomination } from "../lib/nominations";
 import localMember from "../test-fixtures/assemblies/member-local.json";
 import sangiin from "../test-fixtures/member.json";
@@ -85,5 +85,15 @@ describe("表決のタブを、凡例の原文で絞り込む", () => {
     await user.click(chip("×＝反対"));
     expect(titles()).toHaveLength(1);
     expect(screen.getByRole("status")).toHaveTextContent("4件のうち1件が「×＝反対」です。");
+  });
+
+  it("見た目の同じ記号は、PDF の中の文字が違っても 1 つにまとめて数える", async () => {
+    const source = (localMember as unknown as MemberDetail).timeline.find((e) => e.kind === "localVote")!;
+    const mark = (raw: string, legend: string) => ({ ...source, rollCallId: raw, title: raw, vote: { raw, legend } }) as LocalVoteEntry;
+    const timeline = [mark("○", "賛成"), mark("〇", "賛成"), mark("×", "反対"), mark("✕", "反対"), mark("－", "欠席"), mark("−", "欠席"), mark("-", "欠席"), mark("―", "欠席"), mark("議長", "議長"), mark("議⾧", "議長")];
+    const user = await openTab(/^表決/, { ...(localMember as unknown as MemberDetail), timeline });
+    expect(within(screen.getByRole("group", { name: "賛否で絞り込む" })).getAllByRole("button").map((b) => b.textContent)).toEqual(["○＝賛成", "×＝反対", "－＝欠席", "議長＝議長"]);
+    await user.click(chip("○＝賛成"));
+    expect(screen.getByRole("status")).toHaveTextContent("10件のうち2件");
   });
 });

@@ -20,7 +20,10 @@ const SANGIIN_FILTERS: readonly VoteFilter[] = [
   ),
 ];
 
-const legendOf = ({ vote: { raw, legend } }: LocalVoteEntry) => `${raw}＝${legend}`;
+/** 同じ記号が PDF ごとに別の文字で入っている。見分けのつかないチップを 2 つ並べると、片方の件数を全部だと読まれる。 */
+const SAME_MARK: Record<string, string> = { "〇": "○", "✕": "×", "－": "－", "―": "－", "−": "－", "-": "－" };
+
+const legendOf = ({ vote: { raw, legend } }: LocalVoteEntry) => `${SAME_MARK[raw] ?? raw.normalize("NFKC")}＝${legend}`;
 
 /** 地方議会は、凡例の原文のまま。この議員の表決に出てくる順で、件数順にはしない。 */
 function localFilters(timeline: readonly TimelineEntry[]): VoteFilter[] {
