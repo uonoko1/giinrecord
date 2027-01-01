@@ -14,7 +14,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium, type Browser, type ConsoleMessage, type Page } from "playwright";
 import { defaultDataDir, readMemberDetail, readRollCallIndex } from "../app/lib/data-files";
-import { checkEarlyActions } from "./early-actions-check";
+import { checkEarlyActions } from "../app/lib/early-actions-check";
 import { checkNoJs, NOJS_PAGE_COUNT, type NoJsExpectation, type NoJsSnapshot } from "../app/lib/nojs";
 
 const urlFlag = process.argv.indexOf("--url");

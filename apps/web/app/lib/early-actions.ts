@@ -49,8 +49,13 @@ function reportTyped(el: (HTMLInputElement | HTMLTextAreaElement) & { _valueTrac
 
 /** 「戻る」でブラウザが復元しただけの選択は、URL と食い違うので戻す。 */
 function resetChoice(el: Choice) {
-  if (isCheckable(el)) el.checked = el.defaultChecked;
-  else for (const o of (el as HTMLSelectElement).options) o.selected = o.defaultSelected;
+  if (isCheckable(el)) {
+    el.checked = el.defaultChecked;
+    return;
+  }
+  const options = [...(el as HTMLSelectElement).options];
+  const initial = options.find((o) => o.defaultSelected) ?? options[0];
+  if (initial && !initial.selected) initial.selected = true;
 }
 
 function replayChoice(el: Choice): () => void {

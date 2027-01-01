@@ -23,4 +23,4 @@ node .claude/skills/verify/drive.mjs --origin $O --out $OUT members-search ふ�
 
 - 行が 0 件なら `data/members/index.json` が無い（ETL 前）か、route が作られていない（`apps/web/app/routes.ts` は index.json の有無で route を決める）。
 - 議会の絞り込みと URL・`<title>` の一意性は `apps/web/scripts/browser-check.ts` の `membersFilterGoesToUrl` が CI で見ている。ここで重ねて書かない。
-- 準備（hydration）が終わる前の操作が、終わったあとに反映されるかは `apps/web/scripts/early-actions-check.ts` が CI で全部の欄とボタンについて見ている（`browser-check` から呼ぶ）。欄を足しても登録は要らない。
+- 準備（hydration）が終わる前の操作が、終わったあとに反映されるかは `apps/web/app/lib/early-actions-check.ts` が CI で全部の欄とボタンについて見ている（`browser-check` から呼ぶ）。欄を足しても登録は要らない。
