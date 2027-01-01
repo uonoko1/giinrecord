@@ -120,7 +120,7 @@ function foldedTexts(m: MemberSummary): MemberText {
   return text;
 }
 
-const HONORIFIC = /^(.+?)(?:さん|様|氏|先生|(?:衆議院|参議院|衆院|参院|国会|県議会|県会)?議員|県議|大臣)$/u;
+const HONORIFIC = /^(.+?)(?:さん|様|氏|先生|(?:衆議院|参議院|衆院|参院|国会|県議会|県会)?議員|県議|総理|首相|(?:総理|副)?大臣|政務官)$/u;
 /** 日本語入力の途中で、かなになる前のローマ字（「ふじk」の k）。 */
 const UNCONVERTED = /(?<=[ぁ-んー\p{Script=Han}])[a-z]{1,3}$/u;
 
@@ -137,13 +137,17 @@ function widerMatcher(query: string): (m: MemberSummary) => boolean {
   return (m) => hasTerm(m, term) || foldedTexts(m).mixed.some((name) => name.startsWith(term));
 }
 
-export function filterMembers(members: readonly MemberSummary[], filter: MemberFilter): MemberSummary[] {
+/**
+ * 入力どおりに一致する人が `roster` にいれば、その一致だけを返す。いなければ読み方を広げる。
+ * 現職と元職を分けて数える画面では、両方を含む名簿を渡す（別々に決めると、元職を足したときに現職が消える）。
+ */
+export function filterMembers(members: readonly MemberSummary[], filter: MemberFilter, roster = members): MemberSummary[] {
   const scoped = members.filter(
     (m) => inAssembly(m, filter.assemblyId) && (!filter.group || m.group === filter.group) && (!filter.district || m.district === filter.district),
   );
   const query = filter.query ?? "";
-  const asTyped = scoped.filter((m) => hasTerm(m, searchKey(query)));
-  return asTyped.length > 0 ? asTyped : scoped.filter(widerMatcher(query));
+  const asTyped = (m: MemberSummary) => hasTerm(m, searchKey(query));
+  return scoped.filter(roster.some(asTyped) ? asTyped : widerMatcher(query));
 }
 
 /** 氏名で見つかった人のうち、入力どおりの字では一致せず、字体を寄せて初めて一致した人数。 */
@@ -155,7 +159,6 @@ export function countGlyphVariants(hits: readonly MemberSummary[], query: string
 /** 1 字の打ち間違い（別の字・抜け・余分）までなら true。 */
 function withinOneEdit(a: string, b: string): boolean {
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
-  if (long.length - short.length > 1) return false;
   let i = 0;
   while (i < short.length && short[i] === long[i]) i++;
   return short.slice(long.length === short.length ? i + 1 : i) === long.slice(i + 1);

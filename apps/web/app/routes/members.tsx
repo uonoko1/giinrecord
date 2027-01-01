@@ -123,10 +123,11 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const groups = useMemo(() => distinctSorted(all.map((m) => m.group)), [all]);
   const districts = useMemo(() => distinctSorted(all.map((m) => m.district)), [all]);
   const inScope = useMemo(() => filterMembers(all, { group, district }), [all, group, district]);
-  const formerInScope = useMemo(() => filterMembers(inAssembly, { group, district }).filter((m) => m.current === false), [inAssembly, group, district]);
+  const roster = useMemo(() => filterMembers(inAssembly, { group, district }), [inAssembly, group, district]);
+  const formerInScope = useMemo(() => roster.filter((m) => m.current === false), [roster]);
   const search = useCallback(
-    (list: MemberSummary[]) => (fieldMatch ? filterByField(list, fieldMatch, assemblyName) : filterMembers(list, { query })),
-    [query, fieldMatch, assemblyName],
+    (list: MemberSummary[]) => (fieldMatch ? filterByField(list, fieldMatch, assemblyName) : filterMembers(list, { query }, roster)),
+    [query, fieldMatch, assemblyName, roster],
   );
   const hits = useMemo(() => search(inScope), [search, inScope]);
   // 現職に一致が無い語（現職のいない会派など）は、元職の一致を出す。
@@ -144,7 +145,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const nameOnly = fieldMatch || hits.length === 0 ? undefined : withoutHonorific(query);
   const honorificNote = nameOnly ? `敬称や役職を除いた「${nameOnly}」でさがしました。` : "";
   const nothing = query !== "" && hits.length === 0 && !hasOthers;
-  const near = useMemo(() => (nothing ? nearMembers(filterMembers(inAssembly, { group, district }), query) : []), [nothing, inAssembly, group, district, query]);
+  const near = useMemo(() => (nothing ? nearMembers(roster, query) : []), [nothing, roster, query]);
   const withoutKana = useMemo(() => inScope.filter((m) => m.kana === "").length, [inScope]);
   const allSections = useMemo(() => groupByKanaRow(hits), [hits]);
   // 絞り込んでいる間は折りたたまない。絞った結果が 200 名を超えるのは稀で、さらに「さらに表示」を押させない。

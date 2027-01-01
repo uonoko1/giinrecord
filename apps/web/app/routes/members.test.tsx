@@ -141,6 +141,16 @@ describe("/members", () => {
       expect(screen.queryByRole("list", { name: "1 字ちがいの氏名" })).not.toBeInTheDocument();
     });
 
+    it("「東京1」は、含む人のボタンと東京1だけのボタンを並べ、押した方だけが押された状態になる", async () => {
+      const user = userEvent.setup();
+      renderMembers([{ ...members[0], district: "東京1" }, { ...members[1], district: "東京10" }]);
+      await user.type(search(), "東京1");
+      await user.click(screen.getByRole("button", { name: "選挙区「東京1」 1 名" }));
+      expect(screen.getByRole("button", { name: "選挙区「東京1」 1 名" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: "選挙区名に「東京1」を含む 2 名" })).toHaveAttribute("aria-pressed", "false");
+      expect(names()).toEqual(["藤川 政人"]);
+    });
+
     it("ふりがなの無い議員がいる一覧で、かなやローマ字が 0 名なら、漢字でさがすよう案内する", async () => {
       const user = userEvent.setup();
       renderMembers([...members, { ...members[0], id: "p_1", name: "工藤慎康", kana: "" }]);
@@ -150,6 +160,15 @@ describe("/members", () => {
       await user.clear(search());
       await user.type(search(), "工籐");
       expect(hint()).not.toBeInTheDocument();
+    });
+
+    it("元職を足しても、出ていた現職が消えない（入力どおりの一致が元職にだけいる）", async () => {
+      const user = userEvent.setup();
+      renderMembers([{ ...members[0], name: "川 裕一郎", kana: "かわ ゆういちろう" }, { ...members[1], name: "石川 ゆうこ", kana: "いしかわ ゆうこ", current: false }]);
+      await user.type(search(), "川ゆう");
+      const before = names();
+      await user.click(screen.getByRole("button", { name: "元職 1 名も含める" }));
+      expect(names()).toEqual([...before, "石川 ゆうこ"]);
     });
 
     it("「東京1区」は東京1だけを並べ、東京10を混ぜない", async () => {
