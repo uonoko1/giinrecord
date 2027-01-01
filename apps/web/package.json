@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && tsx scripts/sitemap.ts && tsx scripts/build-archive.ts && tsx scripts/copy-member-data.ts && tsx scripts/unrecorded-bills.ts && tsx scripts/shard-districts.ts && tsx scripts/brand-assets.ts",
+    "build": "react-router build && tsx scripts/sitemap.ts && tsx scripts/build-archive.ts && tsx scripts/copy-member-data.ts && tsx scripts/unrecorded-bills.ts && tsx scripts/local-titles.ts && tsx scripts/shard-districts.ts && tsx scripts/brand-assets.ts",
     "preview": "vite preview --outDir build/client",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "oxlint app",

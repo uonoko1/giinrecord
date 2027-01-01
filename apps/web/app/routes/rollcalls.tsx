@@ -15,6 +15,7 @@ import { NominationLinks } from "../components/NominationLinks";
 import { MoreButton } from "../components/MoreButton";
 import { LawNameSource, MatchedLawNames } from "../components/MatchedLawNames";
 import { TitleSearch } from "../components/TitleSearch";
+import { LocalRollCallHits, useLocalHits } from "../components/LocalRollCallHits";
 import { UnrecordedBills, useUnrecordedHits } from "../components/UnrecordedBills";
 import { searchTitles } from "../lib/title-search";
 
@@ -114,6 +115,7 @@ export function RollCallsPage({
   const [query, setQuery] = useState("");
   const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
   const unrecorded = useUnrecordedHits(query);
+  const local = useLocalHits(query);
   const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf, lawsOf).hits.length - hits.length;
   const folded = session === undefined && house === "" && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
   const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
@@ -172,7 +174,10 @@ export function RollCallsPage({
             shown={hits.length}
             split={split}
             total={all.length}
-            withoutVotes={unrecorded === "failed" ? 0 : unrecorded.length}
+            below={[
+              { what: "議員ごとの票が無い議案", count: unrecorded === "failed" ? 0 : unrecorded.length },
+              { what: "地方議会の表決", count: typeof local === "string" ? 0 : local.hits.length },
+            ]}
           />
         )}
         {elsewhere > 0 && (
@@ -207,6 +212,7 @@ export function RollCallsPage({
           onExpand={() => setExpanded(true)}
         />
         <UnrecordedBills query={query} hits={unrecorded} />
+        <LocalRollCallHits found={local} />
 
         <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
           {sessions.map((s) => (

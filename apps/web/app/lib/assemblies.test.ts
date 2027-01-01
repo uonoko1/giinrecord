@@ -6,7 +6,8 @@ import assembliesFixture from "../test-fixtures/assemblies/index.json";
 import localMember from "../test-fixtures/assemblies/member-local.json";
 import tottoriMember from "../test-fixtures/assemblies/member-local-tottori.json";
 import type { LocalRollCallSubject, LocalVoteEntry, MemberDetail } from "./data-contract";
-import { DISCLOSURE_STATUSES, disclosureFor, findAssembly, isDietAssemblyId, isLocalMember, joinVoteSubjects, localAssemblies, localVoteTone, VOTE_DISCLOSURE, type VoteDisclosureRow, voteSubjectNote } from "./assemblies";
+import { DISCLOSURE_STATUSES, disclosureFor, findAssembly, isDietAssemblyId, isLocalMember, joinVoteSubjects, localAssemblies, localVoteTone, VOTE_DISCLOSURE, type VoteDisclosureRow } from "./assemblies";
+import { voteSubjectNote } from "./vote-subject";
 
 const assemblies = assembliesFixture as Assembly[];
 

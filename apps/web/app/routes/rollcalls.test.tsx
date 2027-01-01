@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RollCallSummary } from "../lib/data-contract";
+import type { LocalTitlesFile } from "../lib/local-titles";
 import index from "../test-fixtures/data/rollcalls/index.json";
 import meta from "../test-fixtures/meta";
 import { ROLLCALLS_FOLD, RollCallsPage, meta as routeMeta } from "./rollcalls";
@@ -14,7 +15,15 @@ const UNRECORDED = [
   { title: "民法の一部を改正する法律案", session: 217, kind: "衆法", number: 29, status: "未了", sourceUrl: "https://www.shugiin.go.jp/217" },
   ...Array.from({ length: 12 }, (_, i) => ({ title: "公職選挙法の一部を改正する法律案", session: 200 + i, kind: "衆法", number: 1, sourceUrl: `https://www.shugiin.go.jp/k${i}` })),
 ];
-const respond = (body: unknown, status = 200) => vi.fn(async (_url: string) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }));
+const LOCAL: LocalTitlesFile = [
+  ["pref-02", "青森県議会", [
+    ["pref-02-a", "選択的夫婦別姓制度導入の国会審議を求める請願書", "2025-03-19", "請願", "不採択", "賛否の対象：委員長報告（不採択）"],
+    ["pref-02-b", "青森県病院事業会計予算", "2026-03-19", "知事提出議案", "原案可決"],
+  ]],
+  ["pref-39", "高知県議会", [["pref-39-第1号", "選択的夫婦別姓の早期導入を求める意見書議案", "2025-07-04", "議員提出議案", "否決"]]],
+];
+const respond = (body: unknown, status = 200, local: LocalTitlesFile = []) =>
+  vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/rollcall-titles.json") ? local : body), { status, headers: { "content-type": "application/json" } }));
 
 beforeEach(() => vi.stubGlobal("fetch", respond(UNRECORDED)));
 afterEach(() => vi.unstubAllGlobals());
@@ -153,7 +162,7 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
     expect(fetch).not.toHaveBeenCalled();
     await type("民法");
     await section();
-    expect(vi.mocked(fetch).mock.calls).toEqual([["/data/bills/unrecorded.json"]]);
+    expect(vi.mocked(fetch).mock.calls).toEqual([["/data/bills/unrecorded.json"], ["/data/assemblies/rollcall-titles.json"]]);
   });
 
   it.each([404, 500])("取得に失敗したら（HTTP %i）、票の無い議案が無いかのように黙らない", async (status) => {
@@ -166,6 +175,93 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
   it("検索しなくても（JS が無くても）、どの採決を載せているかが読める", () => {
     renderPage();
     expect(screen.getByText(/起立採決には議員ごとの票がありません。衆議院はほとんどが起立採決で、.*本人と確かめられる回次のものだけを載せます（いま 0 件）/)).toBeInTheDocument();
+  });
+});
+
+describe("RollCallsPage 地方議会の表決", () => {
+  const type = (text: string) => userEvent.type(screen.getByRole("searchbox", { name: "案件名" }), text);
+  const section = () => screen.findByRole("region", { name: "地方議会の表決" });
+  const links = async () => within(await section()).getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")]);
+
+  it("国会に無い話題でも、件名に在る地方議会の表決を新しい順に出し、議員ごとの賛否のページへつなぐ", async () => {
+    vi.stubGlobal("fetch", respond([], 200, LOCAL));
+    renderPage();
+    await type("選択的夫婦別姓");
+    expect(await links()).toEqual([
+      ["選択的夫婦別姓の早期導入を求める意見書議案", "/assemblies/pref-39/rollcalls/pref-39-第1号"],
+      ["選択的夫婦別姓制度導入の国会審議を求める請願書", "/assemblies/pref-02/rollcalls/pref-02-a"],
+    ]);
+    expect(screen.getByRole("status")).toHaveTextContent("一致するものはありません。地方議会の表決には 2 件あり、下に出しています。");
+  });
+
+  it("どの議会の何への賛否かを行ごとに書き、国会議員の賛否と読ませない", async () => {
+    vi.stubGlobal("fetch", respond([], 200, LOCAL));
+    renderPage();
+    await type("請願書");
+    expect(within(await section()).getByRole("listitem")).toHaveTextContent("青森県議会 ・ 2025.03.19 ・ 請願 ・ 不採択 ・ 賛否の対象：委員長報告（不採択）");
+    expect(await section()).toHaveTextContent("収録している 2 議会の表決 3 件のうち、件名が「請願書」に一致した 1 件を、新しい順に並べます。地方議会の議員の賛否で、国会議員の賛否ではありません。");
+  });
+
+  it("議会を選ぶと、その議会の行だけにする。選んだ議会に無い語を打ち直したら、すべてに戻す", async () => {
+    vi.stubGlobal("fetch", respond([], 200, LOCAL));
+    renderPage();
+    await type("夫婦別姓");
+    const select = within(await section()).getByRole("combobox", { name: "議会" });
+    expect(within(select).getAllByRole("option").map((o) => o.textContent)).toEqual(["すべて（2件）", "青森県議会（1件）", "高知県議会（1件）"]);
+    await userEvent.selectOptions(select, "高知県議会");
+    expect((await links()).map(([title]) => title)).toEqual(["選択的夫婦別姓の早期導入を求める意見書議案"]);
+    await userEvent.clear(screen.getByRole("searchbox"));
+    await type("病院");
+    expect((await links()).map(([title]) => title)).toEqual(["青森県病院事業会計予算"]);
+  });
+
+  it("語に区切って見つけたときは、そう書く", async () => {
+    vi.stubGlobal("fetch", respond([], 200, LOCAL));
+    renderPage();
+    await type("病院予算");
+    expect(await section()).toHaveTextContent("件名が「病院予算」を語に区切ると一致した 1 件");
+  });
+
+  it("多いときは 10 件で折りたたみ、押すと全部出る", async () => {
+    const rows = Array.from({ length: 12 }, (_, i): LocalTitlesFile[number][2][number] => [`pref-02-${i}`, "最低賃金の改善を求める意見書", "2026-03-19", "意見書案", "可決"]);
+    vi.stubGlobal("fetch", respond([], 200, [["pref-02", "青森県議会", rows]]));
+    renderPage();
+    await type("最低賃金");
+    expect(await links()).toHaveLength(10);
+    await userEvent.click(screen.getByRole("button", { name: "さらに表示（残り2件）" }));
+    expect(await links()).toHaveLength(12);
+  });
+
+  it("票の無い議案と両方に在れば、両方の件数を書く", async () => {
+    vi.stubGlobal("fetch", respond([{ ...UNRECORDED[0], title: "病院法案" }], 200, LOCAL));
+    renderPage();
+    await type("病院");
+    await section();
+    expect(screen.getByRole("status")).toHaveTextContent("議員ごとの票が無い議案には 1 件、地方議会の表決には 1 件あり、下に出しています。");
+  });
+
+  it("読み終わるまでは、さがしていると書く", async () => {
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+    renderPage();
+    expect(screen.queryByText("地方議会の表決をさがしています。")).not.toBeInTheDocument();
+    await type("病院");
+    expect(screen.getByText("地方議会の表決をさがしています。")).toBeInTheDocument();
+  });
+
+  it("一致する表決が無ければ、欄を出さず、さがし方を書く", async () => {
+    vi.stubGlobal("fetch", respond([], 200, LOCAL));
+    renderPage();
+    await type("存在しない件名");
+    await vi.waitFor(() => expect(screen.queryByText("地方議会の表決をさがしています。")).not.toBeInTheDocument());
+    expect(screen.queryByRole("region", { name: "地方議会の表決" })).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("正式な件名で載せているので");
+  });
+
+  it("取得に失敗したら、地方議会に無いかのように黙らない", async () => {
+    vi.stubGlobal("fetch", respond(null, 500));
+    renderPage();
+    await type("病院");
+    expect(await screen.findByText("地方議会の表決の一覧は、取得に失敗しました。")).toBeInTheDocument();
   });
 });
 

@@ -95,3 +95,6 @@
 .rollcalls-unrecorded li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .rollcalls-unrecorded-title { color: var(--ink); font-size: 14.5px; line-height: 1.5; }
 .rollcalls-unrecorded a { padding-block: 4px; }
+.rollcalls-local-title { font-size: 14.5px; line-height: 1.5; }
+.rollcalls-local-assembly { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.rollcalls-local-assembly select { font: inherit; min-width: 0; padding: 4px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }

@@ -12,7 +12,7 @@ export function TitleSearch({
   shown,
   split,
   total,
-  withoutVotes = 0,
+  below = [],
 }: {
   label: string;
   placeholder: string;
@@ -24,10 +24,11 @@ export function TitleSearch({
   /** 入力をそのまま含むものは無く、区切った語をすべて含むものを出している */
   split: boolean;
   total: number;
-  /** 議員ごとの票が無い議案のうち、一致した件数。一覧の下に出している */
-  withoutVotes?: number;
+  /** 一覧の下に分けて出しているもののうち、一致した件数 */
+  below?: readonly { what: string; count: number }[];
 }) {
   const id = useId();
+  const found = below.filter((b) => b.count > 0).map((b) => `${b.what}には ${b.count.toLocaleString("ja-JP")} 件`);
   const all = `${scope} ${total.toLocaleString("ja-JP")} 件`;
   return (
     <div className="title-search">
@@ -38,7 +39,7 @@ export function TitleSearch({
       <p className="note" role="status">
         {query.trim() !== "" &&
           (shown === 0
-            ? `${all}に、${label}が「${query}」に一致するものはありません。${withoutVotes > 0 ? `議員ごとの票が無い議案には ${withoutVotes.toLocaleString("ja-JP")} 件あり、下に出しています。` : NOT_FOUND_HINT}`
+            ? `${all}に、${label}が「${query}」に一致するものはありません。${found.length > 0 ? `${found.join("、")}あり、下に出しています。` : NOT_FOUND_HINT}`
             : `${split ? `「${query}」と続けて書いた${label}はありません。語に区切ると一致` : `「${query}」に一致`} ${shown.toLocaleString("ja-JP")} 件（${all}のうち）`)}
       </p>
     </div>
