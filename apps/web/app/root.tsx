@@ -11,6 +11,12 @@ import { robotsMeta, SITE_NAME, siteOrigin } from "./lib/seo";
 /** staging のビルドだけ全ページ noindex（#939）。 */
 const robots = robotsMeta(siteOrigin());
 
+/**
+ * フォントは自サイト配信（#168。scripts/fonts.ts が unicode-range で分割して public/fonts/ に置く）。
+ * 閲覧で Google に何も送らない。CSP は font-src 'self'。
+ */
+export const FONTS_CSS_HREF = "/fonts/fonts.css";
+
 export function links() {
   return [
     // #129: ダーク対応の SVG を優先し、ICO は旧ブラウザ向け。PNG/ICO は scripts/brand-assets.ts がビルド時に作る
@@ -65,7 +71,8 @@ function Document({ children }: { children: React.ReactNode }) {
         <EarlyActions />
         <ScrollRestoration />
         <Scripts />
-        <WebFonts />
+        {/* head に置くと、書体の一覧（約 320 KB、圧縮後 約 40 KB）が届くまで本文が描かれない。ここなら端末の書体で先に読める */}
+        <WebFonts href={FONTS_CSS_HREF} />
       </body>
     </html>
   );

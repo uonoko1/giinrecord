@@ -2,7 +2,6 @@
  * 書体は、画面の準備（ハイドレーション）が終わってから読み、そろってから 1 度で替える。
  * ファイルは一覧のページで 60〜70 個あり、届くたびに替えると、そのつど画面全体を計算し直して準備と操作を待たせる（docs/ops/fonts.md）。
  */
-export const FONTS_CSS_HREF = "/fonts/fonts.css";
 
 /** 準備が終わらないときは、そろうのを待たずに使う。link の直後に置く。 */
 export const fontsFallbackInit = `(function(l){addEventListener("load",function(){setTimeout(function(){var m=l.sheet&&l.sheet.media;if(m&&m.mediaText==="print")m.mediaText="all"},5000)})})(document.currentScript.previousElementSibling);`;

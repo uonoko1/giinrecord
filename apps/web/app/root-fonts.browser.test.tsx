@@ -5,8 +5,7 @@ import { createRoutesStub } from "react-router";
 import { type Browser, chromium, type Page } from "playwright";
 import ts from "typescript";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
-import { FONTS_CSS_HREF } from "./lib/web-fonts";
-import Root from "./root";
+import Root, { FONTS_CSS_HREF } from "./root";
 
 const ORIGIN = "https://fonts-css.test";
 const FONTS = new URL("../public/fonts/", import.meta.url);

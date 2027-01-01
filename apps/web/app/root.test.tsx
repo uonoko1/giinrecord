@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { BRAND } from "./lib/brand-colors";
-import { FONTS_CSS_HREF } from "./lib/web-fonts";
-import { links, THEME_COLOR } from "./root";
+import { FONTS_CSS_HREF, links, THEME_COLOR } from "./root";
 
 describe("root links / meta（#129 ファビコン・manifest）", () => {
   const all = links() as Record<string, string | undefined>[];
