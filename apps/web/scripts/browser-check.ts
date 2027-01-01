@@ -16,6 +16,7 @@ import { chromium, type Browser, type ConsoleMessage, type Page } from "playwrig
 import { defaultDataDir, readMemberDetail, readRollCallIndex } from "../app/lib/data-files";
 import { checkEarlyActions } from "../app/lib/early-actions-check";
 import { checkNoJs, NOJS_PAGE_COUNT, type NoJsExpectation, type NoJsSnapshot } from "../app/lib/nojs";
+import { checkOldSafari } from "../app/lib/old-safari-check";
 import { checkWebFonts } from "../app/lib/web-fonts-check";
 
 const urlFlag = process.argv.indexOf("--url");
@@ -423,6 +424,11 @@ try {
   if (early.checked === 0) failures.push("early-actions: 欄もボタンも 1 つも見つからない（検査が何も見ていない）");
   for (const f of early.failures) failures.push(`early-actions: ${f}`);
   console.log(`browser-check: early-actions ${early.checked} control(s) checked, ${early.failures.length} failure(s)`);
+
+  const oldSafari = await checkOldSafari(browser, origin);
+  if (oldSafari.pages === 0) failures.push("old-safari: 開くページが 1 つも無い（検査が何も見ていない）");
+  for (const f of oldSafari.failures) failures.push(`old-safari: ${f}`);
+  console.log(`browser-check: old-safari ${oldSafari.pages} page(s) checked, ${oldSafari.failures.length} failure(s)`);
 
   const fonts = await checkWebFonts(browser, origin, ["/members/", "/rollcalls/", "/assemblies/pref-04/rollcalls/"]);
   if (fonts.files === 0) failures.push("web-fonts: 書体を 1 つも読んでいない（検査が何も見ていない）");

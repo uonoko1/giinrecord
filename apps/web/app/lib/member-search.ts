@@ -121,8 +121,8 @@ function foldedTexts(m: MemberSummary): MemberText {
 }
 
 const HONORIFIC = /^(.+?)(?:さん|様|氏|先生|(?:衆議院|参議院|衆院|参院|国会|県議会|県会)?議員|県議|総理|首相|(?:総理|副)?大臣|政務官)$/u;
-/** 日本語入力の途中で、かなになる前のローマ字（「ふじk」の k）。 */
-const UNCONVERTED = /(?<=[ぁ-んー\p{Script=Han}])[a-z]{1,3}$/u;
+/** 日本語入力の途中で、かなになる前のローマ字（「ふじk」の k）。後読みは iOS 16.3 以前に無く、書くとページ全体が動かない。 */
+const UNCONVERTED = /([ぁ-んー\p{Script=Han}])[a-z]{1,3}$/u;
 
 /** 敬称を外した語。付いていなければ undefined。 */
 export const withoutHonorific = (query: string): string | undefined => HONORIFIC.exec(normalizeForSearch(query))?.[1];
@@ -133,7 +133,7 @@ const hasTerm = (m: MemberSummary, term: string): boolean => foldedTexts(m).name
 function widerMatcher(query: string): (m: MemberSummary) => boolean {
   const romaji = romajiPattern(query.normalize("NFKC"));
   if (romaji) return (m) => romaji.test(foldedTexts(m).romaji);
-  const term = searchKey(withoutHonorific(query) ?? query).replace(UNCONVERTED, "");
+  const term = searchKey(withoutHonorific(query) ?? query).replace(UNCONVERTED, "$1");
   return (m) => hasTerm(m, term) || foldedTexts(m).mixed.some((name) => name.startsWith(term));
 }
 
