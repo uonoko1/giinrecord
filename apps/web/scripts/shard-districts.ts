@@ -3,6 +3,7 @@
  * splits data/districts/by-zip.json (~10 MB, 120k zips) into build/client/data/districts/zip/{first3}.json
  * (at most 1,000 small files) and copies data/districts/meta.json next to them, so the Home 郵便番号 input
  * can fetch just the shard for the typed zip. members.json holds the current Diet members per district, whose names it shows (nginx serves /data/ with a 1h cache, same as /data/members/).
+ * places.json maps municipality names to districts for the /members search.
  * No data/districts/ → no-op (the widget then reports 「該当する郵便番号が見つかりません」).
  * Usage: tsx scripts/shard-districts.ts   (BUILD_DIR / SEIJI_DATA_DIR override the defaults)
  */
@@ -12,6 +13,7 @@ import type { ZipDistricts } from "@seiji-kiroku/shared";
 import { defaultDataDir } from "../app/lib/data-files";
 import type { MemberSummary } from "../app/lib/data-contract";
 import { DISTRICTS_DATA_PATH, seatMembers, shardByZip } from "../app/lib/districts";
+import { type MunicipalityRow, placesFile } from "../app/lib/places";
 
 const buildDir = process.env.BUILD_DIR ?? path.resolve(process.cwd(), "build/client");
 const src = path.join(defaultDataDir(), "districts");
@@ -27,6 +29,7 @@ async function readJson<T>(file: string): Promise<T | null> {
 }
 
 const byZip = await readJson<Record<string, ZipDistricts>>(path.join(src, "by-zip.json"));
+const municipalities = await readJson<MunicipalityRow[]>(path.join(src, "municipalities.json"));
 const members = await readJson<MemberSummary[]>(path.join(defaultDataDir(), "members", "index.json"));
 
 if (byZip === null) {
@@ -37,5 +40,6 @@ if (byZip === null) {
   for (const [prefix, shard] of shards) await writeFile(path.join(dst, "zip", `${prefix}.json`), JSON.stringify(shard));
   await copyFile(path.join(src, "meta.json"), path.join(dst, "meta.json"));
   if (members) await writeFile(path.join(dst, "members.json"), JSON.stringify(seatMembers(members)));
-  console.log(`districts: ${Object.keys(byZip).length} zips -> ${shards.size} shards in ${dst}/zip + meta.json + members.json`);
+  if (municipalities) await writeFile(path.join(dst, "places.json"), JSON.stringify(placesFile(byZip, municipalities)));
+  console.log(`districts: ${Object.keys(byZip).length} zips -> ${shards.size} shards in ${dst}/zip + meta.json + members.json + places.json`);
 }

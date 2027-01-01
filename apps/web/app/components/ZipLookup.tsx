@@ -5,7 +5,7 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router";
 import type { Assembly, DistrictsMeta, ZipDistricts } from "@seiji-kiroku/shared";
-import { DISTRICTS_META_URL, DISTRICT_MEMBERS_URL, type SeatMember, ZIP_NOT_FOUND, ZIP_NOT_FOUND_HINT, normalizeZip, readJsonOrNull, zipShardUrl } from "../lib/districts";
+import { DISTRICT_MEMBERS_URL, type SeatMember, ZIP_NOT_FOUND, ZIP_NOT_FOUND_HINT, fetchDistrictsMeta, normalizeZip, readJsonOrNull, zipShardUrl } from "../lib/districts";
 import { type Found, ZipResult } from "./ZipResult";
 
 export const ZIP_INVALID = "郵便番号は7桁で入力してください";
@@ -20,10 +20,6 @@ export async function fetchZipDistricts(zip: string): Promise<ZipDistricts | nul
   const url = zipShardUrl(zip);
   const shard = await readJsonOrNull<Record<string, ZipDistricts>>(await fetch(url), url);
   return shard?.[zip] ?? null;
-}
-
-export async function fetchDistrictsMeta(): Promise<DistrictsMeta | null> {
-  return readJsonOrNull<DistrictsMeta>(await fetch(DISTRICTS_META_URL), DISTRICTS_META_URL);
 }
 
 export async function fetchDistrictMembers(): Promise<SeatMember[] | null> {

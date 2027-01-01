@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { Link, type MetaArgs, useSearchParams } from "react-router";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Link, type MetaArgs, useLocation, useSearchParams } from "react-router";
 import type { Assembly, AssemblyId } from "@seiji-kiroku/shared";
 import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
+import { fetchPlaces, PlaceMatches, type PlacesLoader, usePlaces } from "../components/PlaceMatches";
 import { DIET_ASSEMBLIES } from "../lib/data-contract";
 import { type Dataset, dataset as bundled, type MemberSummary } from "../lib/dataset";
 import { members as bundledMembers } from "../lib/members";
@@ -71,7 +72,9 @@ const otherLabel = (o: FieldMatch & { count: number; formerOnly: boolean }) => `
  * この画面は一覧に氏名・かな・会派・選挙区・任期を全部出すので全件を読む。
  * 絞り込みは URL のクエリに持ち（戻る／進む・共有が効く）、バンドル済みの名簿に対してブラウザ内で行う。
  */
-export default function Members({ data = bundled, members = bundledMembers }: { data?: Dataset; members?: readonly MemberSummary[] }) {
+type Props = { data?: Dataset; members?: readonly MemberSummary[]; loadPlaces?: PlacesLoader };
+
+export default function Members({ data = bundled, members = bundledMembers, loadPlaces = fetchPlaces }: Props) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
   // 氏名の代わりに照合する欄。入力を変えたら氏名の検索に戻す。
@@ -95,6 +98,16 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const [scope, setScope] = useState<MembersScope>({ assemblyId: "", assemblyName: undefined, group: "", district: "", includeFormer: false });
   useEffect(() => setScope(queried), [queried]);
   const { assemblyId, group, district, includeFormer } = scope;
+
+  // 市区町村の結果から選挙区へ進むと同じ画面のままなので、語を消して、その選挙区の一覧を出す。
+  const location = useLocation();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!location.state?.fromDistrict) return;
+    setQuery("");
+    setFieldMatch(null);
+    headingRef.current?.focus();
+  }, [location.key, location.state]);
 
   // 履歴に積むので、戻る／進むで前の絞り込みに戻る。
   function applyScope(next: Pick<MembersScope, "assemblyId" | "group" | "district" | "includeFormer">) {
@@ -144,7 +157,17 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
   const variantNote = variants > 0 ? `うち ${count(variants)} 名は、入力と字体のちがう氏名です。` : "";
   const nameOnly = fieldMatch || hits.length === 0 ? undefined : withoutHonorific(query);
   const honorificNote = nameOnly ? `敬称や役職を除いた「${nameOnly}」でさがしました。` : "";
-  const nothing = query !== "" && hits.length === 0 && !hasOthers;
+  const placeSearch = usePlaces(query, loadPlaces);
+  const places = placeSearch.status === "done" ? placeSearch.places : [];
+  const nothing = query !== "" && hits.length === 0 && !hasOthers && placeSearch.status !== "loading" && places.length === 0;
+  // 市区町村名の一致があるか、まだ分からないのに「0 名」とだけ書かない。
+  const nameOnlyZero = !fieldMatch && hits.length === 0 && (placeSearch.status !== "done" || places.length > 0);
+  const countLabel = `${nameOnlyZero ? "氏名の一致 " : ""}${count(hits.length)} 名`;
+  const placeNote = {
+    loading: nameOnlyZero ? "市区町村名かどうかを確かめています" : "",
+    failed: "市区町村名かどうかは確かめられていません",
+    done: places.length > 0 ? `市区町村：${places.map((p) => p.name).join("、")}` : "",
+  }[placeSearch.status];
   const near = useMemo(() => (nothing ? nearMembers(roster, query) : []), [nothing, roster, query]);
   const withoutKana = useMemo(() => inScope.filter((m) => m.kana === "").length, [inScope]);
   const allSections = useMemo(() => groupByKanaRow(hits), [hits]);
@@ -165,7 +188,9 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
       <main className="page members">
         <header className="cover">
           <CoverBrand to="/" />
-          <h1 className="cover__title">{heading}</h1>
+          <h1 className="cover__title" ref={headingRef} tabIndex={-1}>
+            {heading}
+          </h1>
           <p className="cover__lead">{description}</p>
         </header>
 
@@ -177,7 +202,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
           <>
             <section className="section members-controls" aria-label="絞り込み">
               <label className="members-field" htmlFor={searchId}>
-                <span className="members-field__label">氏名・ふりがな・ローマ字</span>
+                <span className="members-field__label">氏名・ふりがな・ローマ字・市区町村名</span>
                 <input
                   id={searchId}
                   type="search"
@@ -251,14 +276,15 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
               */}
               <p className="members-status" role="status">
                 {heading}　{fieldMatch && `${fieldMatchLabel(fieldMatch)} `}
-                {count(hits.length)} 名{fold.hidden > 0 && `（うち ${count(hits.length - fold.hidden)} 名を表示中）`}
+                {countLabel}{fold.hidden > 0 && `（うち ${count(hits.length - fold.hidden)} 名を表示中）`}
                 {variantNote && `　${variantNote}`}
                 {honorificNote && `　${honorificNote}`}
                 {near.length > 0 && `　1 字ちがいの氏名 ${count(near.length)} 名`}
                 {unseen.length > 0 && `　ほかの一致：${unseen.join("、")}`}
+                {placeNote && `　${placeNote}`}
               </p>
               <p className="members-count" aria-hidden="true">
-                <span className="num">{count(hits.length)} 名</span>
+                <span className="num">{countLabel}</span>
                 {hits.length !== all.length && <span className="members-count__of">／ {count(all.length)} 名</span>}
               </p>
               {variantNote && (
@@ -291,6 +317,8 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
               )}
             </section>
 
+            <PlaceMatches key={query} search={placeSearch} query={query} alone={hits.length === 0} members={members} assemblies={assemblies} />
+
             <section className="section" aria-label="議員一覧" id={listId}>
               {fold.groups.length === 0 ? (
                 <>
@@ -315,7 +343,7 @@ export default function Members({ data = bundled, members = bundledMembers }: { 
                   )}
                   {nothing && near.length === 0 && (
                     <p className="note">
-                      この欄は、住所や郵便番号ではさがせません。住所からは、<Link to="/">トップの郵便番号の欄</Link>でさがせます。
+                      この欄は、町名や番地のついた住所と、郵便番号ではさがせません。<Link to="/">トップの郵便番号の欄</Link>からさがせます。
                     </p>
                   )}
                 </>

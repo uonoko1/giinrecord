@@ -17,8 +17,11 @@
 /* 氏名のほかに一致した欄。議員ページの付託委員会のチップ（.member-chip）と同じ見た目にそろえる */
 .members-others { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .members-other { font: inherit; font-size: 13px; line-height: 1; padding: 6px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
-.members-other[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); font-weight: 700; }
+.members-other[aria-pressed="true"], .members-other[aria-expanded="true"] { border-color: var(--brass); color: var(--brass); font-weight: 700; }
 .members-other:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.members-retry { align-self: flex-start; }
+.members-places { gap: 8px; }
+.members-place { margin: 0; font-size: 16px; font-weight: 700; }
 .members-count { margin: 0; font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--brass); }
 .members-count__of { margin-left: 6px; font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); }
 .members .num { font-variant-numeric: tabular-nums; }

@@ -69,6 +69,8 @@ async function readExpected(dataDir: string): Promise<ExpectedData> {
       const sample = byZip[sampleZip];
       if (sample !== undefined) districts = { prefixes: [...new Set(zips.map(zipPrefix))], sample: { zip: sampleZip, districts: sample } };
     }
+    const municipalities = JSON.parse(await readFile(path.join(dataDir, "districts", "municipalities.json"), "utf8")) as unknown[];
+    if (districts) districts.municipalities = municipalities.length;
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
   }
