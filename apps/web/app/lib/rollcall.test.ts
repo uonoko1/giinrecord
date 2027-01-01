@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Bill } from "@seiji-kiroku/shared";
-import { billOfRollCall, decisionOf, districtInSession, districtOn, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups, votesByGroup } from "./rollcall";
+import { billOfRollCall, decisionOf, districtInSession, districtOn, groupsBySize, sessionsDesc, sortByDateDesc, unlistedGroups } from "./rollcall";
 
 describe("groupsBySize", () => {
   it("人数の多い順。同数は原文の順を保つ", () => {
@@ -18,20 +18,6 @@ describe("groupsBySize", () => {
     ];
     groupsBySize(groups);
     expect(groups.map((g) => g.group)).toEqual(["A", "B"]);
-  });
-});
-
-describe("votesByGroup", () => {
-  it("会派ごとに原文の順で束ねる", () => {
-    const votes = [
-      { memberId: "m1", nameText: "一", group: "A", value: "賛成" as const },
-      { memberId: "m2", nameText: "二", group: "B", value: "反対" as const },
-      { memberId: "m3", nameText: "三", group: "A", value: "投票なし" as const },
-    ];
-    const map = votesByGroup(votes);
-    expect(map.get("A")?.map((v) => v.nameText)).toEqual(["一", "三"]);
-    expect(map.get("B")?.map((v) => v.nameText)).toEqual(["二"]);
-    expect(map.get("C")).toBeUndefined();
   });
 });
 

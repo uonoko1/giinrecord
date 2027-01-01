@@ -20,17 +20,7 @@ export function groupsBySize(groups: readonly Group[]): Group[] {
   return [...groups].sort((a, b) => b.size - a.size);
 }
 
-export function votesByGroup<V extends Vote>(votes: readonly V[]): Map<string, V[]> {
-  const map = new Map<string, V[]>();
-  for (const v of votes) {
-    const list = map.get(v.group);
-    if (list) list.push(v);
-    else map.set(v.group, [v]);
-  }
-  return map;
-}
-
-/** 票には在るが会派別集計に無い会派。呼び出し側は落とさず「集計なし」として出す。 */
+/** 票には在るが会派別集計に無い会派。呼び出し側は落とさず、集計に無いことを書いて出す。 */
 export function unlistedGroups(groups: readonly Group[], votes: readonly Vote[]): string[] {
   const listed = new Set(groups.map((g) => g.group));
   return [...new Set(votes.map((v) => v.group))].filter((g) => !listed.has(g));
