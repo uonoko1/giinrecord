@@ -28,7 +28,7 @@ const respond = (status: number, body: unknown = LAWS) => vi.fn(async () => new 
 beforeEach(() => vi.stubGlobal("fetch", respond(200)));
 afterEach(() => vi.unstubAllGlobals());
 
-const Arrived = () => <p data-testid="arrived">{JSON.stringify(useLocation().state)}{useLocation().search}</p>;
+const Arrived = () => <p data-testid="arrived">{JSON.stringify(useLocation().state)}{useLocation().search}{useLocation().hash}</p>;
 function open(timeline: TimelineEntry[] = TIMELINE, over: Partial<MemberDetail> = {}, props: { nominations?: MemberNomination[]; speechCount?: number } = {}) {
   const detail = { ...(sangiin as unknown as MemberDetail), ...over, timeline };
   const router = createMemoryRouter([{ path: "/", element: <MemberPage detail={detail} meta={meta} {...props} /> }, { path: "/rollcalls", element: <Arrived /> }]);
@@ -122,7 +122,7 @@ describe("議員ページの記録を件名で絞る", () => {
     expect(link.parentElement).toHaveTextContent("賛否を示していないとは限りません");
     expect(screen.queryByText("記録はありません。")).not.toBeInTheDocument();
     await user.click(link);
-    expect(screen.getByTestId("arrived").textContent).toBe('{"query":"夫婦別姓"}');
+    expect(screen.getByTestId("arrived").textContent).toBe('{"query":"夫婦別姓"}#title-search');
   });
 
   it("内閣総理大臣の指名は、件名が一致するときだけ残し、あるのに「無い」で終わらせない", async () => {

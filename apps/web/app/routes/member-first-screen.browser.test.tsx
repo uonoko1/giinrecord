@@ -130,6 +130,14 @@ describe("スマホの最初の画面", () => {
     expect(width).toBe(375);
   });
 
+  it("JavaScript が無いと動かない検索欄を、その環境では出さない", async () => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.setContent(`<!doctype html><style>${css}</style>${searchable.参院議員}`);
+    expect(await page.locator("input[type=search]").isVisible()).toBe(false);
+    expect(await page.locator(".member-row-title").first().isVisible()).toBe(true);
+    await page.close();
+  });
+
   it("「すべて」を同じ段に置いても、本人の記録の見出しは本人のタブの上だけに付く", async () => {
     const [heading, all, own] = await open(pages.衆院議員, 375, (page) =>
       page.evaluate(() => ["#tabcat-self", "#tab-all", "#tab-bill"].map((q) => document.querySelector(q)!.getBoundingClientRect().toJSON() as DOMRect)),

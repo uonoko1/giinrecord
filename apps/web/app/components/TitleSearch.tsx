@@ -34,7 +34,7 @@ export function TitleSearch({
   const found = below.filter((b) => b.count > 0).map((b) => `${b.what}には ${b.count.toLocaleString("ja-JP")} 件`);
   const all = `${scope} ${total.toLocaleString("ja-JP")} 件`;
   return (
-    <div className="title-search">
+    <div className="title-search" id="title-search">
       <label className="title-search__label" htmlFor={id}>
         {label}
       </label>

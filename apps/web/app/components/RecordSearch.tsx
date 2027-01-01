@@ -73,7 +73,7 @@ export function RecordSearch({ searched, scope, total, shown, nominations, hasSp
           載せているのは {from} から {to} までの記録です。{hasSpeeches && "発言の中身はさがしていません。"}ここに載っていない採決や法案もあるので、賛否を示していないとは限りません。
           {numbered.length > 0 && `このうち ${numbered.length.toLocaleString("ja-JP")} 件は、件名が「${numbered[0]!.title}」のように番号だけで、何についてのものかは件名から分かりません。`}
           <br />
-          <Link to="/rollcalls" state={{ query }}>
+          <Link to="/rollcalls#title-search" state={{ query }}>
             採決の一覧で「{query}」をさがす
           </Link>
         </p>
