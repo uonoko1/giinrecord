@@ -11,6 +11,8 @@ import sangiin from "../test-fixtures/member.json";
 import shugiin from "../test-fixtures/member-shugiin.json";
 import meta from "../test-fixtures/meta";
 import rollcall from "../test-fixtures/rollcall.json";
+import type { MemberNomination } from "../lib/nominations";
+import { SEARCH_FROM } from "../lib/record-search";
 import { MemberPage } from "./member";
 import { RollCallPage } from "./rollcall";
 
@@ -36,6 +38,15 @@ const pages = {
     </MemoryRouter>,
   ),
 };
+
+/** 件名の検索欄が出る件数にした、3 種類の議員。国会議員は、ほぼ全員の「すべて」が指名の投票から始まる */
+const nomination: MemberNomination = { id: "221-0218-s001", house: "shugiin", session: 221, date: "2026-02-18", title: "内閣総理大臣の指名", ballot: "見本太郎", sourceUrl: "https://kokkai.ndl.go.jp/" };
+const searchable = Object.fromEntries(
+  Object.entries({ 衆院議員: shugiin, 参院議員: sangiin, 地方議員: localMember }).map(([name, detail]) => [
+    name,
+    renderToStaticMarkup(<MemberPage nominations={detail === localMember ? [] : [nomination]} meta={meta} speechCount={19} detail={{ ...(detail as unknown as MemberDetail), ...(detail === shugiin && { terms: [{ ...shugiin.terms[0], district: "（比）北陸信越", group: "自由民主党・無所属の会" }] as MemberDetail["terms"] }), timeline: Array.from({ length: SEARCH_FROM + 1 }, () => detail.timeline.find((e) => "title" in e)) } as MemberDetail} />),
+  ]),
+);
 
 let browser: Browser;
 beforeAll(async () => {
@@ -103,6 +114,28 @@ describe("スマホの最初の画面", () => {
   it("衆院議員のページでも、最初の記録の件名が見える", async () => {
     const bottom = await open(pages.衆院議員, 375, (page) => page.locator(".member-row-title").first().evaluate((e) => e.getBoundingClientRect().bottom));
     expect(bottom).toBeLessThan(667);
+  });
+
+  it.each(Object.entries(searchable))("%sに件名の検索欄が出ても、最初の記録の件名が最初の画面に入り、横にはみ出さない", async (_, markup) => {
+    const [field, bottom, width] = await open(markup, 375, (page) =>
+      page.evaluate(() => [
+        document.querySelectorAll("input[type=search]").length,
+        document.querySelector(".member-row-title")!.getBoundingClientRect().bottom,
+        document.documentElement.scrollWidth,
+      ]),
+    );
+    expect(field).toBe(1);
+    // 書体を当てないこの画面は、本番より 50px ほど上に出る（2027-01 に衆議院の全員で測った差）
+    expect(bottom).toBeLessThan(667 - 50);
+    expect(width).toBe(375);
+  });
+
+  it("JavaScript が無いと動かない検索欄を、その環境では出さない", async () => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.setContent(`<!doctype html><style>${css}</style>${searchable.参院議員}`);
+    expect(await page.locator("input[type=search]").isVisible()).toBe(false);
+    expect(await page.locator(".member-row-title").first().isVisible()).toBe(true);
+    await page.close();
   });
 
   it("「すべて」を同じ段に置いても、本人の記録の見出しは本人のタブの上だけに付く", async () => {

@@ -6,6 +6,7 @@ import { LocalStamp } from "../components/LocalStamp";
 import { MemberNominations } from "../components/MemberNominations";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
+import { FoundByLawName, FoundLawNameSource, RecordSearch, SearchedProvider, useSearchedRecords } from "../components/RecordSearch";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects } from "../lib/assemblies";
 import { voteSubjectNote } from "../lib/vote-subject";
@@ -23,6 +24,8 @@ import "../components/stamp.css";
 import "./member.css";
 import { memberSources, type PlainSource } from "../lib/member-sources";
 import { voteFilters } from "../lib/vote-filter";
+import { hasTitle, SEARCH_FROM, searchableTab } from "../lib/record-search";
+import { matchesTitle } from "../lib/title-search";
 import { type BillReferralView, billReferralView, type ReferralLine, referralMatches } from "../lib/bill-referral";
 
 /* The loader runs only at build time (ssr:false + prerender). routes.ts registers this route only when
@@ -264,12 +267,17 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
   const speeches = speechState.status === "ready" ? speechState.speeches : [];
   const filters = useMemo(() => voteFilters(tab, detail), [tab, detail]);
   const voteFilter = filters.find((f) => f.label === chip);
-  const all =
+  const searched = useSearchedRecords(detail.timeline, local);
+  const found = searchableTab(tab) ? searched.found : null;
+  const inTab =
     tab === "speech" ? speeches
     : tab === "all" ? detail.timeline
     : tab === "bill" && chip !== null ? detail.timeline.filter((e) => e.kind === "bill" && referralMatches(billView, e, chip))
     : voteFilter ? detail.timeline.filter(voteFilter.matches)
     : detail.timeline.filter((e) => e.kind === tab);
+  const all = found ? inTab.filter((e) => found.hits.has(e)) : inTab;
+  const shownNominations = tab === "all" || (tab === "vote" && !voteFilter) ? nominations.filter((n) => !found || matchesTitle(n.title, searched.query)) : [];
+  const view = `${tab} ${chip} ${found ? searched.query : ""}`;
   const foldAt =
     tab === "stance" ? STANCE_FOLD
     : tab === "speech" ? SPEECH_FOLD
@@ -291,6 +299,17 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
         <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
         <section id="member-records" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          {searched.titled.length > SEARCH_FROM && searchableTab(tab) && (
+            <RecordSearch
+              searched={{ ...searched, setQuery: (q) => { searched.setQuery(q); setFoldExpanded(false); } }}
+              scope={searchScope(tab, chip, local)}
+              total={inTab.filter(hasTitle).length}
+              shown={all.length}
+              nominations={shownNominations.length}
+              hasSpeeches={speechCount > 0}
+              onSearchAll={() => setTab("all")}
+            />
+          )}
           <FilterChips
             label={tab === "bill" ? "付託委員会" : "賛否"}
             chips={tab === "bill" ? billView.chips : filters.map((f) => f.label)}
@@ -302,10 +321,10 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
           />
           {voteFilter && (
             <p className="member-tab-note" role="status">
-              <span className="num">{counts[tab].toLocaleString("ja-JP")}</span>件のうち<span className="num">{all.length.toLocaleString("ja-JP")}</span>件が「{voteFilter.label}」です。{voteFilter.note}
+              <span className="num">{counts[tab].toLocaleString("ja-JP")}</span>件のうち<span className="num">{inTab.length.toLocaleString("ja-JP")}</span>件が「{voteFilter.label}」です。{voteFilter.note}
             </p>
           )}
-          {(tab === "all" || (tab === "vote" && !voteFilter)) && <MemberNominations nominations={nominations} />}
+          <MemberNominations nominations={shownNominations} />
           {tab === "vote" && detail.house === "shugiin" && (
             <p className="member-tab-note">
               会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。
@@ -337,37 +356,40 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               発言は「発言」タブにあります（<span className="num">{speechCount.toLocaleString("ja-JP")}</span> 件）。
             </p>
           )}
-          {tab === "speech" && speechState.status === "loading" ? (
-            <p className="member-empty">発言を読み込んでいます…</p>
-          ) : tab === "speech" && speechState.status === "error" ? (
-            <p className="member-empty">発言を読み込めませんでした。時間をおいて開き直してください。</p>
-          ) : entries.length === 0 ? (
-            <p className="member-empty">記録はありません。</p>
-          ) : tab === "localVote" ? (
-            <LocalVoteTable votes={entries.filter((e): e is LocalVoteEntry => e.kind === "localVote")} />
-          ) : local ? (
-            <Timeline entries={entries} billView={billView} />
-          ) : (
-            groupBySession(entries).map((g) => (
-              <details key={g.session ?? "none"} className="member-session" open={g.expanded}>
-                <summary className="member-session-head">
-                  <span className="member-session-name">{g.session === undefined ? "回次不明" : `第${g.session}回国会`}</span>
-                  {g.session !== undefined && sessionYears[g.session] && <span className="member-session-year num">{sessionYears[g.session]}年召集</span>}
-                  <span className="member-session-count num">{sessionCountText(sessionTotals.get(g.session) ?? 0, g.entries.length)}</span>
-                </summary>
-                {tab === "vote" ? (
-                  <VoteTable votes={g.entries.filter((e): e is VoteEntry => e.kind === "vote")} />
-                ) : tab === "bill" ? (
-                  <BillTable bills={g.entries.filter((e): e is BillEntry => e.kind === "bill")} view={billView} />
-                ) : tab === "question" ? (
-                  <QuestionTable questions={g.entries.filter((e): e is QuestionEntry => e.kind === "question")} />
-                ) : (
-                  <Timeline entries={g.entries} billView={billView} />
-                )}
-              </details>
-            ))
-          )}
+          <SearchedProvider value={searched}>
+            {tab === "speech" && speechState.status === "loading" ? (
+              <p className="member-empty">発言を読み込んでいます…</p>
+            ) : tab === "speech" && speechState.status === "error" ? (
+              <p className="member-empty">発言を読み込めませんでした。時間をおいて開き直してください。</p>
+            ) : entries.length === 0 ? (
+              !found && <p className="member-empty">記録はありません。</p>
+            ) : tab === "localVote" ? (
+              <LocalVoteTable votes={entries.filter((e): e is LocalVoteEntry => e.kind === "localVote")} />
+            ) : local ? (
+              <Timeline entries={entries} billView={billView} />
+            ) : (
+              groupBySession(entries).map((g) => (
+                <details key={`${found ? searched.query : ""} ${g.session}`} className="member-session" open={g.expanded || found !== null}>
+                  <summary className="member-session-head">
+                    <span className="member-session-name">{g.session === undefined ? "回次不明" : `第${g.session}回国会`}</span>
+                    {g.session !== undefined && sessionYears[g.session] && <span className="member-session-year num">{sessionYears[g.session]}年召集</span>}
+                    <span className="member-session-count num">{sessionCountText(sessionTotals.get(g.session) ?? 0, g.entries.length)}</span>
+                  </summary>
+                  {tab === "vote" ? (
+                    <VoteTable votes={g.entries.filter((e): e is VoteEntry => e.kind === "vote")} />
+                  ) : tab === "bill" ? (
+                    <BillTable bills={g.entries.filter((e): e is BillEntry => e.kind === "bill")} view={billView} />
+                  ) : tab === "question" ? (
+                    <QuestionTable questions={g.entries.filter((e): e is QuestionEntry => e.kind === "question")} />
+                  ) : (
+                    <Timeline entries={g.entries} billView={billView} />
+                  )}
+                </details>
+              ))
+            )}
+          </SearchedProvider>
           <MoreButton
+            key={view}
             hidden={folded ? all.length - (foldAt ?? 0) : 0}
             unit="件"
             className="member"
@@ -375,11 +397,22 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
           />
         </section>
         {!local && <GroupHistory house={detail.house} steps={groupHistory(detail)} />}
-        <SourceLine meta={meta} detail={detail} speechCount={speechCount} nominations={nominations} localSources={localSources} />
+        <SourceLine meta={meta} detail={detail} speechCount={speechCount} nominations={nominations} localSources={localSources}>
+          <FoundLawNameSource searched={searched} />
+        </SourceLine>
       </main>
       <SiteFooter />
     </>
   );
+}
+
+/** 検索の件数の母数が何か。「すべて」のタブの件数には、件名の無い役職なども入っている。 */
+function searchScope(tab: Tab, chip: string | null, local: boolean): string {
+  const narrowed = chip === null ? "" : `（${chip}）`;
+  if (tab === "all") return local ? "この議員の表決" : "この議員の、件名のある記録";
+  if (tab === "stance") return "この議員の所属会派の態度（推定）";
+  const label = [...TABS.sangiin, ...LOCAL_TABS].find((t) => t.id === tab)?.label ?? "";
+  return `この議員の${label}${narrowed}`;
 }
 
 /* ---------- タブ ---------- */
@@ -745,12 +778,13 @@ function RollCallLink({ entry }: { entry: VoteEntry | LocalVoteEntry }) {
 }
 
 /** 判・件名・事実の列・出典リンクの 1 行。kind ごとの違いは中身だけ。 */
-function RecordRow({ stamp, title, parts, estimated, position, children }: { stamp: React.ReactNode; title: React.ReactNode; parts: (string | null | undefined)[]; estimated?: boolean; position?: string; children: React.ReactNode }) {
+function RecordRow({ stamp, title, lawsOf, parts, estimated, position, children }: { stamp: React.ReactNode; title: React.ReactNode; /** 法律名を探す件名 */ lawsOf?: string; parts: (string | null | undefined)[]; estimated?: boolean; position?: string; children: React.ReactNode }) {
   return (
     <li className="member-row" data-estimated={estimated ? "true" : undefined} data-position={position || undefined}>
       {stamp}
       <div className="member-row-body">
         <p className="member-row-title">{title}</p>
+        {lawsOf && <FoundByLawName title={lawsOf} />}
         <p className="member-row-meta">
           <MetaLine parts={parts} />
           {children}
@@ -767,6 +801,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
         <RecordRow
           stamp={<Stamp value={entry.value} />}
           title={<RollCallLink entry={entry} />}
+          lawsOf={entry.title}
           parts={[
             entry.result,
             entry.value === "投票なし" ? "投票なし（理由は記録されない）" : null,
@@ -779,7 +814,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
     case "bill":
       // submitterText は議案ページの原文（「○○君 外N名」。外N名の氏名は公表されていない）
       return (
-        <RecordRow stamp={<Stamp value={BILL_STAMP[entry.role]} />} title={entry.title} parts={[entry.role, entry.submitterText, entry.status, referralText(billView.linesOf(entry))]}>
+        <RecordRow stamp={<Stamp value={BILL_STAMP[entry.role]} />} title={entry.title} lawsOf={entry.title} parts={[entry.role, entry.submitterText, entry.status, referralText(billView.linesOf(entry))]}>
           <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
         </RecordRow>
       );
@@ -795,6 +830,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
               {entry.title}
             </>
           }
+          lawsOf={entry.title}
           parts={[`${entry.group}が${entry.stance}会派`, `会派態度 ${entry.stanceText}`, entry.status]}
         >
           <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
@@ -907,6 +943,7 @@ export function VoteTable({ votes }: { votes: VoteEntry[] }) {
               </td>
               <td data-col="title">
                 <RollCallLink entry={v} />
+                <FoundByLawName title={v.title} />
                 <FoldLine parts={[formatDate(v.date), v.groupValue ? `会派は${v.groupValue}` : null, v.result]}>
                   <ExternalLink href={v.sourceUrl}>{voteSourceName(v.sourceUrl)}</ExternalLink>
                 </FoldLine>
@@ -1037,6 +1074,7 @@ export function BillTable({ bills, view }: { bills: BillEntry[]; view: BillRefer
               </td>
               <td data-col="title">
                 {b.title}
+                <FoundByLawName title={b.title} />
                 <FoldLine parts={[formatDate(b.date), b.role, b.submitterText, b.status]}>
                   <ExternalLink href={b.sourceUrl}>議案情報</ExternalLink>
                 </FoldLine>
@@ -1186,7 +1224,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 }
 
 /** 出典はこのページが実際に使ったものだけを出す。引いていない資料を出典として並べない。 */
-function SourceLine({ meta, detail, speechCount, nominations, localSources }: { meta: DatasetMeta | null; detail: MemberDetail; speechCount: number; nominations: MemberNomination[]; localSources: PlainSource[] | null }) {
+function SourceLine({ meta, detail, speechCount, nominations, localSources, children }: { meta: DatasetMeta | null; detail: MemberDetail; speechCount: number; nominations: MemberNomination[]; localSources: PlainSource[] | null; children: React.ReactNode }) {
   const sources: PlainSource[] = localSources ?? memberSources(meta?.sources ?? [], detail, speechCount, nominations);
   // `meta` は国会の取得日時。県議会は議会ごとに別の日に取得している
   const localFetchedAt = localSources?.[0]?.fetchedAt;
@@ -1202,6 +1240,7 @@ function SourceLine({ meta, detail, speechCount, nominations, localSources }: { 
         ))}
       </p>
       <p className="num">{localFetchedAt ? `取得 ${formatDateTime(localFetchedAt)}` : fetchedAtText(localSources ? null : meta)}</p>
+      {children}
       <p>評価・採点はしません。記録をそのまま並べています。</p>
     </footer>
   );
