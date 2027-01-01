@@ -7,12 +7,12 @@ import type { Browser, Page } from "playwright";
  */
 const CONTROLS = "input:not([type=hidden]), textarea, select, button";
 const SAMPLES_PER_SHAPE = 5;
-const READY = ".site-footer__theme input";
+export const READY = ".site-footer__theme input";
 
 const shapeOf = (pathname: string) => pathname.replace(/[^/]*[\d_-][^/]*/g, ":");
 
-/** 同じ形の中から、欄とボタンの種類がいちばん多いページを選ぶ。 */
-async function pagesWithControls(origin: string): Promise<string[]> {
+/** URL の形ごとに、欄とボタンの種類（controls）がいちばん多いページを 1 つ選ぶ。 */
+export async function samplePages(origin: string): Promise<{ path: string; controls: number }[]> {
   const xml = await (await fetch(`${origin}/sitemap.xml`)).text();
   const shapes = new Map<string, string[]>();
   for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -21,13 +21,13 @@ async function pagesWithControls(origin: string): Promise<string[]> {
     if (!shapes.has(shape)) shapes.set(shape, []);
     shapes.get(shape)?.push(pathname);
   }
-  const picked: string[] = [];
+  const picked: { path: string; controls: number }[] = [];
   for (const paths of shapes.values()) {
     const step = Math.max(1, Math.floor(paths.length / SAMPLES_PER_SHAPE));
     const samples = paths.filter((_, i) => i % step === 0).slice(0, SAMPLES_PER_SHAPE);
     const kinds = await Promise.all(samples.map(async (p) => new Set((await (await fetch(origin + p)).text()).match(/<(?:input|textarea|select|button)\b[^>]*?(?:class="[^"]*"|>)/g)).size));
     const most = Math.max(...kinds);
-    if (most > 0) picked.push(samples[kinds.indexOf(most)]);
+    picked.push({ path: samples[kinds.indexOf(most)], controls: most });
   }
   return picked;
 }
@@ -97,7 +97,8 @@ async function openHeld(browser: Browser, url: string): Promise<{ page: Page; re
 export async function checkEarlyActions(browser: Browser, origin: string): Promise<{ failures: string[]; checked: number }> {
   const failures: string[] = [];
   let checked = 0;
-  for (const path of await pagesWithControls(origin)) {
+  for (const { path, controls: kinds } of await samplePages(origin)) {
+    if (kinds === 0) continue;
     const url = origin + path;
     const untouched = await openHeld(browser, url);
     const controls = await listControls(untouched.page);
