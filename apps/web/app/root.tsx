@@ -2,6 +2,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./styles/tokens.css";
 import { EarlyActions } from "./components/EarlyActions";
 import { THEME_STORAGE_KEY } from "./components/ThemeToggle";
+import { WebFonts } from "./components/WebFonts";
 import { BRAND } from "./lib/brand-colors";
 import { earlyActionsInit } from "./lib/early-actions";
 import { installPromptInit } from "./lib/install-prompt";
@@ -9,12 +10,6 @@ import { robotsMeta, SITE_NAME, siteOrigin } from "./lib/seo";
 
 /** staging のビルドだけ全ページ noindex（#939）。 */
 const robots = robotsMeta(siteOrigin());
-
-/**
- * フォントは自サイト配信（#168。scripts/fonts.ts が unicode-range で分割して public/fonts/ に置く）。
- * 閲覧で Google に何も送らない。CSP は font-src 'self'。
- */
-export const FONTS_CSS_HREF = "/fonts/fonts.css";
 
 export function links() {
   return [
@@ -70,8 +65,7 @@ function Document({ children }: { children: React.ReactNode }) {
         <EarlyActions />
         <ScrollRestoration />
         <Scripts />
-        {/* head に置くと、書体の一覧（約 320 KB、圧縮後 約 40 KB）が届くまで本文が描かれない。ここなら端末の書体で先に読める */}
-        <link rel="stylesheet" href={FONTS_CSS_HREF} />
+        <WebFonts />
       </body>
     </html>
   );
