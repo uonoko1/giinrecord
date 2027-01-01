@@ -10,12 +10,15 @@ import Root from "./root";
 
 const ORIGIN = "https://fonts-css.test";
 const FONTS = new URL("../public/fonts/", import.meta.url);
-/** 見出しは W、本文は M だけが別のファイルに入っている。 */
+/** 見出しの W、本文の M と空白、隠れた文の X が、別々のファイルに入っている。 */
 const CSS = `
   @font-face { font-family: "Shippori Mincho"; font-weight: 800; src: url(/fonts/head.woff2); unicode-range: U+57; }
-  @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/body.woff2); unicode-range: U+4D; }`;
+  @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/body.woff2); unicode-range: U+4D; }
+  @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/space.woff2); unicode-range: U+20; }
+  @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/hidden.woff2); unicode-range: U+58; }`;
 const PAGE_CSS = `h1 { font: 800 40px var(--font-head); } p { font: 400 40px var(--font-body); } span { display: inline-block; }`;
-const FILES: Record<string, string> = { "/fonts/head.woff2": "shippori-mincho-800.latin.woff2", "/fonts/body.woff2": "biz-udpgothic-400.latin.woff2" };
+const FILES: Record<string, string> = { "/fonts/head.woff2": "shippori-mincho-800.latin.woff2", "/fonts/body.woff2": "biz-udpgothic-400.latin.woff2", "/fonts/space.woff2": "biz-udpgothic-400.latin.woff2" };
+const NEEDED = [FONTS_CSS_HREF, ...Object.keys(FILES)].sort();
 
 let browser: Browser;
 let html: string;
@@ -32,6 +35,7 @@ beforeAll(async () => {
       <p>
         <span>MMMM</span>
       </p>
+      <p hidden>X</p>
     </>
   );
   const Stub = createRoutesStub([{ path: "/", Component: Root, children: [{ index: true, Component: Page }] }]);
@@ -88,13 +92,14 @@ it("書体は準備が終わってから読み、全部そろってから 1 度�
   expect(requested).toEqual([FONTS_CSS_HREF]);
 
   await hydrated(page);
-  await expect.poll(() => requested).toHaveLength(3);
+  await expect.poll(() => [...requested].sort()).toEqual(NEEDED);
   const device = await widths(page);
   await deliver("/fonts/head.woff2");
   await page.waitForFunction(() => [...document.fonts].some((f) => f.status === "loaded"));
   expect(await widths(page)).toEqual(device);
 
   await deliver("/fonts/body.woff2");
+  await deliver("/fonts/space.woff2");
   await expect.poll(async () => (await widths(page)).filter((w, i) => w !== device[i]).length).toBe(2);
   await page.close();
 }, 60_000);
@@ -105,6 +110,7 @@ it("届かない書体があっても、届いた書体には替える", async (
   await page.waitForLoadState("load");
   await hydrated(page);
   await deliver("/fonts/body.woff2", false);
+  await deliver("/fonts/space.woff2");
   const [device] = await widths(page);
   await deliver("/fonts/head.woff2");
   await expect.poll(async () => (await widths(page))[0]).not.toBe(device);
@@ -114,6 +120,6 @@ it("届かない書体があっても、届いた書体には替える", async (
 it("JavaScript が無くても書体を読む", async () => {
   const { page, requested, deliver } = await open({ javaScriptEnabled: false });
   await deliver(FONTS_CSS_HREF);
-  await expect.poll(() => [...requested].sort()).toEqual(["/fonts/body.woff2", FONTS_CSS_HREF, "/fonts/head.woff2"].sort());
+  await expect.poll(() => [...requested].sort()).toEqual(NEEDED);
   await page.close();
 }, 60_000);

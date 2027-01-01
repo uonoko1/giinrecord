@@ -1,6 +1,6 @@
 /**
  * 書体は、画面の準備（ハイドレーション）が終わってから読み、そろってから 1 度で替える。
- * ファイルは一覧のページで 60〜70 個あり、届くたびに替えると、そのつど画面全体を計算し直して準備と操作を待たせる。
+ * ファイルは一覧のページで 60〜70 個あり、届くたびに替えると、そのつど画面全体を計算し直して準備と操作を待たせる（docs/ops/fonts.md）。
  */
 export const FONTS_CSS_HREF = "/fonts/fonts.css";
 
@@ -11,10 +11,11 @@ export const fontsFallbackInit = `(function(l){addEventListener("load",function(
 function shownTextByFont(): Map<string, string> {
   const fonts = new Map<string, string>();
   const collect = (el: Element | null, text: string) => {
-    if (!el || el.getClientRects().length === 0) return;
+    if (!el || el.checkVisibility?.() === false) return;
     const { fontWeight, fontFamily } = getComputedStyle(el);
     const font = `${fontWeight} 16px ${fontFamily}`;
-    fonts.set(font, (fonts.get(font) ?? "") + text);
+    // 行の高さは、空白の字を持つファイルで決まる。
+    fonts.set(font, (fonts.get(font) ?? " ") + text);
   };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   // 閉じた select も、幅を決めるために選択肢の書体を全部使う。
