@@ -28,6 +28,11 @@ export function searchRecords(titled: readonly TitledEntry[], query: string, law
   return { hits: new Set(found.flatMap((f) => f.hits)), split: found.length > 0 && found.every((f) => f.split) };
 }
 
+const NUMBERING = /議案|意見書|決議|請願|会|議|第?[0-9]+号|および|ならびに|から|まで|、|[^、]*?委員長報告|\(人事案件\)|各?を?(?:可決|認定|採択|不採択)すべき(?:もの)?(?:とする)?/g;
+
+/** 滋賀県議会の「意見書第18号」「請願第17号を不採択とすべきものとする…委員長報告」のように、何についての案件かが件名に無いもの。 */
+export const isOnlyNumbered = (title: string): boolean => /第[0-9０-９]+号/.test(title) && title.normalize("NFKC").replace(NUMBERING, "").trim() === "";
+
 /** いちばん古い記録と新しい記録の日付 */
 export function recordedMonths(titled: readonly TitledEntry[]): [from: string, to: string] {
   const dates = titled.map((e) => e.date).sort();

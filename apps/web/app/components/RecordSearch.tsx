@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { TimelineEntry } from "../lib/data-contract";
 import { formatYearMonth } from "../lib/format";
 import { LAW_TITLES_PATH, type LawTitlesFile } from "../lib/law-titles";
-import { type FoundRecords, hasTitle, recordedMonths, searchRecords, type TitledEntry } from "../lib/record-search";
+import { type FoundRecords, hasTitle, isOnlyNumbered, recordedMonths, searchRecords, type TitledEntry } from "../lib/record-search";
 import { useSearchedList } from "../lib/use-searched-list";
 import { LawNameSource, MatchedLawNames } from "./MatchedLawNames";
 import { TitleSearch } from "./TitleSearch";
@@ -43,6 +43,8 @@ export function FoundByLawName({ title }: { title: string }) {
 export function RecordSearch({ searched, scope, total, shown, nominations, hasSpeeches, onSearchAll }: { searched: SearchedRecords; scope: string; total: number; shown: number; nominations: number; hasSpeeches: boolean; onSearchAll: () => void }) {
   const { titled, query, setQuery, found, laws } = searched;
   const elsewhere = found ? found.hits.size - shown : 0;
+  const nothing = found?.hits.size === 0;
+  const numbered = nothing ? titled.filter((e) => isOnlyNumbered(e.title)) : [];
   const pending = laws === "loading";
   const [from, to] = recordedMonths(titled).map(formatYearMonth);
   return (
@@ -64,9 +66,10 @@ export function RecordSearch({ searched, scope, total, shown, nominations, hasSp
           この議員のほかの記録に {elsewhere.toLocaleString("ja-JP")} 件あります
         </button>
       )}
-      {found?.hits.size === 0 && nominations === 0 && !pending && (
+      {nothing && nominations === 0 && !pending && (
         <p className="note">
           載せているのは {from} から {to} までの記録です。{hasSpeeches && "発言の中身はさがしていません。"}ここに載っていない採決や法案もあるので、賛否を示していないとは限りません。
+          {numbered.length > 0 && `このうち ${numbered.length.toLocaleString("ja-JP")} 件は、件名が「${numbered[0]!.title}」のように番号だけで、何についてのものかは件名から分かりません。`}
           <br />
           <Link to="/rollcalls" state={{ query }}>
             採決の一覧で「{query}」をさがす

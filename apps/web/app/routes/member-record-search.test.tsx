@@ -164,6 +164,15 @@ describe("議員ページの記録を件名で絞る", () => {
     await user.clear(box());
     await user.type(box(), "夫婦別姓");
     expect(screen.getByRole("link", { name: /採決の一覧で/ })).toBeInTheDocument();
+    expect(screen.queryByText(/番号だけ/)).not.toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("件名が番号だけの議会では、0 件のときに、件名から中身が分からないものの数を書く", async () => {
+    const titles = ["意見書第18号", "請願第17号および請願第20号を不採択とすべきものとする総務・企画・公室常任委員長報告", "議第148号（人事案件）", "議長辞職の件", "議第1号 一般会計予算"];
+    const timeline = Array.from({ length: 25 }, (_, i): LocalVoteEntry => ({ ...pick(localMember, "localVote"), rollCallId: `pref-25-${i}`, title: titles[i % 5]! }));
+    const user = open(timeline, localMember as unknown as MemberDetail);
+    await user.type(box(), "最低賃金");
+    expect(screen.getByText(/番号だけ/)).toHaveTextContent("このうち 15 件は、件名が「意見書第18号」のように番号だけ");
   });
 });
