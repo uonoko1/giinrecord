@@ -1,6 +1,7 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type LoaderFunctionArgs, type MetaArgs, useLoaderData } from "react-router";
 import { CompareAdd } from "../components/CompareAdd";
+import { GROUP_HISTORY_ID, GroupHistory } from "../components/GroupHistory";
 import { LocalStamp } from "../components/LocalStamp";
 import { MemberNominations } from "../components/MemberNominations";
 import { SiteFooter } from "../components/SiteFooter";
@@ -12,6 +13,7 @@ import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, Dataset
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations, readSessionYears } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { fetchedAtText } from "../lib/fetched-at";
+import { groupHistory } from "../lib/group-history";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
 import { memberAssemblyId, membersQueryString } from "../lib/member-search";
 import { voteSourceName } from "../lib/rollcall";
@@ -372,6 +374,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
             onExpand={() => setFoldExpanded(true)}
           />
         </section>
+        {!local && <GroupHistory house={detail.house} steps={groupHistory(detail)} />}
         <SourceLine meta={meta} detail={detail} speechCount={speechCount} nominations={nominations} localSources={localSources} />
       </main>
       <SiteFooter />
@@ -598,6 +601,11 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <>
             {" ・ "}
             <a href={filterPath(detail, { group: term.group })}>{term.group}</a>
+            {!isLocalMember(detail) && groupHistory(detail).length > 0 && (
+              <>
+                （<a href={`#${GROUP_HISTORY_ID}`}>前の会派</a>）
+              </>
+            )}
           </>
         )}
         {detail.current === false && " ・ 元職"}

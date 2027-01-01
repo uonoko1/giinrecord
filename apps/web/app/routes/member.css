@@ -123,6 +123,12 @@
   .member-table[data-sp-keep] [data-col="referral"] { width: 6em; }
 }
 
+/* 会派の移り変わり。会派が変わった国会議員にだけ出す */
+.member-groups { padding: 0 20px; }
+.member-groups dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 10px 0; font-size: 14px; line-height: 1.5; }
+.member-groups dt { color: var(--muted); }
+.member-groups dd { margin: 0; }
+
 /* 出典 */
 .member-source { margin: 32px 20px 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 
