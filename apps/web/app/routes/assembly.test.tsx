@@ -37,7 +37,7 @@ describe("/assemblies/{id} 地方議会", () => {
     expect(roster.getAttribute("rel")).toMatch(/noopener/);
     const facts = screen.getByRole("region", { name: "個人別表決の公開状況" });
     expect(facts).toHaveTextContent("公開");
-    expect(facts).toHaveTextContent("PDF（index は HTML）");
+    expect(facts).toHaveTextContent("PDF（一覧は HTML）");
     expect(within(facts).getByRole("link", { name: /確認したページ/ })).toHaveAttribute("href", "https://www.pref.miyagi.jp/site/kengikai/kakohonkaigi.html");
     for (const word of EVALUATIVE_WORDS) expect(container.textContent).not.toContain(word);
   });

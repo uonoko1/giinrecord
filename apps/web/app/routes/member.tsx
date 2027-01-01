@@ -9,7 +9,7 @@ import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects } from "../lib/assemblies";
 import { voteSubjectNote } from "../lib/vote-subject";
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
-import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations } from "../lib/data-files";
+import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations, readSessionYears } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
@@ -31,14 +31,14 @@ import { type BillReferralView, billReferralView, type ReferralLine, referralMat
  * 発言は件数（speechCount）だけを載せる。本文まで載せるとプリレンダーが HTML に全件焼き込むので、
  * 本文は発言タブを開いたときに取りに行く。
  */
-export type MemberLoaderData = { detail: MemberDetail; meta: DatasetMeta | null; assembly: Assembly | null; speechCount: number; localSources: PlainSource[] | null; lossyNameMatch: LossyNameMatch | null; nominations?: MemberNomination[] };
+export type MemberLoaderData = { detail: MemberDetail; meta: DatasetMeta | null; assembly: Assembly | null; speechCount: number; localSources: PlainSource[] | null; lossyNameMatch: LossyNameMatch | null; nominations?: MemberNomination[]; sessionYears?: Record<number, string> };
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<MemberLoaderData> {
   const dir = defaultDataDir();
   const id = params.id ?? "";
   const [detail, meta, speechCount] = await Promise.all([readMemberDetail(dir, id), readMeta(dir), readMemberSpeechCount(dir, id)]);
   if (!detail) throw new Response("Not Found", { status: 404 });
-  if (!isLocalMember(detail)) return { detail, meta, assembly: null, speechCount, localSources: null, lossyNameMatch: null, nominations: nominationsOf(await readNominations(dir), id) };
+  if (!isLocalMember(detail)) return { detail, meta, assembly: null, speechCount, localSources: null, lossyNameMatch: null, nominations: nominationsOf(await readNominations(dir), id), sessionYears: await readSessionYears(dir, meta?.sessions) };
   // 採決行の注記（賛否の対象）は rollcalls/index.json にあるので timeline に結合する。出典はその議会自身の meta.json から取る
   const [assemblies, rollCallIndex, localMeta] = await Promise.all([
     readAssemblies(dir),
@@ -92,7 +92,7 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 
 export default function MemberRoute() {
   const loaderData = useLoaderData<typeof loader>();
-  return <MemberPage detail={loaderData.detail} meta={loaderData.meta} assembly={loaderData.assembly ?? null} speechCount={loaderData.speechCount ?? 0} localSources={loaderData.localSources ?? null} lossyNameMatch={loaderData.lossyNameMatch ?? null} nominations={loaderData.nominations} loadSpeeches={fetchSpeeches} />;
+  return <MemberPage detail={loaderData.detail} meta={loaderData.meta} assembly={loaderData.assembly ?? null} speechCount={loaderData.speechCount ?? 0} localSources={loaderData.localSources ?? null} lossyNameMatch={loaderData.lossyNameMatch ?? null} nominations={loaderData.nominations} sessionYears={loaderData.sessionYears} loadSpeeches={fetchSpeeches} />;
 }
 
 type Tab = "all" | TimelineEntry["kind"];
@@ -139,7 +139,7 @@ export const TABS: Record<MemberDetail["house"], TabDef[]> = {
   shugiin: [
     { id: "all", label: "すべて", category: "all", kind: null },
     { id: "vote", label: "採決", category: "self", kind: "vote" },
-    { id: "bill", label: "提出法案", category: "self", kind: "bill" },
+    { id: "bill", label: "提出・賛同法案", category: "self", kind: "bill" },
     { id: "question", label: "質問主意書", category: "self", kind: "question" },
     { id: "speech", label: "発言", category: "self", kind: "speech" },
     { id: "committeeRole", label: "委員会の役職", category: "self", kind: "committeeRole" },
@@ -232,7 +232,7 @@ type SpeechState = { status: "idle" | "loading" } | { status: "ready"; speeches:
  * 発言だけは `detail.timeline` に無く、発言タブを開いたときに `loadSpeeches` で取りに行く（プリレンダーから外すため）。
  * 件数は `speechCount` で先に分かっている。`loadSpeeches` を引数にしているのはテストが fetch を差し替えるため。
  */
-export function MemberPage({ detail, meta, assembly = null, speechCount = 0, localSources = null, lossyNameMatch = null, nominations = [], loadSpeeches }: { detail: MemberDetail; meta: DatasetMeta | null; assembly?: Assembly | null; speechCount?: number; localSources?: PlainSource[] | null; lossyNameMatch?: LossyNameMatch | null; nominations?: MemberNomination[]; loadSpeeches?: (id: string) => Promise<SpeechEntry[]> }) {
+export function MemberPage({ detail, meta, assembly = null, speechCount = 0, localSources = null, lossyNameMatch = null, nominations = [], sessionYears = {}, loadSpeeches }: { detail: MemberDetail; meta: DatasetMeta | null; assembly?: Assembly | null; speechCount?: number; localSources?: PlainSource[] | null; lossyNameMatch?: LossyNameMatch | null; nominations?: MemberNomination[]; sessionYears?: Record<number, string>; loadSpeeches?: (id: string) => Promise<SpeechEntry[]> }) {
   const local = isLocalMember(detail);
   const [tab, setTabState] = useState<Tab>("all");
   const [foldExpanded, setFoldExpanded] = useState(false);
@@ -350,6 +350,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               <details key={g.session ?? "none"} className="member-session" open={g.expanded}>
                 <summary className="member-session-head">
                   <span className="member-session-name">{g.session === undefined ? "回次不明" : `第${g.session}回国会`}</span>
+                  {g.session !== undefined && sessionYears[g.session] && <span className="member-session-year num">{sessionYears[g.session]}年召集</span>}
                   <span className="member-session-count num">{sessionCountText(sessionTotals.get(g.session) ?? 0, g.entries.length)}</span>
                 </summary>
                 {tab === "vote" ? (

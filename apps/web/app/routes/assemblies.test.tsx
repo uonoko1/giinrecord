@@ -80,7 +80,7 @@ describe("/assemblies 一覧", () => {
     expect(rows).toHaveLength(67);
     const miyagi = rows.find((r) => within(r).queryByText("宮城"))!;
     expect(miyagi).toHaveTextContent("公開");
-    expect(miyagi).toHaveTextContent("PDF（index は HTML）");
+    expect(miyagi).toHaveTextContent("PDF（一覧は HTML）");
     const src = within(miyagi).getByRole("link", { name: /確認したページ/ });
     expect(src).toHaveAttribute("href", "https://www.pref.miyagi.jp/site/kengikai/kakohonkaigi.html");
     expect(src).toHaveAttribute("target", "_blank");

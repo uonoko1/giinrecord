@@ -55,8 +55,8 @@
 .rollcall-empty { padding: 24px 20px; color: var(--muted); }
 
 /* 一覧 */
-.rollcalls-filter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 0; font-size: 13px; }
-.rollcalls-filter label { display: flex; align-items: center; gap: 8px; }
+.rollcalls-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 0; font-size: 13px; }
+.rollcalls-filter label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .rollcalls-filter select { font: inherit; font-size: 16px; padding: 4px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }
 /* 一覧では明朝 700 を読み込ませない（docs/ops/fonts.md） */
 .rollcalls-nominations { margin: 18px 0 0; font-family: var(--font-body); font-size: 14.5px; font-weight: 400; }

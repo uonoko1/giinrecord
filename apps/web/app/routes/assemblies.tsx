@@ -68,7 +68,7 @@ export default function Assemblies({ data = bundled, membersByAssembly = bundled
             個人別表決の公開状況（47 都道府県・20 政令市）
           </h2>
           <p className="note">
-            各議会のサイトで実際に確認できたことだけを書いています（Issue #{VOTE_DISCLOSURE.issue} の調査、調査日 {formatDate(VOTE_DISCLOSURE.surveyedAt)}）。
+            各議会のサイトで実際に確認できたことだけを書いています（調査日 {formatDate(VOTE_DISCLOSURE.surveyedAt)}）。
             確認できなかった欄は「不明」です。
           </p>
           <dl className="assemblies-legend">

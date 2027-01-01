@@ -68,6 +68,7 @@
    前例は .members-count__of（明朝の .members-count の隣の件数。元から --font-body を明示）。
    回次名（.member-session-name）は明朝 700 のまま。 */
 .member-session-count { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); }
+.member-session-year { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); }
 
 /* 時系列 */
 .member-day { padding: 0 20px; }

@@ -69,6 +69,16 @@ describe("RollCallsPage 回次で絞り込み", () => {
       ["第220回", "/rollcalls/220"],
     ]);
   });
+  it("回次に召集された年を添える。選ぶ欄にもリンクにも出す", () => {
+    render(
+      <MemoryRouter>
+        <RollCallsPage rollcalls={rollcalls} session={undefined} onSessionChange={vi.fn()} meta={meta} sessionYears={{ 221: "2026" }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "第221回（2026年）" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "第220回" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "第221回（2026年）" })).toBeInTheDocument();
+  });
   it("session が指定されればその回次だけ", () => {
     renderPage(220);
     const links = within(screen.getByRole("list")).getAllByRole("link");

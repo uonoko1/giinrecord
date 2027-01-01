@@ -37,7 +37,7 @@ describe("議員ページのタブのカテゴリ（#238）: 衆院", () => {
     render(<MemberPage detail={shugiin} meta={meta} speechCount={shugiinSpeechCount} />);
     const selfList = screen.getByRole("tablist", { name: "本人の記録" });
     const groupList = screen.getByRole("tablist", { name: /所属会派の記録（推定）/ });
-    expect(within(selfList).getAllByRole("tab").map((t) => t.textContent)).toEqual(["採決0件", "提出法案2件", "質問主意書1件", "発言1件", "委員会の役職0件", "役職0件"]);
+    expect(within(selfList).getAllByRole("tab").map((t) => t.textContent)).toEqual(["採決0件", "提出・賛同法案2件", "質問主意書1件", "発言1件", "委員会の役職0件", "役職0件"]);
     expect(within(groupList).getAllByRole("tab").map((t) => t.textContent)).toEqual(["会派の態度2件"]);
     // 推定のタブ列は判・冒頭の注記と同じ est の見た目で、本人の記録と地続きに見えない
     expect(groupList.closest(".member-tabgroup")).toHaveAttribute("data-category", "group");
@@ -96,7 +96,7 @@ describe("議員ページのタブの件数（#238）", () => {
     const cover = screen.getByRole("banner");
     const submitted = Number(within(cover).getByText("提出法案", { selector: "dt" }).nextElementSibling!.textContent);
     const supported = Number(within(cover).getByText("賛同法案", { selector: "dt" }).nextElementSibling!.textContent);
-    expect(tabByLabel("提出法案")).toHaveTextContent(`${submitted + supported}件`);
+    expect(tabByLabel("提出・賛同法案")).toHaveTextContent(`${submitted + supported}件`);
     for (const [coverLabel, tabLabel] of [
       ["質問主意書", "質問主意書"],
       ["発言", "発言"],
@@ -122,7 +122,7 @@ describe("議員ページのタブの件数（#238）", () => {
 
   it("件数が 1 件以上のタブには data-empty を付けない", () => {
     render(<MemberPage detail={shugiin} meta={meta} speechCount={shugiinSpeechCount} />);
-    expect(tabByLabel("提出法案")).not.toHaveAttribute("data-empty");
+    expect(tabByLabel("提出・賛同法案")).not.toHaveAttribute("data-empty");
   });
 });
 
@@ -204,7 +204,7 @@ describe("タブを切り替えても記録の中身が入れ替わらない（#
     expect(within(panel).getAllByRole("listitem")).toHaveLength(2);
     for (const li of within(panel).getAllByRole("listitem")) expect(li).toHaveAttribute("data-estimated", "true");
 
-    await userEvent.click(tabByLabel("提出法案"));
+    await userEvent.click(tabByLabel("提出・賛同法案"));
     panel = screen.getByRole("tabpanel");
     expect(panel.querySelectorAll('[data-estimated="true"]')).toHaveLength(0);
   });

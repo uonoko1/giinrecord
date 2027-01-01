@@ -296,6 +296,12 @@ export async function readLinkedRecordCounts(dataDir: string): Promise<{ sangiin
   return { sangiin: linkedRecordCounts(index, "sangiin"), shugiin: linkedRecordCounts(index, "shugiin") };
 }
 
+/** 回次 → 召集された年。収録している回次だけ。 */
+export async function readSessionYears(dataDir: string, sessions: readonly number[] = []): Promise<Record<number, string>> {
+  const rows = (await readJson<{ session: number; convened: string }[]>(path.join(dataDir, "diet-sessions.json"))) ?? [];
+  return Object.fromEntries(rows.filter((r) => sessions.includes(r.session)).map((r) => [r.session, r.convened.slice(0, 4)]));
+}
+
 export async function readMeta(dataDir: string): Promise<DatasetMeta | null> {
   return readJson<DatasetMeta>(path.join(dataDir, "meta.json"));
 }

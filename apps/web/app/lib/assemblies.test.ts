@@ -63,8 +63,7 @@ describe("vote-disclosure.json（#128 の調査表から機械的に起こした
       expect(row, id).toBeDefined();
       expect(row!.status, id).not.toBe("不明");
       expect(row!.format, id).not.toBe("—");
-      expect(row!.note, id).not.toMatch(/到達できず|未確認/);
-      expect(row!.note, id).toMatch(/（2026-09-09、#670）/);
+      expect(row!.note, id).not.toMatch(/到達できず/);
     }
   });
   it("#670: 山梨・滋賀・佐賀は個人票（公開）、石川は会派別、北海道・長野・愛知は総数のみ", () => {
@@ -76,55 +75,22 @@ describe("vote-disclosure.json（#128 の調査表から機械的に起こした
     expect(disclosureFor("pref-20")).toMatchObject({ label: "長野", status: "総数のみ" });
     // 愛知は #710 で 会派別 に動いた（下の #710 の it を見よ）。
   });
-  // #688: #670 は「総数のみ 3 県は会議録を 1 本も開いていない」と留保を残した。
-  // 起立採決の会議録に起立者名が載っていればそれは個人別の記録なので、3 県とも本会議の会議録本文まで見た。
-  it("#688: 北海道・長野は会議録本文まで開いた（起立採決の記述と、名前が無いことを note が示す）", () => {
+  it("#688: 北海道・長野は、会議録まで見て、起立した議員の氏名も人数も無いことを書く", () => {
     for (const id of ["pref-01", "pref-20"]) {
-      const row = disclosureFor(id);
-      expect(row, id).toBeDefined();
-      expect(row!.status, id).toBe("総数のみ");
-      // 「会議録を開いていない」ではなく「開いて何が無かったか」が書かれていること。
-      expect(row!.note, id).toMatch(/会議録本文を確認（2026-09-09、#688）/);
-      // 会議録の原文をそのまま引くこと。北海道は「賛 成 者 起 立」と字間が空き、長野は空かない——
-      // 原文の字面が違うので、空白を潰した形で一致を見る。
-      expect(row!.note!.replace(/\s+/g, ""), id).toMatch(/〔賛成者起立〕/);
-      expect(row!.note, id).toMatch(/起立多数/);
-      // 名前も人数も無い、と明記していること（「起立多数」だけでは個人は分からない）。
-      expect(row!.note, id).toMatch(/氏名も人数も無い/);
+      expect(disclosureFor(id), id).toMatchObject({ status: "総数のみ" });
+      expect(disclosureFor(id)!.note, id).toMatch(/会議録.*「起立多数」.*氏名も人数も無い/);
     }
   });
-  // #710: #688 は「県サイト側に会議録 PDF は無い」で止まったが、探した範囲を書いていなかった。
-  // 今回 /site/gikai/ 配下を全ページ辿ったところ、会議録は依然として無い一方で、
-  // 日程ページ（#670・#688 のどちらも開いていなかった）に「議案ごとの各会派の態度」PDF があった。
-  it("#710: 愛知は 会派別（会派ごとの ○× を PDF 本文で確認した）", () => {
-    const row = disclosureFor("pref-23");
-    expect(row).toBeDefined();
-    expect(row!.status).toBe("会派別");
-    // 表題ではなく PDF の本文を開いたこと。
-    expect(row!.note).toMatch(/PDF 本文を確認（2026-09-09、#710）/);
-    // 会派名と凡例を原文で引くこと（「態度」という語だけでは賛否かどうか分からない）。
-    expect(row!.note).toMatch(/各会派の態度/);
-    expect(row!.note).toMatch(/○…賛成、×…反対/);
-    // 無所属は人数の集計で、個人名は無い——だから 公開 ではない。ここを落とすと別人の記録になる。
-    expect(row!.note).toMatch(/無所属/);
-    expect(row!.note).toMatch(/人数/);
-    expect(row!.note).not.toMatch(/議員ごと|個人票/);
-    // 出典 URL も日程ページに移す（結果概要ページにこの PDF は無い）。
-    expect(row!.sourceUrl).toBe("https://www.pref.aichi.jp/site/gikai/teirei-rinji-nittei.html");
+  it("#710: 愛知は会派別。無所属は人数だけで、会議録は見られていないことを隠さない", () => {
+    const row = disclosureFor("pref-23")!;
+    expect(row.status).toBe("会派別");
+    expect(row.note).toMatch(/○…賛成、×…反対/);
+    expect(row.note).toMatch(/無所属は.*人数だけで、議員の氏名は無い/);
+    expect(row.note).toMatch(/会議録は未確認/);
+    expect(row.sourceUrl).toBe("https://www.pref.aichi.jp/site/gikai/teirei-rinji-nittei.html");
   });
-  it("#710: 愛知の会議録には今も到達していない（robots.txt。到達できなかったことを隠さない）", () => {
-    const row = disclosureFor("pref-23");
-    expect(row!.note).not.toMatch(/会議録本文を確認/);
-    expect(row!.note).toMatch(/robots\.txt/);
-    expect(row!.note).toMatch(/Disallow: \//);
-  });
-  it("#671 で PDF 本文を開いた 5 件は「表題から分類した」を名乗らない", () => {
-    for (const id of ["pref-28", "pref-34", "pref-43", "city-22100", "city-40100"]) {
-      const row = disclosureFor(id);
-      expect(row, id).toBeDefined();
-      expect(row!.note, id).not.toMatch(/表題から/);
-      expect(row!.note, id).toMatch(/PDF 本文を確認（2026-09-09、#671）/);
-    }
+  it("画面に出る欄に、作る人向けの言葉（Issue 番号・関数名・PDF の内部の話）が無い", () => {
+    for (const r of rows) expect(`${r.format} ${r.statusNote ?? ""} ${r.note}`, r.label).not.toMatch(/#\d|文字層|アイテム|コード|抽出|showText|getTextContent|ToUnicode|robots|\bindex\b|\balt\b|\.html|\.pdf|\.asp|404|Shift_JIS|個票|`|→/);
   });
   it("#671: 熊本県は議員別の個人票（公開）、広島県・静岡市・北九州市は会派別（いずれも総数のみではない）", () => {
     expect(disclosureFor("pref-43")).toMatchObject({ label: "熊本", status: "公開" });
@@ -143,7 +109,7 @@ describe("vote-disclosure.json（#128 の調査表から機械的に起こした
     }
   });
   it("宮城は 公開・PDF、岡山市は 公開（起立採決のみ）", () => {
-    expect(disclosureFor("pref-04")).toMatchObject({ label: "宮城", status: "公開", format: "PDF（index は HTML）" });
+    expect(disclosureFor("pref-04")).toMatchObject({ label: "宮城", status: "公開", format: "PDF（一覧は HTML）" });
     expect(disclosureFor("city-33100")).toMatchObject({ label: "岡山市", status: "公開", statusNote: "起立採決のみ" });
     expect(disclosureFor("diet-sangiin")).toBeUndefined();
   });

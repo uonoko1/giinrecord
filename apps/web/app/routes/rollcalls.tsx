@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate, useSearchParams } from "react-router";
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
-import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex } from "../lib/data-files";
+import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex, readSessionYears } from "../lib/data-files";
 import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
 import { type WithLaws, withLaws } from "../lib/law-names";
@@ -28,6 +28,7 @@ export type RollCallsLoaderData = {
   rollcalls: SearchedRollCall[];
   session: number | undefined;
   meta: DatasetMeta | null;
+  sessionYears?: Record<number, string>;
   /** 内閣総理大臣の指名の投票。採決の一覧と件数には入れない */
   nominations?: NominationSummary[];
   /** 法律の略称の出典。略称の一覧が無ければ省く */
@@ -41,7 +42,7 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<RollCallsL
   if (session !== undefined && !rollcalls.some((r) => r.session === session)) {
     throw new Response("Not Found", { status: 404 });
   }
-  return { rollcalls: withLaws(rollcalls, laws), session, meta, nominations: nominations.map(nominationSummary), abbreviations: laws?.source };
+  return { rollcalls: withLaws(rollcalls, laws), session, meta, sessionYears: await readSessionYears(dir, meta?.sessions), nominations: nominations.map(nominationSummary), abbreviations: laws?.source };
 }
 
 function pageTitle(session: number | undefined): string {
@@ -66,13 +67,14 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 }
 
 export default function RollCallsRoute() {
-  const { rollcalls, session, meta, nominations, abbreviations } = useLoaderData<typeof loader>();
+  const { rollcalls, session, meta, sessionYears, nominations, abbreviations } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   return (
     <RollCallsPage
       rollcalls={rollcalls}
       session={session}
       meta={meta}
+      sessionYears={sessionYears}
       nominations={nominations}
       abbreviations={abbreviations}
       onSessionChange={(s) => navigate(s === undefined ? "/rollcalls" : `/rollcalls/${s}`)}
@@ -103,10 +105,12 @@ export function RollCallsPage({
   session,
   onSessionChange,
   meta,
+  sessionYears = {},
   nominations = [],
   abbreviations,
 }: RollCallsLoaderData & { onSessionChange: (session: number | undefined) => void }) {
   const sessions = sessionsDesc(rollcalls);
+  const yearOf = (s: number) => sessionYears[s] && `（${sessionYears[s]}年）`;
   const inSession = session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session);
   const [house, setHouse] = useHouse();
   const all = sortByDateDesc(house === "" ? inSession : inSession.filter((r) => houseOf(r) === house));
@@ -146,7 +150,7 @@ export function RollCallsPage({
               <option value="">すべて</option>
               {sessions.map((s) => (
                 <option key={s} value={String(s)}>
-                  第{s}回
+                  第{s}回{yearOf(s)}
                 </option>
               ))}
             </select>
@@ -217,7 +221,7 @@ export function RollCallsPage({
         <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
           {sessions.map((s) => (
             <Link key={s} to={`/rollcalls/${s}`}>
-              第{s}回
+              第{s}回{yearOf(s)}
             </Link>
           ))}
         </nav>
