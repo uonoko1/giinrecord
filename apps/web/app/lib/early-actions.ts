@@ -26,15 +26,18 @@ export function takeEarlyActions(): () => void {
   removeEventListener("change", early.record);
 
   const fields = [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select")];
-  for (const el of fields) if (isChoice(el) && !early.has(el)) resetChoice(el);
+  // 操作をきっかけに準備が終わると、選択は React がこのあと受け取る。チェックは、付いたあとの値を最初の値とみなされて届かない。
+  const current = window.event?.target;
+  if (current instanceof Element && isCheckable(current)) early.add(current);
+  for (const el of fields) if (isChoice(el) && !early.has(el) && el !== current) resetChoice(el);
   // effect の中で知らせると、React が state より先に欄を空へ戻す。
   queueMicrotask(() => {
     for (const el of fields) if (!isChoice(el) && el.value !== el.defaultValue) reportTyped(el);
   });
 
-  const replays = [...early].flatMap((el) => (isChoice(el) ? [replayChoice(el)] : el instanceof HTMLButtonElement ? [() => el.click()] : []).map((run) => ({ el, run })));
+  const replays = [...early].flatMap((el) => (isChoice(el) ? [replayChoice(el)] : el instanceof HTMLButtonElement ? [() => el.click()] : []));
   return () => {
-    for (const { el, run } of replays) if (el.isConnected) flushSync(run);
+    for (const replay of replays) flushSync(replay);
   };
 }
 
@@ -60,7 +63,6 @@ function replayChoice(el: Choice): () => void {
   }
   const { value } = el;
   return () => {
-    if (![...(el as HTMLSelectElement).options].some((o) => o.value === value)) return;
     el.value = value;
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };

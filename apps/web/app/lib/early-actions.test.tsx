@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -11,9 +11,12 @@ function Screen({ queried }: { queried: string }) {
   const [scope, setScope] = useState({ house: "", group: "" });
   const [former, setFormer] = useState(false);
   const [presses, setPresses] = useState<string[]>([]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  useEffect(() => setScope({ house: queried, group: "" }), [queried]);
+  // state にすると描き直しが起きて、欄が直る理由がそちらになる
+  const output = useRef<HTMLOutputElement>(null);
+  useEffect(() => void (output.current!.dataset.mounted = "true"), []);
+  useEffect(() => {
+    if (queried) setScope({ house: queried, group: "" });
+  }, [queried]);
   const choice = (name: "house" | "group") => (
     <select aria-label={name} value={scope[name]} onChange={(e) => setScope({ ...scope, [name]: e.target.value })}>
       <option value="">すべて</option>
@@ -32,7 +35,7 @@ function Screen({ queried }: { queried: string }) {
           <span>{name}</span>
         </button>
       ))}
-      <output data-mounted={mounted}>{JSON.stringify({ text, ...scope, former, presses })}</output>
+      <output ref={output}>{JSON.stringify({ text, ...scope, former, presses })}</output>
       <EarlyActions />
     </>
   );
@@ -102,6 +105,12 @@ describe("準備が終わる前の操作", () => {
     expect(find<HTMLSelectElement>("select[aria-label=group]").value).toBe("b");
   });
 
+  it("チェックだけを付けても反映される", async () => {
+    find("input[type=checkbox]").click();
+    await ready();
+    expect(shown()).toEqual({ ...NOTHING, former: true });
+  });
+
   it("押したボタンは、何度押しても 1 回ずつ、最後に押した順に効く", async () => {
     for (const i of [0, 1, 0, 0]) box.querySelectorAll<HTMLElement>("button span")[i].click();
     await ready();
@@ -117,11 +126,15 @@ describe("準備が終わる前の操作", () => {
     expect(find<HTMLInputElement>("input[type=checkbox]").checked).toBe(false);
   });
 
-  it("準備の途中の操作は React が受け取るので、二重に効かない", async () => {
+  it.each([
+    ["ボタン", () => find("button").click(), { presses: ["p"] }],
+    ["選択", () => choose("house", "b"), { house: "b" }],
+    ["チェック", () => find("input[type=checkbox]").click(), { former: true }],
+  ])("準備の途中の操作（%s）も、1 回だけ効く", async (_, operate, expected) => {
     startTransition(() => void (root = hydrateRoot(box, <Screen queried="" />)));
-    find("button").click();
+    operate();
     await settled();
-    expect(shown().presses).toEqual(["p"]);
+    expect(shown()).toEqual({ ...NOTHING, ...expected });
   });
 
   it("準備が終わったあとの操作は、二重に効かない", async () => {
