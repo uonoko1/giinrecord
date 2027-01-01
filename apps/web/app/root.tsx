@@ -1,7 +1,9 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./styles/tokens.css";
+import { EarlyActions } from "./components/EarlyActions";
 import { THEME_STORAGE_KEY } from "./components/ThemeToggle";
 import { BRAND } from "./lib/brand-colors";
+import { earlyActionsInit } from "./lib/early-actions";
 import { installPromptInit } from "./lib/install-prompt";
 import { robotsMeta, SITE_NAME, siteOrigin } from "./lib/seo";
 
@@ -49,6 +51,7 @@ function Document({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {/* #191: beforeinstallprompt をハイドレーション前に捕捉し、ブラウザの自動インストール案内を止める */}
         <script dangerouslySetInnerHTML={{ __html: installPromptInit }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyActionsInit }} />
         <Meta />
         <Links />
       </head>
@@ -64,6 +67,7 @@ function Document({ children }: { children: React.ReactNode }) {
         <div id={MAIN_ID} tabIndex={-1}>
           {children}
         </div>
+        <EarlyActions />
         <ScrollRestoration />
         <Scripts />
         {/* head に置くと、書体の一覧（約 320 KB、圧縮後 約 40 KB）が届くまで本文が描かれない。ここなら端末の書体で先に読める */}

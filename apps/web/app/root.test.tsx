@@ -64,6 +64,19 @@ describe("root robots meta", () => {
     expect(html).toContain(`<script>${installPromptInit}</script>`);
     expect(installPromptInit).toContain("beforeinstallprompt");
   });
+
+  // 覚える側（head のインラインスクリプト）と届ける側（EarlyActions）は、片方だけでは何もしない
+  it("準備が終わる前の操作を、覚える側と届ける側の両方を置く", async () => {
+    vi.doMock("./components/EarlyActions", () => ({ EarlyActions: () => <i data-testid="early-actions" /> }));
+    try {
+      const html = await renderWith("https://giinrecord.jp");
+      const { earlyActionsInit } = await import("./lib/early-actions");
+      expect(html).toContain(`<script>${earlyActionsInit}</script>`);
+      expect(html).toContain('data-testid="early-actions"');
+    } finally {
+      vi.doUnmock("./components/EarlyActions");
+    }
+  });
 });
 
 /**

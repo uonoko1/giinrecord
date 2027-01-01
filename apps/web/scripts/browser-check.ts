@@ -14,6 +14,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium, type Browser, type ConsoleMessage, type Page } from "playwright";
 import { defaultDataDir, readMemberDetail, readRollCallIndex } from "../app/lib/data-files";
+import { checkEarlyActions } from "../app/lib/early-actions-check";
 import { checkNoJs, NOJS_PAGE_COUNT, type NoJsExpectation, type NoJsSnapshot } from "../app/lib/nojs";
 
 const urlFlag = process.argv.indexOf("--url");
@@ -416,6 +417,11 @@ try {
     }
     console.log(`browser-check: no-js ${report.checked} page(s) checked, ${report.failures.length} failure(s)`);
   }
+
+  const early = await checkEarlyActions(browser, origin);
+  if (early.checked === 0) failures.push("early-actions: 欄もボタンも 1 つも見つからない（検査が何も見ていない）");
+  for (const f of early.failures) failures.push(`early-actions: ${f}`);
+  console.log(`browser-check: early-actions ${early.checked} control(s) checked, ${early.failures.length} failure(s)`);
 } finally {
   await browser.close();
 }

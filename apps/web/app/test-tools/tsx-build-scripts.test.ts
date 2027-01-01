@@ -296,6 +296,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
       "app/lib/data-contract.ts",
       "app/lib/data-files.ts",
       "app/lib/districts.ts",
+      "app/lib/early-actions-check.ts",
       // #477: 明朝700 のサブセットを作る `scripts/font-subset.ts` が引き込む 4 本。
       // いずれも `import.meta.glob` 0 件・動的 import 0 件（足すときに確かめた）。
       "app/lib/font-subset.ts",
