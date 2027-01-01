@@ -96,7 +96,7 @@ export function normalizeForSearch(s: string): string {
   return katakanaToHiragana(s.normalize("NFKC")).replace(/[\s\p{Variation_Selector}]+/gu, "");
 }
 
-const plainKey = (s: string): string => normalizeForSearch(s).toLowerCase();
+export const plainKey = (s: string): string => normalizeForSearch(s).toLowerCase();
 const searchKey = (s: string): string => foldGlyphs(plainKey(s));
 
 interface MemberText {

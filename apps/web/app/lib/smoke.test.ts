@@ -236,6 +236,15 @@ describe("checkDistrictData（#112: 郵便番号の分割ファイル）", () =>
     expect(checkDistrictData(absent, { memberIds: null, rollCalls: null, districts }).failures).toEqual([expect.stringContaining("1000001")]);
   });
 
+  it("市区町村名の対応表は、municipalities.json と同じ件数が要る", () => {
+    const expected = { memberIds: null, rollCalls: null, districts: { ...districts, municipalities: 1 } };
+    const withPlaces = (body: string) => new Map([...ok, ["data/districts/places.json", body]]);
+    expect(checkDistrictData(withPlaces('{"municipalities":[["東京都","千代田区",["東京1"]]]}'), expected)).toEqual({ checkedFiles: 4, failures: [] });
+    for (const files of [ok, withPlaces('{"municipalities":[]}'), withPlaces("<!DOCTYPE html>")]) {
+      expect(checkDistrictData(files, expected).failures).toEqual(["data/districts/places.json: expected 1 municipalities"]);
+    }
+  });
+
   it("data/districts/ が無いときは何も要求しない", () => {
     expect(checkDistrictData(fakeBuild({ "index.html": "" }), { memberIds: null, rollCalls: null })).toEqual({ checkedFiles: 0, failures: [] });
   });

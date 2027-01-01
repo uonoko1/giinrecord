@@ -9,7 +9,11 @@ import { type Assembly, DIET_ASSEMBLIES } from "../lib/data-contract";
 import { dataset as published } from "../lib/dataset";
 import { dataset } from "../test-fixtures/dataset";
 import { members } from "../test-fixtures/members-index";
+import type { PlacesLoader } from "../components/PlaceMatches";
+import { places } from "../test-fixtures/places";
 import Members, { meta as routeMeta } from "./members";
+
+const loadPlaces: PlacesLoader = async () => places;
 
 // coverage.test.tsx と同じ禁止語に、このページ特有のもの（収録は 9 議会なので網羅を主張しない）を足す。
 // 語彙がずれていると片方だけがすり抜ける（#239: 「すべての議会の議員」がこのガードを素通りした）。
@@ -18,7 +22,7 @@ const EVALUATIVE_WORDS = ["おすすめ", "ランキング", "一致率", "遅�
 function renderMembers(list = members) {
   return render(
     <MemoryRouter>
-      <Members data={dataset} members={list} />
+      <Members data={dataset} members={list} loadPlaces={loadPlaces} />
     </MemoryRouter>,
   );
 }
@@ -261,11 +265,11 @@ describe("/members", () => {
     });
   });
 
-  it("市区町村名を入れて何にも一致しないときは、郵便番号でさがせるトップへ送る。ほかの一致があれば出さない", async () => {
+  it("町名まで入れて何にも一致しないときは、郵便番号でさがせるトップへ送る。ほかの一致があれば出さない", async () => {
     const user = userEvent.setup();
     renderMembers();
     const box = screen.getByRole("searchbox", { name: /氏名/ });
-    await user.type(box, "世田谷区");
+    await user.type(box, "世田谷区上野毛");
     expect(screen.getByRole("link", { name: "トップの郵便番号の欄" })).toHaveAttribute("href", "/");
     await user.clear(box);
     await user.type(box, "愛知県");
