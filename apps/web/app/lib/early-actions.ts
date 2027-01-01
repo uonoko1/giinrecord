@@ -1,5 +1,3 @@
-import { flushSync } from "react-dom";
-
 /**
  * ハイドレーションが終わる前の操作を、終わったあとに React へ届ける。
  * React は終わった時点の DOM の値を「最初からの値」とみなすので、そのままでは onChange も onClick も呼ばれない。
@@ -18,9 +16,9 @@ const isCheckable = (el: Element): el is HTMLInputElement => el instanceof HTMLI
 const isChoice = (el: Element): el is Choice => el instanceof HTMLSelectElement || isCheckable(el);
 
 /** コミットの直後、次の描画の前に呼ぶ。戻り値は、選択とボタンの操作をやり直す関数。 */
-export function takeEarlyActions(): () => void {
+export function takeEarlyActions(): () => Promise<void> {
   const early = (window as EarlyWindow)[KEY];
-  if (!early) return () => {};
+  if (!early) return async () => {};
   delete (window as EarlyWindow)[KEY];
   removeEventListener("click", early.record);
   removeEventListener("change", early.record);
@@ -36,8 +34,12 @@ export function takeEarlyActions(): () => void {
   });
 
   const replays = [...early].flatMap((el) => (isChoice(el) ? [replayChoice(el)] : el instanceof HTMLButtonElement ? [() => el.click()] : []));
-  return () => {
-    for (const replay of replays) flushSync(replay);
+  return async () => {
+    for (const replay of replays) {
+      replay();
+      // React はマイクロタスクで描き直す。次の操作は、描き直した画面に対して行う。
+      await Promise.resolve();
+    }
   };
 }
 
