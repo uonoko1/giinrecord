@@ -5,6 +5,7 @@
 import type { Assembly, AssemblyId, LocalVote } from "@seiji-kiroku/shared";
 import disclosure from "../data/vote-disclosure.json";
 import type { AssemblySession, LocalRollCallSubject, MemberSummary, TimelineEntry } from "./data-contract";
+import { voteSubjectOf } from "./vote-subject";
 
 export function isDietAssemblyId(id: string): boolean {
   return id.startsWith("diet-");
@@ -78,20 +79,10 @@ export function localVoteTone(vote: LocalVote): LocalVoteTone {
   return vote.mapped ? MAPPED_TONE[vote.mapped] : "raw";
 }
 
-/** `rollcalls/index.json` の voteSubject（表の節見出しの原文）と committeeReport（委員長報告の原文）を localVote の行に写す */
+/** `rollcalls/index.json` の、何への賛否かを書いた欄を localVote の行に写す */
 export function joinVoteSubjects(timeline: TimelineEntry[], index: readonly LocalRollCallSubject[] | null): TimelineEntry[] {
-  if (!index || index.length === 0) return timeline;
-  const byId = new Map(index.map((r) => [r.id, r]));
-  return timeline.map((e) => {
-    if (e.kind !== "localVote") return e;
-    const rc = byId.get(e.rollCallId);
-    if (!rc || (rc.voteSubject === undefined && rc.committeeReport === undefined)) return e;
-    return {
-      ...e,
-      ...(rc.voteSubject !== undefined ? { voteSubject: rc.voteSubject } : {}),
-      ...(rc.committeeReport !== undefined ? { committeeReport: rc.committeeReport } : {}),
-    };
-  });
+  const byId = new Map((index ?? []).map((r) => [r.id, voteSubjectOf(r)]));
+  return timeline.map((e) => (e.kind === "localVote" ? { ...e, ...byId.get(e.rollCallId) } : e));
 }
 
 /** data/assemblies/{id}/sessions.json をビルド時にバンドルする */

@@ -171,6 +171,9 @@ describe("voteSubjectNote（#204）: 請願・陳情の ○ を採択への賛�
     expect(voteSubjectNote({ voteSubject: "議案に対する賛否" })).toBeNull();
     expect(voteSubjectNote({})).toBeNull();
   });
+  it("付託先委員会の報告への賛否は、委員長報告とは書かない（島根）", () => {
+    expect(voteSubjectNote({ voteSubject: "付託先委員会の報告に対する賛否", committeeReport: "不採択" })).toBe("賛否の対象：付託先委員会の報告（不採択）");
+  });
   it("知らない原文は言い換えずそのまま出す（推定しない）。委員長報告だけの行も落とさない", () => {
     expect(voteSubjectNote({ voteSubject: "修正案に対する賛否" })).toBe("賛否の対象：修正案に対する賛否");
     expect(voteSubjectNote({ voteSubject: "修正案に対する賛否", committeeReport: "不採択" })).toBe("賛否の対象：修正案に対する賛否 ・ 委員長報告：不採択");
@@ -195,6 +198,13 @@ describe("joinVoteSubjects（#204）: rollcalls/index.json の voteSubject / com
   it("index が null／空なら timeline をそのまま返す（宮城など rollcalls/index.json の無い議会）", () => {
     expect(joinVoteSubjects(tottori, null)).toEqual(tottori);
     expect(joinVoteSubjects(tottori, [])).toEqual(tottori);
+  });
+  it("徳島の請願にだけ、委員会審査結果を写し、○ が何への賛成かを書く", () => {
+    const id = "pref-31-2026-06-20260629-陳情-8年-11";
+    const noteFor = (kind: string, committeeResult: string) =>
+      voteSubjectNote(joinVoteSubjects(tottori, [{ id, kind, committeeResult }]).find((e) => e.kind === "localVote" && e.rollCallId === id) as LocalVoteEntry);
+    expect(noteFor("請願", "不採択")).toBe("賛否の対象：委員会審査結果（不採択）");
+    expect(noteFor("知事提出議案", "可決")).toBeNull();
   });
   it("localVote 以外の行（国会議員の timeline）は触らない", () => {
     const vote = { kind: "vote", date: "2026-01-01", rollCallId: "pref-31-2026-06-20260629-陳情-8年-11", title: "t", value: "賛成", sourceUrl: "https://example.com" } as unknown as MemberDetail["timeline"][number];
