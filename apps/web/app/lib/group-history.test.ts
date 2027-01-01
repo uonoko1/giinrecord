@@ -4,7 +4,7 @@ import { groupHistory } from "./group-history";
 
 const term = (group: string, sessionFrom: number, sessionTo: number) => ({ group, sessionFrom, sessionTo, house: "sangiin", district: "比例", from: "" }) as MemberDetail["terms"][number];
 
-describe("衆議院の会派の移り変わり", () => {
+describe("衆議院の会派の記録", () => {
   const terms = [term("立憲", 222, 222), term("中道改革連合・無所属", 221, 221)];
   const last = { from: "中道改革連合・無所属", to: "立憲", lastSeen: "2026-11-18", firstSeen: "2026-12-28" };
 
@@ -30,7 +30,7 @@ describe("衆議院の会派の移り変わり", () => {
   });
 });
 
-describe("参議院の会派の移り変わり", () => {
+describe("参議院の会派の記録", () => {
   it("国会ごとの名簿の会派を並べ、同じ会派が続く行はまとめる", () => {
     const terms = [term("自由党", 222, 222), term("立憲民主・無所属", 217, 221), term("立憲民主・無所属", 216, 216)];
     expect(groupHistory({ house: "sangiin", terms })).toEqual([

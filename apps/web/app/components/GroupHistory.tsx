@@ -15,7 +15,7 @@ export function GroupHistory({ house, steps }: { house: MemberDetail["house"]; s
   return (
     <section id={GROUP_HISTORY_ID} className="member-groups" aria-labelledby="group-history-heading">
       <h2 id="group-history-heading" className="member-date">
-        会派の移り変わり
+        会派の記録
       </h2>
       <dl>
         {steps.map(({ group, when }) => (
