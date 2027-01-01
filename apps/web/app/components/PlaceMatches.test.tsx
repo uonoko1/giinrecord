@@ -43,6 +43,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     const user = renderMembers();
     await user.type(box(), "世田谷区");
     const result = await opened("東京都世田谷区");
+    expect(box()).toHaveFocus();
     expect(within(result).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["参院 一会派A", "衆院 五会派A", "衆院 六会派A"]);
     expect(result).toHaveTextContent("世田谷区は、町名によって衆議院の小選挙区が違います。市区町村名や郵便番号からは 1 つに決められない");
     expect(within(result).getByRole("link", { name: "東京都の小選挙区の区域（総務省）" })).toBeInTheDocument();
@@ -63,6 +64,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     await user.click(buttons[1]!);
     expect(buttons[1]).toHaveAttribute("aria-expanded", "true");
     await opened("東京都中央区");
+    expect(within(result).getByRole("heading")).toHaveFocus();
     expect(within(result).getByRole("link", { name: "衆院 二" })).toHaveAttribute("href", "/members/h_2");
     await user.click(buttons[1]!);
     expect(within(result).queryByRole("heading")).not.toBeInTheDocument();

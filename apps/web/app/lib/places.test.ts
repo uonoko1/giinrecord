@@ -36,6 +36,14 @@ it("対応表を取りに行くのは、市区町村名かもしれない語だ�
   expect(["", "津", "ふ", "yamada", "100-0001", " 　"].map(mayBePlace)).toEqual([false, false, false, false, false, false]);
 });
 
+it("参議院の選挙区は、県をまたぐ郵便番号からは決めない", () => {
+  const one = { sangiin: ["福岡"], shugiin: ["福岡11"], municipalities: ["福岡県築上郡吉富町"] };
+  const two = { sangiin: ["大分"], shugiin: ["大分3"], municipalities: ["大分県中津市"] };
+  const both = { sangiin: ["大分", "福岡"], shugiin: ["大分3", "福岡11"], municipalities: ["福岡県築上郡吉富町", "大分県中津市"] };
+  expect(placesFile({ a: one, b: two, c: both }, []).sangiin).toEqual({ 福岡県: "福岡", 大分県: "大分" });
+  expect(() => placesFile({ a: one }, [{ pref: "大分県", city: "中津市", shugiin: ["大分3"] }])).toThrow("大分県");
+});
+
 describe("公開データ", () => {
   const read = (file: string) => JSON.parse(readFileSync(join(import.meta.dirname, "../../../../data/districts", file), "utf8"));
   let rows: MunicipalityRow[];
