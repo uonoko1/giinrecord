@@ -2,7 +2,7 @@
 
 ## Sub-features
 
-- 氏名・ふりがなの検索（`input[type=search].members-input`）。入力で `li.members-item` が減る
+- 氏名・ふりがな・ローマ字の検索（`input[type=search].members-input`）。入力で `li.members-item` が減る
 - 議会・会派・選挙区の `select.members-select`。選ぶと URL に `?assembly=` 等が入り、リロードで復元される（#239）
 - 各行は `/members/<id>` へのリンク（`a.members-item__link`）
 

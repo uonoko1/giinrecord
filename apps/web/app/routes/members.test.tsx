@@ -114,6 +114,52 @@ describe("/members", () => {
       expect(names()).toEqual([]);
     });
 
+    it("ローマ字と、敬称付きの氏名でも並ぶ。敬称を外したことは文で断る", async () => {
+      const user = userEvent.setup();
+      renderMembers();
+      await user.type(search(), "Masahito Fujikawa");
+      expect(names()).toEqual(["藤川 政人"]);
+      await user.clear(search());
+      await user.type(search(), "藤川大臣");
+      expect(names()).toEqual(["藤川 政人"]);
+      expect(screen.getByText("敬称や役職を除いた「藤川」でさがしました。")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("敬称や役職を除いた「藤川」でさがしました。");
+    });
+
+    it("1 字ちがいの氏名は、0 名のまま、断り書きを付けた別の一覧に出す。一致があれば出さない", async () => {
+      const user = userEvent.setup();
+      renderMembers([...members, { ...members[0], id: "m_old", name: "藤川 政仁", kana: "ふじかわ まさひと", current: false }]);
+      await user.type(search(), "藤川政入");
+      expect(screen.getByText("0 名")).toBeInTheDocument();
+      const list = screen.getByRole("list", { name: "1 字ちがいの氏名" });
+      expect(within(list).getAllByRole("link")).toHaveLength(2);
+      expect(list).toHaveTextContent("元職");
+      expect(screen.getByText("「藤川政入」とは、氏名かふりがなが 1 字ちがいます。さがしている人とは限りません。")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("1 字ちがいの氏名 2 名");
+      await user.type(search(), "{Backspace}人");
+      expect(names()).toEqual(["藤川 政人"]);
+      expect(screen.queryByRole("list", { name: "1 字ちがいの氏名" })).not.toBeInTheDocument();
+    });
+
+    it("ふりがなの無い議員がいる一覧で、かなやローマ字が 0 名なら、漢字でさがすよう案内する", async () => {
+      const user = userEvent.setup();
+      renderMembers([...members, { ...members[0], id: "p_1", name: "工藤慎康", kana: "" }]);
+      const hint = () => screen.queryByText("このサイトにふりがなの無い議員が 1 名います。その人は、漢字の氏名でさがしてください。");
+      await user.type(search(), "kudo");
+      expect(hint()).toBeInTheDocument();
+      await user.clear(search());
+      await user.type(search(), "工籐");
+      expect(hint()).not.toBeInTheDocument();
+    });
+
+    it("「東京1区」は東京1だけを並べ、東京10を混ぜない", async () => {
+      const user = userEvent.setup();
+      renderMembers([{ ...members[0], district: "東京1" }, { ...members[1], district: "東京10" }]);
+      await user.type(search(), "東京都第1区");
+      await user.click(screen.getByRole("button", { name: "選挙区「東京1」 1 名" }));
+      expect(names()).toEqual(["藤川 政人"]);
+    });
+
     it("会派名の一致を示す。押したあとに入力を変えると、氏名の検索に戻る", async () => {
       const user = userEvent.setup();
       renderMembers();
