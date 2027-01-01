@@ -7,7 +7,7 @@
 - 同じ検索で一致した地方議会の表決は、さらに下の「地方議会の表決」の欄に出る（例: 「再審法」「選択的夫婦別姓」。`/data/assemblies/rollcall-titles.json` を打ったときに取る）。行ごとに議会名があり、「議会」で 1 議会に絞れる
 - `/rollcalls/<回次>/<id>` 1 件の採決: 表紙の次に「会派ごとの人数」の表（`table.rollcall-groups`。数は下の一覧へのリンク `#side-<列>-<会派>`）、その下に議員の一覧（`.rollcall-vote`）を人数の少ない側から。全員が HTML に入っていて、隠す操作は無い。衆院は会議録に会派が無いので表は無く、議案情報の「会派の態度（推定）」を別の枠（`.rollcall-stance`）で出す。氏名の横に採決の日の選挙区、「選挙区でさがす」（`.rollcall-district select`）でその選挙区の票だけを出す。選んだ値は `?district=`
 - `/nominations/<id>` 内閣総理大臣の指名の投票 1 回（`data/nominations.json` が在るときだけ）: 候補者ごとの票数、投票先ごとの議員、「選挙区でさがす」。`/rollcalls/` の「内閣総理大臣の指名」の欄と、議員ページの同じ名前の欄から行く。賛否ではないので判（賛成・反対）は出ない
-- `/assemblies/` 国会と地方議会 11 県の一覧（`a[href^="/assemblies/pref-"]` が 11。S-09）、`/assemblies/<id>` と `/assemblies/<id>/rollcalls`（地方の表決。#791）。1 件のページは国会と同じ作りで、表の列は議会の記号の原文。会派の記載が無い佐賀には表が無い。`/assemblies/<id>` の議員は選挙区ごとに並び、JS なしで選挙区から議員に着けるのはここだけ（国会は `details` の中）
+- `/assemblies/` 国会と地方議会 11 県の一覧（`a[href^="/assemblies/pref-"]` が 11。S-09）、`/assemblies/<id>` と `/assemblies/<id>/rollcalls`（地方の表決。#791）。1 件のページは国会と同じ作りで、表の列は議会の記号の原文。会派の記載が無い佐賀と、会派名を一部の議員の欄にだけ書く秋田には、表が無い。`/assemblies/<id>` の議員は選挙区ごとに並び、JS なしで選挙区から議員に着けるのはここだけ（国会は `details` の中）
 
 ## How to get to it (user POV)
 
