@@ -20,6 +20,7 @@ import { seoMeta } from "../lib/seo";
 import "../components/stamp.css";
 import "./member.css";
 import { memberSources, type PlainSource } from "../lib/member-sources";
+import { voteFilters } from "../lib/vote-filter";
 import { type BillReferralView, billReferralView, type ReferralLine, referralMatches } from "../lib/bill-referral";
 
 /* The loader runs only at build time (ssr:false + prerender). routes.ts registers this route only when
@@ -235,14 +236,14 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
   const local = isLocalMember(detail);
   const [tab, setTabState] = useState<Tab>("all");
   const [foldExpanded, setFoldExpanded] = useState(false);
-  // 提出法案タブで選んでいる付託委員会のチップ。null は絞り込みなし
-  const [referralChip, setReferralChip] = useState<string | null>(null);
+  // 提出法案・採決・表決のタブで選んでいるチップ。null は絞り込みなし
+  const [chip, setChip] = useState<string | null>(null);
   const billView = useMemo(() => billReferralView(detail.timeline.filter((e): e is BillEntry => e.kind === "bill")), [detail.timeline]);
   const [speechState, setSpeechState] = useState<SpeechState>({ status: "idle" });
   const setTab = (t: Tab) => {
     setTabState(t);
     setFoldExpanded(false);
-    setReferralChip(null);
+    setChip(null);
   };
   // 発言タブを最初に開いたときだけ取りに行く。「取りに行ったか」を state に持つと、idle → loading の遷移で
   // effect が再実行され、自分の cleanup で結果が捨てられて loading のまま止まる。だから ref で持つ。
@@ -259,10 +260,13 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
     return () => { cancelled = true; };
   }, [tab, loadSpeeches, speechCount, detail.id]);
   const speeches = speechState.status === "ready" ? speechState.speeches : [];
+  const filters = useMemo(() => voteFilters(tab, detail), [tab, detail]);
+  const voteFilter = filters.find((f) => f.label === chip);
   const all =
     tab === "speech" ? speeches
     : tab === "all" ? detail.timeline
-    : tab === "bill" && referralChip !== null ? detail.timeline.filter((e) => e.kind === "bill" && referralMatches(billView, e, referralChip))
+    : tab === "bill" && chip !== null ? detail.timeline.filter((e) => e.kind === "bill" && referralMatches(billView, e, chip))
+    : voteFilter ? detail.timeline.filter(voteFilter.matches)
     : detail.timeline.filter((e) => e.kind === tab);
   const foldAt =
     tab === "stance" ? STANCE_FOLD
@@ -293,15 +297,19 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
           )}
           {tab === "stance" && <p className="member-tab-note">所属会派が議案情報の賛成会派・反対会派に載っていた記録です。会派の態度であり、本人の投票ではありません。</p>}
           {tab === "speech" && speechCount > 0 && <p className="member-tab-note">本会議と委員会の発言です。会議名は会議録の原文をそのまま出します。</p>}
-          {tab === "bill" && billView.chips.length > 0 && (
-            <ReferralChips
-              chips={billView.chips}
-              selected={referralChip}
-              onSelect={(chip) => {
-                setReferralChip(chip);
-                setFoldExpanded(false);
-              }}
-            />
+          <FilterChips
+            label={tab === "bill" ? "付託委員会" : "賛否"}
+            chips={tab === "bill" ? billView.chips : filters.map((f) => f.label)}
+            selected={chip}
+            onSelect={(c) => {
+              setChip(c);
+              setFoldExpanded(false);
+            }}
+          />
+          {voteFilter && (
+            <p className="member-tab-note" role="status">
+              <span className="num">{counts[tab].toLocaleString("ja-JP")}</span>件のうち<span className="num">{all.length.toLocaleString("ja-JP")}</span>件が「{voteFilter.label}」です。{voteFilter.note}
+            </p>
           )}
           {tab === "cabinetRole" && (
             <>
@@ -896,7 +904,7 @@ export function VoteTable({ votes }: { votes: VoteEntry[] }) {
               </td>
               <td data-col="stance">
                 <Stamp value={v.value} />
-                {v.value === "投票なし" && <span className="member-note">理由は記録されない</span>}
+                {v.value === "投票なし" && <span className="member-note">投票なし（理由は記録されない）</span>}
               </td>
               {withGroup && <td data-col="group">{v.groupValue ?? "—"}</td>}
               <td data-col="result">{v.result}</td>
@@ -983,11 +991,12 @@ function referralText(lines: ReferralLine[]): string {
 
 const NO_REFERRAL = "付託の記録なし";
 
-/** 付託委員会で絞り込むチップ。もう一度押すと解除。件数は出さない（件数の大小は評価に読まれる）。 */
-function ReferralChips({ chips, selected, onSelect }: { chips: string[]; selected: string | null; onSelect: (chip: string | null) => void }) {
+/** 1 つ選んで絞り込むチップ。もう一度押すと解除。件数は出さない（件数の大小は評価に読まれる）。 */
+function FilterChips({ label, chips, selected, onSelect }: { label: string; chips: string[]; selected: string | null; onSelect: (chip: string | null) => void }) {
+  if (chips.length === 0) return null;
   return (
-    <div className="member-chips" role="group" aria-label="付託委員会で絞り込む">
-      <span className="member-chips__label">付託委員会</span>
+    <div className="member-chips" role="group" aria-label={`${label}で絞り込む`}>
+      <span className="member-chips__label">{label}</span>
       {chips.map((chip) => (
         <button key={chip} type="button" className="member-chip" aria-pressed={chip === selected} onClick={() => onSelect(chip === selected ? null : chip)}>
           {chip}

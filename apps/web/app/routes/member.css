@@ -41,9 +41,8 @@
 /* 推定のカテゴリ: 見出しは中立色にし、タブ列を破線で囲って本人の記録と分ける */
 .member-tabgroup[data-category="group"] .member-tabcat { color: var(--est-fg); }
 .member-tabgroup[data-category="group"] .member-tabs { margin: 0 20px; padding: 0; border: 1px dashed var(--est-line); background: var(--est-bg); }
-/* スマホ優先: タブが増えたら横スクロール（縦には折り返さない）。1 つのタブは縮みすぎないように最小幅を持たせる */
-.member-tabs { display: flex; padding: 0 20px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.member-tabs::-webkit-scrollbar { display: none; }
+/* 横に隠すと、あることに気づかれないので、入らないタブは折り返す。1 つのタブは縮みすぎないように最小幅を持たせる */
+.member-tabs { display: flex; flex-wrap: wrap; padding: 0 20px; border-bottom: 1px solid var(--rule); }
 .member-tab { flex: 1 0 auto; min-width: 5.5em; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 10px 8px; background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .member-tab[aria-selected="true"] { font-weight: 700; color: var(--brass); border-bottom-color: var(--brass); }
 .member-tabgroup[data-category="group"] .member-tab[aria-selected="true"] { color: var(--est-fg); border-bottom-color: var(--est-line); }
@@ -143,7 +142,10 @@
   .member-profile { display: inline-block; margin-right: 16px; }
   .member-cover .compare-add { display: inline-flex; }
   /* 「すべて」と本人の記録を同じ段に置く。見出しは本人の記録の上だけに付く */
-  .member-tabbar { display: flex; flex-wrap: wrap; align-items: flex-end; }
+  .member-tabbar { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .member-tab { min-width: 3.5em; padding: 6px 6px 4px; }
+  /* 折り返しても「すべて」が 1 段めに並ぶよう、見出しの高さ（12px の 1 行と下 4px）を空ける */
+  .member-tabgroup[data-category="all"]:not(:only-child) { padding-top: 16px; }
   .member-tabgroup { min-width: 0; }
   .member-tabgroup[data-category="self"] { flex: 1 1 0; margin-top: 0; }
   .member-tabgroup[data-category="self"] :is(.member-tabcat, .member-tabs) { padding-left: 0; }

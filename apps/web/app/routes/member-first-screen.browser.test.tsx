@@ -89,6 +89,17 @@ describe("スマホの最初の画面", () => {
     }
   }
 
+  for (const width of [320, 375]) {
+    for (const name of ["衆院議員", "参院議員", "地方議員"] as const) {
+      it(`${width}px: ${name}のタブが、横に隠れずに全部見える`, async () => {
+        const hidden = await open(pages[name], width, (page) =>
+          page.evaluate((w) => [...document.querySelectorAll(".member-tab")].filter((t) => t.getBoundingClientRect().left < 0 || t.getBoundingClientRect().right > w).map((t) => t.textContent), width),
+        );
+        expect(hidden).toEqual([]);
+      });
+    }
+  }
+
   it("衆院議員のページでも、最初の記録の件名が見える", async () => {
     const bottom = await open(pages.衆院議員, 375, (page) => page.locator(".member-row-title").first().evaluate((e) => e.getBoundingClientRect().bottom));
     expect(bottom).toBeLessThan(667);
