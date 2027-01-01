@@ -157,6 +157,13 @@ describe("データを使わないファイルは dataset.ts を import しな�
     expect(offenders.map((o) => o.rel)).toEqual([]);
   });
 
+  /** 議員一覧は採決を 1 件も出さない。dataset.ts を読むと、採決の一覧（圧縮後 約 29 KB）が画面の準備を待たせる。 */
+  it("議員一覧は dataset.ts を値で import しない", () => {
+    const src = read("routes/members.tsx");
+    expect(src).not.toMatch(/import\s+(?!type\b)[^;]*from\s+"[^"]*\/dataset"/);
+    expect(read("lib/assembly-index.ts")).not.toMatch(/import\.meta\.glob[^;]*rollcalls/);
+  });
+
   it("archive-path.ts の重複した REPO_URL が site.ts と一致する", () => {
     // 同じ理由（dataset.ts を import できない）で複製されている定数。ずれると出典リンクが割れる
     const m = read("lib/archive-path.ts").match(/REPO_URL\s*=\s*"([^"]+)"/);

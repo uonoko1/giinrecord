@@ -2,6 +2,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./styles/tokens.css";
 import { EarlyActions } from "./components/EarlyActions";
 import { THEME_STORAGE_KEY } from "./components/ThemeToggle";
+import { WebFonts } from "./components/WebFonts";
 import { BRAND } from "./lib/brand-colors";
 import { earlyActionsInit } from "./lib/early-actions";
 import { installPromptInit } from "./lib/install-prompt";
@@ -71,7 +72,7 @@ function Document({ children }: { children: React.ReactNode }) {
         <ScrollRestoration />
         <Scripts />
         {/* head に置くと、書体の一覧（約 320 KB、圧縮後 約 40 KB）が届くまで本文が描かれない。ここなら端末の書体で先に読める */}
-        <link rel="stylesheet" href={FONTS_CSS_HREF} />
+        <WebFonts href={FONTS_CSS_HREF} />
       </body>
     </html>
   );

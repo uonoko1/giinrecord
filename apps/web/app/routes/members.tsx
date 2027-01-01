@@ -5,8 +5,9 @@ import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
 import { fetchPlaces, PlaceMatches, type PlacesLoader, usePlaces } from "../components/PlaceMatches";
+import { type AssemblyIndex, assemblyIndex as bundled } from "../lib/assembly-index";
 import { DIET_ASSEMBLIES } from "../lib/data-contract";
-import { type Dataset, dataset as bundled, type MemberSummary } from "../lib/dataset";
+import type { MemberSummary } from "../lib/dataset";
 import { members as bundledMembers } from "../lib/members";
 import { formatDateTime } from "../lib/format";
 import {
@@ -72,7 +73,7 @@ const otherLabel = (o: FieldMatch & { count: number; formerOnly: boolean }) => `
  * この画面は一覧に氏名・かな・会派・選挙区・任期を全部出すので全件を読む。
  * 絞り込みは URL のクエリに持ち（戻る／進む・共有が効く）、バンドル済みの名簿に対してブラウザ内で行う。
  */
-type Props = { data?: Dataset; members?: readonly MemberSummary[]; loadPlaces?: PlacesLoader };
+type Props = { data?: AssemblyIndex; members?: readonly MemberSummary[]; loadPlaces?: PlacesLoader };
 
 export default function Members({ data = bundled, members = bundledMembers, loadPlaces = fetchPlaces }: Props) {
   const [params, setParams] = useSearchParams();
