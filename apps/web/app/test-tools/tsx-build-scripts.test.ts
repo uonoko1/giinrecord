@@ -324,6 +324,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
       "app/lib/smoke.ts",
       "app/lib/unrecorded-bills.ts",
       "app/lib/vote-subject.ts",
+      "app/lib/web-fonts-check.ts",
     ]);
   });
 
