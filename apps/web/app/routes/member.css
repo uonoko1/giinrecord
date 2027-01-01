@@ -144,11 +144,14 @@
 /* スマホ幅では、最初の画面に記録が入るように表紙とタブの縦を詰める。情報と文字の大きさは変えない */
 @media (max-width: 479px) {
   .member-kana { margin-top: 12px; }
+  .member-notice { margin-top: 10px; padding-block: 8px; }
+  .member-search { padding-top: 6px; }
+  .member-search .title-search__input { padding-block: 5px; }
   .member-counts { margin-top: 12px; padding: 12px 0; }
   .member-profile { display: inline-block; margin-right: 16px; }
   .member-cover .compare-add { display: inline-flex; }
   /* 「すべて」と本人の記録を同じ段に置く。見出しは本人の記録の上だけに付く */
-  .member-tabbar { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .member-tabbar { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: flex-start; }
   .member-tab { min-width: 3.5em; padding: 6px 6px 4px; }
   /* 折り返しても「すべて」が 1 段めに並ぶよう、見出しの高さ（12px の 1 行と下 4px）を空ける */
   .member-tabgroup[data-category="all"]:not(:only-child) { padding-top: 16px; }
