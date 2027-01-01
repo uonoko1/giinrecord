@@ -17,7 +17,9 @@ async function pagesWithControls(origin: string): Promise<string[]> {
   const shapes = new Map<string, string[]>();
   for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const { pathname } = new URL(loc, origin);
-    shapes.set(shapeOf(pathname), [...(shapes.get(shapeOf(pathname)) ?? []), pathname]);
+    const shape = shapeOf(pathname);
+    if (!shapes.has(shape)) shapes.set(shape, []);
+    shapes.get(shape)?.push(pathname);
   }
   const picked: string[] = [];
   for (const paths of shapes.values()) {
