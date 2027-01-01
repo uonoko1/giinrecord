@@ -98,7 +98,7 @@ describe("議員ページの記録を件名で絞る", () => {
   });
 
   it("略称の一覧を読み終えるまで「無い」と言わず、読めなかったら、そう書く", async () => {
-    let fail = (_: Error) => {};
+    let fail: (e: Error) => void = () => {};
     vi.stubGlobal("fetch", vi.fn(() => new Promise((_, reject) => { fail = reject; })));
     const user = open();
     await user.type(box(), "給特法");
@@ -113,7 +113,7 @@ describe("議員ページの記録を件名で絞る", () => {
     await user.type(box(), "夫婦別姓");
     const link = await screen.findByRole("link", { name: "採決の一覧で「夫婦別姓」をさがす" });
     expect(status()).toHaveTextContent(`この議員の、件名のある記録 ${SEARCH_FROM + 4} 件に、件名が「夫婦別姓」に一致するものはありません。`);
-    expect(link.parentElement).toHaveTextContent("2022.08から2026.12までの分を載せています。発言の中身はさがしていません。");
+    expect(link.parentElement).toHaveTextContent("載せているのは 2022.08 から 2026.12 までの記録です。発言の中身はさがしていません。");
     expect(link.parentElement).toHaveTextContent("賛否を示していないとは限りません");
     expect(screen.queryByText("記録はありません。")).not.toBeInTheDocument();
     await user.click(link);

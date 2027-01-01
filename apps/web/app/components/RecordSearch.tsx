@@ -61,12 +61,13 @@ export function RecordSearch({ searched, scope, total, shown, nominations, hasSp
       />
       {elsewhere > 0 && (
         <button type="button" className="member-more-button" onClick={onSearchAll}>
-          この議員のほかの記録に {elsewhere.toLocaleString("ja-JP")} 件（すべての記録でさがす）
+          この議員のほかの記録に {elsewhere.toLocaleString("ja-JP")} 件あります
         </button>
       )}
       {found?.hits.size === 0 && nominations === 0 && !pending && (
         <p className="note">
-          この議員の記録は、{from}から{to}までの分を載せています。{hasSpeeches && "発言の中身はさがしていません。"}ここに載っていない採決や法案もあるので、賛否を示していないとは限りません。{" "}
+          載せているのは {from} から {to} までの記録です。{hasSpeeches && "発言の中身はさがしていません。"}ここに載っていない採決や法案もあるので、賛否を示していないとは限りません。
+          <br />
           <Link to="/rollcalls" state={{ query }}>
             採決の一覧で「{query}」をさがす
           </Link>

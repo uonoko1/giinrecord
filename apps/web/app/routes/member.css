@@ -92,9 +92,9 @@
 .member-notice { margin: 14px 20px 0; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--ink); border: 1px dashed var(--est-line); background: var(--est-bg); }
 /* 件名の検索（/rollcalls と同じ部品）。最初の画面に記録が入るように、見出しは欄の左に置く */
 .member-search { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
-.member-search .title-search { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; width: 100%; }
+.member-search .title-search { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 10px; width: 100%; }
 .member-search .title-search > .note { grid-column: 1 / -1; }
-.member-search .note { margin: 0; }
+.member-search .title-search > .note:not(:empty) { margin-top: 6px; }
 .member-tab-note { padding: 12px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 /* 会派の態度の折りたたみ（20 件ごえ）: 「さらに表示」は評価語を含まないただのボタン */
 .member-more { padding: 12px 20px 20px; text-align: center; }

@@ -477,6 +477,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - 件名との対応（`apps/web/app/lib/law-names.ts`、ビルド時）: 「A法及びB法の一部を改正する法律案」の A と B、または「A法案」の A が、法律の名称と**完全に一致する**ときだけ付ける。1 つでも決まらない法律が並ぶ件名には付けない。名称は旧名称でもよい。
 - `formerTitles`（旧名称、省略可）: 同じ法令 ID が、過去の時点で名乗っていた名称。`asof` に 2017 年からの各年 4 月 1 日を指定した一覧の `revision_info.law_title` のうち、いまの名称と違うもの。API は 2017-04-01 より前を返さないので、それより前の名称は無い。廃止されて別の法律に置き換わったものは対応を公表していないので、つながない。2026-12-31 に 60 件の改正履歴（`/law_revisions/{lawId}`）と突き合わせ、施行済みの名称の漏れは 0 件。`revisionId` は、その名称だった版のページ `https://laws.e-gov.go.jp/law/{lawId}/{残り}` を開くために持つ。
 - 検索は、件名に無い方の名称も件名と同じく部分一致でみる。区切ってさがすのは件名だけ。見つかった行には「いまの名称「…」」か「旧名称「…」」を出す。
+- 議員ページの検索（`apps/web/app/lib/record-search.ts`）も同じ規則で、記録の種類ごとに探す。採決と議案の件名ごとの法律は、ビルドが `build/client/data/laws/by-title.json` に書き（`scripts/law-titles.ts`）、国会議員のページで打たれたときに 1 回だけ取りに行く。
 - 1 つの略称が複数の法律を指すとき（情報公開法、保安四法）は選ばず、どの法律の案件も出す。
 
 ## 会派の態度（timeline の `stance` 行、Issue #73）
