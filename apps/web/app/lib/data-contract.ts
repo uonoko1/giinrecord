@@ -179,6 +179,8 @@ export type LocalVoteEntry = {
   voteSubject?: string;
   /** 委員長報告の原文（請願・陳情の行。鳥取「不採択」「研究留保」…）。voteSubject と同じくビルド時に結合。無ければ省略 */
   committeeReport?: string;
+  /** 請願の委員会審査結果の原文（徳島「不採択」）。voteSubject と同じくビルド時に結合。無ければ省略 */
+  petitionResult?: string;
   sourceUrl: string;
 };
 /**
@@ -256,6 +258,10 @@ export interface LocalRollCallSubject {
   voteSubject?: string;
   /** 委員長報告の原文。無ければ省略 */
   committeeReport?: string;
+  /** 議案種別の原文 */
+  kind?: string;
+  /** 委員会審査結果の原文（徳島）。無ければ省略 */
+  committeeResult?: string;
 }
 
 /** `assemblies/{assemblyId}/sessions.json` の1行（地方議会の会期。新しい順）。#158 */

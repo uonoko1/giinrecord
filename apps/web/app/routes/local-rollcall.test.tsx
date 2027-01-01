@@ -96,12 +96,24 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
 
   it("何への賛否かは、票の数のすぐ後に書く（「不採択・賛成 21」を結果と食い違うと読ませない）", () => {
     const { container } = renderPage({ ...withCounts, result: "不採択", voteSubject: "委員長報告に対する賛否", committeeReport: "不採択", counts: { yes: 21, no: 12 } });
-    expect(container.querySelector("header")?.textContent).toMatch(/不採択[^、。]*賛成 21 ・ 反対 12委員長報告に対する賛否 ・ 委員長報告 不採択/);
+    expect(container.querySelector("header")?.textContent).toMatch(/不採択[^、。]*賛成 21 ・ 反対 12賛否は、この案件そのものではなく、委員長報告「不採択」に対するものです。/);
   });
   /** #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。 */
-  it("賛否の対象・委員長報告の原文があれば添える", () => {
+  it("委員長報告の原文があれば、案件そのものへの賛否ではないと書く", () => {
     renderPage(withoutCounts);
-    expect(screen.getByText(/委員長報告に対する賛否 ・ 委員長報告 不採択/)).toBeInTheDocument();
+    expect(screen.getByText("賛否は、この案件そのものではなく、委員長報告「不採択」に対するものです。")).toBeInTheDocument();
+  });
+  it("徳島の請願は、○ が何への賛成かを、委員会審査結果の原文で書く", () => {
+    renderPage({ ...withCounts, kind: "請願", voteSubject: undefined, committeeReport: undefined, committeeResult: "不採択" });
+    expect(screen.getByText("賛否は、この案件そのものではなく、委員会審査結果「不採択」に対するものです。")).toBeInTheDocument();
+  });
+  it("請願のほかの議案には、委員会審査結果があっても書かない", () => {
+    renderPage({ ...withCounts, kind: "知事提出議案", voteSubject: undefined, committeeReport: undefined, committeeResult: "可決" });
+    expect(screen.queryByText(/委員会審査結果「/)).not.toBeInTheDocument();
+  });
+  it("何への賛否かが一次資料に無ければ、その原文をそのまま出す", () => {
+    renderPage({ ...withCounts, voteSubject: "請願への賛否か、委員会の報告への賛否かは PDF に記載なし", committeeReport: undefined });
+    expect(screen.getByText("請願への賛否か、委員会の報告への賛否かは PDF に記載なし")).toBeInTheDocument();
   });
 });
 

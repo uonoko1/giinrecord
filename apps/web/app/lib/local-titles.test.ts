@@ -23,6 +23,10 @@ describe("地方議会の表決の件名", () => {
     expect(plain?.note).toBeUndefined();
   });
 
+  it("徳島の請願も、委員会審査結果への賛否だという注記を持つ", () => {
+    expect(read(["徳島", [row("a", { kind: "請願", committeeResult: "不採択" })]])[0]?.note).toBe("賛否の対象：委員会審査結果（不採択）");
+  });
+
   it("一次資料の結果の欄が空なら、そう書く", () => {
     expect(read(["島根", [row("a", { result: "", resultAbsent: true })]])[0]?.result).toBe("結果は一次資料に記載がありません");
   });
