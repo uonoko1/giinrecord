@@ -14,7 +14,7 @@ const FONTS = new URL("../public/fonts/", import.meta.url);
 const CSS = `
   @font-face { font-family: "Shippori Mincho"; font-weight: 800; src: url(/fonts/head.woff2); unicode-range: U+57; }
   @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/body.woff2); unicode-range: U+4D; }
-  @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/space.woff2); unicode-range: U+20; }
+  @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/space.woff2); unicode-range: U+20, U+2009; }
   @font-face { font-family: "BIZ UDPGothic"; font-weight: 400; src: url(/fonts/hidden.woff2); unicode-range: U+58; }`;
 const PAGE_CSS = `h1 { font: 800 40px var(--font-head); } p { font: 400 40px var(--font-body); } span { display: inline-block; }`;
 const FILES: Record<string, string> = { "/fonts/head.woff2": "shippori-mincho-800.latin.woff2", "/fonts/body.woff2": "biz-udpgothic-400.latin.woff2", "/fonts/space.woff2": "biz-udpgothic-400.latin.woff2" };

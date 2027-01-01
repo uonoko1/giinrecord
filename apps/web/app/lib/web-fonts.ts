@@ -7,6 +7,9 @@ export const FONTS_CSS_HREF = "/fonts/fonts.css";
 /** 準備が終わらないときは、そろうのを待たずに使う。link の直後に置く。 */
 export const fontsFallbackInit = `(function(l){addEventListener("load",function(){setTimeout(function(){var m=l.sheet&&l.sheet.media;if(m&&m.mediaText==="print")m.mediaText="all"},5000)})})(document.currentScript.previousElementSibling);`;
 
+/** 行の高さは、空白の字を持つ latin のファイルで決まる。U+0020 は別のファイルにも在って余計に読むので、latin だけに在る空白を使う。 */
+const THIN_SPACE = "\u2009";
+
 /** 画面に出ている文字を、書体の指定ごとに集める。隠れている文字の書体は、ブラウザも読まない。 */
 function shownTextByFont(): Map<string, string> {
   const fonts = new Map<string, string>();
@@ -14,8 +17,7 @@ function shownTextByFont(): Map<string, string> {
     if (!el || el.checkVisibility?.() === false) return;
     const { fontWeight, fontFamily } = getComputedStyle(el);
     const font = `${fontWeight} 16px ${fontFamily}`;
-    // 行の高さは、空白の字を持つファイルで決まる。
-    fonts.set(font, (fonts.get(font) ?? " ") + text);
+    fonts.set(font, (fonts.get(font) ?? THIN_SPACE) + text);
   };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   // 閉じた select も、幅を決めるために選択肢の書体を全部使う。
