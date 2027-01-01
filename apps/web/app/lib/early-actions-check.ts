@@ -42,6 +42,14 @@ const listControls = (page: Page) =>
     });
   }, CONTROLS);
 
+/** iPhone の Safari は、16px 未満の欄を押すと画面ごと拡大し、入力が終わっても戻さない。拡大は実機でしか起きないので、字の大きさを見る。 */
+const smallFields = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=hidden]), textarea, select")]
+      .map((el) => ({ name: `${el.tagName.toLowerCase()}「${(el.closest("label") ?? el).textContent?.trim().slice(0, 12)}」`, size: parseFloat(getComputedStyle(el).fontSize) }))
+      .filter(({ size }) => size < 16),
+  );
+
 const stateOf = (page: Page) =>
   page.evaluate(
     (selector) =>
@@ -101,6 +109,7 @@ export async function checkEarlyActions(browser: Browser, origin: string): Promi
     const url = origin + path;
     const untouched = await openHeld(browser, url);
     const controls = await listControls(untouched.page);
+    for (const { name, size } of await smallFields(untouched.page)) failures.push(`${path} ${name}: 字が ${size}px（16px 未満の欄は、iPhone で押すと画面が拡大する）`);
     await untouched.release();
     const before = await settledState(untouched.page);
     await untouched.page.context().close();

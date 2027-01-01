@@ -17,7 +17,7 @@
 /* 採決・表決の一覧を案件名で絞る欄。見た目は議員一覧の検索欄（.members-input）にそろえる */
 .title-search { display: flex; flex-direction: column; gap: 4px; }
 .title-search__label { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
-.title-search__input { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; width: 100%; box-sizing: border-box; }
+.title-search__input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; width: 100%; box-sizing: border-box; }
 .title-search__input:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
 .rollcall .title-search { padding: 12px 20px 0; }
 @media (scripting: none) { .title-search { display: none; } }
@@ -27,7 +27,7 @@
 .zip__form { display: flex; flex-direction: column; gap: 6px; }
 .zip__label { font-size: 15px; font-weight: 700; color: var(--ink); }
 .zip__row { display: flex; gap: 8px; }
-.zip__input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; font-variant-numeric: tabular-nums; }
+.zip__input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; font-variant-numeric: tabular-nums; }
 .zip__input:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
 .zip__button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 0; cursor: pointer; white-space: nowrap; }
 .zip__button:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }

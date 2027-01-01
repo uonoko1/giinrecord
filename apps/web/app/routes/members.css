@@ -2,7 +2,7 @@
 .members-controls { gap: 10px; }
 .members-field { display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .members-field__label { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
-.members-input, .members-select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; width: 100%; box-sizing: border-box; }
+.members-input, .members-select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; width: 100%; box-sizing: border-box; }
 .members-input:focus, .members-select:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
 .members-selects { display: flex; gap: 10px; }
 /* 押せる高さは 18 + 3×2 = 24px（WCAG 2.5.8） */
