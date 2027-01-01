@@ -145,9 +145,9 @@
 @media (max-width: 479px) {
   .member-kana { margin-top: 12px; }
   .member-profile, .compare-add { padding-bottom: 10px; }
-  .member-notice { margin-top: 10px; padding-block: 8px; }
+  .member-notice { margin-top: 10px; padding-top: 8px; padding-bottom: 8px; }
   .member-search { padding-top: 6px; }
-  .member-search .title-search__input { padding-block: 5px; }
+  .member-search .title-search__input { padding-top: 5px; padding-bottom: 5px; }
   .member-counts { margin-top: 12px; padding: 12px 0; }
   .member-profile { display: inline-block; margin-right: 16px; }
   .member-cover .compare-add { display: inline-flex; }
