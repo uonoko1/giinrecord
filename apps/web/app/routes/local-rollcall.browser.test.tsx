@@ -28,7 +28,7 @@ it("県議会の採決に直接着いても、判に枠と色が付き、記号�
     const stamps = await page.locator(".rollcall-vote [role=img]").evaluateAll((els) =>
       els.map((e) => ({ right: Math.round(e.getBoundingClientRect().right), border: getComputedStyle(e).borderTopStyle, bg: getComputedStyle(e).backgroundColor })),
     );
-    expect(stamps.map((s) => s.border)).toEqual(["solid", "solid", "dashed", "solid"]);
+    expect(stamps.map((s) => s.border)).toEqual(["solid", "solid", "solid", "dashed"]);
     expect(new Set(stamps.map((s) => s.right)).size).toBe(1);
     expect(stamps[0]!.bg).not.toBe(stamps[1]!.bg);
   } finally {

@@ -8,7 +8,7 @@ import localRollCallFixture from "../test-fixtures/assemblies/data/assemblies/pr
 import memberFixture from "../test-fixtures/member.json";
 import rollCallFixture from "../test-fixtures/rollcall.json";
 import type { Assembly, LocalRollCall, MemberDetail, RollCall } from "./data-contract";
-import { checkPageFacts, districtInForce, type MemberRow, type RollCallRow, type VoteRow } from "./page-facts";
+import { checkPageFacts, districtInForce, type GroupCount, type MemberRow, type RollCallRow, type VoteRow } from "./page-facts";
 
 const html = (page: React.ReactElement) => renderToString(<MemoryRouter>{page}</MemoryRouter>);
 const member = memberFixture as MemberDetail;
@@ -39,18 +39,22 @@ const rollCall = rollCallFixture as unknown as RollCall;
 const localRollCall = localRollCallFixture as unknown as LocalRollCall;
 const tottori: Assembly = { id: "pref-31", name: "鳥取県議会", kind: "prefectural", prefCode: "31", sourceUrl: "https://www.pref.tottori.lg.jp/gikai/" };
 const located = { ...rollCall, votes: rollCall.votes.map((v) => (v.memberId ? { ...v, district: "比例" } : v)) };
-const pages: Record<string, { page: string; votes: VoteRow[]; result: string }> = {
-  国会: { page: html(<RollCallPage rollCall={located} districts={["比例"]} outcome={{ decision: "否決" }} meta={null} />), result: "否決", votes: rollCall.votes.map((v) => ({ memberId: v.memberId, label: v.value, district: v.memberId ? "比例" : undefined })) },
+const cells = (group: string, counts: Record<string, number>): GroupCount[] => Object.entries(counts).map(([label, count]) => ({ group, label, count }));
+const pages: Record<string, { page: string; votes: VoteRow[]; result: string; groupCounts: GroupCount[] }> = {
+  国会: {
+    groupCounts: rollCall.groups.flatMap(({ group, size, yes, no }) => cells(group, { 人数: size, 賛成: yes, 反対: no, 投票なし: size - yes - no })),
+    page: html(<RollCallPage rollCall={located} districts={["比例"]} outcome={{ decision: "否決" }} meta={null} />), result: "否決", votes: rollCall.votes.map((v) => ({ memberId: v.memberId, label: v.value, district: v.memberId ? "比例" : undefined })) },
   県議会: {
     page: html(<LocalRollCallPage rollCall={localRollCall} assembly={tottori} meta={null} />),
     result: localRollCall.result,
+    groupCounts: [...cells("自由民主党", { 人数: 2, 賛成: 1, 反対: 1 }), ...cells("公明党", { 人数: 2, 議長: 1, 棄権: 1 })],
     votes: localRollCall.votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${v.value.legend}）` })),
   },
 };
 
 describe("checkPageFacts 採決のページ", () => {
-  for (const [name, { page, votes, result }] of Object.entries(pages)) {
-    const check = (expected: VoteRow[], more: Partial<RollCallRow> = {}) => checkPageFacts(new Map([["x/index.html", page]]), { members: [], rollCalls: new Map([["x/index.html", { votes: expected, result, ...more }]]) });
+  for (const [name, { page, votes, result, groupCounts }] of Object.entries(pages)) {
+    const check = (expected: VoteRow[], more: Partial<RollCallRow> = {}) => checkPageFacts(new Map([["x/index.html", page]]), { members: [], rollCalls: new Map([["x/index.html", { votes: expected, result, groupCounts, ...more }]]) });
     it(`${name}: 全員の票が data/ と同じなら何も言わない`, () => {
       expect(check(votes)).toEqual({ checkedMembers: 0, checkedVotes: votes.length, checkedDistricts: votes.filter((v) => v.district).length, failures: [] });
       expect(votes.length).toBeGreaterThan(0);
@@ -63,6 +67,15 @@ describe("checkPageFacts 採決のページ", () => {
       const other = check(votes.map((v, i) => (i === 1 ? { ...v, district: "東京" } : v))).failures;
       expect(other).toHaveLength(1);
       expect(other[0]).toContain("東京");
+    });
+    it(`${name}: 会派の表の数が違う・1 マス足りない・表が無い、を見つける`, () => {
+      const [first, ...rest] = groupCounts;
+      const shown = `${first!.group} ${first!.label} ${first!.count}`;
+      for (const wrong of [[{ ...first!, count: first!.count + 1 }, ...rest], rest, []]) {
+        const failures = check(votes, { groupCounts: wrong }).failures;
+        expect(failures).toHaveLength(1);
+        expect(failures[0]).toContain(shown);
+      }
     });
     it(`${name}: 議決の結果が違う・データに無い結果が出ている、を見つける`, () => {
       expect(check(votes, { result: "別の結果" }).failures).toEqual([`x/index.html: 議決の結果が「${result}」。data/ では「別の結果」`]);

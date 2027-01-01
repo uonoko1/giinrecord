@@ -36,13 +36,13 @@ const withVote = (m: object, value: VoteEntry["value"]): MemberDetail => ({ ...(
 afterEach(() => vi.unstubAllEnvs());
 
 /** `data/` に置いたファイルから、本番と同じ loader で読む。 */
-async function load(): Promise<RollCallLoaderData> {
+async function load(stances: (object | undefined)[] = []): Promise<RollCallLoaderData> {
   const dir = await mkdtemp(path.join(tmpdir(), "shugiin-votes-"));
   const write = async (file: string, value: unknown) => {
     await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
     await writeFile(path.join(dir, file), JSON.stringify(value));
   };
-  const bill = (n: number, title: string) => ({ id: `221-予算-${n}`, session: 221, kind: "予算", number: n, title, house: "shugiin", submitterText: "内閣", result: { shugiin: "可決" }, sourceUrl: `https://www.shugiin.go.jp/keika/${n}.htm` });
+  const bill = (n: number, title: string) => ({ id: `221-予算-${n}`, session: 221, kind: "予算", number: n, title, house: "shugiin", submitterText: "内閣", result: { shugiin: "可決" }, shugiinGroupStance: stances[n - 1], sourceUrl: `https://www.shugiin.go.jp/keika/${n}.htm` });
   await write(`rollcalls/221/${ID}.json`, rollCall);
   await write("rollcalls/index.json", [summary]);
   await write("bills/221/221-予算-1.json", bill(1, "令和八年度一般会計予算"));
@@ -71,6 +71,15 @@ describe("採決のページ", () => {
     expect(screen.getByRole("link", { name: "出典：国会会議録 衆議院本会議" })).toHaveAttribute("href", RECORD);
     expect(document.body).not.toHaveTextContent("参議院の");
     expect(document.body).not.toHaveTextContent("投票なし");
+  });
+  it.each([
+    ["どの議案も、採決の日に同じ会派の賛否で議決されていれば出す", [{}, {}], { yes: ["甲党"], no: ["乙党"] }],
+    ["議案で会派の賛否が違えば、どちらの採決か分からないので出さない", [{}, { no: ["丙党"] }], undefined],
+    ["別の日に議決された議案の会派の賛否は出さない", [{ date: "2026-03-30" }, { date: "2026-03-30" }], undefined],
+    ["1 つの議案にしか載っていなければ出さない", [{}, undefined], undefined],
+  ])("会派の態度: %s", async (_, stances, expected) => {
+    const data = await load(stances.map((s) => s && { date: "2026-03-13", stanceText: "多数", yes: ["甲党"], no: ["乙党"], ...s }));
+    expect(data.outcome.groupStance).toEqual(expected);
   });
   it("まとめて採決した議案は、まとめたことと、それぞれの議案情報を出す", async () => {
     const data = await load();

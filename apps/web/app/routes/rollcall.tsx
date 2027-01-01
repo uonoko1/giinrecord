@@ -1,15 +1,16 @@
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "react-router";
 import { SourceLine, Stamp } from "../components";
 import { SiteFooter } from "../components/SiteFooter";
-import { DistrictSection, VoteSection } from "../components/VoteSections";
+import { DistrictSection, VoteLists, VoteSummary } from "../components/VoteSections";
 import type { DatasetMeta, RollCall } from "../lib/data-contract";
 import { distinctDistricts } from "../lib/by-district";
 import { referralLabels } from "../lib/bill-referral";
 import { defaultDataDir, readMeta, readRollCall, readRollCallOutcome, type RollCallBill, type RollCallOutcome, type RollCallWithDistricts, type VotedBill, type VoteWithDistrict, withDistricts } from "../lib/data-files";
 import { kokkaiFetchedAt } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
-import { groupsBySize, HOUSE_NAME, houseOf, unlistedGroups, votesByGroup } from "../lib/rollcall";
+import { groupsBySize, HOUSE_NAME, houseOf, unlistedGroups } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
+import { breakdown } from "../lib/vote-breakdown";
 import "./rollcall.css";
 
 // ssr:false では loader を持てるのは prerender するルートだけなので、routes.ts は
@@ -58,6 +59,8 @@ function tallyText(rc: Pick<RollCall, "house" | "totals">): string {
 export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoaderData) {
   const house = houseOf(rollCall);
   const fetchedAt = meta && (house === "shugiin" ? kokkaiFetchedAt(meta) : meta.fetchedAt);
+  const view = breakdownOf(rollCall);
+  const unlisted = house === "shugiin" ? [] : unlistedGroups(rollCall.groups, rollCall.votes);
   return (
     <>
       <main className="rollcall">
@@ -83,6 +86,13 @@ export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoa
           </p>
         </header>
 
+        {rollCall.votes.length > 0 && (
+          <VoteSummary breakdown={view}>
+            {outcome.groupStance && <GroupStance stance={outcome.groupStance} />}
+            {unlisted.length > 0 && <p className="rollcall-summary-note">{unlisted.join("、")}は、公表された会派別の集計にありません。</p>}
+          </VoteSummary>
+        )}
+
         {house === "shugiin" ? (
           <VotedBillsSection rollCall={rollCall} bills={outcome.votedBills ?? []} />
         ) : (
@@ -91,7 +101,11 @@ export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoa
 
         {rollCall.votes.length > 0 && <DistrictSection votes={rollCall.votes} districts={districts} house={HOUSE_NAME[house]} what="採決" mark={stampOf} note={(v) => v.group} />}
 
-        {house === "shugiin" ? <SideSections votes={rollCall.votes} /> : <GroupSections rollCall={rollCall} />}
+        {rollCall.votes.length === 0 ? (
+          <p className="rollcall-empty">個人別の票はありません。</p>
+        ) : (
+          <VoteLists breakdown={view} mark={stampOf} note={(v) => v.district} describe={house === "shugiin" ? (s) => `会議録の「${RECORDED[s.name]}」` : undefined} />
+        )}
 
         <SourceLine sourceUrl={rollCall.sourceUrl} sourceName={SOURCE_NAME[house]} fetchedAt={fetchedAt ?? "未取得"} />
       </main>
@@ -102,46 +116,31 @@ export function RollCallPage({ rollCall, districts, outcome, meta }: RollCallLoa
 
 const stampOf = (v: VoteWithDistrict) => <Stamp value={v.value} />;
 
-/** 会派ごと。groups[] に無い会派の票も落とさず、集計なしとして末尾に出す。 */
-function GroupSections({ rollCall }: { rollCall: RollCallWithDistricts }) {
-  const groups = groupsBySize(rollCall.groups);
-  const votes = votesByGroup(rollCall.votes);
-  const unlisted = unlistedGroups(rollCall.groups, rollCall.votes);
-  if (groups.length === 0 && unlisted.length === 0) return <p className="rollcall-empty">個人別の票はありません。</p>;
-  return (
-    <>
-      {groups.map((g, gi) => (
-        <VoteSection key={g.group} mark={stampOf} note={(v) => v.district} id={`group-${gi}`} name={g.group} votes={votes.get(g.group) ?? []}>
-          {g.size}名 ・ 賛成 {g.yes} ・ 反対 {g.no}
-        </VoteSection>
-      ))}
-      {unlisted.map((name, ui) => {
-        const groupVotes = votes.get(name) ?? [];
-        return (
-          <VoteSection key={name} mark={stampOf} note={(v) => v.district} id={`group-unlisted-${ui}`} name={name} votes={groupVotes}>
-            {groupVotes.length}名 ・ 会派別の集計は公表記録にありません
-          </VoteSection>
-        );
-      })}
-    </>
-  );
+const SIDES = (["賛成", "反対", "投票なし"] as const).map((value) => ({ mark: value, name: value, ranked: value !== "投票なし" }));
+const RECORDED: Record<string, string> = { 賛成: "可とする議員", 反対: "否とする議員" };
+
+/** 会派の順は人数の多い順。会議録には「投票なし」も会派も無いので、衆議院は賛成と反対だけになる。 */
+function breakdownOf({ house, groups, votes }: RollCallWithDistricts) {
+  const names = [...groupsBySize(groups).map((g) => g.group), ...unlistedGroups(groups, votes)];
+  return breakdown(votes, (v) => SIDES.find((s) => s.name === v.value)!, names, house === "shugiin" ? SIDES.slice(0, 2) : SIDES);
 }
 
-const SIDES = [
-  ["賛成", "可とする議員"],
-  ["反対", "否とする議員"],
-] as const;
-
-/** 衆議院の会議録と同じく、賛成と反対に分けて、載っている順に出す。 */
-function SideSections({ votes }: { votes: VoteWithDistrict[] }) {
-  return SIDES.map(([value, recorded]) => {
-    const side = votes.filter((v) => v.value === value);
-    return (
-      <VoteSection key={value} mark={stampOf} note={(v) => v.district} id={`side-${value === "賛成" ? "yes" : "no"}`} name={value} votes={side}>
-        {side.length}名 ・ 会議録の「{recorded}」
-      </VoteSection>
-    );
-  });
+/** 議案情報に載る会派の賛否。本人の票ではないので、推定の見た目で、票とは別に置く。 */
+function GroupStance({ stance: { yes, no } }: { stance: NonNullable<RollCallOutcome["groupStance"]> }) {
+  return (
+    <div className="rollcall-stance">
+      <h3>会派の態度（推定）</h3>
+      <dl className="rollcall-bill-facts">
+        {([["賛成会派", yes], ["反対会派", no]] as const).map(([label, names]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{names.join("、") || "記載なし"}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>衆議院の議案情報に、会派ごとに書かれた賛否です。議員ひとりひとりの票ではないので、本人の賛否としては推定になります。本人の票は、下の一覧にあります。</p>
+    </div>
+  );
 }
 
 /** 議案ページの URL を持たない採決（ETL が議案情報を取り直していない回次）の行き先。人事案件と決議案も同じ一覧に載る。 */

@@ -5,7 +5,7 @@
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { Assembly, Bill, LawAbbreviations, LocalRollCall, LocalRollCallSummary, Nomination } from "@seiji-kiroku/shared";
+import type { Assembly, Bill, LawAbbreviations, LocalRollCall, LocalRollCallSummary, Nomination, ShugiinGroupStance } from "@seiji-kiroku/shared";
 import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats } from "./coverage";
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
@@ -152,6 +152,8 @@ export interface RollCallOutcome {
   bill?: RollCallBill;
   /** 衆議院の記名投票にかかった議案。まとめて採決することがある */
   votedBills?: VotedBill[];
+  /** 衆議院の記名投票のとき、その日に議決された議案の会派の態度。まとめて採決した議案で食い違えば持たない */
+  groupStance?: Pick<ShugiinGroupStance, "yes" | "no">;
 }
 
 export type VotedBill = RollCallBill & Pick<Bill, "title">;
@@ -160,14 +162,20 @@ export async function readRollCallOutcome(dataDir: string, rollCall: RollCall): 
   const summary = (await readRollCallIndex(dataDir)).find((r) => r.id === rollCall.id);
   if (!summary) return {};
   if (rollCall.house === "shugiin") {
-    const bills = await Promise.all((rollCall.billIds ?? []).map((id) => readJson<Bill>(path.join(dataDir, "bills", String(rollCall.session), `${id}.json`))));
-    return { decision: decisionOf(summary.result), votedBills: bills.filter((b) => b !== null).map((b) => ({ title: b.title, ...forPage(b) })) };
+    const read = await Promise.all((rollCall.billIds ?? []).map((id) => readJson<Bill>(path.join(dataDir, "bills", String(rollCall.session), `${id}.json`))));
+    const bills = read.filter((b) => b !== null);
+    return { decision: decisionOf(summary.result), votedBills: bills.map((b) => ({ title: b.title, ...forPage(b) })), groupStance: sharedStance(bills, rollCall.date) };
   }
   const title = billTitle(summary.title);
   const index = (await readJson<Bill[]>(path.join(dataDir, "bills", "index.json"))) ?? [];
   const sameTitle = await Promise.all(index.filter((b) => b.title.trim() === title).map((b) => readJson<Bill>(path.join(dataDir, "bills", String(b.session), `${b.id}.json`))));
   const bill = billOfRollCall(summary, sameTitle.filter((b) => b !== null));
   return { decision: decisionOf(summary.result), ...(bill ? { bill: forPage(bill) } : {}) };
+}
+
+function sharedStance(bills: readonly Bill[], date: string): RollCallOutcome["groupStance"] {
+  const [first, ...others] = bills.map(({ shugiinGroupStance: s }) => (s?.date === date ? { yes: s.yes, no: s.no } : undefined));
+  return others.every((s) => JSON.stringify(s) === JSON.stringify(first)) ? first : undefined;
 }
 
 /** `bills/index.json` の全議案の本体。新しい提出回次から。 */
@@ -177,7 +185,7 @@ export async function readBills(dataDir: string): Promise<Bill[]> {
   return bills.filter((b) => b !== null);
 }
 
-/** Everything returned here is embedded in the prerendered HTML, so the names and 会派態度 stay out. */
+/** Everything returned here is embedded in the prerendered HTML, so the names and 会派態度 stay out (one 記名投票 carries a single `groupStance`). */
 function forPage({ session, kind, kindText, number, submitterText, referral, result, status, sourceUrl }: Bill): RollCallBill {
   return { session, kind, kindText, number, submitterText, referral, result, status, sourceUrl };
 }

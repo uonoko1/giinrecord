@@ -1,8 +1,9 @@
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useId, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { type Breakdown, inGroup, listOrder, type Side } from "../lib/vote-breakdown";
 
 /** 1 回の投票での、議員 1 人の票。採決と、内閣総理大臣の指名で使う。 */
-interface CastVote { memberId: string; nameText: string; district?: string }
+interface CastVote { memberId: string; nameText: string; group?: string; district?: string }
 
 interface VoteView<V> {
   votes: V[];
@@ -72,4 +73,102 @@ export function VoteSection<V extends CastVote>({ id, name, votes, mark, note, c
       <VoteList votes={votes} mark={mark} note={note} />
     </section>
   );
+}
+
+/** 会派ごとの人数の表と、下の一覧への目次。人を隠さないので、印刷・ページ内検索・JavaScript なしでも全員が残る。 */
+export function VoteSummary<V extends CastVote>({ breakdown, children }: { breakdown: Breakdown<V>; children?: ReactNode }) {
+  const { total, sides, lists, groups } = breakdown;
+  const order = listOrder(breakdown);
+  return (
+    <section className="rollcall-summary" aria-labelledby="summary">
+      <h2 id="summary" className="rollcall-group-name">
+        {groups.length > 1 ? "会派ごとの人数" : "賛否ごとの一覧"}
+      </h2>
+      {groups.length > 1 && <GroupTable sides={sides} groups={groups} />}
+      {children}
+      <p className="rollcall-summary-note">{`${total}名の一覧へ${order && `（${order}）`}`}</p>
+      <ul className="rollcall-summary-sides">
+        {lists.map((s) => (
+          <li key={s.id}>
+            <a href={`#${s.id}`}>{s.name}</a> <span className="num">{`${s.votes.length}名`}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** 長い凡例は列の幅に入らない。表のすぐ下の目次には全部出る */
+const SHORT = 4;
+
+function GroupTable<V extends CastVote>({ sides, groups }: Pick<Breakdown<V>, "sides" | "groups">) {
+  return (
+    <table className="rollcall-groups num">
+      <thead>
+        <tr>
+          <th scope="col">会派</th>
+          <th scope="col">人数</th>
+          {sides.map((s) => (
+            <th key={s.id} scope="col" aria-label={s.name}>
+              {s.mark}
+              {s.meaning && s.meaning !== s.mark && s.meaning.length <= SHORT && <small>{s.meaning}</small>}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {groups.map(({ name, size }, gi) => (
+          <tr key={name}>
+            <th scope="row">{name || NO_GROUP}</th>
+            <td>{size}</td>
+            {sides.map((s) => {
+              const n = inGroup(s.votes, name).length;
+              return (
+                <td key={s.id}>
+                  {n === 0 ? (
+                    0
+                  ) : (
+                    <a href={`#${s.id}-${gi}`} aria-label={`${s.mark} ${n}名`}>
+                      {n}
+                    </a>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const NO_GROUP = "会派の記載がありません";
+
+/** 賛否ごとの一覧。会派の順は表と同じで、会派の中は公表された順のまま。 */
+export function VoteLists<V extends CastVote>({ breakdown: { total, lists, groups }, describe, mark, note }: Omit<VoteView<V>, "votes"> & { breakdown: Breakdown<V>; describe?: (side: Side<V>) => string }) {
+  return lists.map((s) => (
+    <section key={s.id} className="rollcall-group" aria-labelledby={s.id}>
+      <h2 id={s.id} className="rollcall-group-name rollcall-side-name">
+        {s.name}
+      </h2>
+      <p className="rollcall-group-tally num">
+        {`${total}名のうち${s.votes.length}名${describe ? ` ・ ${describe(s)}` : ""}`}
+      </p>
+      {groups.length < 2 && <VoteList votes={s.votes} mark={mark} note={note} />}
+      {groups.length > 1 &&
+        groups.map(({ name, size }, gi) => {
+          const votes = inGroup(s.votes, name);
+          if (votes.length === 0) return null;
+          return (
+            <Fragment key={name}>
+              <h3 id={`${s.id}-${gi}`} className="rollcall-side-group">
+                {name || NO_GROUP}
+                <span className="num">{`${size}名のうち${votes.length}名`}</span>
+              </h3>
+              <VoteList votes={votes} mark={mark} note={note} />
+            </Fragment>
+          );
+        })}
+    </section>
+  ));
 }

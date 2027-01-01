@@ -21,7 +21,7 @@ export interface VoteRow {
   memberId?: string;
   /** 判の読み上げ文。国会は「賛成」、地方は「○（賛成）」 */
   label: string;
-  /** 採決の日の選挙区。国会だけ。ページに出ていないはずの票には無い */
+  /** 氏名の横に出る字。国会は採決の日の選挙区、会派の表が無い県議会は会派。ページに出ていないはずの票には無い */
   district?: string;
 }
 
@@ -29,6 +29,15 @@ export interface RollCallRow {
   votes: VoteRow[];
   /** 議決の結果の原文。`data/` に無ければ、ページにも出ていないこと */
   result?: string;
+  /** 会派の表に出るはずの数（0 は書かない）。表の無い採決では空 */
+  groupCounts?: GroupCount[];
+}
+
+export interface GroupCount {
+  group: string;
+  /** 「人数」か、賛否。県議会は凡例の原文 */
+  label: string;
+  count: number;
 }
 
 export interface PageFacts {
@@ -82,6 +91,25 @@ export function districtOnRoster(terms: readonly { district: string; sessionFrom
   return covering.every((t) => t.district === covering[0]!.district) ? covering[0]?.district : undefined;
 }
 
+const GROUP_TABLE = /<table class="rollcall-groups num">(.*?)<\/table>/s;
+
+/** 会派の表を、列の見出しの読み上げ文（県議会は「○＝賛成」）から読む。 */
+function groupCountsIn(html: string): GroupCount[] {
+  const [head = "", ...rows] = (GROUP_TABLE.exec(html)?.[1] ?? "").split("<tr>").slice(1);
+  const labels = [...head.matchAll(/<th scope="col"(?: aria-label="([^"]*)")?>([^<]*)</g)].map(([, name, text]) => textOf(name ?? text!).replace(/^[^＝]+＝/, ""));
+  return rows.flatMap((row) => {
+    const [group, ...cells] = [...row.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs)].map(([, cell]) => textOf(cell!));
+    return cells.map((n, i) => ({ group: group!, label: labels[i + 1]!, count: Number(n) }));
+  });
+}
+
+/** 凡例が同じで記号の違う列（読めなかった記号）は、足して比べる。 */
+function groupKeys(counts: readonly GroupCount[]): string {
+  const sums = new Map<string, number>();
+  for (const { group, label, count } of counts) sums.set(`${group} ${label}`, (sums.get(`${group} ${label}`) ?? 0) + count);
+  return [...sums].filter(([, n]) => n !== 0).map(([key, n]) => `${key} ${n}`).sort().join(" / ");
+}
+
 const BALLOT_SECTION = /<section class="rollcall-group" [^>]*><h2 [^>]*>(.*?)<\/h2>(.*?)<\/section>/gs;
 const NAMED = /<li class="rollcall-vote">(?:<a href="\/members\/([^"]*)"[^>]*>[^<]*<\/a>|<span>[^<]*<\/span>)(?:<span class="rollcall-vote-note">([^<]*)<\/span>)?/g;
 
@@ -115,12 +143,14 @@ export function checkPageFacts(files: BuildFiles, facts: PageFacts): PageFactsRe
     const at = expected.findIndex((v, i) => v !== shown[i]);
     if (at >= 0 || shown.length !== expected.length) failures.push(`${file}: 票が data/ と違う（ページ ${shown.length} 人・data ${expected.length} 人。最初の違い: ページ「${shown[at] ?? "なし"}」、data「${expected[at] ?? "なし"}」）`);
   };
-  for (const [file, { votes, result }] of facts.rollCalls) {
+  for (const [file, { votes, result, groupCounts }] of facts.rollCalls) {
     const html = files.get(file);
     if (html === undefined) continue;
     const shownResult = textIn(html, "rollcall-result");
     if (shownResult !== result) failures.push(`${file}: 議決の結果が「${shownResult ?? "なし"}」。data/ では「${result ?? "なし"}」`);
     compareVotes(file, [...html.matchAll(VOTE)].map(([, label, memberId, district]) => ({ label: textOf(label!), memberId, district })), votes);
+    const [shownGroups, expectedGroups] = [groupKeys(groupCountsIn(html)), groupKeys(groupCounts ?? [])];
+    if (shownGroups !== expectedGroups) failures.push(`${file}: 会派の表が data/ と違う（ページ「${shownGroups}」、data「${expectedGroups}」）`);
   }
   for (const [file, votes] of facts.nominations ?? []) {
     const html = files.get(file);

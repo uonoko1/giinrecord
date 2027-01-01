@@ -100,51 +100,112 @@ describe("RollCallPage 参院の議案ページ", () => {
   });
 });
 
-describe("RollCallPage 会派", () => {
-  it("会派は人数の多い順に並ぶ（データの順序ではなく）", () => {
+/** 表を 1 行ずつ、セルの字で読む。 */
+const tableRows = () => within(screen.getByRole("table")).getAllByRole("row").map((r) => [...r.children].map((c) => c.textContent));
+const headings = (level: number) => screen.getAllByRole("heading", { level }).map((h) => h.textContent);
+const shugiin: RollCall = { ...rollCall, house: "shugiin", groups: [], totals: { yes: 3, no: 1, total: 4 }, votes: ["賛成", "反対", "賛成", "賛成"].map((value, i) => ({ memberId: "", nameText: `議員${i}`, group: "", value: value as "賛成" })) };
+
+describe("RollCallPage 会派ごとの人数", () => {
+  it("会派ごとに、人数・賛成・反対・投票なしを、人数の多い会派から出す", () => {
     renderPage();
-    const names = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(names).toEqual(["審議の記録", "選挙区でさがす", "れいわ新選組", "自由民主党・無所属の会", "沖縄の風"]);
+    expect(tableRows()).toEqual([
+      ["会派", "人数", "賛成", "反対", "投票なし"],
+      ["れいわ新選組", "5", "1", "3", "1"],
+      ["自由民主党・無所属の会", "3", "0", "3", "0"],
+      ["沖縄の風", "2", "2", "0", "0"],
+    ]);
   });
-  it("会派ごとの集計（人数・賛成・反対）を出す", () => {
+  it("表の数を押すと、その会派のその賛否の議員に着く", () => {
     renderPage();
-    const section = screen.getByRole("region", { name: "れいわ新選組" });
-    expect(within(section).getByText(/5名 ・ 賛成 1 ・ 反対 3/)).toBeInTheDocument();
+    const links = within(screen.getByRole("table")).getAllByRole("link");
+    expect(links).toHaveLength(5);
+    for (const link of links) {
+      const heading = document.querySelector(link.getAttribute("href")!)!;
+      expect(heading.textContent).toContain(link.closest("tr")!.firstElementChild!.textContent);
+      const names = within(heading.nextElementSibling as HTMLElement).getAllByRole("img").map((i) => i.getAttribute("aria-label"));
+      expect(new Set(names)).toEqual(new Set([link.getAttribute("aria-label")!.split(" ")[0]]));
+      expect(link).toHaveTextContent(String(names.length));
+    }
   });
-  it("会派内の議員は原文の順で、判（Stamp）と議員ページへのリンクを持つ", () => {
+  it("公表された集計に無い会派の票も落とさず、そう書いて表の最後に置く", () => {
+    const stray = { memberId: "", nameText: "迷子 一郎", group: "記録に無い会派", value: "賛成" as const };
+    renderPage({ ...rollCall, votes: [...rollCall.votes, stray] });
+    expect(tableRows().at(-1)).toEqual(["記録に無い会派", "1", "1", "0", "0"]);
+    expect(screen.getByText("記録に無い会派は、公表された会派別の集計にありません。")).toBeInTheDocument();
+    expect(screen.getByText("迷子 一郎")).toBeInTheDocument();
+  });
+  it("票が 1 つも無い採決でも落ちず、空の旨を出す", () => {
+    renderPage({ ...rollCall, groups: [], votes: [] });
+    expect(screen.getByText("個人別の票はありません。")).toBeInTheDocument();
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+});
+
+describe("RollCallPage 議員の一覧", () => {
+  it("人数の少ない側から並べ、「投票なし」は 1 名でも最後に置き、その決まりを書く", () => {
     renderPage();
-    const section = screen.getByRole("region", { name: "自由民主党・無所属の会" });
-    const rows = within(section).getAllByRole("listitem");
-    expect(rows.map((r) => r.textContent)).toEqual(["反対青木 一彦", "反対赤松 健", "反対浅尾 慶一郎"]);
-    expect(within(rows[0]).getByRole("img", { name: "反対" })).toBeInTheDocument();
-    expect(within(rows[0]).getByRole("link", { name: "青木 一彦" })).toHaveAttribute("href", "/members/m_010001");
+    expect(headings(2)).toEqual(["会派ごとの人数", "審議の記録", "選挙区でさがす", "賛成", "反対", "投票なし"]);
+    expect(screen.getByText("10名の一覧へ（人数の少ない側から、「投票なし」は最後）")).toBeInTheDocument();
+  });
+  it("反対のほうが少なければ、反対が先になる。目次からそこへ行ける", () => {
+    const votes = rollCall.votes.map((v) => (v.group.startsWith("自由民主党") ? { ...v, value: "賛成" as const } : v));
+    renderPage({ ...rollCall, votes });
+    expect(headings(2).slice(3)).toEqual(["反対", "賛成", "投票なし"]);
+    const link = within(screen.getByRole("region", { name: "会派ごとの人数" })).getByRole("link", { name: "反対" });
+    expect(link.parentElement).toHaveTextContent("反対 3名");
+    expect(document.querySelector(link.getAttribute("href")!)).toHaveTextContent(/^反対$/);
+  });
+  it("全会一致なら、並べ替えたとは書かない", () => {
+    renderPage({ ...rollCall, votes: rollCall.votes.map((v) => ({ ...v, value: "賛成" as const })) });
+    expect(screen.getByText("10名の一覧へ")).toBeInTheDocument();
+    expect(headings(2).slice(3)).toEqual(["賛成"]);
+  });
+  it("賛否の中では会派ごとに分け、会派の何名のうち何名かを添え、会派の中は原文の順", () => {
+    renderPage();
+    const against = screen.getByRole("region", { name: "反対" });
+    expect(within(against).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["れいわ新選組5名のうち3名", "自由民主党・無所属の会3名のうち3名"]);
+    const rows = within(against).getAllByRole("listitem");
+    expect(rows.slice(-3).map((r) => r.textContent)).toEqual(["反対青木 一彦", "反対赤松 健", "反対浅尾 慶一郎"]);
+    expect(within(rows.at(-3)!).getByRole("link", { name: "青木 一彦" })).toHaveAttribute("href", "/members/m_010001");
+  });
+  it("JavaScript が無くても、全員がちょうど 1 回ずつ出る", () => {
+    const html = renderToString(
+      <MemoryRouter>
+        <RollCallPage rollCall={rollCall} districts={[]} outcome={{}} meta={meta} />
+      </MemoryRouter>,
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const names = [...doc.querySelectorAll(".rollcall-vote")].map((li) => li.children[1]!.textContent);
+    expect(names.sort()).toEqual(rollCall.votes.map((v) => v.nameText).sort());
+    expect(doc.querySelector("details, [hidden]")).toBeNull();
   });
   it("名寄せできなかった議員（memberId が空）はリンクにしない", () => {
     renderPage();
-    const section = screen.getByRole("region", { name: "れいわ新選組" });
-    expect(within(section).getByText("伊勢崎 賢治")).toBeInTheDocument();
-    expect(within(section).queryByRole("link", { name: "伊勢崎 賢治" })).not.toBeInTheDocument();
+    expect(screen.getByText("伊勢崎 賢治")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "伊勢崎 賢治" })).not.toBeInTheDocument();
   });
   it("「投票なし」は欠席と棄権を区別せずそのまま出す", () => {
     renderPage();
-    const section = screen.getByRole("region", { name: "れいわ新選組" });
-    const row = within(section).getByText("天畠 大輔").closest("li")!;
-    expect(within(row).getByRole("img", { name: "投票なし" })).toBeInTheDocument();
+    const section = screen.getByRole("region", { name: "投票なし" });
+    expect(within(section).getByText("天畠 大輔")).toBeInTheDocument();
     expect(section.textContent).not.toMatch(/欠席|棄権/);
   });
-  it("groups[] に無い会派の票は落とさず、会派別集計が無い旨を付けて出す", () => {
-    const stray = { memberId: "", nameText: "迷子 一郎", group: "記録に無い会派", value: "賛成" as const };
-    renderPage({ ...rollCall, votes: [...rollCall.votes, stray] });
-    const section = screen.getByRole("region", { name: "記録に無い会派" });
-    expect(within(section).getByText("迷子 一郎")).toBeInTheDocument();
-    expect(within(section).getByText(/会派別の集計は公表記録にありません/)).toBeInTheDocument();
-    // 集計のある会派の後ろに置く
-    const names = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(names.at(-1)).toBe("記録に無い会派");
+});
+
+describe("RollCallPage 衆議院の記名投票", () => {
+  it("会派が会議録に無いので、会派の表も会派の見出しも出さず、賛否の一覧だけを少ない側から出す", () => {
+    renderPage(shugiin);
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(screen.queryAllByRole("heading", { level: 3 })).toEqual([]);
+    expect(headings(2).slice(0, 1)).toEqual(["賛否ごとの一覧"]);
+    expect(headings(2).slice(-2)).toEqual(["反対", "賛成"]);
+    expect(screen.getByRole("region", { name: "反対" })).toHaveTextContent("4名のうち1名 ・ 会議録の「否とする議員」");
   });
-  it("会派が1つも無い採決でも落ちず、空の旨を出す", () => {
-    renderPage({ ...rollCall, groups: [], votes: [] });
-    expect(screen.getByText("個人別の票はありません。")).toBeInTheDocument();
+  it("議案情報の会派の態度は、推定として、本人の票ではないと書いて出す", () => {
+    renderPage(shugiin, { groupStance: { yes: ["甲党", "乙党"], no: ["丙党"] } });
+    const box = screen.getByRole("heading", { level: 3, name: "会派の態度（推定）" }).parentElement!;
+    expect([...box.querySelectorAll("dl > div")].map((d) => d.textContent)).toEqual(["賛成会派甲党、乙党", "反対会派丙党"]);
+    expect(box).toHaveTextContent("議員ひとりひとりの票ではない");
   });
 });
 
