@@ -8,9 +8,9 @@
       "kind": "prefectural",
       "label": "北海道",
       "status": "総数のみ",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.gikai.pref.hokkaido.lg.jp/honkaigi/index.html",
-      "note": "令和8年第2回定例会（7月3日議決）「議案処理簿」。PDF 本文を確認（2026-09-09、#670）: 1 ページ・文字層あり。列は 議案番号／件名／提出年月日／付託委員会／議決年月日／議決状況 で、賛否の内訳（会派・個人・賛成数）が 1 つも無い。サイトマップ全体にも賛否の分類が無い。県サイトが自ら出す本会議の会議録（速報）PDF 2 本の会議録本文を確認（2026-09-09、#688）: 令和8年第2回7月3日・令和3年第1回3月24日とも起立採決の記述は「〔賛 成 者 起 立〕」「起立多数」「起立少数」だけで、起立した議員の氏名も人数も無い（記名投票の記述も無い）"
+      "note": "令和8年第2回定例会（7月3日議決）「議案処理簿」。列は 議案番号／件名／提出年月日／付託委員会／議決年月日／議決状況 で、賛否の内訳は無い。会議録 2 日ぶん（令和8年7月3日・令和3年3月24日）も「起立多数」などとあるだけで、起立した議員の氏名も人数も無い"
     },
     {
       "assemblyId": "pref-02",
@@ -35,9 +35,9 @@
       "kind": "prefectural",
       "label": "宮城",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.miyagi.jp/site/kengikai/kakohonkaigi.html",
-      "note": "第399回（令和8年2月定例会、2026-03-18 議決）。「各議員の表決状況」、約 20 年分。凡例「○賛成 ×反対 議 欠 － 棄 白」「簡易／起立」。文字層あり（5 ページ）"
+      "note": "第399回（令和8年2月定例会、2026-03-18 議決）。「各議員の表決状況」、約 20 年分。凡例「○賛成 ×反対 議 欠 － 棄 白」「簡易／起立」"
     },
     {
       "assemblyId": "pref-05",
@@ -55,7 +55,7 @@
       "status": "総数のみ",
       "format": "PDF",
       "sourceUrl": "https://www.pref.yamagata.jp/600006/kensei/assembly/gikaikatsudou/association/r05/teireikai/r0506teireikaigaiyo.html",
-      "note": "令和5年6月定例会「議決案件一覧」（件数と可決・同意のみ）。令和8年のページは 404／一覧のみ"
+      "note": "令和5年6月定例会「議決案件一覧」（件数と可決・同意のみ）。令和8年の分は確認できていない"
     },
     {
       "assemblyId": "pref-07",
@@ -91,7 +91,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.pref.gunma.jp/site/gikai/list27.html",
-      "note": "「提出議案・賛否の状況（議員ごとの賛否の状況は平成24年9月定例会以降）」。令和5年第2回定例会〜令和8年第3回定例会の 52 本の PDF の本文を確認（2026-12-29、#769）。議員ごとに ○ × 議 と横棒。凡例は「議」（議長の略）だけで、賛成者数・反対者数の欄がある"
+      "note": "「提出議案・賛否の状況（議員ごとの賛否の状況は平成24年9月定例会以降）」。令和5年第2回定例会〜令和8年第3回定例会の 52 本の PDF で確認（2026-12-29）。議員ごとに ○ × 議 と横棒。凡例は「議」（議長の略）だけで、賛成者数・反対者数の欄がある"
     },
     {
       "assemblyId": "pref-11",
@@ -109,7 +109,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://www.pref.chiba.lg.jp/gikai/giji/gaiyou/r8/r8-2-teirei/index.html",
-      "note": "令和8年2月定例県議会「議案賛否一覧表」「請願賛否一覧表」「発議案賛否一覧表」。PDF 本文は会派列＋「原案に反対する会派等」欄に無所属議員の個人名（例「松澤議員」）。会派所属議員の個人票は会派欄からの読み取りになる（会派が割れた場合の扱いは未確認）→ 個人票とは言えないので 会派別 に分類",
+      "note": "令和8年2月定例県議会「議案賛否一覧表」「請願賛否一覧表」「発議案賛否一覧表」。会派ごとの列と、「原案に反対する会派等」の欄に無所属議員の氏名がある。会派に属する議員ひとりひとりの票は無い",
       "statusNote": "無所属は個人名"
     },
     {
@@ -119,7 +119,7 @@
       "status": "会派別",
       "format": "HTML + PDF",
       "sourceUrl": "https://www.gikai.metro.tokyo.lg.jp/bill/reg2025-1.html",
-      "note": "令和7年第1回定例会「各会派等の議案への賛否」（テキスト版 `newsletter/362/07.html`、PDF `pdf/362.pdf`）"
+      "note": "令和7年第1回定例会「各会派等の議案への賛否」"
     },
     {
       "assemblyId": "pref-14",
@@ -144,7 +144,7 @@
       "kind": "prefectural",
       "label": "富山",
       "status": "総数のみ",
-      "format": "HTML（Shift_JIS）",
+      "format": "HTML",
       "sourceUrl": "https://web.pref.toyama.dbsr.jp/giketsu/giketsu2026-r08-06t.html",
       "note": "令和8年6月定例会。列は 議案番号・件名・議決年月日・議決の結果"
     },
@@ -153,9 +153,9 @@
       "kind": "prefectural",
       "label": "石川",
       "status": "会派別",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.ishikawa.lg.jp/gikai/gaiyou.html",
-      "note": "令和8年5月定例会「各会派の議案に対する賛否の状況」。PDF 本文を確認（2026-09-09、#670）: 4 ページ・文字層あり。列は 自民・未来・公明・共産・まっすぐ・参政 の 6 会派（令和3年2月は 5 会派）。個人名は備考の「除斥：石田」と討論者の姓だけ。無所属の個人列そのものが無い",
+      "note": "令和8年5月定例会「各会派の議案に対する賛否の状況」。列は 自民・未来・公明・共産・まっすぐ・参政 の 6 会派（令和3年2月は 5 会派）。無所属の議員の列は無い",
       "statusNote": "除斥・討論者のみ姓"
     },
     {
@@ -172,9 +172,9 @@
       "kind": "prefectural",
       "label": "山梨",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.yamanashi.jp/gikaisom/teireikainaiyo_index.html",
-      "note": "令和8年6月定例会「議案に対する賛否一覧」。PDF 本文を確認（2026-09-09、#670）: 1 ページ・文字層あり・氏名は縦書き 1 文字 1 アイテム。議員 36 名の個票、凡例「○賛成 ×反対 議 欠 除 －議場に不在」。記号のセルは 1 文字 1 アイテムで宮城のコードが効く形。令和5年9月まで遡って確認"
+      "note": "令和8年6月定例会「議案に対する賛否一覧」。議員 36 名の票があり、凡例は「○賛成 ×反対 議 欠 除 －議場に不在」。令和5年9月まで遡って確認"
     },
     {
       "assemblyId": "pref-20",
@@ -183,7 +183,7 @@
       "status": "総数のみ",
       "format": "HTML",
       "sourceUrl": "https://www.pref.nagano.lg.jp/gikai/chosa/teireikai/index.html",
-      "note": "令和8年6月定例会。会期ページの先（知事提出議案・議員提出議案）まで確認（2026-09-09、#670）: 列は 番号／件名／議決年月日／議決結果 だけ。令和5年2月も同じ構成。広報紙「こんにちは県議会です」第172号 PDF は文字層がほぼ無い（2 ページで抽出できた文字は Q/A の 18 個）。県サイトが自ら出す会議録（PDFデータ版）2 本の会議録本文を確認（2026-09-09、#688）: 第443回3月12日・第441回12月12日とも起立採決の記述は「〔賛成者起立〕」「起立多数」だけで、起立した議員の氏名も人数も無い（長野が起立採決を行うこと自体はこの会議録で初めて確かめた）"
+      "note": "令和8年6月定例会。列は 番号／件名／議決年月日／議決結果 だけで、賛否の内訳は無い。会議録 2 日ぶん（第443回3月12日・第441回12月12日）も「起立多数」とあるだけで、起立した議員の氏名も人数も無い"
     },
     {
       "assemblyId": "pref-21",
@@ -192,7 +192,7 @@
       "status": "会派別",
       "format": "HTML + PDF",
       "sourceUrl": "https://www.pref.gifu.lg.jp/site/gikai/17256.html",
-      "note": "平成30年第1回定例会（古い例しか辿れず）。「賛多（賛成多数）」の議案だけ賛否内訳 PDF。PDF は会派列（無所属は個人列 無所属Ａ〜Ｄ）＋「会派等所属議員」の氏名表"
+      "note": "平成30年第1回定例会（新しい会期は未確認）。賛成多数の議案だけ、賛否の内訳の PDF がある。列は会派ごとで、無所属は議員ごと"
     },
     {
       "assemblyId": "pref-22",
@@ -201,7 +201,7 @@
       "status": "会派別",
       "format": "HTML 表 + PDF",
       "sourceUrl": "https://www.pref.shizuoka.jp/kensei/kengikai/gikaiugoki/1003742/index.html",
-      "note": "令和5年6月定例会。通常の議案は会派列（自改・ふ県・公明…）、不信任決議案は議員名ごとに白票／青票を列挙。個人票は記名投票のときだけなので 会派別 に分類",
+      "note": "令和5年6月定例会。通常の議案は会派ごとの列（自改・ふ県・公明…）、不信任決議案は議員ごとに白票／青票を載せる。議員ひとりひとりの票は記名投票のときだけなので、会派別に分けた",
       "statusNote": "記名投票時のみ個人名"
     },
     {
@@ -209,27 +209,27 @@
       "kind": "prefectural",
       "label": "愛知",
       "status": "会派別",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.aichi.jp/site/gikai/teirei-rinji-nittei.html",
-      "note": "「議案ごとの各会派の態度」PDF 本文を確認（2026-09-09、#710）: 表頭が「議 案 番 号／件 名／自 民／民 主／公 明／減 税／無 所 属」、凡例は「各会派の態度：○…賛成、×…反対」。無所属の欄は「○（8人）×（1人）」のように人数の集計で、議員の氏名は無い。注記に「議案等の採決を行う本会議に先立って開かれる議会運営委員会で、各会派及び無所属議員の態度について、確認した内容」とある。日程ページ（teirei-rinji-nittei.html）と過去 6 会期の nittei-*.html すべてにこの PDF がある。結果概要ページ側は 議会ニュース PDF と県議会だより テキスト版のみで賛否の内訳が無い（2026-09-09、#670）。会議録本文には今も到達していない（2026-09-09、#688／#710）: 会議録システム www.pref.aichi.dbsr.jp の robots.txt が「User-agent: * / Disallow: /」で、許可は / と /index.php のみ。県サイト側の /site/gikai/ 配下 57 ページを辿ったが会議録は無く、印刷物の会議録は議会図書室等で閲覧する形（koho.html）"
+      "note": "「議案ごとの各会派の態度」。列は 自民／民主／公明／減税／無所属 で、凡例は「各会派の態度：○…賛成、×…反対」。無所属は「○（8人）×（1人）」のように人数だけで、議員の氏名は無い。本会議の前の議会運営委員会で確認した態度、という注記がある。会議録は未確認"
     },
     {
       "assemblyId": "pref-24",
       "kind": "prefectural",
       "label": "三重",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.mie.lg.jp/KENGIKAI/07976009017.htm",
-      "note": "令和8年2月定例会「議員別の賛否等の状況」（月ごとの PDF）。凡例「○賛成 ×反対 議 除 － 欠」。文字層あり（1 ページ）"
+      "note": "令和8年2月定例会「議員別の賛否等の状況」（月ごとの PDF）。凡例「○賛成 ×反対 議 除 － 欠」"
     },
     {
       "assemblyId": "pref-25",
       "kind": "prefectural",
       "label": "滋賀",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.shigaken-gikai.jp/voices/g07_Congress.asp?Y1=2026",
-      "note": "令和8年7月定例会議「議案等賛否一覧」。PDF 本文を確認（2026-09-09、#670）: 2 ページ・文字層あり。議員 44 名の個票、凡例「○賛成 ×反対 議＝議長（表決権なし） －表決に参加していない」。#128 の g07_gian_sanpi.asp は引数なしだと「文書が指定されていません。」で、?KaigiID= が要るだけだった。平成24年2月まで遡って確認。1 行ぶんの記号が丸ごと 1 テキストアイテム（最大 44 記号）で既存 7 県のコードでは読めない"
+      "note": "令和8年7月定例会議「議案等賛否一覧」。議員 44 名の票があり、凡例は「○賛成 ×反対 議＝議長（表決権なし） －表決に参加していない」。平成24年2月まで遡って確認"
     },
     {
       "assemblyId": "pref-26",
@@ -256,7 +256,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://web.pref.hyogo.lg.jp/gikai/teireikai/r07/r7_374/documents/taidor80323.pdf",
-      "note": "令和8年2月 第374回定例会「議案等に対する会派態度」。PDF 本文を確認（2026-09-09、#671）: 会派 6 列＋「無所属（5人）」列。無所属だけ「石井○丸尾×」の形で個人名と賛否が入り、5 人が揃うと 1 個の記号にまとまる。会派所属議員の個人票は無い",
+      "note": "令和8年2月 第374回定例会「議案等に対する会派態度」。会派 6 列と「無所属（5人）」の列。無所属だけ「石井○丸尾×」の形で氏名と賛否が入り、5 人がそろうと 1 つの記号にまとまる。会派に属する議員ひとりひとりの票は無い",
       "statusNote": "無所属は個人名"
     },
     {
@@ -266,7 +266,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.pref.nara.lg.jp/n161/18579.html",
-      "note": "令和8年6月定例会（7月2日議決分）「議員別の議案等に対する表決結果」。文字層あり（2 ページ、会派＋氏名が縦書き）"
+      "note": "令和8年6月定例会（7月2日議決分）「議員別の議案等に対する表決結果」"
     },
     {
       "assemblyId": "pref-30",
@@ -282,9 +282,9 @@
       "kind": "prefectural",
       "label": "鳥取",
       "status": "公開",
-      "format": "PDF（index は HTML 表）",
+      "format": "PDF（一覧は HTML 表）",
       "sourceUrl": "https://www.pref.tottori.lg.jp/328150.htm",
-      "note": "令和8年6月定例会（6月29日議決分）。ページ注記「議員別の賛否の状況もご覧いただけます」。文字層あり（3 ページ、氏名は縦書き「○○議員」）"
+      "note": "令和8年6月定例会（6月29日議決分）。ページの注記「議員別の賛否の状況もご覧いただけます」。議員は姓だけで書かれている"
     },
     {
       "assemblyId": "pref-32",
@@ -293,7 +293,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.pref.shimane.lg.jp/gikai/ugoki/saikin/",
-      "note": "第499回（令和8年6月定例会）「議員別採決結果一覧」（1.3MB、4 ページ、文字層あり。付託委員会・採決結果の列つき）"
+      "note": "第499回（令和8年6月定例会）「議員別採決結果一覧」。付託委員会と採決結果の列もある"
     },
     {
       "assemblyId": "pref-33",
@@ -311,7 +311,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://www.pref.hiroshima.lg.jp/site/gikai/shingikekka.html",
-      "note": "「Ｒ08.6審議結果」など会期ごとの PDF。PDF 本文を確認（2026-09-09、#671）: 会派 9 列（自民議連33／民主県政会14／公明党6／広志会3／共産党2／自民会1／無所属ひとわ1／ひろしま刷新1／義友会1）に ○×欠退除。1 人会派 4 つは実質個人票。会派所属議員名簿と欠席者名が同じ PDF にある"
+      "note": "「Ｒ08.6審議結果」など会期ごとの PDF。会派 9 列（自民議連33／民主県政会14／公明党6／広志会3／共産党2／自民会1／無所属ひとわ1／ひろしま刷新1／義友会1）に ○×欠退除。会派ごとの議員名と欠席者の氏名も同じ PDF にある"
     },
     {
       "assemblyId": "pref-35",
@@ -327,9 +327,9 @@
       "kind": "prefectural",
       "label": "徳島",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.tokushima.lg.jp/gikai/honkaigi/gaiyou/",
-      "note": "令和8年6月定例会「各議員の表決態度（7月3日採決）」。ページ注記「平成27年12月定例会以降について公表」。文字層あり（2 ページ、行＝議案・列＝議員で ○／議 が横に並ぶ。抽出しやすい）"
+      "note": "令和8年6月定例会「各議員の表決態度（7月3日採決）」。ページの注記「平成27年12月定例会以降について公表」"
     },
     {
       "assemblyId": "pref-37",
@@ -354,9 +354,9 @@
       "kind": "prefectural",
       "label": "高知",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://gikai.pref.kochi.lg.jp/activity/decision.html",
-      "note": "令和8年6月定例会「議員別賛否の状況」（ページ名そのもの）。文字層あり（2 ページ、会派名＋縦書き氏名）"
+      "note": "令和8年6月定例会「議員別賛否の状況」"
     },
     {
       "assemblyId": "pref-40",
@@ -372,9 +372,9 @@
       "kind": "prefectural",
       "label": "佐賀",
       "status": "公開",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.saga.lg.jp/gikai/list01707.html",
-      "note": "令和8年6月定例会「議案採決結果一覧表」。PDF 本文を確認（2026-09-09、#670）: 3 ページ・文字層あり。議員 37 名の個票、凡例「○賛成 ×反対 △退席 欠欠席 議議長」。リンク名「議員ごとの採決結果」は議案件名一覧表ページの中にあり、会期ページの目次からは見えない。令和3年2月・平成30年2月の PDF は showText が 570 回あるのに getTextContent() が 0 件（画像 PDF ではなくフォントに ToUnicode が無い）"
+      "note": "令和8年6月定例会「議案採決結果一覧表」。議員 37 名の票があり、凡例は「○賛成 ×反対 △退席 欠欠席 議議長」。議案件名一覧表のページの「議員ごとの採決結果」から開ける。令和3年2月と平成30年2月の PDF は、文字を読み取れていない"
     },
     {
       "assemblyId": "pref-42",
@@ -390,9 +390,9 @@
       "kind": "prefectural",
       "label": "熊本",
       "status": "公開",
-      "format": "PDF（index は HTML 表）",
+      "format": "PDF（一覧は HTML 表）",
       "sourceUrl": "https://www.pref.kumamoto.jp/site/gikai/list4-16.html",
-      "note": "令和8年11月定例会「議案等の採決結果表」の PDF。PDF 本文を確認（2026-09-09、#671）、令和5年5月臨時会から 18 会期 20 本の本文を確認（2026-12-29、#781）。議員ごとの個票、凡例「○賛成・認定・採択 ×反対・不採択 ●継続（閉会中の継続審査） △棄権 議議長 除除斥 欠欠席」。HTML 表は議決結果のみで、個人票は PDF 側にある"
+      "note": "令和8年11月定例会「議案等の採決結果表」の PDF。令和5年5月臨時会から 18 会期ぶんを確認（2026-12-29）。議員ごとの票があり、凡例は「○賛成・認定・採択 ×反対・不採択 ●継続（閉会中の継続審査） △棄権 議議長 除除斥 欠欠席」"
     },
     {
       "assemblyId": "pref-44",
@@ -401,14 +401,14 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.pref.oita.jp/site/gikai/list10000-10040.html",
-      "note": "令和6年第3回定例会「議案等賛否一覧表（9月24日分）」。PDF 本文に「会派名」「議席番号 1〜43」「議員名」＋43 名の氏名、凡例「○賛成 ×反対 除 欠 議」。令和5年第1回臨時会〜令和8年第4回定例会の 25 本も同じ様式（2026-12-29、#780）"
+      "note": "令和6年第3回定例会「議案等賛否一覧表（9月24日分）」。議員 43 名の氏名と票があり、凡例は「○賛成 ×反対 除 欠 議」。令和5年第1回臨時会〜令和8年第4回定例会も同じ形（2026-12-29 確認）"
     },
     {
       "assemblyId": "pref-45",
       "kind": "prefectural",
       "label": "宮崎",
       "status": "会派別",
-      "format": "PDF（index は HTML）",
+      "format": "PDF（一覧は HTML）",
       "sourceUrl": "https://www.pref.miyazaki.lg.jp/gikai/session/teirei-rinji/index.html",
       "note": "令和8年6月定例会「各会派の議案・請願への賛否（PDF）」"
     },
@@ -428,7 +428,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.pref.okinawa.lg.jp/kensei/gikai/1016839/1037683/1037684.html",
-      "note": "令和8年第1回（2月定例会）「議決状況（議案等に対する議員の賛否状況）」の PDF（令和6年6月定例会から 14 会期 57 本の本文を確認、2026-12-29）。議員ごとの個票、凡例「○賛成 ×反対 欠欠席 除除斥 退退場の意思表明をした上で退場 －議場に不在」。議長は「議」（過半数議決では表決権が無い）"
+      "note": "令和8年第1回（2月定例会）「議決状況（議案等に対する議員の賛否状況）」の PDF。令和6年6月定例会から 14 会期ぶんを確認（2026-12-29）。議員ごとの票があり、凡例は「○賛成 ×反対 欠欠席 除除斥 退退場の意思表明をした上で退場 －議場に不在」。議長は「議」"
     },
     {
       "assemblyId": "city-01100",
@@ -437,7 +437,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://www.city.sapporo.jp/gikai/html/shingikekka.html",
-      "note": "令和8年第2回定例会「議決事件等一覧表」（11 ページ）。委員会結果欄に「（共反対）」のように反対会派だけ略記。個人票なし"
+      "note": "令和8年第2回定例会「議決事件等一覧表」。委員会結果欄に「（共反対）」のように、反対した会派だけを略して書く。議員ひとりひとりの票は無い"
     },
     {
       "assemblyId": "city-04100",
@@ -455,7 +455,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.city.saitama.lg.jp/gikai/003/002/hyouketutaido/index.html",
-      "note": "令和8年6月定例会「議案表決態度一覧」。PDF 本文は会派見出しの下に議員氏名が個別に並ぶ（「議長：伊藤仕議員は除く」）、凡例「○賛成 ×反対 欠 退 除」。平成25年6月定例会以降"
+      "note": "令和8年6月定例会「議案表決態度一覧」。会派ごとに議員の氏名が並び、凡例は「○賛成 ×反対 欠 退 除」。平成25年6月定例会以降"
     },
     {
       "assemblyId": "city-12100",
@@ -473,7 +473,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.html",
-      "note": "令和8年第2回定例会（6月5日議決）。ページ注記「令和２年第２回定例会からは議員別の賛否一覧を掲載」（それ以前は会派別）。文字層あり（2 ページ、縦書き氏名）"
+      "note": "令和8年第2回定例会（6月5日議決）。ページの注記「令和２年第２回定例会からは議員別の賛否一覧を掲載」（それ以前は会派別）"
     },
     {
       "assemblyId": "city-14130",
@@ -509,7 +509,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://www.city.shizuoka.lg.jp/gikai/s006689.html",
-      "note": "令和8年6月定例会 審議結果。PDF 本文を確認（2026-09-09、#671）: 会派 10 列（令和8年2月は 8 列）に ○×△。凡例「△は賛否双方あり」。議員個人の票は無い"
+      "note": "令和8年6月定例会 審議結果。会派 10 列（令和8年2月は 8 列）に ○×△。凡例「△は賛否双方あり」。議員ひとりひとりの票は無い"
     },
     {
       "assemblyId": "city-22130",
@@ -518,7 +518,7 @@
       "status": "公開",
       "format": "PDF",
       "sourceUrl": "https://www.city.hamamatsu.shizuoka.jp/gikai/r0802tei/teireikai.html",
-      "note": "令和8年2月定例会「議員賛否一覧」。文字層あり（3 ページ、会派略称＋縦書き氏名 40 名超）"
+      "note": "令和8年2月定例会「議員賛否一覧」"
     },
     {
       "assemblyId": "city-23100",
@@ -527,7 +527,7 @@
       "status": "公開",
       "format": "HTML 表",
       "sourceUrl": "https://www.city.nagoya.jp/shikai/shingi/1030858/index.html",
-      "note": "市会だより第172号（6月定例会）「提出案件の賛否」: 会派名・議員名・選出区 × 議員提出議案／市長提出案件、値は 賛成／反対／欠席／議長のため議決に参加できない（88 名）。議案ごとではなく「案件群」単位に見える → 議案単位の個人票かは要確認"
+      "note": "市会だより第172号（6月定例会）「提出案件の賛否」。会派名・議員名・選出区ごとに、賛成／反対／欠席などが載る（88 名）。1 議案ごとの票かどうかは未確認"
     },
     {
       "assemblyId": "city-26100",
@@ -552,7 +552,7 @@
       "kind": "municipal",
       "label": "堺市",
       "status": "会派別",
-      "format": "HTML → 個票",
+      "format": "HTML",
       "sourceUrl": "https://www.city.sakai.lg.jp/shigikai/kekka/giketsukekka/index.html",
       "note": "「主な議案に対する会派等の賛否一覧」（主な議案のみ）"
     },
@@ -582,7 +582,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://www.city.hiroshima.lg.jp/gikai/nittei/1027907/1043766.html",
-      "note": "令和7年第3回定例会「各会派の賛否態度」PDF（`sanpi09.pdf`）"
+      "note": "令和7年第3回定例会「各会派の賛否態度」PDF"
     },
     {
       "assemblyId": "city-40100",
@@ -591,7 +591,7 @@
       "status": "会派別",
       "format": "PDF",
       "sourceUrl": "https://www.city.kitakyushu.lg.jp/sigikai/menu11_00089.html",
-      "note": "令和8年6月定例会「会議結果一覧（PDF）」。PDF 本文を確認（2026-09-09、#671）: 表頭が「各会派の賛否状況」で会派 8 列に ○×△―。凡例「△賛否双方あり／―欠席等により賛否表明なし」。議員個人の票は無い"
+      "note": "令和8年6月定例会「会議結果一覧（PDF）」。「各会派の賛否状況」として会派 8 列に ○×△―。凡例「△賛否双方あり／―欠席等により賛否表明なし」。議員ひとりひとりの票は無い"
     },
     {
       "assemblyId": "city-40130",
@@ -609,7 +609,7 @@
       "status": "公開",
       "format": "HTML 表（議員ページ）",
       "sourceUrl": "https://kumamoto-shigikai.jp/namelist/pub/detail.aspx?c_id=3&mem_id=148&lsttype=1",
-      "note": "議員ごとのページに「賛否一覧 ○賛成 ×反対 －議長・欠席・除斥・退席」（会議名・議案・備考・賛否）。議案一覧側は結果のみ。賛否は画像アイコンで表現（alt の有無は未確認）"
+      "note": "議員ごとのページに「賛否一覧 ○賛成 ×反対 －議長・欠席・除斥・退席」がある。議案一覧のページは結果だけ"
     }
   ]
 }

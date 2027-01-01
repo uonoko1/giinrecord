@@ -90,12 +90,12 @@ describe("衆院議員ページ 会派の態度（推定）", () => {
     renderPage();
     expect(document.querySelectorAll('[data-tone="yes"], [data-tone="no"]')).toHaveLength(0);
   });
-  it("タブは 本人の記録（すべて / 採決 / 提出法案 / 質問主意書 / 発言 / 委員会の役職 / 役職）と 所属会派の記録（会派の態度）に分かれる（#238 / #244 / #1152）", () => {
+  it("タブは 本人の記録（すべて / 採決 / 提出・賛同法案 / 質問主意書 / 発言 / 委員会の役職 / 役職）と 所属会派の記録（会派の態度）に分かれる（#238 / #244 / #1152）", () => {
     renderPage();
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual([
       "すべて5件",   // 発言は timeline に無い（#242）
       "採決0件",
-      "提出法案2件",
+      "提出・賛同法案2件",
       "質問主意書1件",
       "発言1件",
       "委員会の役職0件",
@@ -137,9 +137,9 @@ describe("衆院議員ページ 会派の態度（推定）", () => {
     await userEvent.click(screen.getByRole("tab", { name: /^会派の態度/ }));
     expect(screen.queryByRole("button", { name: /さらに表示/ })).not.toBeInTheDocument();
   });
-  it("提出法案タブは 提出者・賛成者 の行を出す", async () => {
+  it("提出・賛同法案タブは 提出者・賛成者 の行を出す", async () => {
     renderPage();
-    await userEvent.click(screen.getByRole("tab", { name: /^提出法案/ }));
+    await userEvent.click(screen.getByRole("tab", { name: /^提出・賛同法案/ }));
     expect(screen.getByLabelText("提出")).toBeInTheDocument();
     expect(screen.getByLabelText("賛同")).toBeInTheDocument();
   });

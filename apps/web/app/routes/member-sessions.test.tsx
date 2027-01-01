@@ -41,6 +41,10 @@ describe("MemberPage 回次ごとの折りたたみ（すべて）", () => {
     expect(sections.map((s) => s.querySelector("summary")?.textContent)).toEqual(["第221回国会2件", "第219回国会1件", "第216回国会1件", "第200回国会2件"]);
     expect(sections.map((s) => s.hasAttribute("open"))).toEqual([true, true, false, false]);
   });
+  it("回次の見出しに召集された年を添える。年が分からない回次には書かない", () => {
+    const { container } = render(<MemberPage detail={detail} meta={meta} sessionYears={{ 221: "2026", 200: "2019" }} />);
+    expect([...container.querySelectorAll("details.member-session summary")].map((s) => s.textContent)).toEqual(["第221回国会2026年召集2件", "第219回国会1件", "第216回国会1件", "第200回国会2019年召集2件"]);
+  });
   it("折りたたまれた回次の行もマークアップには含まれる（JS なしでも開ける。件数はページ内に残る）", () => {
     renderPage();
     expect(screen.getByText("案件 200-1204")).toBeInTheDocument();

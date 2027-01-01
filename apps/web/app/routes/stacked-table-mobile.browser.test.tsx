@@ -7,7 +7,7 @@ import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { VOTE_DISCLOSURE } from "../lib/assemblies";
-import type { LocalRollCallSummary } from "../lib/data-contract";
+import type { LocalRollCallSummary, RollCallSummary } from "../lib/data-contract";
 import localMembers from "../test-fixtures/assemblies/members-index.json";
 import type { MemberSummary } from "../lib/dataset";
 import { dataset } from "../test-fixtures/dataset";
@@ -15,6 +15,8 @@ import Assemblies from "./assemblies";
 import { AssemblyPage } from "./assembly";
 import { CoveragePage } from "./coverage";
 import { LocalRollCallsPage } from "./local-rollcalls";
+import dietIndex from "../test-fixtures/data/rollcalls/index.json";
+import { RollCallsPage } from "./rollcalls";
 
 /** jsdom は `@media` も幅も解かないので、本番の markup と CSS を Chromium に当てて測る。 */
 const app = join(__dirname, "..");
@@ -43,6 +45,10 @@ const LONG_DISTRICT = "奈半利町・田野町・安田町・北川村・馬路
 
 const inRouter = (page: React.ReactNode) => renderToStaticMarkup(<MemoryRouter>{page}</MemoryRouter>);
 const rollCalls = inRouter(<LocalRollCallsPage assembly={assembly} rollCalls={TITLES.map((t, i) => rollCall(i + 1, t))} />);
+const shugiinVote = { ...(dietIndex as RollCallSummary[])[0]!, id: "221-0313-h002", house: "shugiin" as const };
+const dietRollCalls = inRouter(
+  <RollCallsPage rollcalls={[...(dietIndex as RollCallSummary[]), shugiinVote]} session={undefined} onSessionChange={() => {}} meta={null} sessionYears={Object.fromEntries((dietIndex as RollCallSummary[]).map((r) => [r.session, "2026"]))} />,
+);
 const disclosure = inRouter(<Assemblies data={dataset} />);
 const coverage = inRouter(<CoveragePage data={dataset} />);
 const DIET = 'table[aria-label="国会の収録範囲"]';
@@ -92,6 +98,15 @@ describe("スマホ幅では、列の多い表の 1 行を 1 かたまりに積�
       }));
       expect(Math.min(...title)).toBeGreaterThan(20);
       expect(sessionLines).toEqual([1, 1]);
+      expect(over).toBe(0);
+    });
+
+    it(`${width}px: 国会の採決の一覧は、選ぶ欄に回次の年が付いても横にはみ出さない`, async () => {
+      const { selects, over } = await open(dietRollCalls, width, async (page) => ({
+        selects: await page.locator(".rollcalls-filter select").count(),
+        over: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      }));
+      expect(selects).toBe(2);
       expect(over).toBe(0);
     });
 

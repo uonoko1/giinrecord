@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { dynamicImports, metaGlobs, valueImports } from "../test-tools/value-imports";
-import { assemblyPaths, memberPaths, readAssemblies, readLocalAssemblyMeta, readLocalAssemblyMetas, readAssemblySessions, readLocalRollCall, readLocalRollCallIndex, readLocalRollCallSummaries, localRollCallPaths, movedRollCallPaths, readLinkedRecordCounts, readMemberDetail, readMeta, readRollCall, readSangiinVoteLinkStats, readShugiinBillNameStats, readUnmatchedSpeechStats, rollCallPaths } from "./data-files";
+import { assemblyPaths, memberPaths, readAssemblies, readLocalAssemblyMeta, readLocalAssemblyMetas, readAssemblySessions, readLocalRollCall, readLocalRollCallIndex, readLocalRollCallSummaries, localRollCallPaths, movedRollCallPaths, readLinkedRecordCounts, readMemberDetail, readMeta, readRollCall, readSessionYears, readSangiinVoteLinkStats, readShugiinBillNameStats, readUnmatchedSpeechStats, rollCallPaths } from "./data-files";
 import { MOVED_ROLL_CALLS } from "./moved-roll-calls";
 
 const fixtures = fileURLToPath(new URL("../test-fixtures/data", import.meta.url));
@@ -88,6 +88,16 @@ describe("readRollCall", () => {
   it("パス区切りを含む session / id は読まない", async () => {
     expect(await readRollCall(fixtures, "../members", "index")).toBeNull();
     expect(await readRollCall(fixtures, "221", "../index")).toBeNull();
+  });
+});
+
+describe("readSessionYears", () => {
+  it("収録している回次だけ、召集された年を返す", async () => {
+    const data = fileURLToPath(new URL("../../../../data", import.meta.url));
+    expect(await readSessionYears(data, [208, 217])).toEqual({ 208: "2022", 217: "2025" });
+  });
+  it("表が無ければ空", async () => {
+    expect(await readSessionYears(missing, [217])).toEqual({});
   });
 });
 

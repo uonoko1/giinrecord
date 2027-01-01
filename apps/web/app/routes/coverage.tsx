@@ -624,7 +624,7 @@ function LossyNameSection({ local, metas }: { local: LocalCoverage[]; metas: Loc
         字が落ちたまま名簿に突き合わせた氏名
       </h2>
       <p className="card__body">
-        地方議会の表決結果は PDF で公表されており、氏名の字が PDF の文字層に入っていないことがあります。
+        地方議会の表決結果は PDF で公表されており、氏名の字の一部を PDF から読み取れないことがあります。
         名簿の氏名にその並びが順序どおり含まれていれば議員に突き合わせるので、
         <strong>字が落ちたままでも表決は議員ページに出ます</strong>。
         いま収録している <span className="num">{n(rows.length)}</span> 議会・表決{" "}

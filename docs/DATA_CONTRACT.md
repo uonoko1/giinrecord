@@ -101,7 +101,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - Web の判（Stamp）は `mapped` がある行だけ賛成／反対／投票なしの色を使い、無い行は中立の判にする。どちらも判の文字は `raw`、隣に `legend` を必ず添える。
 - `AssemblySession.id` は議会内で一意（例 `399`、`2026-06`）、`label` は原文（例「令和8年2月定例会（第399回）」）、`date` はその会期の最終議決日（ISO）、`rollcalls` はその会期の表決件数、`sourceUrl` は会期の表決結果ページ、`fetchedAt` は取得日時（ISO）。
 - 議員ページはビルド時に `assemblies/{assemblyId}/rollcalls/index.json` も読み、`voteSubject` / `committeeReport`（あれば）を rollCallId で timeline に結合して採決行に注記する（#204。下の「賛否の対象」）。徳島の請願は `committeeResult`（委員会審査結果）を同じ場所に注記する。凡例の ○ がその結果への起立だから。ファイルが無い議会（結合できない場合）は従来どおり表示する。
-- 個人別表決の公開状況（公開／会派別／総数のみ／不明）は `data/` ではなく `apps/web/app/data/vote-disclosure.json`（#128 の調査表 `docs/research/local-assemblies.md` から機械的に起こしたもの。調査日付き）。`/assemblies/` が事実として表示する。
+- 個人別表決の公開状況（公開／会派別／総数のみ／不明）は `data/` ではなく `apps/web/app/data/vote-disclosure.json`（#128 の調査表 `docs/research/local-assemblies.md` から起こしたもの。調査日付き。画面に出るので、作る人向けの言葉は書かず、調べ方は調査表に残す）。`/assemblies/` が事実として表示する。
 
 ### 地方議会の採決の URL（Issue #791。**国会の `/rollcalls` とは分ける**）
 
