@@ -44,7 +44,7 @@ const nomination: MemberNomination = { id: "221-0218-s001", house: "shugiin", se
 const searchable = Object.fromEntries(
   Object.entries({ 衆院議員: shugiin, 参院議員: sangiin, 地方議員: localMember }).map(([name, detail]) => [
     name,
-    renderToStaticMarkup(<MemberPage nominations={detail === localMember ? [] : [nomination]} meta={meta} speechCount={19} detail={{ ...(detail as unknown as MemberDetail), ...(detail === shugiin && { terms: [{ ...shugiin.terms[0], district: "東京10", group: "自由民主党・無所属の会" }] as MemberDetail["terms"] }), timeline: Array.from({ length: SEARCH_FROM + 1 }, () => detail.timeline.find((e) => "title" in e)) } as MemberDetail} />),
+    renderToStaticMarkup(<MemberPage nominations={detail === localMember ? [] : [nomination]} meta={meta} speechCount={19} detail={{ ...(detail as unknown as MemberDetail), ...(detail === shugiin && { terms: [{ ...shugiin.terms[0], district: "（比）北陸信越", group: "自由民主党・無所属の会" }] as MemberDetail["terms"] }), timeline: Array.from({ length: SEARCH_FROM + 1 }, () => detail.timeline.find((e) => "title" in e)) } as MemberDetail} />),
   ]),
 );
 
@@ -125,7 +125,8 @@ describe("スマホの最初の画面", () => {
       ]),
     );
     expect(field).toBe(1);
-    expect(bottom).toBeLessThan(667);
+    // 書体を当てないこの画面は、本番より 50px ほど上に出る（2027-01 に衆議院の全員で測った差）
+    expect(bottom).toBeLessThan(667 - 50);
     expect(width).toBe(375);
   });
 

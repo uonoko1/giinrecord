@@ -50,6 +50,7 @@ describe("議員ページの記録を件名で絞る", () => {
     await user.type(box(), "消費税");
     expect(rows()).toEqual(["消費税法の一部を改正する法律案", "消費税の特例に関する法律案", "消費税の廃止法案"]);
     expect(status()).toHaveTextContent(`「消費税」に一致 3 件（この議員の、件名のある記録 ${SEARCH_FROM + 4} 件のうち）`);
+    expect(screen.getByText(/言い方の違う件名/)).toBeInTheDocument();
   });
 
   it("前の回次にある一致も、開いた状態で見せる。利用者が閉じたあとに打ち直しても同じ", async () => {
@@ -74,13 +75,13 @@ describe("議員ページの記録を件名で絞る", () => {
   });
 
   it("賛否の絞り込みと組み合わせ、それぞれの母数を書く", async () => {
-    const user = open();
+    const user = open([...TIMELINE, vote("別の法律案", 222, "反対")]);
     await user.click(screen.getByRole("tab", { name: /^採決/ }));
     await user.click(screen.getByRole("button", { name: "反対" }));
     await user.type(box(), "消費税");
     expect(rows()).toEqual(["消費税法の一部を改正する法律案"]);
-    expect(status()).toHaveTextContent("「消費税」に一致 1 件（この議員の採決（反対） 1 件のうち）");
-    expect(screen.getByText(/件が「反対」です/)).toHaveTextContent(`${SEARCH_FROM + 3}件のうち1件が「反対」です。`);
+    expect(status()).toHaveTextContent("「消費税」に一致 1 件（この議員の採決（反対） 2 件のうち）");
+    expect(screen.getByText(/件が「反対」です/)).toHaveTextContent(`${SEARCH_FROM + 4}件のうち2件が「反対」です。`);
     expect(screen.getByRole("button", { name: /ほかの記録に 2 件/ })).toBeInTheDocument();
   });
 
@@ -95,6 +96,10 @@ describe("議員ページの記録を件名で絞る", () => {
       await user.click(screen.getByRole("tab", { name: tab }));
       expect(screen.getByText(/略称「給特法」/)).toBeInTheDocument();
     }
+    await user.clear(box());
+    await user.type(box(), "教職員");
+    expect(rows()).toEqual(["教職員の給与の特別措置法案"]);
+    expect(screen.queryByText(/法律の略称と名称の出典/)).not.toBeInTheDocument();
   });
 
   it("略称の一覧を読み終えるまで「無い」と言わず、読めなかったら、そう書く", async () => {

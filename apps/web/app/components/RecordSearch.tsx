@@ -4,6 +4,7 @@ import type { TimelineEntry } from "../lib/data-contract";
 import { formatYearMonth } from "../lib/format";
 import { LAW_TITLES_PATH, type LawTitlesFile } from "../lib/law-titles";
 import { type FoundRecords, hasTitle, isOnlyNumbered, recordedMonths, searchRecords, type TitledEntry } from "../lib/record-search";
+import { matchedLawNames } from "../lib/title-search";
 import { useSearchedList } from "../lib/use-searched-list";
 import { LawNameSource, MatchedLawNames } from "./MatchedLawNames";
 import { TitleSearch } from "./TitleSearch";
@@ -61,6 +62,7 @@ export function RecordSearch({ searched, scope, total, shown, nominations, hasSp
         below={[{ what: "内閣総理大臣の指名の投票", count: nominations }]}
         pending={pending}
       />
+      {found && shown > 0 && <p className="note">言い方の違う件名（「原発」と「原子力」など）は入っていません。</p>}
       {elsewhere > 0 && (
         <button type="button" className="member-more-button" onClick={onSearchAll}>
           この議員のほかの記録に {elsewhere.toLocaleString("ja-JP")} 件あります
@@ -82,7 +84,7 @@ export function RecordSearch({ searched, scope, total, shown, nominations, hasSp
 }
 
 /** 略称か別の名称で見つかった行があるときだけ、その出典を出す。 */
-export function FoundLawNameSource({ searched: { found, laws } }: { searched: SearchedRecords }) {
+export function FoundLawNameSource({ searched: { found, laws, query } }: { searched: SearchedRecords }) {
   if (!found || typeof laws === "string" || !laws.source) return null;
-  return [...found.hits].some((e) => hasTitle(e) && laws.titles[e.title]) ? <LawNameSource source={laws.source} /> : null;
+  return [...found.hits].some((e) => hasTitle(e) && matchedLawNames(e.title, laws.titles[e.title], query).length > 0) ? <LawNameSource source={laws.source} /> : null;
 }
