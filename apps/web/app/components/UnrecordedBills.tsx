@@ -1,36 +1,18 @@
-import { useEffect, useState } from "react";
-import { readJsonOrNull } from "../lib/districts";
+import { useState } from "react";
 import { searchTitles } from "../lib/title-search";
 import { decidedInSangiin, UNRECORDED_BILLS_PATH, type UnrecordedBill } from "../lib/unrecorded-bills";
+import { useSearchedList } from "../lib/use-searched-list";
 import { MatchedLawNames } from "./MatchedLawNames";
 import { MoreButton } from "./MoreButton";
 
 const FOLD = 10;
 
-type Loaded = readonly UnrecordedBill[] | "loading" | "failed";
 export type UnrecordedHits = readonly UnrecordedBill[] | "failed";
 
-async function fetchBills(): Promise<Loaded> {
-  const url = `/${UNRECORDED_BILLS_PATH}`;
-  return (await readJsonOrNull<UnrecordedBill[]>(await fetch(url), url)) ?? "failed";
-}
-
-/** 採決のページが無い議案のうち、検索に一致するもの。一覧は、はじめて検索したときに読む。 */
+/** 採決のページが無い議案のうち、検索に一致するもの。 */
 export function useUnrecordedHits(query: string): UnrecordedHits {
-  const [bills, setBills] = useState<Loaded>("loading");
-  const searching = query.trim() !== "";
-  useEffect(() => {
-    if (!searching) return;
-    let live = true;
-    fetchBills()
-      .catch((): Loaded => "failed")
-      .then((loaded) => live && setBills(loaded));
-    return () => {
-      live = false;
-    };
-  }, [searching]);
-
-  if (!searching || bills === "loading") return [];
+  const bills = useSearchedList<UnrecordedBill[]>(UNRECORDED_BILLS_PATH, query);
+  if (query.trim() === "" || bills === "loading") return [];
   return bills === "failed" ? bills : searchTitles(bills, query, (b) => b.title, (b) => b.laws).hits;
 }
 

@@ -120,6 +120,8 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 - **地方の会期 id は議会内でしか一意でない。** `2026-06` は鳥取にも他県にもありうる。`/rollcalls/2026-06` は**どの県か決まらない**。`assemblyId` を前に置いて初めて一意になる。
 - **1 画面に 1,777 件（国会 408 ＋ 地方 1,369）を混ぜると、どの議会の記録を見ているのか分からなくなる。** 議会ごとに分ければ最大 365 件（三重）。
 
+検索したときだけは、`/rollcalls` の国会の一覧の下に「地方議会の表決」の欄を別に出し、行ごとに議会名を書いて上の URL へつなぐ（国会の件数には入れない）。読むのはビルドが作る `/data/assemblies/rollcall-titles.json`（`scripts/local-titles.ts`）。
+
 **採決 1 件の id をそのまま URL に使う**（`{assemblyId}-{sessionId}-{議決日}-{種別}-{番号}`）。**日本語が入る**（「乙第40号議案」）ので percent-encode されるが、`data/` のファイル名と同じ文字列なので**変換表を持たなくてよい**（変換表は、それ自体がずれる）。地方 11 県 1,369 件で id はすべて一意（重複 0）、パス区切り・親参照を含む id は 0 件、encode 後の最長は 626 文字。
 
 **id から会期のディレクトリを組み立てない。** `{assemblyId}-{sessionId}-…` に見えるが、**`sessionId` 自体が `-` を含む議会がある**（佐賀 `2026-06-teirei-list06680`）ので id を分割しても会期は復元できない。`readLocalRollCall` は **`rollcalls/index.json` を引いて `sessionId` を得る**（これが唯一の正しい経路で、URL から任意のファイル名が渡ることもない）。
