@@ -91,8 +91,9 @@
 /* 衆院: 議員ごとの賛否が残るのは記名投票だけである旨の注記（表紙直下） */
 .member-notice { margin: 14px 20px 0; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--ink); border: 1px dashed var(--est-line); background: var(--est-bg); }
 /* 件名の検索（/rollcalls と同じ部品）。最初の画面に記録が入るように、見出しは欄の左に置く */
-.member-search { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.member-search { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 6px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .member-search .title-search { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 10px; width: 100%; }
+.member-search .title-search__input { padding-top: 5px; padding-bottom: 5px; }
 .member-search .title-search > .note { grid-column: 1 / -1; }
 .member-search .title-search > .note:not(:empty) { margin-top: 6px; }
 .member-tab-note { padding: 12px 20px 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
@@ -141,16 +142,17 @@
 .member-referral { display: block; }
 .member-referral + .member-referral { margin-top: 6px; }
 
+/* 最初の画面に記録が入るように、公式のリンクと比較のボタン、会派の態度と件数を 1 段に並べる */
+.member-profile { display: inline-block; margin-right: 16px; }
+.member-cover .compare-add { display: inline-flex; }
+.member-tabgroup[data-category="group"] .member-tab { flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; }
+
 /* スマホ幅では、最初の画面に記録が入るように表紙とタブの縦を詰める。情報と文字の大きさは変えない */
 @media (max-width: 479px) {
   .member-kana { margin-top: 12px; }
   .member-profile, .compare-add { padding-bottom: 10px; }
   .member-notice { margin-top: 10px; padding-top: 8px; padding-bottom: 8px; }
-  .member-search { padding-top: 6px; }
-  .member-search .title-search__input { padding-top: 5px; padding-bottom: 5px; }
   .member-counts { margin-top: 12px; padding: 12px 0; }
-  .member-profile { display: inline-block; margin-right: 16px; }
-  .member-cover .compare-add { display: inline-flex; }
   /* 「すべて」と本人の記録を同じ段に置く。見出しは本人の記録の上だけに付く */
   .member-tabbar { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: flex-start; }
   .member-tab { min-width: 3.5em; padding: 6px 6px 4px; }
@@ -160,6 +162,5 @@
   .member-tabgroup[data-category="self"] { flex: 1 1 0; margin-top: 0; }
   .member-tabgroup[data-category="self"] :is(.member-tabcat, .member-tabs) { padding-left: 0; }
   .member-tabgroup[data-category="group"] { flex: 0 0 100%; margin-top: 6px; }
-  .member-tabgroup[data-category="group"] .member-tab { flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; }
   .member-session-head, .member-date { margin-top: 12px; }
 }
