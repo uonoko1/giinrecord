@@ -1,0 +1,84 @@
+import { createContext, useContext, useMemo, useState } from "react";
+import { Link } from "react-router";
+import type { TimelineEntry } from "../lib/data-contract";
+import { formatYearMonth } from "../lib/format";
+import { LAW_TITLES_PATH, type LawTitlesFile } from "../lib/law-titles";
+import { type FoundRecords, hasTitle, recordedMonths, searchRecords, type TitledEntry } from "../lib/record-search";
+import { useSearchedList } from "../lib/use-searched-list";
+import { LawNameSource, MatchedLawNames } from "./MatchedLawNames";
+import { TitleSearch } from "./TitleSearch";
+
+export type SearchedRecords = {
+  titled: readonly TitledEntry[];
+  query: string;
+  setQuery: (query: string) => void;
+  /** 打っていなければ null */
+  found: FoundRecords | null;
+  laws: LawTitlesFile | "loading" | "failed";
+};
+
+const NO_LAWS: LawTitlesFile = { titles: {} };
+
+/** 地方の表決の検索は、ほかのページでも法律の略称を見ない。 */
+export function useSearchedRecords(timeline: readonly TimelineEntry[], local: boolean): SearchedRecords {
+  const [query, setQuery] = useState("");
+  const titled = useMemo(() => timeline.filter(hasTitle), [timeline]);
+  const fetched = useSearchedList<LawTitlesFile>(LAW_TITLES_PATH, local ? "" : query);
+  const laws = local ? NO_LAWS : fetched;
+  const found = useMemo(() => searchRecords(titled, query, typeof laws === "string" ? undefined : laws.titles), [titled, query, laws]);
+  return { titled, query, setQuery, found, laws };
+}
+
+const Searched = createContext<SearchedRecords | null>(null);
+export const SearchedProvider = Searched.Provider;
+
+/** 件名に無い略称や旧名称で見つかった行に、その名称を出す。 */
+export function FoundByLawName({ title }: { title: string }) {
+  const searched = useContext(Searched);
+  if (!searched?.found || typeof searched.laws === "string") return null;
+  return <MatchedLawNames title={title} laws={searched.laws.titles[title]} query={searched.query} />;
+}
+
+/** 検索欄と、いまのタブ・賛否で何件中何件か。`shown` は画面に残る件数、`nominations` は件数に入れない指名の投票。 */
+export function RecordSearch({ searched, scope, total, shown, nominations, hasSpeeches, onSearchAll }: { searched: SearchedRecords; scope: string; total: number; shown: number; nominations: number; hasSpeeches: boolean; onSearchAll: () => void }) {
+  const { titled, query, setQuery, found, laws } = searched;
+  const elsewhere = found ? found.hits.size - shown : 0;
+  const pending = laws === "loading";
+  const [from, to] = recordedMonths(titled).map(formatYearMonth);
+  return (
+    <div className="member-search">
+      <TitleSearch
+        label="件名"
+        placeholder="件名でさがす（例：予算）"
+        scope={scope}
+        query={query}
+        onQuery={setQuery}
+        shown={shown}
+        split={found?.split ?? false}
+        total={total}
+        below={[{ what: "内閣総理大臣の指名の投票", count: nominations }]}
+        pending={pending}
+      />
+      {elsewhere > 0 && (
+        <button type="button" className="member-more-button" onClick={onSearchAll}>
+          この議員のほかの記録に {elsewhere.toLocaleString("ja-JP")} 件（すべての記録でさがす）
+        </button>
+      )}
+      {found?.hits.size === 0 && nominations === 0 && !pending && (
+        <p className="note">
+          この議員の記録は、{from}から{to}までの分を載せています。{hasSpeeches && "発言の中身はさがしていません。"}ここに載っていない採決や法案もあるので、賛否を示していないとは限りません。{" "}
+          <Link to="/rollcalls" state={{ query }}>
+            採決の一覧で「{query}」をさがす
+          </Link>
+        </p>
+      )}
+      {found && laws === "failed" && <p className="note">法律の略称の一覧は、取得に失敗しました。略称では見つからないことがあります。</p>}
+    </div>
+  );
+}
+
+/** 略称か別の名称で見つかった行があるときだけ、その出典を出す。 */
+export function FoundLawNameSource({ searched: { found, laws } }: { searched: SearchedRecords }) {
+  if (!found || typeof laws === "string" || !laws.source) return null;
+  return [...found.hits].some((e) => hasTitle(e) && laws.titles[e.title]) ? <LawNameSource source={laws.source} /> : null;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useNavigate, useSearchParams } from "react-router";
+import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useLocation, useNavigate, useSearchParams } from "react-router";
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex, readSessionYears } from "../lib/data-files";
@@ -117,6 +117,11 @@ export function RollCallsPage({
   const plenary = house === "" ? plenaryName(rollcalls, session) : `${HOUSE_NAME[house]}本会議`;
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
+  // 議員ページの検索から来たときの言葉。打った言葉はアクセスの記録に残さないよう、URL には載せない
+  const handed = (useLocation().state as { query?: unknown } | null)?.query;
+  useEffect(() => {
+    if (typeof handed === "string") setQuery(handed);
+  }, [handed]);
   const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
   const unrecorded = useUnrecordedHits(query);
   const local = useLocalHits(query);
