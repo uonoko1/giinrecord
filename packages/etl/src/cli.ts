@@ -19,7 +19,7 @@ import { billListUrl, committeeBills, fetchBills, matchBillResults, toBillDecisi
 import { matchSpeeches, speechRosters } from "./match-speeches.ts";
 import { matchBills } from "./match-bills.ts";
 import { addShugiinBillPage, fetchShugiinBills, shugiinBillListUrl } from "./sources/shugiin-bills.ts";
-import { resolveShugiinGroup } from "./sources/shugiin-groups.ts";
+import { fetchOfficialGroupNames, type OfficialGroupNames } from "./sources/shugiin-groups.ts";
 import { matchShugiinBills } from "./match-shugiin-bills.ts";
 import { fetchShugiinQuestions, shugiinQuestionListUrl } from "./sources/shugiin-questions.ts";
 import { fetchSangiinQuestions, sangiinQuestionListUrl } from "./sources/sangiin-questions.ts";
@@ -34,7 +34,7 @@ import { pastCabinetRoles, readCabinetHistory } from "./match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "./sources/kantei-past-cabinets.ts";
 import { buildDataset, mergeRosters, rosterSessionsFor, type Roster } from "./aggregate.ts";
 import { continueShugiinRoster } from "./shugiin-roster.ts";
-import { narrowGroupChanges } from "./shugiin-group-changes.ts";
+import { narrowGroupChanges, withFullGroupNames } from "./shugiin-group-changes.ts";
 import { dietAssemblies, readSessionsOnDisk, readShugiinRosterAsOf, validateDataset, writeDataset } from "./dataset.ts";
 import { carriedTenureVerified, dropCarriedCommitteeRoles, dropCarriedSpeeches, formerStances, lostBillFields, lostDecisions, lostMemberFields, lostSessionEntries, lostTimelineEntries, lostVoteMatches, planSessions, readCarried, readRollCallIndex, readSessionCounts, restoreDecisions, rosterCoveredSessions, sessionsWithoutRoster, shugiinBillSessions, unmatchedMagnitudeExceeded, unmatchedMagnitudeLimit } from "./sessions.ts";
 import { readMemberIndex } from "./local-assemblies.ts";
@@ -119,10 +119,13 @@ warnUnknownGroups("", "sangiin-groups.ts", groupsUnknown);
 // 会期の途中で外れた人も、総選挙で外れた人も、元職として残す（#1045）。
 const listedSessions = await currentDietSessions(DATA);
 const dietSessions = listedSessions.map(({ session, convened }) => ({ session, convened }));
-const shugiinToday = await fetchShugiinMembers(memberSession);
-const shugiinPrevious = carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => ({
-  ...m, terms: m.terms.map((t) => ({ ...t, group: resolveShugiinGroup(t.group) })),
-}));
+const officialGroups = await fetchOfficialGroupNames().catch((e: Error): OfficialGroupNames => {
+  console.warn(`::warning::衆院の会派の一覧が読めないので、対応表だけで正式名称にする: ${e.message}`);
+  return new Map();
+});
+const shugiinListed = await fetchShugiinMembers(memberSession);
+const shugiinToday = { ...shugiinListed, members: shugiinListed.members.map((m) => withFullGroupNames(m, officialGroups)) };
+const shugiinPrevious = carried.members.filter((m) => m.house === "shugiin").map(({ timeline: _timeline, ...m }) => withFullGroupNames(m, officialGroups));
 const shugiin = continueShugiinRoster({ asOf: await readShugiinRosterAsOf(DATA), session: Math.max(...onDisk), members: shugiinPrevious }, shugiinToday, memberSession, listedSessions.find((s) => s.session === memberSession));
 const shugiinCovered = rosterCoveredSessions(shugiin.members);
 // 衆院の発言と委員会を取る回次。targets のうち名簿が覆う回次と、常に memberSession（#236）。
@@ -132,7 +135,7 @@ console.log(`shugiin: ${shugiinToday.members.length} members in roster (as of ${
 for (const m of shugiin.members) {
   if (!m.current && shugiinPrevious.some((p) => p.id === m.id && p.current !== false)) console.warn(`shugiin: ${m.id} ${m.name} is no longer in the roster; kept as a former member (last listed as of ${m.lastListedAsOf ?? "unknown"})`);
 }
-const shugiinGroupsUnknown = unmatchedShugiinGroups(shugiin.members);
+const shugiinGroupsUnknown = unmatchedShugiinGroups(shugiin.members, officialGroups);
 warnUnknownGroups("shugiin ", "shugiin-groups.ts", shugiinGroupsUnknown);
 
 // 名簿がその回次の在職を確認できない targets の回次（#1247）。参院名簿は第216回以降しか公開されていない。

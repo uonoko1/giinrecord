@@ -1,9 +1,11 @@
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Bill, GroupChange, Member, Speech } from "@seiji-kiroku/shared";
 import { matchSpeeches } from "../src/match-speeches.ts";
+import { SHUGIIN_GROUPS } from "../src/sources/shugiin-groups.ts";
 import { groupChangesOf, groupChangeViolations, narrowGroupChanges, stanceOf } from "../src/shugiin-group-changes.ts";
-import { type EtlRun, runEtl } from "./shugiin-etl-run.ts";
+import { checkAfter, type EtlRun, runEtl } from "./shugiin-etl-run.ts";
 
 /** 会期の途中で会派が変わった衆院議員の「会派の態度」は、議決の日に居た会派のものだけを出す。 */
 const [JIMIN, ISHIN, KYOSAN] = ["自由民主党・無所属の会", "日本維新の会", "日本共産党"];
@@ -47,6 +49,41 @@ test("会議録の発言に付いた会派で、間の議決もどちらの会�
   assert.deepEqual((await stances(BEFORE, spoken, nextSession)).moved, expected);
 });
 
+/** 対応表に無い会派が現れた日。名簿は略称「新党」、議案のページと公式の一覧は正式名称「新党クラブ」と書く。 */
+const NEW_BILLS = AFTER.bills!.map((b) => (b.id.endsWith("4") ? { ...b, shugiinGroupStance: { ...b.shugiinGroupStance!, no: [ISHIN, "新党クラブ"] } } : b));
+const LISTED: EtlRun = { ...AFTER, roster: [member("残留", KYOSAN), member("移籍", "新党")], bills: NEW_BILLS, groupNames: { ...SHUGIIN_GROUPS, 新党: "新党クラブ" } };
+const UNLISTED: EtlRun = { ...LISTED, groupNames: undefined };
+const FULL = { changes: [{ from: KYOSAN, to: "新党クラブ", lastSeen: "2027-02-01", firstSeen: "2027-03-01" }], moved: { 1: `${KYOSAN} 反対`, 4: "新党クラブ 反対" } };
+const unnamed = async (...runs: EtlRun[]) => (JSON.parse(await readFile(`${(await runEtl(runs)).data}/unmatched-groups.json`, "utf8")) as { group: string }[]).map((g) => g.group);
+
+test("対応表に無い会派も、公式の一覧に載っていれば、その日から正式名称で出る", async () => {
+  const { stayed: _stayed, ...got } = await stances(BEFORE, LISTED);
+  assert.deepEqual(got, FULL);
+  assert.deepEqual(await unnamed(BEFORE, LISTED), []);
+});
+
+test("公式の一覧に載るまでは略称で出し、載った日に正式名称になる。移籍が 2 回にならず、態度の行も落ちない", async () => {
+  for (const day of [UNLISTED, { ...LISTED, groupNames: null }]) {
+    assert.deepEqual(await unnamed(BEFORE, day), ["新党"]);
+    const { stayed: _stayed, ...got } = await stances(BEFORE, day, LISTED);
+    assert.deepEqual(got, FULL);
+  }
+});
+
+test("略称のまま公開した日、対応表に足していない会派がある日、一覧が読めない日は、公開のあとの照合が赤になる", async () => {
+  assert.deepEqual(await checkAfter([BEFORE], BEFORE).then(({ code }) => code), 0);
+  const red = async (runs: EtlRun[], day: EtlRun) => {
+    const { code, log } = await checkAfter(runs, day);
+    assert.equal(code, 1);
+    return log;
+  };
+  assert.match(await red([BEFORE, UNLISTED], UNLISTED), /略称のまま公開した: 新党 https/);
+  const added = await red([BEFORE, LISTED], LISTED);
+  assert.match(added, /対応表に無いか、名前が違う会派がある: 新党＝新党クラブ/);
+  assert.doesNotMatch(added, /略称のまま公開した/);
+  assert.match(await red([BEFORE], { ...BEFORE, groupNames: null }), /会派の一覧が読めない/);
+});
+
 const CHANGED: GroupChange = { from: KYOSAN, to: JIMIN, lastSeen: "2027-02-01", firstSeen: "2027-03-01" };
 const spokenIn = (...rows: [string, string][]) => narrowGroupChanges([member("移籍", JIMIN, { groupChanges: [CHANGED] })], rows.map(([group, date]) => ({ ...speech("移籍", group, date), memberId: "h_移籍" })))[0].groupChanges;
 
@@ -86,8 +123,8 @@ test("記録し始める前の変更: 泉 健太さんは 2 回、野間 健さ�
   assert.deepEqual(known("h_761d532f90", "志士の会").map((c) => [c.from, c.lastSeen, c.to, c.firstSeen]), [
     ["無所属", "2026-09-24", "志士の会", "2026-09-28"], ["中道改革連合・無所属", "2026-02-18", "無所属", "2026-09-24"],
   ]);
-  assert.equal(known("h_160953340c", "立憲").length, 1);
-  assert.deepEqual(known("h_160953340c", "日本維新の会").map((c) => [c.from, c.to]), [["立憲", "日本維新の会"], ["中道改革連合・無所属", "立憲"]]);
+  assert.equal(known("h_160953340c", "立憲民主党・無所属").length, 1);
+  assert.deepEqual(known("h_160953340c", "日本維新の会").map((c) => [c.from, c.to]), [["立憲民主党・無所属", "日本維新の会"], ["中道改革連合・無所属", "立憲民主党・無所属"]]);
 });
 
 test("同姓同名が居ても、移る前の会派で話した発言は移った本人に付く", () => {

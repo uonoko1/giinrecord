@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
 import {
+  filterByField,
   filterMembers,
   formatTermEnd,
   foldKanaGroups,
@@ -166,6 +167,16 @@ describe("otherFieldMatches", () => {
   it("党の略称は、会派名に使われる語でも照合し、どの語で探したかを分けて返す", () => {
     expect(labels("自民")).toEqual(["group 自民 1", "group 自由民主 1"]);
     expect(otherFieldMatches([{ ...members[0], group: "立憲民主・無所属" }], "立憲民主党", names).map((m) => m.term)).toEqual(["立憲民主"]);
+  });
+
+  it("党名でさがしても、衆参で会派名がちがう現職が全員数えられ、ほかの会派は混ざらない", () => {
+    const groups = ["立憲民主党・無所属", "立憲民主・無所属", "中道", "自由民主党・無所属の会", "国民民主党・新緑風会"];
+    const diet = groups.map((group) => ({ ...members[0], group }));
+    const found = (query: string) => otherFieldMatches(diet, query, names).map((m) => filterByField(diet, m, names).map((d) => d.group));
+    expect(found("立憲民主党").at(-1)).toEqual(["立憲民主党・無所属", "立憲民主・無所属"]);
+    expect(found("立民")).toEqual([["立憲民主党・無所属", "立憲民主・無所属"]]);
+    expect(found("中道改革連合")).toEqual([["中道"]]);
+    expect(found("中道")).toEqual([["中道"]]);
   });
 
   it("1 文字では返さない（氏名の打ちはじめに毎回出さない）", () => {

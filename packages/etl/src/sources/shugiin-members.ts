@@ -4,7 +4,7 @@ import iconv from "iconv-lite";
 import type { Member, MemberTerm } from "@seiji-kiroku/shared";
 import { fetchText } from "../fetch.ts";
 import type { UnmatchedGroup } from "./sangiin-members.ts";
-import { isKnownShugiinGroup, resolveShugiinGroup } from "./shugiin-groups.ts";
+import { isKnownShugiinGroup, type OfficialGroupNames, resolveShugiinGroup } from "./shugiin-groups.ts";
 
 /**
  * 衆議院の議員一覧（50音順 10 ページ、Shift_JIS）。参院と違い回次ごとのアーカイブが無く、常に「現在」の名簿 1 つしか無い。
@@ -100,11 +100,11 @@ export function parseTimesElected(cell: string): { timesElected?: number; timesE
 }
 
 /** data/unmatched-groups.json に参院分と並べて出す。 */
-export function unmatchedShugiinGroups(members: readonly Member[]): UnmatchedGroup[] {
+export function unmatchedShugiinGroups(members: readonly Member[], official?: OfficialGroupNames): UnmatchedGroup[] {
   const byGroup = new Map<string, UnmatchedGroup>();
   for (const m of members) {
     for (const t of m.terms) {
-      if (t.house !== "shugiin" || isKnownShugiinGroup(t.group)) continue;
+      if (t.house !== "shugiin" || isKnownShugiinGroup(t.group, official)) continue;
       const entry = byGroup.get(t.group) ?? { group: t.group, memberIds: [], sourceUrl: m.sourceUrl };
       if (!entry.memberIds.includes(m.id)) entry.memberIds.push(m.id);
       byGroup.set(t.group, entry);

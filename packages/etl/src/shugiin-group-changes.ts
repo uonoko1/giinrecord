@@ -1,6 +1,6 @@
 import type { GroupChange, Member, ShugiinGroupStance, Speech } from "@seiji-kiroku/shared";
 import { groupsOn } from "./group-history.ts";
-import { isSameShugiinGroup } from "./sources/shugiin-groups.ts";
+import { isSameShugiinGroup, type OfficialGroupNames, resolveShugiinGroup } from "./sources/shugiin-groups.ts";
 
 const change = (from: string, to: string, lastSeen: string, firstSeen: string): GroupChange => ({ from, to, lastSeen, firstSeen });
 const LEFT_CHUDO = (to: string) => [change("中道改革連合・無所属", to, "2026-09-28", "2026-12-28")];
@@ -14,9 +14,18 @@ const RECORDED_BEFORE: ReadonlyMap<string, readonly GroupChange[]> = new Map([
   ["h_761d532f90", [JOINED_SHISHI, change("中道改革連合・無所属", "無所属", "2026-02-18", "2026-09-24")]],
   ["h_93effd86cb", [JOINED_SHISHI]],
   ...["h_160953340c", "h_392ecbc47c", "h_45d72395e4", "h_6149a36aa6", "h_6dd73a2eb2", "h_828ba83d45", "h_91a9197df1", "h_b177ce7a15", "h_b7a7966a3d", "h_df233d889b", "h_f77d9db55c"]
-    .map((id) => [id, LEFT_CHUDO("立憲")] as const),
+    .map((id) => [id, LEFT_CHUDO("立憲民主党・無所属")] as const),
   ...["h_1c0d3a3593", "h_d7c53a303b"].map((id) => [id, LEFT_CHUDO("無所属")] as const),
 ]);
+
+/** 略称のまま残っている会派を正式名称にする。前回出力と今日の名簿の両方に当てないと、正式名称が分かった日に移籍したことになる。 */
+export function withFullGroupNames<M extends Member>(member: M, official: OfficialGroupNames): M {
+  const full = (group: string) => resolveShugiinGroup(group, official);
+  return {
+    ...member, terms: member.terms.map((t) => ({ ...t, group: full(t.group) })),
+    ...(member.groupChanges ? { groupChanges: member.groupChanges.map((c) => ({ ...c, from: full(c.from), to: full(c.to) })) } : {}),
+  };
+}
 
 /**
  * 前回出力の変更に、今日の名簿で見つかった変更を足す。`listed` は今日の名簿の本人（載っていなければ undefined）。
