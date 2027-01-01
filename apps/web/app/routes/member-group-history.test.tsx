@@ -11,7 +11,7 @@ const open = (detail: unknown, over: Partial<MemberDetail> = {}) => render(<Memb
 const moved = [{ from: "甲会派", to: "乙会派", lastSeen: "2026-11-18", firstSeen: "2026-12-28" }];
 
 describe("議員ページの会派の記録", () => {
-  it("いまの会派の横のリンクから、いつどの会派だったかの欄へ行ける", () => {
+  it("表紙のリンクから、いつどの会派だったかの欄へ行ける", () => {
     open(shugiin, { groupChanges: moved });
     const section = document.querySelector(screen.getByRole("link", { name: "前の会派" }).getAttribute("href")!)!;
     expect(section).toHaveTextContent("2026.12.28 の時点乙会派2026.11.18 の時点甲会派");

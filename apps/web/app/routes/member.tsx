@@ -634,11 +634,6 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <>
             {" ・ "}
             <a href={filterPath(detail, { group: term.group })}>{term.group}</a>
-            {!isLocalMember(detail) && groupHistory(detail).length > 0 && (
-              <>
-                （<a href={`#${GROUP_HISTORY_ID}`}>前の会派</a>）
-              </>
-            )}
           </>
         )}
         {detail.current === false && " ・ 元職"}
@@ -669,6 +664,12 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
       {!((detail.house === "shugiin" || isLocalMember(detail)) && detail.current === false) && (
         <p className="member-profile">
           <OfficialLink detail={detail} />
+          {!isLocalMember(detail) && groupHistory(detail).length > 0 && (
+            <>
+              {" ・ "}
+              <a href={`#${GROUP_HISTORY_ID}`}>前の会派</a>
+            </>
+          )}
         </p>
       )}
       {!isLocalMember(detail) && <CompareAdd memberId={detail.id} />}
