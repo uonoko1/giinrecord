@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { MemberDetail, VoteEntry } from "../lib/data-contract";
+import type { MemberNomination } from "../lib/nominations";
 import localMember from "../test-fixtures/assemblies/member-local.json";
 import sangiin from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
@@ -11,9 +12,9 @@ const base = (sangiin as unknown as MemberDetail).timeline.find((e): e is VoteEn
 const row = (title: string, value: VoteEntry["value"], groupValue?: VoteEntry["value"]): VoteEntry => ({ ...base, rollCallId: title, title, value, groupValue });
 const VOTES = [row("会派と同じ賛成", "賛成", "賛成"), row("会派と同じ反対", "反対", "反対"), row("会派と違う反対", "反対", "賛成"), row("票なし", "投票なし", "賛成"), row("会派が同数", "賛成")];
 
-async function openTab(name: RegExp, detail: MemberDetail) {
+async function openTab(name: RegExp, detail: MemberDetail, nominations: MemberNomination[] = []) {
   const user = userEvent.setup();
-  render(<MemberPage detail={detail} meta={meta} />);
+  render(<MemberPage detail={detail} meta={meta} nominations={nominations} />);
   await user.click(screen.getByRole("tab", { name }));
   return user;
 }
@@ -33,6 +34,15 @@ describe("採決のタブを賛否で絞り込む", () => {
     await user.click(chip(name));
     expect(titles()).toEqual(left);
     expect(screen.getByRole("status")).toHaveTextContent(`5件のうち${left.length}件が「${name}」です。`);
+  });
+
+  it("絞り込みは内閣総理大臣の指名より上に置き、賛否ではない指名は、絞り込んでいる間は出さない", async () => {
+    const nomination = { id: "221-0218-v001", date: "2026-02-18", title: "内閣総理大臣の指名", ballot: "見本 太郎", sourceUrl: "https://www.sangiin.go.jp/" } as unknown as MemberNomination;
+    const user = await openTab(/^採決/, detail, [nomination]);
+    const heading = screen.getByRole("heading", { name: "内閣総理大臣の指名" });
+    expect(chip("反対").compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    await user.click(chip("反対"));
+    expect(heading).not.toBeInTheDocument();
   });
 
   it("もう一度押すと、全部に戻る", async () => {

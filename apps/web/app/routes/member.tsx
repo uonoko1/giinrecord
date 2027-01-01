@@ -289,14 +289,6 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
         <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
         <section id="member-records" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {(tab === "all" || tab === "vote") && <MemberNominations nominations={nominations} />}
-          {tab === "vote" && detail.house === "shugiin" && (
-            <p className="member-tab-note">
-              会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。
-            </p>
-          )}
-          {tab === "stance" && <p className="member-tab-note">所属会派が議案情報の賛成会派・反対会派に載っていた記録です。会派の態度であり、本人の投票ではありません。</p>}
-          {tab === "speech" && speechCount > 0 && <p className="member-tab-note">本会議と委員会の発言です。会議名は会議録の原文をそのまま出します。</p>}
           <FilterChips
             label={tab === "bill" ? "付託委員会" : "賛否"}
             chips={tab === "bill" ? billView.chips : filters.map((f) => f.label)}
@@ -311,6 +303,14 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               <span className="num">{counts[tab].toLocaleString("ja-JP")}</span>件のうち<span className="num">{all.length.toLocaleString("ja-JP")}</span>件が「{voteFilter.label}」です。{voteFilter.note}
             </p>
           )}
+          {(tab === "all" || (tab === "vote" && !voteFilter)) && <MemberNominations nominations={nominations} />}
+          {tab === "vote" && detail.house === "shugiin" && (
+            <p className="member-tab-note">
+              会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。
+            </p>
+          )}
+          {tab === "stance" && <p className="member-tab-note">所属会派が議案情報の賛成会派・反対会派に載っていた記録です。会派の態度であり、本人の投票ではありません。</p>}
+          {tab === "speech" && speechCount > 0 && <p className="member-tab-note">本会議と委員会の発言です。会議名は会議録の原文をそのまま出します。</p>}
           {tab === "cabinetRole" && (
             <>
               {all.some((e) => e.kind === "cabinetRole" && !e.past) && (
