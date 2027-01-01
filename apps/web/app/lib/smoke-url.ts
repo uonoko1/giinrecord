@@ -34,6 +34,8 @@ export interface UrlSmokeTargets {
   asset: string | null;
   /** one file under data/ (null = none built) */
   data: string | null;
+  /** 画面の移動で読む、いちばん多い種類のファイルの 1 つ（無ければ null）。圧縮して届くこと */
+  loaderData: string | null;
 }
 
 export const EXPECTED_SECURITY_HEADERS: Record<string, string> = {
@@ -73,6 +75,7 @@ const pageUrl = (file: string): string => `/${file.replace(/index\.html$/, "")}`
 export function urlSmokeTargets(pageFiles: string[], otherFiles: string[]): UrlSmokeTargets {
   const asset = otherFiles.find((f) => f.startsWith("assets/"));
   const data = otherFiles.find((f) => f.startsWith("data/"));
+  const loaderData = otherFiles.find((f) => f.endsWith(".data"));
   return {
     pages: pageFiles.filter((f) => !INTERNAL_PAGE_FILES.has(f)).map(pageUrl),
     spa: [...SPA_ONLY_PATHS],
@@ -80,6 +83,7 @@ export function urlSmokeTargets(pageFiles: string[], otherFiles: string[]): UrlS
     internal: [...INTERNAL_ONLY_PATHS],
     asset: asset ? `/${asset}` : null,
     data: data ? `/${data}` : null,
+    loaderData: loaderData ? `/${loaderData}` : null,
   };
 }
 
@@ -97,6 +101,7 @@ interface Expectation {
   /** #168: served HTML must not load anything off-site (Google Fonts etc.) */
   noExternalResources?: boolean;
   cacheControl?: string;
+  compressed?: boolean;
 }
 
 /**
@@ -113,6 +118,7 @@ function expectations(t: UrlSmokeTargets): Expectation[] {
     ...(t.unknown ? [{ url: t.unknown, status: 404 as const }] : []),
     ...(t.asset ? [{ url: t.asset, status: 200 as const, cacheControl: EXPECTED_CACHE_CONTROL.assets }] : []),
     ...(t.data ? [{ url: t.data, status: 200 as const, cacheControl: EXPECTED_CACHE_CONTROL.data }] : []),
+    ...(t.loaderData ? [{ url: t.loaderData, status: 200 as const, compressed: true }] : []),
   ];
 }
 
@@ -129,6 +135,7 @@ function failuresOf(e: Expectation, r: ServedResponse): string[] {
   for (const [name, value] of Object.entries(EXPECTED_SECURITY_HEADERS)) failures.push(headerFailure(e.url, r, name, value));
   if (e.noExternalResources) for (const u of externalResourceUrls(r.body)) failures.push(`${e.url}: external resource ${u}`);
   if (e.cacheControl) failures.push(headerFailure(e.url, r, "cache-control", e.cacheControl));
+  if (e.compressed) failures.push(headerFailure(e.url, r, "content-encoding", "gzip"));
   return failures.filter((f) => f !== undefined);
 }
 
