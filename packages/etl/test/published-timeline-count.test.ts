@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { Bill, LocalMember, LocalRollCall, LocalRollCallSummary, LocalUnmatchedName, Member, MemberDetail, MemberSummary, RollCall } from "@seiji-kiroku/shared";
 import { stanceOf } from "../src/shugiin-group-changes.ts";
 import { sessionField } from "../src/aggregate.ts";
-import { readCabinetHistory } from "../src/match-past-cabinets.ts";
+import { readCabinetHistory, type PastCabinetCount } from "../src/match-past-cabinets.ts";
 import { PAST_CABINET_INDEX_URL } from "../src/sources/kantei-past-cabinets.ts";
 import { flatName } from "./published-data.ts";
 import { assertSameByMember } from "./same-by-member.ts";
@@ -338,6 +338,7 @@ const scanOnce = async () => {
     rows: 0,
     people: new Set<string>(),
     byHouse: {} as Record<string, number>,
+    peopleBySection: {} as Record<string, Set<string>>,
     bySection: {} as Record<string, number>,
     cabinets: new Set<number>(),
     sourceUrls: new Set<string>(),
@@ -384,6 +385,7 @@ const scanOnce = async () => {
         cabinet.people.add(m.id);
         cabinet.byHouse[m.house ?? "(none)"] = (cabinet.byHouse[m.house ?? "(none)"] ?? 0) + 1;
         cabinet.bySection[e.section] = (cabinet.bySection[e.section] ?? 0) + 1;
+        (cabinet.peopleBySection[e.section] ??= new Set()).add(m.id);
         cabinet.cabinets.add(e.cabinet);
         cabinet.sourceUrls.add(e.sourceUrl);
         // **行の同一性は `(議員id, 内閣の代, 区分, 役職名)`**。**同じ人に同じ役職を 2 回書いたら落ちる**
@@ -700,13 +702,11 @@ const CABINET_FLOOR = {
    * **参院 31 行 → 1 行（17 人が消え、衆院は無傷）で 9 件すべて緑。**
    * `rowsPerHouse: 1` は字義どおり「0 なら鳴る」なので、**96.8% の片院喪失を通す。**
    * 全体の 55% より**利用者には重い形**（片方の院の役職が丸ごと消えても画面は普通に見える）。
-   * **これは下限の数で塞げない**——塞ぐなら院ごとの分布を実測する必要があり、
-   * 内閣の代の遷移が 0 回なので**まだ導けない**（下の「区分ごとの下限は作っていない」と同じ理由）。
+   * 公開済みの役職が減る分は、公開の前の門（`scripts/ci/data-row-loss.mjs`）が議員 1 人ずつ見る。新しい内閣を初めて出す日には効かない。
+   * **これは下限の数で塞げない**。歴代の名簿には所属院の欄が無いので、院ごとの分布は測れない。
    *
-   * **区分ごとの下限は作っていない**——**内閣の代の遷移が 0 回なので、分布を実測から
-   * 導けない**（`committeeRole` は 8 回の遷移が在る）。**実測値に下限を合わせると、
-   * 内閣改造で人数が変わったときに偽陽性になる**（#943 / [[expected-table-is-not-a-knob]]）。
-   * **遷移が 1 回でも観測できたら、そこで区分ごとの下限を入れる。**
+   * **1 ページの中で大半が落ちる形は `thinSections` が見る**（#1288）。区分ごとの行数の下限は置かない。
+   * 実測値に合わせた下限は、内閣改造で人数が変わったときに偽陽性になる（#943 / [[expected-table-is-not-a-knob]]）。
    */
   rows: 60,
   /** **実測 76 に対して 40**。**全滅の歯止め**（上の `rows` と同じ理由で、1 ページ落ちは捕まえない） */
@@ -792,6 +792,42 @@ test("#1117/#1152 cabinetRole: 大臣・副大臣・大臣政務官の行が下�
   // **出典は 3 ページしか無い**（**1 ページ分の URL が消えたら、その層が落ちている**）
   assert.equal(cabinet.sourceUrls.size, 3,
     `cabinetRole の出典 URL が ${cabinet.sourceUrls.size} 種類（${[...cabinet.sourceUrls].sort().join(" ")}）。名簿は 3 ページ`);
+});
+
+const shareOf = (n: number, all: readonly number[]): number => n / all.reduce((a, b) => a + b, 0);
+
+/**
+ * 3 区分の中で占める人数の割合が、歴代の名簿のいちばん低い割合の半分に満たない区分（#1288）。
+ * 1 ページの読み取りが壊れて 1 人だけ残っても、行数の下限も「区分が 1 行でも在る」も通る。
+ * 歴代の割合は 30〜37% で動かない（3 区分がそろう第96代から第105代までの 19 の名簿）。公開中は 28 / 36 / 37%。半分は判断で、測った値ではない。
+ * 半分にしたのは、民間から入閣した人や名簿と結びつかない人が公開データに出ないため。
+ */
+function thinSections(people: Readonly<Record<string, number>>, cabinets: readonly Pick<PastCabinetCount, "listed">[]): string[] {
+  const kinds = ["閣僚等", "副大臣", "大臣政務官"] as const;
+  const listed = cabinets.map((c) => kinds.map((k) => c.listed[k])).filter((l): l is number[] => l.every((n) => n !== null));
+  assert.ok(listed.length > 0, "3 区分がそろう歴代の名簿が 1 つも無い（割合の基準が無い）");
+  const counts = kinds.map((k) => people[k] ?? 0);
+  assert.ok(counts.some((n) => n > 0), "役職の付いた議員が 1 人も居ない（割合を測れない）");
+  return kinds.filter((_, i) => shareOf(counts[i], counts) < Math.min(...listed.map((l) => shareOf(l[i], l))) / 2);
+}
+
+test("#1288 cabinetRole: 1 ページぶんの大半が落ちていない（区分の人数の割合を、歴代の名簿と比べる）", async () => {
+  const { cabinet, cabinetSourceDeclared } = await countTimelines();
+  if (!cabinetSourceDeclared) return;
+  const people = Object.fromEntries(Object.entries(cabinet.peopleBySection).map(([k, ids]) => [k, ids.size]));
+  assert.deepEqual(thinSections(people, (await readCabinetHistory(DATA)).cabinets), [], `役職の付いた議員が少なすぎる区分が在る: ${JSON.stringify(people)}`);
+});
+
+test("#1288 区分の割合: 1 ページだけ壊れたら落ち、歴代のどの内閣でも落ちない", async () => {
+  const { cabinets } = await readCabinetHistory(DATA);
+  assert.deepEqual(thinSections({ 閣僚等: 1, 副大臣: 27, 大臣政務官: 28 }, cabinets), ["閣僚等"]);
+  assert.deepEqual(thinSections({ 閣僚等: 21, 副大臣: 1, 大臣政務官: 28 }, cabinets), ["副大臣"]);
+  assert.deepEqual(thinSections({ 閣僚等: 21, 副大臣: 27 }, cabinets), ["大臣政務官"]);
+  for (const { name, listed } of cabinets) {
+    const { 閣僚等, 副大臣, 大臣政務官 } = listed;
+    if (閣僚等 === null || 副大臣 === null || 大臣政務官 === null) continue;
+    assert.deepEqual(thinSections({ 閣僚等, 副大臣, 大臣政務官 }, cabinets), [], name);
+  }
 });
 
 /**
