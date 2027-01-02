@@ -65,7 +65,7 @@ export default function Home({ data = bundled, membersByAssembly = bundledMember
           {data.rollcalls.length > 0 && (
             <Link className="entry__link" to="/rollcalls">
               採決一覧
-              <span className="entry__sub">　法案・質問主意書の件名、発言のさがし方</span>
+              <span className="entry__sub">　法案・質問の件名、発言のさがし方</span>
             </Link>
           )}
           {/* クライアント専用。JS 無しでは /members へのリンク（#112） */}
