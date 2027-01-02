@@ -55,6 +55,7 @@ function Ballots({ nominations }: { nominations: MemberNomination[] }) {
                 {nominationSourceName(n)}
               </a>
             </p>
+            {n.invalidNote && <p className="member-row-meta">{n.invalidNote}</p>}
           </div>
         </li>
       ))}

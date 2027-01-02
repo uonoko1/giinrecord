@@ -222,3 +222,22 @@ describe("組み立ての検査", () => {
     expect(dataHeadChars({ ballots: ["無効"] })).toEqual(new Set("無効"));
   });
 });
+
+describe("参議院の決選投票の「無効」", () => {
+  const two: Nomination = { ...runoff, tallies: [...runoff.tallies, { ballot: "候補乙", count: 0 }] };
+  const note = "決選投票は、候補甲か候補乙の氏名を書く投票でした。無効の票は、どちらの得票にも入っていません。無効になった理由は、投票結果に書かれていません。";
+  const mine = (id: string, n: Nomination = two) => nominationsOf([n], id)[0]!.invalidNote;
+  it("だれの氏名を書く投票だったかと、理由の記録が無いことを、無効の人の行にだけ書く", () => {
+    renderInRouter(<MemberPage detail={sangiinMember as unknown as MemberDetail} meta={meta} nominations={nominationsOf([two], "m_2")} />);
+    expect(rows("内閣総理大臣の指名")[0]).toMatch(new RegExp(`${note}$`));
+    expect([mine("m_1"), mine("m_3")]).toEqual([undefined, undefined]);
+  });
+  it("決選投票でない投票、衆議院、2 人が分からない投票には書かない", () => {
+    expect([mine("m_2", { ...two, title: "内閣総理大臣の指名（１回目の投票）" }), mine("m_2", { ...two, house: "shugiin" }), mine("m_2", runoff)]).toEqual([undefined, undefined, undefined]);
+  });
+  it("指名のページでは、無効の一覧の見出しの下に書く", () => {
+    show({ nomination: two, districts: [], sameDay: [], meta });
+    expect(screen.getByRole("region", { name: "無効" })).toHaveTextContent(`1票 ・ ${note}`);
+    for (const name of ["白票", "候補甲"]) expect(screen.getByRole("region", { name })).not.toHaveTextContent(note);
+  });
+});
