@@ -108,6 +108,10 @@ selfcheck bad  "パターンの後ろの -q"          "if cat f $P grep -e PAT -
 selfcheck bad  "command grep -q"              "if cat f $P command grep -q PAT; then :; fi"
 selfcheck bad  "sed 1q"                       "v=\$(cat f $P sed 1q)"
 selfcheck bad  "awk の exit"                  "v=\$(cat f $P awk '{print; exit}')"
+selfcheck bad  "awk の # の後ろの exit"       "cat f $P awk '/^## /{print; exit}'"
+selfcheck bad  "{ head; } で受ける"           "cat f $P { head -1; }"
+selfcheck bad  "( head ) で受ける"            "cat f $P (head -1)"
+selfcheck bad  "timeout 5 head"               "cat f $P timeout 5 head -1"
 selfcheck bad  "read"                         "cat f $P read -r x"
 
 # --- 通すべき形（EOF まで読む／パイプでない）---
@@ -128,6 +132,9 @@ HD"
 
 selfcheck good "head -n -1 は最後まで読む"     "v=\$(cat f $P head -n -1)"
 selfcheck good "awk の END の中の exit"       "cat f $P awk '{n++} END {exit n}'"
+selfcheck good "awk の正規表現の中の exit"    "cat f $P awk '/exit/{n++} {print}'"
+selfcheck good "sed に渡すファイル名の q"     "cat f $P sed s/a/b/ - d/q"
+selfcheck good "while read は最後まで読む"    "cat f $P while read -r x; do echo; done"
 selfcheck good "値としての q（grep -e q）"    "if cat f $P grep -c -e q; then :; fi"
 selfcheck good "case の見本の ${P}"           "case \$x in a $P head) :;; esac"
 selfcheck good "[[ =~ ]] の中の ${P}"         "if [[ \$x =~ ^(a${P}head)\$ ]]; then :; fi"
@@ -211,10 +218,13 @@ jobs:
       - run: >-
           cat f $P grep
           -q PAT
+      - run: cat f
+          $P head -1
+      - run: "cat f $P head -1"
 HD
 GOT=$(ROOT=$SELF SCANNED_LOG='' collect_offenders line.yml | cut -f1 | tr '\n' ' ')
-if [ "$GOT" = 'line.yml:10 line.yml:11 line.yml:14 ' ]; then ok "検査器: ワークフローは run: の中だけを見る"
-else bad "検査器: line.yml の 10・11・14 行目だけのはずだが [$GOT]"; fi
+if [ "$GOT" = 'line.yml:10 line.yml:11 line.yml:14 line.yml:17 line.yml:0 ' ]; then ok "検査器: ワークフローは run: の中だけを見る"
+else bad "検査器: line.yml の 10・11・14・17 行目と、読めない 1 行（0）だけのはずだが [$GOT]"; fi
 
 echo "== pipefail のもとで、早期終了する読み手をパイプの右側に置かない（#527） =="
 echo "   検査対象: ${#FILES[@]} ファイル（scripts/ci/shellcheck.sh --list と .github/workflows/*.yml）"

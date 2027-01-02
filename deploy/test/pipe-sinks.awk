@@ -8,7 +8,7 @@
 # 引用符の中の `$( )` も C なので、どこに書かれたパイプも同じ規則で見える。
 
 # ワークフロー（*.yml）は `run:` の中身だけをコマンドとして読む。行番号は元のまま。
-FILENAME ~ /\.ya?ml$/ { text[NR] = $0; src = src run_line($0) "\n"; next }
+FILENAME ~ /\.ya?ml$/ { text[NR] = $0; code = run_line($0); src = src code "\n"; next }   # run_line が src の末尾を直すので、先に呼ぶ
 { text[NR] = $0; src = src $0 "\n" }
 
 function run_line(s,   ind) {
@@ -16,15 +16,18 @@ function run_line(s,   ind) {
   if (in_run && (s ~ /^ *$/ || ind > run_key)) {
     if (s ~ /^ *$/) return ""
     if (run_ind < 0) run_ind = ind
-    return substr(s, run_ind + 1) (folded ? " \\" : "")
+    else if (folded) src = substr(src, 1, length(src) - 1) " \\\n"   # 前の行とつなぐ
+    return substr(s, run_ind + 1)
   }
   in_run = 0
-  if (!match(s, /^ *(- +)?run: */)) return ""
+  if (!match(s, /^ *(- +)?run: */)) { if (s ~ /^ *(- +)?run:/) unreadable = NR; return "" }
   run_key = index(s, "run:") - 1; run_ind = -1
   s = substr(s, RLENGTH + 1)
-  if (s !~ /^[|>][-+0-9]*[ \t]*(#.*)?$/) return s
-  in_run = 1; folded = (s ~ /^>/)
-  return ""
+  if (s ~ /^(["'#]|$)/) { unreadable = NR; return "" }
+  in_run = 1; folded = (s !~ /^\|/)
+  if (s ~ /^[|>][-+0-9]*[ \t]*(#.*)?$/) return ""
+  run_ind = run_key + 1
+  return s
 }
 
 function push(t, closer) { d++; type[d] = t; close_by[d] = closer; body_end[d] = 0; paren[d] = 0; cases[d] = ""; if (t == "C") new_command(0) }
@@ -41,7 +44,8 @@ function end_word(   w, q) {
     return
   }
   if (nw[d] == 0 && !q) {
-    if (w ~ /^(if|then|elif|else|while|until|do|!|\{|time)$/) { new_command(0); return }
+    if (w ~ /^(if|!|\{|time)$/) { new_command(piped[d]); return }   # `| { head -1; }` の head もパイプを読む
+    if (w ~ /^(then|elif|else|while|until|do)$/) { new_command(0); return }
     if (w == "esac" && case_state() == "B") set_case("")
     if (w == "[[") in_test[d] = 1
   }
@@ -60,7 +64,7 @@ function end_command(next_piped) {
 # いまのコマンドが、標準入力を最後まで読まずに終わりうるか
 function stops_early(   k, n, name) {
   n = nw[d]
-  for (k = 1; k <= n && words[d, k] ~ /^([A-Za-z_][A-Za-z0-9_]*=.*|command|builtin|exec|env|sudo)$/; k++);
+  for (k = 1; k <= n && words[d, k] ~ /^([A-Za-z_][A-Za-z0-9_]*=.*|command|builtin|exec|env|sudo|nice|timeout|stdbuf|-.*|[0-9.]+[smhd]?)$/; k++);
   if (k > n) return 0
   name = words[d, k]; sub(/^.*\//, "", name)
   if (name == "read") return 1
@@ -98,14 +102,22 @@ function grep_stops(k, n,   w, j, c) {
 function awk_stops(k, n,   w) {
   for (; k <= n; k++) {
     w = words[d, k]
-    gsub(/"[^"]*"/, "", w); gsub(/#[^\n]*/, "", w)
+    gsub(/"[^"]*"/, "", w); gsub(/\/[^\/\n]*\//, "", w); gsub(/#[^\n]*/, "", w)   # 文字列・正規表現・コメントの順に除く
     sub(/(^|[^A-Za-z0-9_])END[ \t\n]*\{.*$/, "", w)
     if (w ~ /(^|[^A-Za-z0-9_])exit([^A-Za-z0-9_]|$)/) return 1
   }
   return 0
 }
-function sed_stops(k, n) {
-  for (; k <= n; k++) if (words[d, k] ~ /(^|[;{}\n0-9$\/])[ \t]*[qQ][ \t]*[0-9]*[ \t]*([;}\n]|$)/) return 1
+# 見るのは sed のプログラムだけ（-e の次の語、-e が無ければ最初の語）。ファイル名の q は数えない
+function sed_stops(k, n,   e, is_program) {
+  for (; k <= n; k++) {
+    if (words[d, k] ~ /^(-[A-Za-z]*e|--expression)$/) { e = 1; is_program = 1; continue }
+    if (words[d, k] ~ /^-[A-Za-z]*f$/) { e = 1; k++; continue }
+    if (words[d, k] ~ /^-/) continue
+    if (!is_program && e) continue
+    if (words[d, k] ~ /(^|[;{}\n0-9$\/!])[ \t]*[qQ][ \t]*[0-9]*[ \t]*([;}\n]|$)/) return 1
+    e = 1; is_program = 0
+  }
   return 0
 }
 
@@ -185,7 +197,8 @@ function in_command(c, c2,   cs) {
   if (c ~ /[<>]/ || (c == "&" && c2 == ">")) { end_word(); i++; if (substr(src, i, 1) ~ /[>&|]/) i++; return }
   if (c == "(") {
     if (c2 == "(" && !in_word[d] && (nw[d] == 0 || words[d, 1] == "for")) { push("A", ""); i += 2; return }
-    add(""); push("C", ")"); i++; return
+    c = piped[d] && nw[d] == 0 && !in_word[d]
+    add(""); push("C", ")"); piped[d] = c; i++; return
   }
   at_newline = 0
   if (c == "|") { if (c2 == "|") { end_command(0); i += 2 } else { end_command(1); i += (c2 == "&") ? 2 : 1 } return }
@@ -224,5 +237,6 @@ END {
   }
   at_newline = 0
   if (d == 1) end_command(0)
+  if (unreadable) printf "0\t（%d 行目の run: は読めない書き方。`run: |` で書く）\n", unreadable
   if (d != 1 || cases[1] != "") printf "0\t（読み終えたのに %s が閉じていない。走査が構文を読み違えている）\n", type[d]
 }
