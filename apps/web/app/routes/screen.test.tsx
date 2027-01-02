@@ -1,6 +1,5 @@
 /** 画面の移動で読み込みに失敗したときの画面。通信の失敗と、本当に無いページを取り違えない。 */
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -94,8 +93,8 @@ describe("アドレスから直接開いた、無いページ", () => {
   });
 
   it("いま入っている React Router が、この文で知らせる（文が変わると「通信が途切れた」と出てしまう）", () => {
-    const dist = join(import.meta.dirname, "../../node_modules/react-router/dist/production");
-    const sources = readdirSync(dist).filter((f) => f.endsWith(".mjs")).map((f) => readFileSync(join(dist, f), "utf8"));
+    const dist = "node_modules/react-router/dist/production";
+    const sources = readdirSync(dist).filter((f) => f.endsWith(".mjs")).map((f) => readFileSync(`${dist}/${f}`, "utf8"));
     expect(sources.some((s) => s.includes('`No result found for routeId "${routeId}"`'))).toBe(true);
   });
 });
