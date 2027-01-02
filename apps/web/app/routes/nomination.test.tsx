@@ -8,7 +8,7 @@ import { userEvent } from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import type { DatasetSource, MemberDetail, RollCallSummary } from "../lib/data-contract";
+import type { DatasetSource, MemberDetail, RollCallSummary, VoteEntry } from "../lib/data-contract";
 import { dataHeadChars } from "../lib/head-font-data-chars";
 import { readHeadFontDataSource } from "../lib/head-font-data-source";
 import { memberSources } from "../lib/member-sources";
@@ -18,6 +18,7 @@ import { prerenderPaths } from "../lib/prerender";
 import { expectedPages } from "../lib/smoke";
 import rollcallIndex from "../test-fixtures/data/rollcalls/index.json";
 import sangiinMember from "../test-fixtures/member.json";
+import shugiinMember from "../test-fixtures/member-shugiin.json";
 import meta from "../test-fixtures/meta";
 import { loader as memberLoader, MemberPage } from "./member";
 import { loader, meta as pageMeta, NominationPage, type NominationLoaderData } from "./nomination";
@@ -132,6 +133,46 @@ describe("議員のページ", () => {
     const source = (session: number): DatasetSource => ({ name: `参議院 内閣総理大臣の指名 投票結果（第${session}回）`, url: `https://example.com/${session}`, fetchedAt: "2026-12-31T00:00:00.000Z", house: "sangiin", kind: "nomination" });
     const names = (nominations: MemberNomination[]) => memberSources([source(219), source(221)], { ...member, timeline: [] }, 0, nominations).map((s) => s.url);
     expect([names([]), names(mine)]).toEqual([[], ["https://example.com/221"]]);
+  });
+});
+
+describe("衆議院議員のページの、本人の最新の採決", () => {
+  const vote = (date: string, title: string): VoteEntry => ({ kind: "vote", date, session: 221, rollCallId: `221-${title}`, title, value: "反対", result: "可決（賛成 350・反対 109）", sourceUrl: RECORD });
+  const stance = shugiinMember.timeline.find((e) => e.kind === "stance")!;
+  const votes = [vote("2026-03-13", "予算"), vote("2026-03-13", "解任決議案"), vote("2026-02-27", "古い採決")];
+  const page = (timeline: unknown[], props: Partial<Parameters<typeof MemberPage>[0]> = {}) =>
+    render(<MemberPage detail={{ ...shugiinMember, timeline: [{ ...stance, date: "2026-12-01" }, ...timeline] } as MemberDetail} meta={meta} nominations={nominationsOf([lower], "h_1")} {...props} />);
+  const latest = () => screen.queryByRole("region", { name: /^本人の最新の採決/ });
+
+  it("首相指名より新しければ、いちばん新しい日の採決だけを、日付と件数を添えて指名の上に出す。会派の態度は入れない", () => {
+    page(votes);
+    expect(within(latest()!).getByRole("heading")).toHaveTextContent("本人の最新の採決2026.03.132件");
+    expect(within(latest()!).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["反対予算可決（賛成 350・反対 109） ・ 会議録", "反対解任決議案可決（賛成 350・反対 109） ・ 会議録"]);
+    expect(latest()!.compareDocumentPosition(screen.getByRole("region", { name: "内閣総理大臣の指名" }))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  it("首相指名のほうが新しいか同じ日なら出さない。指名の記録が無い議員には出す", () => {
+    for (const date of ["2026-02-17", "2026-02-18"]) {
+      const { unmount } = page([vote(date, "予算")]);
+      expect(latest()).toBeNull();
+      unmount();
+    }
+    page(votes, { nominations: [] });
+    expect(latest()).not.toBeNull();
+  });
+  it("本人の採決が無い議員、参議院議員、採決のタブ、件名でさがしている間には出さない", async () => {
+    const first = page([]);
+    expect(latest()).toBeNull();
+    first.unmount();
+    const second = render(<MemberPage detail={{ ...(sangiinMember as unknown as MemberDetail), timeline: votes }} meta={meta} nominations={nominationsOf([runoff], "m_1").map((n) => ({ ...n, date: "2026-01-01" }))} />);
+    expect(latest()).toBeNull();
+    second.unmount();
+    page([...votes, ...Array.from({ length: 20 }, (_, i) => vote("2026-02-20", `件${i}`))]);
+    expect(latest()).not.toBeNull();
+    await userEvent.type(screen.getByRole("searchbox"), "予算");
+    expect(latest()).toBeNull();
+    await userEvent.clear(screen.getByRole("searchbox"));
+    await userEvent.click(screen.getByRole("tab", { name: /^採決/ }));
+    expect(latest()).toBeNull();
   });
 });
 

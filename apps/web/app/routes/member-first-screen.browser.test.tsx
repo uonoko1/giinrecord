@@ -140,6 +140,17 @@ describe("スマホの最初の画面", () => {
     expect(new Set(heads).size).toBe(1);
   });
 
+  it("衆院議員は、会派の態度の下に沈む最新の採決が、賛否と件名まで最初の画面に入る", async () => {
+    const stances = Array.from({ length: SEARCH_FROM + 1 }, () => shugiin.timeline.find((e) => e.kind === "stance"));
+    const vote = { kind: "vote", date: "2026-03-13", session: 221, rollCallId: "221-0313-h002", title: "令和八年度一般会計予算外二案", value: "反対", result: "可決（賛成 350・反対 109）", sourceUrl: "https://kokkai.ndl.go.jp/" };
+    const markup = renderToStaticMarkup(<MemberPage nominations={NOMINATIONS.衆院議員} meta={meta} speechCount={19} detail={{ ...shugiin, timeline: [...stances, vote] } as unknown as MemberDetail} />);
+    const [row, bottom] = await open(markup, 375, (page) =>
+      page.evaluate(() => { const r = [...document.querySelectorAll(".member-row")].find((e) => e.checkVisibility())!; return [r.textContent, r.querySelector(".member-row-title")!.getBoundingClientRect().bottom] as const; }),
+    );
+    expect(row).toMatch(/^反対令和八年度一般会計予算外二案/);
+    expect(bottom).toBeLessThan(667 - 50);
+  });
+
   it("JavaScript が無いと動かない検索欄を、その環境では出さない", async () => {
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.setContent(`<!doctype html><style>${css}</style>${searchable.参院議員}`);

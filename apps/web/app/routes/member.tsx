@@ -324,6 +324,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               <span className="num">{counts[tab].toLocaleString("ja-JP")}</span>件のうち<span className="num">{inTab.length.toLocaleString("ja-JP")}</span>件が「{voteFilter.label}」です。{voteFilter.note}
             </p>
           )}
+          {tab === "all" && !found && detail.house === "shugiin" && <LatestVotes timeline={detail.timeline} nominatedOn={nominations[0]?.date} billView={billView} />}
           <MemberNominations nominations={shownNominations} open={found !== null} />
           {tab === "vote" && detail.house === "shugiin" && (
             <p className="member-tab-note">
@@ -720,6 +721,32 @@ function Timeline({ entries, billView }: { entries: TimelineEntry[]; billView: B
         </section>
       ))}
     </div>
+  );
+}
+
+/**
+ * 衆議院の本人の採決は数が少なく、「すべて」では会派の態度（推定）の 100 行ほど下にある。
+ * 見えないままだと、先頭の首相指名が最後の投票と読まれるので、指名より新しいときは、その日の採決を指名の上にも出す。
+ */
+function LatestVotes({ timeline, nominatedOn = "", billView }: { timeline: TimelineEntry[]; nominatedOn?: string; billView: BillReferralView }) {
+  const date = timeline.find((e) => e.kind === "vote")?.date;
+  if (!date || date <= nominatedOn) return null;
+  const votes = timeline.filter((e) => e.kind === "vote" && e.date === date);
+  return (
+    <section className="member-day" aria-labelledby="latest-votes">
+      <h2 id="latest-votes" className="member-date">
+        本人の最新の採決
+        <time className="num" dateTime={date}>
+          {formatDate(date)}
+        </time>
+        <span className="member-session-count num">{votes.length}件</span>
+      </h2>
+      <ul className="member-rows">
+        {votes.map((v) => (
+          <Row key={entryKey(v)} entry={v} billView={billView} />
+        ))}
+      </ul>
+    </section>
   );
 }
 
