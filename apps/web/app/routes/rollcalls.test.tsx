@@ -597,3 +597,27 @@ describe("RollCallsPage 質問主意書", () => {
     expect(await screen.findByText("質問主意書の一覧は、取得に失敗しました。")).toBeInTheDocument();
   });
 });
+
+describe("RollCallsPage 国会での発言のさがし方", () => {
+  const guide = () => screen.getByText("国会での発言はここに出ません。さがし方を見る").closest("details")!;
+
+  it("打つ前から、発言が検索に入っていないことを閉じたまま読める", () => {
+    renderPage();
+    expect(guide()).not.toHaveAttribute("open");
+  });
+
+  it("見つからなくても発言が無いとは言えないと書き、打った言葉を案内に出す", async () => {
+    renderPage();
+    await userEvent.type(screen.getByRole("searchbox"), "闇バイト");
+    await userEvent.click(screen.getByText("国会での発言はここに出ません。さがし方を見る"));
+    expect(guide()).toHaveAttribute("open");
+    expect(guide()).toHaveTextContent("ここで見つからなくても、発言が無いとは言えません。");
+    expect(guide()).toHaveTextContent("キーワードの欄に「闇バイト」を打って検索してください");
+  });
+
+  it("公式サイトへのリンクに、打った言葉を載せない", async () => {
+    renderPage();
+    await userEvent.type(screen.getByRole("searchbox"), "闇バイト");
+    expect(within(guide()).getByRole("link", { name: "国会会議録検索システム" })).toHaveAttribute("href", "https://kokkai.ndl.go.jp/");
+  });
+});
