@@ -1,9 +1,10 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRoutesStub, MemoryRouter, Outlet, ScrollRestoration } from "react-router";
+import { createMemoryRouter, createRoutesStub, MemoryRouter, Outlet, RouterProvider, ScrollRestoration } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RollCallSummary } from "../lib/data-contract";
 import type { LocalTitlesFile } from "../lib/local-titles";
+import type { QuestionTitle } from "../lib/question-titles";
 import index from "../test-fixtures/data/rollcalls/index.json";
 import meta from "../test-fixtures/meta";
 import RollCallsRoute, { ROLLCALLS_FOLD, RollCallsPage, meta as routeMeta, shouldRevalidate } from "./rollcalls";
@@ -23,7 +24,7 @@ const LOCAL: LocalTitlesFile = [
   ["pref-39", "高知県議会", [["pref-39-第1号", "選択的夫婦別姓の早期導入を求める意見書議案", "2025-07-04", "議員提出議案", "否決"]]],
 ];
 const respond = (body: unknown, status = 200, local: LocalTitlesFile = []) =>
-  vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/rollcall-titles.json") ? local : body), { status, headers: { "content-type": "application/json" } }));
+  vi.fn(async (url: string) => new Response(JSON.stringify(url.endsWith("/rollcall-titles.json") ? local : url.endsWith("/questions/titles.json") && status === 200 ? [] : body), { status, headers: { "content-type": "application/json" } }));
 
 beforeEach(() => vi.stubGlobal("fetch", respond(UNRECORDED)));
 afterEach(() => vi.unstubAllGlobals());
@@ -45,6 +46,17 @@ it("議員ページの検索から渡された言葉で、さがした状態で�
   );
   expect(screen.getByRole("searchbox", { name: "案件名" })).toHaveValue("どこにも無い言葉");
   expect(screen.getByText(/に一致するものはありません/)).toBeInTheDocument();
+});
+
+it("渡された言葉を打ち直したあと、ページの中を移動して戻っても、打ち直した言葉のまま", async () => {
+  const router = createMemoryRouter([{ path: "/rollcalls", element: <RollCallsPage rollcalls={rollcalls} session={undefined} onSessionChange={vi.fn()} meta={meta} /> }], { initialEntries: [{ pathname: "/rollcalls", state: { query: "夫婦別姓" } }] });
+  render(<RouterProvider router={router} />);
+  const box = screen.getByRole("searchbox", { name: "案件名" });
+  await userEvent.clear(box);
+  await userEvent.type(box, "外国人");
+  await act(() => router.navigate("#questions"));
+  await act(() => router.navigate(-1));
+  expect(box).toHaveValue("外国人");
 });
 
 describe("RollCallsPage 一覧", () => {
@@ -182,7 +194,7 @@ describe("RollCallsPage 議員ごとの票が無い議案", () => {
     expect(fetch).not.toHaveBeenCalled();
     await type("民法");
     await section();
-    expect(vi.mocked(fetch).mock.calls).toEqual([["/data/bills/unrecorded.json"], ["/data/assemblies/rollcall-titles.json"]]);
+    expect(vi.mocked(fetch).mock.calls).toEqual([["/data/bills/unrecorded.json"], ["/data/questions/titles.json"], ["/data/assemblies/rollcall-titles.json"]]);
   });
 
   it.each([404, 500])("取得に失敗したら（HTTP %i）、票の無い議案が無いかのように黙らない", async (status) => {
@@ -503,5 +515,79 @@ describe("RollCallsPage 折りたたみ（#363）", () => {
     renderMany(many(ROLLCALLS_FOLD));
     expect(rows()).toBe(ROLLCALLS_FOLD);
     expect(screen.queryByRole("button", { name: /さらに表示/ })).not.toBeInTheDocument();
+  });
+});
+
+describe("RollCallsPage 質問主意書", () => {
+  const type = (text: string) => userEvent.type(screen.getByRole("searchbox", { name: "案件名" }), text);
+  const section = () => screen.findByRole("region", { name: "国会議員の質問" });
+  const QUESTIONS: QuestionTitle[] = [
+    { id: "222-sangiin-73", title: "オンライン接見の法制化に関する質問主意書", date: "2026-12-10", session: 222, house: "sangiin", memberId: "m_1", member: "参議 花子", answerDate: "2026-12-22", sourceUrl: "https://www.sangiin.go.jp/m222073.htm" },
+    { id: "221-shugiin-5", title: "選択的夫婦別姓に関する質問主意書", date: "2026-03-01", session: 221, house: "shugiin", memberId: "h_1", member: "衆議 太郎", jointSubmitters: "衆議 太郎君外三名", sourceUrl: "https://www.shugiin.go.jp/221005.htm", answerUrl: "https://www.shugiin.go.jp/b221005.htm" },
+    ...Array.from({ length: 7 }, (_, i): QuestionTitle => ({ id: `216-sangiin-${i}`, title: "外国人の在留に関する質問主意書", date: "2024-12-01", session: 216, house: "sangiin", memberId: `m_${i}`, member: `参議 ${i}郎`, sourceUrl: `https://www.sangiin.go.jp/${i}.htm` })),
+  ];
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  const serve = (questions: () => Response | Promise<Response>) => vi.stubGlobal("fetch", vi.fn(async (url: string) => (url.endsWith("/questions/titles.json") ? questions() : json(url.endsWith("/rollcall-titles.json") ? LOCAL : []))));
+  beforeEach(() => serve(() => json(QUESTIONS)));
+
+  it("採決に無い話題でも、質問した議員のページと、質問と答弁の公式の文書へ進める", async () => {
+    renderPage();
+    await type("選択的夫婦別姓");
+    const row = within(await section()).getByRole("listitem");
+    expect(row).toHaveTextContent("選択的夫婦別姓に関する質問主意書提出した議員 衆議 太郎（衆議院）2026.03.01 提出 ・ 第221回国会 ・ 提出者 衆議 太郎君外三名");
+    expect(within(row).getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["衆議 太郎", "/members/h_1"],
+      ["質問主意書（衆議院のページ）", "https://www.shugiin.go.jp/221005.htm"],
+      ["内閣の答弁（本文）", "https://www.shugiin.go.jp/b221005.htm"],
+    ]);
+  });
+
+  it("賛否の記録と読ませず、採決の件数にも一覧にも入れない", async () => {
+    renderPage();
+    await type("選択的夫婦別姓");
+    expect(await section()).toHaveTextContent("採決ではないので、賛否はありません。委員会や本会議で口頭でした質問は入っていません。");
+    expect(await section()).toHaveTextContent("収録している 9 件（参議院は第216回国会から、衆議院は第221回国会から）のうち、件名が「選択的夫婦別姓」に一致した 1 件");
+    expect(screen.getByRole("status")).toHaveTextContent("記名投票 4 件に、案件名が「選択的夫婦別姓」に一致するものはありません。質問主意書には 1 件、地方議会の表決には 2 件あり、下に出しています。");
+  });
+
+  it("答弁の本文が公開されていない質問は、受領日だけを書き、リンクを出さない", async () => {
+    renderPage();
+    await type("接見");
+    expect(await section()).toHaveTextContent("2026.12.10 提出 ・ 第222回国会 ・ 答弁書受領 2026.12.22");
+    expect(await section()).not.toHaveTextContent("内閣の答弁");
+  });
+
+  it("検索欄の下から、質問主意書の欄へ飛べる", async () => {
+    renderPage();
+    await type("外国人");
+    const jump = await screen.findByRole("link", { name: /国会議員の質問主意書 7 件を見る/ });
+    expect(jump).toHaveAttribute("href", `#${(await section()).id}`);
+  });
+
+  it("多いときは 5 件で折りたたみ、押すと全部出る", async () => {
+    renderPage();
+    await type("外国人");
+    expect(within(await section()).getAllByRole("listitem")).toHaveLength(5);
+    await userEvent.click(within(await section()).getByRole("button", { name: "さらに表示（残り2件）" }));
+    expect(within(await section()).getAllByRole("listitem")).toHaveLength(7);
+  });
+
+  it("打つ前、読んでいる間、無いとき、失敗したときを、検索欄の下で書き分ける", async () => {
+    let settle: (r: Response) => void = () => {};
+    serve(() => new Promise((resolve) => (settle = resolve)));
+    renderPage();
+    expect(screen.getByText("国会議員の質問主意書も、件名でさがせます。")).toBeInTheDocument();
+    await type("存在しない件名");
+    expect(screen.getByText("質問主意書をさがしています。")).toBeInTheDocument();
+    settle(json(QUESTIONS));
+    expect(await screen.findByText("質問主意書は 0 件（参院第216回、衆院第221回から）")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "国会議員の質問" })).not.toBeInTheDocument();
+  });
+
+  it("取得に失敗したら、質問が無いかのように黙らない", async () => {
+    serve(() => json(null, 500));
+    renderPage();
+    await type("外国人");
+    expect(await screen.findByText("質問主意書の一覧は、取得に失敗しました。")).toBeInTheDocument();
   });
 });

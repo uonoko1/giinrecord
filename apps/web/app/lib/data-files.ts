@@ -71,6 +71,12 @@ export async function readMemberDetail(dataDir: string, id: string): Promise<Mem
   return readJson<MemberDetail>(path.join(dataDir, "members", `${id}.json`));
 }
 
+/** 質問主意書を出した議員の記録。 */
+export async function readQuestioners(dataDir: string): Promise<MemberDetail[]> {
+  const asked = ((await readMemberIndex(dataDir)) ?? []).filter((m) => (m.counts.questions ?? 0) > 0);
+  return (await Promise.all(asked.map((m) => readMemberDetail(dataDir, m.id)))).filter((m) => m !== null);
+}
+
 /**
  * Only the count from `members/{id}/speeches.json` (#242), so prerendered HTML never embeds the
  * speeches. A missing file is 0: the ETL writes no file for a member with no speeches.

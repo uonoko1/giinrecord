@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 
 const NOT_FOUND_HINT = "正式な件名で載せているので、ニュースの呼び名では見つからないことがあります。件名に入っていそうな短い語でさがしてください。";
 
@@ -14,6 +14,7 @@ export function TitleSearch({
   total,
   below = [],
   pending = false,
+  children,
 }: {
   label: string;
   placeholder: string;
@@ -29,6 +30,8 @@ export function TitleSearch({
   below?: readonly { what: string; count: number }[];
   /** まだ読み終えていない一覧があり、0 件とは言い切れない */
   pending?: boolean;
+  /** 入力欄のすぐ下に出すもの。結果の件数は行数が変わるので、その上に置く */
+  children?: ReactNode;
 }) {
   const id = useId();
   const found = below.filter((b) => b.count > 0).map((b) => `${b.what}には ${b.count.toLocaleString("ja-JP")} 件`);
@@ -39,6 +42,7 @@ export function TitleSearch({
         {label}
       </label>
       <input id={id} type="search" className="title-search__input" value={query} onChange={(e) => onQuery(e.target.value)} placeholder={placeholder} autoComplete="off" />
+      {children}
       <p className="note" role="status">
         {query.trim() !== "" &&
           (shown === 0
