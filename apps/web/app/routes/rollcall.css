@@ -75,11 +75,21 @@
 .rollcall-side-group span { flex-shrink: 0; font-size: 12px; color: var(--muted); }
 
 /* 一覧 */
+/* 行の高さを書体に任せると、書体が替わったときに下の欄と一覧が動く */
+.rollcalls { line-height: 1.4; }
 .rollcalls-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 0; font-size: 13px; }
 .rollcalls-filter label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.rollcalls-filter select { font: inherit; font-size: 16px; padding: 4px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }
+.rollcalls-filter select { font: inherit; font-size: 16px; height: 2em; padding: 4px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); }
 /* 一覧では明朝 700 を読み込ませない（docs/ops/fonts.md） */
-.rollcalls-nominations { margin: 18px 0 0; font-family: var(--font-body); font-size: 14.5px; font-weight: 400; }
+.rollcalls-heading--list { padding: 0 20px; }
+.rollcalls-heading { margin: 18px 0 0; font-family: var(--font-body); font-size: 14.5px; font-weight: 400; }
+@media (max-width: 479px) {
+  /* 1 行に入るかどうかが書体の字幅で変わり、書体が替わると院の欄が次の行へ動くので、段を決めておく */
+  .rollcalls-filter { display: grid; grid-template-columns: auto auto; }
+  .rollcalls-filter label:first-child { grid-column: 1 / -1; }
+  .rollcalls-filter label { justify-self: start; }
+  .rollcalls-count { justify-self: end; }
+}
 .rollcalls-count { color: var(--muted); }
 .rollcalls-sessions { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 24px 20px 0; font-size: 13px; }
 .rollcalls-sessions a { padding-block: 6px; }

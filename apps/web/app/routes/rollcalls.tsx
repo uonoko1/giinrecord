@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useLocation, useNavigate, useSearchParams } from "react-router";
+import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex, readSessionYears } from "../lib/data-files";
@@ -26,7 +26,6 @@ type SearchedRollCall = RollCallSummary & WithLaws;
 
 export type RollCallsLoaderData = {
   rollcalls: SearchedRollCall[];
-  session: number | undefined;
   meta: DatasetMeta | null;
   sessionYears?: Record<number, string>;
   /** 内閣総理大臣の指名の投票。採決の一覧と件数には入れない */
@@ -38,12 +37,17 @@ export type RollCallsLoaderData = {
 export async function loader({ params }: LoaderFunctionArgs): Promise<RollCallsLoaderData> {
   const dir = defaultDataDir();
   const [rollcalls, meta, laws, nominations] = await Promise.all([readRollCallIndex(dir), readMeta(dir), readLawAbbreviations(dir), readNominations(dir)]);
-  const session = params.session === undefined ? undefined : Number(params.session);
+  const session = sessionOf(params);
   if (session !== undefined && !rollcalls.some((r) => r.session === session)) {
     throw new Response("Not Found", { status: 404 });
   }
-  return { rollcalls: withLaws(rollcalls, laws), session, meta, sessionYears: await readSessionYears(dir, meta?.sessions), nominations: nominations.map(nominationSummary), abbreviations: laws?.source };
+  return { rollcalls: withLaws(rollcalls, laws), meta, sessionYears: await readSessionYears(dir, meta?.sessions), nominations: nominations.map(nominationSummary), abbreviations: laws?.source };
 }
+
+/** どの回次のページにも全回次の採決が入っている。回次を替えるたびに読み直すと、届くまで前の回次のまま待たせる。 */
+export const shouldRevalidate = () => false;
+
+const sessionOf = (params: { session?: string }) => (params.session === undefined ? undefined : Number(params.session));
 
 function pageTitle(session: number | undefined): string {
   return session === undefined ? "本会議採決" : `第${session}回国会の採決`;
@@ -55,10 +59,11 @@ function plenaryName(rollcalls: readonly Pick<RollCallSummary, "house" | "sessio
   return houses.size === 2 ? "衆参の本会議" : `${HOUSE_NAME[houses.has("shugiin") ? "shugiin" : "sangiin"]}本会議`;
 }
 
-export function meta({ data, location }: MetaArgs<typeof loader>) {
+export function meta({ data, location, params }: MetaArgs<typeof loader>) {
   if (!data) return [{ title: "議員レコード" }];
-  const plenary = plenaryName(data.rollcalls, data.session);
-  const sessionLabel = data.session === undefined ? "" : `第${data.session}回国会 `;
+  const session = sessionOf(params);
+  const plenary = plenaryName(data.rollcalls, session);
+  const sessionLabel = session === undefined ? "" : `第${session}回国会 `;
   return seoMeta({
     title: `${sessionLabel}${plenary}の採決と議員ごとの賛否`,
     description: `${sessionLabel}${plenary}の記名投票を日付順に並べます。各採決で議員ごとの賛否を見られます。`,
@@ -67,17 +72,17 @@ export function meta({ data, location }: MetaArgs<typeof loader>) {
 }
 
 export default function RollCallsRoute() {
-  const { rollcalls, session, meta, sessionYears, nominations, abbreviations } = useLoaderData<typeof loader>();
+  const { rollcalls, meta, sessionYears, nominations, abbreviations } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   return (
     <RollCallsPage
       rollcalls={rollcalls}
-      session={session}
+      session={sessionOf(useParams())}
       meta={meta}
       sessionYears={sessionYears}
       nominations={nominations}
       abbreviations={abbreviations}
-      onSessionChange={(s) => navigate(s === undefined ? "/rollcalls" : `/rollcalls/${s}`)}
+      onSessionChange={(s) => navigate(s === undefined ? "/rollcalls" : `/rollcalls/${s}`, { preventScrollReset: true })}
     />
   );
 }
@@ -108,7 +113,7 @@ export function RollCallsPage({
   sessionYears = {},
   nominations = [],
   abbreviations,
-}: RollCallsLoaderData & { onSessionChange: (session: number | undefined) => void }) {
+}: RollCallsLoaderData & { session: number | undefined; onSessionChange: (session: number | undefined) => void }) {
   const sessions = sessionsDesc(rollcalls);
   const yearOf = (s: number) => sessionYears[s] && `（${sessionYears[s]}年）`;
   const inSession = session === undefined ? rollcalls : rollcalls.filter((r) => r.session === session);
@@ -128,10 +133,11 @@ export function RollCallsPage({
   const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf, lawsOf).hits.length - hits.length;
   const folded = session === undefined && house === "" && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
   const rows = folded ? hits.slice(0, ROLLCALLS_FOLD) : hits;
+  const shownNominations = nominations.filter((n) => (session === undefined || n.session === session) && (house === "" || n.house === house));
 
   return (
     <>
-      <main className="rollcall">
+      <main className="rollcall rollcalls">
         <header className="rollcall-cover">
           <div className="rollcall-cover-top">
             <Link to="/">← 議員レコード</Link>
@@ -140,9 +146,9 @@ export function RollCallsPage({
             <span>{plenaryName(rollcalls, session)} ・ 記名投票</span>
           </p>
           <h1 className="rollcall-title">{pageTitle(session)}</h1>
-          <p className="rollcall-note">本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票がありません。衆議院はほとんどが起立採決で、記名投票のうち、そのときの議員名簿があり本人と確かめられる回次のものだけを載せます（いま {rollcalls.filter((r) => houseOf(r) === "shugiin").length} 件）。衆議院の会議録は、採決の数日から数週間あとに公開されます。</p>
+          {/* 文の途中に別の要素を挟むと、書体が替わって折り返しが変わったときに、その要素が横へ動く */}
+          <p className="rollcall-note">{`本会議の採決のうち、議員ごとの票があるものを載せています。起立採決には議員ごとの票がありません。衆議院はほとんどが起立採決で、記名投票のうち、そのときの議員名簿があり本人と確かめられる回次のものだけを載せます（いま ${rollcalls.filter((r) => houseOf(r) === "shugiin").length} 件）。衆議院の会議録は、採決の数日から数週間あとに公開されます。`}</p>
         </header>
-        <NominationSection nominations={nominations.filter((n) => (session === undefined || n.session === session) && (house === "" || n.house === house))} />
 
         <div className="rollcalls-filter">
           <label>
@@ -197,6 +203,13 @@ export function RollCallsPage({
           </p>
         )}
 
+        {/* 回次と院で件数が変わるので、選ぶ欄より上に置くと、選んだとたんに欄が動く */}
+        {query.trim() === "" && shownNominations.length > 0 && (
+          <>
+            <NominationSection nominations={shownNominations} />
+            <h2 className="rollcalls-heading rollcalls-heading--list">採決の一覧</h2>
+          </>
+        )}
         {all.length === 0 ? (
           <p className="rollcall-empty">採決はありません。</p>
         ) : (
@@ -220,6 +233,7 @@ export function RollCallsPage({
           className="rollcalls"
           onExpand={() => setExpanded(true)}
         />
+        {query.trim() !== "" && shownNominations.length > 0 && <NominationSection nominations={shownNominations} />}
         <UnrecordedBills query={query} hits={unrecorded} />
         <LocalRollCallHits found={local} />
 
@@ -243,13 +257,12 @@ export function RollCallsPage({
 }
 
 function NominationSection({ nominations }: { nominations: NominationSummary[] }) {
-  if (nominations.length === 0) return null;
   return (
     <section className="rollcall-bill" aria-labelledby="nominations">
-      <h2 id="nominations" className="rollcalls-nominations">
+      <h2 id="nominations" className="rollcalls-heading">
         内閣総理大臣の指名
       </h2>
-      <p className="rollcall-bill-bundle">どの議員がだれに投票したかの記録です。賛成か反対かの採決ではないので、下の一覧と件数には入れていません。そのときの議員名簿があり、本人と確かめられる回次のものだけを載せます。</p>
+      <p className="rollcall-bill-bundle">どの議員がだれに投票したかの記録です。賛成か反対かの採決ではないので、採決の一覧と件数には入れていません。そのときの議員名簿があり、本人と確かめられる回次のものだけを載せます。</p>
       <NominationLinks nominations={nominations} />
     </section>
   );

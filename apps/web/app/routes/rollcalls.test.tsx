@@ -1,12 +1,12 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
+import { createRoutesStub, MemoryRouter, Outlet, ScrollRestoration } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RollCallSummary } from "../lib/data-contract";
 import type { LocalTitlesFile } from "../lib/local-titles";
 import index from "../test-fixtures/data/rollcalls/index.json";
 import meta from "../test-fixtures/meta";
-import { ROLLCALLS_FOLD, RollCallsPage, meta as routeMeta } from "./rollcalls";
+import RollCallsRoute, { ROLLCALLS_FOLD, RollCallsPage, meta as routeMeta, shouldRevalidate } from "./rollcalls";
 
 const rollcalls = index as RollCallSummary[];
 
@@ -337,6 +337,69 @@ describe("RollCallsPage 略称", () => {
   });
 });
 
+describe("回次を選んだとき", () => {
+  const NOMINATION = { id: "221-0218-n001", session: 221, date: "2026-02-18", house: "sangiin" as const, title: "内閣総理大臣の指名 1回目" };
+  const openRoute = () => {
+    const lower = { ...rollcalls[0]!, id: "221-0313-h001", session: 221, title: "令和八年度一般会計予算", date: "2026-03-13", house: "shugiin" as const };
+    const loader = vi.fn(() => ({ rollcalls: [...rollcalls, lower], meta, nominations: [NOMINATION] }));
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <>
+            <Outlet />
+            <ScrollRestoration />
+          </>
+        ),
+        children: [{ path: "rollcalls/:session?", Component: RollCallsRoute, loader, shouldRevalidate }],
+      },
+    ]);
+    render(<Stub initialEntries={["/rollcalls"]} />);
+    return loader;
+  };
+  const choose = async (label: string) => userEvent.selectOptions(await screen.findByRole("combobox", { name: "回次" }), label);
+
+  it("届いている記録のまま、読み直さずに替わる", async () => {
+    const loader = openRoute();
+    await choose("第220回");
+    expect(await screen.findByRole("heading", { level: 1, name: "第220回国会の採決" })).toBeInTheDocument();
+    expect(screen.getByText("1件")).toBeInTheDocument();
+    await choose("すべて");
+    expect(await screen.findByRole("heading", { level: 1, name: "本会議採決" })).toBeInTheDocument();
+    expect(loader).toHaveBeenCalledTimes(1);
+  });
+
+  it("送った位置を上へ戻さない。下のリンクで移ったときは、頭から見せる", async () => {
+    const scrolled: (string | null | undefined)[] = [];
+    vi.spyOn(window, "scrollTo").mockImplementation(() => void scrolled.push(document.querySelector("h1")?.textContent));
+    openRoute();
+    await choose("第220回");
+    await screen.findByRole("heading", { level: 1, name: "第220回国会の採決" });
+    await userEvent.click(within(screen.getByRole("navigation", { name: "回次ごとの採決" })).getByRole("link", { name: "第221回" }));
+    await waitFor(() => expect(scrolled).toContain("第221回国会の採決"));
+    expect(scrolled).not.toContain("第220回国会の採決");
+    vi.restoreAllMocks();
+  });
+
+  it("回次で件数が変わる「内閣総理大臣の指名」は、選ぶ欄と検索欄より下に置く", async () => {
+    openRoute();
+    const nominations = await screen.findByRole("heading", { name: "内閣総理大臣の指名" });
+    for (const field of [screen.getByRole("combobox", { name: "院" }), screen.getByRole("searchbox", { name: "案件名" })]) {
+      expect(field.compareDocumentPosition(nominations) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    const list = screen.getByRole("heading", { name: "採決の一覧" });
+    expect(nominations.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(list.compareDocumentPosition(screen.getByText(/特別区の設置/)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("さがしている間は、一致した採決を「内閣総理大臣の指名」より先に出す", async () => {
+    openRoute();
+    await userEvent.type(await screen.findByRole("searchbox", { name: "案件名" }), "特別区");
+    const hit = screen.getByRole("link", { name: /特別区の設置/ });
+    expect(hit.compareDocumentPosition(screen.getByRole("heading", { name: "内閣総理大臣の指名" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
 describe("RollCallsPage ほかの回次", () => {
   it("回次の中に無い案件がほかの回次にあれば、件数を出して 1 回で移れる", async () => {
     const onChange = renderPage(220);
@@ -349,7 +412,7 @@ describe("RollCallsPage ほかの回次", () => {
 
 describe("meta()", () => {
   const args = (session: number | undefined, pathname: string) =>
-    ({ data: { rollcalls, session, meta }, location: { pathname } }) as unknown as Parameters<typeof routeMeta>[0];
+    ({ data: { rollcalls, meta }, params: { session: session?.toString() }, location: { pathname } }) as unknown as Parameters<typeof routeMeta>[0];
   it("title に院と、回次指定ならその回次を入れる", () => {
     expect(routeMeta(args(221, "/rollcalls/221"))).toContainEqual({ title: "第221回国会 参議院本会議の採決と議員ごとの賛否 ・ 議員レコード" });
     expect(routeMeta(args(undefined, "/rollcalls"))).toContainEqual({ title: "参議院本会議の採決と議員ごとの賛否 ・ 議員レコード" });
