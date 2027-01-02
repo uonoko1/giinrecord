@@ -75,6 +75,14 @@ describe("議員ページの記録を件名で絞る", () => {
     expect(rows()).toHaveLength(3);
   });
 
+  it("衆議院では、母数に賛同した法案も入っていることを書く", async () => {
+    const supported: BillEntry = { ...bill("消費税の減税法案", 200), role: "賛成者" };
+    const user = open([...TIMELINE, supported], { house: "shugiin" });
+    await user.click(screen.getByRole("tab", { name: /^提出・賛同法案/ }));
+    await user.type(box(), "消費税");
+    expect(status()).toHaveTextContent("「消費税」に一致 2 件（この議員の提出・賛同法案 2 件のうち）");
+  });
+
   it("賛否の絞り込みと組み合わせ、それぞれの母数を書く", async () => {
     const user = open([...TIMELINE, vote("別の法律案", 222, "反対")]);
     await user.click(screen.getByRole("tab", { name: /^採決/ }));
