@@ -10,7 +10,7 @@ import { formatDate } from "../lib/format";
 import { seoMeta } from "../lib/seo";
 import { breakdown } from "../lib/vote-breakdown";
 import { legendOf, markOf } from "../lib/vote-filter";
-import { votedReport, voteSubjectOf } from "../lib/vote-subject";
+import { legendText, voteSubjectNote, voteSubjectOf } from "../lib/vote-subject";
 import "./rollcall.css";
 
 type Vote = LocalRollCall["votes"][number];
@@ -69,6 +69,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
   const name = assembly?.name ?? rollCall.assemblyId;
   const grouped = groupsRecorded(rollCall.votes);
   const view = breakdownOf(rollCall.votes, grouped);
+  const target = voteSubjectNote(voteSubjectOf(rollCall));
   return (
     <>
       <main className="rollcall">
@@ -87,32 +88,33 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           </p>
           <h1 className="rollcall-title">{rollCall.title}</h1>
           <p className="rollcall-note">
-            {[rollCall.kind, rollCall.number, rollCall.method?.raw].filter(Boolean).join(" ・ ")}
+            {[rollCall.kind, rollCall.number, rollCall.method && `表決方法 ${rollCall.method.legend}`].filter(Boolean).join(" ・ ")}
           </p>
           <ResultAbsentNote rollCall={rollCall} />
           <ResultDittoNote rollCall={rollCall} />
           {rollCall.referredCommittees && rollCall.referredCommittees.length > 0 && <p className="rollcall-note">付託委員会 {rollCall.referredCommittees.join(" ・ ")}</p>}
           {rollCall.result && <p className="rollcall-result">{rollCall.result}</p>}
+          {/* 人数より先に置く。後ろの小さい注記では、先に「賛成 33」を件名の請願への賛成と読まれた */}
+          {(target ?? rollCall.voteSubject) && <p className="rollcall-target">{target ?? rollCall.voteSubject}</p>}
           <Counts counts={rollCall.counts} countsRaw={rollCall.countsRaw} />
-          {/* #204: 票の数から離すと、「不採択・賛成 21」が食い違って見える */}
-          <SubjectNote rollCall={rollCall} />
           <Legend votes={rollCall.votes} />
-          <p className="rollcall-note">判の文字は表決結果の原文です。凡例で意味の読めない記号は、賛成・反対に置き換えません。</p>
+          <p className="rollcall-note">○ などの記号は、表決結果の原文です。記録に説明の無い記号は、賛成・反対に置き換えません。</p>
           {assembly && (
             <p className="rollcall-note">
               議員の選挙区は、<Link to={`/assemblies/${assembly.id}#assembly-members-heading`}>{name}のページ</Link>で見られます（いまの名簿の選挙区）。
             </p>
           )}
+          <RosterNote rollCall={rollCall} meta={meta} />
         </header>
 
         {rollCall.votes.length === 0 ? (
           <p className="rollcall-empty">個人別の表決はありません。</p>
         ) : (
           <>
-            <VoteSummary breakdown={view}>
+            <VoteSummary breakdown={view} target={target}>
               <p className="rollcall-summary-note">下の一覧の記号を数えた人数です。議会が公表した人数ではありません。{!grouped && groupNote(rollCall.votes)}</p>
             </VoteSummary>
-            <VoteLists breakdown={view} mark={(v) => <LocalStamp vote={v.value} />} note={(v) => (grouped ? undefined : v.group)} />
+            <VoteLists breakdown={view} target={(side) => (side.votes[0]?.value.mapped === "投票なし" ? null : target)} mark={(v) => <LocalStamp vote={v.value} />} note={(v) => (grouped ? undefined : v.group)} />
           </>
         )}
 
@@ -184,18 +186,19 @@ function Counts({ counts, countsRaw }: Pick<LocalRollCall, "counts" | "countsRaw
   );
 }
 
-/** 何への賛否か。委員会の報告に賛否を問う採決の ○ を、件名の請願・陳情への賛成と読ませない。 */
-function SubjectNote({ rollCall }: { rollCall: LocalRollCall }) {
-  const report = votedReport(voteSubjectOf(rollCall));
-  const text = report?.result
-    ? `賛否は、この案件そのものではなく、${report.name}「${report.result}」に対するものです。`
-    : [rollCall.voteSubject, rollCall.committeeReport && `委員長報告 ${rollCall.committeeReport}`].filter(Boolean).join(" ・ ");
-  return text ? <p className="rollcall-note">{text}</p> : null;
+/** 表決結果の人数と、いまの名簿の人数。欠員や任期の途中の入れ替わりが考えられるが、表決結果に理由は無いので、日付と人数だけを書く。 */
+function RosterNote({ rollCall: { date, votes }, meta }: { rollCall: LocalRollCall; meta: LocalAssemblyMeta | null }) {
+  if (!meta || votes.length === 0 || votes.length === meta.counts.members) return null;
+  return (
+    <p className="rollcall-note num">
+      この表決結果にあるのは、{formatDate(date)}の{votes.length}名です。いまの議員名簿（{formatDate(meta.fetchedAt)}に取得）は{meta.counts.members}名です。人数が違う理由は、表決結果に書かれていません。
+    </p>
+  );
 }
 
 /** このページの判に出る記号と、その議会の凡例での意味の原文。票に出ない記号は並べない。 */
 function Legend({ votes }: { votes: readonly Vote[] }) {
-  const items = [...new Set(votes.map(({ value }) => `${value.raw}＝${value.legend}`))];
+  const items = [...new Set(votes.map(({ value }) => `${value.raw}＝${legendText(value)}`))];
   if (items.length === 0) return null;
   return (
     <p className="rollcall-note rollcall-legend" data-testid="local-rollcall-legend">
@@ -218,6 +221,6 @@ const columnOf = ({ value }: Vote) => [...COLUMNS, markOf(value)].indexOf(markOf
 
 /** 会派は人数で並べ替えない。公表記録の順を変えない。 */
 function breakdownOf(votes: readonly Vote[], grouped: boolean) {
-  const kindOf = ({ value }: Vote) => ({ mark: markOf(value), name: legendOf(value), meaning: value.legend, ranked: value.mapped !== "投票なし" && value.legend !== "抽出不能" });
+  const kindOf = ({ value }: Vote) => ({ mark: markOf(value), name: legendOf(value), meaning: legendText(value), ranked: value.mapped !== "投票なし" && value.legend !== "抽出不能" });
   return breakdown([...votes].sort((a, b) => columnOf(a) - columnOf(b)), kindOf, grouped ? [...new Set(votes.map((v) => v.group ?? ""))] : []);
 }

@@ -10,7 +10,7 @@ import { MemberPage } from "./member";
 
 /**
  * #204: 鳥取の請願・陳情の賛否は「委員長報告（例：不採択）に対する賛否」であって請願・陳情そのものへの賛否ではない。
- * ○ を採択への賛成と読ませないために、採決行に「賛否の対象：委員長報告（不採択）」を事実として表示する。
+ * ○ を採択への賛成と読ませないために、採決行に「「不採択」とする委員長報告に賛成」を事実として表示する。
  * フィクスチャは実データ（p_31_item_1165926 の timeline に rollcalls/index.json の voteSubject / committeeReport を
  * 結合した、loader の出力の形）。
  */
@@ -22,21 +22,21 @@ function renderPage(d: MemberDetail = detail) {
 }
 
 describe("地方議員の採決行（すべて）: 賛否の対象の注記（#204）", () => {
-  it("陳情の行に「賛否の対象：委員長報告（不採択）」を出す（○＝採択賛成と読ませない）", () => {
+  it("陳情の行に「「不採択」とする委員長報告に賛成」を出す（○＝採択賛成と読ませない）", () => {
     renderPage();
     const row = screen.getByText(/ゆたかな学びの実現/).closest("li")!;
-    expect(row).toHaveTextContent("賛否の対象：委員長報告（不採択）");
+    expect(row).toHaveTextContent("「不採択」とする委員長報告に賛成");
     expect(within(row).getByRole("img", { name: "○（賛成）" })).toBeInTheDocument();
   });
   it("委員長報告の原文はそのまま（「研究留保」も言い換えない）", () => {
     renderPage();
     const row = screen.getByText(/旧姓の通称使用の法制化を求める陳情/).closest("li")!;
-    expect(row).toHaveTextContent("賛否の対象：委員長報告（研究留保）");
+    expect(row).toHaveTextContent("「研究留保」とする委員長報告に賛成");
   });
   it("「議案に対する賛否」（議案そのものへの賛否）の行には注記を出さない", () => {
     renderPage();
     const row = screen.getByText(/損害賠償に係る和解/).closest("li")!;
-    expect(row).not.toHaveTextContent("賛否の対象");
+    expect(row).not.toHaveTextContent("委員長報告");
   });
   it("○ の判は原文＋凡例のまま（「採択に賛成」等の言い換えを作らない）", () => {
     const { container } = renderPage();
@@ -47,13 +47,13 @@ describe("地方議員の採決行（すべて）: 賛否の対象の注記（#2
 });
 
 describe("地方議員の表決タブの表: 賛否の対象の注記（#204）", () => {
-  it("表決の列に「賛否の対象：委員長報告（不採択）」を出す", async () => {
+  it("表決の列に「「不採択」とする委員長報告に賛成」を出す", async () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(screen.getByRole("tab", { name: /^表決/ }));
     const table = screen.getByRole("table");
     const row = within(table).getByText(/ゆたかな学びの実現/).closest("tr")!;
-    expect(row).toHaveTextContent("賛否の対象：委員長報告（不採択）");
+    expect(row).toHaveTextContent("「不採択」とする委員長報告に賛成");
     expect(row).toHaveTextContent("不採択");
   });
   it("「議案に対する賛否」の行には注記を出さない", async () => {
@@ -62,14 +62,35 @@ describe("地方議員の表決タブの表: 賛否の対象の注記（#204）"
     await user.click(screen.getByRole("tab", { name: /^表決/ }));
     const table = screen.getByRole("table");
     const row = within(table).getByText(/損害賠償に係る和解/).closest("tr")!;
-    expect(row).not.toHaveTextContent("賛否の対象");
+    expect(row).not.toHaveTextContent("委員長報告");
+  });
+});
+
+describe("賛否の絞り込みの注記", () => {
+  it("「○＝賛成」の件数に、委員会の報告への賛成が何件入っているかを書く", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole("tab", { name: /^表決/ }));
+    await user.click(screen.getByRole("button", { name: "○＝賛成" }));
+    const onReport = detail.timeline.filter((e) => e.kind === "localVote" && e.vote.mapped === "賛成" && e.voteSubject === "委員長報告に対する賛否").length;
+    expect(onReport).toBeGreaterThan(0);
+    expect(screen.getByText(/が「○＝賛成」です。/)).toHaveTextContent(`このうち${onReport}件は、委員会の報告`);
+  });
+});
+
+describe("記号の意味が記録に無い票", () => {
+  const withLegend = (raw: string) => ({ ...detail, timeline: detail.timeline.slice(0, 1).map((e) => ({ ...e, vote: { raw, legend: "抽出不能" } })) }) as MemberDetail;
+  it.each([["○", "元の記録に記号の説明なし"], ["不明", "PDF から読み取れず"]])("「%s」は「抽出不能」ではなく「%s」と書く", (raw, text) => {
+    const { container } = renderPage(withLegend(raw));
+    expect(container.querySelector(".member-row")).toHaveTextContent(text);
+    expect(container.textContent).not.toContain("抽出不能");
   });
 });
 
 describe("voteSubject の無い議会（宮城）はこれまでどおり", () => {
   it("「賛否の対象」「委員長報告」を出さない", () => {
     const { container } = renderPage(localMember as MemberDetail);
-    expect(container.textContent).not.toContain("賛否の対象");
+    expect(container.textContent).not.toContain("に対する賛否");
     expect(container.textContent).not.toContain("委員長報告");
   });
 });

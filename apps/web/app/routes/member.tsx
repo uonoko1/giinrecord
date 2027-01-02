@@ -9,7 +9,7 @@ import { MoreButton } from "../components/MoreButton";
 import { FoundByLawName, FoundLawNameSource, RecordSearch, SearchedProvider, useSearchedRecords } from "../components/RecordSearch";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects } from "../lib/assemblies";
-import { voteSubjectNote } from "../lib/vote-subject";
+import { legendText, voteMeaning } from "../lib/vote-subject";
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations, readSessionYears } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
@@ -840,7 +840,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
     case "localVote":
       // 凡例は必ず添え、「投票なし」には丸めない。請願・陳情の ○ は委員長報告への賛成なので、賛否の対象を凡例の直後に添える
       return (
-        <RecordRow stamp={<LocalStamp vote={entry.vote} />} title={<RollCallLink entry={entry} />} parts={[legendText(entry.vote), voteSubjectNote(entry), entry.sessionLabel, entry.method, entry.result]}>
+        <RecordRow stamp={<LocalStamp vote={entry.vote} />} title={<RollCallLink entry={entry} />} parts={[...voteMeaning(entry.vote, entry, `凡例 ${entry.vote.raw}＝${legendText(entry.vote)}`), entry.sessionLabel, entry.method, entry.result]}>
           <ExternalLink href={entry.sourceUrl}>表決結果</ExternalLink>
         </RecordRow>
       );
@@ -906,11 +906,6 @@ export function committeeRoleParts(entry: CommitteeRoleEntry): string[] {
   return entry.firstDate === entry.lastDate
     ? [times, `出席 ${formatDate(entry.firstDate)}`]
     : [times, `最初の出席 ${formatDate(entry.firstDate)}`, `最新の出席 ${formatDate(entry.lastDate)}`];
-}
-
-/** 「凡例 ○＝賛成」: セルの原文と、その議会の凡例での意味の原文 */
-function legendText(vote: LocalVoteEntry["vote"]): string {
-  return `凡例 ${vote.raw}＝${vote.legend}`;
 }
 
 /** "A ・ B ・ " — separator-joined facts; the caller appends the source link. */
@@ -1007,8 +1002,7 @@ export function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
               </td>
               <td data-col="vote">
                 <LocalStamp vote={v.vote} />
-                <span className="member-note">{v.vote.legend}</span>
-                {voteSubjectNote(v) && <span className="member-note">{voteSubjectNote(v)}</span>}
+                {voteMeaning(v.vote, v).map((text) => <span key={text} className="member-note">{text}</span>)}
               </td>
               <td data-col="method">{v.method ?? "—"}</td>
               <td data-col="result">{v.result ?? "—"}</td>

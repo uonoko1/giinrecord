@@ -76,7 +76,7 @@ export function VoteSection<V extends CastVote>({ id, name, votes, mark, note, c
 }
 
 /** 会派ごとの人数の表と、下の一覧への目次。人を隠さないので、印刷・ページ内検索・JavaScript なしでも全員が残る。 */
-export function VoteSummary<V extends CastVote>({ breakdown, children }: { breakdown: Breakdown<V>; children?: ReactNode }) {
+export function VoteSummary<V extends CastVote>({ breakdown, target, children }: { breakdown: Breakdown<V>; target?: string | null; children?: ReactNode }) {
   const { total, sides, lists, groups } = breakdown;
   const order = listOrder(breakdown);
   return (
@@ -84,6 +84,7 @@ export function VoteSummary<V extends CastVote>({ breakdown, children }: { break
       <h2 id="summary" className="rollcall-group-name">
         {groups.length > 1 ? "会派ごとの人数" : "賛否ごとの一覧"}
       </h2>
+      {target && <p className="rollcall-target">{target}</p>}
       {groups.length > 1 && <GroupTable sides={sides} groups={groups} />}
       {children}
       <p className="rollcall-summary-note">{`${total}名の一覧へ${order && `（${order}）`}`}</p>
@@ -144,13 +145,14 @@ function GroupTable<V extends CastVote>({ sides, groups }: Pick<Breakdown<V>, "s
 
 const NO_GROUP = "会派の記載がありません";
 
-/** 賛否ごとの一覧。会派の順は表と同じで、会派の中は公表された順のまま。 */
-export function VoteLists<V extends CastVote>({ breakdown: { total, lists, groups }, describe, mark, note }: Omit<VoteView<V>, "votes"> & { breakdown: Breakdown<V>; describe?: (side: Side<V>) => string }) {
+/** 賛否ごとの一覧。`target` は何への賛否か。表や目次から飛んで来た人に、上の注記は見えない。会派の順は表と同じで、会派の中は公表された順のまま。 */
+export function VoteLists<V extends CastVote>({ breakdown: { total, lists, groups }, target, describe, mark, note }: Omit<VoteView<V>, "votes"> & { breakdown: Breakdown<V>; target?: (side: Side<V>) => string | null; describe?: (side: Side<V>) => string }) {
   return lists.map((s) => (
     <section key={s.id} className="rollcall-group" aria-labelledby={s.id}>
       <h2 id={s.id} className="rollcall-group-name rollcall-side-name">
         {s.name}
       </h2>
+      {target?.(s) && <p className="rollcall-target">{target(s)}</p>}
       <p className="rollcall-group-tally num">
         {`${total}名のうち${s.votes.length}名${describe ? ` ・ ${describe(s)}` : ""}`}
       </p>

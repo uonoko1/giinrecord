@@ -94,26 +94,58 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     expect(screen.queryByTestId("local-rollcall-legend")).not.toBeInTheDocument();
   });
 
-  it("何への賛否かは、票の数のすぐ後に書く（「不採択・賛成 21」を結果と食い違うと読ませない）", () => {
-    const { container } = renderPage({ ...withCounts, result: "不採択", voteSubject: "委員長報告に対する賛否", committeeReport: "不採択", counts: { yes: 21, no: 12 } });
-    expect(container.querySelector("header")?.textContent).toMatch(/不採択[^、。]*賛成 21 ・ 反対 12賛否は、この案件そのものではなく、委員長報告「不採択」に対するものです。/);
-  });
-  /** #204: 請願・陳情の ○ は委員長報告への賛成であって採択への賛成ではない。 */
-  it("委員長報告の原文があれば、案件そのものへの賛否ではないと書く", () => {
-    renderPage(withoutCounts);
-    expect(screen.getByText("賛否は、この案件そのものではなく、委員長報告「不採択」に対するものです。")).toBeInTheDocument();
+  const petition = (over: Partial<LocalRollCall>): LocalRollCall => ({ ...withCounts, kind: "請願", result: "不採択", voteSubject: undefined, committeeReport: undefined, ...over });
+  const REPORT = "「不採択」とする委員長報告に対する賛否";
+  const targets = () => [...document.querySelectorAll(".rollcall-target")].map((e) => `${e.textContent}→${e.nextElementSibling?.textContent}`);
+
+  it("#204: 何への賛否かを、公表人数の前・会派の表の前・記号ごとの一覧の見出しの下に書く。議長の一覧には書かない", () => {
+    renderPage(petition({ voteSubject: "委員長報告に対する賛否", committeeReport: "不採択", counts: { yes: 21, no: 12 } }));
+    expect(targets()).toEqual([
+      `${REPORT}→賛成 21 ・ 反対 12`,
+      expect.stringContaining(`${REPORT}→会派人数`),
+      `${REPORT}→4名のうち1名`,
+      `${REPORT}→4名のうち1名`,
+      `${REPORT}→4名のうち1名`,
+    ]);
+    expect(screen.getByRole("region", { name: "議＝議長" })).not.toHaveTextContent(REPORT);
   });
   it("徳島の請願は、○ が何への賛成かを、委員会審査結果の原文で書く", () => {
-    renderPage({ ...withCounts, kind: "請願", voteSubject: undefined, committeeReport: undefined, committeeResult: "不採択" });
-    expect(screen.getByText("賛否は、この案件そのものではなく、委員会審査結果「不採択」に対するものです。")).toBeInTheDocument();
+    renderPage(petition({ committeeResult: "不採択" }));
+    expect(targets()[0]).toMatch(/^「不採択」とする委員会審査結果に対する賛否→/);
+  });
+  it("滋賀の請願は、件名に書かれた報告の中身で書く", () => {
+    renderPage(petition({ kind: "議案等", title: "請願第12号を不採択とすべきものとする総務・企画・公室常任委員長報告" }));
+    expect(targets()[0]).toMatch(new RegExp(`^${REPORT}→`));
+  });
+  it("記号の説明が無い採決でも、○ の一覧に、何への賛否かを書く", () => {
+    const votes = withCounts.votes.map((v) => ({ ...v, value: { raw: v.value.raw, legend: "抽出不能" } }));
+    renderPage(petition({ votes, voteSubject: "委員長報告に対する賛否", committeeReport: "不採択" }));
+    expect(screen.getByRole("region", { name: "○＝元の記録に記号の説明なし" })).toHaveTextContent(REPORT);
   });
   it("請願のほかの議案には、委員会審査結果があっても書かない", () => {
-    renderPage({ ...withCounts, kind: "知事提出議案", voteSubject: undefined, committeeReport: undefined, committeeResult: "可決" });
-    expect(screen.queryByText(/委員会審査結果「/)).not.toBeInTheDocument();
+    renderPage(petition({ kind: "知事提出議案", committeeResult: "可決" }));
+    expect(targets()).toEqual([]);
   });
-  it("何への賛否かが一次資料に無ければ、その原文をそのまま出す", () => {
-    renderPage({ ...withCounts, voteSubject: "請願への賛否か、委員会の報告への賛否かは PDF に記載なし", committeeReport: undefined });
-    expect(screen.getByText("請願への賛否か、委員会の報告への賛否かは PDF に記載なし")).toBeInTheDocument();
+  it("「議案に対する賛否」は、表紙に 1 度だけ原文で出す", () => {
+    renderPage(petition({ kind: "知事提案", voteSubject: "議案に対する賛否" }));
+    expect(targets()).toHaveLength(1);
+  });
+  it("何への賛否かが一次資料に無ければ、書かれていないと書く", () => {
+    renderPage(petition({ voteSubject: "請願への賛否か、委員会の報告への賛否かは PDF に記載なし" }));
+    expect(targets()[0]).toMatch(/^請願への賛否か、委員会の報告への賛否かは、元の記録に書かれていません→/);
+  });
+
+  it("表決方法は、凡例の原文で出す", () => {
+    renderPage(petition({ method: { raw: "簡易", legend: "簡易表決(異議の有無を諮る)" } }));
+    expect(screen.getByText(/表決方法 簡易表決\(異議の有無を諮る\)/)).toBeInTheDocument();
+  });
+  it("表決結果の人数が、いまの名簿の人数と違うときだけ、両方の人数と日付を書く", () => {
+    renderPage();
+    expect(screen.getByText(/いまの議員名簿/, { selector: "p.num" })).toHaveTextContent("この表決結果にあるのは、2026.06.29の4名です。いまの議員名簿（2026.09.01に取得）は34名です。人数が違う理由は、表決結果に書かれていません。");
+  });
+  it("人数が同じなら、名簿の人数を書かない", () => {
+    render(<MemoryRouter><LocalRollCallPage rollCall={withCounts} assembly={assembly} meta={{ ...assemblyMeta, counts: { ...assemblyMeta.counts, members: 4 } }} /></MemoryRouter>);
+    expect(screen.queryByText(/いまの議員名簿/)).not.toBeInTheDocument();
   });
 });
 
@@ -153,11 +185,11 @@ describe("LocalRollCallPage 議員ごとの表決", () => {
   it("意味を読めなかった記号は、人数が少なくても先に出さない", () => {
     const unread = { ...abstained!, value: { raw: "－", legend: "抽出不能" } };
     renderPage(many([unread, yes!, yes!, no!]));
-    expect(sides()).toEqual(["×＝反対", "○＝賛成", "－＝抽出不能"]);
+    expect(sides()).toEqual(["×＝反対", "○＝賛成", "－＝元の記録に記号の説明なし"]);
   });
   it("全部の記号の意味を読めなかった採決は、並べ替えず、決まりも書かない", () => {
     renderPage(many([yes!, yes!, no!].map((v) => ({ ...v, value: { raw: v.value.raw, legend: "抽出不能" } }))));
-    expect(sides()).toEqual(["○＝抽出不能", "×＝抽出不能"]);
+    expect(sides()).toEqual(["○＝元の記録に記号の説明なし", "×＝元の記録に記号の説明なし"]);
     expect(screen.getByText("3名の一覧へ")).toBeInTheDocument();
   });
   it("同じ意味で文字だけ違う丸（○ と 〇）を、2 つに割らない。判の字は原文のまま", () => {

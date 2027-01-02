@@ -19,12 +19,12 @@ describe("地方議会の表決の件名", () => {
 
   it("委員長報告への賛否は、請願そのものへの賛否と読ませない注記を持つ", () => {
     const [report, plain] = read(["鳥取", [row("a", { voteSubject: "委員長報告に対する賛否", committeeReport: "不採択" }), row("b", { voteSubject: "議案に対する賛否" })]]);
-    expect(report?.note).toBe("賛否の対象：委員長報告（不採択）");
+    expect(report?.note).toBe("「不採択」とする委員長報告に対する賛否");
     expect(plain?.note).toBeUndefined();
   });
 
   it("徳島の請願も、委員会審査結果への賛否だという注記を持つ", () => {
-    expect(read(["徳島", [row("a", { kind: "請願", committeeResult: "不採択" })]])[0]?.note).toBe("賛否の対象：委員会審査結果（不採択）");
+    expect(read(["徳島", [row("a", { kind: "請願", committeeResult: "不採択" })]])[0]?.note).toBe("「不採択」とする委員会審査結果に対する賛否");
   });
 
   it("一次資料の結果の欄が空なら、そう書く", () => {

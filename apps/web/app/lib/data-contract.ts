@@ -260,6 +260,9 @@ export interface LocalRollCallSubject {
   committeeReport?: string;
   /** 議案種別の原文 */
   kind?: string;
+  /** 件名の原文。滋賀は、何への賛否かを件名に書く */
+  title?: string;
+  method?: LocalRollCall["method"];
   /** 委員会審査結果の原文（徳島）。無ければ省略 */
   committeeResult?: string;
 }

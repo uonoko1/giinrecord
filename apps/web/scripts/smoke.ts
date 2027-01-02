@@ -26,6 +26,7 @@ import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readMemberD
 import { DISTRICTS_DATA_PATH, zipPrefix } from "../app/lib/districts";
 import { checkPageFacts, districtInForce, districtOnRoster, type GroupCount, type PageFacts, type RollCallRow } from "../app/lib/page-facts";
 import { checkBrandAssets, checkBuild, checkDistrictData, checkMemberData, checkNoExternalResources, checkNotFoundPage, checkOpsData, checkSitemap, checkSpaFallback, FONTS_CSS, formatReport, NOT_FOUND_FILE, OPS_DATA_FILES, SPA_FALLBACK_FILE, type BuildFiles, type ExpectedData } from "../app/lib/smoke";
+import { legendText } from "../app/lib/vote-subject";
 import { checkServed, urlSmokeTargets, type ServedResponse } from "../app/lib/smoke-url";
 
 async function listBuild(root: string): Promise<BuildFiles> {
@@ -110,7 +111,7 @@ const hasGroupTable = (votes: readonly { group?: string }[]) => new Set(votes.ma
 /** 県議会は会派別の集計を公表していないので、票を数える。 */
 function countedGroups(votes: readonly { group?: string; value: LocalVote }[]): GroupCount[] {
   if (!hasGroupTable(votes)) return [];
-  return votes.flatMap(({ group, value }) => ["人数", value.legend].map((label) => ({ group: group || "会派の記載がありません", label, count: 1 })));
+  return votes.flatMap(({ group, value }) => ["人数", legendText(value)].map((label) => ({ group: group || "会派の記載がありません", label, count: 1 })));
 }
 
 async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageFacts> {
@@ -134,7 +135,7 @@ async function readPageFacts(dataDir: string, data: ExpectedData): Promise<PageF
   for (const a of assemblies) {
     for (const { id, sessionId, result } of (await readLocalRollCallSummaries(dataDir, a.id)) ?? []) {
       const { votes } = await readVotes<LocalVote>(path.join(dataDir, "assemblies", a.id, "rollcalls", sessionId, `${id}.json`));
-      rollCalls.set(`assemblies/${a.id}/rollcalls/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${v.value.legend}）`, district: hasGroupTable(votes) ? undefined : v.group || undefined })), result: result || undefined, groupCounts: countedGroups(votes) });
+      rollCalls.set(`assemblies/${a.id}/rollcalls/${id}/index.html`, { votes: votes.map((v) => ({ memberId: v.memberId, label: `${v.value.raw}（${legendText(v.value)}）`, district: hasGroupTable(votes) ? undefined : v.group || undefined })), result: result || undefined, groupCounts: countedGroups(votes) });
     }
   }
   return { members: index.map((m) => ({ ...m, assemblyName: names.get(m.assemblyId ?? `diet-${m.house}`) ?? "" })), rollCalls, nominations };
