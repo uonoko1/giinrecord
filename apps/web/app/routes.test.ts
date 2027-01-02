@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import routes from "./routes";
 
 type Route = { path?: string; file: string; children?: Route[] };
-const flat = routes as unknown as Route[];
+const flat = (routes as unknown as Route[]).flatMap((r) => r.children ?? r);
 
 describe("catch-all ルート（#325）", () => {
   it("未知のパスを受ける splat ルート `*` がある", () => {

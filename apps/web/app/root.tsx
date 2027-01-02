@@ -1,5 +1,6 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./styles/tokens.css";
+import "./styles/load-error.css";
 import { EarlyActions } from "./components/EarlyActions";
 import { THEME_STORAGE_KEY } from "./components/ThemeToggle";
 import { WebFonts } from "./components/WebFonts";
