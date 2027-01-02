@@ -13,13 +13,17 @@
 .member-affil { margin-top: 10px; font-size: 14px; line-height: 1.5; }
 .member-term { font-size: 13px; opacity: 0.8; }
 .member-counts { display: flex; margin: 18px 0 0; padding: 14px 0; border-top: 1.5px solid var(--brass-on-cover); }
-.member-count { flex: 1; display: flex; flex-direction: column-reverse; gap: 2px; }
+/* HTML は名前が先、画面は数が先。内訳の付く列だけ背が高くなるので、上からそろえる */
+.member-count { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .member-count + .member-count { border-left: 1px solid var(--rule); padding-left: 14px; }
 /* 衆議院の 5 つ並び。スマホ幅で「質問主意書」を 1 行に収める */
 .member-counts:has(> :nth-child(5)) .member-count + .member-count { padding-left: 8px; }
 .member-counts:has(> :nth-child(5)) dt { letter-spacing: 0; }
 .member-count dd { margin: 0; font-family: var(--font-head); font-size: 28px; font-weight: 700; line-height: 1; }
-.member-count dt { font-size: 11px; letter-spacing: 0.1em; opacity: 0.8; }
+.member-count dt { order: 1; font-size: 11px; letter-spacing: 0.1em; opacity: 0.8; white-space: nowrap; }
+.member-count dd.member-count-part { order: 2; font-family: var(--font-body); font-size: 11px; font-weight: 400; line-height: 1.3; white-space: nowrap; }
+/* 全部は入りきらない幅では、いちばん長い「質問主意書」だけを折り返す */
+@media (max-width: 359px) { .member-count:nth-last-child(2) dt { white-space: normal; } }
 .member-since { margin: -6px 0 10px; font-size: 12px; line-height: 1.5; }
 .member-profile { padding-bottom: 16px; font-size: 12px; }
 /* 比較に追加 (#104): 表紙の最下段。押下状態は文言（比較から外す）で示し、色で良し悪しを示さない */

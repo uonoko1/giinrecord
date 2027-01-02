@@ -113,6 +113,25 @@ describe("スマホの最初の画面", () => {
     }
   }
 
+  for (const width of [320, 360, 375]) {
+    it(`${width}px: 件数に決議案の内訳が付いても、数は名前の上に横一列で並び、折り返すのは 320px の「質問主意書」だけ`, async () => {
+      const bill = { kind: "bill", session: 221, date: "2026-03-12", title: "解任決議案", sourceUrl: "https://www.shugiin.go.jp/" };
+      const vote = { kind: "vote", date: "2026-03-13", session: 221, rollCallId: "221-0313-h002", title: "予算", value: "反対", result: "可決", sourceUrl: "https://kokkai.ndl.go.jp/" };
+      const markup = markupInRouter(<MemberPage meta={meta} speechCount={1234} detail={{ ...shugiin, timeline: [vote, { ...bill, billId: "221-決議-1", role: "提出者" }, { ...bill, billId: "221-衆法-2", role: "賛成者" }] } as unknown as MemberDetail} />);
+      const cells = await open(markup, width, (page) =>
+        page.evaluate(() => [...document.querySelectorAll(".member-count")].map((c) => {
+          const [name, n, part] = [c.querySelector("dt")!, ...c.querySelectorAll("dd")].map((e) => e!.getBoundingClientRect());
+          return { name: c.querySelector("dt")!.textContent, top: Math.round(n!.top), inOrder: n!.bottom <= name!.top && (!part || name!.bottom <= part.top), lines: Math.round(name!.height / 11), right: c.getBoundingClientRect().right };
+        })),
+      );
+      expect(cells.map((c) => c.name)).toEqual(["記名採決", "提出法案", "賛同法案", "質問主意書", "発言"]);
+      expect(new Set(cells.map((c) => c.top)).size).toBe(1);
+      expect(cells.every((c) => c.inOrder)).toBe(true);
+      expect(cells.filter((c) => c.lines > 1).map((c) => c.name)).toEqual(width === 320 ? ["質問主意書"] : []);
+      expect(Math.max(...cells.map((c) => c.right))).toBeLessThanOrEqual(width - 20);
+    });
+  }
+
   it("衆院議員のページでも、最初の記録の件名が見える", async () => {
     const bottom = await open(pages.衆院議員, 375, (page) => page.locator(".member-row-title").first().evaluate((e) => e.getBoundingClientRect().bottom));
     expect(bottom).toBeLessThan(667);
