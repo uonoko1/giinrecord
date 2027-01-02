@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
@@ -7,6 +7,7 @@ import localMember from "../test-fixtures/assemblies/member-local.json";
 import tottoriMember from "../test-fixtures/assemblies/member-local-tottori.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /**
  * #204: 鳥取の請願・陳情の賛否は「委員長報告（例：不採択）に対する賛否」であって請願・陳情そのものへの賛否ではない。

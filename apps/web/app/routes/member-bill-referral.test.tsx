@@ -1,10 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { BillEntry, MemberDetail } from "../lib/data-contract";
 import member from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /**
  * 提出法案の付託委員会（#1377 / S-01）。委員会名は一次資料の原文のまま行に出し、チップで絞り込む（時系列は保つ）。

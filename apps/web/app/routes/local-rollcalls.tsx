@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData } from "react-router";
 import { SiteFooter } from "../components/SiteFooter";
 import { CoverBrand } from "../components/CoverBrand";
@@ -7,6 +6,7 @@ import { findAssembly } from "../lib/assemblies";
 import type { Assembly, LocalRollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalRollCallSummaries } from "../lib/data-files";
 import { formatDate } from "../lib/format";
+import { useKeptState } from "../lib/kept";
 import { seoMeta } from "../lib/seo";
 import { searchTitles } from "../lib/title-search";
 import "../styles/pages.css";
@@ -53,7 +53,7 @@ export function LocalRollCallsPage({ assembly, rollCalls }: { assembly: Assembly
   const name = assembly?.name ?? "議会";
   const shown = rollCalls.filter(hasSource);
   const omitted = rollCalls.length - shown.length;
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useKeptState("query", "");
   // 行は作り直さずに隠す。1,079 件の絞り込みを消すときの待ちが約 1 秒から約 0.5 秒に減る（実測）。
   const found = searchTitles(shown, query, (r) => `${r.title} ${r.kind ?? ""} ${r.number ?? ""}`);
   const hits = new Set(found.hits);

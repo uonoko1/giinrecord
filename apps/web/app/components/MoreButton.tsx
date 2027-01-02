@@ -11,12 +11,15 @@ import { useEffect, useRef, useState } from "react";
  */
 export function MoreButton({
   hidden,
+  opened,
   unit,
   onExpand,
   className,
   controls,
 }: {
   hidden: number;
+  /** 続きを開いてあるか。戻ってきたときも跡地を出し、下にあるものの位置を変えない */
+  opened: boolean;
   /** 「残り12件」の「件」。議員一覧は「名」 */
   unit: string;
   onExpand: () => void;
@@ -33,7 +36,7 @@ export function MoreButton({
   }, [pressed]);
 
   if (hidden <= 0) {
-    if (!pressed) return null;
+    if (!opened) return null;
     return (
       <p className={`${className}-more ${className}-more-done`} ref={doneRef} tabIndex={-1} role="status">
         続きを表示しました。

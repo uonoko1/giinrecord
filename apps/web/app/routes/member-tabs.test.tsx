@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
@@ -11,6 +11,7 @@ import shugiinMember from "../test-fixtures/member-shugiin.json";
 import shugiinSpeeches from "../test-fixtures/member-shugiin-speeches.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage, groupTabs, ALL_FOLD } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /** 分類のラベルは事実だけを述べる。評価・比較の語を入れない（他ページと同じガード） */
 const EVALUATIVE_WORDS = ["おすすめ", "ランキング", "一致率", "遅れ", "不十分", "優れ", "充実", "網羅", "積極", "熱心", "怠", "少ない", "多い"];

@@ -23,6 +23,7 @@ import meta from "../test-fixtures/meta";
 import { loader as memberLoader, MemberPage } from "./member";
 import { loader, meta as pageMeta, NominationPage, type NominationLoaderData } from "./nomination";
 import { RollCallsPage } from "./rollcalls";
+import { markupInRouter, renderInRouter } from "../test-tools/render-in-router";
 
 const PDF = "https://www.sangiin.go.jp/japanese/touhyoulist/221/221-0218-v002.pdf";
 const RECORD = "https://kokkai.ndl.go.jp/txt/122105254X00120260218/33";
@@ -104,29 +105,29 @@ describe("議員のページ", () => {
     expect(nominations?.map((n) => [n.id, n.ballot])).toEqual([[runoff.id, "候補甲"], [earlier.id, "候補甲"]]);
   });
   it("「◯◯ に投票」と日付・件名・一次資料を出し、指名のページへ送る", () => {
-    render(<MemberPage detail={member} meta={meta} nominations={mine} />);
+    renderInRouter(<MemberPage detail={member} meta={meta} nominations={mine} />);
     expect(rows("内閣総理大臣の指名")).toEqual(["候補甲 に投票2026.02.18 ・ 内閣総理大臣の指名　決選投票 ・ 参院投票結果", "無効2026.02.18 ・ 内閣総理大臣の指名　決選投票 ・ 参院投票結果", "候補乙 に投票2026.02.18 ・ 内閣総理大臣の指名 ・ 会議録"]);
     expect(screen.getByRole("link", { name: "候補乙 に投票" })).toHaveAttribute("href", "/nominations/221-0218-n001");
     expect(screen.getByRole("link", { name: "会議録" })).toHaveAttribute("href", RECORD);
   });
   it("足すのは指名の欄だけで、件数・タブ・採決の表は変わらない。採決のタブでも見え、ほかのタブには出さない", async () => {
-    const html = (nominations?: MemberNomination[]) => renderToStaticMarkup(<MemberPage detail={member} meta={meta} nominations={nominations} />);
+    const html = (nominations?: MemberNomination[]) => markupInRouter(<MemberPage detail={member} meta={meta} nominations={nominations} />);
     expect(html(mine).replace(/<details class="member-session"><summary class="member-session-head"><h2 id="nominations".*?<\/details>/s, "")).toBe(html());
-    render(<MemberPage detail={member} meta={meta} nominations={mine} />);
+    renderInRouter(<MemberPage detail={member} meta={meta} nominations={mine} />);
     await userEvent.click(screen.getByRole("tab", { name: /^採決/ }));
     expect(rows("内閣総理大臣の指名")).toHaveLength(3);
     await userEvent.click(screen.getByRole("tab", { name: /^提出法案/ }));
     expect(screen.queryByRole("region", { name: "内閣総理大臣の指名" })).not.toBeInTheDocument();
   });
   it("日付順の記録の上では畳んでおき、最新の採決と読ませない。いつの投票か、何回分あるかは、畳んだまま分かる。1 回だけなら畳まない", async () => {
-    const { unmount } = render(<MemberPage detail={member} meta={meta} nominations={[...mine, ...nominationsOf([earlier], "m_1")]} />);
+    const { unmount } = renderInRouter(<MemberPage detail={member} meta={meta} nominations={[...mine, ...nominationsOf([earlier], "m_1")]} />);
     const head = screen.getByRole("heading", { name: "内閣総理大臣の指名" }).closest("summary")!;
     expect(screen.getByRole("link", { name: "候補乙 に投票", hidden: true })).not.toBeVisible();
     expect(head).toHaveTextContent("内閣総理大臣の指名2025.10〜2026.024回");
     await userEvent.click(head);
     expect(screen.getByRole("link", { name: "候補乙 に投票" })).toBeVisible();
     unmount();
-    render(<MemberPage detail={member} meta={meta} nominations={mine.slice(-1)} />);
+    renderInRouter(<MemberPage detail={member} meta={meta} nominations={mine.slice(-1)} />);
     expect(screen.getByRole("link", { name: "候補乙 に投票" })).toBeVisible();
   });
   it("出典の欄に、投票のある回次の一覧だけを足す", () => {
@@ -141,7 +142,7 @@ describe("衆議院議員のページの、本人の最新の採決", () => {
   const stance = shugiinMember.timeline.find((e) => e.kind === "stance")!;
   const votes = [vote("2026-03-13", "予算"), vote("2026-03-13", "解任決議案"), vote("2026-02-27", "古い採決")];
   const page = (timeline: unknown[], props: Partial<Parameters<typeof MemberPage>[0]> = {}) =>
-    render(<MemberPage detail={{ ...shugiinMember, timeline: [{ ...stance, date: "2026-12-01" }, ...timeline] } as MemberDetail} meta={meta} nominations={nominationsOf([lower], "h_1")} {...props} />);
+    renderInRouter(<MemberPage detail={{ ...shugiinMember, timeline: [{ ...stance, date: "2026-12-01" }, ...timeline] } as MemberDetail} meta={meta} nominations={nominationsOf([lower], "h_1")} {...props} />);
   const latest = () => screen.queryByRole("region", { name: /^本人の最新の採決/ });
 
   it("首相指名より新しければ、いちばん新しい日の採決だけを、日付と件数を添えて指名の上に出す。会派の態度は入れない", () => {
@@ -163,7 +164,7 @@ describe("衆議院議員のページの、本人の最新の採決", () => {
     const first = page([]);
     expect(latest()).toBeNull();
     first.unmount();
-    const second = render(<MemberPage detail={{ ...(sangiinMember as unknown as MemberDetail), timeline: votes }} meta={meta} nominations={nominationsOf([runoff], "m_1").map((n) => ({ ...n, date: "2026-01-01" }))} />);
+    const second = renderInRouter(<MemberPage detail={{ ...(sangiinMember as unknown as MemberDetail), timeline: votes }} meta={meta} nominations={nominationsOf([runoff], "m_1").map((n) => ({ ...n, date: "2026-01-01" }))} />);
     expect(latest()).toBeNull();
     second.unmount();
     page([...votes, ...Array.from({ length: 20 }, (_, i) => vote("2026-02-20", `件${i}`))]);

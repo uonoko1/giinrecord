@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { renderToStaticMarkup } from "react-dom/server";
 import { chromium } from "playwright";
 import type { Browser } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -9,6 +8,7 @@ import type { BillEntry, LocalVoteEntry, MemberDetail, QuestionEntry, VoteEntry 
 import localMember from "../test-fixtures/assemblies/member-local-tottori.json";
 import member from "../test-fixtures/member.json";
 import { BillTable, LocalVoteTable, MemberPage, QuestionTable, VoteTable } from "./member";
+import { markupInRouter } from "../test-tools/render-in-router";
 
 /**
  * スマホ幅（375px）で議員ページの提出法案・採決・質問主意書・地方議会の表決の表が読める（#1381 / 仕様 S-13）。
@@ -80,7 +80,7 @@ const localVotes: LocalVoteEntry[] = [
   { ...localVote, rollCallId: "long", title: LONG_TITLE, vote: { raw: "○", legend: "委員会審査結果又は議長宣告に起立（賛成）した者" }, voteSubject: "委員長報告に対する賛否", committeeReport: "不採択" },
 ];
 
-const markup = renderToStaticMarkup(
+const markup = markupInRouter(
   <main className="member">
     {billSessions.map((bills, i) => (
       <BillTable key={i} bills={bills} view={billReferralView(allBills)} />
@@ -235,7 +235,7 @@ describe("スマホ幅（375px）で議員ページの表の列を畳む（#1381
 
 describe("採決のページへ送る案件名のリンクは、1 行の件名でも高さ 24px 以上（WCAG 2.5.8）", () => {
   const short = <T extends { title: string }>(entries: T[]) => entries.map((e) => ({ ...e, title: "会期の件" }));
-  const links = renderToStaticMarkup(
+  const links = markupInRouter(
     <>
       <MemberPage detail={{ ...fixture, timeline: short(votes) }} meta={null} />
       <MemberPage detail={{ ...(localMember as unknown as MemberDetail), timeline: short(localVotes) }} meta={null} />

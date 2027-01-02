@@ -16,6 +16,7 @@ import { ComparePage } from "./compare";
 import { MemberPage, meta as memberMeta } from "./member";
 import { RollCallPage, type RollCallLoaderData, loader, meta as rollCallMeta } from "./rollcall";
 import { RollCallsPage, meta as listMeta } from "./rollcalls";
+import { renderInRouter } from "../test-tools/render-in-router";
 
 const RECORD = "https://kokkai.ndl.go.jp/txt/122105254X00620260313/43";
 const ID = "221-0313-h002";
@@ -134,7 +135,7 @@ describe("採決の一覧", () => {
 describe("議員のページ", () => {
   it("記名投票を、会派の態度（推定）とは別に、本人の記録として出す。出典は会議録", async () => {
     const detail = withVote(shugiinMember, "反対");
-    render(<MemberPage detail={detail} meta={meta} />);
+    renderInRouter(<MemberPage detail={detail} meta={meta} />);
     expect(screen.getByText("記名採決").nextElementSibling).toHaveTextContent("1");
     await userEvent.click(within(screen.getByRole("tablist", { name: "本人の記録" })).getByRole("tab", { name: /^採決/ }));
     const panel = screen.getByRole("tabpanel");

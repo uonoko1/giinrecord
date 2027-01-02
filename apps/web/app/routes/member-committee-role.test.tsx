@@ -1,9 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CommitteeRoleEntry, MemberDetail } from "../lib/data-contract";
 import member from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /**
  * 委員会の役職（#244）。会議録の出席委員欄の委員長・理事・委員。

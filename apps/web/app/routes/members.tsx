@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { Link, type MetaArgs, useLocation, useSearchParams } from "react-router";
+import { useCallback, useEffect, useId, useMemo, useRef } from "react";
+import { Link, type MetaArgs, NavigationType, useLocation, useNavigationType, useSearchParams } from "react-router";
 import type { Assembly, AssemblyId } from "@seiji-kiroku/shared";
 import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
@@ -8,6 +8,7 @@ import { fetchPlaces, fetchReadings, PlaceMatches, type PlacesLoader, type Readi
 import { type AssemblyIndex, assemblyIndex as bundled } from "../lib/assembly-index";
 import { DIET_ASSEMBLIES } from "../lib/data-contract";
 import type { MemberSummary } from "../lib/dataset";
+import { useKeptState } from "../lib/kept";
 import { members as bundledMembers } from "../lib/members";
 import { formatDateTime } from "../lib/format";
 import {
@@ -77,9 +78,9 @@ type Props = { data?: AssemblyIndex; members?: readonly MemberSummary[]; loadPla
 
 export default function Members({ data = bundled, members = bundledMembers, loadPlaces = fetchPlaces, loadReadings = fetchReadings }: Props) {
   const [params, setParams] = useSearchParams();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useKeptState("query", "");
   // 氏名の代わりに照合する欄。入力を変えたら氏名の検索に戻す。
-  const [fieldMatch, setFieldMatch] = useState<FieldMatch | null>(null);
+  const [fieldMatch, setFieldMatch] = useKeptState<FieldMatch | null>("field", null);
   const searchId = useId();
   const formerId = useId();
   const listId = useId();
@@ -96,19 +97,20 @@ export default function Members({ data = bundled, members = bundledMembers, load
   // hydration はクエリ由来の値を最初から持っていても、プリレンダーの DOM の selected（「すべて」）を直さない。
   // だから描画には state を使い、マウント後・クエリ変更後に URL から同期して再描画させる。
   const queried = useMemo(() => membersScopeFromQuery(params, assemblies, members), [params, assemblies, members]);
-  const [scope, setScope] = useState<MembersScope>({ assemblyId: "", assemblyName: undefined, group: "", district: "", includeFormer: false });
+  const [scope, setScope] = useKeptState<MembersScope>("scope", { assemblyId: "", assemblyName: undefined, group: "", district: "", includeFormer: false });
   useEffect(() => setScope(queried), [queried]);
   const { assemblyId, group, district, includeFormer } = scope;
 
   // 市区町村の結果から選挙区へ進むと同じ画面のままなので、語を消して、その選挙区の一覧を出す。
   const location = useLocation();
+  const returned = useNavigationType() === NavigationType.Pop;
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (!location.state?.fromDistrict) return;
+    if (!location.state?.fromDistrict || returned) return;
     setQuery("");
     setFieldMatch(null);
     headingRef.current?.focus();
-  }, [location.key, location.state]);
+  }, [location.key, location.state, returned]);
 
   // 履歴に積むので、戻る／進むで前の絞り込みに戻る。
   function applyScope(next: Pick<MembersScope, "assemblyId" | "group" | "district" | "includeFormer">) {
@@ -175,7 +177,7 @@ export default function Members({ data = bundled, members = bundledMembers, load
   const allSections = useMemo(() => groupByKanaRow(hits), [hits]);
   // 絞り込んでいる間は折りたたまない。絞った結果が 200 名を超えるのは稀で、さらに「さらに表示」を押させない。
   const filtering = query !== "" || group !== "" || district !== "";
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useKeptState("expanded", false);
   const fold = useMemo(
     () => (filtering || expanded ? { groups: allSections, hidden: 0 } : foldKanaGroups(allSections, MEMBERS_FOLD)),
     [allSections, filtering, expanded],
@@ -363,7 +365,7 @@ export default function Members({ data = bundled, members = bundledMembers, load
                   </div>
                 ))
               )}
-              <MoreButton hidden={fold.hidden} unit="名" className="members" controls={listId} onExpand={() => setExpanded(true)} />
+              <MoreButton opened={expanded} hidden={fold.hidden} unit="名" className="members" controls={listId} onExpand={() => setExpanded(true)} />
             </section>
           </>
         )}

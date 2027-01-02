@@ -2,10 +2,11 @@
  * Home の郵便番号入力（Issue 112）。郵便番号の分割ファイル（lib/districts.ts）を実行時に fetch するのでクライアント専用。
  * 解決は市区町村の粒度。候補が複数なら全部並べ、どれかを選ばない（推定しない）。
  */
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId } from "react";
 import { Link } from "react-router";
 import type { Assembly, DistrictsMeta, ZipDistricts } from "@seiji-kiroku/shared";
 import { DISTRICT_MEMBERS_URL, type SeatMember, ZIP_NOT_FOUND, ZIP_NOT_FOUND_HINT, fetchDistrictsMeta, normalizeZip, readJsonOrNull, zipShardUrl } from "../lib/districts";
+import { useKeptState } from "../lib/kept";
 import { type Found, ZipResult } from "./ZipResult";
 
 export const ZIP_INVALID = "郵便番号は7桁で入力してください";
@@ -35,12 +36,16 @@ type State =
   | ({ status: "found" } & Found);
 
 export function ZipLookup({ assemblies = [], lookup = fetchZipDistricts, loadMeta = fetchDistrictsMeta, loadMembers = fetchDistrictMembers }: Props) {
-  const [mounted, setMounted] = useState(false);
-  const [input, setInput] = useState("");
-  const [state, setState] = useState<State>({ status: "idle" });
+  const [mounted, setMounted] = useKeptState("mounted", false);
+  const [input, setInput] = useKeptState("zip", "");
+  const [state, setState] = useKeptState<State>("zip result", { status: "idle" });
   const inputId = useId();
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    // 調べている途中で離れた。結果はもう届かない
+    if (state.status === "loading") setState({ status: "idle" });
+  }, []);
 
   // プリレンダーされた HTML（JS 無し）では入口だけ。議員一覧の絞り込みは JS が要るので、選挙区ごとに並ぶ議会のページへ送る
   if (!mounted) {

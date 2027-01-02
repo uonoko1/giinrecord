@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import type { Assembly, DistrictsMeta } from "@seiji-kiroku/shared";
 import type { MemberSummary } from "../lib/data-contract";
 import { fetchDistrictsMeta, readJsonOrNull } from "../lib/districts";
+import { kept, useKeptState } from "../lib/kept";
 import type { ReadingsFile } from "../lib/place-readings";
 import { PLACES_URL, type Place, type PlacesFile, READINGS_URL, findPlaces, indexPlaces, mayBePlace, needsReadings, placeDistricts } from "../lib/places";
 
@@ -30,15 +31,18 @@ export const fetchReadings: ReadingsLoader = async () => {
 };
 
 /** `wanted` になって初めて、1 度だけ読む。 */
-function useLazy<T>(wanted: boolean, load: () => Promise<T>): [Lazy<T>, retry: () => void] {
-  const [lazy, setLazy] = useState<Lazy<T>>({ status: "idle" });
+function useLazy<T>(name: string, wanted: boolean, load: () => Promise<T>): [Lazy<T>, retry: () => void] {
+  const [lazy, setLazy] = useState<Lazy<T>>(() => (kept.has(name) ? { status: "ready", value: kept.get(name) as T } : { status: "idle" }));
   const start = useCallback(() => {
     setLazy({ status: "loading" });
     load().then(
-      (value) => setLazy({ status: "ready", value }),
+      (value) => {
+        kept.set(name, value);
+        setLazy({ status: "ready", value });
+      },
       () => setLazy({ status: "failed" }),
     );
-  }, [load]);
+  }, [name, load]);
   useEffect(() => {
     if (wanted && lazy.status === "idle") start();
   }, [wanted, lazy.status, start]);
@@ -57,10 +61,10 @@ export function usePlaces(query: string, named: boolean, load: PlacesLoader, loa
   }, [loadReadings]);
 
   const wanted = mayBePlace(query) || needsReadings(query, named);
-  const [table, retryTable] = useLazy(wanted, loadTable);
+  const [table, retryTable] = useLazy("places", wanted, loadTable);
   const written = useMemo(() => (table.status === "ready" ? findPlaces(table.value.index, query) : []), [table, query]);
   const spoken = needsReadings(query, named, table.status === "ready" ? table.value.file.alsoNames : []);
-  const [reader, retryReader] = useLazy(spoken, loadReader);
+  const [reader, retryReader] = useLazy("place readings", spoken, loadReader);
   const readings = useMemo(
     () => (table.status === "ready" && reader.status === "ready" ? reader.value.indexReadings(table.value.file, table.value.index, reader.value.file) : null),
     [table, reader],
@@ -88,7 +92,9 @@ type Props = {
 
 /** 語が変わったら開いた候補を忘れるよう、`key` に語を渡して使う。 */
 export function PlaceMatches({ search, query, alone, members, assemblies }: Props) {
-  const [chosen, setChosen] = useState<Place | null>(null);
+  const [chosen, setChosen] = useKeptState<Place | null>(`place ${query}`, null);
+  // 戻ってきたときは、見出しへ移さない
+  const [pressed, setPressed] = useState(false);
   const resultId = useId();
   if (search.status === "loading") return alone && <p className="section note">「{query}」が市区町村名かどうかを確かめています…</p>;
   if (search.status === "failed") {
@@ -111,7 +117,7 @@ export function PlaceMatches({ search, query, alone, members, assemblies }: Prop
         <div className="members-others" role="group" aria-label="市区町村">
           <span className="members-field__label">市区町村</span>
           {places.map((p) => (
-            <button key={p.name} type="button" className="members-other" aria-expanded={p === open} aria-controls={resultId} onClick={() => setChosen(p === open ? null : p)}>
+            <button key={p.name} type="button" className="members-other" aria-expanded={p === open} aria-controls={resultId} onClick={() => { setPressed(true); setChosen(p === open ? null : p); }}>
               {p.name}（衆院 {placeDistricts(p).shugiin.join("、")}）
             </button>
           ))}
@@ -122,7 +128,7 @@ export function PlaceMatches({ search, query, alone, members, assemblies }: Prop
           「{query}」に当てはまる市区町村は {places.length} か所あります。住んでいる所を選んでください。<Link to="/">トップの郵便番号の欄</Link>からもさがせます。
         </p>
       )}
-      <div id={resultId}>{open && <ready.PlaceResult place={open} meta={ready.meta} members={members} assemblies={assemblies} chosen={!only} />}</div>
+      <div id={resultId}>{open && <ready.PlaceResult place={open} meta={ready.meta} members={members} assemblies={assemblies} chosen={pressed && !only} />}</div>
     </section>
   );
 }

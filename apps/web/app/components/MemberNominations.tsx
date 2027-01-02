@@ -1,5 +1,6 @@
 import { formatDate, formatYearMonth } from "../lib/format";
 import { ballotText, type MemberNomination, nominationPath, nominationSourceName } from "../lib/nominations";
+import { KeptDetails } from "./KeptDetails";
 
 const TITLE = "内閣総理大臣の指名";
 
@@ -22,7 +23,7 @@ export function MemberNominations({ nominations, open }: { nominations: MemberNo
   }
   const [newest, oldest] = [nominations[0]!, nominations.at(-1)!].map((n) => formatYearMonth(n.date));
   return (
-    <details key={String(open)} className="member-session" open={open}>
+    <KeptDetails key={String(open)} name={`nominations ${open}`} className="member-session" open={open}>
       <summary className="member-session-head">
         <h2 id="nominations" className="member-session-name">
           {TITLE}
@@ -33,7 +34,7 @@ export function MemberNominations({ nominations, open }: { nominations: MemberNo
       <section className="member-day" aria-labelledby="nominations">
         <Ballots nominations={nominations} />
       </section>
-    </details>
+    </KeptDetails>
   );
 }
 

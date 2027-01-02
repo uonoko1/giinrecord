@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
 import type { LossyNameMatch } from "../lib/lossy-name";
@@ -7,6 +7,7 @@ import assembliesFixture from "../test-fixtures/assemblies/index.json";
 import localMember from "../test-fixtures/assemblies/member-local.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /**
  * #800: **字が落ちたまま名簿に寄った氏名**（`meta.lossyNameMatches`）を議員ページに出す。

@@ -18,7 +18,7 @@ function Harness({ total, fold, unit = "件" }: { total: number; fold: number; u
           <li key={i}>行{i + 1}</li>
         ))}
       </ul>
-      <MoreButton hidden={total - shown} unit={unit} className="members" onExpand={() => setExpanded(true)} />
+      <MoreButton opened={expanded} hidden={total - shown} unit={unit} className="members" onExpand={() => setExpanded(true)} />
     </div>
   );
 }
@@ -116,14 +116,14 @@ describe("MoreButton（#393）", () => {
     render(
       <div>
         <section id="the-list" />
-        <MoreButton hidden={5} unit="件" className="members" controls="the-list" onExpand={() => {}} />
+        <MoreButton opened={false} hidden={5} unit="件" className="members" controls="the-list" onExpand={() => {}} />
       </div>,
     );
     expect(screen.getByRole("button").getAttribute("aria-controls")).toBe("the-list");
   });
 
   it("class は呼び出し側の接頭辞に従う（既存の見た目を保つ）", () => {
-    const { container } = render(<MoreButton hidden={5} unit="件" className="rollcalls" onExpand={() => {}} />);
+    const { container } = render(<MoreButton opened={false} hidden={5} unit="件" className="rollcalls" onExpand={() => {}} />);
     expect(container.querySelector(".rollcalls-more")).toBeTruthy();
     expect(container.querySelector(".rollcalls-more-button")).toBeTruthy();
   });

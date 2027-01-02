@@ -1,10 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { CabinetRoleEntry, MemberDetail } from "../lib/data-contract";
 import member from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /** 終わった内閣の役職（#1141）。名簿の原文にある日付だけを出し、書かれていない終わりの日を補わない。 */
 const vice: CabinetRoleEntry = {
