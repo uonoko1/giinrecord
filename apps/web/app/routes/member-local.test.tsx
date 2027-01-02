@@ -52,6 +52,9 @@ describe("地方議員の議員ページ（#158）: 表紙と注記", () => {
     const { container } = renderPage();
     const notice = screen.getByText(/宮城県議会の記録です/);
     expect(notice).toHaveTextContent("凡例");
+    // 「提出法案」の欄が無いだけだと、何も出していないと読まれる（2027-01 の初見テスト）
+    expect(notice).toHaveTextContent("表決だけを、議会の原文と凡例（○＝賛成 など）のまま載せています。議案の提出や発言は載せていません。");
+    expect(document.querySelector(".member-since")).not.toBeInTheDocument();
     expect(within(notice).getByRole("link", { name: /宮城県議会（公式）/ })).toHaveAttribute("href", miyagi.sourceUrl);
     expect(within(notice).getByRole("link", { name: /議会ページ/ })).toHaveAttribute("href", "/assemblies/pref-04");
     for (const word of EVALUATIVE_WORDS) expect(container.textContent).not.toContain(word);
