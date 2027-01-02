@@ -55,3 +55,15 @@ it.each([320, 375, 1280])("幅 %i で、書体が替わっても、回次・院�
   expect(before.list).toBeGreaterThan(before.search!);
   expect(await tops(width, FONTS.wide)).toEqual(before);
 }, 120_000);
+
+it("JavaScript が無くても、発言のさがし方は読めて、動かない検索欄は出ない", async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.setContent(`<style>${css}</style>${markup}`);
+    await page.locator(".speech-guide summary").click();
+    expect(await page.getByRole("link", { name: "国会会議録検索システム" }).isVisible()).toBe(true);
+    expect(await page.locator("input[type=search]").isVisible()).toBe(false);
+  } finally {
+    await page.close();
+  }
+}, 120_000);

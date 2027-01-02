@@ -599,7 +599,7 @@ describe("RollCallsPage 質問主意書", () => {
 });
 
 describe("RollCallsPage 国会での発言のさがし方", () => {
-  const guide = () => screen.getByText("国会での発言はここに出ません。さがし方を見る").closest("details")!;
+  const guide = () => screen.getByText("国会での発言のさがし方（ここには出ません）").closest("details")!;
 
   it("打つ前から、発言が検索に入っていないことを閉じたまま読める", () => {
     renderPage();
@@ -609,7 +609,7 @@ describe("RollCallsPage 国会での発言のさがし方", () => {
   it("見つからなくても発言が無いとは言えないと書き、打った言葉を案内に出す", async () => {
     renderPage();
     await userEvent.type(screen.getByRole("searchbox"), "闇バイト");
-    await userEvent.click(screen.getByText("国会での発言はここに出ません。さがし方を見る"));
+    await userEvent.click(screen.getByText("国会での発言のさがし方（ここには出ません）"));
     expect(guide()).toHaveAttribute("open");
     expect(guide()).toHaveTextContent("ここで見つからなくても、発言が無いとは言えません。");
     expect(guide()).toHaveTextContent("キーワードの欄に「闇バイト」を打って検索してください");

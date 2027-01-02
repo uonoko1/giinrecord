@@ -10,7 +10,7 @@ export function SpeechGuide({ query }: { query: string }) {
   const words = query.trim();
   return (
     <KeptDetails name="speech guide" className="speech-guide">
-      <summary>国会での発言はここに出ません。さがし方を見る</summary>
+      <summary>国会での発言のさがし方（ここには出ません）</summary>
       <p>
         このサイトに載せている発言は冒頭の 200 字までなので、言葉ではさがせません。<strong>ここで見つからなくても、発言が無いとは言えません。</strong>
       </p>
