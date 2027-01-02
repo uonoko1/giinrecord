@@ -188,7 +188,8 @@ DIFF_OUT=$(mktemp); trap 'rm -f "$DIFF_OUT"' EXIT
 # **`-z` で NUL 区切りにする。** 既定の `core.quotePath=true` では非 ASCII のパスが
 # ダブルクォートで囲まれて 8 進エスケープされ、`data/` の中のファイルが「外」に数えられる
 # （#943 が実測で踏んだ。日本語の議案名を持つファイルが通れなかった）。
-if ! git diff -z --name-status "$BASE" HEAD -- "$DATA_PREFIX" > "$DIFF_OUT"; then
+# **`--no-renames`**: 似た採決が 1 件増えた日に 1 件消えると、git は「改名」と読み、消えた数に入らない。
+if ! git diff -z --no-renames --name-status "$BASE" HEAD -- "$DATA_PREFIX" > "$DIFF_OUT"; then
   say "**FAIL: \`git diff --name-status $BASE HEAD\` が失敗した。** 比較できていないので"
   say "**auto-merge は付けない。**"
   exit 1

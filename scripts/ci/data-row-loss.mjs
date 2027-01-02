@@ -51,11 +51,14 @@ function whyGone(row, before, after) {
   return undefined;
 }
 
-/** 行が属する期間。分けないと、新しい会期や次の内閣で増えた行が、前の期間の減りを隠す。 */
+/**
+ * 行が属する期間。分けないと、新しい会期や次の内閣で増えた行が、前の期間の減りを隠す。
+ * 県議会の会期は id（`pref-39-2026-12`）で見る。会期の名前は、県が書き方を変えると変わる。
+ */
 function periodOf(e) {
   if (e.session !== undefined) return ` 第${e.session}回`;
   if (e.cabinet !== undefined) return ` 第${e.cabinet}代内閣`;
-  return e.sessionLabel === undefined ? "" : ` ${e.sessionLabel}`;
+  return e.kind === "localVote" ? ` ${/^(.*?)-\d{8}-/.exec(e.rollCallId)?.[1] ?? e.sessionLabel}` : "";
 }
 
 /** 「種類 期間」ごとの行の数。 */
@@ -91,13 +94,17 @@ function memberLosses(path) {
 }
 
 /**
- * 採決と議案の個票で、減っても記録の減りではない欄。
- * 氏名と会派は一次資料の側で減る（入閣した人の名は消える）。`memberId` は議員の行で数える。ほかは「読めなかった」などの印で、読めれば消える。
+ * 採決と議案の個票で数えない欄。提出者・賛成者の氏名と会派は一次資料の側で減る（入閣した人の名は消える）。
+ * `memberId` は議員の行で数える。`resultRaw` と `resultAbsent` は `result` の注記。
  */
 const NOT_COUNTED = new Set([
-  "submitterNames", "supporterNames", "submitters", "supporters", "submitterGroups", "memberId",
-  "unknownText", "noteText", "resultRaw", "resultAbsent", "countsRaw",
+  "submitterNames", "supporterNames", "submitters", "supporters", "submitterGroups", "memberId", "resultRaw", "resultAbsent",
 ]);
+/** 読めなかった欄の原文が、読めた値に替わったか。替わらずに消えたら減り。 */
+const isReadNow = (field, after) => {
+  const readAs = field === "countsRaw" ? "counts.yes" : field.replace(/\.(noteText|unknownText)$/, ".committee");
+  return readAs !== field && after.has(readAs);
+};
 /** 「閉会中審査」は、次の国会で審議が始まると消える（packages/etl/src/sessions.ts の pendingEnded と同じ）。 */
 const NOT_A_VALUE = new Set([null, "", "不明", "閉会中審査"]);
 
@@ -118,7 +125,8 @@ function countValues(value, field, out) {
 function valueLosses(path) {
   const [before, after] = [base, head].map((ref) => countValues(read(ref, path), "", new Map()));
   const [, folder, id] = /^(.*)\/([^/]*)\.json$/.exec(path.slice(prefix.length));
-  return [...before].map(([field, n]) => ({ field, n, left: after.get(field) ?? 0 })).filter(({ n, left }) => left < n)
+  return [...before].map(([field, n]) => ({ field, n, left: after.get(field) ?? 0 }))
+    .filter(({ field, n, left }) => left < n && !isReadNow(field, after))
     .map(({ field, n, left }) => ({ key: `${folder} の ${field}`, who: `${id} ${n} → ${left}`, lost: n - left }));
 }
 

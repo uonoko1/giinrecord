@@ -175,21 +175,22 @@ setup_records() {
 J
     cat > data/members/p_1.json <<'J'
 {"id":"p_1","name":"丙野 三","timeline":[
-{"kind":"localVote","sessionLabel":"6月定例会","rollCallId":"r6"},
-{"kind":"localVote","sessionLabel":"9月定例会","rollCallId":"r9"}]}
+{"kind":"localVote","sessionLabel":"6月定例会","rollCallId":"pref-39-06-20260630-第1号"},
+{"kind":"localVote","sessionLabel":"9月定例会","rollCallId":"pref-39-09-20260930-第1号"}]}
 J
     mkdir -p data/assemblies/pref-39/rollcalls/06 data/rollcalls/221
     cat > data/assemblies/pref-39/rollcalls/06/r6.json <<'J'
-{"title":"予算","result":"可決","resultRaw":"〃","countsRaw":"読めない","counts":{"yes":1,"no":1},"votes":[
+{"title":"予算","result":"可決","resultRaw":"〃","counts":{"yes":1,"no":1},"votes":[
 {"memberId":"p_1","nameText":"丙野","value":{"raw":"○","legend":"賛成","mapped":"賛成"}},
 {"memberId":"","nameText":"丁野","value":{"raw":"×","legend":"反対","mapped":"反対"}}]}
 J
+    echo '{"title":"条例","countsRaw":"賛成者数「36」"}' > data/assemblies/pref-39/rollcalls/06/r7.json
     echo '{"groups":[{"group":"A","yes":1,"no":0}],"votes":[{"memberId":"m_1","value":"賛成"}]}' > data/rollcalls/221/221-1.json
     echo '{"id":"h_2","name":"乙野 二","timeline":[]}' > data/members/h_2.json
     echo '{"id":"h_2","speeches":[{"kind":"speech","session":221},{"kind":"speech","session":221}]}' > data/members/h_2/speeches.json
     echo '{"shugiinGroupStance":{"date":"2026-04-01"}}' > data/bills/221/221-閣法-1.json
     echo '{"shugiinGroupStance":{"date":"2026-06-01"}}' > data/bills/221/221-閣法-2.json
-    echo '{"submitterNames":["甲野一","丙野三"],"result":{"shugiin":"閉会中審査","sangiin":"可決"},"referral":{"sangiin":{"committee":"内閣"},"shugiin":{"unknownText":"読めない"}}}' > data/bills/221/221-衆法-3.json
+    echo '{"submitterNames":["甲野一","丙野三"],"supporterNames":["己野"],"submitters":["h_1"],"supporters":["h_9"],"submitterGroups":["A"],"result":{"shugiin":"閉会中審査","sangiin":"可決"},"referral":{"sangiin":{"committee":"内閣"},"shugiin":{"unknownText":"読めない","noteText":"審査省略"}}}' > data/bills/221/221-衆法-3.json
     echo '[]' > data/unmatched-groups.json
     echo '{"0010000":{},"0010010":{}}' > data/districts/by-zip.json
     echo '[{"code":"01101"},{"code":"01102"}]' > data/districts/municipalities.json
@@ -243,8 +244,8 @@ t_cabinet_role_loss_hidden_by_next_cabinet_withholds() {
 }
 t_local_loss_hidden_by_new_session_withholds() {
   setup_records
-  edit data/members/p_1.json 'j.timeline[0].sessionLabel="12月定例会"'
-  expect_gate 10 "減った: 地方議会の採決 6月定例会 1 件（丙野 三 1 → 0）"
+  edit data/members/p_1.json 'j.timeline[0].rollCallId="pref-39-12-20261224-第1号"'
+  expect_gate 10 "減った: 地方議会の採決 pref-39-06 1 件（丙野 三 1 → 0）"
 }
 # $1 を $2 で直すと、$3 の減りとして止まる。
 expect_value_loss() {
@@ -255,18 +256,26 @@ expect_value_loss() {
 LOCAL=data/assemblies/pref-39/rollcalls/06/r6.json
 BILL=data/bills/221/221-衆法-3.json
 t_local_value_turned_unknown_withholds() {
-  expect_value_loss $LOCAL 'j.votes[0].value={raw:"不明",legend:"抽出不能"}' "assemblies/pref-39/rollcalls/06 の votes[].value.mapped 1 件（r6 2 → 1）"
+  expect_value_loss $LOCAL 'j.votes[0].value={raw:"不明",legend:"抽出不能"}' "assemblies/pref-39/rollcalls/06 の votes[].value.raw 1 件（r6 2 → 1）"
 }
 t_local_unmatched_cell_loss_withholds() { expect_value_loss $LOCAL 'j.votes.pop()' "assemblies/pref-39/rollcalls/06 の votes[].nameText 1 件（r6 2 → 1）"; }
 t_local_counts_loss_withholds() { expect_value_loss $LOCAL 'delete j.counts' "assemblies/pref-39/rollcalls/06 の counts.yes 1 件（r6 1 → 0）"; }
 t_local_result_blanked_withholds() { expect_value_loss $LOCAL 'j.result="";j.resultAbsent=true' "assemblies/pref-39/rollcalls/06 の result 1 件（r6 1 → 0）"; }
 t_diet_tally_loss_withholds() { expect_value_loss data/rollcalls/221/221-1.json 'j.groups=[]' "rollcalls/221 の groups[].group 1 件（221-1 1 → 0）"; }
 t_bill_one_house_loss_withholds() { expect_value_loss $BILL 'delete j.result.sangiin' "bills/221 の result.sangiin 1 件（221-衆法-3 1 → 0）"; }
+t_local_raw_counts_loss_withholds() { expect_value_loss data/assemblies/pref-39/rollcalls/06/r7.json 'delete j.countsRaw' "assemblies/pref-39/rollcalls/06 の countsRaw 1 件（r7 1 → 0）"; }
+t_bill_note_loss_withholds() { expect_value_loss $BILL 'delete j.referral.shugiin' "bills/221 の referral.shugiin.noteText 1 件（221-衆法-3 1 → 0）"; }
+t_file_replaced_by_similar_one_withholds() {
+  setup_records
+  mv "$WORK/$LOCAL" "$WORK/data/assemblies/pref-39/rollcalls/06/r8.json"
+  expect_gate 10 "- \`$LOCAL\`（消えた）"
+}
 t_values_filled_in_arm() {
   setup_records
-  edit $LOCAL 'j.result="承認";j.counts.yes=2;j.votes[1].memberId="p_2";delete j.resultRaw;delete j.countsRaw;j.votes.push({memberId:"p_3",nameText:"戊野",value:{raw:"○",legend:"賛成",mapped:"賛成"}})'
-  edit $BILL 'delete j.result.shugiin;j.referral.shugiin={committee:"総務"};j.submitterNames.pop()'
-  edit data/members/p_1.json 'j.timeline.push({kind:"localVote",sessionLabel:"12月定例会",rollCallId:"r12"})'
+  edit $LOCAL 'j.result="承認";j.counts.yes=2;j.votes[1].memberId="p_2";delete j.resultRaw;delete j.votes[0].memberId;j.votes.push({memberId:"p_3",nameText:"戊野",value:{raw:"○",legend:"賛成",mapped:"賛成"}})'
+  edit $BILL 'delete j.result.shugiin;j.referral.shugiin={committee:"総務"};for(const k of ["submitterNames","supporterNames","submitters","supporters","submitterGroups"])j[k].pop()'
+  edit data/assemblies/pref-39/rollcalls/06/r7.json 'delete j.countsRaw;j.counts={yes:36,no:0}'
+  edit data/members/p_1.json 'j.timeline.push({kind:"localVote",sessionLabel:"12月定例会",rollCallId:"pref-39-12-20261224-第1号"});j.timeline[0].sessionLabel="第1回定例会"'
   expect_gate 0 "減った記録は 0 件"
 }
 t_zip_loss_withholds() {
@@ -403,7 +412,10 @@ test_case "県の公表した人数が消えたら armed にしない" t_local_c
 test_case "議決結果が空になったら armed にしない" t_local_result_blanked_withholds
 test_case "国会の採決の会派別の票数が消えたら armed にしない" t_diet_tally_loss_withholds
 test_case "議案の片方の院の結果だけが消えたら armed にしない" t_bill_one_house_loss_withholds
-test_case "読めなかった欄が埋まり、行が増え、閉会中審査が終わっただけなら armed になる" t_values_filled_in_arm
+test_case "読めなかった人数の原文が、値に替わらず消えたら armed にしない" t_local_raw_counts_loss_withholds
+test_case "付託の「審査省略」が消えたら armed にしない" t_bill_note_loss_withholds
+test_case "採決が 1 件消え、よく似た 1 件が増えたら armed にしない" t_file_replaced_by_similar_one_withholds
+test_case "読めなかった欄が埋まり、会期の名前が変わり、行が増え、閉会中審査が終わっただけなら armed になる" t_values_filled_in_arm
 test_case "郵便番号が減ったら armed にしない" t_zip_loss_withholds
 test_case "市区町村が減ったら armed にしない" t_municipality_loss_withholds
 test_case "記録が増えただけなら armed になる" t_gain_arms
