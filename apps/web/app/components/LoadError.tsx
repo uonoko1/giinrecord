@@ -1,17 +1,21 @@
 import { useState } from "react";
-import { isRouteErrorResponse, Link, useMatches, useRevalidator, useRouteError } from "react-router";
+import { isRouteErrorResponse, Link, useLocation, useMatches, useRevalidator, useRouteError } from "react-router";
 
-export const isMissing = (error: unknown) => isRouteErrorResponse(error) && error.status === 404;
+/** 無いページをアドレスから直接開くと 404 の本文が届き、React Router は status ではなく、そこに記録が無いというこの文で知らせる。 */
+const NO_RECORD = /^No result found for routeId /;
+
+export const isMissing = (error: unknown) => (isRouteErrorResponse(error) ? error.status === 404 : error instanceof Error && NO_RECORD.test(error.message));
 
 /** 画面の移動に失敗したとき。無いページ（404）のほかは、通信が途切れただけかもしれないので、その場で読み直せるようにする。 */
 export function LoadError() {
   const missing = isMissing(useRouteError());
   // 記録は届いたのに描けなかったのは、前のリリースのプログラムが新しい記録を読んだとき。ページごと読み直さないと直らない
   const broken = useMatches().at(-1)?.loaderData !== undefined;
+  const { key } = useLocation();
   return (
     <main className="load-error">
       <p className="load-error__site">議員レコード</p>
-      {missing ? <Missing /> : broken ? <Broken /> : <NotLoaded />}
+      {missing ? <Missing /> : broken ? <Broken /> : <NotLoaded key={key} />}
       <Link className="load-error__action" to="/" reloadDocument={broken}>
         トップへ戻る
       </Link>
@@ -24,6 +28,9 @@ function Missing() {
     <div role="alert">
       <h1>ページが見つかりません</h1>
       <p>このページは、いまのサイトにはありません。</p>
+      <Link className="load-error__action" to="/members">
+        議員一覧から探す
+      </Link>
     </div>
   );
 }

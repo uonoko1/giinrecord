@@ -1,4 +1,6 @@
 /** 画面の移動で読み込みに失敗したときの画面。通信の失敗と、本当に無いページを取り違えない。 */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -69,6 +71,33 @@ it("読み直している間は、そう書く", async () => {
   loader.mockReturnValue(new Promise(() => {}));
   await userEvent.click(again());
   expect(await screen.findByRole("button", { name: "読み込んでいます…" })).toBeInTheDocument();
+});
+
+it("読み直しに失敗したあと、別の失敗した画面へ移ったら、押す前の状態に戻る", async () => {
+  const { go } = await open(offline);
+  await go(-1);
+  await userEvent.click(again());
+  await vi.waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("まだ読み込めません"));
+  await go("/list");
+  expect(screen.getByRole("alert")).toHaveTextContent("ページを読み込めませんでした");
+  expect(screen.getByRole("status")).toBeEmptyDOMElement();
+});
+
+describe("アドレスから直接開いた、無いページ", () => {
+  const NO_RECORD = 'No result found for routeId "routes/member"';
+
+  it("通信のせいにせず「見つかりません」と言う", async () => {
+    const { go } = await open(() => Promise.reject(new Error(NO_RECORD)));
+    await go(-1);
+    expect(screen.getByRole("alert")).toHaveTextContent("ページが見つかりません");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("いま入っている React Router が、この文で知らせる（文が変わると「通信が途切れた」と出てしまう）", () => {
+    const dist = join(import.meta.dirname, "../../node_modules/react-router/dist/production");
+    const sources = readdirSync(dist).filter((f) => f.endsWith(".mjs")).map((f) => readFileSync(join(dist, f), "utf8"));
+    expect(sources.some((s) => s.includes('`No result found for routeId "${routeId}"`'))).toBe(true);
+  });
 });
 
 it("無いページ（404）は「見つかりません」と言い、読み直しを勧めない", async () => {
