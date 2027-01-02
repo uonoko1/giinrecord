@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ZipLookup } from "../components/ZipLookup";
 import type { LocalRollCallSummary, MemberDetail, RollCallSummary } from "../lib/data-contract";
 import type { QuestionTitle } from "../lib/question-titles";
+import { kept } from "../lib/kept";
 import rollcalls from "../test-fixtures/data/rollcalls/index.json";
 import { dataset } from "../test-fixtures/dataset";
 import detail from "../test-fixtures/member.json";
@@ -96,7 +97,8 @@ describe("採決の一覧", () => {
   });
 
   it("議員のページから渡された言葉を消して進んでも、戻ったときに渡された言葉へ戻らない", async () => {
-    const { go } = open(rollCallsPage, [{ pathname: "/screen", state: { query: "夫婦別姓" } }]);
+    kept.set("ticket", "夫婦別姓");
+    const { go } = open(rollCallsPage, [{ pathname: "/screen", state: { ticket: "ticket" } }]);
     expect(box()).toHaveValue("夫婦別姓");
     await userEvent.clear(box());
     await go("/other");
@@ -129,6 +131,33 @@ describe("採決の一覧", () => {
     expect(box()).toHaveValue("原子力");
     await go(1);
     expect(box()).toHaveValue("原子力");
+  });
+});
+
+describe("議員のページから採決の一覧へ、打った言葉を渡す", () => {
+  const WORDS = "どこにも無い言葉";
+  async function handOver() {
+    const router = createMemoryRouter([{ path: "/member", element: memberPage }, { path: "/rollcalls", element: rollCallsPage }], { initialEntries: ["/member"] });
+    const page = render(<RouterProvider router={router} />);
+    await userEvent.type(box(), WORDS);
+    await userEvent.click(await screen.findByRole("link", { name: `採決の一覧で「${WORDS}」をさがす` }));
+    return { router, page };
+  }
+
+  it("さがした状態で開き、言葉は URL にも履歴の state にも入らない", async () => {
+    const { router } = await handOver();
+    expect(screen.getByRole("searchbox", { name: "案件名" })).toHaveValue(WORDS);
+    const { location } = router.state;
+    expect(location).toMatchObject({ pathname: "/rollcalls", search: "", hash: "#title-search" });
+    expect(JSON.stringify(location)).not.toContain(WORDS);
+  });
+
+  it("再読み込みで控えが消えたら、言葉なしで開く", async () => {
+    const { router, page } = await handOver();
+    page.unmount();
+    kept.clear();
+    render(<RouterProvider router={createMemoryRouter([{ path: "/rollcalls", element: rollCallsPage }], { initialEntries: [router.state.location] })} />);
+    expect(box()).toHaveValue("");
   });
 });
 
