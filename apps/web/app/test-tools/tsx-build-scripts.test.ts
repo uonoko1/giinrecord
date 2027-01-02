@@ -293,6 +293,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
     ).toEqual([
       "app/lib/archive-path.ts",
       "app/lib/archive.ts",
+      "app/lib/bill-number.ts",
       "app/lib/data-contract.ts",
       "app/lib/data-files.ts",
       "app/lib/districts.ts",
