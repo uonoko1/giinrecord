@@ -94,8 +94,10 @@ describe("jsonKeyOrderViolations: 直列化されたテキストのキーの並�
     assert.deepEqual(v('{"a":1,"z":2,"b":3,"c":4}'), ['keys out of order: "z" before "b"']);
     assert.deepEqual(v('{"a":1,"b":2,"z":3,"c":4}'), ['keys out of order: "z" before "c"']);
     assert.deepEqual(v('{"a":1,"z":{"x":[{"k":1}]},"b":3}'), ['keys out of order: "z" before "b"']);
+    assert.deepEqual(v('{"b":[{}],"a":1}'), ['keys out of order: "b" before "a"']);
     assert.deepEqual(v('{"a":[{"b":{"c":1,"d":2,"z":3,"e":4}}]}'), ['keys out of order: "z" before "e"']);
     assert.deepEqual(v('{"b":1,"a":2,"d":3,"c":4}'), ['keys out of order: "b" before "a"', 'keys out of order: "d" before "c"']);
+    assert.equal(v('{"b":1,"a":2,"b":3,"a":4,"d":5,"c":6}').length, 3, "同じ文言の違反もまとめず、全部挙げる");
   });
   test("キーに見える文字列が値の中にあっても誤検出しない", () => {
     assert.deepEqual(jsonKeyOrderViolations('{\n "a": "\\"z\\": 1, \\"b\\": 2",\n "b": "{}"\n}\n'), []);
