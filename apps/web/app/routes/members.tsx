@@ -4,7 +4,7 @@ import type { Assembly, AssemblyId } from "@seiji-kiroku/shared";
 import { CoverBrand } from "../components/CoverBrand";
 import { SiteFooter } from "../components/SiteFooter";
 import { MoreButton } from "../components/MoreButton";
-import { fetchPlaces, PlaceMatches, type PlacesLoader, usePlaces } from "../components/PlaceMatches";
+import { fetchPlaces, fetchReadings, PlaceMatches, type PlacesLoader, type ReadingsLoader, usePlaces } from "../components/PlaceMatches";
 import { type AssemblyIndex, assemblyIndex as bundled } from "../lib/assembly-index";
 import { DIET_ASSEMBLIES } from "../lib/data-contract";
 import type { MemberSummary } from "../lib/dataset";
@@ -73,9 +73,9 @@ const otherLabel = (o: FieldMatch & { count: number; formerOnly: boolean }) => `
  * この画面は一覧に氏名・かな・会派・選挙区・任期を全部出すので全件を読む。
  * 絞り込みは URL のクエリに持ち（戻る／進む・共有が効く）、バンドル済みの名簿に対してブラウザ内で行う。
  */
-type Props = { data?: AssemblyIndex; members?: readonly MemberSummary[]; loadPlaces?: PlacesLoader };
+type Props = { data?: AssemblyIndex; members?: readonly MemberSummary[]; loadPlaces?: PlacesLoader; loadReadings?: ReadingsLoader };
 
-export default function Members({ data = bundled, members = bundledMembers, loadPlaces = fetchPlaces }: Props) {
+export default function Members({ data = bundled, members = bundledMembers, loadPlaces = fetchPlaces, loadReadings = fetchReadings }: Props) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
   // 氏名の代わりに照合する欄。入力を変えたら氏名の検索に戻す。
@@ -158,7 +158,8 @@ export default function Members({ data = bundled, members = bundledMembers, load
   const variantNote = variants > 0 ? `うち ${count(variants)} 名は、入力と字体のちがう氏名です。` : "";
   const nameOnly = fieldMatch || hits.length === 0 ? undefined : withoutHonorific(query);
   const honorificNote = nameOnly ? `敬称や役職を除いた「${nameOnly}」でさがしました。` : "";
-  const placeSearch = usePlaces(query, loadPlaces);
+  const named = useMemo(() => filterMembers(roster, { query }).length > 0, [roster, query]);
+  const placeSearch = usePlaces(query, named, loadPlaces, loadReadings);
   const places = placeSearch.status === "done" ? placeSearch.places : [];
   const nothing = query !== "" && hits.length === 0 && !hasOthers && placeSearch.status !== "loading" && places.length === 0;
   // 市区町村名の一致があるか、まだ分からないのに「0 名」とだけ書かない。

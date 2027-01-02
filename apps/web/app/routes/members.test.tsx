@@ -9,11 +9,12 @@ import { type Assembly, DIET_ASSEMBLIES } from "../lib/data-contract";
 import { dataset as published } from "../lib/dataset";
 import { dataset } from "../test-fixtures/dataset";
 import { members } from "../test-fixtures/members-index";
-import type { PlacesLoader } from "../components/PlaceMatches";
-import { places } from "../test-fixtures/places";
+import type { PlacesLoader, ReadingsLoader } from "../components/PlaceMatches";
+import { places, readings } from "../test-fixtures/places";
 import Members, { meta as routeMeta } from "./members";
 
 const loadPlaces: PlacesLoader = async () => places;
+const loadReadings: ReadingsLoader = async () => readings;
 
 // coverage.test.tsx と同じ禁止語に、このページ特有のもの（収録は 9 議会なので網羅を主張しない）を足す。
 // 語彙がずれていると片方だけがすり抜ける（#239: 「すべての議会の議員」がこのガードを素通りした）。
@@ -22,7 +23,7 @@ const EVALUATIVE_WORDS = ["おすすめ", "ランキング", "一致率", "遅�
 function renderMembers(list = members) {
   return render(
     <MemoryRouter>
-      <Members data={dataset} members={list} loadPlaces={loadPlaces} />
+      <Members data={dataset} members={list} loadPlaces={loadPlaces} loadReadings={loadReadings} />
     </MemoryRouter>,
   );
 }

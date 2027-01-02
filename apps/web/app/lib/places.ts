@@ -6,8 +6,10 @@ import type { ZipDistricts } from "@seiji-kiroku/shared";
 import { DISTRICTS_DATA_PATH, prefecturesOf } from "./districts";
 import { foldGlyphs } from "./glyph-fold";
 import { plainKey } from "./member-search";
+import { romajiPattern } from "./romaji";
 
 export const PLACES_URL = `/${DISTRICTS_DATA_PATH}/places.json`;
+export const READINGS_URL = `/${DISTRICTS_DATA_PATH}/place-readings.json`;
 
 /** data/districts/municipalities.json の 1 行。 */
 export interface MunicipalityRow {
@@ -21,6 +23,8 @@ export interface PlacesFile {
   /** 都道府県 → 参議院の選挙区 */
   sangiin: Record<string, string>;
   municipalities: [pref: string, city: string, shugiin: string[]][];
+  /** 議員の氏名にも当たる読みのうち、市区町村も出すもの（「わかやまし」）。氏名が見つかった語では、ここに無ければ読みの表を取りに行かない */
+  alsoNames?: string[];
 }
 
 export interface Place {
@@ -46,7 +50,7 @@ export function placesFile(byZip: Record<string, ZipDistricts>, rows: readonly M
 }
 
 /** 「横浜市青葉区」→ 横浜市と青葉区、「虻田郡倶知安町」→ 虻田郡と倶知安町。 */
-function splitCity(city: string): { parent: string; name: string } {
+export function splitCity(city: string): { parent: string; name: string } {
   const [, parent = "", name = city] = /^(.+?市)(.+区)$/.exec(city) ?? /^(.+?郡|三宅島|八丈島)(.+[町村])$/.exec(city) ?? [];
   return { parent, name };
 }
@@ -61,6 +65,16 @@ const MIN_LENGTH = 2;
 export function mayBePlace(query: string): boolean {
   const key = plainKey(query);
   return key.length >= MIN_LENGTH && /[^\p{ASCII}]/u.test(key);
+}
+
+/** 「いんざいし」「いんざい市」「千葉県いんざいし」。ほかの漢字が混ざる語は、氏名か町名。 */
+const KANA_PLACE = /^(?:.{2,3}[都道府県])?[ぁ-ん][ぁ-んー]+[市区町村郡]?$/;
+
+/** 読みの表（かな・ローマ字の市区町村名）を取りに行く語。氏名が見つかった語（`named`）では、対応表が挙げたものだけ。 */
+export function needsReadings(query: string, named: boolean, alsoNames: readonly string[] = []): boolean {
+  const key = plainKey(query);
+  if (named) return alsoNames.includes(key);
+  return KANA_PLACE.test(key) || (key.length >= 3 && romajiPattern(key) !== null);
 }
 
 export function indexPlaces({ sangiin, municipalities }: PlacesFile): PlaceIndex {

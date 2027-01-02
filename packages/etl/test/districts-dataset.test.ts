@@ -14,7 +14,7 @@ import { buildDistrictsMeta, validateDistricts, writeDistricts, type DistrictsMe
 const fixture = (name: string) => new URL(`./fixtures/districts/${name}`, import.meta.url);
 const rows = parseKenAll(readFileSync(fixture("ken-all-excerpt.csv"))).filter((r) => r.pref === "東京都");
 const munis: Municipality[] = readFileSync(fixture("ken-all-municipalities.csv"), "utf8").trim().split("\n").slice(1)
-  .map((line) => { const [code, pref, city] = line.split(","); return { code, pref, city }; }).filter((m) => m.pref === "東京都");
+  .map((line) => { const [code, pref, city, prefKana, cityKana] = line.split(","); return { code, pref, city, prefKana, cityKana }; }).filter((m) => m.pref === "東京都");
 const bureaus = parseHokkaidoBureaus(readFileSync(fixture("hokkaido-shicho.html"), "utf8"));
 const tokyo = { ...parseDistrictText(readFileSync(fixture("soumu-text-tokyo.txt"), "utf8"), "東京都"), url: "https://www.soumu.go.jp/main_content/000853814.pdf" };
 const resolved = resolveDistricts(rows, [tokyo], bureaus, munis);
@@ -110,12 +110,12 @@ test("validateDistricts: municipalities.json（配列の中の object）のキ�
   await writeDistricts(dir, resolved, meta());
   const file = join(dir, "districts", "municipalities.json");
   const text = await readFile(file, "utf8");
-  // 先頭の 1 件の "city" と "code" を入れ替える（値は変えない）
-  const m = /^ {2}"city": ("[^"]*"),\n {2}"code": ("[^"]*"),\n/m.exec(text);
+  // 先頭の 1 件の "cityKana" と "code" を入れ替える（値は変えない）
+  const m = /^ {2}"cityKana": ("[^"]*"),\n {2}"code": ("[^"]*"),\n/m.exec(text);
   assert.ok(m, `置換の対象が見つからない:\n${text.slice(0, 200)}`);
-  await writeFile(file, text.replace(m[0], `  "code": ${m[2]},\n  "city": ${m[1]},\n`));
+  await writeFile(file, text.replace(m[0], `  "code": ${m[2]},\n  "cityKana": ${m[1]},\n`));
   const v = await validateDistricts(dir);
-  assert.ok(v.some((x) => x.includes("municipalities.json") && x.includes('"code" before "city"')), v.join("\n"));
+  assert.ok(v.some((x) => x.includes("municipalities.json") && x.includes('"code" before "cityKana"')), v.join("\n"));
 });
 
 test("validateDistricts: 末尾改行が無ければ違反（#1226）", async () => {
@@ -125,4 +125,12 @@ test("validateDistricts: 末尾改行が無ければ違反（#1226）", async ()
   await writeFile(file, (await readFile(file, "utf8")).replace(/\n$/, ""));
   const v = await validateDistricts(dir);
   assert.ok(v.some((x) => x.includes("meta.json") && x.includes("trailing newline")), v.join("\n"));
+});
+
+test("validateDistricts: 市区町村の読みが無いか、全角カタカナでなければ違反", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "districts-"));
+  const [first, second, ...rest] = resolved.municipalities;
+  const broken = { ...resolved, municipalities: [{ ...first, cityKana: "" }, { ...second, prefKana: "とうきょうと" }, ...rest] };
+  await writeDistricts(dir, broken, meta());
+  assert.deepEqual(await validateDistricts(dir), [`municipalities: 東京都${first.city} bad reading `, `municipalities: 東京都${second.city} bad reading とうきょうと`]);
 });

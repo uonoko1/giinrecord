@@ -5,8 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { MemberSummary } from "../lib/data-contract";
 import Members from "../routes/members";
 import { dataset } from "../test-fixtures/dataset";
-import { places } from "../test-fixtures/places";
-import { type PlacesLoader, fetchPlaces } from "./PlaceMatches";
+import { places, readings } from "../test-fixtures/places";
+import { type PlacesLoader, type ReadingsLoader, fetchPlaces, fetchReadings } from "./PlaceMatches";
 
 const person = (id: string, name: string, assemblyId: string, district: string, current = true) =>
   ({ id, name, kana: "", house: assemblyId === "diet-shugiin" ? "shugiin" : "sangiin", assemblyId, district, group: "会派A", current, counts: { rollcalls: 0, bills: 0, speeches: 0, questions: 0 } }) as MemberSummary;
@@ -17,12 +17,13 @@ const roster = [
   person("h_old", "衆院 元", "diet-shugiin", "東京5", false),
   person("h_2", "衆院 二", "diet-shugiin", "東京2"),
   person("h_k", "大田 太郎", "diet-shugiin", "神奈川1"),
+  { ...person("h_f", "藤川 志郎", "diet-shugiin", "神奈川1"), kana: "ふじかわ しろう" },
 ];
 
-function renderMembers(loadPlaces: PlacesLoader = async () => places) {
+function renderMembers(loadPlaces: PlacesLoader = async () => places, loadReadings: ReadingsLoader = async () => readings) {
   render(
     <MemoryRouter initialEntries={["/members"]}>
-      <Members data={dataset} members={roster} loadPlaces={loadPlaces} />
+      <Members data={dataset} members={roster} loadPlaces={loadPlaces} loadReadings={loadReadings} />
     </MemoryRouter>,
   );
   return userEvent.setup();
@@ -109,8 +110,6 @@ describe("議員一覧に市区町村名を入れたとき", () => {
   it("対応表は、市区町村名かもしれない語が入るまで取りに行かず、取りに行くのは 1 度だけ", async () => {
     const load = vi.fn(async () => places);
     const user = renderMembers(load);
-    await user.type(box(), "ota");
-    await user.clear(box());
     await user.type(box(), "世");
     expect(load).not.toHaveBeenCalled();
     await user.type(box(), "田谷区");
@@ -118,6 +117,55 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     await user.clear(box());
     await user.type(box(), "中央区");
     await area();
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  it("かな・ローマ字の市区町村名でも、選挙区の現職を出す", async () => {
+    const user = renderMembers();
+    for (const query of ["せたがやく", "setagaya"]) {
+      await user.clear(box());
+      await user.type(box(), query);
+      const result = await opened("東京都世田谷区");
+      expect(within(result).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["参院 一会派A", "衆院 五会派A", "衆院 六会派A"]);
+    }
+  });
+
+  it("読みの表は、氏名が見つかるかなや漢字では取りに行かない", async () => {
+    const loadReadings = vi.fn(async () => readings);
+    const user = renderMembers(undefined, loadReadings);
+    for (const query of ["ふじかわ", "藤川", "世田谷区", "fujikawa"]) {
+      await user.clear(box());
+      await user.click(box());
+      await user.paste(query);
+      expect(screen.getByRole("link", { name: query === "世田谷区" ? "衆院 五" : /藤川/ })).toBeInTheDocument();
+    }
+    expect(loadReadings).not.toHaveBeenCalled();
+    await user.clear(box());
+    await user.type(box(), "せたがや");
+    await opened("東京都世田谷区");
+    await user.type(box(), "く");
+    await opened("東京都世田谷区");
+    expect(loadReadings).toHaveBeenCalledTimes(1);
+  });
+
+  it("かなの市区町村名が氏名にも当たれば、氏名の一覧はそのまま、市区町村はボタンで添える", async () => {
+    const user = renderMembers();
+    await user.type(box(), "ふじかわし");
+    expect(within(await area()).getByRole("button", { name: "愛知県藤川市（衆院 愛知5）" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("1 名")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /藤川 志郎/ })).toBeInTheDocument();
+  });
+
+  it("読みの表だけが読めなければ、確かめられていないと言い、押すとそれだけを読み直す", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<!DOCTYPE html>", { headers: { "content-type": "text/html" } })));
+    const load = vi.fn(async () => places);
+    const loadReadings = vi.fn<ReadingsLoader>().mockImplementationOnce(fetchReadings).mockResolvedValue(readings);
+    const user = renderMembers(load, loadReadings);
+    await user.click(box());
+    await user.paste("せたがやく");
+    expect(await screen.findByText(/対応表を読み込めませんでした/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "もう一度読み込む" }));
+    expect(await opened("東京都世田谷区")).toBeInTheDocument();
     expect(load).toHaveBeenCalledTimes(1);
   });
 

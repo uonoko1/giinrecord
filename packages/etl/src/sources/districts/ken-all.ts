@@ -16,7 +16,7 @@ export const KEN_ALL_ZIP_URL = "https://www.post.japanpost.jp/service/search/zip
  * 都道府県カナ, 市区町村カナ, 町域カナ, 都道府県, 市区町村, 町域, フラグ×6。
  */
 const COLUMN_COUNT = 15;
-const COLUMN = { code: 0, zip: 2, pref: 6, city: 7, town: 8 } as const;
+const COLUMN = { code: 0, zip: 2, prefKana: 3, cityKana: 4, pref: 6, city: 7, town: 8 } as const;
 
 /** 1 行 = 郵便番号 × 町域。同じ郵便番号が複数の市区町村（町域）にまたがれば複数行になる。 */
 export interface KenAllRow {
@@ -29,6 +29,9 @@ export interface KenAllRow {
   city: string;
   /** 原文のまま（「以下に掲載がない場合」も含む）。 */
   town: string;
+  /** 読み。原文は半角カナで、全角にするだけ（「ﾄｳｷｮｳﾄ」→「トウキョウト」）。 */
+  prefKana: string;
+  cityKana: string;
 }
 
 export function parseKenAll(csv: Buffer): KenAllRow[] {
@@ -46,6 +49,8 @@ export function parseKenAll(csv: Buffer): KenAllRow[] {
       pref: cells[COLUMN.pref],
       city: cells[COLUMN.city],
       town: cells[COLUMN.town],
+      prefKana: cells[COLUMN.prefKana].normalize("NFKC"),
+      cityKana: cells[COLUMN.cityKana].normalize("NFKC"),
     });
   }
   return rows;

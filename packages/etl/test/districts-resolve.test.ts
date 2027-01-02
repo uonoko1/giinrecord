@@ -4,14 +4,14 @@ import { readFileSync } from "node:fs";
 import { parseHokkaidoBureaus } from "../src/sources/districts/hokkaido-bureaus.ts";
 import { parseKenAll } from "../src/sources/districts/ken-all.ts";
 import { parseDistrictText } from "../src/sources/districts/soumu-districts.ts";
-import { resolveDistricts, sangiinDistrict, shugiinDistrict, type Municipality } from "../src/sources/districts/resolve.ts";
+import { municipalitiesOf, resolveDistricts, sangiinDistrict, shugiinDistrict, type Municipality } from "../src/sources/districts/resolve.ts";
 
 // 郵便番号 → 選挙区の解決（Issue #111）。推定しない: 分割された市区町村は候補を全部並べ、照合できない単位・区が付かない市区町村があれば失敗する。
 const fixture = (name: string) => new URL(`./fixtures/districts/${name}`, import.meta.url);
 const rows = parseKenAll(readFileSync(fixture("ken-all-excerpt.csv")));
 // 市区町村の全一覧（KEN_ALL 2026-07-31 の 団体コード・都道府県・市区町村 を重複除去したもの、1892 件）。別表の単位はこの中から探す。
 const allMunicipalities: Municipality[] = readFileSync(fixture("ken-all-municipalities.csv"), "utf8").trim().split("\n").slice(1)
-  .map((line) => { const [code, pref, city] = line.split(","); return { code, pref, city }; });
+  .map((line) => { const [code, pref, city, prefKana, cityKana] = line.split(","); return { code, pref, city, prefKana, cityKana }; });
 const bureaus = parseHokkaidoBureaus(readFileSync(fixture("hokkaido-shicho.html"), "utf8"));
 const text = (name: string) => readFileSync(fixture(`soumu-text-${name}.txt`), "utf8");
 const only = (pref: string) => rows.filter((r) => r.pref === pref);
@@ -44,7 +44,7 @@ test("市区が丸ごと 1 つの区なら候補は 1 つ（千代田区 → 東
   const r = resolve("東京都", parseDistrictText(text("tokyo"), "東京都"));
   assert.deepEqual(r.byZip["1000001"], { sangiin: ["東京"], shugiin: ["東京1"], municipalities: ["東京都千代田区"] });
   const chiyoda = r.municipalities.find((m) => m.city === "千代田区");
-  assert.deepEqual(chiyoda, { code: "13101", pref: "東京都", city: "千代田区", shugiin: ["東京1"], split: false });
+  assert.deepEqual(chiyoda, { code: "13101", pref: "東京都", city: "千代田区", prefKana: "トウキョウト", cityKana: "チヨダク", shugiin: ["東京1"], split: false });
 });
 
 test("分割された市区（大田区 = 第4区と第26区）は郵便番号に関わらず両方の候補を並べ、split として数える", () => {
@@ -128,4 +128,10 @@ test("別表で一部の区域だけ指定された市区が 1 つの区にし�
 
 test("別表に無い都道府県の郵便番号があれば失敗する", () => {
   assert.throws(() => resolveDistricts(only("鳥取県"), [parseDistrictText(text("hokkaido"), "北海道")], bureaus, munis("鳥取県")), /鳥取県/);
+});
+
+test("municipalitiesOf: 同じ団体コードに読みが 2 つあれば、どちらかを選ばずに失敗する", () => {
+  const chiyoda = { code: "13101", pref: "東京都", city: "千代田区", prefKana: "トウキョウト", cityKana: "チヨダク" };
+  assert.equal(municipalitiesOf([chiyoda, chiyoda]).length, 1);
+  assert.throws(() => municipalitiesOf([chiyoda, { ...chiyoda, cityKana: "センダイク" }]), /two readings/);
 });

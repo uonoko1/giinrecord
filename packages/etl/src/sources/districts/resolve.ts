@@ -17,6 +17,9 @@ export interface ResolvedMunicipality {
   code: string;
   pref: string;
   city: string;
+  /** KEN_ALL の読み（全角カタカナ）。 */
+  prefKana: string;
+  cityKana: string;
   /** 名簿表記、番号順。分割された市区は複数。 */
   shugiin: string[];
   split: boolean;
@@ -60,17 +63,19 @@ function endsWith(pattern: string, name: string): boolean {
 const stripGun = (name: string) => name.replace(/^.*?郡/, "");
 const byCodeOrder = (a: { code: string }, b: { code: string }) => (a.code < b.code ? -1 : 1);
 
-interface Muni { code: string; pref: string; city: string; norm: string; districts: Set<number>; partial: boolean }
+interface Muni extends Municipality { norm: string; districts: Set<number>; partial: boolean }
 interface Expanded { name: string; partial: boolean }
-export type Municipality = Pick<KenAllRow, "code" | "pref" | "city">;
+export type Municipality = Pick<KenAllRow, "code" | "pref" | "city" | "prefKana" | "cityKana">;
 
-/** 全国地方公共団体コードで一意にする。同じコードに別名があれば失敗。 */
+/** 全国地方公共団体コードで一意にする。同じコードに別名か別の読みがあれば失敗。 */
 export function municipalitiesOf(rows: Municipality[]): Municipality[] {
   const byCode = new Map<string, Municipality>();
-  for (const r of rows) {
-    const m = byCode.get(r.code);
-    if (!m) byCode.set(r.code, { code: r.code, pref: r.pref, city: r.city });
+  for (const { code, pref, city, prefKana, cityKana } of rows) {
+    const r = { code, pref, city, prefKana, cityKana };
+    const m = byCode.get(code);
+    if (!m) byCode.set(code, r);
     else if (m.city !== r.city || m.pref !== r.pref) throw new DistrictResolveError(`KEN_ALL: code ${r.code} has two names: ${m.pref}${m.city} / ${r.pref}${r.city}`);
+    else if (m.cityKana !== r.cityKana || m.prefKana !== r.prefKana) throw new DistrictResolveError(`KEN_ALL: code ${r.code} has two readings: ${m.prefKana}${m.cityKana} / ${r.prefKana}${r.cityKana}`);
   }
   return [...byCode.values()].sort(byCodeOrder);
 }
@@ -81,7 +86,7 @@ export function resolveDistricts(rows: KenAllRow[], prefectures: PrefectureDistr
 }
 
 export function resolveMunicipalities(municipalities: Municipality[], prefectures: PrefectureDistricts[], hokkaidoBureaus: Map<string, string[]>): ResolvedMunicipality[] {
-  const byCode = new Map<string, Muni>(municipalities.map((r) => [r.code, { code: r.code, pref: r.pref, city: r.city, norm: norm(r.city), districts: new Set(), partial: false }]));
+  const byCode = new Map<string, Muni>(municipalities.map((r) => [r.code, { ...r, norm: norm(r.city), districts: new Set(), partial: false }]));
   const byPref = new Map<string, Muni[]>();
   for (const m of byCode.values()) byPref.set(m.pref, [...(byPref.get(m.pref) ?? []), m]);
 
@@ -106,7 +111,7 @@ export function resolveMunicipalities(municipalities: Municipality[], prefecture
     if (!m.districts.size) throw new DistrictResolveError(`${m.pref}${m.city} (${m.code}) has no district in the table`);
     if (m.partial && m.districts.size < 2) throw new DistrictResolveError(`${m.pref}${m.city} (${m.code}) is listed as a partial area but appears in only one district`);
     const numbers = [...m.districts].sort((a, b) => a - b);
-    return { code: m.code, pref: m.pref, city: m.city, shugiin: numbers.map((n) => shugiinDistrict(m.pref, n)), split: numbers.length > 1 };
+    return { code: m.code, pref: m.pref, city: m.city, prefKana: m.prefKana, cityKana: m.cityKana, shugiin: numbers.map((n) => shugiinDistrict(m.pref, n)), split: numbers.length > 1 };
   });
 }
 

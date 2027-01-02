@@ -44,7 +44,7 @@ data/
     abbreviations.json              LawAbbreviations  法律の名称と旧名称、国が公表している略称（e-Gov法令検索。日次の ETL は触らない。`pnpm etl:law-abbreviations` が書く）
   districts/
     by-zip.json                     Record<郵便番号7桁, { sangiin: string[]; shugiin: string[]; municipalities: string[] }>  郵便番号 → 選挙区の候補と市区町村名（Issue #111 / #120、月次）
-    municipalities.json             { code, pref, city, shugiin: string[], split: boolean }[]   市区町村 → 小選挙区の候補（団体コード順）
+    municipalities.json             { code, pref, city, prefKana, cityKana, shugiin: string[], split: boolean }[]   市区町村 → 小選挙区の候補（団体コード順）
     meta.json                       DistrictsMeta（出典 URL・取得日時・基準日・件数・分割市区町村の一覧）。日次の meta.json とは別
 ```
 
@@ -521,7 +521,7 @@ interface AssemblySession { id: string; label: string; date: string; rollcalls: 
 
 ```ts
 interface ZipDistricts { sangiin: string[]; shugiin: string[]; municipalities?: string[] }   // by-zip.json の値。名簿の district と同じ表記（"東京" / "鳥取・島根"、"東京4" / "北海道12"）。municipalities は KEN_ALL の都道府県＋市区町村（"東京都千代田区"、団体コード順。#120）
-interface DistrictMunicipality { code: string; pref: string; city: string; shugiin: string[]; split: boolean }
+interface DistrictMunicipality { code: string; pref: string; city: string; prefKana?: string; cityKana?: string; shugiin: string[]; split: boolean }
 interface DistrictsMeta {
   fetchedAt: string;
   asOf: { kenAll: string; shugiinDistricts: string };   // KEN_ALL の更新日（ダウンロードページの「YYYY年M月D日更新」）／区割り改定法の施行日（2022-12-28）
@@ -534,13 +534,15 @@ interface DistrictsMeta {
 - **事実のみ・推定しない**: 解決は市区町村の粒度。別表で市区町村の一部区域だけが指定されている（分割）ときは、その市区町村の全郵便番号に候補の区を**全部**並べる（`shugiin` が 2 つ以上、`municipalities.json` の `split: true`、`meta.splitMunicipalities` に一覧）。町丁目・番地で絞り込まない（KEN_ALL の町域と別表の区域の対応は一次資料に無い）。Web は候補が複数のとき「○○市は複数の小選挙区にまたがる」と事実として出し、どれかを選ばない。
 - 同じ郵便番号が複数の市区町村にまたがる行（KEN_ALL に 134 件）・都道府県をまたぐ行（3 件: 4980000, 6180000, 8710000）は和集合。そのため `sangiin` も配列（通常 1 要素）。
 - `municipalities`（#120）は KEN_ALL の `都道府県 + 市区町村` の原文（政令市は「北海道札幌市厚別区」、郡部は「北海道虻田郡倶知安町」）を団体コード順に並べたもので、複数にまたがる郵便番号は全部載せる（どれかを選ばない）。ETL の出力では必須（`validateDistricts` が空を拒否する）。Web の型では省略可にしてあり、#120 より前の月次 ETL が書いた `by-zip.json` も読める（その場合 Web は市区町村の行を出さず、分割市区町村の名前は `meta.splitMunicipalities` との集合一致だけから出す）。
+- `prefKana` / `cityKana` は KEN_ALL の都道府県カナ・市区町村カナ。半角カナを全角にするだけで、読みは作らない（政令市の市と区、郡と町村の境目も原文に無いので、データでは区切らない）。ETL の出力では必須。Web の型では省略可にしてあり、2027-01 より前の月次 ETL の出力も読める（その場合、かなの市区町村名では何も見つからない）。
 - `sangiin` は都道府県（参院名簿の表記: 都府県を除く。北海道はそのまま）。合区は「鳥取・島根」「徳島・高知」。`shugiin` は `{都道府県}{区番号}`（衆院名簿の表記）。どちらも `members/index.json` の `district` と結合できる。
 - 別表の単位の解決: 市・区（政令市は「札幌市中央区」）は名前の完全一致、郡は前方一致で全町村、「郡（町村、…）」は町村の列挙（分割ではない）、「北海道○○振興局管内」は北海道のページの所管市町村のうち町村（市は別表に名指し）、「東京都○○支庁管内」は条例の固定表、再編で別表の旧区名が KEN_ALL に無い市（浜松市）は出典付きの固定表で現在の区に展開（旧区が複数の小選挙区にまたがって合流した区は分割扱い）。外字（釜石市の「釜」など PDF のフォントに Unicode が無い字）は 〓 として任意の 1 文字に照合し、県内で 1 件に絞れるときだけ紐づける。
-- 不変条件（`validateDistricts`、違反なら ETL は非 0 終了し data/ は PR にならない）: 郵便番号は 7 桁、`sangiin`/`shugiin` は空でない、`shugiin` の名称は `municipalities.json` に存在し `{非数字}{数字}` の形、`split === shugiin.length > 1`、`meta.counts` は実数と一致、`meta.asOf` は ISO 日付、`sources` はすべて https と `fetchedAt` を持つ。解決時の失敗（別表の単位が KEN_ALL に 1 件で紐づかない、KEN_ALL の市区町村に区が付かない、一部区域として載る市区が 1 つの区にしか現れない、区番号が連続しない、47 都道府県そろわない）はすべて例外で止まる（黙って落とさない）。
+- 不変条件（`validateDistricts`、違反なら ETL は非 0 終了し data/ は PR にならない）: 郵便番号は 7 桁、`sangiin`/`shugiin` は空でない、`shugiin` の名称は `municipalities.json` に存在し `{非数字}{数字}` の形、`split === shugiin.length > 1`、`prefKana` / `cityKana` は全角カタカナ、`meta.counts` は実数と一致、`meta.asOf` は ISO 日付、`sources` はすべて https と `fetchedAt` を持つ。解決時の失敗（別表の単位が KEN_ALL に 1 件で紐づかない、KEN_ALL の市区町村に区が付かない、同じ団体コードに読みが 2 つある、一部区域として載る市区が 1 つの区にしか現れない、区番号が連続しない、47 都道府県そろわない）はすべて例外で止まる（黙って落とさない）。
 - `data/districts/` は日次 ETL（`validateDataset`）の対象外で、日次 ETL は触らない。アーカイブ（`data-archive.zip`）には含まれる。
 - **git 管理**: `data/districts/` は `data/` の他のファイルと同じくリポジトリにコミットする（`.gitignore` で除外しない）。書くのは月次の `.github/workflows/districts.yml`（`pnpm etl:districts` → `validateDistricts` が通った出力を PR にする）だけで、手元で `pnpm etl:districts` を実行した結果は原則コミットしない（差分は月次 PR でレビューする）。Web のビルド（`shard-districts.ts`）はコミット済みの `by-zip.json` / `meta.json` を読むので、無ければ Home の郵便番号入力は常に「該当する郵便番号が見つかりません」になる。
 - Web（#112）: `by-zip.json` はバンドルせず、ビルドが上3桁ごとに `build/client/data/districts/zip/{上3桁}.json`（最大 1,000 ファイル）へ分割し `meta.json` を同じ場所へコピーする（`apps/web/scripts/shard-districts.ts`）。Home の郵便番号入力はその分割ファイルだけを fetch し、市区町村名（`municipalities`）と候補の選挙区を出し、選挙区を `/members?assembly=<院>&district=<名簿の表記>` にリンクする（「宮城」は参院と宮城県議会の両方にある）。選挙区の現職の氏名は、同じスクリプトが `members/index.json` から抜き出す `build/client/data/districts/members.json`（国会の、比例でない選挙区の現職だけ）から出す。都道府県は市区町村名の先頭から読み、衆院の比例代表（公職選挙法 別表第二）と都道府県議会へ送る。都道府県議会の選挙区は郵便番号と結びつける一次資料が無いので決めない。fetch が 404 か、200 でも JSON でない応答（SPA フォールバックの HTML など）なら「該当する郵便番号が見つかりません」、5xx は「取得に失敗しました」（#120）。
 - Web（議員一覧の検索）: 市区町村名 → 選挙区の対応表は、ビルドが `municipalities.json` と `by-zip.json`（都道府県 → 参院の選挙区）から `build/client/data/districts/places.json` を作る（同じ `shard-districts.ts`）。`/members` は、市区町村名かもしれない語が入って初めて取りに行く。同じ名前の市区町村は全部並べ、分割市区町村は候補の区を全部出す。町名や番地まで書いた住所は、先頭の市区町村名（いちばん長く一致するもの）だけで引き、町名からは区を決めない。町村は、都道府県か郡が付いているときだけ住所の先頭として読む（同じ名前の町名が多い）。分割市区町村は郵便番号でも 1 つに決まらないので、総務省の区域の資料へ送る。
+- Web（かな・ローマ字の市区町村名）: 読みは同じビルドが `build/client/data/districts/place-readings.json` に分けて書く（`apps/web/app/lib/place-readings.ts`）。`/members` が取りに行くのは、かなかローマ字の語で氏名（元職を含む）が見つからないときと、氏名にも当たる読み（`places.json` の `alsoNames`。「わかやまし」など。ビルドが名簿と読みから作る）のときだけ。同じ読みの市区町村は全部並べる。「町」「村」は「ちょう」「まち」、「むら」「そん」のどちらでも引く。「市」などを省いたかなは、氏名が見つかる語では使わない。`places.json` とは並びで対応するので、並びの照合値 `of` が合わなければ突き合わせない。
 
 ## 回次
 - ETL がネットワークから取得するのは**指定された回次**（無ければ既定の直近 5 回次）だけ（#103、`packages/etl/src/sessions.ts`）。`meta.sessions` に既にある他の回次（carried）は前回出力から引き継ぐ: 採決は `rollcalls/{session}/` を読み、票の氏名・会派を今回の名簿で**再突合**する（名簿は取得回次 ∪ 引き継ぐ回次の全回次分に加え、連続するブロックごとにその1つ前の回次の分も毎回取る（`rosterSessionsFor`）。回次が飛んでいても第217回の再突合に第216回の名簿が要る。再突合で memberId の付いた票が前回出力より減ったら名簿の取り漏れなので、ETL は書き出さずに非0終了する（`lostVoteMatches`））。審議結果は `rollcalls/index.json` の `result`（「可決（賛成 N・反対 N）」）から原文を戻す。議案は `bills/` の全部を先に入れ取得分で上書きする。speech / question / attendance / 参法の bill 行は `members/{id}.json` の `session` が引き継ぐ回次の行を戻す（名簿から消えた memberId の行と、今の名簿でその回次の在職を確認できない行（#230 の `carriedTenureVerified`）は落とし件数をログに出す）。`meta.sessions` は 取得 ∪ 引き継ぎ。部分実行で他回次の出力は消えず、日次実行（既定 5 回次）は第200〜216回を毎日取り直さない。回次を減らすときは `data/` を消してから実行する。

@@ -8,7 +8,7 @@
 import type { ZipDistricts } from "@seiji-kiroku/shared";
 import { DIET_ASSEMBLIES } from "./data-contract";
 import { DISTRICTS_DATA_PATH, zipShardUrl } from "./districts";
-import { PLACES_URL } from "./places";
+import { PLACES_URL, READINGS_URL } from "./places";
 import { SITE_NAME } from "./seo";
 import { sitemapLocs } from "./sitemap";
 
@@ -27,7 +27,7 @@ export interface ExpectedData {
   /** data/assemblies/index.json の id。ファイルが無ければ省略／null → 国会の2議会（prerender の fallback と同じ、#158） */
   assemblyIds?: string[] | null;
   /** data/districts/by-zip.json から: 上3桁の一覧と、引き比べる見本の1件。ファイルが無ければ省略／null（#112） */
-  districts?: { prefixes: string[]; sample: { zip: string; districts: ZipDistricts }; municipalities?: number } | null;
+  districts?: { prefixes: string[]; sample: { zip: string; districts: ZipDistricts }; municipalities?: number; /** 読みのある市区町村の数 */ readings?: number } | null;
   /** data/ 直下にある運用ファイル名（OPS_DATA_FILES のうち存在するもの）。data/ が無ければ省略／null（#152） */
   opsFiles?: string[] | null;
   /**
@@ -226,10 +226,11 @@ export function checkDistrictData(files: BuildFiles, data: ExpectedData): Member
     else if (JSON.stringify(found) !== JSON.stringify(districts)) failures.push(`zip ${zip} in ${shardFile} differs from by-zip.json`);
   }
   if (d.municipalities === undefined) return { checkedFiles: expected.length, failures };
-  const placesFile = PLACES_URL.slice(1);
-  const places = readJsonKey(files.get(placesFile) ?? "", "municipalities");
-  if (!Array.isArray(places) || places.length !== d.municipalities) failures.push(`${placesFile}: expected ${d.municipalities} municipalities`);
-  return { checkedFiles: expected.length + 1, failures };
+  for (const [url, key, count] of [[PLACES_URL, "municipalities", d.municipalities], [READINGS_URL, "kana", d.readings ?? 0]] as const) {
+    const rows = readJsonKey(files.get(url.slice(1)) ?? "", key);
+    if (!Array.isArray(rows) || rows.length !== count) failures.push(`${url.slice(1)}: expected ${count} ${key}`);
+  }
+  return { checkedFiles: expected.length + 2, failures };
 }
 
 /** probe.sh reads the first "fetchedAt" in meta.json as the ETL run time, so it must be a top-level ISO datetime. */
