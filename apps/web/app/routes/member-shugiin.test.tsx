@@ -193,8 +193,8 @@ describe("表紙の件数に入っている決議案", () => {
     return within(cell).getAllByRole("definition").map((d) => d.textContent);
   };
   it("件数は変えずに、うち何件が決議案かを、提出と賛同のそれぞれに書く", () => {
-    render(<MemberPage detail={{ ...detail, timeline: [bill("221-決議-1", "提出者"), bill("221-衆法-37", "提出者"), bill("222-決議-1", "賛成者")] }} meta={meta} />);
-    expect(counted("提出法案")).toEqual(["2", "うち決議案 1"]);
+    render(<MemberPage detail={{ ...detail, timeline: [bill("221-決議-1", "提出者"), bill("221-決議-2", "提出者"), bill("221-衆法-37", "提出者"), bill("222-決議-1", "賛成者")] }} meta={meta} />);
+    expect(counted("提出法案")).toEqual(["3", "うち決議案 2"]);
     expect(counted("賛同法案")).toEqual(["1", "うち決議案 1"]);
   });
   it("法律案だけなら何も足さない", () => {
