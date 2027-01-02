@@ -29,6 +29,24 @@ describe("地方議員の採決行（すべて）: 賛否の対象の注記（#2
     expect(row).toHaveTextContent("「不採択」とする委員長報告に賛成");
     expect(within(row).getByRole("img", { name: "○（賛成）" })).toBeInTheDocument();
   });
+  it("何への賛否かは、件名より先に 1 回だけ書く（○ と件名だけで、陳情に賛成と読ませない）。議案の行は、これまでどおり件名が先", () => {
+    renderPage();
+    const body = (title: RegExp) => screen.getByText(title).closest(".member-row-body")!.textContent!;
+    expect(body(/ゆたかな学びの実現/)).toMatch(/^「不採択」とする委員長報告に賛成ゆたかな学びの実現/);
+    expect(body(/ゆたかな学びの実現/).match(/委員長報告/g)).toHaveLength(1);
+    expect(body(/損害賠償に係る和解/)).toMatch(/^損害賠償に係る和解.*凡例 ○＝賛成/);
+  });
+  it("徳島の凡例のように賛成・反対に対応づけていない票も、委員会の報告への賛否なら件名より先に書く。投票していない行は件名が先", () => {
+    const row = (vote: { raw: string; legend: string; mapped?: "投票なし" }) => {
+      const entry = detail.timeline.find((e) => e.kind === "localVote" && /ゆたかな学びの実現/.test(e.title))!;
+      const { container, unmount } = renderPage({ ...detail, timeline: [{ ...entry, vote }] } as MemberDetail);
+      const text = container.querySelector(".member-row-body")!.textContent!;
+      unmount();
+      return text;
+    };
+    expect(row({ raw: "〇", legend: "委員会審査結果又は議長宣告に起立（賛成）した者" })).toMatch(/^凡例 〇＝委員会審査結果又は議長宣告に起立（賛成）した者.*委員長報告に対する賛否ゆたかな学び/);
+    expect(row({ raw: "欠", legend: "欠席", mapped: "投票なし" })).toMatch(/^ゆたかな学びの実現/);
+  });
   it("委員長報告の原文はそのまま（「研究留保」も言い換えない）", () => {
     renderPage();
     const row = screen.getByText(/旧姓の通称使用の法制化を求める陳情/).closest("li")!;
