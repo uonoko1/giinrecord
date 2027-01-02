@@ -128,21 +128,21 @@ describe("localVoteTone: 判の色は mapped がある値だけ。それ以外�
 });
 
 describe("voteSubjectNote（#204）: 請願・陳情の ○ を採択への賛成と読ませないための注記", () => {
-  it("「委員長報告に対する賛否」は「賛否の対象：委員長報告（<委員長報告の原文>）」", () => {
-    expect(voteSubjectNote({ voteSubject: "委員長報告に対する賛否", committeeReport: "不採択" })).toBe("賛否の対象：委員長報告（不採択）");
-    expect(voteSubjectNote({ voteSubject: "委員長報告に対する賛否", committeeReport: "研究留保" })).toBe("賛否の対象：委員長報告（研究留保）");
-    expect(voteSubjectNote({ voteSubject: "委員長報告に対する賛否" })).toBe("賛否の対象：委員長報告");
+  it("「委員長報告に対する賛否」は「「<委員長報告の原文>」とする委員長報告に対する賛否」", () => {
+    expect(voteSubjectNote({ voteSubject: "委員長報告に対する賛否", committeeReport: "不採択" })).toBe("「不採択」とする委員長報告に対する賛否");
+    expect(voteSubjectNote({ voteSubject: "委員長報告に対する賛否", committeeReport: "研究留保" })).toBe("「研究留保」とする委員長報告に対する賛否");
+    expect(voteSubjectNote({ voteSubject: "委員長報告に対する賛否" })).toBe("委員長報告に対する賛否");
   });
   it("「議案に対する賛否」（議案そのものへの賛否＝既定の読み方）は注記しない", () => {
     expect(voteSubjectNote({ voteSubject: "議案に対する賛否" })).toBeNull();
     expect(voteSubjectNote({})).toBeNull();
   });
   it("付託先委員会の報告への賛否は、委員長報告とは書かない（島根）", () => {
-    expect(voteSubjectNote({ voteSubject: "付託先委員会の報告に対する賛否", committeeReport: "不採択" })).toBe("賛否の対象：付託先委員会の報告（不採択）");
+    expect(voteSubjectNote({ voteSubject: "付託先委員会の報告に対する賛否", committeeReport: "不採択" })).toBe("「不採択」とする付託先委員会の報告に対する賛否");
   });
   it("知らない原文は言い換えずそのまま出す（推定しない）。委員長報告だけの行も落とさない", () => {
-    expect(voteSubjectNote({ voteSubject: "修正案に対する賛否" })).toBe("賛否の対象：修正案に対する賛否");
-    expect(voteSubjectNote({ voteSubject: "修正案に対する賛否", committeeReport: "不採択" })).toBe("賛否の対象：修正案に対する賛否 ・ 委員長報告：不採択");
+    expect(voteSubjectNote({ voteSubject: "修正案に対する賛否" })).toBe("修正案に対する賛否");
+    expect(voteSubjectNote({ voteSubject: "修正案に対する賛否", committeeReport: "不採択" })).toBe("修正案に対する賛否 ・ 委員長報告：不採択");
     expect(voteSubjectNote({ committeeReport: "不採択" })).toBe("委員長報告：不採択");
   });
 });
@@ -169,8 +169,21 @@ describe("joinVoteSubjects（#204）: rollcalls/index.json の voteSubject / com
     const id = "pref-31-2026-06-20260629-陳情-8年-11";
     const noteFor = (kind: string, committeeResult: string) =>
       voteSubjectNote(joinVoteSubjects(tottori, [{ id, kind, committeeResult }]).find((e) => e.kind === "localVote" && e.rollCallId === id) as LocalVoteEntry);
-    expect(noteFor("請願", "不採択")).toBe("賛否の対象：委員会審査結果（不採択）");
+    expect(noteFor("請願", "不採択")).toBe("「不採択」とする委員会審査結果に対する賛否");
     expect(noteFor("知事提出議案", "可決")).toBeNull();
+  });
+  it("滋賀の請願は、件名に書かれた委員長報告の中身を写す。請願の無い報告には付けない", () => {
+    const id = "pref-31-2026-06-20260629-陳情-8年-11";
+    const noteFor = (title: string) => voteSubjectNote(joinVoteSubjects(tottori, [{ id, title }]).find((e) => e.kind === "localVote" && e.rollCallId === id) as LocalVoteEntry);
+    expect(noteFor("請願第12号を不採択とすべきものとする総務・企画・公室常任委員長報告")).toBe("「不採択」とする委員長報告に対する賛否");
+    expect(noteFor("議第84号および議第97号を可決すべきもの、請願第８号を不採択すべきものとする各常任委員長報告")).toBe("「可決・不採択」とする委員長報告に対する賛否");
+    expect(noteFor("議第158号を可決すべきものとする総務・企画・公室常任委員長報告")).toBeNull();
+    expect(noteFor("請願第12号")).toBeNull();
+  });
+  it("表決方法は、凡例の原文で出す（「簡易」だけでは意味が読めない）", () => {
+    const id = "pref-31-2026-06-20260629-陳情-8年-11";
+    const [entry] = joinVoteSubjects(tottori.filter((e) => e.rollCallId === id), [{ id, method: { raw: "簡易", legend: "簡易表決(異議の有無を諮る)" } }]);
+    expect(entry).toMatchObject({ method: "簡易表決(異議の有無を諮る)" });
   });
   it("localVote 以外の行（国会議員の timeline）は触らない", () => {
     const vote = { kind: "vote", date: "2026-01-01", rollCallId: "pref-31-2026-06-20260629-陳情-8年-11", title: "t", value: "賛成", sourceUrl: "https://example.com" } as unknown as MemberDetail["timeline"][number];

@@ -13,7 +13,8 @@
 .rollcall-title { margin: 6px 0 0; font-family: var(--font-head); font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: 0.02em; }
 .rollcall-tally { margin-top: 14px; padding-top: 12px; border-top: 1.5px solid var(--brass-on-cover); font-family: var(--font-head); font-size: 16px; font-weight: 700; }
 .rollcall-result { margin-top: 14px; padding-top: 10px; border-top: 1.5px solid var(--brass-on-cover); font-family: var(--font-head); font-size: 22px; font-weight: 800; line-height: 1.4; }
-.rollcall-result + .rollcall-tally { margin-top: 2px; padding-top: 0; border-top: 0; }
+.rollcall-target { margin-top: 4px; font-size: 13px; font-weight: 700; line-height: 1.5; }
+:is(.rollcall-result, .rollcall-target) + .rollcall-tally { margin-top: 2px; padding-top: 0; border-top: 0; }
 .rollcall-note { margin-top: 6px; font-size: 12px; line-height: 1.6; opacity: 0.8; }
 .rollcall-legend { display: flex; flex-wrap: wrap; column-gap: 14px; }
 

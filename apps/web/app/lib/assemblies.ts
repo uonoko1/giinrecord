@@ -79,9 +79,9 @@ export function localVoteTone(vote: LocalVote): LocalVoteTone {
   return vote.mapped ? MAPPED_TONE[vote.mapped] : "raw";
 }
 
-/** `rollcalls/index.json` の、何への賛否かを書いた欄を localVote の行に写す */
+/** `rollcalls/index.json` の、何への賛否かを書いた欄と、表決方法の凡例の原文（「簡易」だけでは意味が読めない）を localVote の行に写す */
 export function joinVoteSubjects(timeline: TimelineEntry[], index: readonly LocalRollCallSubject[] | null): TimelineEntry[] {
-  const byId = new Map((index ?? []).map((r) => [r.id, voteSubjectOf(r)]));
+  const byId = new Map((index ?? []).map((r) => [r.id, { ...voteSubjectOf(r), ...(r.method && { method: r.method.legend }) }]));
   return timeline.map((e) => (e.kind === "localVote" ? { ...e, ...byId.get(e.rollCallId) } : e));
 }
 
