@@ -511,14 +511,16 @@ jobs:
       - name: Staging noindex — X-Robots-Tag only for Host staging.giinrecord.jp (deploy/nginx/site.conf)
         run: |
           curl -sSI -H 'Host: staging.giinrecord.jp' http://127.0.0.1:8083/ | tr -d '\r' | grep -i '^x-robots-tag: noindex, nofollow$'
-          ! curl -sSI -H 'Host: giinrecord.jp' http://127.0.0.1:8081/ | grep -qi '^x-robots-tag' || (echo "production must not send X-Robots-Tag" && exit 1)
-          ! curl -sSI http://127.0.0.1:8083/ | grep -qi '^x-robots-tag' || (echo "X-Robots-Tag must depend on Host, not on the port" && exit 1)
+          headers=$(curl -sSI -H 'Host: giinrecord.jp' http://127.0.0.1:8081/)
+          ! grep -qi '^x-robots-tag' <<<"$headers" || (echo "production must not send X-Robots-Tag" && exit 1)
+          headers=$(curl -sSI http://127.0.0.1:8083/)
+          ! grep -qi '^x-robots-tag' <<<"$headers" || (echo "X-Robots-Tag must depend on Host, not on the port" && exit 1)
       - name: Not found (#325) — unknown URLs are 404, every pre-rendered route is still 200, /compare stays 200
         run: |
           set -euo pipefail
           BASE=http://127.0.0.1:8081
           # A real member id from the built site: the 404 rule must not touch pre-rendered pages.
-          MEMBER=$(basename "$(find apps/web/build/client/members -mindepth 1 -maxdepth 1 -type d | sort | head -1)")
+          MEMBER=$(basename "$(find apps/web/build/client/members -mindepth 1 -maxdepth 1 -type d | sort | sed -n 1p)")
           echo "member sample: $MEMBER"
           status() { curl -sS -o /dev/null -w '%{http_code}' "$BASE$1"; }
           expect() {
@@ -553,17 +555,17 @@ jobs:
           expect /__not-found/anything     404
           # the 404 must still carry a body: lang=ja, the site name, noindex, and no developer message
           body=$(curl -sS "$BASE/this-does-not-exist/")
-          echo "$body" | grep -q '<html lang="ja"' || (echo "404 body: lang is not ja" && exit 1)
-          echo "$body" | grep -q '議員レコード' || (echo "404 body: <title> lacks the site name" && exit 1)
-          echo "$body" | grep -q 'noindex' || (echo "404 body: no noindex" && exit 1)
-          ! echo "$body" | grep -q 'Hey developer' || (echo "404 body: React Router default fallback" && exit 1)
+          grep -q '<html lang="ja"' <<<"$body" || (echo "404 body: lang is not ja" && exit 1)
+          grep -q '議員レコード' <<<"$body" || (echo "404 body: <title> lacks the site name" && exit 1)
+          grep -q 'noindex' <<<"$body" || (echo "404 body: no noindex" && exit 1)
+          ! grep -q 'Hey developer' <<<"$body" || (echo "404 body: React Router default fallback" && exit 1)
           # #610: without JavaScript the 404 body used to stay at "読み込んでいます…" (Loading…, 22 chars).
           # curl never runs JS, so this is exactly what a JS-disabled visitor (or a crawler) sees.
-          echo "$body" | grep -q '見つかりません' || (echo "404 body: 「見つかりません」 is missing without JavaScript (#610)" && exit 1)
+          grep -q '見つかりません' <<<"$body" || (echo "404 body: 「見つかりません」 is missing without JavaScript (#610)" && exit 1)
           echo "ok   404 body: lang=ja, site name, noindex, no developer message, 「見つかりません」 without JS (#610)"
           # #104 / #610: /compare must still be the empty SPA shell, not the not-found body (fallback file is shared plumbing)
           compare_body=$(curl -sS "$BASE/compare?m=m_1,m_2")
-          ! echo "$compare_body" | grep -q '見つかりません' || (echo "/compare body: 「見つかりません」 leaked into a normal SPA-fallback page (#610)" && exit 1)
+          ! grep -q '見つかりません' <<<"$compare_body" || (echo "/compare body: 「見つかりません」 leaked into a normal SPA-fallback page (#610)" && exit 1)
           echo "ok   /compare body: no 「見つかりません」 leak"
       - name: Legacy domain 301 (#192) — gikailog.jp hosts redirect to giinrecord.jp, path preserved
         run: |

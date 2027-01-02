@@ -73,7 +73,7 @@ check_disk() {
 check_checkout_owner() {
   local n
   [ -d "$CHECKOUT_DIR" ] || return 0   # この VPS に checkout が無い構成なら何も言わない
-  n=$(find "$CHECKOUT_DIR" ! -user root 2>/dev/null | head -20 | grep -c . || true)
+  n=$(find "$CHECKOUT_DIR" ! -user root 2>/dev/null | sed -n 1,20p | grep -c . || true)
   [ "$n" = 0 ] || failure checkout-owner "${n}+ files not owned by root"
 }
 # #1184: PV の計器が 39 日間、無言で壊れていた。VPS に設置済みの daily.sh が改名前のログ名
@@ -190,7 +190,7 @@ for i in json.load(sys.stdin):
     log "note: neither python3 nor jq: cannot deduplicate by title"
   fi
 }
-number_from_response() { grep -o '"number": *[0-9]*' | head -1 | grep -o '[0-9]*$'; }
+number_from_response() { grep -o '"number": *[0-9]*' | sed -n 1p | grep -o '[0-9]*$'; }
 title_for() { printf '[monitor] vps: %s' "$1"; }
 
 open_issue() { # open_issue <check>  (idempotent: adopts an existing open issue with the same title)

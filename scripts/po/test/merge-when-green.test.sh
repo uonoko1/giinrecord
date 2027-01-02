@@ -128,7 +128,7 @@ EOF
   run_script "$h" merge-when-green.sh 12
   assert_eq 0 "$STATUS" "exit status: $ERR"
   # 積まれた PR の確認（#392）が先、その後に update-branch。ブランチを進める前に安全確認を済ませる
-  local order; order=$(grep -oE 'pr	list|pr	update-branch|pr	merge' <<<"$LOG" | head -2 | tr '\n' '|')
+  local order; order=$(grep -oE 'pr	list|pr	update-branch|pr	merge' <<<"$LOG" | sed -n 1,2p | tr '\n' '|')
   assert_eq "pr	list|pr	update-branch|" "$order" "stacked-PR check runs before update-branch (before we move the branch)"
   # マージ直前にもう一度確かめる（待っている間に積まれた PR を巻き添えにしない）
   assert_eq 2 "$(grep -c 'pr	list' <<<"$LOG" || true)" "checked again just before merging, not only at startup"
@@ -3403,7 +3403,7 @@ EOF
 )
   run_script "$h" merge-when-green.sh 12
   assert_eq 0 "$STATUS" "緑ならマージ: $ERR"
-  local call; call=$(grep 'check-runs' <<<"$LOG" | head -1)
+  local call; call=$(grep 'check-runs' <<<"$LOG" | sed -n 1p)
   assert_contains "$call" "--paginate" "check-runs を --paginate で呼ぶ（既定 30 件で切らせない）"
 }
 test_case "1093: check-runs の呼び出しに --paginate が付く" t_1093_passes_paginate_flag
@@ -4521,7 +4521,7 @@ EOF
   items=$(fake_gh api things --paginate | jq -s '[.[][]] | length')
   assert_eq 31 "$items" "jq -s で畳むと全件になる"
   # **畳まなければ 1 ページ目の 30 件しか数えられない**——**`jq -s` を落とすと起きること。**
-  sliced=$(fake_gh api things --paginate | jq '[.[]] | length' | head -1)
+  sliced=$(fake_gh api things --paginate | jq '[.[]] | length' | sed -n 1p)
   assert_eq 30 "$sliced" "**-s を落とすと 1 ページ目の 30 件しか数えない**（等価変異ではない）"
   unset -f fake_gh
 }

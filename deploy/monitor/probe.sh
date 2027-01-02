@@ -281,7 +281,7 @@ main_side_verdict() {
   if [ "$code" != 200 ]; then
     echo "main を読めなかった (HTTP $code)"; return 0
   fi
-  fetched=$(grep -o '"fetchedAt": *"[^"]*"' "$body" | head -1 | sed 's/.*: *"//; s/"$//')
+  fetched=$(grep -o '"fetchedAt": *"[^"]*"' "$body" | sed -n 1p | sed 's/.*: *"//; s/"$//')
   ep=''
   if [ -n "$fetched" ]; then ep=$(date -u -d "$fetched" +%s 2>/dev/null || true); fi
   if [ -z "$ep" ]; then
@@ -310,7 +310,7 @@ if [ "$meta_code" != 200 ]; then
   fail data "meta.json not fetched ($meta_code)"
 else
   # top-level "fetchedAt" comes first in DatasetMeta (docs/DATA_CONTRACT.md); the sources' own fetchedAt follow
-  fetched=$(grep -o '"fetchedAt": *"[^"]*"' "$META" | head -1 | sed 's/.*: *"//; s/"$//')
+  fetched=$(grep -o '"fetchedAt": *"[^"]*"' "$META" | sed -n 1p | sed 's/.*: *"//; s/"$//')
   fetched_epoch=$(date -u -d "$fetched" +%s 2>/dev/null || true)
   if [ -z "$fetched" ] || [ -z "$fetched_epoch" ]; then
     fail data "fetchedAt missing or unparseable"

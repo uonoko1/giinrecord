@@ -304,7 +304,7 @@ if ! docker exec "$NAME" nginx -t >"$TMP/nginx-t" 2>&1; then
 fi
 echo "ok   nginx -t（site.conf が構文として通る）"; PASS=$((PASS+1))
 
-PORT=$(docker port "$NAME" 80/tcp | head -1 | sed 's/.*://')
+PORT=$(docker port "$NAME" 80/tcp | sed -n 1p | sed 's/.*://')
 BASE="http://127.0.0.1:$PORT"
 for _ in $(seq 1 50); do
   curl -sS -o /dev/null "$BASE/__health" 2>/dev/null && break

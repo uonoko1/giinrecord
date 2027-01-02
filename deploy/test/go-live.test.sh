@@ -28,7 +28,7 @@ assert_contains() { [[ "$1" == *"$2"* ]] || fail "$3: expected to contain [$2] i
 assert_not_contains() { [[ "$1" != *"$2"* ]] || fail "$3: expected NOT to contain [$2] in: $1"; }
 assert_order() { # assert_order <log> <first> <second> <msg>
   local a b
-  a=$(grep -n -F -- "$2" <<<"$1" | head -1 | cut -d: -f1 || true); b=$(grep -n -F -- "$3" <<<"$1" | head -1 | cut -d: -f1 || true)
+  a=$(grep -n -F -- "$2" <<<"$1" | sed -n 1p | cut -d: -f1 || true); b=$(grep -n -F -- "$3" <<<"$1" | sed -n 1p | cut -d: -f1 || true)
   [[ -n "$a" && -n "$b" && "$a" -lt "$b" ]] || fail "$4: expected [$2] before [$3]"
 }
 

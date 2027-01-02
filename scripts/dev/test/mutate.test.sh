@@ -657,8 +657,8 @@ t_the_watchdog_is_a_separate_process_that_outlives_the_shell() {
   # 見張りは退避を作る cp より前に立てないと、立つ前に殺された分が戻らない。
   local cp_line watch_line
   # shellcheck disable=SC2016  # ソースの文字列を逐語で探す（展開させたら別物を探す）
-  cp_line=$( { grep -n '^[^#]*cp -p -- "\$f" "\$f\$SV_EXT"' "$src" || true; } | head -1 | cut -d: -f1)
-  watch_line=$( { grep -n '^[[:space:]]*start_watchdog\( \|$\)' "$src" || true; } | head -1 | cut -d: -f1)
+  cp_line=$( { grep -n '^[^#]*cp -p -- "\$f" "\$f\$SV_EXT"' "$src" || true; } | sed -n 1p | cut -d: -f1)
+  watch_line=$( { grep -n '^[[:space:]]*start_watchdog\( \|$\)' "$src" || true; } | sed -n 1p | cut -d: -f1)
   assert_ne "" "$watch_line" "見張りを立てる呼び出しが在る"
   if [[ -n $cp_line && -n $watch_line ]]; then
     [[ $watch_line -lt $cp_line ]] || fail "見張りの設置（$watch_line 行）が、退避を作る cp（$cp_line 行）より後にある"
@@ -679,8 +679,8 @@ t_the_restore_trap_is_armed_before_anything_is_written() {
   # 同じ文字列はコメントにも出てくる（#577 の説明）ので、行頭が # の行は数えない。
   # ここを「コメントも拾う」形にすると、コメントの位置で結果が変わる弱い検査になる。
   # shellcheck disable=SC2016  # ソースの文字列を逐語で探すための単引用符（展開させたら別物を探す）
-  cp_line=$( { grep -n '^[^#]*cp -p -- "\$f" "\$f\$SV_EXT"' "$src" || true; } | head -1 | cut -d: -f1)
-  trap_line=$( { grep -n '^[[:space:]]*arm_restore_trap$' "$src" || true; } | head -1 | cut -d: -f1)
+  cp_line=$( { grep -n '^[^#]*cp -p -- "\$f" "\$f\$SV_EXT"' "$src" || true; } | sed -n 1p | cut -d: -f1)
+  trap_line=$( { grep -n '^[[:space:]]*arm_restore_trap$' "$src" || true; } | sed -n 1p | cut -d: -f1)
   assert_ne "" "$cp_line" "退避を作る cp の行が見つかる"
   assert_ne "" "$trap_line" "trap を仕掛ける呼び出し（arm_restore_trap）が見つかる"
   if [[ -n $cp_line && -n $trap_line ]]; then
@@ -740,8 +740,8 @@ t_run_refuses_a_leftover_save_without_touching_it() {
   local refuse_off arm_off
   # 見つからないときは空にする。ここで grep の 1 を pipefail に拾わせると、
   # **この検査が落ちるのではなく、以降の検査ごと set -e で止まる**（残りが測られない）。
-  refuse_off=$( { printf '%s\n' "$src_body" | grep -n '退避が残っている。先に restore' || true; } | head -1 | cut -d: -f1)
-  arm_off=$( { printf '%s\n' "$src_body" | grep -n '^[[:space:]]*arm_restore_trap$' || true; } | head -1 | cut -d: -f1)
+  refuse_off=$( { printf '%s\n' "$src_body" | grep -n '退避が残っている。先に restore' || true; } | sed -n 1p | cut -d: -f1)
+  arm_off=$( { printf '%s\n' "$src_body" | grep -n '^[[:space:]]*arm_restore_trap$' || true; } | sed -n 1p | cut -d: -f1)
   assert_ne "" "$refuse_off" "拒否の行が apply_pairs の中にある"
   assert_ne "" "$arm_off" "arm の行が apply_pairs の中にある"
   if [[ -n $refuse_off && -n $arm_off ]]; then

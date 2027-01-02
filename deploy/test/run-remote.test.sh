@@ -33,7 +33,7 @@ if grep -q '_ giinrecord.jp 8083' <<<"$LOG"; then ok "引数を \$@ 経由で末
 # **標準入力を使っていない**（< script が無い）
 if grep -qE '<[^(]' <<<"$LOG"; then bad "標準入力リダイレクトを使っている"; else ok "標準入力リダイレクトを使わない（tty を潰さない）"; fi
 # base64 を戻すと元のスクリプトになる（引用符も空白も壊れない）
-b64=$(grep -oE 'echo [A-Za-z0-9+/=]+' <<<"$LOG" | head -1 | cut -d' ' -f2)
+b64=$(grep -oE 'echo [A-Za-z0-9+/=]+' <<<"$LOG" | sed -n 1p | cut -d' ' -f2)
 if [ "$(base64 -d <<<"$b64")" = "$(cat "$TMP/s.sh")" ]; then ok "base64 を戻すと元のスクリプト（引用符・空白が壊れない）"; else bad "base64 の中身が違う"; fi
 
 # 引数に空白や記号が入っても壊れない（%q で引用）
