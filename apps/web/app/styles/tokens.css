@@ -61,3 +61,10 @@ a { color: var(--link); }
 table a[href^="http"] { white-space: nowrap; }
 /* 狭い画面では、その幅をセルの左右の余白から取る（1000px 以上は 8px）。取らないと横スクロールする表が増える。:root は各表の指定に勝つため */
 :root table :is(th, td) { padding-inline: clamp(3px, 0.8vw, 8px); }
+/* Issue 394: skip link。フォーカスが当たったときだけ見える（見た目を変えずにキーボードだけ助ける）。
+   display:none や visibility:hidden ではフォーカスを受け取れないので、画面外へ出す方式にする。
+   root がどの画面でも描くので、pages.css を読まない画面（読み込みに失敗した画面など）でも隠れるよう、ここに置く。 */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: 10px 16px; background: var(--cover); color: var(--cover-fg); font-size: 13px; text-decoration: none; }
+.skip-link:focus { left: 0; }
+/* 飛び先はフォーカスを受け取るだけなので、輪郭は出さない（ページ全体が囲まれて見えてしまう） */
+#main:focus { outline: none; }
