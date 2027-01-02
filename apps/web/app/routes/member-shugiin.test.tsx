@@ -6,7 +6,8 @@ import sangiin from "../test-fixtures/member.json";
 import shugiin from "../test-fixtures/member-shugiin.json";
 import shugiinSpeeches from "../test-fixtures/member-shugiin-speeches.json";
 import meta from "../test-fixtures/meta";
-import { MemberPage, meta as routeMeta } from "./member";
+import { BillTable, MemberPage, meta as routeMeta } from "./member";
+import { billReferralView } from "../lib/bill-referral";
 import { renderInRouter as render } from "../test-tools/render-in-router";
 
 const detail = shugiin as MemberDetail;
@@ -143,6 +144,38 @@ describe("衆院議員ページ 会派の態度（推定）", () => {
     await userEvent.click(screen.getByRole("tab", { name: /^提出・賛同法案/ }));
     expect(screen.getByLabelText("提出")).toBeInTheDocument();
     expect(screen.getByLabelText("賛同")).toBeInTheDocument();
+  });
+  it("「賛同」が何の記録かを、議案情報の言葉で書く。賛同した法案の無い人には出さない", async () => {
+    const note = /「賛同」は、衆議院の議案情報に「議案提出の賛成者」として名前が載った法案です。本会議での賛否ではありません。/;
+    const { unmount } = renderPage();
+    expect(screen.queryByText(note)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: /^提出・賛同法案/ }));
+    expect(screen.getByText(note)).toBeInTheDocument();
+    unmount();
+    render(<MemberPage detail={{ ...detail, timeline: detail.timeline.filter((e) => e.kind !== "bill" || e.role === "提出者") }} meta={meta} />);
+    await userEvent.click(screen.getByRole("tab", { name: /^提出・賛同法案/ }));
+    expect(screen.queryByText(note)).not.toBeInTheDocument();
+  });
+  it("賛同の行では、並ぶ氏名が提出者だと書く。本人が賛成者で、氏名の人が提出者", () => {
+    const bill = { ...detail.timeline.find((e) => e.kind === "bill")!, role: "賛成者" as const, submitterText: "見本 太郎君外三名" };
+    render(<BillTable bills={[bill]} view={billReferralView([bill])} />);
+    const cells = screen.getAllByRole("cell");
+    expect(cells[1]).toHaveTextContent("議案提出の賛成者 ・ 議案提出者 見本 太郎君外三名");
+    expect(cells[3]).toHaveTextContent("議案提出の賛成者議案提出者 見本 太郎君外三名");
+  });
+});
+
+describe("国会議員の件数が、いつからのものか", () => {
+  const terms = [222, 221].map((n) => ({ ...detail.terms[0]!, sessionFrom: n, sessionTo: n }));
+  const show = (d: MemberDetail, sessionYears?: Record<number, string>) => render(<MemberPage detail={d} meta={meta} sessionYears={sessionYears} />);
+  const since = () => document.querySelector(".member-counts + .member-since")?.textContent;
+  it("名簿に本人が載っている、いちばん古い回次を、数字のすぐ下に書く", () => {
+    show({ ...detail, terms }, { 221: "2026", 222: "2027" });
+    expect(since()).toBe("上の件数は、第221回国会（2026年召集）以降の分だけです");
+  });
+  it("参議院も同じ。召集の年が手元に無ければ、年を書かない", () => {
+    show({ ...(sangiin as MemberDetail), terms: [{ ...sangiin.terms[0]!, sessionFrom: 216 }] as MemberDetail["terms"] });
+    expect(since()).toBe("上の件数は、第216回国会以降の分だけです");
   });
 });
 

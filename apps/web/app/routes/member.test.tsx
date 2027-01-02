@@ -347,7 +347,7 @@ describe("MemberPage 提出法案の行", () => {
     const row = screen.getByText(/国民の祝日に関する法律/).closest("li")!;
     const stamp = within(row).getByLabelText("賛同");
     expect(stamp).toHaveAttribute("data-tone", "act");
-    expect(within(row).getByText(/賛成者/)).toBeInTheDocument();
+    expect(row).toHaveTextContent("議案提出の賛成者 ・");
   });
   it("表紙の提出法案の数は提出者・賛成者の両方を含む", () => {
     renderPage();
@@ -380,7 +380,7 @@ describe("MemberPage 提出法案タブ", () => {
     expect(fold(first!)).toHaveTextContent("2025.03.14 ・ 提出者 ・ 藤川政人君 外3名 ・ 審査未了 ・ 議案情報");
     expect(within(fold(first!) as HTMLElement).getByRole("link", { name: "議案情報" })).toHaveAttribute("href", expect.stringMatching(/kousei\/gian\/217\/meisai\//));
     // 審議状況の無い行は「—」を畳まない（「すべて」タブの行と同じく、無い事実は並べない）
-    expect(fold(second!)).toHaveTextContent("2025.02.20 ・ 賛成者 ・ 議案情報");
+    expect(fold(second!)).toHaveTextContent("2025.02.20 ・ 議案提出の賛成者 ・ 議案情報");
   });
 });
 

@@ -10,7 +10,7 @@ import { MoreButton } from "../components/MoreButton";
 import { FoundByLawName, FoundLawNameSource, RecordSearch, SearchedProvider, useSearchedRecords } from "../components/RecordSearch";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects } from "../lib/assemblies";
-import { legendText, voteMeaning } from "../lib/vote-subject";
+import { isOnReport, legendText, voteMeaning } from "../lib/vote-subject";
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations, readSessionYears } from "../lib/data-files";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
@@ -297,7 +297,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
   return (
     <>
       <main className="member">
-        <Cover detail={detail} counts={counts} assembly={assembly} />
+        <Cover detail={detail} counts={counts} assembly={assembly} sessionYears={sessionYears} />
         {detail.house === "shugiin" && detail.current === false && <FormerShugiinNotice detail={detail} />}
         {local && detail.current === false && <FormerLocalNotice detail={detail} assembly={assembly} />}
         {local ? <LocalNotice detail={detail} assembly={assembly} /> : detail.house === "shugiin" && <ShugiinNotice />}
@@ -336,6 +336,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。
             </p>
           )}
+          {tab === "bill" && counts.supported > 0 && <p className="member-tab-note">「賛同」は、衆議院の議案情報に「議案提出の賛成者」として名前が載った法案です。本会議での賛否ではありません。</p>}
           {tab === "stance" && <p className="member-tab-note">所属会派が議案情報の賛成会派・反対会派に載っていた記録です。会派の態度であり、本人の投票ではありません。</p>}
           {tab === "speech" && speechCount > 0 && <p className="member-tab-note">本会議と委員会の発言です。会議名は会議録の原文をそのまま出します。</p>}
           {tab === "cabinetRole" && (
@@ -518,7 +519,7 @@ function LocalNotice({ detail, assembly }: { detail: MemberDetail; assembly: Ass
   const name = assemblyLabel(detail, assembly);
   return (
     <p className="member-notice">
-      {name}の記録です。表決は議会が公表する表決結果の原文を凡例（○＝賛成 など）とともにそのまま示し、賛成・反対に丸めません。
+      {name}の記録です。表決だけを、議会の原文と凡例（○＝賛成 など）のまま載せています。議案の提出や発言は載せていません。
       {assembly && (
         <>
           {" "}
@@ -611,7 +612,7 @@ function FormerLocalNotice({ detail, assembly }: { detail: MemberDetail; assembl
 function ShugiinNotice() {
   return (
     <p className="member-notice">
-      衆議院で議員ごとの賛否が残るのは記名投票だけです。所属会派の態度は「推定」として区別して示します。
+      衆議院で議員ごとの賛否が残るのは記名投票だけです。
       <a href="/about#facts-heading">記録の範囲について</a>
     </p>
   );
@@ -620,7 +621,18 @@ function ShugiinNotice() {
 /** 表紙の件数帯とタブの件数はこれ 1 つから作る（数がずれない）。all は timeline の全件、submitted/supported は bill の内訳 */
 type Counts = Record<TimelineEntry["kind"], number> & { all: number; submitted: number; supported: number };
 
-function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Counts; assembly: Assembly | null }) {
+/**
+ * 表紙の件数がいつからのものか（「役職」のタブには、これより前の記録もある）。書かないと「提出法案 2」が、議員になってからの合計に読まれる（2027-01 の初見テスト）。
+ * 本人と結び付くのは、手元の名簿に本人が載っている回次の記録だけなので、名簿のいちばん古い回次を書く。
+ */
+function SinceNote({ terms, sessionYears }: { terms: MemberDetail["terms"]; sessionYears: Record<number, string> }) {
+  const since = Math.min(...terms.map((t) => t.sessionFrom));
+  if (!Number.isFinite(since)) return null;
+  const year = sessionYears[since];
+  return <p className="member-since num">{`上の件数は、第${since}回国会${year ? `（${year}年召集）` : ""}以降の分だけです`}</p>;
+}
+
+function Cover({ detail, counts, assembly, sessionYears }: { detail: MemberDetail; counts: Counts; assembly: Assembly | null; sessionYears: Record<number, string> }) {
   const term = currentTerm(detail);
   const where = whereLabel(detail, assembly);
   return (
@@ -669,6 +681,7 @@ function Cover({ detail, counts, assembly }: { detail: MemberDetail; counts: Cou
           <Count n={counts.speech} label="発言" />
         </dl>
       )}
+      {!isLocalMember(detail) && <SinceNote terms={detail.terms} sessionYears={sessionYears} />}
       {/* 衆院と地方議会の元職の sourceUrl は、もう本人が載っていない「いま」の一覧を指す（#1045） */}
       {!((detail.house === "shugiin" || isLocalMember(detail)) && detail.current === false) && (
         <p className="member-profile">
@@ -814,11 +827,12 @@ function RollCallLink({ entry }: { entry: VoteEntry | LocalVoteEntry }) {
 }
 
 /** 判・件名・事実の列・出典リンクの 1 行。kind ごとの違いは中身だけ。 */
-function RecordRow({ stamp, title, lawsOf, parts, estimated, position, children }: { stamp: React.ReactNode; title: React.ReactNode; /** 法律名を探す件名 */ lawsOf?: string; parts: (string | null | undefined)[]; estimated?: boolean; position?: string; children: React.ReactNode }) {
+function RecordRow({ stamp, lead, title, lawsOf, parts, estimated, position, children }: { stamp: React.ReactNode; /** 件名より先に読ませる、判の意味 */ lead?: string; title: React.ReactNode; /** 法律名を探す件名 */ lawsOf?: string; parts: (string | null | undefined)[]; estimated?: boolean; position?: string; children: React.ReactNode }) {
   return (
     <li className="member-row" data-estimated={estimated ? "true" : undefined} data-position={position || undefined}>
       {stamp}
       <div className="member-row-body">
+        {lead && <p className="member-row-lead">{lead}</p>}
         <p className="member-row-title">{title}</p>
         {lawsOf && <FoundByLawName title={lawsOf} />}
         <p className="member-row-meta">
@@ -850,7 +864,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
     case "bill":
       // submitterText は議案ページの原文（「○○君 外N名」。外N名の氏名は公表されていない）
       return (
-        <RecordRow stamp={<Stamp value={BILL_STAMP[entry.role]} />} title={entry.title} lawsOf={entry.title} parts={[entry.role, entry.submitterText, entry.status, referralText(billView.linesOf(entry))]}>
+        <RecordRow stamp={<Stamp value={BILL_STAMP[entry.role]} />} title={entry.title} lawsOf={entry.title} parts={[...billParties(entry), entry.status, referralText(billView.linesOf(entry))]}>
           <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
         </RecordRow>
       );
@@ -872,13 +886,17 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
           <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
         </RecordRow>
       );
-    case "localVote":
-      // 凡例は必ず添え、「投票なし」には丸めない。請願・陳情の ○ は委員長報告への賛成なので、賛否の対象を凡例の直後に添える
+    case "localVote": {
+      // 凡例は必ず添え、「投票なし」には丸めない。○ が委員会の報告への賛成のときは、件名より先に書く。
+      // 島根の請願は件名が 672 字に及び、件名の下に書くと、スマホでは ○ と件名だけが見えて「請願に賛成」と読まれる（2027-01 の初見テスト）
+      const meaning = voteMeaning(entry.vote, entry, `凡例 ${entry.vote.raw}＝${legendText(entry.vote)}`);
+      const onReport = isOnReport(entry.vote, entry);
       return (
-        <RecordRow stamp={<LocalStamp vote={entry.vote} />} title={<RollCallLink entry={entry} />} parts={[...voteMeaning(entry.vote, entry, `凡例 ${entry.vote.raw}＝${legendText(entry.vote)}`), entry.sessionLabel, entry.method, entry.result]}>
+        <RecordRow stamp={<LocalStamp vote={entry.vote} />} lead={onReport ? meaning.join(" ・ ") : undefined} title={<RollCallLink entry={entry} />} parts={[...(onReport ? [] : meaning), entry.sessionLabel, entry.method, entry.result]}>
           <ExternalLink href={entry.sourceUrl}>表決結果</ExternalLink>
         </RecordRow>
       );
+    }
     case "question":
       return (
         <RecordRow stamp={<Stamp value="質問" />} title={entry.title} parts={[entry.submitterText, entry.status, answerLabel(entry)]}>
@@ -1057,6 +1075,12 @@ export function LocalVoteTable({ votes }: { votes: LocalVoteEntry[] }) {
 /** 役割ごとの判の文言。色はどちらも act（行為の記録）。賛成者を提出者より軽く見せる色分けはしない。 */
 const BILL_STAMP: Record<BillRole, "提出" | "賛同"> = { 提出者: "提出", 賛成者: "賛同" };
 
+/**
+ * 本人の立場と、議案ページの提出者の原文。「賛成者 ・ 西村君外三名」だと、本会議で賛成した人とも、西村君が賛成者とも読まれる。
+ * 「議案提出の賛成者」「議案提出者」は、どちらも衆議院の議案情報の欄の名前。
+ */
+const billParties = ({ role, submitterText }: BillEntry): (string | undefined)[] => (role === "賛成者" ? ["議案提出の賛成者", submitterText && `議案提出者 ${submitterText}`] : [role, submitterText]);
+
 /** 継続審議の議案は国会ごとに付託し直され、手元にあるのは最後の付託日だけ（#1181）。初めての付託と読まれないように書く */
 const latestReferral = (date: string) => `最新の付託 ${formatDate(date)}`;
 
@@ -1105,7 +1129,7 @@ export function BillTable({ bills, view }: { bills: BillEntry[]; view: BillRefer
               <td data-col="title">
                 {b.title}
                 <FoundByLawName title={b.title} />
-                <FoldLine parts={[formatDate(b.date), b.role, b.submitterText, b.status]}>
+                <FoldLine parts={[formatDate(b.date), ...billParties(b), b.status]}>
                   <ExternalLink href={b.sourceUrl}>議案情報</ExternalLink>
                 </FoldLine>
               </td>
@@ -1114,7 +1138,7 @@ export function BillTable({ bills, view }: { bills: BillEntry[]; view: BillRefer
               </td>
               <td data-col="role">
                 <Stamp value={BILL_STAMP[b.role]} />
-                {b.submitterText && <span className="member-note">{b.submitterText}</span>}
+                {(b.role === "賛成者" ? billParties(b) : [b.submitterText]).map((text) => text && <span key={text} className="member-note">{text}</span>)}
               </td>
               <td data-col="status">{b.status ?? "—"}</td>
               <td data-col="source">
