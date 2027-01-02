@@ -807,6 +807,7 @@ function thinSections(people: Readonly<Record<string, number>>, cabinets: readon
   const listed = cabinets.map((c) => kinds.map((k) => c.listed[k])).filter((l): l is number[] => l.every((n) => n !== null));
   assert.ok(listed.length > 0, "3 区分がそろう歴代の名簿が 1 つも無い（割合の基準が無い）");
   const counts = kinds.map((k) => people[k] ?? 0);
+  assert.ok(counts.some((n) => n > 0), "役職の付いた議員が 1 人も居ない（割合を測れない）");
   return kinds.filter((_, i) => shareOf(counts[i], counts) < Math.min(...listed.map((l) => shareOf(l[i], l))) / 2);
 }
 
