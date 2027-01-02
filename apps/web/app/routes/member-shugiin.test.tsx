@@ -96,7 +96,7 @@ describe("衆院議員ページ 会派の態度（推定）", () => {
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual([
       "すべて5件",   // 発言は timeline に無い（#242）
       "採決0件",
-      "提出・賛同法案2件",
+      "提出・賛同法案提出1件・賛同1件",
       "質問主意書1件",
       "発言1件",
       "委員会の役職0件",
