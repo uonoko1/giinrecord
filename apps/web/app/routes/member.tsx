@@ -622,8 +622,8 @@ function ShugiinNotice() {
   );
 }
 
-/** 表紙の件数帯とタブの件数はこれ 1 つから作る（数がずれない）。all は timeline の全件、submitted/supported は bill の内訳 */
-type Counts = Record<TimelineEntry["kind"], number> & { all: number; submitted: number; supported: number };
+/** 表紙の件数帯とタブの件数はこれ 1 つから作る（数がずれない）。all は timeline の全件、submitted/supported は bill の内訳で、〜Resolutions はそのうちの決議案 */
+type Counts = Record<TimelineEntry["kind"], number> & { all: number; submitted: number; supported: number; submittedResolutions: number; supportedResolutions: number };
 
 /**
  * 表紙の件数がいつからのものか（「役職」のタブには、これより前の記録もある）。書かないと「提出法案 2」が、議員になってからの合計に読まれる（2027-01 の初見テスト）。
@@ -672,8 +672,8 @@ function Cover({ detail, counts, assembly, sessionYears }: { detail: MemberDetai
         /* 提出者と賛成者を分けて数える（どちらも事実） */
         <dl className="member-counts">
           {counts.vote > 0 && <Count n={counts.vote} label="記名採決" />}
-          <Count n={counts.submitted} label="提出法案" />
-          <Count n={counts.supported} label="賛同法案" />
+          <Count n={counts.submitted} label="提出法案" resolutions={counts.submittedResolutions} />
+          <Count n={counts.supported} label="賛同法案" resolutions={counts.supportedResolutions} />
           <Count n={counts.question} label="質問主意書" />
           <Count n={counts.speech} label="発言" />
         </dl>
@@ -710,21 +710,27 @@ function OfficialLink({ detail }: { detail: MemberDetail }) {
   return <ExternalLink href={sourceUrl}>議員一覧（公式）</ExternalLink>;
 }
 
-function Count({ n, label }: { n: number; label: string }) {
+/** 議案情報は、解任決議案なども法律案と同じ一覧に載せる。数から除かずに内訳を書く。書かないと、決議案だけの議員も法律案を出したと読まれる（2027-01 の初見テスト）。 */
+function Count({ n, label, resolutions = 0 }: { n: number; label: string; resolutions?: number }) {
   return (
     <div className="member-count">
       <dt>{label}</dt>
       <dd className="num">{n.toLocaleString("ja-JP")}</dd>
+      {resolutions > 0 && <dd className="member-count-part num">うち決議案 {resolutions.toLocaleString("ja-JP")}</dd>}
     </div>
   );
 }
 
 function countKinds(timeline: TimelineEntry[]): Counts {
   // speech は timeline に無い（MemberPage が speechCount で上書きする）。all は発言を含まない
-  const c: Counts = { vote: 0, bill: 0, stance: 0, question: 0, attendance: 0, committeeRole: 0, cabinetRole: 0, speech: 0, localVote: 0, all: timeline.length, submitted: 0, supported: 0 };
+  const c: Counts = { vote: 0, bill: 0, stance: 0, question: 0, attendance: 0, committeeRole: 0, cabinetRole: 0, speech: 0, localVote: 0, all: timeline.length, submitted: 0, supported: 0, submittedResolutions: 0, supportedResolutions: 0 };
   for (const e of timeline) {
     c[e.kind] += 1;
-    if (e.kind === "bill") c[e.role === "提出者" ? "submitted" : "supported"] += 1;
+    if (e.kind !== "bill") continue;
+    const role = e.role === "提出者" ? "submitted" : "supported";
+    c[role] += 1;
+    // billId の 2 つ目の語は、議案情報の種別の原文（docs/DATA_CONTRACT.md）
+    if (e.billId.split("-")[1] === "決議") c[`${role}Resolutions`] += 1;
   }
   return c;
 }
