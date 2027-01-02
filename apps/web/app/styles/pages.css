@@ -20,7 +20,9 @@
 .title-search__input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; width: 100%; box-sizing: border-box; }
 .title-search__input:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
 .rollcall .title-search { padding: 12px 20px 0; }
-@media (scripting: none) { .title-search { display: none; } }
+@media (scripting: none) { .title-search { display: none !important; } }
+.matched-law-name { font-size: 12px; color: var(--muted); }
+.matched-law-name a { font-size: inherit; color: inherit; text-decoration: underline; }
 
 /* 郵便番号 → 選挙区（#112）。色は tokens.css の変数だけ */
 .zip { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border: 1px solid var(--rule); }

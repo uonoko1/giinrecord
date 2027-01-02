@@ -37,6 +37,16 @@ function renderPage(session?: number, onSessionChange = vi.fn()) {
   return onSessionChange;
 }
 
+it("議員ページの検索から渡された言葉で、さがした状態で開く", () => {
+  render(
+    <MemoryRouter initialEntries={[{ pathname: "/rollcalls", state: { query: "どこにも無い言葉" } }]}>
+      <RollCallsPage rollcalls={rollcalls} session={undefined} onSessionChange={vi.fn()} meta={meta} />
+    </MemoryRouter>,
+  );
+  expect(screen.getByRole("searchbox", { name: "案件名" })).toHaveValue("どこにも無い言葉");
+  expect(screen.getByText(/に一致するものはありません/)).toBeInTheDocument();
+});
+
 describe("RollCallsPage 一覧", () => {
   it("日付降順（同日は id 降順）に並び、各行が採決ページへリンクする", () => {
     renderPage();
