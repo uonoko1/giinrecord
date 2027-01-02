@@ -54,7 +54,7 @@ describe.each([
     expect(screen.getByRole("link", { name: "トップへ戻る" })).toHaveAttribute("href", "/");
 
     await userEvent.click(again());
-    expect(screen.getByRole("status")).toHaveTextContent("まだ読み込めません");
+    await vi.waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("まだ読み込めません"));
 
     loader.mockResolvedValue({});
     await userEvent.click(again());
@@ -68,7 +68,7 @@ it("読み直している間は、そう書く", async () => {
   await go(-1);
   loader.mockReturnValue(new Promise(() => {}));
   await userEvent.click(again());
-  expect(screen.getByRole("button", { name: "読み込んでいます…" })).toBeInTheDocument();
+  expect(await screen.findByRole("button", { name: "読み込んでいます…" })).toBeInTheDocument();
 });
 
 it("無いページ（404）は「見つかりません」と言い、読み直しを勧めない", async () => {
@@ -77,7 +77,7 @@ it("無いページ（404）は「見つかりません」と言い、読み直�
   expect(screen.getByRole("alert")).toHaveTextContent("ページが見つかりません");
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole("link", { name: "トップへ戻る" }));
-  expect(screen.getByText("トップ")).toBeInTheDocument();
+  expect(await screen.findByText("トップ")).toBeInTheDocument();
 });
 
 it("届いた記録を描けなかったときは通信のせいにせず、プログラムごと読み直す", async () => {
