@@ -10,7 +10,7 @@ if (!base || !head) {
 }
 const NAMES_SHOWN = 20;
 const LABELS = {
-  vote: "採決", bill: "議案", stance: "会派の態度（推定）", question: "質問主意書", attendance: "委員会の出席",
+  vote: "採決", bill: "議案", stance: "会派の態度（推定）", question: "質問主意書", answer: "質問主意書の答弁", attendance: "委員会の出席",
   committeeRole: "委員会の役職", cabinetRole: "内閣の役職", speech: "発言", localVote: "地方議会の採決",
 };
 
@@ -71,7 +71,8 @@ function tally(rows) {
   return out;
 }
 
-const rowsOf = (file) => file.timeline ?? file.speeches ?? [];
+/** 答弁は質問の行の中に在るので、行が残ったまま答弁だけ消えても分かるように、別の 1 行として数える。 */
+const rowsOf = (file) => (file.timeline ?? file.speeches ?? []).flatMap((e) => (e.answerDate ? [e, { kind: "answer", session: e.session }] : [e]));
 /** 発言のファイルには氏名が無い。 */
 const nameOf = (file) => file.name ?? read(head, `${prefix}members/${file.id}.json`).name;
 

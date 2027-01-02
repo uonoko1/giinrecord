@@ -171,6 +171,7 @@ setup_records() {
 {"kind":"stance","session":221,"billId":"221-閣法-1"},
 {"kind":"stance","session":221,"billId":"221-閣法-2"},
 {"kind":"bill","session":221,"billId":"221-衆法-3"},
+{"kind":"question","session":221,"answerDate":"2026-05-01"},
 {"kind":"cabinetRole","role":"大臣","cabinet":105}]}
 J
     cat > data/members/p_1.json <<'J'
@@ -277,6 +278,11 @@ t_values_filled_in_arm() {
   edit data/assemblies/pref-39/rollcalls/06/r7.json 'delete j.countsRaw;j.counts={yes:36,no:0}'
   edit data/members/p_1.json 'j.timeline.push({kind:"localVote",sessionLabel:"12月定例会",rollCallId:"pref-39-12-20261224-第1号"});j.timeline[0].sessionLabel="第1回定例会"'
   expect_gate 0 "減った記録は 0 件"
+}
+t_answer_loss_withholds() {
+  setup_records
+  edit data/members/h_1.json 'delete j.timeline.find(e=>e.kind==="question").answerDate'
+  expect_gate 10 "減った: 質問主意書の答弁 第221回 1 件（甲野 一 1 → 0）"
 }
 t_zip_loss_withholds() {
   setup_records
@@ -416,6 +422,7 @@ test_case "読めなかった人数の原文が、値に替わらず消えたら
 test_case "付託の「審査省略」が消えたら armed にしない" t_bill_note_loss_withholds
 test_case "採決が 1 件消え、よく似た 1 件が増えたら armed にしない" t_file_replaced_by_similar_one_withholds
 test_case "読めなかった欄が埋まり、会期の名前が変わり、行が増え、閉会中審査が終わっただけなら armed になる" t_values_filled_in_arm
+test_case "質問は残ったまま答弁が消えたら armed にしない" t_answer_loss_withholds
 test_case "郵便番号が減ったら armed にしない" t_zip_loss_withholds
 test_case "市区町村が減ったら armed にしない" t_municipality_loss_withholds
 test_case "記録が増えただけなら armed になる" t_gain_arms
