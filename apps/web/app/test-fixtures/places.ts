@@ -1,4 +1,5 @@
 import type { DistrictsMeta } from "@seiji-kiroku/shared";
+import { readingsFile } from "../lib/place-readings";
 import type { PlacesFile } from "../lib/places";
 
 const tokyoMap = { name: "総務省 衆議院小選挙区選出議員の選挙区（東京都）", url: "https://www.soumu.go.jp/main_content/000853814.pdf", fetchedAt: "2026-12-02T15:59:36.360Z" };
@@ -24,4 +25,15 @@ const meta: DistrictsMeta = {
   sources: [tokyoMap],
 };
 
-export const places = { file, meta };
+const kana = [
+  ["ホッカイドウ", "サッポロシチュウオウク"],
+  ["トウキョウト", "チュウオウク"],
+  ["トウキョウト", "セタガヤク"],
+  ["カナガワケン", "ヨコハマシツルミク"],
+  ["カナガワケン", "ヨコハマシアオバク"],
+  ["シマネケン", "オオダシ"],
+  ["アイチケン", "フジカワシ"],
+];
+
+export const places = { file: { ...file, alsoNames: ["ふじかわし"] }, meta };
+export const readings = readingsFile(file.municipalities.map(([pref, city], i) => ({ pref, city, prefKana: kana[i]![0], cityKana: kana[i]![1] })));

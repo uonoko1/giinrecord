@@ -19,7 +19,7 @@
  */
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import type { House, LocalVote, RollCall, ZipDistricts } from "@seiji-kiroku/shared";
+import type { DistrictMunicipality, House, LocalVote, RollCall, ZipDistricts } from "@seiji-kiroku/shared";
 import { ARCHIVE_NAME, checkArchive, collectDataFiles } from "../app/lib/archive";
 import type { MemberSummary } from "../app/lib/data-contract";
 import { defaultDataDir, readAssemblies, readLocalRollCallSummaries, readMemberDetail, readNominations, readRollCallIndex } from "../app/lib/data-files";
@@ -70,8 +70,11 @@ async function readExpected(dataDir: string): Promise<ExpectedData> {
       const sample = byZip[sampleZip];
       if (sample !== undefined) districts = { prefixes: [...new Set(zips.map(zipPrefix))], sample: { zip: sampleZip, districts: sample } };
     }
-    const municipalities = JSON.parse(await readFile(path.join(dataDir, "districts", "municipalities.json"), "utf8")) as unknown[];
-    if (districts) districts.municipalities = municipalities.length;
+    const municipalities = JSON.parse(await readFile(path.join(dataDir, "districts", "municipalities.json"), "utf8")) as DistrictMunicipality[];
+    if (districts) {
+      districts.municipalities = municipalities.length;
+      districts.readings = municipalities.filter((m) => m.cityKana).length;
+    }
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
   }

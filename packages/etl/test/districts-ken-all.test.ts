@@ -18,12 +18,12 @@ test("unzipEntry: 無いエントリ名は候補を添えて失敗する", () =>
   assert.throws(() => unzipEntry(zipBytes, "ken_all.csv"), /ken_all\.csv.*KEN_ALL\.CSV/);
 });
 
-test("parseKenAll: Shift_JIS の CSV を 郵便番号・団体コード・都道府県・市区町村・町域 に読む", () => {
+test("parseKenAll: Shift_JIS の CSV を 郵便番号・団体コード・都道府県・市区町村・町域・読み（全角にする）に読む", () => {
   const rows = parseKenAll(csvBytes);
   assert.equal(rows.length, 34);
-  assert.deepEqual(rows[0], { code: "01101", zip: "0600000", pref: "北海道", city: "札幌市中央区", town: "以下に掲載がない場合" });
+  assert.deepEqual(rows[0], { code: "01101", zip: "0600000", pref: "北海道", city: "札幌市中央区", town: "以下に掲載がない場合", prefKana: "ホッカイドウ", cityKana: "サッポロシチュウオウク" });
   const chiyoda = rows.find((r) => r.zip === "1000001");
-  assert.deepEqual(chiyoda, { code: "13101", zip: "1000001", pref: "東京都", city: "千代田区", town: "千代田" });
+  assert.deepEqual(chiyoda, { code: "13101", zip: "1000001", pref: "東京都", city: "千代田区", town: "千代田", prefKana: "トウキョウト", cityKana: "チヨダク" });
 });
 
 test("parseKenAll: 同じ郵便番号が複数の市区町村にまたがる行はそのまま別行で残る（0040000 は厚別区と清田区）", () => {

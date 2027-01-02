@@ -55,6 +55,7 @@ export async function writeDistricts(dataDir: string, resolved: ResolveResult, m
 }
 
 const DISTRICT_NAME = /^[^\d\s]+\d+$/; // 名簿表記「東京4」「北海道12」
+const KATAKANA = /^[ァ-ヺー]+$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export async function validateDistricts(dataDir: string): Promise<string[]> {
@@ -85,6 +86,7 @@ export async function validateDistricts(dataDir: string): Promise<string[]> {
   const shugiinNames = new Set<string>();
   for (const m of municipalities) {
     if (!/^\d{5}$/.test(m.code)) v.push(`municipalities: bad code ${m.code}`);
+    for (const kana of [m.prefKana, m.cityKana]) if (!KATAKANA.test(kana ?? "")) v.push(`municipalities: ${m.pref}${m.city} bad reading ${kana}`);
     if (!m.shugiin.length) v.push(`municipalities: ${m.pref}${m.city} has no shugiin district`);
     if (m.split !== m.shugiin.length > 1) v.push(`municipalities: ${m.pref}${m.city} split flag does not match candidates`);
     for (const d of m.shugiin) { if (!DISTRICT_NAME.test(d)) v.push(`municipalities: ${m.pref}${m.city} bad district name ${d}`); shugiinNames.add(d); }

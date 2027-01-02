@@ -30,6 +30,9 @@ function moras(kana: string): string[] {
   return out;
 }
 
+/** かな 1 語 → `romajiPattern` が当たる綴り。 */
+export const romajiSpelling = (kana: string): string => moras(kana).join("");
+
 /**
  * ふりがな → `姓名 名姓`。姓と名の間に空白が無いふりがなは区切りが分からないので、どの拍からでも一致させる。
  */

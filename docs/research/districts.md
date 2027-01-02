@@ -30,7 +30,7 @@
 - 市区町村の表記の癖: 政令市は「札幌市中央区」、郡部は「虻田郡倶知安町」、島しょは「三宅島三宅村」「八丈島八丈町」、「青ヶ島村」（条例は「青ケ島村」）。
 - 同じ郵便番号が複数の市区町村にまたがる行が 134 件（例 `0040000` = 札幌市厚別区／清田区）、都道府県をまたぐものが 3 件（`4980000` 愛知県／三重県、`6180000` 京都府／大阪府、`8710000` 福岡県／大分県）。出力ではどちらも和集合（`sangiin` も配列）。
 - 団体コード: 1,892（2026-07-31 時点）。
-- フィクスチャ: `packages/etl/test/fixtures/districts/ken-all-excerpt.csv`（34 行を Shift_JIS のまま抜粋）、同 `.zip`（その zip）、`ken-all-municipalities.csv`（団体コード・都道府県・市区町村の重複除去 1,892 件。別表の単位を探す母集団として使う）、`japanpost-kogaki-zip.html`。
+- フィクスチャ: `packages/etl/test/fixtures/districts/ken-all-excerpt.csv`（34 行を Shift_JIS のまま抜粋）、同 `.zip`（その zip）、`ken-all-municipalities.csv`（団体コード・都道府県・市区町村の重複除去 1,892 件。別表の単位を探す母集団として使う。都道府県カナ・市区町村カナは 2026-12-28 更新分から足した）、`japanpost-kogaki-zip.html`。
 
 ## 2. 総務省 衆議院小選挙区の区域
 

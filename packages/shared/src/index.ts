@@ -677,6 +677,9 @@ export interface DistrictMunicipality {
   code: string;
   pref: string;
   city: string;
+  /** KEN_ALL の読み（全角カタカナ、「サッポロシチュウオウク」）。2027-01 より前の月次 ETL の出力には無い。 */
+  prefKana?: string;
+  cityKana?: string;
   shugiin: string[];
   split: boolean;
 }
