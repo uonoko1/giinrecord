@@ -1,5 +1,6 @@
 import type { LocalMember, LocalRollCall, LocalVote } from "@seiji-kiroku/shared";
 import { matchByExact } from "../name-match.ts";
+import { readByPublishedCounts } from "../published-counts.ts";
 import { UNKNOWN_LEGEND } from "../yamanashi/votes-pdf.ts";
 import { GUNMA_ASSEMBLY, isoDate } from "./site.ts";
 import { labelOf, sameSession, type SessionLink } from "./sessions.ts";
@@ -16,16 +17,15 @@ function countsOf({ voting, yes, no }: VotePdfRow["counts"], label: string): Non
  * 1 行の記号 → 票。
  *
  * 県の凡例は「○○議員の欄の「議」は議長の略です」の 1 文だけで、`○` `×` `－` `-` の説明はどこにも無い（#769）。
- * - `○` `×` は、その行の「賛成者数」「反対者数」の欄が記号の数と一致するときだけ、欄の見出しの言葉を意味にする
+ * - `○` `×` は、その行の「賛成者数」「反対者数」の欄で読む（`readByPublishedCounts`）
  * - `議` は、凡例が名指しした議員の欄にあるときだけ「議長」
  * - 横棒には意味を付けない。議場に居なかったのか、除斥かを、県は書いていない
  */
 export function votesOf(row: VotePdfRow, counts: NonNullable<LocalRollCall["counts"]>, pdf: Pick<VotePdf, "members" | "chairNote">): LocalVote[] {
-  const count = (mark: string) => row.cells.filter((c) => c === mark).length;
-  const countsAgree = count("○") === counts.yes && count("×") === counts.no;
+  const read = readByPublishedCounts(row.cells, counts);
   return row.cells.map((raw, i): LocalVote => {
-    if (countsAgree && raw === "○") return { raw, legend: "賛成", mapped: "賛成" };
-    if (countsAgree && raw === "×") return { raw, legend: "反対", mapped: "反対" };
+    const vote = read(raw);
+    if (vote) return vote;
     if (raw === "議" && pdf.members[i].nameText === pdf.chairNote) return { raw, legend: "議長", mapped: "投票なし" };
     return { raw, legend: UNKNOWN_LEGEND };
   });

@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import iconv from "iconv-lite";
-import type { LocalMember } from "@seiji-kiroku/shared";
+import type { LocalMember, LocalRollCall } from "@seiji-kiroku/shared";
 import { mapLegend, parseDateText, resolveDate, toLocalRollCalls } from "../src/sources/local/shiga/rollcalls.ts";
-import { parseVotePdf, UNKNOWN_CELL, UNKNOWN_LEGEND } from "../src/sources/local/shiga/votes-pdf.ts";
+import { parseVotePdf, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "../src/sources/local/shiga/votes-pdf.ts";
 import { parseRoster } from "../src/sources/local/shiga/roster.ts";
 import { unmatchedReason } from "../src/sources/local/name-match.ts";
 
@@ -95,14 +95,44 @@ test("#741 toLocalRollCalls: **同じ議決日で同じ件名の行が複数な�
   for (const r of rollCalls) assert.match(r.id, /-[12]$/);
 });
 
-test("#741 toLocalRollCalls: **凡例の無い PDF では mapped を 1 つも付けない**（#569）", async () => {
-  const pdf = await parseVotePdf(fixture("Kg907_sanpi-080810-1.pdf"));
-  const noLegend = { ...pdf, legend: { votes: {}, notes: [] } };
-  const { rollCalls } = toLocalRollCalls([{ pdf: noLegend, pdfUrl: "https://www.shigaken-gikai.jp/voices/GikaiDoc/attach/Congress/Kg907_sanpi-080810-1.pdf" }], roster(), SESSION);
-  for (const rc of rollCalls) for (const v of rc.votes) {
-    assert.equal(v.value.legend, UNKNOWN_LEGEND, `${rc.id}: 凡例が無いのに意味が付いた`);
-    assert.equal("mapped" in v.value, false, `${rc.id}: 凡例が無いのに mapped が付いた`);
-    // **記号そのものは原文のまま残る**（読めた事実は捨てない）
-    assert.notEqual(v.value.raw, "");
+const read = (pdf: VotePdf) => toLocalRollCalls([{ pdf, pdfUrl: "https://www.shigaken-gikai.jp/x.pdf" }], roster(), SESSION).rollCalls;
+/** 「記号 → 意味/値」ごとの票の数 */
+const meanings = (rc: LocalRollCall): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const { value: v } of rc.votes) out[`${v.raw} ${v.legend}/${v.mapped ?? "-"}`] = (out[`${v.raw} ${v.legend}/${v.mapped ?? "-"}`] ?? 0) + 1;
+  return out;
+};
+
+test("滋賀: 凡例の無い PDF の ○ と × は公表の人数で読み、説明の無い「議」「―」は抽出不能のまま", async () => {
+  const pdf = await parseVotePdf(fixture("Kg835_0425sanpi2.pdf"));
+  assert.deepEqual(pdf.legend.votes, {});
+  assert.deepEqual(read(pdf).map(meanings), [
+    { "○ 賛成/賛成": 40, "議 抽出不能/-": 1, "― 抽出不能/-": 1 },
+    { "○ 賛成/賛成": 41, "議 抽出不能/-": 1 },
+    { "○ 賛成/賛成": 38, "× 反対/反対": 2, "議 抽出不能/-": 1, "― 抽出不能/-": 1 },
+    { "○ 賛成/賛成": 39, "× 反対/反対": 2, "議 抽出不能/-": 1 },
+  ]);
+});
+
+test("滋賀: 凡例の無い PDF で、人数の欄が無い・記号の数と合わない行は読まない", async () => {
+  const pdf = await parseVotePdf(fixture("Kg835_0425sanpi2.pdf"));
+  const row = pdf.rows[2];
+  for (const counts of [undefined, { ...row.counts!, yes: 37 }, { ...row.counts!, no: 1 }, { ...row.counts!, yes: 2, no: 38 }]) {
+    const [rc] = read({ ...pdf, rows: [{ ...row, counts }] });
+    assert.deepEqual(meanings(rc), { "○ 抽出不能/-": 38, "× 抽出不能/-": 2, "議 抽出不能/-": 1, "― 抽出不能/-": 1 });
   }
+});
+
+test("滋賀: 人数で読んだ意味は、凡例のある PDF の凡例と同じ。賛成と反対が同数の 3 採決だけは読まない", async () => {
+  const pdf = await parseVotePdf(fixture("Kg744_sanpi-0315.pdf"));
+  const marks = (rc: LocalRollCall) => rc.votes.filter((v) => /[○×]/.test(v.value.raw)).map((v) => v.value);
+  const byLegend = read(pdf);
+  const byCounts = read({ ...pdf, legend: { votes: {}, notes: [] } });
+  assert.equal(byLegend.length, 18);
+  const tied = byLegend.filter((rc) => rc.counts!.yes === rc.counts!.no).map((rc) => rc.title);
+  assert.deepEqual(tied, ["意見書第５号", "意見書第６号", "意見書第７号"]);
+  byCounts.forEach((rc, i) => {
+    if (tied.includes(rc.title)) assert.deepEqual([...new Set(marks(rc).map((v) => v.legend))], [UNKNOWN_LEGEND], rc.title);
+    else assert.deepEqual(marks(rc), marks(byLegend[i]), rc.title);
+  });
 });
