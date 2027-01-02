@@ -33,6 +33,12 @@ test("群馬: ○ と × の数が人数の欄と合わない行では、記号�
   }
 });
 
+test("群馬: 賛成と反対が同数の行では、記号に意味を付けない（○ と × の意味が逆でも人数が合うため）", () => {
+  const cells = pdf.rows[4].cells.map((c, i) => (i < 4 ? ["○", "○", "×", "×"][i] : "-"));
+  const [rc] = toLocalRollCalls({ ...pdf, rows: [{ ...pdf.rows[4], counts: { voting: "4", yes: "2", no: "2" }, cells }] }, URL_, roster, session());
+  assert.deepEqual([...new Set(rc.votes.map((v) => v.value.legend))], ["抽出不能"]);
+});
+
 test("群馬: 「議」は、注記が名指しした議員の欄でだけ議長と読む", () => {
   for (const chairNote of [undefined, "井下泰伸"]) {
     const [rc] = toLocalRollCalls({ ...pdf, chairNote }, URL_, roster, session());

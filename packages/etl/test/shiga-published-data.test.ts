@@ -34,7 +34,8 @@ import { DATA, measuredMeta, measuredPeople, measuredRollCalls, measuredUnmatche
  * **県が途中で凡例を落とし、また戻した。**
  *
  * **`raw` は読めている**（`○` 4,015 / `×` 406 / `議` 110 / `欠` 29 / `―` 9）——**引けなかったのは意味だけ。**
- * **だから `mapped` を付けない**（#569。**`○` が賛成だと PDF が言っていない本で、賛成だと書かない**）。
+ * **`○` `×` は、県が公表した賛成・反対の人数と記号の数が一致する行だけ読む**（`published-counts.ts`。110 採決すべてで一致）。
+ * `議` `欠` `―` は説明が無いので `抽出不能` のまま。
  */
 const DIR = join(DATA, "assemblies", "pref-25");
 
@@ -57,7 +58,7 @@ test("#901 本番 pref-25: 採決 163 / セル 6,886 / 名簿 42 人（meta.json
   assert.ok(rosterSizeIsPlausible(m.counts.members, 42), `名簿の人数が大きく動いた（測ったとき 42 人、今 ${m.counts.members} 人）`);
   assert.equal(m.counts.cells, 6886);
   // **`unknownCells` は `raw === "不明"` の数**（セルを確実に置けなかった数）で、
-  // **`抽出不能`（凡例が引けない）とは別の数**——**滋賀は前者 0・後者 4,569。混ぜない。**
+  // **`抽出不能`（凡例が引けない）とは別の数**——**混ぜない。**
   assert.equal(m.counts.unknownCells, 0, "**推定せず `不明` で残したセルは 0**");
   assert.equal(m.counts.unmatchedNames, 10);
   assert.equal(publishedRollCalls(PREF).length, publishedMeta(PREF).counts.rollcalls, "rollcalls/ の実ファイル数（全会期）");
@@ -142,54 +143,32 @@ test("#901 本番 pref-25: 生の ○ / × の数 = 公表値（163 / 163 本。
 });
 
 /**
- * ## **`抽出不能` 4,569 / 6,886 セル（66.4%）——凡例の無い本が 2 年ぶん続く**
- *
- * **`--sessions 2` のときは 164 / 604（27.2%）だった。** **広げて増えたのは欠陥ではない。**
- * **2024-04 〜 2026-06 の 13 会期は、PDF に凡例の文が 1 文字も入っていない**（実測）。
- *
- * **青森・秋田・佐賀・宮城・三重・奈良はいずれも 0 件**——**滋賀だけが違う。**
- * **「0%」を他県から写してくると、滋賀では偽になる。**
+ * 凡例の無い 13 会期で意味を付けるのは、公表の人数と数が一致する `○` `×` だけ。
+ * その規則より前に書かれた `data/` では、13 会期の `○` `×` が全部 `抽出不能` になっている（次の月次更新で変わる）。
  */
-test("#901 本番 pref-25: 抽出不能 4,569 / 6,886 セル（66.4%）は凡例の無い 13 会期に固まる", { skip: !hasData }, () => {
+test("#901 本番 pref-25: 抽出不能は、凡例の無い 13 会期の「議」「欠」「―」と、2023-05-rinji の「―」1 つ", { skip: !hasData }, () => {
   const rcs = rollCalls();
   const votes = rcs.flatMap((r) => r.votes);
   assert.equal(votes.length, 6886, "母数（減っていたらこの割合は意味が無い）");
+  const tally = (vs: readonly { value: { raw: string; legend: string } }[], key: "raw" | "legend") =>
+    Object.fromEntries([...vs.reduce((m2, v) => m2.set(v.value[key], (m2.get(v.value[key]) ?? 0) + 1), new Map<string, number>())].sort());
   const unread = votes.filter((v) => v.value.legend === "抽出不能");
-  assert.equal(unread.length, 4569, "`抽出不能` のセル");
-  assert.equal(Math.round((unread.length / votes.length) * 1000) / 10, 66.4, "割合（%）");
-  // **`mapped` が無いのはその 4,569 セルだけ**（過不足なく一致する）
-  assert.equal(votes.filter((v) => v.value.mapped === undefined).length, 4569);
-  assert.deepEqual(unread.filter((v) => v.value.mapped !== undefined), []);
-  // **記号そのものは読めている**（凡例が引けなかっただけ）。**`不明` は 1 つも無い**
-  const raw = new Map<string, number>();
-  for (const v of unread) raw.set(v.value.raw, (raw.get(v.value.raw) ?? 0) + 1);
-  assert.deepEqual(Object.fromEntries([...raw].sort()), { "×": 406, "―": 9, "○": 4015, "欠": 29, "議": 110 });
-  assert.equal(raw.get("不明"), undefined, "`不明` のセルは無い");
-  // **会期ごとに「全部読めた」か「1 つも読めなかった」かに割れる**——**本の作りが変わった境である**
-  const per = new Map<string, { unread: number; total: number }>();
-  for (const r of rcs) {
-    const p = per.get(r.sessionId) ?? { unread: 0, total: 0 };
-    p.total += r.votes.length;
-    p.unread += r.votes.filter((v) => v.value.legend === "抽出不能").length;
-    per.set(r.sessionId, p);
-  }
-  const none = [...per].filter(([, p]) => p.unread === 0).map(([k]) => k).sort();
-  const all = [...per].filter(([, p]) => p.unread === p.total).map(([k]) => k).sort();
-  // **`2023-05-rinji` だけ中途半端**（264 セル中 1 つだけ凡例が引けない）——**丸めない**
-  const partial = [...per].filter(([, p]) => p.unread !== 0 && p.unread !== p.total).map(([k, p]) => [k, p.unread, p.total]);
-  assert.deepEqual(none, ["2023-06", "2023-09", "2023-11", "2024-02", "2026-07"], "凡例が全部引けた会期");
-  assert.deepEqual(all, [
+  assert.deepEqual(votes.filter((v) => (v.value.mapped === undefined) !== (v.value.legend === "抽出不能")), [], "`mapped` が無いのは `抽出不能` だけ");
+  const isMark = (v: { value: { raw: string } }) => v.value.raw === "○" || v.value.raw === "×";
+  assert.deepEqual(tally(unread.filter((v) => !isMark(v)), "raw"), { "―": 9, "欠": 29, "議": 110 });
+  const marksRead = !unread.some(isMark);
+  assert.deepEqual(tally(unread.filter(isMark), "raw"), marksRead ? {} : { "×": 406, "○": 4015 }, "`○` `×` は全部読めているか、1 つも読めていないか");
+  assert.deepEqual(tally(votes.filter((v) => v.value.legend !== "抽出不能"), "legend"),
+    { "反対": 230 + (marksRead ? 406 : 0), "表決に参加していない": 15, "議長（表決権なし）": 53, "賛成": 2019 + (marksRead ? 4015 : 0) });
+  // `議` は全採決に 1 つあるので、凡例の無い本は「議長」と読めない採決で分かる
+  const noLegend = rcs.filter((r) => r.votes.some((v) => v.value.raw === "議" && v.value.legend === "抽出不能"));
+  assert.equal(noLegend.length, 110);
+  assert.deepEqual([...new Set(noLegend.map((r) => r.sessionId))].sort(), [
     "2024-04-rinji", "2024-06", "2024-09", "2024-11", "2025-02", "2025-04-rinji",
     "2025-06", "2025-09", "2025-11", "2026-01-rinji", "2026-02", "2026-04-rinji", "2026-06-rinji",
-  ], "凡例が 1 つも引けなかった会期");
-  assert.deepEqual(partial, [["2023-05-rinji", 1, 264]], "中途半端な会期");
-  assert.equal(none.length + all.length + partial.length, 19, "母数を式で残す");
-  // **凡例が引けた 2,317 セルの意味の内訳**（推定していない＝この 4 通りしか出ない）
-  const ok = votes.filter((v) => v.value.legend !== "抽出不能");
-  assert.equal(ok.length, 2317);
-  assert.deepEqual(Object.fromEntries([...ok.reduce((m2, v) => m2.set(v.value.legend, (m2.get(v.value.legend) ?? 0) + 1), new Map<string, number>())].sort()),
-    { "反対": 230, "表決に参加していない": 15, "議長（表決権なし）": 53, "賛成": 2019 });
-  assert.equal(4569 + 2317, 6886, "母数を式で残す");
+  ], "凡例の無い会期");
+  const others = rcs.filter((r) => !noLegend.includes(r)).flatMap((r) => r.votes.filter((v) => v.value.legend === "抽出不能").map((v) => [r.sessionId, v.value.raw]));
+  assert.deepEqual(others, [["2023-05-rinji", "―"]], "凡例のある会期で引けない記号");
 });
 
 /**

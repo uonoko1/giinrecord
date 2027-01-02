@@ -4,6 +4,7 @@ import { isoDate, SHIGA_ASSEMBLY } from "./site.ts";
 import { legendOf, UNKNOWN_CELL, UNKNOWN_LEGEND, type VotePdf } from "./votes-pdf.ts";
 // 氏名の突き合わせの規則は 8 県で共通（#636）。滋賀の PDF の氏名はフルネーム（縦書き 1 文字 1 アイテム）。
 import { localNameKey as nameKey, matchBySubsequence as matchName, type NameMatch } from "../name-match.ts";
+import { readByPublishedCounts } from "../published-counts.ts";
 import { matchShigaName } from "./roster.ts";
 
 export { nameKey, matchName };
@@ -24,7 +25,7 @@ export { nameKey, matchName };
  * 滋賀の凡例は 2 種類しかない（#694 が 147 本から拾った実測）:
  *   `「○」は賛成を、「×」は反対を、「議」は議長（表決権なし）、「－」は表決に参加していないことを表す。`
  *   `「-」欠席を、「議」は議長（表決権なし）、「退」は退席を表す。`
- * `-` の意味が会期で違うので、記号ではなく凡例の意味で引く。凡例の無い PDF では 1 つも付かない。
+ * `-` の意味が会期で違うので、記号ではなく凡例の意味で引く。凡例に説明の無い `○` `×` だけは、公表の人数で読む（`readByPublishedCounts`）。
  */
 const MAPPED: Record<string, VoteValue> = {
   "賛成": "賛成",
@@ -125,10 +126,11 @@ export function toLocalRollCalls(sources: readonly PdfSource[], roster: readonly
       if (row.title === "") throw new Error(`${pdfUrl}: page ${row.page}: 件名が空の行がある`);
       const base = capIdLength(`${SHIGA_ASSEMBLY.id}-${session.sessionId}-${date.replace(/-/g, "")}-${idPart(row.title)}`);
       baseIds.set(base, (baseIds.get(base) ?? 0) + 1);
+      const readByCounts = readByPublishedCounts(row.cells, row.counts);
       const votes: LocalRollCall["votes"] = row.cells.map((raw, i) => {
         const legend = legendOf(raw, pdf.legend.votes);
         const member = pdf.members[i];
-        return { memberId: resolved[i].memberId, nameText: member.nameText, group: member.group, value: mapLegend(raw, legend) };
+        return { memberId: resolved[i].memberId, nameText: member.nameText, group: member.group, value: (legend === UNKNOWN_LEGEND ? readByCounts(raw) : undefined) ?? mapLegend(raw, legend) };
       });
       rollCalls.push({
         id: base,
