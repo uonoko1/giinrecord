@@ -1,10 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { MemberDetail, TimelineEntry } from "../lib/data-contract";
 import member from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { ALL_FOLD, EXPANDED_SESSIONS, MemberPage, groupBySession } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 // Issue #103: 第200回以降の採決が入ると1人の timeline が数百行になる。回次（国会の回次）ごとに折りたたみ、直近2回次だけ展開する。
 

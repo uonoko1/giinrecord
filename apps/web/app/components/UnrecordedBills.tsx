@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useKeptState } from "../lib/kept";
 import { searchTitles } from "../lib/title-search";
 import { decidedInSangiin, UNRECORDED_BILLS_PATH, type UnrecordedBill } from "../lib/unrecorded-bills";
 import { useSearchedList } from "../lib/use-searched-list";
@@ -18,7 +18,7 @@ export function useUnrecordedHits(query: string): UnrecordedHits {
 
 /** 採決一覧の検索の続き。採決のページが無い議案について、無い理由と公式の経過への道を出す。 */
 export function UnrecordedBills({ query, hits }: { query: string; hits: UnrecordedHits }) {
-  const [expandedFor, setExpandedFor] = useState<string>();
+  const [expandedFor, setExpandedFor] = useKeptState<string | undefined>("unrecorded expanded", undefined);
   if (hits === "failed") return <p className="rollcalls-unrecorded">議員ごとの票が無い議案の一覧は、取得に失敗しました。</p>;
   if (hits.length === 0) return null;
   const rows = expandedFor === query ? hits : hits.slice(0, FOLD);
@@ -40,7 +40,7 @@ export function UnrecordedBills({ query, hits }: { query: string; hits: Unrecord
           </li>
         ))}
       </ul>
-      <MoreButton key={query} hidden={hits.length - rows.length} unit="件" className="rollcalls" onExpand={() => setExpandedFor(query)} />
+      <MoreButton key={query} opened={expandedFor === query} hidden={hits.length - rows.length} unit="件" className="rollcalls" onExpand={() => setExpandedFor(query)} />
     </section>
   );
 }

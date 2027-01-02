@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { type LoaderFunctionArgs, Link, type MetaArgs, useLoaderData, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import type { LawAbbreviations } from "@seiji-kiroku/shared";
 import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex, readSessionYears } from "../lib/data-files";
 import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
+import { useKeptState } from "../lib/kept";
 import { type WithLaws, withLaws } from "../lib/law-names";
 import { type NominationSummary, nominationSummary } from "../lib/nominations";
 import { HOUSE_NAME, houseOf, sessionsDesc, sortByDateDesc } from "../lib/rollcall";
@@ -100,7 +101,7 @@ export const ROLLCALLS_FOLD = 200;
 /** 選んだ院はクエリ（?house=）に持ち、議会のページから院を選んだ状態で開ける。プリレンダーの DOM と食い違わないよう、マウント後に読む。 */
 function useHouse(): ["" | "sangiin" | "shugiin", (house: string) => void] {
   const [params, setParams] = useSearchParams();
-  const [house, setHouse] = useState<"" | "sangiin" | "shugiin">("");
+  const [house, setHouse] = useKeptState<"" | "sangiin" | "shugiin">("house", "");
   const queried = params.get("house");
   useEffect(() => setHouse(queried === "sangiin" || queried === "shugiin" ? queried : ""), [queried]);
   return [house, (next) => setParams(next ? { house: next } : {}, { replace: true, preventScrollReset: true })];
@@ -121,13 +122,16 @@ export function RollCallsPage({
   const [house, setHouse] = useHouse();
   const all = sortByDateDesc(house === "" ? inSession : inSession.filter((r) => houseOf(r) === house));
   const plenary = house === "" ? plenaryName(rollcalls, session) : `${HOUSE_NAME[house]}本会議`;
-  const [expanded, setExpanded] = useState(false);
-  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useKeptState("expanded", false);
+  const [query, setQuery] = useKeptState("query", "");
   // 議員ページの検索から来たときの言葉。打った言葉はアクセスの記録に残さないよう、URL には載せない
   const handed = (useLocation().state as { query?: unknown } | null)?.query;
-  // 開いたときだけ使う。ページの中を移動して戻ったときに、打ち直した言葉を上書きしない
+  const [received, setReceived] = useKeptState("received", false);
+  // 開いたときだけ使う。戻ったときに、打ち直した言葉を上書きしない
   useEffect(() => {
-    if (typeof handed === "string") setQuery(handed);
+    if (received || typeof handed !== "string") return;
+    setQuery(handed);
+    setReceived(true);
   }, []);
   const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
   const unrecorded = useUnrecordedHits(query);
@@ -234,6 +238,7 @@ export function RollCallsPage({
           </ul>
         )}
         <MoreButton
+          opened={expanded}
           hidden={folded ? all.length - ROLLCALLS_FOLD : 0}
           unit="件"
           className="rollcalls"

@@ -1,7 +1,8 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo } from "react";
 import { Link } from "react-router";
 import type { TimelineEntry } from "../lib/data-contract";
 import { formatYearMonth } from "../lib/format";
+import { useKeptState } from "../lib/kept";
 import { LAW_TITLES_PATH, type LawTitlesFile } from "../lib/law-titles";
 import { type FoundRecords, hasTitle, isOnlyNumbered, recordedMonths, searchRecords, type TitledEntry } from "../lib/record-search";
 import { matchedLawNames } from "../lib/title-search";
@@ -22,7 +23,7 @@ const NO_LAWS: LawTitlesFile = { titles: {} };
 
 /** 地方の表決の検索は、ほかのページでも法律の略称を見ない。 */
 export function useSearchedRecords(timeline: readonly TimelineEntry[], local: boolean): SearchedRecords {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useKeptState("query", "");
   const titled = useMemo(() => timeline.filter(hasTitle), [timeline]);
   const fetched = useSearchedList<LawTitlesFile>(LAW_TITLES_PATH, local ? "" : query);
   const laws = local ? NO_LAWS : fetched;

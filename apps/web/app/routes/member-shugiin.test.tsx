@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { MemberDetail } from "../lib/data-contract";
@@ -7,6 +7,7 @@ import shugiin from "../test-fixtures/member-shugiin.json";
 import shugiinSpeeches from "../test-fixtures/member-shugiin-speeches.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage, meta as routeMeta } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 const detail = shugiin as MemberDetail;
 /** 発言は #242 で members/{id}/speeches.json に移った。件数はビルド時に数えて渡す */

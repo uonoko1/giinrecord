@@ -1,6 +1,7 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type LoaderFunctionArgs, type MetaArgs, useLoaderData } from "react-router";
 import { CompareAdd } from "../components/CompareAdd";
+import { KeptDetails } from "../components/KeptDetails";
 import { GROUP_HISTORY_ID, GroupHistory } from "../components/GroupHistory";
 import { LocalStamp } from "../components/LocalStamp";
 import { MemberNominations } from "../components/MemberNominations";
@@ -16,6 +17,7 @@ import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { fetchedAtText } from "../lib/fetched-at";
 import { groupHistory } from "../lib/group-history";
 import { formatDate, formatDateTime, formatYearMonth } from "../lib/format";
+import { useKeptState } from "../lib/kept";
 import { memberAssemblyId, membersQueryString } from "../lib/member-search";
 import { voteSourceName } from "../lib/rollcall";
 import { type MemberNomination, nominationsOf } from "../lib/nominations";
@@ -239,10 +241,10 @@ type SpeechState = { status: "idle" | "loading" } | { status: "ready"; speeches:
  */
 export function MemberPage({ detail, meta, assembly = null, speechCount = 0, localSources = null, lossyNameMatch = null, nominations = [], sessionYears = {}, loadSpeeches }: { detail: MemberDetail; meta: DatasetMeta | null; assembly?: Assembly | null; speechCount?: number; localSources?: PlainSource[] | null; lossyNameMatch?: LossyNameMatch | null; nominations?: MemberNomination[]; sessionYears?: Record<number, string>; loadSpeeches?: (id: string) => Promise<SpeechEntry[]> }) {
   const local = isLocalMember(detail);
-  const [tab, setTabState] = useState<Tab>("all");
-  const [foldExpanded, setFoldExpanded] = useState(false);
+  const [tab, setTabState] = useKeptState<Tab>("tab", "all");
+  const [foldExpanded, setFoldExpanded] = useKeptState("expanded", false);
   // 提出法案・採決・表決のタブで選んでいるチップ。null は絞り込みなし
-  const [chip, setChip] = useState<string | null>(null);
+  const [chip, setChip] = useKeptState<string | null>("chip", null);
   const billView = useMemo(() => billReferralView(detail.timeline.filter((e): e is BillEntry => e.kind === "bill")), [detail.timeline]);
   const [speechState, setSpeechState] = useState<SpeechState>({ status: "idle" });
   const setTab = (t: Tab) => {
@@ -370,7 +372,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               <Timeline entries={entries} billView={billView} />
             ) : (
               groupBySession(entries).map((g) => (
-                <details key={`${found ? searched.query : ""} ${g.session}`} className="member-session" open={g.expanded || found !== null}>
+                <KeptDetails key={`${view} ${g.session}`} name={`${view} ${g.session}`} className="member-session" open={g.expanded || found !== null}>
                   <summary className="member-session-head">
                     <span className="member-session-name">{g.session === undefined ? "回次不明" : `第${g.session}回国会`}</span>
                     {g.session !== undefined && sessionYears[g.session] && <span className="member-session-year num">{sessionYears[g.session]}年召集</span>}
@@ -385,12 +387,13 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
                   ) : (
                     <Timeline entries={g.entries} billView={billView} />
                   )}
-                </details>
+                </KeptDetails>
               ))
             )}
           </SearchedProvider>
           <MoreButton
             key={view}
+            opened={foldExpanded}
             hidden={folded ? all.length - (foldAt ?? 0) : 0}
             unit="件"
             className="member"

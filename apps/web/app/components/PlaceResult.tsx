@@ -12,7 +12,7 @@ type Props = {
   meta: DistrictsMeta | null;
   members: readonly MemberSummary[];
   assemblies: readonly Assembly[];
-  /** 候補から選んで開いた */
+  /** いま候補から選んで開いた */
   chosen: boolean;
 };
 

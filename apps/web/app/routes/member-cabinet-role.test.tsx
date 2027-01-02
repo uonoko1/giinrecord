@@ -1,9 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CabinetRoleEntry, MemberDetail } from "../lib/data-contract";
 import member from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 /**
  * **大臣・副大臣・大臣政務官の役職**（#1152。取得と名寄せは #1140）。

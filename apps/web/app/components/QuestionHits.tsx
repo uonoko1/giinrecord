@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import { formatDate } from "../lib/format";
+import { useKeptState } from "../lib/kept";
 import { QUESTION_TITLES_PATH, type QuestionTitle } from "../lib/question-titles";
 import { HOUSE_NAME } from "../lib/rollcall";
 import { searchTitles, type TitleHits } from "../lib/title-search";
@@ -41,7 +41,7 @@ function jumpText(found: QuestionHits) {
 
 /** 採決一覧の検索の続き。賛否ではないので、採決の一覧にも件数にも混ぜない。 */
 export function QuestionHitList({ found }: { found: QuestionHits }) {
-  const [expandedFor, setExpandedFor] = useState<string>();
+  const [expandedFor, setExpandedFor] = useKeptState<string | undefined>("questions expanded", undefined);
   if (typeof found === "string" || found.hits.length === 0) return null;
   const { hits, split, query, all } = found;
   const rows = expandedFor === query ? hits : hits.slice(0, FOLD);
@@ -80,7 +80,7 @@ export function QuestionHitList({ found }: { found: QuestionHits }) {
           </li>
         ))}
       </ul>
-      <MoreButton key={query} hidden={hits.length - rows.length} unit="件" className="rollcalls" onExpand={() => setExpandedFor(query)} />
+      <MoreButton key={query} opened={expandedFor === query} hidden={hits.length - rows.length} unit="件" className="rollcalls" onExpand={() => setExpandedFor(query)} />
     </section>
   );
 }

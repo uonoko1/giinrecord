@@ -15,6 +15,7 @@ import type { MemberNomination } from "../lib/nominations";
 import { SEARCH_FROM } from "../lib/record-search";
 import { MemberPage } from "./member";
 import { RollCallPage } from "./rollcall";
+import { markupInRouter } from "../test-tools/render-in-router";
 
 /**
  * jsdom は `@media` も幅も解かないので、本番の markup と CSS を Chromium に当てて測る。
@@ -27,7 +28,7 @@ const css = readdirSync(app, { recursive: true, encoding: "utf8" })
   .map((f) => readFileSync(join(app, f), "utf8"))
   .join("\n");
 
-const member = (detail: unknown) => renderToStaticMarkup(<MemberPage detail={detail as MemberDetail} meta={meta} speechCount={19} />);
+const member = (detail: unknown) => markupInRouter(<MemberPage detail={detail as MemberDetail} meta={meta} speechCount={19} />);
 const pages = {
   衆院議員: member(shugiin),
   参院議員: member(sangiin),
@@ -45,7 +46,7 @@ const NOMINATIONS: Record<string, MemberNomination[]> = { 衆院議員: [nominat
 const searchable = Object.fromEntries(
   Object.entries({ 衆院議員: shugiin, 参院議員: sangiin, 地方議員: localMember }).map(([name, detail]) => [
     name,
-    renderToStaticMarkup(<MemberPage nominations={NOMINATIONS[name]} meta={meta} speechCount={19} detail={{ ...(detail as unknown as MemberDetail), ...(detail === shugiin && { terms: [{ ...shugiin.terms[0], district: "（比）北陸信越", group: "自由民主党・無所属の会" }] as MemberDetail["terms"] }), timeline: Array.from({ length: SEARCH_FROM + 1 }, () => detail.timeline.find((e) => "title" in e)) } as MemberDetail} />),
+    markupInRouter(<MemberPage nominations={NOMINATIONS[name]} meta={meta} speechCount={19} detail={{ ...(detail as unknown as MemberDetail), ...(detail === shugiin && { terms: [{ ...shugiin.terms[0], district: "（比）北陸信越", group: "自由民主党・無所属の会" }] as MemberDetail["terms"] }), timeline: Array.from({ length: SEARCH_FROM + 1 }, () => detail.timeline.find((e) => "title" in e)) } as MemberDetail} />),
   ]),
 );
 
@@ -143,7 +144,7 @@ describe("スマホの最初の画面", () => {
   it("衆院議員は、会派の態度の下に沈む最新の採決が、賛否と件名まで最初の画面に入る", async () => {
     const stances = Array.from({ length: SEARCH_FROM + 1 }, () => shugiin.timeline.find((e) => e.kind === "stance"));
     const vote = { kind: "vote", date: "2026-03-13", session: 221, rollCallId: "221-0313-h002", title: "令和八年度一般会計予算外二案", value: "反対", result: "可決（賛成 350・反対 109）", sourceUrl: "https://kokkai.ndl.go.jp/" };
-    const markup = renderToStaticMarkup(<MemberPage nominations={NOMINATIONS.衆院議員} meta={meta} speechCount={19} detail={{ ...shugiin, timeline: [...stances, vote] } as unknown as MemberDetail} />);
+    const markup = markupInRouter(<MemberPage nominations={NOMINATIONS.衆院議員} meta={meta} speechCount={19} detail={{ ...shugiin, timeline: [...stances, vote] } as unknown as MemberDetail} />);
     const [row, bottom] = await open(markup, 375, (page) =>
       page.evaluate(() => { const r = [...document.querySelectorAll(".member-row")].find((e) => e.checkVisibility())!; return [r.textContent, r.querySelector(".member-row-title")!.getBoundingClientRect().bottom] as const; }),
     );

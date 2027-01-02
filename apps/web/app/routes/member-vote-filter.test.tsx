@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { LocalVoteEntry, MemberDetail, VoteEntry } from "../lib/data-contract";
@@ -7,6 +7,7 @@ import localMember from "../test-fixtures/assemblies/member-local.json";
 import sangiin from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 const base = (sangiin as unknown as MemberDetail).timeline.find((e): e is VoteEntry => e.kind === "vote")!;
 const row = (title: string, value: VoteEntry["value"], groupValue?: VoteEntry["value"]): VoteEntry => ({ ...base, rollCallId: title, title, value, groupValue });

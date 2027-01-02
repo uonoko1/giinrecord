@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { renderToStaticMarkup } from "react-dom/server";
+import { markupInRouter } from "../test-tools/render-in-router";
 import { chromium } from "playwright";
 import type { Browser } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -35,7 +35,7 @@ const localVotes = (localMember as unknown as MemberDetail).timeline
   // 折り返せない「2027年度」と、いちばん広い判（鳥取の「趣旨採択」）。375px で余白を詰めないと、この表が横スクロールする
   .map((v) => ({ ...v, title: "教職員定数改善を図るための、2027年度政府予算に係る意見書採択について", vote: { raw: "趣旨採択", legend: "趣旨採択" } }));
 
-const markup = renderToStaticMarkup(
+const markup = markupInRouter(
   <main className="member">
     <BillTable bills={[bill]} view={billReferralView([bill])} />
     <VoteTable votes={votes} />

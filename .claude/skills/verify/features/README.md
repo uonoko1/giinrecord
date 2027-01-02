@@ -11,4 +11,6 @@
 | [rollcalls-and-assemblies.md](rollcalls-and-assemblies.md) | 国会の採決一覧と地方議会 11 県 | S-05 S-09 |
 | [data-and-not-found.md](data-and-not-found.md) | `/data/*.json`（鮮度・ライセンス）と 404 | S-04 S-05 S-06 |
 
+どの画面も、リンクで進んで「戻る」と、打った言葉・絞り込み・タブ・開いた続きと折りたたみ・位置が離れたときのまま（`apps/web/app/lib/kept.ts`。メモリーにだけ置くので、再読み込みすると消える）。見るときは、リンクを押して `history.back()` し、押した行が同じ高さにあるかまで確かめる。
+
 起こし方・証拠の置き場・片付けは [../SKILL.md](../SKILL.md)。

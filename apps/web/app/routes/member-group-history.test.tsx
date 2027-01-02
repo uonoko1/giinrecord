@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { MemberDetail } from "../lib/data-contract";
 import localMember from "../test-fixtures/assemblies/member-local.json";
@@ -6,6 +6,7 @@ import shugiin from "../test-fixtures/member-shugiin.json";
 import sangiin from "../test-fixtures/member.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 const open = (detail: unknown, over: Partial<MemberDetail> = {}) => render(<MemberPage detail={{ ...(detail as MemberDetail), ...over }} meta={meta} />);
 const moved = [{ from: "甲会派", to: "乙会派", lastSeen: "2026-11-18", firstSeen: "2026-12-28" }];

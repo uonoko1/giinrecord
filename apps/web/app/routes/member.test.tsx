@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { DIET_ASSEMBLIES, type MemberDetail, type MemberSpeeches, type MemberSummary, type SpeechEntry } from "../lib/data-contract";
@@ -7,6 +7,7 @@ import member from "../test-fixtures/member.json";
 import memberSpeeches from "../test-fixtures/member-speeches.json";
 import meta from "../test-fixtures/meta";
 import { MemberPage, SPEECH_FOLD, meta as routeMeta, speechesDataUrl } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 const detail = member as MemberDetail;
 /** 発言は #242 で `members/{id}/speeches.json` に分かれ、発言タブを開いたときに実行時 fetch される */

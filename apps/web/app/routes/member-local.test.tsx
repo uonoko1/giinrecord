@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { Assembly } from "@seiji-kiroku/shared";
@@ -7,6 +7,7 @@ import assembliesFixture from "../test-fixtures/assemblies/index.json";
 import localMember from "../test-fixtures/assemblies/member-local.json";
 import meta from "../test-fixtures/meta";
 import { ALL_FOLD, LOCAL_VOTE_FOLD, MemberPage, meta as routeMeta, pageTitle } from "./member";
+import { renderInRouter as render } from "../test-tools/render-in-router";
 
 const detail = localMember as MemberDetail;
 const miyagi = (assembliesFixture as Assembly[])[2]!;

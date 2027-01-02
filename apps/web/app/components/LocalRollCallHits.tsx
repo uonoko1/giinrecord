@@ -1,6 +1,7 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo } from "react";
 import { Link } from "react-router";
 import { formatDate } from "../lib/format";
+import { useKeptState } from "../lib/kept";
 import { LOCAL_TITLES_PATH, type LocalTitle, type LocalTitlesFile, localTitles } from "../lib/local-titles";
 import { searchTitles, type TitleHits } from "../lib/title-search";
 import { useSearchedList } from "../lib/use-searched-list";
@@ -33,8 +34,8 @@ const num = (n: number) => n.toLocaleString("ja-JP");
 
 /** 採決一覧の検索の続き。国会の一覧には混ぜず、どの議会の表決かを行ごとに書く。 */
 export function LocalRollCallHits({ found }: { found: LocalHits }) {
-  const [chosen, setChosen] = useState("");
-  const [expandedFor, setExpandedFor] = useState<string>();
+  const [chosen, setChosen] = useKeptState("local assembly", "");
+  const [expandedFor, setExpandedFor] = useKeptState<string | undefined>("local expanded", undefined);
   if (found === "idle") return null;
   if (found === "loading") return <p className="rollcalls-unrecorded">地方議会の表決をさがしています。</p>;
   if (found === "failed") return <p className="rollcalls-unrecorded">地方議会の表決の一覧は、取得に失敗しました。</p>;
@@ -74,7 +75,7 @@ export function LocalRollCallHits({ found }: { found: LocalHits }) {
           </li>
         ))}
       </ul>
-      <MoreButton key={view} hidden={all.length - rows.length} unit="件" className="rollcalls" onExpand={() => setExpandedFor(view)} />
+      <MoreButton key={view} opened={expandedFor === view} hidden={all.length - rows.length} unit="件" className="rollcalls" onExpand={() => setExpandedFor(view)} />
     </section>
   );
 }

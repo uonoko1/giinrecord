@@ -1,6 +1,7 @@
 import { Link, type MetaArgs, useParams } from "react-router";
 import type { Assembly } from "@seiji-kiroku/shared";
 import { CoverBrand } from "../components/CoverBrand";
+import { KeptDetails } from "../components/KeptDetails";
 import { SiteFooter } from "../components/SiteFooter";
 import { bundledSessions, disclosureFor, findAssembly, isDietAssemblyId, VOTE_DISCLOSURE } from "../lib/assemblies";
 import { type AssemblySession, DIET_ASSEMBLIES } from "../lib/data-contract";
@@ -122,7 +123,7 @@ function DietSections({ assembly, members, data }: { assembly: Assembly; members
       )}
       {house === "shugiin" && <p className="note">{SHUGIIN_VOTES_NOTE}所属会派の態度は「推定」として区別して示します。</p>}
       {/* /members の一覧は 200 名で折りたたむので（#340）、JS 無しで全員のページへ着ける道はここだけ */}
-      <details>
+      <KeptDetails name="seats">
         <summary>選挙区ごとの氏名の一覧（元職を含む {members.length.toLocaleString("ja-JP")} 名）</summary>
         <dl className="assembly-seats">
           {groupByDistrict(members).map(({ district, members: seat }) => (
@@ -139,7 +140,7 @@ function DietSections({ assembly, members, data }: { assembly: Assembly; members
             </div>
           ))}
         </dl>
-      </details>
+      </KeptDetails>
     </section>
   );
 }
