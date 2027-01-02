@@ -584,7 +584,7 @@ t_ledger_records_fixes() {
   assert_contains "$LEDGER" "$(printf '\tleft\t710\tDone\t')" "**人に残した 1 件も台帳に残る**"
   assert_contains "$LEDGER" "open-issue-done" "残した理由（種別）も残る"
   # 時刻が UTC の ISO8601 で入っている（**いつ直したか**）
-  local ts; ts=$(printf '%s\n' "$LEDGER" | head -1 | cut -f1)
+  local ts; ts=$(printf '%s\n' "$LEDGER" | sed -n 1p | cut -f1)
   [[ "$ts" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] \
     || fail "台帳の 1 列目は UTC の ISO8601: got [$ts]"
   # **行数の検算**: fixed 1 + left 1 + run 1 = 3 行

@@ -125,7 +125,7 @@ ssh_target() {
     echo "giinops"; return
   fi
   if [[ -z "$HOST" ]]; then
-    HOST=$(getent ahostsv4 giinrecord.jp 2>/dev/null | awk '{print $1; exit}')
+    HOST=$(getent ahostsv4 giinrecord.jp 2>/dev/null | awk 'NR==1 {print $1}')
   fi
   [[ -n "$HOST" ]] || return 1
   echo "giinops@${HOST}"

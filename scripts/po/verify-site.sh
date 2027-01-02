@@ -36,7 +36,7 @@ while IFS= read -r p; do
   [[ -n "$p" ]] || continue
   code=$(curl -sS --max-time 15 "$@" -o "$tmp" -w '%{http_code}' "$base$p" 2>/dev/null || echo 000)
   # <title> may span lines: join, take the first, trim
-  title=$(tr -d '\r\n' < "$tmp" | sed -n 's:.*<title>\([^<]*\)</title>.*:\1:p' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | head -1)
+  title=$(tr -d '\r\n' < "$tmp" | sed -n 's:.*<title>\([^<]*\)</title>.*:\1:p' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' | sed -n 1p)
   [[ -n "$title" ]] || title="-"
   mark=""
   if [[ "$code" != "200" ]]; then mark="  NG"; ng=$((ng+1)); fi

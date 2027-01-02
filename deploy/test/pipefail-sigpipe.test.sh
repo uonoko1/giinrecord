@@ -35,123 +35,16 @@ TMP=$(mktemp -d); cleanup() { local __rc=$?; rm -rf "$TMP" || echo "warn: cleanu
 
 # 検査対象は scripts/ci/shellcheck.sh に列挙させる（対象の決め方を自分で発明しない）。
 # 「全部数えた」と言うために、対象集合は 1 か所からしか来ないようにする。
+# `pipefail` と書いてあるファイルだけに絞らない: scripts/po/test/*.test.sh は自分では書かず、
+# pipefail の run.sh に source されて走る。
 mapfile -t FILES < <(cd "$ROOT" && bash scripts/ci/shellcheck.sh --list)
-if [ "${#FILES[@]}" -lt 40 ]; then
-  bad "検査対象が ${#FILES[@]} 件しか取れなかった（shellcheck.sh --list が壊れている疑い）"
-fi
+# ワークフローの `run:` も同じ bash で、pipefail を自分で効かせている段がある。
+FILES+=("$ROOT"/.github/workflows/*.yml); FILES=("${FILES[@]#"$ROOT"/}")
 
-# 早期終了しうる読み手。これらはパイプの**最後**に来ると、書き手を SIGPIPE で殺しうる。
-#   grep -q / --quiet / --silent : 最初の一致で終わる
-#   grep -m N / --max-count      : N 件目で終わる
-#   grep -l / --files-with-matches: ファイルごとに最初の一致で終わる
-#   head                          : N 行/N バイトで終わる
-# `sed`・`awk`・`wc`・`sort` は EOF まで読むので対象外（#527 で実測 0/2000）。
-EARLY_EXIT_SINK='^([A-Za-z_][A-Za-z0-9_]*=[^ \t]*[ \t]+)*(((/usr/bin/|/bin/)?(grep|egrep|fgrep)([ \t]+(-[A-Za-z]*[qlm][A-Za-z]*[0-9]*|--quiet|--silent|--files-with-matches|--max-count(=[0-9]+)?))+([ \t]|$))|((/usr/bin/|/bin/)?head([ \t]|$)))'
-
-# scan <file> → 見つかった行を "行番号<TAB>本文" で標準出力に出す
-#
-# bash 自身のパーサに読ませてから走査する。コメントが落ち、行継続と複数行のパイプが
-# 1 行に正規化される（正規表現で「行」を仮定すると、行継続と複数行パイプで必ず負ける ← 作業合意）。
-# heredoc 本体と引用符の中身は潰す。そこに書かれた `|` は構文ではない。
+# scan <file> → 見つかった行を "行番号<TAB>本文" で標準出力に出す。何を数えるかは pipe-sinks.awk の冒頭。
+# 走査が途中で死んだら 0 件ではなく 1 件として出す。
 scan() {
-  local f=$1 pretty="$TMP/pretty"
-  bash --pretty-print "$ROOT/$f" > "$pretty" 2>/dev/null || return 0
-  awk -v sink="$EARLY_EXIT_SINK" '
-    # take_subs(s, out): s の中の `$( … )` と `` ` … ` `` の**本体**を out[1..k] に取り出し、
-    # 取り出した部分を "QQ" に置き換えた s を返す。
-    #
-    # **なぜ要るか**（#1225）: 旧実装は `"[^"]*"` でダブルクォートを**行ごと畳んでいた**ので、
-    #   echo "- いまの理由: $(sed -n ... | head -1 || true)"
-    # が `echo QQ$BODYQQ` になり、**パイプが消えて飛ばされていた**（検出器は「0 件」と報告）。
-    # `$( … )` の中身は**文字列リテラルではなく、独立したパイプラインの構文**である。
-    # だから「ダブルクォートを畳まない」にするのではなく（`"a | b"` を誤検出する）、
-    # **本体を切り離して別のパイプラインとして見る**。
-    #
-    # **シングルクォートの中の `$(` は展開されない**ので取り出さない。
-    # `$((…))`（算術展開）はコマンドではないので除外する。
-    function take_subs(s, out, sq0,   i, n, c, sq, res, depth, body, k) {
-      n = length(s); sq = sq0; k = 0; res = ""
-      for (i = 1; i <= n; i++) {
-        c = substr(s, i, 1)
-        if (c == "\\") { res = res c substr(s, i+1, 1); i++; continue }
-        if (sq) { res = res c; if (c == "'"'"'") sq = 0; continue }
-        if (c == "'"'"'") { res = res c; sq = 1; continue }
-        if (c == "`") {                      # `` ` … ` `` : 次の ` まで
-          i++; body = ""
-          while (i <= n && substr(s, i, 1) != "`") {
-            if (substr(s, i, 1) == "\\") { body = body substr(s, i, 2); i += 2; continue }
-            body = body substr(s, i, 1); i++
-          }
-          k++; out[k] = body; res = res "QQ"; continue
-        }
-        if (c == "$" && substr(s, i+1, 1) == "(" && substr(s, i+2, 1) != "(") {
-          depth = 1; i += 2; body = ""
-          while (i <= n && depth > 0) {
-            c = substr(s, i, 1)
-            if (c == "\\") { body = body c substr(s, i+1, 1); i += 2; continue }
-            if (c == "(") depth++
-            else if (c == ")") { depth--; if (depth == 0) break }
-            body = body c; i++
-          }
-          k++; out[k] = body; res = res "QQ"; continue
-        }
-        res = res c
-      }
-      SQ_OPEN = sq            # **行をまたぐシングルクォートの状態を呼び出し側に返す**
-      return res
-    }
-    # pipelines(s, out, nout): s と、その中のコマンド置換の本体を**再帰的に**ばらして out[] に積む。
-    # 入れ子の `$( echo "$(cmd | head)" )` も届く。
-    function pipelines(s, out, nout, sq0,   bodies, rest, j, mysq) {
-      delete bodies
-      rest = take_subs(s, bodies, sq0)
-      # **この呼びの結果を先に確保する。** 下の再帰が SQ_OPEN を上書きするため。
-      mysq = SQ_OPEN
-      nout++; out[nout] = rest
-      # 入れ子の本体は、それ自体が完結したコマンドなので sq=0 から見る
-      for (j = 1; j in bodies; j++) nout = pipelines(bodies[j], out, nout, 0)
-      SQ_OPEN = mysq
-      return nout
-    }
-    # tail_is_sink(s): s をパイプで分け、末尾のコマンドが早期終了する読み手なら 1。
-    # ここに来る s はコマンド置換を剥がした後なので、残る引用符は**文字列リテラル**である。
-    function tail_is_sink(s,   t, n, seg, last) {
-      t = s
-      gsub(/'"'"'[^'"'"']*'"'"'/, "QQ", t)   # シングルクォートの中身
-      gsub(/"[^"]*"/, "QQ", t)               # ダブルクォートの中身（リテラルのみ）
-      gsub(/\|\|/, "\001", t)                # || を隠す
-      if (index(t, "|") == 0) return 0
-      n = split(t, seg, "|")
-      last = seg[n]
-      gsub(/\001/, "||", last)
-      sub(/;.*$/, "", last)                  # `; then` `; do` などを落とす
-      sub(/^[ \t]+/, "", last)
-      return (last ~ sink) ? 1 : 0
-    }
-    BEGIN { hd = ""; sqcarry = 0 }
-    hd != "" { if ($0 == hd || $0 == "\t" hd) { hd = "" } ; next }
-    {
-      raw = $0
-      # heredoc の開始を見たら、終端まで飛ばす
-      if (match(raw, /<<-?[ \t]*'"'"'?[A-Za-z_][A-Za-z0-9_]*'"'"'?/)) {
-        t = substr(raw, RSTART, RLENGTH)
-        sub(/^<<-?[ \t]*/, "", t); gsub(/'"'"'/, "", t)
-        hd = t
-      }
-      # 行自体と、その中のコマンド置換の本体を、**それぞれ別のパイプラインとして**見る
-      # **行をまたぐシングルクォートを持ち越す**（#1225）。
-      # `bash --pretty-print` は複数行のシングルクォート（awk プログラム等）を**行のまま**残す。
-      # 持ち越さないと、その中の注釈に書いた `$(cmd | head)` を**構文として読んでしまう**
-      # （実測: この検査ファイル自身の awk の注釈 2 行が誤検出された）。
-      delete P
-      SQ_OPEN = sqcarry
-      np = pipelines(raw, P, 0, sqcarry)
-      sqcarry = SQ_OPEN
-      for (pi = 1; pi <= np; pi++) {
-        if (tail_is_sink(P[pi])) { printf "%d\t%s\n", NR, raw; next }
-      }
-    }
-  ' "$pretty"
+  LC_ALL=C awk -f "$HERE/pipe-sinks.awk" "$ROOT/$1" || printf '0\t（走査が失敗した）\n'
 }
 
 # collect_offenders <file> → "<file>:<行>\t<本文>" を 0 行以上出す。
@@ -194,7 +87,7 @@ selfcheck() {  # selfcheck <落とすべき=bad|通すべき=good> <名前> <本
 # 見本をそのままリテラルで書くと、検査器が自分の見本を違反として数えてしまう（実際に 1 件出た）。
 P='|'
 
-# --- 落とすべき形（早期終了する読み手がパイプの末尾）---
+# --- 落とすべき形（早期終了する読み手がパイプの右側）---
 selfcheck bad  "printf ${P} grep -q"          "if printf '%s' \"\$X\" $P grep -q PAT; then :; fi"
 selfcheck bad  "echo ${P} grep -Eq"           "if echo \"\$X\" $P grep -Eq PAT; then :; fi"
 selfcheck bad  "複数行に折り返したパイプ"     "if printf '%s' \"\$X\" \\
@@ -206,6 +99,20 @@ selfcheck bad  "3段の最後が grep -q"          "if cat f $P sed s/a/b/ $P gr
 selfcheck bad  "LC_ALL= を前置した grep -q"   "if cat f $P LC_ALL=C grep -q PAT; then :; fi"
 selfcheck bad  "フルパスの grep -q"           "if cat f $P /usr/bin/grep -q PAT; then :; fi"
 selfcheck bad  "grep --quiet（長い形）"       "if cat f $P grep --quiet PAT; then :; fi"
+
+# パイプの途中に居ても、左の書き手は同じように死ぬ
+selfcheck bad  "途中の head"                  "v=\$(cat f $P head -1 $P cut -f1)"
+selfcheck bad  "後ろに別のパイプが続く grep -q" "cat f $P grep -q PAT && echo a $P wc -l"
+selfcheck bad  "オプションが分かれた grep -E -q" "if cat f $P grep -E -q PAT; then :; fi"
+selfcheck bad  "パターンの後ろの -q"          "if cat f $P grep -e PAT -q; then :; fi"
+selfcheck bad  "command grep -q"              "if cat f $P command grep -q PAT; then :; fi"
+selfcheck bad  "sed 1q"                       "v=\$(cat f $P sed 1q)"
+selfcheck bad  "awk の exit"                  "v=\$(cat f $P awk '{print; exit}')"
+selfcheck bad  "awk の # の後ろの exit"       "cat f $P awk '/^## /{print; exit}'"
+selfcheck bad  "{ head; } で受ける"           "cat f $P { head -1; }"
+selfcheck bad  "( head ) で受ける"            "cat f $P (head -1)"
+selfcheck bad  "timeout 5 head"               "cat f $P timeout 5 head -1"
+selfcheck bad  "read"                         "cat f $P read -r x"
 
 # --- 通すべき形（EOF まで読む／パイプでない）---
 selfcheck good "here-string の grep -q"       "if grep -q PAT <<<\"\$X\"; then :; fi"
@@ -223,6 +130,15 @@ selfcheck good "heredoc の中の ${P} grep -q"  "cat <<HD
 cat f $P grep -q PAT
 HD"
 
+selfcheck good "head -n -1 は最後まで読む"     "v=\$(cat f $P head -n -1)"
+selfcheck good "awk の END の中の exit"       "cat f $P awk '{n++} END {exit n}'"
+selfcheck good "awk の正規表現の中の exit"    "cat f $P awk '/exit/{n++} {print}'"
+selfcheck good "sed に渡すファイル名の q"     "cat f $P sed s/a/b/ - d/q"
+selfcheck good "while read は最後まで読む"    "cat f $P while read -r x; do echo; done"
+selfcheck good "値としての q（grep -e q）"    "if cat f $P grep -c -e q; then :; fi"
+selfcheck good "case の見本の ${P}"           "case \$x in a $P head) :;; esac"
+selfcheck good "[[ =~ ]] の中の ${P}"         "if [[ \$x =~ ^(a${P}head)\$ ]]; then :; fi"
+
 # --- ダブルクォートの中の `$( … )`（#1225）---
 # **`$( … )` の中身は構文であって文字列リテラルではない。**
 # 旧実装は `"[^"]*"` で行ごと畳んでいたので、`echo "… $(cmd | head -1)"` の
@@ -231,6 +147,25 @@ selfcheck bad  "\"…\$(cmd ${P} head -1)…\" の中"   "echo \"- reason: \$(se
 selfcheck bad  "\"\$(cmd ${P} grep -q)\" の中"      "echo \"x: \$(cat f $P grep -q PAT)\""
 selfcheck bad  "入れ子の \$( \$( ${P} head ) )"      "v=\$(echo \"\$(cat f $P head -2)\")"
 selfcheck bad  "バックティックの中の ${P} head"       "v=\`cat f $P head -1\`"
+
+# #1282: #1248 が直した deploy/monitor/report.sh の行（直す前の形）
+selfcheck bad  "#1248 の report.sh の行"            "echo \"- いまの理由: \$(sed -n 's/^reason: //p' <<<\"\$BODY\" $P head -1 $P$P true)\""
+selfcheck bad  "\"it's \$(${P} head)\" の中"        "echo \"it's \$(cat f $P head -1)\""
+selfcheck bad  "heredoc の中の \$(${P} head)"       "cat <<HD
+\$(cat f $P head -1)
+HD"
+# 前の行を読み違えて、そこから下が見えなくなる形
+selfcheck bad  "<<<word の次の行"                   "cat <<<word
+cat f $P head -1"
+selfcheck bad  "\$( case … esac) の次の行"          "v=\$(case a in a) echo b;; esac)
+cat f $P head -1"
+selfcheck bad  "バッククォートの中のコメントの次の行" "echo \"\`# x\`\"
+cat f $P head -1"
+selfcheck bad  "引用 heredoc に書いた pipefail の台本" "ssh h bash -s <<'HD'
+set -euo pipefail
+v=\$(cat f $P head -1)
+HD"
+selfcheck bad  "閉じていない引用符（0 件と言わない）" "echo \"abc"
 
 # --- `$( … )` を見るようにしても誤検出してはいけない形（#1225）---
 # **正しく書かれた `head -1 < <(…)` を挙げないこと。**
@@ -249,15 +184,55 @@ selfcheck good "行をまたぐ '…' の中の \$(${P}head)" "awk '
 ' f"
 selfcheck good "\$(cmd ${P} wc -l) の中"            "echo \"n: \$(cat f $P wc -l)\""
 
-echo "== pipefail のもとで、早期終了する読み手をパイプの末尾に置かない（#527） =="
-echo "   検査対象: ${#FILES[@]} ファイル（scripts/ci/shellcheck.sh --list）"
+# 直す人が開く行を、正しく指す（heredoc・折り返し・複数行の引用符を挟んだ下の 11 行目）
+cat > "$SELF/line.sh" <<HD
+set -euo pipefail
+cat <<E
+it's
+E
+echo 'a
+b'
+echo "c
+d"
+cat \\
+  f
+cat f $P head -1
+HD
+GOT=$(ROOT=$SELF SCANNED_LOG='' collect_offenders line.sh | cut -f1)
+if [ "$GOT" = line.sh:11 ]; then ok "検査器: 違反の行番号を正しく出す"
+else bad "検査器: 行番号は line.sh:11 のはずだが [$GOT]"; fi
+
+cat > "$SELF/line.yml" <<HD
+on: {push: {branches: [a]}}   # it's $P head
+jobs:
+  x:
+    steps:
+      - name: "a $P head -1"
+        run: |
+          cat <<E
+          it's
+          E
+          cat f $P head -1
+      - run: cat f $P head -1
+        shell: bash
+      - run: >-
+          cat f $P grep
+          -q PAT
+      - run: cat f
+          $P head -1
+      - run: "cat f $P head -1"
+HD
+GOT=$(ROOT=$SELF SCANNED_LOG='' collect_offenders line.yml | cut -f1 | tr '\n' ' ')
+if [ "$GOT" = 'line.yml:10 line.yml:11 line.yml:14 line.yml:17 line.yml:0 ' ]; then ok "検査器: ワークフローは run: の中だけを見る"
+else bad "検査器: line.yml の 10・11・14・17 行目と、読めない 1 行（0）だけのはずだが [$GOT]"; fi
+
+echo "== pipefail のもとで、早期終了する読み手をパイプの右側に置かない（#527） =="
+echo "   検査対象: ${#FILES[@]} ファイル（scripts/ci/shellcheck.sh --list と .github/workflows/*.yml）"
 
 OFFENDERS="$TMP/offenders"; : > "$OFFENDERS"
 CHECKED="$TMP/checked"; : > "$CHECKED"
 WANT="$TMP/want"; : > "$WANT"
 for f in "${FILES[@]}"; do
-  # pipefail を使っていないファイルは、この事故が起きない（実測 0/3000）
-  grep -q 'pipefail' "$ROOT/$f" 2>/dev/null || continue
   echo "$f" >> "$WANT"                       # 走査されるべき集合（入口）
   SCANNED_LOG="$CHECKED" collect_offenders "$f" >> "$OFFENDERS"
 done
@@ -265,10 +240,10 @@ done
 NWANT=$(grep -c . "$WANT" || true)
 NCHECKED=$(grep -c . "$CHECKED" || true)
 # 入口（対象集合）を固定する。痩せたら落とす（#499）。
-if [ "$NWANT" -ge 25 ]; then
-  ok "pipefail を使うファイルが $NWANT 件ある（入口）"
+if [ "$NWANT" -ge 100 ]; then
+  ok "検査対象が $NWANT 件ある（入口）"
 else
-  bad "pipefail を使うファイルが $NWANT 件しかない（対象集合が痩せている）"
+  bad "検査対象が $NWANT 件しかない（shellcheck.sh --list が痩せている）"
 fi
 # **出口も固定する**（#500 の Z2）。入口を数えるだけでは、
 # ループの中で黙って飛ばす変異（`case "$f" in deploy/test/*) continue;;`）に気づけない。
@@ -283,13 +258,14 @@ fi
 
 NOFF=$(grep -c . "$OFFENDERS" || true)
 if [ "$NOFF" = 0 ]; then
-  ok "pipefail のもとで早期終了する読み手をパイプの末尾に置いている箇所は無い"
+  ok "pipefail のもとで早期終了する読み手をパイプの右側に置いている箇所は無い"
 else
   bad "$NOFF 箇所ある（一致が入力の先頭寄りだと、書き手が SIGPIPE で死んで確率的に偽になる）"
   sed 's/^/      /' "$OFFENDERS"
   echo "      直し方: パイプをやめる。"
   echo "        printf '%s' \"\$OUT\" | grep -q PAT   →   grep -q PAT <<<\"\$OUT\""
   echo "        cmd | grep -q PAT                   →   grep -q PAT < <(cmd)"
+  echo "        cmd | head -1                       →   cmd | sed -n 1p（最後まで読む）"
   echo "      （'|| true' で潰すと、本当に一致しなかった場合まで黙るので不可）"
 fi
 
