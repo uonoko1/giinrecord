@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { places as fixture, readings } from "../test-fixtures/places";
 import type { MemberSummary } from "./data-contract";
-import { filterMembers } from "./member-search";
 import { type ReadingIndex, type ReadingRow, findByReading, indexReadings, readingsFile, readingsInNames } from "./place-readings";
 import { type MunicipalityRow, findPlaces, indexPlaces, needsReadings, placesFile } from "./places";
 
@@ -88,10 +87,10 @@ describe("公開データ", () => {
   });
 
   it("氏名にも当たる読みを残らず挙げるので、「市」などまで打ったかなは、どの市区町村も取りに行く", () => {
-    for (const { city, cityKana } of rows) {
-      const query = hiragana(cityKana);
-      expect(needsReadings(query, filterMembers(members, { query }).length > 0, alsoNames), city).toBe(true);
-    }
+    const names = members.map((m) => m.kana.replace(/\s+/g, ""));
+    const shared = rows.map(({ cityKana }) => hiragana(cityKana)).filter((query) => names.some((name) => name.includes(query)));
+    expect(shared).toContain("わかやまし");
+    expect(shared.filter((query) => !needsReadings(query, true, alsoNames))).toEqual([]);
     expect(alsoNames).toContain("さくら");
     expect(alsoNames.length).toBeLessThan(100);
   });

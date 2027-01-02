@@ -315,6 +315,7 @@ describe("tsx で走るビルドスクリプトから import.meta.glob に繋が
       "app/lib/nominations.ts",
       "app/lib/old-safari-check.ts",
       "app/lib/page-facts.ts",
+      "app/lib/place-readings.ts",
       "app/lib/places.ts",
       "app/lib/prerender.ts",
       "app/lib/rollcall.ts",
