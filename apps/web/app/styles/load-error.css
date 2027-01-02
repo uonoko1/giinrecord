@@ -1,0 +1,6 @@
+/* 読み込みに失敗した画面。圏外でも出すので、ほかのページの CSS に頼らず、最初から読んである root の CSS に入れる */
+.load-error { max-width: 640px; margin: 0 auto; padding: 22px 20px; line-height: 1.8; }
+.load-error__site { margin: 0; color: var(--brass); font-weight: 700; }
+.load-error h1 { font-size: 22px; line-height: 1.4; }
+.load-error__action { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+button.load-error__action { border-color: var(--brass); }
