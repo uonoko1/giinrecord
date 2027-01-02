@@ -6,6 +6,7 @@ import { userEvent } from "@testing-library/user-event";
 import type { LoaderFunctionArgs } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { BillEntry, MemberDetail, StanceEntry, TimelineEntry } from "../lib/data-contract";
+import { numbersOfSameTitle } from "../lib/bill-number";
 import { alignTimelines } from "../lib/compare";
 import fixture from "../test-fixtures/member-shugiin.json";
 import { renderInRouter as render } from "../test-tools/render-in-router";
@@ -64,6 +65,16 @@ describe("同じ件名の別の議案", () => {
     expect(rows().join()).not.toMatch(/第[0-9]+号/);
   });
 
+  it("番号は国会ごとに付け直されるので、別の国会の議案と並ぶときは国会の回も書く。番号の無い種別は種別だけ", () => {
+    const at = (billId: string, title = TITLE) => ({ billId, title });
+    expect([...numbersOfSameTitle([at("221-閣法-24"), at("217-閣法-24"), at("221-承諾-1DE204E", "予備費"), at("221-承諾-1DE203A", "予備費")]).values()]).toEqual([
+      "第221回国会 閣法（内閣提出法律案） 第24号",
+      "第217回国会 閣法（内閣提出法律案） 第24号",
+      "承諾",
+      "承諾",
+    ]);
+  });
+
   it("比較の画面でも、並んだときだけ番号が出る", async () => {
     const member = (id: string): MemberDetail => ({ ...withTimeline([stance("221-閣法-61", "賛成"), stance("221-衆法-9", "反対"), stance("221-閣法-3", "賛成", { title: "所得税法等の一部を改正する法律案" })]), id });
     const members = [member("h_1"), member("h_2")];
@@ -81,6 +92,8 @@ describe("審議状況「本院議了」", () => {
     for (const row of rows()) expect(row).toContain("本院議了（衆議院 否決）");
     await userEvent.click(screen.getByRole("tab", { name: /^提出・賛同法案/ }));
     expect(screen.getByRole("cell", { name: "本院議了（衆議院 否決）" })).toBeInTheDocument();
+    // スマホ幅では審議状況の列を隠し、件名の下のこの行だけが見える
+    expect(document.querySelector(".member-fold")).toHaveTextContent("本院議了（衆議院 否決）");
   });
 
   it("結果の分かる審議状況には足さず、審議結果の無い議案は原文のままにする", async () => {
