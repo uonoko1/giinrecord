@@ -88,6 +88,15 @@ describe("jsonKeyOrderViolations: 直列化されたテキストのキーの並�
     assert.equal(jsonKeyOrderViolations('{\n "x": {\n  "b": 1,\n  "a": 2\n }\n}\n').length, 1);
     assert.equal(jsonKeyOrderViolations('[\n {\n  "b": 1,\n  "a": 2\n }\n]\n').length, 1);
   });
+  // #1258: 違反が先頭の 2 つに無くても、どこに在っても同じように挙げる
+  test("違反の位置によらず挙げる（途中・最後・入れ子の値を挟んだ後・深い所・2 件目）", () => {
+    const v = (text: string) => jsonKeyOrderViolations(text);
+    assert.deepEqual(v('{"a":1,"z":2,"b":3,"c":4}'), ['keys out of order: "z" before "b"']);
+    assert.deepEqual(v('{"a":1,"b":2,"z":3,"c":4}'), ['keys out of order: "z" before "c"']);
+    assert.deepEqual(v('{"a":1,"z":{"x":[{"k":1}]},"b":3}'), ['keys out of order: "z" before "b"']);
+    assert.deepEqual(v('{"a":[{"b":{"c":1,"d":2,"z":3,"e":4}}]}'), ['keys out of order: "z" before "e"']);
+    assert.deepEqual(v('{"b":1,"a":2,"d":3,"c":4}'), ['keys out of order: "b" before "a"', 'keys out of order: "d" before "c"']);
+  });
   test("キーに見える文字列が値の中にあっても誤検出しない", () => {
     assert.deepEqual(jsonKeyOrderViolations('{\n "a": "\\"z\\": 1, \\"b\\": 2",\n "b": "{}"\n}\n'), []);
     assert.deepEqual(jsonKeyOrderViolations('{\n "a": "}\\n \\"z\\":",\n "b": 1\n}\n'), []);
