@@ -265,11 +265,11 @@ describe("/members", () => {
     });
   });
 
-  it("町名まで入れて何にも一致しないときは、郵便番号でさがせるトップへ送る。ほかの一致があれば出さない", async () => {
+  it("市区町村名の無い町名で何にも一致しないときは、郵便番号でさがせるトップへ送る。ほかの一致があれば出さない", async () => {
     const user = userEvent.setup();
     renderMembers();
     const box = screen.getByRole("searchbox", { name: /氏名/ });
-    await user.type(box, "世田谷区上野毛");
+    await user.type(box, "上野毛1-2-3");
     expect(screen.getByRole("link", { name: "トップの郵便番号の欄" })).toHaveAttribute("href", "/");
     await user.clear(box);
     await user.type(box, "愛知県");

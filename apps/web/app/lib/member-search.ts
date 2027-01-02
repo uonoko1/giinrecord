@@ -104,6 +104,8 @@ interface MemberText {
   names: string[];
   /** 姓と名の片方だけをかなにしたもの */
   mixed: string[];
+  /** 名→姓の順。間に空白を入れる */
+  reversed: string[];
   romaji: string;
 }
 
@@ -115,7 +117,8 @@ function foldedTexts(m: MemberSummary): MemberText {
   if (cached) return cached;
   const [name, kana] = [m.name, m.kana].map((s) => s.split(/\s+/));
   const mixed = name.length === 2 && kana.length === 2 ? [name[0] + kana[1], kana[0] + name[1]] : [];
-  const text = { names: [m.name, m.kana].map(searchKey), mixed: mixed.map(searchKey), romaji: romajiKey(katakanaToHiragana(m.kana.normalize("NFKC"))) };
+  const reversed = [name, kana].filter((words) => words.length === 2).map(([family, given]) => `${searchKey(given)} ${searchKey(family)}`);
+  const text = { names: [m.name, m.kana].map(searchKey), mixed: mixed.map(searchKey), reversed, romaji: romajiKey(katakanaToHiragana(m.kana.normalize("NFKC"))) };
   textCache.set(m, text);
   return text;
 }
@@ -129,12 +132,15 @@ export const withoutHonorific = (query: string): string | undefined => HONORIFIC
 
 const hasTerm = (m: MemberSummary, term: string): boolean => foldedTexts(m).names.some((name) => name.includes(term));
 
-/** 入力そのままでは 1 人も一致しないときの読み方: ローマ字、変換の途中、敬称付き、姓と名の片方だけがかな。 */
+/** 入力そのままでは 1 人も一致しないときの読み方: ローマ字、変換の途中、敬称付き、姓と名の片方だけがかな、名→姓の順。 */
 function widerMatcher(query: string): (m: MemberSummary) => boolean {
   const romaji = romajiPattern(query.normalize("NFKC"));
   if (romaji) return (m) => romaji.test(foldedTexts(m).romaji);
   const term = searchKey(withoutHonorific(query) ?? query).replace(UNCONVERTED, "$1");
-  return (m) => hasTerm(m, term) || foldedTexts(m).mixed.some((name) => name.startsWith(term));
+  // 空白の無い「あきし」を「あき し（らさか）」と読まないよう、途中まででよいのは、名と姓を空白で分けた語だけ。
+  const spaced = query.trim().split(/\s+/).map(searchKey).join(" ");
+  const isReversed = (name: string) => name.replace(" ", "") === term || name.startsWith(spaced);
+  return (m) => hasTerm(m, term) || foldedTexts(m).mixed.some((name) => name.startsWith(term)) || foldedTexts(m).reversed.some(isReversed);
 }
 
 /**
@@ -203,6 +209,9 @@ function fieldKey(s: string): string {
   return known;
 }
 
+/** 鹿嶋市（茨城県）と鹿島市（佐賀県）は別の市なので、選挙区をさがすときは「鹿嶋」の字体を寄せない。 */
+const placeKey = (term: string): string => (term.includes("鹿嶋") ? plainKey(term) : searchKey(term));
+
 /** 「郡山市」で「大和郡山市」を出さない。市区町村の名前は、選挙区名の区切りから始まるものだけを一致とする。 */
 function includesPlace(district: string, place: string): boolean {
   const at = district.indexOf(place);
@@ -213,7 +222,7 @@ export function filterByField(members: readonly MemberSummary[], { field, term, 
   const q = searchKey(term);
   const matches: Record<FieldMatch["field"], (m: MemberSummary) => boolean> = {
     assembly: (m) => fieldKey(assemblyNames.get(memberAssemblyId(m)) ?? "").includes(q),
-    district: (m) => (exact ? fieldKey(m.district) === q : includesPlace(fieldKey(m.district), q)),
+    district: (m) => (exact ? fieldKey(m.district) === q : includesPlace(fieldKey(m.district), placeKey(term))),
     group: (m) => fieldKey(m.group).includes(q),
   };
   return members.filter(matches[field]);

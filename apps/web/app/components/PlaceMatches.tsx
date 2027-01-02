@@ -82,7 +82,7 @@ export function PlaceMatches({ search, query, alone, members, assemblies }: Prop
       )}
       {places.length > 1 && (
         <p className="note">
-          「{query}」は {places.length} か所あります。住んでいる所を選んでください。<Link to="/">トップの郵便番号の欄</Link>からもさがせます。
+          「{query}」に当てはまる市区町村は {places.length} か所あります。住んでいる所を選んでください。<Link to="/">トップの郵便番号の欄</Link>からもさがせます。
         </p>
       )}
       <div id={resultId}>{open && <ready.PlaceResult place={open} meta={ready.meta} members={members} assemblies={assemblies} chosen={!only} />}</div>

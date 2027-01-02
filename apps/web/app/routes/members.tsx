@@ -344,7 +344,7 @@ export default function Members({ data = bundled, members = bundledMembers, load
                   )}
                   {nothing && near.length === 0 && (
                     <p className="note">
-                      この欄は、町名や番地のついた住所と、郵便番号ではさがせません。<Link to="/">トップの郵便番号の欄</Link>からさがせます。
+                      この欄では、郵便番号と、市区町村名の無い町名からはさがせません。<Link to="/">トップの郵便番号の欄</Link>からさがせます。
                     </p>
                   )}
                 </>

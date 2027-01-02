@@ -59,7 +59,7 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     const result = await area();
     const buttons = within(result).getAllByRole("button");
     expect(buttons.map((b) => b.textContent)).toEqual(["北海道札幌市中央区（衆院 北海道1）", "東京都中央区（衆院 東京2）"]);
-    expect(result).toHaveTextContent("「中央区」は 2 か所あります");
+    expect(result).toHaveTextContent("「中央区」に当てはまる市区町村は 2 か所あります");
     expect(within(result).queryByRole("heading")).not.toBeInTheDocument();
     await user.click(buttons[1]!);
     expect(buttons[1]).toHaveAttribute("aria-expanded", "true");
@@ -68,6 +68,14 @@ describe("議員一覧に市区町村名を入れたとき", () => {
     expect(within(result).getByRole("link", { name: "衆院 二" })).toHaveAttribute("href", "/members/h_2");
     await user.click(buttons[1]!);
     expect(within(result).queryByRole("heading")).not.toBeInTheDocument();
+  });
+
+  it("町名と番地まで書いた住所でも、先頭の市区町村の現職を出す。町名からは小選挙区を決めない", async () => {
+    const user = renderMembers();
+    await user.type(box(), "東京都世田谷区上野毛1-2-3");
+    const result = await opened("東京都世田谷区");
+    expect(within(result).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["参院 一会派A", "衆院 五会派A", "衆院 六会派A"]);
+    expect(result).toHaveTextContent("町名によって衆議院の小選挙区が違います");
   });
 
   it("政令市の名前なら、選挙区ごとに入る区を書く", async () => {

@@ -2,8 +2,8 @@
 
 ## Sub-features
 
-- 氏名・ふりがな・ローマ字の検索（`input[type=search].members-input`）。入力で `li.members-item` が減る
-- 市区町村名の検索（同じ欄）。「世田谷区」と打つと、`section[aria-label=市区町村名の一致]` に選挙区と現職が出る。同じ名前が複数あれば `button[aria-expanded]` が並び、選ぶと開く。対応表 `/data/districts/places.json` は打って初めて取りに行く（`--mode dev` では配られない）
+- 氏名・ふりがな・ローマ字の検索（名→姓の順でもよい。`input[type=search].members-input`）。入力で `li.members-item` が減る
+- 市区町村名の検索（同じ欄）。「世田谷区」と打つと、`section[aria-label=市区町村名の一致]` に選挙区と現職が出る。「東京都世田谷区上野毛1-2-3」のような住所は、先頭の市区町村名で同じ結果になる。同じ名前が複数あれば `button[aria-expanded]` が並び、選ぶと開く。対応表 `/data/districts/places.json` は打って初めて取りに行く（`--mode dev` では配られない）
 - 議会・会派・選挙区の `select.members-select`。選ぶと URL に `?assembly=` 等が入り、リロードで復元される（#239）
 - 各行は `/members/<id>` へのリンク（`a.members-item__link`）
 

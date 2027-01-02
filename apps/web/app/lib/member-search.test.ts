@@ -160,6 +160,10 @@ describe("filterMembers: 入力どおりでは 1 人も一致しない打ち方"
     ["ふじかわ政人", "藤川 政人"],
     ["ふじk", "藤川 政人"],
     ["藤川ｍ", "藤川 政人"],
+    ["政人 藤川", "藤川 政人"],
+    ["政人藤川", "藤川 政人"],
+    ["まさひと　ふじ", "藤川 政人"],
+    ["猛之 渡邊さん", "渡辺 猛之"],
   ])("%s → %s", (query, name) => expect(names(query)).toEqual([name]));
 
   it("入力どおりに一致する人がいれば、広げた読み方の人を足さない", () => {
@@ -173,6 +177,10 @@ describe("filterMembers: 入力どおりでは 1 人も一致しない打ち方"
 
   it("姓と名の境をまたぐ切れ端では、片方だけかなの一致をしない", () => {
     expect(names("田たろ")).toEqual([]);
+  });
+
+  it("空白の無い語を、名→姓の途中までとは読まない", () => {
+    for (const q of ["まさひとふ", "政人藤", "さひと ふじかわ"]) expect(names(q)).toEqual([]);
   });
 
   it("敬称で外した語を返す", () => {
@@ -273,6 +281,8 @@ describe("otherFieldMatches: 選挙区の言い方", () => {
     expect(found("郡山市")).toEqual([]);
     expect(found("大和郡山市")).toEqual(["大和郡山市:1"]);
     expect(found("山本郡")).toEqual(["山本郡:1"]);
+    expect(found("鹿島")).toEqual(["鹿島:1"]);
+    for (const query of ["鹿嶋", "鹿嶋市", "茨城県鹿嶋市"]) expect(found(query)).toEqual([]);
   });
 });
 
