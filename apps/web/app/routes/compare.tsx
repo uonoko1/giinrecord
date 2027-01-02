@@ -199,6 +199,7 @@ function Tables({ rows }: { rows: CompareRows }) {
               sourceLabel={() => "議案情報"}
               columns={rows.columns}
               rows={rows.estimated}
+              caption={(r) => r.numberText && <span className="compare-result">{r.numberText}</span>}
               cell={(c) => (
                 <>
                   <EstStamp stance={c.stance} />

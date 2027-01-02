@@ -10,8 +10,9 @@ import type { SangiinVoteLinkStats, ShugiinBillNameStats, UnmatchedSpeechStats }
 // #451: `coverage.ts` touches `import.meta.glob`, so it may only be imported for types.
 import { type LinkedRecordCounts, linkedRecordCounts } from "./linked-counts";
 import { billOfRollCall, billTitle, decisionOf, districtInSession, districtOn } from "./rollcall";
+import { LEAVES_RESULT_OUT } from "./bill-number";
 import { MOVED_DIET_ROLL_CALLS, MOVED_ROLL_CALLS } from "./moved-roll-calls";
-import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary } from "./data-contract";
+import { DIET_ASSEMBLIES, type AssemblySession, type DatasetMeta, type LocalAssemblyMeta, type LocalRollCallSubject, type MemberDetail, type MemberSpeeches, type MemberSummary, type RollCall, type RollCallSummary, type TimelineEntry } from "./data-contract";
 
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
 
@@ -182,6 +183,13 @@ export async function readRollCallOutcome(dataDir: string, rollCall: RollCall): 
 function sharedStance(bills: readonly Bill[], date: string): RollCallOutcome["groupStance"] {
   const [first, ...others] = bills.map(({ shugiinGroupStance: s }) => (s?.date === date ? { yes: s.yes, no: s.no } : undefined));
   return others.every((s) => JSON.stringify(s) === JSON.stringify(first)) ? first : undefined;
+}
+
+/** 審議状況だけでは可否の分からない議案の、衆議院の審議結果（billId → 原文）。 */
+export async function readUnstatedResults(dataDir: string, timeline: readonly TimelineEntry[]): Promise<Map<string, string>> {
+  const ids = new Set(timeline.flatMap((e) => ((e.kind === "bill" || e.kind === "stance") && e.status === LEAVES_RESULT_OUT ? [e.billId] : [])));
+  const bills = await Promise.all([...ids].map((id) => readJson<Bill>(path.join(dataDir, "bills", id.split("-")[0]!, `${id}.json`))));
+  return new Map(bills.flatMap((b) => (b?.result?.shugiin ? [[b.id, b.result.shugiin]] : [])));
 }
 
 /** `bills/index.json` の全議案の本体。新しい提出回次から。 */

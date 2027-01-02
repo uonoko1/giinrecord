@@ -12,7 +12,8 @@ import type { Assembly } from "@seiji-kiroku/shared";
 import { assemblyPath, findAssembly, isLocalMember, joinVoteSubjects } from "../lib/assemblies";
 import { isOnReport, legendText, voteMeaning } from "../lib/vote-subject";
 import type { BillEntry, BillRole, CabinetRoleEntry, CommitteeRoleEntry, DatasetMeta, LocalVoteEntry, MemberDetail, MemberSpeeches, QuestionEntry, SpeechEntry, StanceEntry, TimelineEntry, VoteEntry } from "../lib/data-contract";
-import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations, readSessionYears } from "../lib/data-files";
+import { defaultDataDir, readAssemblies, readLocalAssemblyMeta, readLocalRollCallIndex, readMemberDetail, readMemberSpeechCount, readMeta, readNominations, readSessionYears, readUnstatedResults } from "../lib/data-files";
+import { joinBillFacts } from "../lib/bill-number";
 import { type LossyNameMatch, lossyNameMatchFor } from "../lib/lossy-name";
 import { fetchedAtText } from "../lib/fetched-at";
 import { groupHistory } from "../lib/group-history";
@@ -45,7 +46,10 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<MemberLoad
   const id = params.id ?? "";
   const [detail, meta, speechCount] = await Promise.all([readMemberDetail(dir, id), readMeta(dir), readMemberSpeechCount(dir, id)]);
   if (!detail) throw new Response("Not Found", { status: 404 });
-  if (!isLocalMember(detail)) return { detail, meta, assembly: null, speechCount, localSources: null, lossyNameMatch: null, nominations: nominationsOf(await readNominations(dir), id), sessionYears: await readSessionYears(dir, meta?.sessions) };
+  if (!isLocalMember(detail)) {
+    const timeline = joinBillFacts(detail.timeline, await readUnstatedResults(dir, detail.timeline));
+    return { detail: { ...detail, timeline }, meta, assembly: null, speechCount, localSources: null, lossyNameMatch: null, nominations: nominationsOf(await readNominations(dir), id), sessionYears: await readSessionYears(dir, meta?.sessions) };
+  }
   // 採決行の注記（賛否の対象）は rollcalls/index.json にあるので timeline に結合する。出典はその議会自身の meta.json から取る
   const [assemblies, rollCallIndex, localMeta] = await Promise.all([
     readAssemblies(dir),
@@ -870,7 +874,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
     case "bill":
       // submitterText は議案ページの原文（「○○君 外N名」。外N名の氏名は公表されていない）
       return (
-        <RecordRow stamp={<Stamp value={BILL_STAMP[entry.role]} />} title={entry.title} lawsOf={entry.title} parts={[...billParties(entry), entry.status, referralText(billView.linesOf(entry))]}>
+        <RecordRow stamp={<Stamp value={BILL_STAMP[entry.role]} />} title={entry.title} lawsOf={entry.title} parts={[entry.numberText, ...billParties(entry), statusText(entry), referralText(billView.linesOf(entry))]}>
           <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
         </RecordRow>
       );
@@ -887,7 +891,7 @@ function Row({ entry, billView }: { entry: TimelineEntry; billView: BillReferral
             </>
           }
           lawsOf={entry.title}
-          parts={[`${entry.group}が${entry.stance}会派`, `会派態度 ${entry.stanceText}`, entry.status]}
+          parts={[entry.numberText, `${entry.group}が${entry.stance}会派`, `会派態度 ${entry.stanceText}`, statusText(entry)]}
         >
           <ExternalLink href={entry.sourceUrl}>議案情報</ExternalLink>
         </RecordRow>
@@ -1087,6 +1091,9 @@ const BILL_STAMP: Record<BillRole, "提出" | "賛同"> = { 提出者: "提出",
  */
 const billParties = ({ role, submitterText }: BillEntry): (string | undefined)[] => (role === "賛成者" ? ["議案提出の賛成者", submitterText && `議案提出者 ${submitterText}`] : [role, submitterText]);
 
+/** 「本院議了」だけでは、否決されたことが分からない（2027-01 の初見テスト）。 */
+const statusText = ({ status, shugiinResult }: BillEntry | StanceEntry): string | undefined => (shugiinResult ? `${status}（衆議院 ${shugiinResult}）` : status);
+
 /** 継続審議の議案は国会ごとに付託し直され、手元にあるのは最後の付託日だけ（#1181）。初めての付託と読まれないように書く */
 const latestReferral = (date: string) => `最新の付託 ${formatDate(date)}`;
 
@@ -1135,7 +1142,7 @@ export function BillTable({ bills, view }: { bills: BillEntry[]; view: BillRefer
               <td data-col="title">
                 {b.title}
                 <FoundByLawName title={b.title} />
-                <FoldLine parts={[formatDate(b.date), ...billParties(b), b.status]}>
+                <FoldLine parts={[formatDate(b.date), ...billParties(b), statusText(b)]}>
                   <ExternalLink href={b.sourceUrl}>議案情報</ExternalLink>
                 </FoldLine>
               </td>
@@ -1146,7 +1153,7 @@ export function BillTable({ bills, view }: { bills: BillEntry[]; view: BillRefer
                 <Stamp value={BILL_STAMP[b.role]} />
                 {(b.role === "賛成者" ? billParties(b) : [b.submitterText]).map((text) => text && <span key={text} className="member-note">{text}</span>)}
               </td>
-              <td data-col="status">{b.status ?? "—"}</td>
+              <td data-col="status">{statusText(b) ?? "—"}</td>
               <td data-col="source">
                 <ExternalLink href={b.sourceUrl}>議案情報</ExternalLink>
               </td>
