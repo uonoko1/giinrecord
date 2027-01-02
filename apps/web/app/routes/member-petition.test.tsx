@@ -94,3 +94,10 @@ describe("voteSubject の無い議会（宮城）はこれまでどおり", () =
     expect(container.textContent).not.toContain("委員長報告");
   });
 });
+
+describe("載せていないもの", () => {
+  it("出席率をさがす人に、載せていないと書く", () => {
+    renderPage();
+    expect(screen.getByText(/評価・採点はしません/)).toHaveTextContent("出席率は載せていません。");
+  });
+});

@@ -1236,7 +1236,7 @@ function SourceLine({ meta, detail, speechCount, nominations, localSources, chil
       </p>
       <p className="num">{localFetchedAt ? `取得 ${formatDateTime(localFetchedAt)}` : fetchedAtText(localSources ? null : meta)}</p>
       {children}
-      <p>評価・採点はしません。記録をそのまま並べています。</p>
+      <p>評価・採点はしません。記録をそのまま並べています。出席率は載せていません。</p>
     </footer>
   );
 }

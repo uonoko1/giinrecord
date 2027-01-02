@@ -265,6 +265,8 @@ export interface LocalRollCallSubject {
   method?: LocalRollCall["method"];
   /** 委員会審査結果の原文（徳島）。無ければ省略 */
   committeeResult?: string;
+  /** 議決結果の原文 */
+  result?: string;
 }
 
 /** `assemblies/{assemblyId}/sessions.json` の1行（地方議会の会期。新しい順）。#158 */

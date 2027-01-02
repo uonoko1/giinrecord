@@ -180,6 +180,12 @@ describe("joinVoteSubjects（#204）: rollcalls/index.json の voteSubject / com
     expect(noteFor("議第158号を可決すべきものとする総務・企画・公室常任委員長報告")).toBeNull();
     expect(noteFor("請願第12号")).toBeNull();
   });
+  it("継続審査の請願は、議決結果の原文から、何への賛否かが書かれていないことを議員の行にも写す。可決の議案には付けない", () => {
+    const id = "pref-31-2026-06-20260629-陳情-8年-11";
+    const noteFor = (result: string) => voteSubjectNote(joinVoteSubjects(tottori, [{ id, result }]).find((e) => e.kind === "localVote" && e.rollCallId === id) as LocalVoteEntry);
+    expect(noteFor("継続審査")).toBe("「継続審査」とすることへの賛否か、件名の案件そのものへの賛否かは、元の記録に書かれていません");
+    expect(noteFor("可決")).toBeNull();
+  });
   it("表決方法は、凡例の原文で出す（「簡易」だけでは意味が読めない）", () => {
     const id = "pref-31-2026-06-20260629-陳情-8年-11";
     const [entry] = joinVoteSubjects(tottori.filter((e) => e.rollCallId === id), [{ id, method: { raw: "簡易", legend: "簡易表決(異議の有無を諮る)" } }]);
