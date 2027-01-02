@@ -125,7 +125,7 @@ describe("採決の一覧", () => {
     expect(titles()).toHaveLength(5);
   });
   it("題は、その回次に在る院だけを名乗る", () => {
-    const title = (session?: number) => JSON.stringify(listMeta({ data: { rollcalls: rows, session, meta }, location: { pathname: "/" } } as never));
+    const title = (session?: number) => JSON.stringify(listMeta({ data: { rollcalls: rows, meta }, params: { session: session?.toString() }, location: { pathname: "/" } } as never));
     expect(title(221)).toContain("衆参の本会議の採決");
     expect(title(220)).toContain("参議院本会議の採決");
   });
