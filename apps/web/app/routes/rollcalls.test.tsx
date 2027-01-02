@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createMemoryRouter, createRoutesStub, MemoryRouter, Outlet, RouterProvider, ScrollRestoration } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RollCallSummary } from "../lib/data-contract";
+import { kept } from "../lib/kept";
 import type { LocalTitlesFile } from "../lib/local-titles";
 import type { QuestionTitle } from "../lib/question-titles";
 import index from "../test-fixtures/data/rollcalls/index.json";
@@ -38,9 +39,14 @@ function renderPage(session?: number, onSessionChange = vi.fn()) {
   return onSessionChange;
 }
 
+const handed = (words: string) => {
+  kept.set("ticket", words);
+  return { ticket: "ticket" };
+};
+
 it("議員ページの検索から渡された言葉で、さがした状態で開く", () => {
   render(
-    <MemoryRouter initialEntries={[{ pathname: "/rollcalls", state: { query: "どこにも無い言葉" } }]}>
+    <MemoryRouter initialEntries={[{ pathname: "/rollcalls", state: handed("どこにも無い言葉") }]}>
       <RollCallsPage rollcalls={rollcalls} session={undefined} onSessionChange={vi.fn()} meta={meta} />
     </MemoryRouter>,
   );
@@ -49,7 +55,7 @@ it("議員ページの検索から渡された言葉で、さがした状態で�
 });
 
 it("渡された言葉を打ち直したあと、ページの中を移動して戻っても、打ち直した言葉のまま", async () => {
-  const router = createMemoryRouter([{ path: "/rollcalls", element: <RollCallsPage rollcalls={rollcalls} session={undefined} onSessionChange={vi.fn()} meta={meta} /> }], { initialEntries: [{ pathname: "/rollcalls", state: { query: "夫婦別姓" } }] });
+  const router = createMemoryRouter([{ path: "/rollcalls", element: <RollCallsPage rollcalls={rollcalls} session={undefined} onSessionChange={vi.fn()} meta={meta} /> }], { initialEntries: [{ pathname: "/rollcalls", state: handed("夫婦別姓") }] });
   render(<RouterProvider router={router} />);
   const box = screen.getByRole("searchbox", { name: "案件名" });
   await userEvent.clear(box);
