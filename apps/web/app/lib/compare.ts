@@ -3,6 +3,7 @@
  * 比べる相手の無い案件は行にせず、件数だけ `unsharedVotes` に残す。
  * 一致率・スコアなどの評価指標は持たない。並びは日付降順（同日は id 降順）だけ。
  */
+import { numbersOfSameTitle } from "./bill-number";
 import type { MemberDetail, StanceEntry, VoteEntry } from "./data-contract";
 
 export const COMPARE_MAX = 4;
@@ -51,6 +52,8 @@ export interface EstimatedRow {
   id: string;
   date: string;
   title: string;
+  /** 同じ件名の別の議案が並ぶときだけ */
+  numberText?: string;
   /** 会派がどちらにも載らない・衆院でない議員は null。 */
   cells: (StanceEntry | null)[];
 }
@@ -103,7 +106,8 @@ export function alignTimelines(members: MemberDetail[]): CompareRows {
     (m) => new Map(m.timeline.filter((e): e is StanceEntry => e.kind === "stance").map((e) => [e.billId, e])),
     (id, first, cells): EstimatedRow => ({ id, date: first.date, title: first.title, cells }),
   );
-  return { columns, facts: facts.rows, estimated: estimated.rows, unsharedVotes: facts.unshared };
+  const numbers = numbersOfSameTitle(estimated.rows.map((r) => ({ billId: r.id, title: r.title })));
+  return { columns, facts: facts.rows, estimated: estimated.rows.map((r) => ({ ...r, numberText: numbers.get(r.id) })), unsharedVotes: facts.unshared };
 }
 
 /* localStorage（議員ページの「比較に追加」）。Cookie は使わない。ストレージが使えない環境があるので必ず try/catch。 */
