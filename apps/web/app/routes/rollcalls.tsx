@@ -16,6 +16,7 @@ import { MoreButton } from "../components/MoreButton";
 import { LawNameSource, MatchedLawNames } from "../components/MatchedLawNames";
 import { TitleSearch } from "../components/TitleSearch";
 import { LocalRollCallHits, useLocalHits } from "../components/LocalRollCallHits";
+import { QuestionHitList, QuestionJump, useQuestionHits } from "../components/QuestionHits";
 import { UnrecordedBills, useUnrecordedHits } from "../components/UnrecordedBills";
 import { searchTitles } from "../lib/title-search";
 
@@ -124,11 +125,13 @@ export function RollCallsPage({
   const [query, setQuery] = useState("");
   // 議員ページの検索から来たときの言葉。打った言葉はアクセスの記録に残さないよう、URL には載せない
   const handed = (useLocation().state as { query?: unknown } | null)?.query;
+  // 開いたときだけ使う。ページの中を移動して戻ったときに、打ち直した言葉を上書きしない
   useEffect(() => {
     if (typeof handed === "string") setQuery(handed);
-  }, [handed]);
+  }, []);
   const { hits, split } = searchTitles(all, query, titleOf, lawsOf);
   const unrecorded = useUnrecordedHits(query);
+  const questions = useQuestionHits(query);
   const local = useLocalHits(query);
   const elsewhere = session === undefined || query.trim() === "" ? 0 : searchTitles(rollcalls, query, titleOf, lawsOf).hits.length - hits.length;
   const folded = session === undefined && house === "" && query.trim() === "" && !expanded && all.length > ROLLCALLS_FOLD;
@@ -191,9 +194,12 @@ export function RollCallsPage({
             total={all.length}
             below={[
               { what: "議員ごとの票が無い議案", count: unrecorded === "failed" ? 0 : unrecorded.length },
+              { what: "質問主意書", count: typeof questions === "string" ? 0 : questions.hits.length },
               { what: "地方議会の表決", count: typeof local === "string" ? 0 : local.hits.length },
             ]}
-          />
+          >
+            <QuestionJump found={questions} />
+          </TitleSearch>
         )}
         {elsewhere > 0 && (
           <p className="rollcalls-more">
@@ -235,6 +241,7 @@ export function RollCallsPage({
         />
         {query.trim() !== "" && shownNominations.length > 0 && <NominationSection nominations={shownNominations} />}
         <UnrecordedBills query={query} hits={unrecorded} />
+        <QuestionHitList found={questions} />
         <LocalRollCallHits found={local} />
 
         <nav className="rollcalls-sessions" aria-label="回次ごとの採決">
