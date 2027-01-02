@@ -76,6 +76,10 @@ export type BillEntry = {
   submitterText?: string;
   /** 審議状況（議案ページの経過のうち最新のものを「段階名 議決の原文」で）。 */
   status?: string;
+  /** 同じ件名の別の議案と見分けるための種別と番号。データのファイルには無く、議員ページの loader が付ける（bill-number.ts） */
+  numberText?: string;
+  /** 審議状況が「本院議了」のときの、衆議院の審議結果の原文。loader が付ける */
+  shugiinResult?: string;
   /** 付託の記録（#1377）。`Bill.referral` の写し。欄が 1 つも無い議案と古いデータには無い */
   referral?: BillReferral;
   sourceUrl: string;
@@ -113,6 +117,10 @@ export type StanceEntry = {
   /** 「衆議院審議時会派態度」の原文（多数・少数・全会一致）。 */
   stanceText: string;
   status?: string;
+  /** 同じ件名の別の議案と見分けるための種別と番号。データのファイルには無く、議員ページの loader が付ける（bill-number.ts） */
+  numberText?: string;
+  /** 審議状況が「本院議了」のときの、衆議院の審議結果の原文。loader が付ける */
+  shugiinResult?: string;
   sourceUrl: string;
 };
 /** 質問主意書の提出（事実。衆参の質問答弁情報から、#106）。date は提出日。 */
