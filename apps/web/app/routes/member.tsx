@@ -130,6 +130,8 @@ export interface TabDef {
   category: TabCategory;
   /** timeline のどの kind を数えるか。"all" は全件 */
   kind: TimelineEntry["kind"] | null;
+  /** 件数を分けて出すとき。表紙が分けて出す数と、そのまま突き合わせられるようにする */
+  parts?: { label: string; count: keyof Counts }[];
 }
 
 /** 衆院で本人の賛否が残るのは記名投票だけなので、ほかの採決は「会派の態度」（推定）を別の区分に置く。 */
@@ -146,7 +148,7 @@ export const TABS: Record<MemberDetail["house"], TabDef[]> = {
   shugiin: [
     { id: "all", label: "すべて", category: "all", kind: null },
     { id: "vote", label: "採決", category: "self", kind: "vote" },
-    { id: "bill", label: "提出・賛同法案", category: "self", kind: "bill" },
+    { id: "bill", label: "提出・賛同法案", category: "self", kind: "bill", parts: [{ label: "提出", count: "submitted" }, { label: "賛同", count: "supported" }] },
     { id: "question", label: "質問主意書", category: "self", kind: "question" },
     { id: "speech", label: "発言", category: "self", kind: "speech" },
     { id: "committeeRole", label: "委員会の役職", category: "self", kind: "committeeRole" },
@@ -241,6 +243,7 @@ type SpeechState = { status: "idle" | "loading" } | { status: "ready"; speeches:
  */
 export function MemberPage({ detail, meta, assembly = null, speechCount = 0, localSources = null, lossyNameMatch = null, nominations = [], sessionYears = {}, loadSpeeches }: { detail: MemberDetail; meta: DatasetMeta | null; assembly?: Assembly | null; speechCount?: number; localSources?: PlainSource[] | null; lossyNameMatch?: LossyNameMatch | null; nominations?: MemberNomination[]; sessionYears?: Record<number, string>; loadSpeeches?: (id: string) => Promise<SpeechEntry[]> }) {
   const local = isLocalMember(detail);
+  const tabs = local ? LOCAL_TABS : TABS[detail.house];
   const [tab, setTabState] = useKeptState<Tab>("tab", "all");
   const [foldExpanded, setFoldExpanded] = useKeptState("expanded", false);
   // 提出法案・採決・表決のタブで選んでいるチップ。null は絞り込みなし
@@ -299,12 +302,12 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
         {local && detail.current === false && <FormerLocalNotice detail={detail} assembly={assembly} />}
         {local ? <LocalNotice detail={detail} assembly={assembly} /> : detail.house === "shugiin" && <ShugiinNotice />}
         {lossyNameMatch && <LossyNameNotice match={lossyNameMatch} total={counts.localVote} sources={localSources} />}
-        <TabBar tabs={local ? LOCAL_TABS : TABS[detail.house]} current={tab} counts={counts} onSelect={setTab} />
+        <TabBar tabs={tabs} current={tab} counts={counts} onSelect={setTab} />
         <section id="member-records" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {searched.titled.length > SEARCH_FROM && searchableTab(tab) && (
             <RecordSearch
               searched={{ ...searched, setQuery: (q) => { searched.setQuery(q); setFoldExpanded(false); } }}
-              scope={searchScope(tab, chip, local)}
+              scope={searchScope(tab, chip, tabs)}
               total={inTab.filter(hasTitle).length}
               shown={all.length}
               nominations={shownNominations.length}
@@ -411,11 +414,11 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
 }
 
 /** 検索の件数の母数が何か。「すべて」のタブの件数には、件名の無い役職なども入っている。 */
-function searchScope(tab: Tab, chip: string | null, local: boolean): string {
+function searchScope(tab: Tab, chip: string | null, tabs: TabDef[]): string {
   const narrowed = chip === null ? "" : `（${chip}）`;
-  if (tab === "all") return local ? "この議員の表決" : "この議員の、件名のある記録";
+  if (tab === "all") return tabs === LOCAL_TABS ? "この議員の表決" : "この議員の、件名のある記録";
   if (tab === "stance") return "この議員の所属会派の態度（推定）";
-  const label = [...TABS.sangiin, ...LOCAL_TABS].find((t) => t.id === tab)?.label ?? "";
+  const label = tabs.find((t) => t.id === tab)?.label ?? "";
   return `この議員の${label}${narrowed}`;
 }
 
@@ -435,6 +438,8 @@ function TabBar({ tabs, current, counts, onSelect }: { tabs: TabDef[]; current: 
     </div>
   );
 }
+
+const countText = (n: number) => `${n.toLocaleString("ja-JP")}件`;
 
 function TabGroupBar({ group, current, counts, onSelect }: { group: TabGroup; current: Tab; counts: Counts; onSelect: (t: Tab) => void }) {
   const headingId = `tabcat-${group.category}`;
@@ -478,7 +483,7 @@ function TabGroupBar({ group, current, counts, onSelect }: { group: TabGroup; cu
               onKeyDown={(e) => onKeyDown(e, i)}
             >
               <span className="member-tab-label">{t.label}</span>
-              <span className="member-tab-count num">{n.toLocaleString("ja-JP")}件</span>
+              <span className="member-tab-count num">{t.parts ? t.parts.map((p) => `${p.label}${countText(counts[p.count])}`).join("・") : countText(n)}</span>
             </button>
           );
         })}

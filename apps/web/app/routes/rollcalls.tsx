@@ -5,7 +5,7 @@ import type { DatasetMeta, RollCallSummary } from "../lib/data-contract";
 import { defaultDataDir, readLawAbbreviations, readMeta, readNominations, readRollCallIndex, readSessionYears } from "../lib/data-files";
 import { fetchedAtText } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
-import { useKeptState } from "../lib/kept";
+import { handedWords, useKeptState } from "../lib/kept";
 import { type WithLaws, withLaws } from "../lib/law-names";
 import { type NominationSummary, nominationSummary } from "../lib/nominations";
 import { HOUSE_NAME, houseOf, sessionsDesc, sortByDateDesc } from "../lib/rollcall";
@@ -124,12 +124,12 @@ export function RollCallsPage({
   const plenary = house === "" ? plenaryName(rollcalls, session) : `${HOUSE_NAME[house]}本会議`;
   const [expanded, setExpanded] = useKeptState("expanded", false);
   const [query, setQuery] = useKeptState("query", "");
-  // 議員ページの検索から来たときの言葉。打った言葉はアクセスの記録に残さないよう、URL には載せない
-  const handed = (useLocation().state as { query?: unknown } | null)?.query;
+  // 議員ページの検索から来たときの言葉
+  const handed = handedWords(useLocation().state);
   const [received, setReceived] = useKeptState("received", false);
   // 開いたときだけ使う。戻ったときに、打ち直した言葉を上書きしない
   useEffect(() => {
-    if (received || typeof handed !== "string") return;
+    if (received || handed === undefined) return;
     setQuery(handed);
     setReceived(true);
   }, []);

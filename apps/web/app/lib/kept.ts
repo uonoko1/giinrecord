@@ -28,3 +28,12 @@ export function useKeptState<T>(name: string, initial: T): [T, Dispatch<SetState
   }, [id, value]);
   return [value, setValue];
 }
+
+/** 打った言葉を、リンクの先の画面へ渡す。履歴の state に残すのは、控えを引くための番号だけ。 */
+export function useHandOver(words: string) {
+  const [ticket] = useState(() => `handed ${Math.random()}`);
+  return { state: { ticket }, onClick: () => void kept.set(ticket, words) };
+}
+
+/** 渡された言葉。再読み込みして控えが消えたあとや、渡されずに開いたときは undefined。 */
+export const handedWords = (state: { ticket?: string } | null) => kept.get(state?.ticket ?? "") as string | undefined;
