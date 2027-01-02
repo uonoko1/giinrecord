@@ -91,16 +91,39 @@ export function indexPlaces({ sangiin, municipalities }: PlacesFile): PlaceIndex
   return { exact, loose, prefectures: Object.keys(sangiin) };
 }
 
+const shortPrefecture = (pref: string): string => pref.replace(/[都府県]$/, "");
+
 /** 名前の全体が一致する市区町村・政令市・郡。都道府県は「東京都」「東京」のどちらを前に付けてもよい。 */
+function namedPlaces(map: PlaceIndex["exact"], prefectures: string[], key: string): Place[] {
+  const plain = map.get(key);
+  if (plain) return plain;
+  for (const head of [(pref: string) => pref, shortPrefecture]) {
+    const found = prefectures.filter((pref) => key.startsWith(head(pref))).flatMap((pref) => (map.get(key.slice(head(pref).length)) ?? []).filter((p) => p.pref === pref));
+    if (found.length > 0) return found;
+  }
+  return [];
+}
+
+/**
+ * 「昭和町1-1」の昭和町は、ほかの市の町名かもしれない。住所の先頭の町村は、都道府県か郡が付いているときだけ市区町村と読む。
+ * 「四日市場」を四日市市と読まないよう、市・区・町・村まで書いた名前に限る。
+ */
+function startsAddress({ name, pref, municipalities }: Place, head: string): boolean {
+  const city = name.slice(pref.length);
+  const own = municipalities.length === 1 ? municipalities[0]!.name : city;
+  const written = [city, own].find((n) => looseKey(head).endsWith(looseKey(plainKey(n))));
+  if (!written || head.endsWith("郡")) return false;
+  return /[市区]$/.test(head) || head.includes("郡") || (head.length > written.length && head.startsWith(shortPrefecture(pref)));
+}
+
+/** 市区町村名か、市区町村名で始まる住所。住所は、いちばん長く一致する名前で読む（「千葉市川市八幡」は千葉市でなく市川市）。 */
 export function findPlaces({ exact, loose, prefectures }: PlaceIndex, query: string): Place[] {
   if (!mayBePlace(query)) return [];
   const key = plainKey(query);
-  const inPrefecture = (map: PlaceIndex["exact"], k: string, head: (pref: string) => string) =>
-    prefectures.filter((pref) => k.startsWith(head(pref))).flatMap((pref) => (map.get(k.slice(head(pref).length)) ?? []).filter((p) => p.pref === pref));
-  for (const [map, k] of [[exact, key], [loose, looseKey(key)]] as const) {
-    const attempts = [() => map.get(k) ?? [], () => inPrefecture(map, k, (pref) => pref), () => inPrefecture(map, k, (pref) => pref.replace(/[都府県]$/, ""))];
-    for (const attempt of attempts) {
-      const found = attempt();
+  for (let length = key.length; length >= MIN_LENGTH; length--) {
+    const head = key.slice(0, length);
+    for (const [map, k] of [[exact, head], [loose, looseKey(head)]] as const) {
+      const found = namedPlaces(map, prefectures, k).filter((p) => length === key.length || startsAddress(p, head));
       if (found.length > 0) return found;
     }
   }
