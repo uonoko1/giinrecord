@@ -78,7 +78,12 @@ describe("同じ件名の別の議案", () => {
   it("比較の画面でも、並んだときだけ番号が出る", async () => {
     const member = (id: string): MemberDetail => ({ ...withTimeline([stance("221-閣法-61", "賛成"), stance("221-衆法-9", "反対"), stance("221-閣法-3", "賛成", { title: "所得税法等の一部を改正する法律案" })]), id });
     const members = [member("h_1"), member("h_2")];
-    expect(alignTimelines(members).estimated.map((r) => r.numberText)).toEqual(["衆法（衆議院議員提出法律案） 第9号", "閣法（内閣提出法律案） 第61号", undefined]);
+    // 同じ日の行の順は実行環境の言語で変わるので、順ではなく議案との対応を見る
+    expect(Object.fromEntries(alignTimelines(members).estimated.map((r) => [r.id, r.numberText]))).toEqual({
+      "221-衆法-9": "衆法（衆議院議員提出法律案） 第9号",
+      "221-閣法-61": "閣法（内閣提出法律案） 第61号",
+      "221-閣法-3": undefined,
+    });
     render(<ComparePage ids={["h_1", "h_2"]} load={async (id) => member(id)} meta={null} />);
     const table = await screen.findByRole("table", { name: "会派の態度（推定）" });
     expect(within(table).getByRole("row", { name: /衆法（衆議院議員提出法律案） 第9号/ })).toHaveTextContent("反対");
