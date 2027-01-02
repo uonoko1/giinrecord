@@ -8,7 +8,7 @@ import type { DatasetMeta } from "../lib/data-contract";
 import { defaultDataDir, readMeta, readNominations, withDistricts } from "../lib/data-files";
 import { kokkaiFetchedAt } from "../lib/fetched-at";
 import { formatDate } from "../lib/format";
-import { ballotText, NOT_A_NOMINEE, nominationPath, nominationSummary, type NominationSummary, type NominationWithDistricts } from "../lib/nominations";
+import { ballotText, invalidNote, NOT_A_NOMINEE, nominationPath, nominationSummary, type NominationSummary, type NominationWithDistricts } from "../lib/nominations";
 import { HOUSE_NAME } from "../lib/rollcall";
 import { seoMeta } from "../lib/seo";
 import "./rollcall.css";
@@ -95,7 +95,7 @@ export function NominationPage({ nomination, districts, sameDay, meta }: Nominat
 
         {tallies.map((t, i) => (
           <VoteSection key={t.ballot} id={`ballot-${i}`} name={t.ballot} votes={votes.filter((v) => v.ballot === t.ballot)} note={(v) => [v.group, v.district].filter(Boolean).join(" ・ ")}>
-            {t.count}票{!NOT_A_NOMINEE.has(t.ballot) && " ・ この人に投票した議員"}
+            {t.count}票{t.ballot === "無効" && invalidNote(nomination) && ` ・ ${invalidNote(nomination)}`}{!NOT_A_NOMINEE.has(t.ballot) && " ・ この人に投票した議員"}
           </VoteSection>
         ))}
 
