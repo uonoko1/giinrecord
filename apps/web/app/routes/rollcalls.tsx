@@ -18,6 +18,7 @@ import { LawNameSource, MatchedLawNames } from "../components/MatchedLawNames";
 import { TitleSearch } from "../components/TitleSearch";
 import { LocalRollCallHits, useLocalHits } from "../components/LocalRollCallHits";
 import { QuestionHitList, QuestionJump, useQuestionHits } from "../components/QuestionHits";
+import { SpeechGuide } from "../components/SpeechGuide";
 import { UnrecordedBills, useUnrecordedHits } from "../components/UnrecordedBills";
 import { searchTitles } from "../lib/title-search";
 
@@ -203,6 +204,7 @@ export function RollCallsPage({
             ]}
           >
             <QuestionJump found={questions} />
+            <SpeechGuide query={query} />
           </TitleSearch>
         )}
         {elsewhere > 0 && (

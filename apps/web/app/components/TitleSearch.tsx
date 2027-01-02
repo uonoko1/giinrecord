@@ -2,7 +2,7 @@ import { type ReactNode, useId } from "react";
 
 const NOT_FOUND_HINT = "正式な件名で載せているので、ニュースの呼び名では見つからないことがあります。件名に入っていそうな短い語でさがしてください。";
 
-/** 採決・表決の一覧を案件名で絞る欄（国会と地方で共通）。JavaScript が無いと動かないので、その環境では CSS で隠す。 */
+/** 採決・表決の一覧を案件名で絞る欄（国会と地方で共通）。JavaScript が無いと動かないので、その環境では、発言のさがし方のほかを CSS で隠す。 */
 export function TitleSearch({
   label,
   placeholder,
