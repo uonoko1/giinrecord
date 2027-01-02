@@ -127,10 +127,10 @@ describe("議員ページの記録を件名で絞る", () => {
 
   it("内閣総理大臣の指名は、件名が一致するときだけ残し、あるのに「無い」で終わらせない", async () => {
     const nomination = { id: "221-0218-v001", date: "2026-02-18", title: "内閣総理大臣の指名", ballot: "見本 太郎", sourceUrl: "https://www.sangiin.go.jp/" } as unknown as MemberNomination;
-    const user = open(TIMELINE, {}, { nominations: [nomination] });
+    const user = open(TIMELINE, {}, { nominations: [nomination, { ...nomination, id: "221-0218-v002" }] });
     await user.type(box(), "総理大臣");
-    expect(await screen.findByText(/内閣総理大臣の指名の投票には 1 件あり/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "内閣総理大臣の指名" })).toBeInTheDocument();
+    expect(await screen.findByText(/内閣総理大臣の指名の投票には 2 件あり/)).toBeInTheDocument();
+    for (const link of screen.getAllByRole("link", { name: "見本 太郎 に投票" })) expect(link).toBeVisible();
     expect(screen.queryByRole("link", { name: /採決の一覧で/ })).not.toBeInTheDocument();
     await user.clear(box());
     await user.type(box(), "消費税");

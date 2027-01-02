@@ -324,7 +324,7 @@ export function MemberPage({ detail, meta, assembly = null, speechCount = 0, loc
               <span className="num">{counts[tab].toLocaleString("ja-JP")}</span>件のうち<span className="num">{inTab.length.toLocaleString("ja-JP")}</span>件が「{voteFilter.label}」です。{voteFilter.note}
             </p>
           )}
-          <MemberNominations nominations={shownNominations} />
+          <MemberNominations nominations={shownNominations} open={found !== null} />
           {tab === "vote" && detail.house === "shugiin" && (
             <p className="member-tab-note">
               会議録に「可とする議員」「否とする議員」として氏名が載った記名投票です。氏名が載っていない採決は、理由（議長・欠席・棄権など）が書かれていないので、出していません。

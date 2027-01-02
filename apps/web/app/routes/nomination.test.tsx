@@ -110,12 +110,23 @@ describe("議員のページ", () => {
   });
   it("足すのは指名の欄だけで、件数・タブ・採決の表は変わらない。採決のタブでも見え、ほかのタブには出さない", async () => {
     const html = (nominations?: MemberNomination[]) => renderToStaticMarkup(<MemberPage detail={member} meta={meta} nominations={nominations} />);
-    expect(html(mine).replace(/<section class="member-day" aria-labelledby="nominations">.*?<\/section>/s, "")).toBe(html());
+    expect(html(mine).replace(/<details class="member-session"><summary class="member-session-head"><h2 id="nominations".*?<\/details>/s, "")).toBe(html());
     render(<MemberPage detail={member} meta={meta} nominations={mine} />);
     await userEvent.click(screen.getByRole("tab", { name: /^採決/ }));
     expect(rows("内閣総理大臣の指名")).toHaveLength(3);
     await userEvent.click(screen.getByRole("tab", { name: /^提出法案/ }));
     expect(screen.queryByRole("region", { name: "内閣総理大臣の指名" })).not.toBeInTheDocument();
+  });
+  it("日付順の記録の上では畳んでおき、最新の採決と読ませない。いつの投票か、何回分あるかは、畳んだまま分かる。1 回だけなら畳まない", async () => {
+    const { unmount } = render(<MemberPage detail={member} meta={meta} nominations={[...mine, ...nominationsOf([earlier], "m_1")]} />);
+    const head = screen.getByRole("heading", { name: "内閣総理大臣の指名" }).closest("summary")!;
+    expect(screen.getByRole("link", { name: "候補乙 に投票", hidden: true })).not.toBeVisible();
+    expect(head).toHaveTextContent("内閣総理大臣の指名2025.10〜2026.024回");
+    await userEvent.click(head);
+    expect(screen.getByRole("link", { name: "候補乙 に投票" })).toBeVisible();
+    unmount();
+    render(<MemberPage detail={member} meta={meta} nominations={mine.slice(-1)} />);
+    expect(screen.getByRole("link", { name: "候補乙 に投票" })).toBeVisible();
   });
   it("出典の欄に、投票のある回次の一覧だけを足す", () => {
     const source = (session: number): DatasetSource => ({ name: `参議院 内閣総理大臣の指名 投票結果（第${session}回）`, url: `https://example.com/${session}`, fetchedAt: "2026-12-31T00:00:00.000Z", house: "sangiin", kind: "nomination" });

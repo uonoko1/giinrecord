@@ -57,6 +57,7 @@
 .member-session-head { display: flex; align-items: baseline; gap: 10px; margin: 20px 20px 0; padding: 8px 0; border-bottom: 1.5px solid var(--brass); font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; }
 .member-session-head::-webkit-details-marker { display: none; }
 .member-session-head::before { content: "▸"; font-size: 12px; color: var(--brass); }
+.member-session-name { margin: 0; font: inherit; }
 .member-session[open] > .member-session-head::before { content: "▾"; }
 /* 件数は本文家族を**明示する**（#454）。書かないと親 .member-session-head の var(--font-head) を継承し、
    Shippori Mincho に 400 が無いので CSS のマッチング規則で **500 が選ばれる**。
