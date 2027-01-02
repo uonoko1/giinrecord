@@ -130,6 +130,28 @@ describe("LocalRollCallPage 見出し（事実だけ）", () => {
     renderPage(petition({ kind: "知事提案", voteSubject: "議案に対する賛否" }));
     expect(targets()).toHaveLength(1);
   });
+  it.each([
+    ["知事提出議案", "棄却すべきものと答申", "棄却すべきものと答申"],
+    ["知事提出議案", "本件審査請求については、棄却すべきである。", "本件審査請求については、棄却すべきである"],
+    ["請願", "継続審査", "継続審査"],
+    ["請願", "取下承認", "取下承認"],
+  ])("何への賛否かの欄が無い%sが「%s」なら、件名の案件への賛成とは限らないと、人数の前に書く", (kind, result, quoted) => {
+    renderPage(petition({ kind, result, counts: { yes: 45, no: 2 } }));
+    expect(targets()[0]).toBe(`「${quoted}」とすることへの賛否か、件名の案件そのものへの賛否かは、元の記録に書かれていません→賛成 45 ・ 反対 2`);
+  });
+  it("賛否の対象の欄があれば、その原文だけで書く", () => {
+    renderPage(petition({ kind: "議案等", result: "棄却すべき", voteSubject: "委員長報告に対する賛否", committeeReport: "棄却すべき" }));
+    expect(targets()[0]).toMatch(/^「棄却すべき」とする委員長報告に対する賛否→/);
+    expect(document.body.textContent).not.toContain("元の記録に書かれていません");
+  });
+  it("奈良の「否決(廃案)※」は、表の欄外にある ※ の説明を原文で書く。読んでいない PDF の ※ には書かない", () => {
+    const nara = { kind: "議員提出議案", result: "否決(廃案)※", counts: undefined };
+    const { unmount } = renderPage(petition({ ...nara, sourceUrl: "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf" }));
+    expect(targets()).toEqual(["表決結果の欄外の注記：※再議に付されたもの→人数は公表記録にありません"]);
+    unmount();
+    renderPage(petition(nara));
+    expect(targets()).toEqual([]);
+  });
   it("何への賛否かが一次資料に無ければ、書かれていないと書く", () => {
     renderPage(petition({ voteSubject: "請願への賛否か、委員会の報告への賛否かは PDF に記載なし" }));
     expect(targets()[0]).toMatch(/^請願への賛否か、委員会の報告への賛否かは、元の記録に書かれていません→/);

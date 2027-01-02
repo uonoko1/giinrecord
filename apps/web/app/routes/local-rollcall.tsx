@@ -94,6 +94,7 @@ export function LocalRollCallPage({ rollCall, assembly, meta }: { rollCall: Loca
           <ResultDittoNote rollCall={rollCall} />
           {rollCall.referredCommittees && rollCall.referredCommittees.length > 0 && <p className="rollcall-note">付託委員会 {rollCall.referredCommittees.join(" ・ ")}</p>}
           {rollCall.result && <p className="rollcall-result">{rollCall.result}</p>}
+          <ResultMarkNote rollCall={rollCall} />
           {/* 人数より先に置く。後ろの小さい注記では、先に「賛成 33」を件名の請願への賛成と読まれた */}
           {(target ?? rollCall.voteSubject) && <p className="rollcall-target">{target ?? rollCall.voteSubject}</p>}
           <Counts counts={rollCall.counts} countsRaw={rollCall.countsRaw} />
@@ -156,6 +157,17 @@ function ResultDittoNote({ rollCall }: { rollCall: Pick<LocalRollCall, "result" 
       {result === resultRaw ? "上の行の結果がこの議案の件名と合わないため、置き換えていません。" : `上の行の「${result}」を書いています。`}
     </p>
   );
+}
+
+/** 議決結果の「※」の説明は表の欄外にあり、`data/` に入っていない。出典の PDF を読んで確かめた分だけを、原文のまま書く。 */
+const RESULT_MARKS: Record<string, string> = {
+  "https://www.pref.nara.lg.jp/documents/13382/r060325giinbetsuhyoketsu.pdf": "※再議に付されたもの",
+};
+
+function ResultMarkNote({ rollCall: { result, sourceUrl } }: { rollCall: Pick<LocalRollCall, "result" | "sourceUrl"> }) {
+  const text = RESULT_MARKS[sourceUrl];
+  if (text === undefined || !result.endsWith("※")) return null;
+  return <p className="rollcall-target">表決結果の欄外の注記：{text}</p>;
 }
 
 /**

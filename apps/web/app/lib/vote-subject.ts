@@ -24,12 +24,21 @@ function reportInTitle(title = ""): VoteSubject {
   return { voteSubject: "委員長報告に対する賛否", committeeReport: [...verdicts].join("・") };
 }
 
+/** 審査請求の棄却、請願の継続審査・取下げ。賛否の対象の欄が無いと、○ を審査請求や請願そのものへの賛成と読まれる。 */
+const ACTION_ON_CASE = /棄却|継続審査|取下/;
+
+function unstatedSubject(result = ""): VoteSubject {
+  if (!ACTION_ON_CASE.test(result)) return {};
+  return { voteSubject: `「${result.replace(/。$/, "")}」とすることへの賛否か、件名の案件そのものへの賛否かは、元の記録に書かれていません` };
+}
+
 /**
  * 一覧・表決の 1 行から、何への賛否かに要る欄だけを取り出す。
  * 徳島の凡例は ○ を「委員会審査結果…に起立（賛成）した者」と書くので、不採択とされた請願の ○ は、請願を退けた側になる。
  */
-export function voteSubjectOf({ kind, title, voteSubject, committeeReport, committeeResult }: Omit<LocalRollCallSubject, "id">): VoteSubject {
+export function voteSubjectOf({ kind, title, voteSubject, committeeReport, committeeResult, result }: Omit<LocalRollCallSubject, "id">): VoteSubject {
   return {
+    ...unstatedSubject(result),
     ...reportInTitle(title),
     ...(voteSubject !== undefined && { voteSubject }),
     ...(committeeReport !== undefined && { committeeReport }),
